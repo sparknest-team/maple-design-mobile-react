@@ -88,18 +88,6 @@
       "sha256": "a9dc41726689ed6c7edde0ad661f4c84c588ca1923a26a54c2bef41d5041ec2a"
     },
     {
-      "path": "themes/__tests__/non-firefly.spec.js",
-      "sha256": "f13b5fa22c5b5e2bc39def4181768945d77737ada6800f1e3b2b8cab4d7f029e"
-    },
-    {
-      "path": "themes/__tests__/index.spec.js",
-      "sha256": "7e809c31a8491916a2795efe9bc9daa939bc29e1faafb098983f5cb12d458346"
-    },
-    {
-      "path": "themes/__tests__/playground.spec.js",
-      "sha256": "821c83231d9d60a881d17023176f8e2ff921205c3f3c068f9e6ad5043145da9a"
-    },
-    {
       "path": "safe-area/style/index.less",
       "sha256": "dcdcf8da166d5aeb7e5b050012f61d26c413e64f300c8c69ed2ef883bbb2d67a"
     },
