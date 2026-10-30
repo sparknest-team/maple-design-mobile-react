@@ -1,6 +1,6 @@
 # Maple Design Mobile React
 
-Maple Design Mobile 的独立 React 实现。当前为 Button / ButtonGroup alpha，尚未发布 npm。
+Maple Design Mobile 的独立 React 实现。当前为 Button / ButtonGroup 和 Input family alpha，尚未发布 npm。
 
 ## 开发
 
@@ -59,3 +59,5 @@ docs/practices/           # 架构、迁移规则与后续计划
 样式来自对应 Vue 库本地工作树，来源提交和逐文件哈希见 `scripts/quality/style-sources.json`。不依赖 Vue 运行时，不要求安装同级仓库。
 
 组件迁移进度见 [MIGRATION.md](docs/MIGRATION.md)。目前没有 npm 自动发布或网站线上部署。
+
+Input family: Input、InputPassword、InputGroup、InputGroupLabel；文档入口 `/#input`。当前仅直接输入模式，尚未接入 Form 上下文或弹窗编辑。

@@ -33,7 +33,18 @@
     },
     "./style.css": "./es/style.css",
     "./button/style.css": "./es/button/style.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./input": {
+      "types": "./es/input/index.d.ts",
+      "import": "./es/input/index.js",
+      "require": "./es/input/index.cjs"
+    },
+    "./input/style": {
+      "types": "./es/input/style/index.d.ts",
+      "import": "./es/input/style/index.js",
+      "require": "./es/input/style/index.cjs"
+    },
+    "./input/style.css": "./es/input/style.css"
   },
   "peerDependencies": {
     "react": "^18.3.1 || ^19.0.0",

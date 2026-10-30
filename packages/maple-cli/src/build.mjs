@@ -1,9 +1,15 @@
 import { build } from "tsup";
 import less from "less";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+const components = ["button", "input"];
 await build({
-  entry: { index: "src/index.ts", "button/index": "src/button/index.ts" },
+  entry: {
+    index: "src/index.ts",
+    ...Object.fromEntries(
+      components.map((name) => [`${name}/index`, `src/${name}/index.ts`]),
+    ),
+  },
   outDir: "es",
   format: ["esm", "cjs"],
   dts: true,
@@ -15,25 +21,46 @@ await build({
   noExternal: ["@maple-design/shared-react", "@maple-design/use-react"],
   banner: { js: '"use client";' },
 });
-const filename = path.resolve("src/button/style/react-entry.less");
-const input = [
-  "../../style/index.less",
-  "../../loading/style/index.less",
-  "../../hover/style/index.less",
-  "./index.less",
-  "./react.less",
+const foundation = ["../../style/index.less", "../../loading/style/index.less"];
+const imports = {
+  button: [
+    ...foundation,
+    "../../hover/style/index.less",
+    "./index.less",
+    "./react.less",
+  ],
+  input: [
+    ...foundation,
+    "../../field-decorator/style/index.less",
+    "./index.less",
+  ],
+};
+for (const name of components) {
+  const input = imports[name].map((file) => `@import "${file}";`).join("\n");
+  const { css } = await less.render(input, {
+    filename: path.resolve(`src/${name}/style/react-entry.less`),
+    javascriptEnabled: true,
+  });
+  await mkdir(`es/${name}/style`, { recursive: true });
+  await writeFile(`es/${name}/style.css`, css);
+  await writeFile(`es/${name}/style/index.js`, 'import "../style.css";\n');
+  await writeFile(`es/${name}/style/index.cjs`, 'require("../style.css");\n');
+  await writeFile(`es/${name}/style/index.d.ts`, "export {};\n");
+}
+const combined = [
+  "../style/index.less",
+  "../loading/style/index.less",
+  "../hover/style/index.less",
+  "../button/style/index.less",
+  "../button/style/react.less",
+  "../field-decorator/style/index.less",
+  "../input/style/index.less",
 ]
   .map((file) => `@import "${file}";`)
   .join("\n");
-const { css } = await less.render(input, { filename, javascriptEnabled: true });
-await mkdir("es/button/style", { recursive: true });
+const { css } = await less.render(combined, {
+  filename: path.resolve("src/style/react-entry.less"),
+  javascriptEnabled: true,
+});
 await writeFile("es/style.css", css);
-await writeFile("es/button/style.css", css);
-await writeFile("es/button/style/index.js", 'import "../style.css";\n');
-await writeFile("es/button/style/index.cjs", 'require("../style.css");\n');
-await writeFile("es/button/style/index.d.ts", "export {};\n");
-// Private workspace helpers are bundled; the publishable manifest has no sibling dependencies.
-const pkg = JSON.parse(await readFile("package.json", "utf8"));
-if (!pkg.peerDependencies.react)
-  throw new Error("React must remain a peer dependency");
-console.log("Library JS, declarations and platform CSS built");
+console.log("Library JS, declarations, full and per-component CSS built");

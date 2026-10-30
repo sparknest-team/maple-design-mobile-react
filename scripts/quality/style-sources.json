@@ -98,6 +98,34 @@
     {
       "path": "safe-area/style/token.less",
       "sha256": "b2ad4ce459e1f95e8b88bb76cabee1d7893d00c5e7747c266d00be424add8cc0"
+    },
+    {
+      "path": "input/style/group.less",
+      "sha256": "2a547e01ec3898639edda370aced26b2e292c7c639fa0e404b431521985caf20"
+    },
+    {
+      "path": "input/style/index.less",
+      "sha256": "3d26c5b47db606e41632f35c5a9d84a95e0f4d4fb5373ffc64d6812458fd0642"
+    },
+    {
+      "path": "input/style/token.less",
+      "sha256": "6e8b82c8dad9f83d47bec03242a2f6e7d9f95f582afdedda605bbae5ff75aacb"
+    },
+    {
+      "path": "input/style/input.less",
+      "sha256": "2a52e5d0fd85a948b24d92fbe0c5a7ce4c9d3ab40db1d8d047aa9fc5f3ca4601"
+    },
+    {
+      "path": "field-decorator/style/field-decorator.less",
+      "sha256": "356798270d70e6f3b78a7e9873cd44492f2f21a76ce9c4513172df31c3c2f72e"
+    },
+    {
+      "path": "field-decorator/style/index.less",
+      "sha256": "5d1ab7115826dd43caf4f35128d2b0b3e282294d55d1ebcdabcd98fa95869f8d"
+    },
+    {
+      "path": "field-decorator/style/token.less",
+      "sha256": "82d41b8e7902d770e6b548864299e6c5e97d5720ac8af0f8562229508c0af8ae"
     }
   ]
 }
