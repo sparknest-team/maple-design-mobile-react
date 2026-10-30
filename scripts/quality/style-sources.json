@@ -1,0 +1,115 @@
+{
+  "sourceRepository": "loca-spirit/maple-design-mobile",
+  "sourceCommit": "f2c60197852275839bd1cfbd41116e8e27d4d41b",
+  "note": "Copied from the local working tree; per-file hashes, not commit alone, identify the exact source. React-only styles are separate.",
+  "files": [
+    {
+      "path": "style/index.less",
+      "sha256": "c2f1d6ba0c92b23605e4b281c9f8e9ec5ffcf3a18bbc10f3ce1a2b3f82f65ae8"
+    },
+    {
+      "path": "style/elevation.less",
+      "sha256": "e38bcccd95db2e405b033ea204eb78beb80e910119525d49e317da07cb8f286b"
+    },
+    {
+      "path": "style/common.less",
+      "sha256": "52ec5241c2efed1c2ca6ca47d19789d27d9bf19ac3e65fac3a04a7c43b21feaa"
+    },
+    {
+      "path": "style/color/colors.less",
+      "sha256": "6987aecfb1c0f32a8fbcbd11151f2df4c919b086f2824e93e767a1f125fe0f41"
+    },
+    {
+      "path": "style/color/css-variables.less",
+      "sha256": "8b401a1a41188259dbbdfcb6bcd136c53bc1421a06519e14dce87d61559f1d46"
+    },
+    {
+      "path": "style/color/get-rgb-str.js",
+      "sha256": "9b1e21fc9dba64dda3b9bd7cbffe63240265c89a9e58c43f496881876b6c44c8"
+    },
+    {
+      "path": "style/theme/system.less",
+      "sha256": "e78cc14b97f68fdbaf5135f2ad3f32bea40258827448b3a9eca59df8625a2e30"
+    },
+    {
+      "path": "style/theme/css-variables.less",
+      "sha256": "ee0a0b44b8bc8bf83d1b7b73366e5a95a834e1e3bc7c284e6c95565b7cfb981a"
+    },
+    {
+      "path": "button/style/button.less",
+      "sha256": "af1848ea9b81d260005f7030fecbf5ae803d60069e039a0bd3d68da83d33c02b"
+    },
+    {
+      "path": "button/style/button-group.less",
+      "sha256": "721bee4dbdc99684e9a64244ea811a46bddf192fe894a1796317e36d6d63ae39"
+    },
+    {
+      "path": "button/style/index.less",
+      "sha256": "fe68aaaeceecd116fdbee2a1ca41721d2e247510e2ee703e118bc2dfad9391cb"
+    },
+    {
+      "path": "button/style/token.less",
+      "sha256": "c89b41046c2ca0e47f0df9fc9d4fd93fea4597a6ac3e6ce1895d7d2e36c2d22f"
+    },
+    {
+      "path": "loading/style/index.less",
+      "sha256": "c79f72db95daec648a8d597f00319288abc791c8ec78939c58d174d4b5efd3ca"
+    },
+    {
+      "path": "loading/style/loading.less",
+      "sha256": "b989db85d5eed8548647d326d5dbe52b9390e1efd0b922cbf7c0908401c62e93"
+    },
+    {
+      "path": "loading/style/token.less",
+      "sha256": "97d454f5773b3927f67c16dc28975fb691062ffdaa436f94e297b6bc9225b912"
+    },
+    {
+      "path": "hover/style/hover-overlay.less",
+      "sha256": "c3d47c4d2f6d339f8b6f3b08f18fac86e160789da08f9d5c7df96efdb1b05d0d"
+    },
+    {
+      "path": "hover/style/index.less",
+      "sha256": "54f5790e7be19c345e29798251af1a0b9cda8b7dd7613d3fbad7186d4f83c0ee"
+    },
+    {
+      "path": "hover/style/token.less",
+      "sha256": "9c6242b8466ccaa43face51dbfaa64396d71dbe529d96118edd2ef551b445560"
+    },
+    {
+      "path": "ripple/style/index.less",
+      "sha256": "a3453b8f0f1faeaa99ae96f2dc4ddea87124855237201aa7ed61371d97ed8aea"
+    },
+    {
+      "path": "ripple/style/token.less",
+      "sha256": "338bf0f79f63b24a7d3f92ba3f26cee0785c506569cb38231b11a470e24de796"
+    },
+    {
+      "path": "ripple/style/ripple.less",
+      "sha256": "a9dc41726689ed6c7edde0ad661f4c84c588ca1923a26a54c2bef41d5041ec2a"
+    },
+    {
+      "path": "themes/__tests__/non-firefly.spec.js",
+      "sha256": "f13b5fa22c5b5e2bc39def4181768945d77737ada6800f1e3b2b8cab4d7f029e"
+    },
+    {
+      "path": "themes/__tests__/index.spec.js",
+      "sha256": "7e809c31a8491916a2795efe9bc9daa939bc29e1faafb098983f5cb12d458346"
+    },
+    {
+      "path": "themes/__tests__/playground.spec.js",
+      "sha256": "821c83231d9d60a881d17023176f8e2ff921205c3f3c068f9e6ad5043145da9a"
+    },
+    {
+      "path": "safe-area/style/index.less",
+      "sha256": "dcdcf8da166d5aeb7e5b050012f61d26c413e64f300c8c69ed2ef883bbb2d67a"
+    },
+    {
+      "path": "safe-area/style/safe-area.less",
+      "sha256": "f0bef591220d6ce150829dd305127342a7852c2a7cc0c2ce5a15bb604adc1781"
+    },
+    {
+      "path": "safe-area/style/token.less",
+      "sha256": "b2ad4ce459e1f95e8b88bb76cabee1d7893d00c5e7747c266d00be424add8cc0"
+    }
+  ]
+}
