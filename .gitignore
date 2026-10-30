@@ -1,0 +1,7 @@
+node_modules/
+**/dist/
+**/es/
+coverage/
+*.tgz
+.DS_Store
+artifacts/

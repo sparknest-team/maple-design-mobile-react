@@ -1,0 +1,40 @@
+{
+  "name": "maple-design-mobile-react-monorepo",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.14.0",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @maple-design/react dev",
+    "build:lib": "pnpm --filter @maple-design/react build:lib",
+    "build:doc": "pnpm --filter @maple-design/react build:doc",
+    "build": "pnpm build:lib && pnpm build:doc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:styles": "node scripts/quality/style-source-check.mjs",
+    "package:check": "node scripts/quality/package-check.mjs",
+    "quality": "pnpm typecheck && pnpm test && pnpm build && pnpm package:check",
+    "preview": "pnpm --filter @maple-design/react preview"
+  },
+  "devDependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "@types/node": "22.10.5",
+    "typescript": "5.6.3",
+    "vite": "6.1.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "vitest": "3.0.6",
+    "jsdom": "24.1.1",
+    "@testing-library/react": "16.1.0",
+    "@testing-library/dom": "10.4.0",
+    "@testing-library/user-event": "14.5.2",
+    "less": "4.2.2",
+    "tsup": "8.3.6"
+  }
+}

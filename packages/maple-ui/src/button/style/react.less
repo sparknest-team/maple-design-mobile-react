@@ -1,0 +1,6 @@
+.mp-button {
+  &__ripples { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+  &__ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: 0; animation: mp-react-ripple .6s ease-out; pointer-events: none; }
+}
+@keyframes mp-react-ripple { from { transform: scale(0); opacity: .18; } to { transform: scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mp-button__ripple { animation: none; } }
