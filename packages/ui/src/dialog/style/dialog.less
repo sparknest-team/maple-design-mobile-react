@@ -1,0 +1,153 @@
+.mp-dialog__popup > .mp-popup__overlay {
+  background-color: var(--mp-dialog-overlay-background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-dialog {
+    transition: none !important;
+  }
+}
+
+.mp-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  margin-top: var(--mp-dialog-margin-top);
+  pointer-events: auto;
+  width: var(--mp-dialog-width);
+  max-height: var(--mp-dialog-max-height);
+  overflow: hidden;
+  background: var(--mp-dialog-background);
+  border: var(--mp-dialog-border-width) solid var(--mp-dialog-border-color);
+  border-radius: var(--mp-dialog-border-radius);
+  transition: background-color var(--mp-dialog-animation-duration) var(--mp-dialog-animation-easing);
+
+  &__popup[mp-dialog-cover] {
+    background: transparent;
+    border-radius: var(--mp-dialog-border-radius);
+  }
+
+  &__title {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    min-height: var(--mp-dialog-title-min-height);
+    font-size: var(--mp-dialog-title-font-size);
+    font-weight: var(--mp-dialog-title-font-weight);
+    padding: var(--mp-dialog-title-padding);
+    color: var(--mp-dialog-title-text-color);
+    justify-content: var(--mp-dialog-title-justify);
+    touch-action: none;
+  }
+
+  &__title--divider {
+    border-bottom: var(--mp-dialog-divider-width) solid var(--mp-dialog-divider-color);
+  }
+
+  &__message--bottom-divider {
+    border-bottom: var(--mp-dialog-divider-width) solid var(--mp-dialog-divider-color);
+  }
+
+  &__title--start {
+    text-align: start;
+  }
+
+  &__title--center {
+    text-align: center;
+  }
+
+  &__title-content {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  &__close-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--mp-dialog-close-button-size);
+    height: var(--mp-dialog-close-button-size);
+    padding: 0;
+    border: 0;
+    color: var(--mp-dialog-close-button-color);
+    font-size: var(--mp-dialog-close-button-font-size);
+    background: transparent;
+    margin-inline-end: var(--mp-dialog-close-button-inset-inline-end);
+    cursor: pointer;
+  }
+
+  &__title-icon {
+    flex-shrink: 0;
+    margin-inline-end: var(--mp-dialog-status-icon-gap);
+    font-size: var(--mp-dialog-status-icon-size);
+  }
+
+  &--type-info &__title-icon {
+    color: var(--mp-dialog-status-info-color);
+  }
+
+  &--type-success &__title-icon {
+    color: var(--mp-dialog-status-success-color);
+  }
+
+  &--type-warning &__title-icon {
+    color: var(--mp-dialog-status-warning-color);
+  }
+
+  &--type-error &__title-icon {
+    color: var(--mp-dialog-status-danger-color);
+  }
+
+  &__message {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: var(--mp-dialog-content-padding);
+    color: var(--mp-dialog-content-text-color);
+    line-height: var(--mp-dialog-content-line-height);
+    font-size: var(--mp-dialog-content-font-size);
+    word-wrap: break-word;
+  }
+
+  &__actions {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: flex-end;
+    padding: var(--mp-dialog-actions-padding);
+  }
+
+  &__button[mp-dialog-cover] {
+    margin-inline-start: var(--mp-dialog-actions-button-gap);
+  }
+
+  &--simple {
+    width: var(--mp-dialog-simple-width);
+    border-radius: var(--mp-dialog-simple-border-radius);
+
+    .mp-dialog__message {
+      padding: var(--mp-dialog-simple-padding);
+      margin-top: var(--mp-dialog-simple-content-gap);
+    }
+
+    .mp-dialog__actions {
+      justify-content: center;
+      margin-top: var(--mp-dialog-simple-actions-gap);
+    }
+  }
+
+  &--draggable {
+    cursor: default;
+  }
+
+  &--fullscreen {
+    width: var(--mp-dialog-fullscreen-width);
+    height: var(--mp-dialog-fullscreen-height);
+    max-height: none;
+    margin-top: 0;
+    border-radius: 0;
+  }
+}

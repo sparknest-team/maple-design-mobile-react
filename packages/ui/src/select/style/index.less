@@ -1,0 +1,92 @@
+@import '../../_components/selection-scrollbar/style/index.less';
+@import '../../_components/selected-options.less';
+@import './token.less';
+.mp-select {
+  .mp-field-decorator__prefix:has(> .mp-select-values) {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .mp-field-decorator__prefix:has(> .mp-select-values) + .mp-field-decorator__middle {
+    flex: 1 0 1ch;
+  }
+
+  .mp-select-values {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    gap: var(--mp-field-content-gap);
+    font-size: var(--mp-internal-field-font-size);
+    color: var(--mp-field-control-text-color);
+    overflow-wrap: anywhere;
+    white-space: normal;
+    &[data-nowrap] {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      > * { flex: none; max-inline-size: 100%; }
+    }
+  }
+
+  .mp-input__inner {
+    text-align: var(--mp-select-input-align, inherit);
+  }
+
+  .mp-selection-field__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: transform var(--mp-selection-field-icon-transition-duration, 0.2s);
+
+    &:disabled { cursor: default; }
+    &--open { transform: rotate(180deg); }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
+  }
+
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  width: 100%;
+}
+@import './dropdown.less';
+
+.mp-selection-editor--select .mp-selection-editor__search {
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--mp-field-presentation-padding));
+  margin-inline: var(--mp-field-presentation-padding);
+}
+
+.mp-selection-editor--select .mp-select-dropdown {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: inherit;
+
+  .mp-select-dropdown-list-wrapper {
+    height: var(--mp-selection-editor-height, min(40dvh, 320px));
+    max-height: none;
+  }
+
+  .mp-select-option-content {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+.mp-selection-editor--select.mp-selection-editor--mobile .mp-select-dropdown .mp-select-option {
+  min-height: var(--mp-selection-editor-touch-height, 52px);
+  padding: var(--mp-selection-editor-padding, 12px);
+  gap: var(--mp-selection-editor-gap, 8px);
+  font-size: var(--mp-selection-editor-touch-font-size, 16px);
+  line-height: 1.5;
+}

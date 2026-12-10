@@ -1,0 +1,2577 @@
+[
+  {
+    "name": "MIconAlert",
+    "path": "@maple-design/icons-react/icon-alert",
+    "symbol": "IconAlert"
+  },
+  {
+    "name": "MIconAlertCircle",
+    "path": "@maple-design/icons-react/icon-alert-circle",
+    "symbol": "IconAlertCircle"
+  },
+  {
+    "name": "MIconAlignCenter",
+    "path": "@maple-design/icons-react/icon-align-center",
+    "symbol": "IconAlignCenter"
+  },
+  {
+    "name": "MIconAlignLeft",
+    "path": "@maple-design/icons-react/icon-align-left",
+    "symbol": "IconAlignLeft"
+  },
+  {
+    "name": "MIconAlignRight",
+    "path": "@maple-design/icons-react/icon-align-right",
+    "symbol": "IconAlignRight"
+  },
+  {
+    "name": "MIconAlipayCircle",
+    "path": "@maple-design/icons-react/icon-alipay-circle",
+    "symbol": "IconAlipayCircle"
+  },
+  {
+    "name": "MIconApps",
+    "path": "@maple-design/icons-react/icon-apps",
+    "symbol": "IconApps"
+  },
+  {
+    "name": "MIconArchive",
+    "path": "@maple-design/icons-react/icon-archive",
+    "symbol": "IconArchive"
+  },
+  {
+    "name": "MIconArrowDown",
+    "path": "@maple-design/icons-react/icon-arrow-down",
+    "symbol": "IconArrowDown"
+  },
+  {
+    "name": "MIconArrowFall",
+    "path": "@maple-design/icons-react/icon-arrow-fall",
+    "symbol": "IconArrowFall"
+  },
+  {
+    "name": "MIconArrowLeft",
+    "path": "@maple-design/icons-react/icon-arrow-left",
+    "symbol": "IconArrowLeft"
+  },
+  {
+    "name": "MIconArrowRight",
+    "path": "@maple-design/icons-react/icon-arrow-right",
+    "symbol": "IconArrowRight"
+  },
+  {
+    "name": "MIconArrowRise",
+    "path": "@maple-design/icons-react/icon-arrow-rise",
+    "symbol": "IconArrowRise"
+  },
+  {
+    "name": "MIconArrowUp",
+    "path": "@maple-design/icons-react/icon-arrow-up",
+    "symbol": "IconArrowUp"
+  },
+  {
+    "name": "MIconArrowUpBoldBox",
+    "path": "@maple-design/icons-react/icon-arrow-up-bold-box",
+    "symbol": "IconArrowUpBoldBox"
+  },
+  {
+    "name": "MIconArrowUpBoldBoxFill",
+    "path": "@maple-design/icons-react/icon-arrow-up-bold-box-fill",
+    "symbol": "IconArrowUpBoldBoxFill"
+  },
+  {
+    "name": "MIconAt",
+    "path": "@maple-design/icons-react/icon-at",
+    "symbol": "IconAt"
+  },
+  {
+    "name": "MIconAttachment",
+    "path": "@maple-design/icons-react/icon-attachment",
+    "symbol": "IconAttachment"
+  },
+  {
+    "name": "MIconBackgroundColor",
+    "path": "@maple-design/icons-react/icon-background-color",
+    "symbol": "IconBackgroundColor"
+  },
+  {
+    "name": "MIconBackward",
+    "path": "@maple-design/icons-react/icon-backward",
+    "symbol": "IconBackward"
+  },
+  {
+    "name": "MIconBarChart",
+    "path": "@maple-design/icons-react/icon-bar-chart",
+    "symbol": "IconBarChart"
+  },
+  {
+    "name": "MIconBarcodeScan",
+    "path": "@maple-design/icons-react/icon-barcode-scan",
+    "symbol": "IconBarcodeScan"
+  },
+  {
+    "name": "MIconBell",
+    "path": "@maple-design/icons-react/icon-bell",
+    "symbol": "IconBell"
+  },
+  {
+    "name": "MIconBellFill",
+    "path": "@maple-design/icons-react/icon-bell-fill",
+    "symbol": "IconBellFill"
+  },
+  {
+    "name": "MIconBold",
+    "path": "@maple-design/icons-react/icon-bold",
+    "symbol": "IconBold"
+  },
+  {
+    "name": "MIconBook",
+    "path": "@maple-design/icons-react/icon-book",
+    "symbol": "IconBook"
+  },
+  {
+    "name": "MIconBookmark",
+    "path": "@maple-design/icons-react/icon-bookmark",
+    "symbol": "IconBookmark"
+  },
+  {
+    "name": "MIconBookmarkFill",
+    "path": "@maple-design/icons-react/icon-bookmark-fill",
+    "symbol": "IconBookmarkFill"
+  },
+  {
+    "name": "MIconBranch",
+    "path": "@maple-design/icons-react/icon-branch",
+    "symbol": "IconBranch"
+  },
+  {
+    "name": "MIconBrush",
+    "path": "@maple-design/icons-react/icon-brush",
+    "symbol": "IconBrush"
+  },
+  {
+    "name": "MIconBug",
+    "path": "@maple-design/icons-react/icon-bug",
+    "symbol": "IconBug"
+  },
+  {
+    "name": "MIconBulb",
+    "path": "@maple-design/icons-react/icon-bulb",
+    "symbol": "IconBulb"
+  },
+  {
+    "name": "MIconBytedanceColor",
+    "path": "@maple-design/icons-react/icon-bytedance-color",
+    "symbol": "IconBytedanceColor"
+  },
+  {
+    "name": "MIconCakeVariant",
+    "path": "@maple-design/icons-react/icon-cake-variant",
+    "symbol": "IconCakeVariant"
+  },
+  {
+    "name": "MIconCalendar",
+    "path": "@maple-design/icons-react/icon-calendar",
+    "symbol": "IconCalendar"
+  },
+  {
+    "name": "MIconCalendarClock",
+    "path": "@maple-design/icons-react/icon-calendar-clock",
+    "symbol": "IconCalendarClock"
+  },
+  {
+    "name": "MIconCalendarMonth",
+    "path": "@maple-design/icons-react/icon-calendar-month",
+    "symbol": "IconCalendarMonth"
+  },
+  {
+    "name": "MIconCalendarMonthFill",
+    "path": "@maple-design/icons-react/icon-calendar-month-fill",
+    "symbol": "IconCalendarMonthFill"
+  },
+  {
+    "name": "MIconCamera",
+    "path": "@maple-design/icons-react/icon-camera",
+    "symbol": "IconCamera"
+  },
+  {
+    "name": "MIconCameraFill",
+    "path": "@maple-design/icons-react/icon-camera-fill",
+    "symbol": "IconCameraFill"
+  },
+  {
+    "name": "MIconCardAccountDetails",
+    "path": "@maple-design/icons-react/icon-card-account-details",
+    "symbol": "IconCardAccountDetails"
+  },
+  {
+    "name": "MIconCardAccountDetailsFill",
+    "path": "@maple-design/icons-react/icon-card-account-details-fill",
+    "symbol": "IconCardAccountDetailsFill"
+  },
+  {
+    "name": "MIconCaretDown",
+    "path": "@maple-design/icons-react/icon-caret-down",
+    "symbol": "IconCaretDown"
+  },
+  {
+    "name": "MIconCaretLeft",
+    "path": "@maple-design/icons-react/icon-caret-left",
+    "symbol": "IconCaretLeft"
+  },
+  {
+    "name": "MIconCaretRight",
+    "path": "@maple-design/icons-react/icon-caret-right",
+    "symbol": "IconCaretRight"
+  },
+  {
+    "name": "MIconCaretUp",
+    "path": "@maple-design/icons-react/icon-caret-up",
+    "symbol": "IconCaretUp"
+  },
+  {
+    "name": "MIconCart",
+    "path": "@maple-design/icons-react/icon-cart",
+    "symbol": "IconCart"
+  },
+  {
+    "name": "MIconCartFill",
+    "path": "@maple-design/icons-react/icon-cart-fill",
+    "symbol": "IconCartFill"
+  },
+  {
+    "name": "MIconChatProcessing",
+    "path": "@maple-design/icons-react/icon-chat-processing",
+    "symbol": "IconChatProcessing"
+  },
+  {
+    "name": "MIconChatProcessingFill",
+    "path": "@maple-design/icons-react/icon-chat-processing-fill",
+    "symbol": "IconChatProcessingFill"
+  },
+  {
+    "name": "MIconCheck",
+    "path": "@maple-design/icons-react/icon-check",
+    "symbol": "IconCheck"
+  },
+  {
+    "name": "MIconCheckCircle",
+    "path": "@maple-design/icons-react/icon-check-circle",
+    "symbol": "IconCheckCircle"
+  },
+  {
+    "name": "MIconCheckCircleFill",
+    "path": "@maple-design/icons-react/icon-check-circle-fill",
+    "symbol": "IconCheckCircleFill"
+  },
+  {
+    "name": "MIconCheckSquare",
+    "path": "@maple-design/icons-react/icon-check-square",
+    "symbol": "IconCheckSquare"
+  },
+  {
+    "name": "MIconCheckboxBlank",
+    "path": "@maple-design/icons-react/icon-checkbox-blank",
+    "symbol": "IconCheckboxBlank"
+  },
+  {
+    "name": "MIconCheckboxMarked",
+    "path": "@maple-design/icons-react/icon-checkbox-marked",
+    "symbol": "IconCheckboxMarked"
+  },
+  {
+    "name": "MIconCheckboxMarkedCircle",
+    "path": "@maple-design/icons-react/icon-checkbox-marked-circle",
+    "symbol": "IconCheckboxMarkedCircle"
+  },
+  {
+    "name": "MIconCheckboxMarkedCircleFill",
+    "path": "@maple-design/icons-react/icon-checkbox-marked-circle-fill",
+    "symbol": "IconCheckboxMarkedCircleFill"
+  },
+  {
+    "name": "MIconCheckboxMarkedFill",
+    "path": "@maple-design/icons-react/icon-checkbox-marked-fill",
+    "symbol": "IconCheckboxMarkedFill"
+  },
+  {
+    "name": "MIconChevronDown",
+    "path": "@maple-design/icons-react/icon-chevron-down",
+    "symbol": "IconChevronDown"
+  },
+  {
+    "name": "MIconChevronLeft",
+    "path": "@maple-design/icons-react/icon-chevron-left",
+    "symbol": "IconChevronLeft"
+  },
+  {
+    "name": "MIconChevronRight",
+    "path": "@maple-design/icons-react/icon-chevron-right",
+    "symbol": "IconChevronRight"
+  },
+  {
+    "name": "MIconChevronUp",
+    "path": "@maple-design/icons-react/icon-chevron-up",
+    "symbol": "IconChevronUp"
+  },
+  {
+    "name": "MIconChineseFill",
+    "path": "@maple-design/icons-react/icon-chinese-fill",
+    "symbol": "IconChineseFill"
+  },
+  {
+    "name": "MIconClockCircle",
+    "path": "@maple-design/icons-react/icon-clock-circle",
+    "symbol": "IconClockCircle"
+  },
+  {
+    "name": "MIconClose",
+    "path": "@maple-design/icons-react/icon-close",
+    "symbol": "IconClose"
+  },
+  {
+    "name": "MIconCloseBox",
+    "path": "@maple-design/icons-react/icon-close-box",
+    "symbol": "IconCloseBox"
+  },
+  {
+    "name": "MIconCloseBoxFill",
+    "path": "@maple-design/icons-react/icon-close-box-fill",
+    "symbol": "IconCloseBoxFill"
+  },
+  {
+    "name": "MIconCloseCircle",
+    "path": "@maple-design/icons-react/icon-close-circle",
+    "symbol": "IconCloseCircle"
+  },
+  {
+    "name": "MIconCloseCircleFill",
+    "path": "@maple-design/icons-react/icon-close-circle-fill",
+    "symbol": "IconCloseCircleFill"
+  },
+  {
+    "name": "MIconCloud",
+    "path": "@maple-design/icons-react/icon-cloud",
+    "symbol": "IconCloud"
+  },
+  {
+    "name": "MIconCloudDownload",
+    "path": "@maple-design/icons-react/icon-cloud-download",
+    "symbol": "IconCloudDownload"
+  },
+  {
+    "name": "MIconCode",
+    "path": "@maple-design/icons-react/icon-code",
+    "symbol": "IconCode"
+  },
+  {
+    "name": "MIconCodeBlock",
+    "path": "@maple-design/icons-react/icon-code-block",
+    "symbol": "IconCodeBlock"
+  },
+  {
+    "name": "MIconCodeJson",
+    "path": "@maple-design/icons-react/icon-code-json",
+    "symbol": "IconCodeJson"
+  },
+  {
+    "name": "MIconCodeSandbox",
+    "path": "@maple-design/icons-react/icon-code-sandbox",
+    "symbol": "IconCodeSandbox"
+  },
+  {
+    "name": "MIconCodeSquare",
+    "path": "@maple-design/icons-react/icon-code-square",
+    "symbol": "IconCodeSquare"
+  },
+  {
+    "name": "MIconCodepen",
+    "path": "@maple-design/icons-react/icon-codepen",
+    "symbol": "IconCodepen"
+  },
+  {
+    "name": "MIconCommand",
+    "path": "@maple-design/icons-react/icon-command",
+    "symbol": "IconCommand"
+  },
+  {
+    "name": "MIconCommon",
+    "path": "@maple-design/icons-react/icon-common",
+    "symbol": "IconCommon"
+  },
+  {
+    "name": "MIconCompass",
+    "path": "@maple-design/icons-react/icon-compass",
+    "symbol": "IconCompass"
+  },
+  {
+    "name": "MIconComputer",
+    "path": "@maple-design/icons-react/icon-computer",
+    "symbol": "IconComputer"
+  },
+  {
+    "name": "MIconCopy",
+    "path": "@maple-design/icons-react/icon-copy",
+    "symbol": "IconCopy"
+  },
+  {
+    "name": "MIconCopyright",
+    "path": "@maple-design/icons-react/icon-copyright",
+    "symbol": "IconCopyright"
+  },
+  {
+    "name": "MIconCustomerService",
+    "path": "@maple-design/icons-react/icon-customer-service",
+    "symbol": "IconCustomerService"
+  },
+  {
+    "name": "MIconDashboard",
+    "path": "@maple-design/icons-react/icon-dashboard",
+    "symbol": "IconDashboard"
+  },
+  {
+    "name": "MIconDelete",
+    "path": "@maple-design/icons-react/icon-delete",
+    "symbol": "IconDelete"
+  },
+  {
+    "name": "MIconDesktop",
+    "path": "@maple-design/icons-react/icon-desktop",
+    "symbol": "IconDesktop"
+  },
+  {
+    "name": "MIconDice",
+    "path": "@maple-design/icons-react/icon-dice",
+    "symbol": "IconDice"
+  },
+  {
+    "name": "MIconDoubleDown",
+    "path": "@maple-design/icons-react/icon-double-down",
+    "symbol": "IconDoubleDown"
+  },
+  {
+    "name": "MIconDoubleLeft",
+    "path": "@maple-design/icons-react/icon-double-left",
+    "symbol": "IconDoubleLeft"
+  },
+  {
+    "name": "MIconDoubleRight",
+    "path": "@maple-design/icons-react/icon-double-right",
+    "symbol": "IconDoubleRight"
+  },
+  {
+    "name": "MIconDoubleUp",
+    "path": "@maple-design/icons-react/icon-double-up",
+    "symbol": "IconDoubleUp"
+  },
+  {
+    "name": "MIconDown",
+    "path": "@maple-design/icons-react/icon-down",
+    "symbol": "IconDown"
+  },
+  {
+    "name": "MIconDownCircle",
+    "path": "@maple-design/icons-react/icon-down-circle",
+    "symbol": "IconDownCircle"
+  },
+  {
+    "name": "MIconDownload",
+    "path": "@maple-design/icons-react/icon-download",
+    "symbol": "IconDownload"
+  },
+  {
+    "name": "MIconDownloadFill",
+    "path": "@maple-design/icons-react/icon-download-fill",
+    "symbol": "IconDownloadFill"
+  },
+  {
+    "name": "MIconDragArrow",
+    "path": "@maple-design/icons-react/icon-drag-arrow",
+    "symbol": "IconDragArrow"
+  },
+  {
+    "name": "MIconDragDot",
+    "path": "@maple-design/icons-react/icon-drag-dot",
+    "symbol": "IconDragDot"
+  },
+  {
+    "name": "MIconDragDotVertical",
+    "path": "@maple-design/icons-react/icon-drag-dot-vertical",
+    "symbol": "IconDragDotVertical"
+  },
+  {
+    "name": "MIconDriveFile",
+    "path": "@maple-design/icons-react/icon-drive-file",
+    "symbol": "IconDriveFile"
+  },
+  {
+    "name": "MIconEar",
+    "path": "@maple-design/icons-react/icon-ear",
+    "symbol": "IconEar"
+  },
+  {
+    "name": "MIconEdit",
+    "path": "@maple-design/icons-react/icon-edit",
+    "symbol": "IconEdit"
+  },
+  {
+    "name": "MIconEmail",
+    "path": "@maple-design/icons-react/icon-email",
+    "symbol": "IconEmail"
+  },
+  {
+    "name": "MIconEmailFill",
+    "path": "@maple-design/icons-react/icon-email-fill",
+    "symbol": "IconEmailFill"
+  },
+  {
+    "name": "MIconEmpty",
+    "path": "@maple-design/icons-react/icon-empty",
+    "symbol": "IconEmpty"
+  },
+  {
+    "name": "MIconEmptyDefault",
+    "path": "@maple-design/icons-react/icon-empty-default",
+    "symbol": "IconEmptyDefault"
+  },
+  {
+    "name": "MIconEnglishFill",
+    "path": "@maple-design/icons-react/icon-english-fill",
+    "symbol": "IconEnglishFill"
+  },
+  {
+    "name": "MIconEraser",
+    "path": "@maple-design/icons-react/icon-eraser",
+    "symbol": "IconEraser"
+  },
+  {
+    "name": "MIconError",
+    "path": "@maple-design/icons-react/icon-error",
+    "symbol": "IconError"
+  },
+  {
+    "name": "MIconErrorNetwork",
+    "path": "@maple-design/icons-react/icon-error-network",
+    "symbol": "IconErrorNetwork"
+  },
+  {
+    "name": "MIconErrorUnknown",
+    "path": "@maple-design/icons-react/icon-error-unknown",
+    "symbol": "IconErrorUnknown"
+  },
+  {
+    "name": "MIconExclamation",
+    "path": "@maple-design/icons-react/icon-exclamation",
+    "symbol": "IconExclamation"
+  },
+  {
+    "name": "MIconExclamationCircle",
+    "path": "@maple-design/icons-react/icon-exclamation-circle",
+    "symbol": "IconExclamationCircle"
+  },
+  {
+    "name": "MIconExclamationCircleFill",
+    "path": "@maple-design/icons-react/icon-exclamation-circle-fill",
+    "symbol": "IconExclamationCircleFill"
+  },
+  {
+    "name": "MIconExclamationPolygonFill",
+    "path": "@maple-design/icons-react/icon-exclamation-polygon-fill",
+    "symbol": "IconExclamationPolygonFill"
+  },
+  {
+    "name": "MIconExpand",
+    "path": "@maple-design/icons-react/icon-expand",
+    "symbol": "IconExpand"
+  },
+  {
+    "name": "MIconExperiment",
+    "path": "@maple-design/icons-react/icon-experiment",
+    "symbol": "IconExperiment"
+  },
+  {
+    "name": "MIconExport",
+    "path": "@maple-design/icons-react/icon-export",
+    "symbol": "IconExport"
+  },
+  {
+    "name": "MIconEye",
+    "path": "@maple-design/icons-react/icon-eye",
+    "symbol": "IconEye"
+  },
+  {
+    "name": "MIconEyeFill",
+    "path": "@maple-design/icons-react/icon-eye-fill",
+    "symbol": "IconEyeFill"
+  },
+  {
+    "name": "MIconEyeInvisible",
+    "path": "@maple-design/icons-react/icon-eye-invisible",
+    "symbol": "IconEyeInvisible"
+  },
+  {
+    "name": "MIconFaceFrownFill",
+    "path": "@maple-design/icons-react/icon-face-frown-fill",
+    "symbol": "IconFaceFrownFill"
+  },
+  {
+    "name": "MIconFaceMehFill",
+    "path": "@maple-design/icons-react/icon-face-meh-fill",
+    "symbol": "IconFaceMehFill"
+  },
+  {
+    "name": "MIconFaceSmileFill",
+    "path": "@maple-design/icons-react/icon-face-smile-fill",
+    "symbol": "IconFaceSmileFill"
+  },
+  {
+    "name": "MIconFacebook",
+    "path": "@maple-design/icons-react/icon-facebook",
+    "symbol": "IconFacebook"
+  },
+  {
+    "name": "MIconFacebookCircleFill",
+    "path": "@maple-design/icons-react/icon-facebook-circle-fill",
+    "symbol": "IconFacebookCircleFill"
+  },
+  {
+    "name": "MIconFacebookSquareFill",
+    "path": "@maple-design/icons-react/icon-facebook-square-fill",
+    "symbol": "IconFacebookSquareFill"
+  },
+  {
+    "name": "MIconFile",
+    "path": "@maple-design/icons-react/icon-file",
+    "symbol": "IconFile"
+  },
+  {
+    "name": "MIconFileAudio",
+    "path": "@maple-design/icons-react/icon-file-audio",
+    "symbol": "IconFileAudio"
+  },
+  {
+    "name": "MIconFileDocument",
+    "path": "@maple-design/icons-react/icon-file-document",
+    "symbol": "IconFileDocument"
+  },
+  {
+    "name": "MIconFileImage",
+    "path": "@maple-design/icons-react/icon-file-image",
+    "symbol": "IconFileImage"
+  },
+  {
+    "name": "MIconFilePdf",
+    "path": "@maple-design/icons-react/icon-file-pdf",
+    "symbol": "IconFilePdf"
+  },
+  {
+    "name": "MIconFileVideo",
+    "path": "@maple-design/icons-react/icon-file-video",
+    "symbol": "IconFileVideo"
+  },
+  {
+    "name": "MIconFilter",
+    "path": "@maple-design/icons-react/icon-filter",
+    "symbol": "IconFilter"
+  },
+  {
+    "name": "MIconFindReplace",
+    "path": "@maple-design/icons-react/icon-find-replace",
+    "symbol": "IconFindReplace"
+  },
+  {
+    "name": "MIconFire",
+    "path": "@maple-design/icons-react/icon-fire",
+    "symbol": "IconFire"
+  },
+  {
+    "name": "MIconFolder",
+    "path": "@maple-design/icons-react/icon-folder",
+    "symbol": "IconFolder"
+  },
+  {
+    "name": "MIconFolderAdd",
+    "path": "@maple-design/icons-react/icon-folder-add",
+    "symbol": "IconFolderAdd"
+  },
+  {
+    "name": "MIconFolderDelete",
+    "path": "@maple-design/icons-react/icon-folder-delete",
+    "symbol": "IconFolderDelete"
+  },
+  {
+    "name": "MIconFontColor",
+    "path": "@maple-design/icons-react/icon-font-color",
+    "symbol": "IconFontColor"
+  },
+  {
+    "name": "MIconFormatListCheckbox",
+    "path": "@maple-design/icons-react/icon-format-list-checkbox",
+    "symbol": "IconFormatListCheckbox"
+  },
+  {
+    "name": "MIconFormula",
+    "path": "@maple-design/icons-react/icon-formula",
+    "symbol": "IconFormula"
+  },
+  {
+    "name": "MIconForward",
+    "path": "@maple-design/icons-react/icon-forward",
+    "symbol": "IconForward"
+  },
+  {
+    "name": "MIconFullscreen",
+    "path": "@maple-design/icons-react/icon-fullscreen",
+    "symbol": "IconFullscreen"
+  },
+  {
+    "name": "MIconFullscreenExit",
+    "path": "@maple-design/icons-react/icon-fullscreen-exit",
+    "symbol": "IconFullscreenExit"
+  },
+  {
+    "name": "MIconGift",
+    "path": "@maple-design/icons-react/icon-gift",
+    "symbol": "IconGift"
+  },
+  {
+    "name": "MIconGithub",
+    "path": "@maple-design/icons-react/icon-github",
+    "symbol": "IconGithub"
+  },
+  {
+    "name": "MIconGitlab",
+    "path": "@maple-design/icons-react/icon-gitlab",
+    "symbol": "IconGitlab"
+  },
+  {
+    "name": "MIconGoogle",
+    "path": "@maple-design/icons-react/icon-google",
+    "symbol": "IconGoogle"
+  },
+  {
+    "name": "MIconGoogleCircleFill",
+    "path": "@maple-design/icons-react/icon-google-circle-fill",
+    "symbol": "IconGoogleCircleFill"
+  },
+  {
+    "name": "MIconH1",
+    "path": "@maple-design/icons-react/icon-h1",
+    "symbol": "IconH1"
+  },
+  {
+    "name": "MIconH2",
+    "path": "@maple-design/icons-react/icon-h2",
+    "symbol": "IconH2"
+  },
+  {
+    "name": "MIconH3",
+    "path": "@maple-design/icons-react/icon-h3",
+    "symbol": "IconH3"
+  },
+  {
+    "name": "MIconH4",
+    "path": "@maple-design/icons-react/icon-h4",
+    "symbol": "IconH4"
+  },
+  {
+    "name": "MIconH5",
+    "path": "@maple-design/icons-react/icon-h5",
+    "symbol": "IconH5"
+  },
+  {
+    "name": "MIconH6",
+    "path": "@maple-design/icons-react/icon-h6",
+    "symbol": "IconH6"
+  },
+  {
+    "name": "MIconH7",
+    "path": "@maple-design/icons-react/icon-h7",
+    "symbol": "IconH7"
+  },
+  {
+    "name": "MIconHeart",
+    "path": "@maple-design/icons-react/icon-heart",
+    "symbol": "IconHeart"
+  },
+  {
+    "name": "MIconHeartFill",
+    "path": "@maple-design/icons-react/icon-heart-fill",
+    "symbol": "IconHeartFill"
+  },
+  {
+    "name": "MIconHeartHalfFull",
+    "path": "@maple-design/icons-react/icon-heart-half-full",
+    "symbol": "IconHeartHalfFull"
+  },
+  {
+    "name": "MIconHighlight",
+    "path": "@maple-design/icons-react/icon-highlight",
+    "symbol": "IconHighlight"
+  },
+  {
+    "name": "MIconHistory",
+    "path": "@maple-design/icons-react/icon-history",
+    "symbol": "IconHistory"
+  },
+  {
+    "name": "MIconHome",
+    "path": "@maple-design/icons-react/icon-home",
+    "symbol": "IconHome"
+  },
+  {
+    "name": "MIconHomeFill",
+    "path": "@maple-design/icons-react/icon-home-fill",
+    "symbol": "IconHomeFill"
+  },
+  {
+    "name": "MIconIdCard",
+    "path": "@maple-design/icons-react/icon-id-card",
+    "symbol": "IconIdCard"
+  },
+  {
+    "name": "MIconImage",
+    "path": "@maple-design/icons-react/icon-image",
+    "symbol": "IconImage"
+  },
+  {
+    "name": "MIconImageClose",
+    "path": "@maple-design/icons-react/icon-image-close",
+    "symbol": "IconImageClose"
+  },
+  {
+    "name": "MIconImageFill",
+    "path": "@maple-design/icons-react/icon-image-fill",
+    "symbol": "IconImageFill"
+  },
+  {
+    "name": "MIconImport",
+    "path": "@maple-design/icons-react/icon-import",
+    "symbol": "IconImport"
+  },
+  {
+    "name": "MIconInfo",
+    "path": "@maple-design/icons-react/icon-info",
+    "symbol": "IconInfo"
+  },
+  {
+    "name": "MIconInfoCircle",
+    "path": "@maple-design/icons-react/icon-info-circle",
+    "symbol": "IconInfoCircle"
+  },
+  {
+    "name": "MIconInfoCircleFill",
+    "path": "@maple-design/icons-react/icon-info-circle-fill",
+    "symbol": "IconInfoCircleFill"
+  },
+  {
+    "name": "MIconInteraction",
+    "path": "@maple-design/icons-react/icon-interaction",
+    "symbol": "IconInteraction"
+  },
+  {
+    "name": "MIconItalic",
+    "path": "@maple-design/icons-react/icon-italic",
+    "symbol": "IconItalic"
+  },
+  {
+    "name": "MIconLanguage",
+    "path": "@maple-design/icons-react/icon-language",
+    "symbol": "IconLanguage"
+  },
+  {
+    "name": "MIconLarkColor",
+    "path": "@maple-design/icons-react/icon-lark-color",
+    "symbol": "IconLarkColor"
+  },
+  {
+    "name": "MIconLaunch",
+    "path": "@maple-design/icons-react/icon-launch",
+    "symbol": "IconLaunch"
+  },
+  {
+    "name": "MIconLayers",
+    "path": "@maple-design/icons-react/icon-layers",
+    "symbol": "IconLayers"
+  },
+  {
+    "name": "MIconLayout",
+    "path": "@maple-design/icons-react/icon-layout",
+    "symbol": "IconLayout"
+  },
+  {
+    "name": "MIconLeft",
+    "path": "@maple-design/icons-react/icon-left",
+    "symbol": "IconLeft"
+  },
+  {
+    "name": "MIconLeftCircle",
+    "path": "@maple-design/icons-react/icon-left-circle",
+    "symbol": "IconLeftCircle"
+  },
+  {
+    "name": "MIconLineHeight",
+    "path": "@maple-design/icons-react/icon-line-height",
+    "symbol": "IconLineHeight"
+  },
+  {
+    "name": "MIconLink",
+    "path": "@maple-design/icons-react/icon-link",
+    "symbol": "IconLink"
+  },
+  {
+    "name": "MIconList",
+    "path": "@maple-design/icons-react/icon-list",
+    "symbol": "IconList"
+  },
+  {
+    "name": "MIconLiveBroadcast",
+    "path": "@maple-design/icons-react/icon-live-broadcast",
+    "symbol": "IconLiveBroadcast"
+  },
+  {
+    "name": "MIconLoading",
+    "path": "@maple-design/icons-react/icon-loading",
+    "symbol": "IconLoading"
+  },
+  {
+    "name": "MIconLocation",
+    "path": "@maple-design/icons-react/icon-location",
+    "symbol": "IconLocation"
+  },
+  {
+    "name": "MIconLocationFill",
+    "path": "@maple-design/icons-react/icon-location-fill",
+    "symbol": "IconLocationFill"
+  },
+  {
+    "name": "MIconLocationRadius",
+    "path": "@maple-design/icons-react/icon-location-radius",
+    "symbol": "IconLocationRadius"
+  },
+  {
+    "name": "MIconLocationRadiusFill",
+    "path": "@maple-design/icons-react/icon-location-radius-fill",
+    "symbol": "IconLocationRadiusFill"
+  },
+  {
+    "name": "MIconLock",
+    "path": "@maple-design/icons-react/icon-lock",
+    "symbol": "IconLock"
+  },
+  {
+    "name": "MIconLockFill",
+    "path": "@maple-design/icons-react/icon-lock-fill",
+    "symbol": "IconLockFill"
+  },
+  {
+    "name": "MIconLoop",
+    "path": "@maple-design/icons-react/icon-loop",
+    "symbol": "IconLoop"
+  },
+  {
+    "name": "MIconMan",
+    "path": "@maple-design/icons-react/icon-man",
+    "symbol": "IconMan"
+  },
+  {
+    "name": "MIconMenu",
+    "path": "@maple-design/icons-react/icon-menu",
+    "symbol": "IconMenu"
+  },
+  {
+    "name": "MIconMenuDown",
+    "path": "@maple-design/icons-react/icon-menu-down",
+    "symbol": "IconMenuDown"
+  },
+  {
+    "name": "MIconMenuFold",
+    "path": "@maple-design/icons-react/icon-menu-fold",
+    "symbol": "IconMenuFold"
+  },
+  {
+    "name": "MIconMenuLeft",
+    "path": "@maple-design/icons-react/icon-menu-left",
+    "symbol": "IconMenuLeft"
+  },
+  {
+    "name": "MIconMenuOpen",
+    "path": "@maple-design/icons-react/icon-menu-open",
+    "symbol": "IconMenuOpen"
+  },
+  {
+    "name": "MIconMenuRight",
+    "path": "@maple-design/icons-react/icon-menu-right",
+    "symbol": "IconMenuRight"
+  },
+  {
+    "name": "MIconMenuUnfold",
+    "path": "@maple-design/icons-react/icon-menu-unfold",
+    "symbol": "IconMenuUnfold"
+  },
+  {
+    "name": "MIconMenuUp",
+    "path": "@maple-design/icons-react/icon-menu-up",
+    "symbol": "IconMenuUp"
+  },
+  {
+    "name": "MIconMessage",
+    "path": "@maple-design/icons-react/icon-message",
+    "symbol": "IconMessage"
+  },
+  {
+    "name": "MIconMessageBanned",
+    "path": "@maple-design/icons-react/icon-message-banned",
+    "symbol": "IconMessageBanned"
+  },
+  {
+    "name": "MIconMessageProcessing",
+    "path": "@maple-design/icons-react/icon-message-processing",
+    "symbol": "IconMessageProcessing"
+  },
+  {
+    "name": "MIconMessageText",
+    "path": "@maple-design/icons-react/icon-message-text",
+    "symbol": "IconMessageText"
+  },
+  {
+    "name": "MIconMindMapping",
+    "path": "@maple-design/icons-react/icon-mind-mapping",
+    "symbol": "IconMindMapping"
+  },
+  {
+    "name": "MIconMinus",
+    "path": "@maple-design/icons-react/icon-minus",
+    "symbol": "IconMinus"
+  },
+  {
+    "name": "MIconMinusBox",
+    "path": "@maple-design/icons-react/icon-minus-box",
+    "symbol": "IconMinusBox"
+  },
+  {
+    "name": "MIconMinusBoxFill",
+    "path": "@maple-design/icons-react/icon-minus-box-fill",
+    "symbol": "IconMinusBoxFill"
+  },
+  {
+    "name": "MIconMinusCircle",
+    "path": "@maple-design/icons-react/icon-minus-circle",
+    "symbol": "IconMinusCircle"
+  },
+  {
+    "name": "MIconMinusCircleFill",
+    "path": "@maple-design/icons-react/icon-minus-circle-fill",
+    "symbol": "IconMinusCircleFill"
+  },
+  {
+    "name": "MIconMobile",
+    "path": "@maple-design/icons-react/icon-mobile",
+    "symbol": "IconMobile"
+  },
+  {
+    "name": "MIconMoon",
+    "path": "@maple-design/icons-react/icon-moon",
+    "symbol": "IconMoon"
+  },
+  {
+    "name": "MIconMoonFill",
+    "path": "@maple-design/icons-react/icon-moon-fill",
+    "symbol": "IconMoonFill"
+  },
+  {
+    "name": "MIconMore",
+    "path": "@maple-design/icons-react/icon-more",
+    "symbol": "IconMore"
+  },
+  {
+    "name": "MIconMoreVertical",
+    "path": "@maple-design/icons-react/icon-more-vertical",
+    "symbol": "IconMoreVertical"
+  },
+  {
+    "name": "MIconMosaic",
+    "path": "@maple-design/icons-react/icon-mosaic",
+    "symbol": "IconMosaic"
+  },
+  {
+    "name": "MIconMusic",
+    "path": "@maple-design/icons-react/icon-music",
+    "symbol": "IconMusic"
+  },
+  {
+    "name": "MIconMute",
+    "path": "@maple-design/icons-react/icon-mute",
+    "symbol": "IconMute"
+  },
+  {
+    "name": "MIconMuteFill",
+    "path": "@maple-design/icons-react/icon-mute-fill",
+    "symbol": "IconMuteFill"
+  },
+  {
+    "name": "MIconNav",
+    "path": "@maple-design/icons-react/icon-nav",
+    "symbol": "IconNav"
+  },
+  {
+    "name": "MIconNotebook",
+    "path": "@maple-design/icons-react/icon-notebook",
+    "symbol": "IconNotebook"
+  },
+  {
+    "name": "MIconNotification",
+    "path": "@maple-design/icons-react/icon-notification",
+    "symbol": "IconNotification"
+  },
+  {
+    "name": "MIconNotificationClose",
+    "path": "@maple-design/icons-react/icon-notification-close",
+    "symbol": "IconNotificationClose"
+  },
+  {
+    "name": "MIconObliqueLine",
+    "path": "@maple-design/icons-react/icon-oblique-line",
+    "symbol": "IconObliqueLine"
+  },
+  {
+    "name": "MIconOrderedList",
+    "path": "@maple-design/icons-react/icon-ordered-list",
+    "symbol": "IconOrderedList"
+  },
+  {
+    "name": "MIconOriginalSize",
+    "path": "@maple-design/icons-react/icon-original-size",
+    "symbol": "IconOriginalSize"
+  },
+  {
+    "name": "MIconPalette",
+    "path": "@maple-design/icons-react/icon-palette",
+    "symbol": "IconPalette"
+  },
+  {
+    "name": "MIconPaletteFill",
+    "path": "@maple-design/icons-react/icon-palette-fill",
+    "symbol": "IconPaletteFill"
+  },
+  {
+    "name": "MIconPaste",
+    "path": "@maple-design/icons-react/icon-paste",
+    "symbol": "IconPaste"
+  },
+  {
+    "name": "MIconPause",
+    "path": "@maple-design/icons-react/icon-pause",
+    "symbol": "IconPause"
+  },
+  {
+    "name": "MIconPauseCircle",
+    "path": "@maple-design/icons-react/icon-pause-circle",
+    "symbol": "IconPauseCircle"
+  },
+  {
+    "name": "MIconPauseCircleFill",
+    "path": "@maple-design/icons-react/icon-pause-circle-fill",
+    "symbol": "IconPauseCircleFill"
+  },
+  {
+    "name": "MIconPen",
+    "path": "@maple-design/icons-react/icon-pen",
+    "symbol": "IconPen"
+  },
+  {
+    "name": "MIconPenFill",
+    "path": "@maple-design/icons-react/icon-pen-fill",
+    "symbol": "IconPenFill"
+  },
+  {
+    "name": "MIconPhone",
+    "path": "@maple-design/icons-react/icon-phone",
+    "symbol": "IconPhone"
+  },
+  {
+    "name": "MIconPhoneFill",
+    "path": "@maple-design/icons-react/icon-phone-fill",
+    "symbol": "IconPhoneFill"
+  },
+  {
+    "name": "MIconPin",
+    "path": "@maple-design/icons-react/icon-pin",
+    "symbol": "IconPin"
+  },
+  {
+    "name": "MIconPinFill",
+    "path": "@maple-design/icons-react/icon-pin-fill",
+    "symbol": "IconPinFill"
+  },
+  {
+    "name": "MIconPinOff",
+    "path": "@maple-design/icons-react/icon-pin-off",
+    "symbol": "IconPinOff"
+  },
+  {
+    "name": "MIconPinOffFill",
+    "path": "@maple-design/icons-react/icon-pin-off-fill",
+    "symbol": "IconPinOffFill"
+  },
+  {
+    "name": "MIconPlayArrow",
+    "path": "@maple-design/icons-react/icon-play-arrow",
+    "symbol": "IconPlayArrow"
+  },
+  {
+    "name": "MIconPlayArrowFill",
+    "path": "@maple-design/icons-react/icon-play-arrow-fill",
+    "symbol": "IconPlayArrowFill"
+  },
+  {
+    "name": "MIconPlayCircle",
+    "path": "@maple-design/icons-react/icon-play-circle",
+    "symbol": "IconPlayCircle"
+  },
+  {
+    "name": "MIconPlayCircleFill",
+    "path": "@maple-design/icons-react/icon-play-circle-fill",
+    "symbol": "IconPlayCircleFill"
+  },
+  {
+    "name": "MIconPlus",
+    "path": "@maple-design/icons-react/icon-plus",
+    "symbol": "IconPlus"
+  },
+  {
+    "name": "MIconPlusCircle",
+    "path": "@maple-design/icons-react/icon-plus-circle",
+    "symbol": "IconPlusCircle"
+  },
+  {
+    "name": "MIconPlusCircleFill",
+    "path": "@maple-design/icons-react/icon-plus-circle-fill",
+    "symbol": "IconPlusCircleFill"
+  },
+  {
+    "name": "MIconPower",
+    "path": "@maple-design/icons-react/icon-power",
+    "symbol": "IconPower"
+  },
+  {
+    "name": "MIconPoweroff",
+    "path": "@maple-design/icons-react/icon-poweroff",
+    "symbol": "IconPoweroff"
+  },
+  {
+    "name": "MIconPrinter",
+    "path": "@maple-design/icons-react/icon-printer",
+    "symbol": "IconPrinter"
+  },
+  {
+    "name": "MIconPublic",
+    "path": "@maple-design/icons-react/icon-public",
+    "symbol": "IconPublic"
+  },
+  {
+    "name": "MIconPushpin",
+    "path": "@maple-design/icons-react/icon-pushpin",
+    "symbol": "IconPushpin"
+  },
+  {
+    "name": "MIconQq",
+    "path": "@maple-design/icons-react/icon-qq",
+    "symbol": "IconQq"
+  },
+  {
+    "name": "MIconQqCircleFill",
+    "path": "@maple-design/icons-react/icon-qq-circle-fill",
+    "symbol": "IconQqCircleFill"
+  },
+  {
+    "name": "MIconQqZone",
+    "path": "@maple-design/icons-react/icon-qq-zone",
+    "symbol": "IconQqZone"
+  },
+  {
+    "name": "MIconQrCode",
+    "path": "@maple-design/icons-react/icon-qr-code",
+    "symbol": "IconQrCode"
+  },
+  {
+    "name": "MIconQrCodeScan",
+    "path": "@maple-design/icons-react/icon-qr-code-scan",
+    "symbol": "IconQrCodeScan"
+  },
+  {
+    "name": "MIconQuestion",
+    "path": "@maple-design/icons-react/icon-question",
+    "symbol": "IconQuestion"
+  },
+  {
+    "name": "MIconQuestionCircle",
+    "path": "@maple-design/icons-react/icon-question-circle",
+    "symbol": "IconQuestionCircle"
+  },
+  {
+    "name": "MIconQuestionCircleFill",
+    "path": "@maple-design/icons-react/icon-question-circle-fill",
+    "symbol": "IconQuestionCircleFill"
+  },
+  {
+    "name": "MIconQuote",
+    "path": "@maple-design/icons-react/icon-quote",
+    "symbol": "IconQuote"
+  },
+  {
+    "name": "MIconRadioBlank",
+    "path": "@maple-design/icons-react/icon-radio-blank",
+    "symbol": "IconRadioBlank"
+  },
+  {
+    "name": "MIconRadioMarked",
+    "path": "@maple-design/icons-react/icon-radio-marked",
+    "symbol": "IconRadioMarked"
+  },
+  {
+    "name": "MIconRecord",
+    "path": "@maple-design/icons-react/icon-record",
+    "symbol": "IconRecord"
+  },
+  {
+    "name": "MIconRecordStop",
+    "path": "@maple-design/icons-react/icon-record-stop",
+    "symbol": "IconRecordStop"
+  },
+  {
+    "name": "MIconRedo",
+    "path": "@maple-design/icons-react/icon-redo",
+    "symbol": "IconRedo"
+  },
+  {
+    "name": "MIconRefresh",
+    "path": "@maple-design/icons-react/icon-refresh",
+    "symbol": "IconRefresh"
+  },
+  {
+    "name": "MIconRelation",
+    "path": "@maple-design/icons-react/icon-relation",
+    "symbol": "IconRelation"
+  },
+  {
+    "name": "MIconReply",
+    "path": "@maple-design/icons-react/icon-reply",
+    "symbol": "IconReply"
+  },
+  {
+    "name": "MIconRight",
+    "path": "@maple-design/icons-react/icon-right",
+    "symbol": "IconRight"
+  },
+  {
+    "name": "MIconRightCircle",
+    "path": "@maple-design/icons-react/icon-right-circle",
+    "symbol": "IconRightCircle"
+  },
+  {
+    "name": "MIconRobot",
+    "path": "@maple-design/icons-react/icon-robot",
+    "symbol": "IconRobot"
+  },
+  {
+    "name": "MIconRobotAdd",
+    "path": "@maple-design/icons-react/icon-robot-add",
+    "symbol": "IconRobotAdd"
+  },
+  {
+    "name": "MIconRotateLeft",
+    "path": "@maple-design/icons-react/icon-rotate-left",
+    "symbol": "IconRotateLeft"
+  },
+  {
+    "name": "MIconRotateRight",
+    "path": "@maple-design/icons-react/icon-rotate-right",
+    "symbol": "IconRotateRight"
+  },
+  {
+    "name": "MIconSafe",
+    "path": "@maple-design/icons-react/icon-safe",
+    "symbol": "IconSafe"
+  },
+  {
+    "name": "MIconSave",
+    "path": "@maple-design/icons-react/icon-save",
+    "symbol": "IconSave"
+  },
+  {
+    "name": "MIconScan",
+    "path": "@maple-design/icons-react/icon-scan",
+    "symbol": "IconScan"
+  },
+  {
+    "name": "MIconSchedule",
+    "path": "@maple-design/icons-react/icon-schedule",
+    "symbol": "IconSchedule"
+  },
+  {
+    "name": "MIconScissor",
+    "path": "@maple-design/icons-react/icon-scissor",
+    "symbol": "IconScissor"
+  },
+  {
+    "name": "MIconSearch",
+    "path": "@maple-design/icons-react/icon-search",
+    "symbol": "IconSearch"
+  },
+  {
+    "name": "MIconSelectAll",
+    "path": "@maple-design/icons-react/icon-select-all",
+    "symbol": "IconSelectAll"
+  },
+  {
+    "name": "MIconSend",
+    "path": "@maple-design/icons-react/icon-send",
+    "symbol": "IconSend"
+  },
+  {
+    "name": "MIconSettings",
+    "path": "@maple-design/icons-react/icon-settings",
+    "symbol": "IconSettings"
+  },
+  {
+    "name": "MIconSettingsFill",
+    "path": "@maple-design/icons-react/icon-settings-fill",
+    "symbol": "IconSettingsFill"
+  },
+  {
+    "name": "MIconShake",
+    "path": "@maple-design/icons-react/icon-shake",
+    "symbol": "IconShake"
+  },
+  {
+    "name": "MIconShare",
+    "path": "@maple-design/icons-react/icon-share",
+    "symbol": "IconShare"
+  },
+  {
+    "name": "MIconShareAlt",
+    "path": "@maple-design/icons-react/icon-share-alt",
+    "symbol": "IconShareAlt"
+  },
+  {
+    "name": "MIconShareExternal",
+    "path": "@maple-design/icons-react/icon-share-external",
+    "symbol": "IconShareExternal"
+  },
+  {
+    "name": "MIconShareFill",
+    "path": "@maple-design/icons-react/icon-share-fill",
+    "symbol": "IconShareFill"
+  },
+  {
+    "name": "MIconShareInternal",
+    "path": "@maple-design/icons-react/icon-share-internal",
+    "symbol": "IconShareInternal"
+  },
+  {
+    "name": "MIconShopping",
+    "path": "@maple-design/icons-react/icon-shopping",
+    "symbol": "IconShopping"
+  },
+  {
+    "name": "MIconShoppingFill",
+    "path": "@maple-design/icons-react/icon-shopping-fill",
+    "symbol": "IconShoppingFill"
+  },
+  {
+    "name": "MIconShrink",
+    "path": "@maple-design/icons-react/icon-shrink",
+    "symbol": "IconShrink"
+  },
+  {
+    "name": "MIconSkin",
+    "path": "@maple-design/icons-react/icon-skin",
+    "symbol": "IconSkin"
+  },
+  {
+    "name": "MIconSkipNext",
+    "path": "@maple-design/icons-react/icon-skip-next",
+    "symbol": "IconSkipNext"
+  },
+  {
+    "name": "MIconSkipNextFill",
+    "path": "@maple-design/icons-react/icon-skip-next-fill",
+    "symbol": "IconSkipNextFill"
+  },
+  {
+    "name": "MIconSkipPrevious",
+    "path": "@maple-design/icons-react/icon-skip-previous",
+    "symbol": "IconSkipPrevious"
+  },
+  {
+    "name": "MIconSkipPreviousFill",
+    "path": "@maple-design/icons-react/icon-skip-previous-fill",
+    "symbol": "IconSkipPreviousFill"
+  },
+  {
+    "name": "MIconSort",
+    "path": "@maple-design/icons-react/icon-sort",
+    "symbol": "IconSort"
+  },
+  {
+    "name": "MIconSortAscending",
+    "path": "@maple-design/icons-react/icon-sort-ascending",
+    "symbol": "IconSortAscending"
+  },
+  {
+    "name": "MIconSortDescending",
+    "path": "@maple-design/icons-react/icon-sort-descending",
+    "symbol": "IconSortDescending"
+  },
+  {
+    "name": "MIconSound",
+    "path": "@maple-design/icons-react/icon-sound",
+    "symbol": "IconSound"
+  },
+  {
+    "name": "MIconSoundFill",
+    "path": "@maple-design/icons-react/icon-sound-fill",
+    "symbol": "IconSoundFill"
+  },
+  {
+    "name": "MIconStamp",
+    "path": "@maple-design/icons-react/icon-stamp",
+    "symbol": "IconStamp"
+  },
+  {
+    "name": "MIconStar",
+    "path": "@maple-design/icons-react/icon-star",
+    "symbol": "IconStar"
+  },
+  {
+    "name": "MIconStarFill",
+    "path": "@maple-design/icons-react/icon-star-fill",
+    "symbol": "IconStarFill"
+  },
+  {
+    "name": "MIconStarHalfFull",
+    "path": "@maple-design/icons-react/icon-star-half-full",
+    "symbol": "IconStarHalfFull"
+  },
+  {
+    "name": "MIconStop",
+    "path": "@maple-design/icons-react/icon-stop",
+    "symbol": "IconStop"
+  },
+  {
+    "name": "MIconStorage",
+    "path": "@maple-design/icons-react/icon-storage",
+    "symbol": "IconStorage"
+  },
+  {
+    "name": "MIconStrikethrough",
+    "path": "@maple-design/icons-react/icon-strikethrough",
+    "symbol": "IconStrikethrough"
+  },
+  {
+    "name": "MIconSubscribe",
+    "path": "@maple-design/icons-react/icon-subscribe",
+    "symbol": "IconSubscribe"
+  },
+  {
+    "name": "MIconSubscribeAdd",
+    "path": "@maple-design/icons-react/icon-subscribe-add",
+    "symbol": "IconSubscribeAdd"
+  },
+  {
+    "name": "MIconSubscribed",
+    "path": "@maple-design/icons-react/icon-subscribed",
+    "symbol": "IconSubscribed"
+  },
+  {
+    "name": "MIconSuccessSubmitted",
+    "path": "@maple-design/icons-react/icon-success-submitted",
+    "symbol": "IconSuccessSubmitted"
+  },
+  {
+    "name": "MIconSun",
+    "path": "@maple-design/icons-react/icon-sun",
+    "symbol": "IconSun"
+  },
+  {
+    "name": "MIconSunFill",
+    "path": "@maple-design/icons-react/icon-sun-fill",
+    "symbol": "IconSunFill"
+  },
+  {
+    "name": "MIconSwap",
+    "path": "@maple-design/icons-react/icon-swap",
+    "symbol": "IconSwap"
+  },
+  {
+    "name": "MIconSync",
+    "path": "@maple-design/icons-react/icon-sync",
+    "symbol": "IconSync"
+  },
+  {
+    "name": "MIconTag",
+    "path": "@maple-design/icons-react/icon-tag",
+    "symbol": "IconTag"
+  },
+  {
+    "name": "MIconTagFill",
+    "path": "@maple-design/icons-react/icon-tag-fill",
+    "symbol": "IconTagFill"
+  },
+  {
+    "name": "MIconTags",
+    "path": "@maple-design/icons-react/icon-tags",
+    "symbol": "IconTags"
+  },
+  {
+    "name": "MIconThumbDown",
+    "path": "@maple-design/icons-react/icon-thumb-down",
+    "symbol": "IconThumbDown"
+  },
+  {
+    "name": "MIconThumbDownFill",
+    "path": "@maple-design/icons-react/icon-thumb-down-fill",
+    "symbol": "IconThumbDownFill"
+  },
+  {
+    "name": "MIconThumbUp",
+    "path": "@maple-design/icons-react/icon-thumb-up",
+    "symbol": "IconThumbUp"
+  },
+  {
+    "name": "MIconThumbUpFill",
+    "path": "@maple-design/icons-react/icon-thumb-up-fill",
+    "symbol": "IconThumbUpFill"
+  },
+  {
+    "name": "MIconThunderbolt",
+    "path": "@maple-design/icons-react/icon-thunderbolt",
+    "symbol": "IconThunderbolt"
+  },
+  {
+    "name": "MIconTiktokColor",
+    "path": "@maple-design/icons-react/icon-tiktok-color",
+    "symbol": "IconTiktokColor"
+  },
+  {
+    "name": "MIconToBottom",
+    "path": "@maple-design/icons-react/icon-to-bottom",
+    "symbol": "IconToBottom"
+  },
+  {
+    "name": "MIconToLeft",
+    "path": "@maple-design/icons-react/icon-to-left",
+    "symbol": "IconToLeft"
+  },
+  {
+    "name": "MIconToRight",
+    "path": "@maple-design/icons-react/icon-to-right",
+    "symbol": "IconToRight"
+  },
+  {
+    "name": "MIconToTop",
+    "path": "@maple-design/icons-react/icon-to-top",
+    "symbol": "IconToTop"
+  },
+  {
+    "name": "MIconTool",
+    "path": "@maple-design/icons-react/icon-tool",
+    "symbol": "IconTool"
+  },
+  {
+    "name": "MIconTranslate",
+    "path": "@maple-design/icons-react/icon-translate",
+    "symbol": "IconTranslate"
+  },
+  {
+    "name": "MIconTrashCan",
+    "path": "@maple-design/icons-react/icon-trash-can",
+    "symbol": "IconTrashCan"
+  },
+  {
+    "name": "MIconTrashCanFill",
+    "path": "@maple-design/icons-react/icon-trash-can-fill",
+    "symbol": "IconTrashCanFill"
+  },
+  {
+    "name": "MIconTrophy",
+    "path": "@maple-design/icons-react/icon-trophy",
+    "symbol": "IconTrophy"
+  },
+  {
+    "name": "MIconTwitter",
+    "path": "@maple-design/icons-react/icon-twitter",
+    "symbol": "IconTwitter"
+  },
+  {
+    "name": "MIconTwitterCircleFill",
+    "path": "@maple-design/icons-react/icon-twitter-circle-fill",
+    "symbol": "IconTwitterCircleFill"
+  },
+  {
+    "name": "MIconUnderline",
+    "path": "@maple-design/icons-react/icon-underline",
+    "symbol": "IconUnderline"
+  },
+  {
+    "name": "MIconUndo",
+    "path": "@maple-design/icons-react/icon-undo",
+    "symbol": "IconUndo"
+  },
+  {
+    "name": "MIconUnlock",
+    "path": "@maple-design/icons-react/icon-unlock",
+    "symbol": "IconUnlock"
+  },
+  {
+    "name": "MIconUnorderedList",
+    "path": "@maple-design/icons-react/icon-unordered-list",
+    "symbol": "IconUnorderedList"
+  },
+  {
+    "name": "MIconUp",
+    "path": "@maple-design/icons-react/icon-up",
+    "symbol": "IconUp"
+  },
+  {
+    "name": "MIconUpCircle",
+    "path": "@maple-design/icons-react/icon-up-circle",
+    "symbol": "IconUpCircle"
+  },
+  {
+    "name": "MIconUpload",
+    "path": "@maple-design/icons-react/icon-upload",
+    "symbol": "IconUpload"
+  },
+  {
+    "name": "MIconUploadFill",
+    "path": "@maple-design/icons-react/icon-upload-fill",
+    "symbol": "IconUploadFill"
+  },
+  {
+    "name": "MIconUser",
+    "path": "@maple-design/icons-react/icon-user",
+    "symbol": "IconUser"
+  },
+  {
+    "name": "MIconUserAdd",
+    "path": "@maple-design/icons-react/icon-user-add",
+    "symbol": "IconUserAdd"
+  },
+  {
+    "name": "MIconUserCircle",
+    "path": "@maple-design/icons-react/icon-user-circle",
+    "symbol": "IconUserCircle"
+  },
+  {
+    "name": "MIconUserCircleFill",
+    "path": "@maple-design/icons-react/icon-user-circle-fill",
+    "symbol": "IconUserCircleFill"
+  },
+  {
+    "name": "MIconUserGroup",
+    "path": "@maple-design/icons-react/icon-user-group",
+    "symbol": "IconUserGroup"
+  },
+  {
+    "name": "MIconVideoCamera",
+    "path": "@maple-design/icons-react/icon-video-camera",
+    "symbol": "IconVideoCamera"
+  },
+  {
+    "name": "MIconVoice",
+    "path": "@maple-design/icons-react/icon-voice",
+    "symbol": "IconVoice"
+  },
+  {
+    "name": "MIconWarning",
+    "path": "@maple-design/icons-react/icon-warning",
+    "symbol": "IconWarning"
+  },
+  {
+    "name": "MIconWeatherCloudy",
+    "path": "@maple-design/icons-react/icon-weather-cloudy",
+    "symbol": "IconWeatherCloudy"
+  },
+  {
+    "name": "MIconWeatherLightning",
+    "path": "@maple-design/icons-react/icon-weather-lightning",
+    "symbol": "IconWeatherLightning"
+  },
+  {
+    "name": "MIconWeatherNight",
+    "path": "@maple-design/icons-react/icon-weather-night",
+    "symbol": "IconWeatherNight"
+  },
+  {
+    "name": "MIconWeatherPouring",
+    "path": "@maple-design/icons-react/icon-weather-pouring",
+    "symbol": "IconWeatherPouring"
+  },
+  {
+    "name": "MIconWeatherRainy",
+    "path": "@maple-design/icons-react/icon-weather-rainy",
+    "symbol": "IconWeatherRainy"
+  },
+  {
+    "name": "MIconWeatherSnowy",
+    "path": "@maple-design/icons-react/icon-weather-snowy",
+    "symbol": "IconWeatherSnowy"
+  },
+  {
+    "name": "MIconWechat",
+    "path": "@maple-design/icons-react/icon-wechat",
+    "symbol": "IconWechat"
+  },
+  {
+    "name": "MIconWechatPay",
+    "path": "@maple-design/icons-react/icon-wechat-pay",
+    "symbol": "IconWechatPay"
+  },
+  {
+    "name": "MIconWeibo",
+    "path": "@maple-design/icons-react/icon-weibo",
+    "symbol": "IconWeibo"
+  },
+  {
+    "name": "MIconWeiboCircleFill",
+    "path": "@maple-design/icons-react/icon-weibo-circle-fill",
+    "symbol": "IconWeiboCircleFill"
+  },
+  {
+    "name": "MIconWhiteBalanceSunny",
+    "path": "@maple-design/icons-react/icon-white-balance-sunny",
+    "symbol": "IconWhiteBalanceSunny"
+  },
+  {
+    "name": "MIconWifi",
+    "path": "@maple-design/icons-react/icon-wifi",
+    "symbol": "IconWifi"
+  },
+  {
+    "name": "MIconWoman",
+    "path": "@maple-design/icons-react/icon-woman",
+    "symbol": "IconWoman"
+  },
+  {
+    "name": "MIconXiguaColor",
+    "path": "@maple-design/icons-react/icon-xigua-color",
+    "symbol": "IconXiguaColor"
+  },
+  {
+    "name": "MIconXml",
+    "path": "@maple-design/icons-react/icon-xml",
+    "symbol": "IconXml"
+  },
+  {
+    "name": "MIconZoomIn",
+    "path": "@maple-design/icons-react/icon-zoom-in",
+    "symbol": "IconZoomIn"
+  },
+  {
+    "name": "MIconZoomInFill",
+    "path": "@maple-design/icons-react/icon-zoom-in-fill",
+    "symbol": "IconZoomInFill"
+  },
+  {
+    "name": "MIconZoomOut",
+    "path": "@maple-design/icons-react/icon-zoom-out",
+    "symbol": "IconZoomOut"
+  },
+  {
+    "name": "MIconZoomOutFill",
+    "path": "@maple-design/icons-react/icon-zoom-out-fill",
+    "symbol": "IconZoomOutFill"
+  },
+  {
+    "name": "MpActionSheet",
+    "path": "@maple-design/ui-react/action-sheet",
+    "symbol": "_ActionSheetComponent"
+  },
+  {
+    "name": "MpAffix",
+    "path": "@maple-design/ui-react/affix",
+    "symbol": "_AffixComponent"
+  },
+  {
+    "name": "MpAlert",
+    "path": "@maple-design/ui-react/alert",
+    "symbol": "_AlertComponent"
+  },
+  {
+    "name": "MpAutoComplete",
+    "path": "@maple-design/ui-react/auto-complete",
+    "symbol": "_AutoCompleteComponent"
+  },
+  {
+    "name": "MpAvatar",
+    "path": "@maple-design/ui-react/avatar",
+    "symbol": "_AvatarComponent"
+  },
+  {
+    "name": "MpAvatarGroup",
+    "path": "@maple-design/ui-react/avatar",
+    "symbol": "_AvatarGroupComponent"
+  },
+  {
+    "name": "MpBackTop",
+    "path": "@maple-design/ui-react/back-top",
+    "symbol": "_BackTopComponent"
+  },
+  {
+    "name": "MpBadge",
+    "path": "@maple-design/ui-react/badge",
+    "symbol": "_BadgeComponent"
+  },
+  {
+    "name": "MpBreadcrumb",
+    "path": "@maple-design/ui-react/breadcrumb",
+    "symbol": "_BreadcrumbComponent"
+  },
+  {
+    "name": "MpBreadcrumbItem",
+    "path": "@maple-design/ui-react/breadcrumb",
+    "symbol": "_BreadcrumbItemComponent"
+  },
+  {
+    "name": "MpButton",
+    "path": "@maple-design/ui-react/button",
+    "symbol": "_ButtonComponent"
+  },
+  {
+    "name": "MpButtonGroup",
+    "path": "@maple-design/ui-react/button",
+    "symbol": "_ButtonGroupComponent"
+  },
+  {
+    "name": "MpCard",
+    "path": "@maple-design/ui-react/card",
+    "symbol": "_CardComponent"
+  },
+  {
+    "name": "MpCarousel",
+    "path": "@maple-design/ui-react/carousel",
+    "symbol": "_CarouselComponent"
+  },
+  {
+    "name": "MpCarouselItem",
+    "path": "@maple-design/ui-react/carousel",
+    "symbol": "_CarouselItemComponent"
+  },
+  {
+    "name": "MpCascader",
+    "path": "@maple-design/ui-react/cascader",
+    "symbol": "_CascaderComponent"
+  },
+  {
+    "name": "MpCascaderPanel",
+    "path": "@maple-design/ui-react/cascader",
+    "symbol": "_CascaderPanelComponent"
+  },
+  {
+    "name": "MpCell",
+    "path": "@maple-design/ui-react/cell",
+    "symbol": "_CellComponent"
+  },
+  {
+    "name": "MpCheckbox",
+    "path": "@maple-design/ui-react/checkbox",
+    "symbol": "_CheckboxComponent"
+  },
+  {
+    "name": "MpCheckboxGroup",
+    "path": "@maple-design/ui-react/checkbox",
+    "symbol": "_CheckboxGroupComponent"
+  },
+  {
+    "name": "MpCode",
+    "path": "@maple-design/ui-react/code",
+    "symbol": "_CodeComponent"
+  },
+  {
+    "name": "MpCol",
+    "path": "@maple-design/ui-react/col",
+    "symbol": "_ColComponent"
+  },
+  {
+    "name": "MpCollapse",
+    "path": "@maple-design/ui-react/collapse",
+    "symbol": "_CollapseComponent"
+  },
+  {
+    "name": "MpCollapseItem",
+    "path": "@maple-design/ui-react/collapse",
+    "symbol": "_CollapseItemComponent"
+  },
+  {
+    "name": "MpCountTo",
+    "path": "@maple-design/ui-react/count-to",
+    "symbol": "_CountToComponent"
+  },
+  {
+    "name": "MpCountdown",
+    "path": "@maple-design/ui-react/countdown",
+    "symbol": "_CountdownComponent"
+  },
+  {
+    "name": "MpDate",
+    "path": "@maple-design/ui-react/date",
+    "symbol": "_DateComponent"
+  },
+  {
+    "name": "MpDatePicker",
+    "path": "@maple-design/ui-react/date",
+    "symbol": "_DatePickerComponent"
+  },
+  {
+    "name": "MpDateRange",
+    "path": "@maple-design/ui-react/date-range",
+    "symbol": "_DateRangeComponent"
+  },
+  {
+    "name": "MpDateRangePicker",
+    "path": "@maple-design/ui-react/date-range",
+    "symbol": "_DateRangePickerComponent"
+  },
+  {
+    "name": "MpDialog",
+    "path": "@maple-design/ui-react/dialog",
+    "symbol": "_DialogComponent"
+  },
+  {
+    "name": "MpDivider",
+    "path": "@maple-design/ui-react/divider",
+    "symbol": "_DividerComponent"
+  },
+  {
+    "name": "MpDrag",
+    "path": "@maple-design/ui-react/drag",
+    "symbol": "_DragComponent"
+  },
+  {
+    "name": "MpEllipsis",
+    "path": "@maple-design/ui-react/ellipsis",
+    "symbol": "_EllipsisComponent"
+  },
+  {
+    "name": "MpEmpty",
+    "path": "@maple-design/ui-react/empty",
+    "symbol": "_EmptyComponent"
+  },
+  {
+    "name": "MpFab",
+    "path": "@maple-design/ui-react/fab",
+    "symbol": "_FabComponent"
+  },
+  {
+    "name": "MpFieldDecorator",
+    "path": "@maple-design/ui-react/field-decorator",
+    "symbol": "_FieldDecoratorComponent"
+  },
+  {
+    "name": "MpFloatingPanel",
+    "path": "@maple-design/ui-react/floating-panel",
+    "symbol": "_FloatingPanelComponent"
+  },
+  {
+    "name": "MpForm",
+    "path": "@maple-design/ui-react/form",
+    "symbol": "_FormComponent"
+  },
+  {
+    "name": "MpFormDetails",
+    "path": "@maple-design/ui-react/form-details",
+    "symbol": "_FormDetailsComponent"
+  },
+  {
+    "name": "MpFormItem",
+    "path": "@maple-design/ui-react/form",
+    "symbol": "_FormItemComponent"
+  },
+  {
+    "name": "MpGrid",
+    "path": "@maple-design/ui-react/grid",
+    "symbol": "_GridComponent"
+  },
+  {
+    "name": "MpGridItem",
+    "path": "@maple-design/ui-react/grid",
+    "symbol": "_GridItemComponent"
+  },
+  {
+    "name": "MpHighlighterProvider",
+    "path": "@maple-design/ui-react/highlighter-provider",
+    "symbol": "_HighlighterProviderComponent"
+  },
+  {
+    "name": "MpHover",
+    "path": "@maple-design/ui-react/hover",
+    "symbol": "_HoverComponent"
+  },
+  {
+    "name": "MpHoverOverlay",
+    "path": "@maple-design/ui-react/hover",
+    "symbol": "_HoverOverlayComponent"
+  },
+  {
+    "name": "MpIcon",
+    "path": "@maple-design/ui-react/icon",
+    "symbol": "_IconComponent"
+  },
+  {
+    "name": "MpImage",
+    "path": "@maple-design/ui-react/image",
+    "symbol": "_ImageComponent"
+  },
+  {
+    "name": "MpImagePreview",
+    "path": "@maple-design/ui-react/image",
+    "symbol": "_ImagePreviewComponent"
+  },
+  {
+    "name": "MpImagePreviewAction",
+    "path": "@maple-design/ui-react/image",
+    "symbol": "_ImagePreviewActionComponent"
+  },
+  {
+    "name": "MpImagePreviewGroup",
+    "path": "@maple-design/ui-react/image",
+    "symbol": "_ImagePreviewGroupComponent"
+  },
+  {
+    "name": "MpIndexAnchor",
+    "path": "@maple-design/ui-react/index-bar",
+    "symbol": "_IndexAnchorComponent"
+  },
+  {
+    "name": "MpIndexBar",
+    "path": "@maple-design/ui-react/index-bar",
+    "symbol": "_IndexBarComponent"
+  },
+  {
+    "name": "MpInfiniteScroll",
+    "path": "@maple-design/ui-react/infinite-scroll",
+    "symbol": "_InfiniteScrollComponent"
+  },
+  {
+    "name": "MpInput",
+    "path": "@maple-design/ui-react/input",
+    "symbol": "_InputComponent"
+  },
+  {
+    "name": "MpInputGroup",
+    "path": "@maple-design/ui-react/input",
+    "symbol": "_InputGroupComponent"
+  },
+  {
+    "name": "MpInputGroupLabel",
+    "path": "@maple-design/ui-react/input",
+    "symbol": "_InputGroupLabelComponent"
+  },
+  {
+    "name": "MpInputNumber",
+    "path": "@maple-design/ui-react/input-number",
+    "symbol": "_InputNumberComponent"
+  },
+  {
+    "name": "MpInputPassword",
+    "path": "@maple-design/ui-react/input",
+    "symbol": "_InputPasswordComponent"
+  },
+  {
+    "name": "MpInputTag",
+    "path": "@maple-design/ui-react/input-tag",
+    "symbol": "_InputTagComponent"
+  },
+  {
+    "name": "MpLazy",
+    "path": "@maple-design/ui-react/lazy",
+    "symbol": "_LazyComponent"
+  },
+  {
+    "name": "MpLink",
+    "path": "@maple-design/ui-react/link",
+    "symbol": "_LinkComponent"
+  },
+  {
+    "name": "MpList",
+    "path": "@maple-design/ui-react/list",
+    "symbol": "_ListComponent"
+  },
+  {
+    "name": "MpListItem",
+    "path": "@maple-design/ui-react/list",
+    "symbol": "_ListItemComponent"
+  },
+  {
+    "name": "MpLoading",
+    "path": "@maple-design/ui-react/loading",
+    "symbol": "_LoadingComponent"
+  },
+  {
+    "name": "MpLocaleProvider",
+    "path": "@maple-design/ui-react/locale-provider",
+    "symbol": "_LocaleProviderComponent"
+  },
+  {
+    "name": "MpMention",
+    "path": "@maple-design/ui-react/mention",
+    "symbol": "_MentionComponent"
+  },
+  {
+    "name": "MpMenu",
+    "path": "@maple-design/ui-react/menu",
+    "symbol": "_MenuComponent"
+  },
+  {
+    "name": "MpMenuOption",
+    "path": "@maple-design/ui-react/menu",
+    "symbol": "_MenuOptionComponent"
+  },
+  {
+    "name": "MpMessage",
+    "path": "@maple-design/ui-react/message",
+    "symbol": "_MessageComponent"
+  },
+  {
+    "name": "MpNavMenu",
+    "path": "@maple-design/ui-react/nav-menu",
+    "symbol": "_NavMenuComponent"
+  },
+  {
+    "name": "MpNavMenuItem",
+    "path": "@maple-design/ui-react/nav-menu",
+    "symbol": "_NavMenuItemComponent"
+  },
+  {
+    "name": "MpNoticeBar",
+    "path": "@maple-design/ui-react/notice-bar",
+    "symbol": "_NoticeBarComponent"
+  },
+  {
+    "name": "MpNumberKeyboard",
+    "path": "@maple-design/ui-react/number-keyboard",
+    "symbol": "_NumberKeyboardComponent"
+  },
+  {
+    "name": "MpOptgroup",
+    "path": "@maple-design/ui-react/select",
+    "symbol": "_OptgroupComponent"
+  },
+  {
+    "name": "MpOption",
+    "path": "@maple-design/ui-react/select",
+    "symbol": "_OptionComponent"
+  },
+  {
+    "name": "MpOverlay",
+    "path": "@maple-design/ui-react/overlay",
+    "symbol": "_OverlayComponent"
+  },
+  {
+    "name": "MpPageHeader",
+    "path": "@maple-design/ui-react/page-header",
+    "symbol": "_PageHeaderComponent"
+  },
+  {
+    "name": "MpPagination",
+    "path": "@maple-design/ui-react/pagination",
+    "symbol": "_PaginationComponent"
+  },
+  {
+    "name": "MpPaper",
+    "path": "@maple-design/ui-react/paper",
+    "symbol": "_PaperComponent"
+  },
+  {
+    "name": "MpPeopleSelect",
+    "path": "@maple-design/ui-react/people-select",
+    "symbol": "_PeopleSelectComponent"
+  },
+  {
+    "name": "MpPicker",
+    "path": "@maple-design/ui-react/picker",
+    "symbol": "_PickerComponent"
+  },
+  {
+    "name": "MpPopover",
+    "path": "@maple-design/ui-react/popover",
+    "symbol": "_PopoverComponent"
+  },
+  {
+    "name": "MpPopup",
+    "path": "@maple-design/ui-react/popup",
+    "symbol": "_PopupComponent"
+  },
+  {
+    "name": "MpProgress",
+    "path": "@maple-design/ui-react/progress",
+    "symbol": "_ProgressComponent"
+  },
+  {
+    "name": "MpProgressGroup",
+    "path": "@maple-design/ui-react/progress-group",
+    "symbol": "_ProgressGroupComponent"
+  },
+  {
+    "name": "MpPullRefresh",
+    "path": "@maple-design/ui-react/pull-refresh",
+    "symbol": "_PullRefreshComponent"
+  },
+  {
+    "name": "MpRadio",
+    "path": "@maple-design/ui-react/radio",
+    "symbol": "_RadioComponent"
+  },
+  {
+    "name": "MpRadioGroup",
+    "path": "@maple-design/ui-react/radio",
+    "symbol": "_RadioGroupComponent"
+  },
+  {
+    "name": "MpRate",
+    "path": "@maple-design/ui-react/rate",
+    "symbol": "_RateComponent"
+  },
+  {
+    "name": "MpResult",
+    "path": "@maple-design/ui-react/result",
+    "symbol": "_ResultComponent"
+  },
+  {
+    "name": "MpRipple",
+    "path": "@maple-design/ui-react/ripple",
+    "symbol": "_RippleComponent"
+  },
+  {
+    "name": "MpRow",
+    "path": "@maple-design/ui-react/row",
+    "symbol": "_RowComponent"
+  },
+  {
+    "name": "MpSafeArea",
+    "path": "@maple-design/ui-react/safe-area",
+    "symbol": "_SafeAreaComponent"
+  },
+  {
+    "name": "MpSearch",
+    "path": "@maple-design/ui-react/search",
+    "symbol": "_SearchComponent"
+  },
+  {
+    "name": "MpSection",
+    "path": "@maple-design/ui-react/section",
+    "symbol": "_SectionComponent"
+  },
+  {
+    "name": "MpSelect",
+    "path": "@maple-design/ui-react/select",
+    "symbol": "_SelectComponent"
+  },
+  {
+    "name": "MpSignature",
+    "path": "@maple-design/ui-react/signature",
+    "symbol": "_SignatureComponent"
+  },
+  {
+    "name": "MpSkeleton",
+    "path": "@maple-design/ui-react/skeleton",
+    "symbol": "_SkeletonComponent"
+  },
+  {
+    "name": "MpSkeletonLine",
+    "path": "@maple-design/ui-react/skeleton",
+    "symbol": "_SkeletonLineComponent"
+  },
+  {
+    "name": "MpSkeletonShape",
+    "path": "@maple-design/ui-react/skeleton",
+    "symbol": "_SkeletonShapeComponent"
+  },
+  {
+    "name": "MpSlider",
+    "path": "@maple-design/ui-react/slider",
+    "symbol": "_SliderComponent"
+  },
+  {
+    "name": "MpSpace",
+    "path": "@maple-design/ui-react/space",
+    "symbol": "_SpaceComponent"
+  },
+  {
+    "name": "MpSplitButton",
+    "path": "@maple-design/ui-react/split-button",
+    "symbol": "_SplitButtonComponent"
+  },
+  {
+    "name": "MpStatistic",
+    "path": "@maple-design/ui-react/statistic",
+    "symbol": "_StatisticComponent"
+  },
+  {
+    "name": "MpStep",
+    "path": "@maple-design/ui-react/steps",
+    "symbol": "_StepComponent"
+  },
+  {
+    "name": "MpSteps",
+    "path": "@maple-design/ui-react/steps",
+    "symbol": "_StepsComponent"
+  },
+  {
+    "name": "MpSwipeCell",
+    "path": "@maple-design/ui-react/swipe-cell",
+    "symbol": "_SwipeCellComponent"
+  },
+  {
+    "name": "MpSwitch",
+    "path": "@maple-design/ui-react/switch",
+    "symbol": "_SwitchComponent"
+  },
+  {
+    "name": "MpTabBar",
+    "path": "@maple-design/ui-react/tab-bar",
+    "symbol": "_TabBarComponent"
+  },
+  {
+    "name": "MpTabBarItem",
+    "path": "@maple-design/ui-react/tab-bar",
+    "symbol": "_TabBarItemComponent"
+  },
+  {
+    "name": "MpTabItem",
+    "path": "@maple-design/ui-react/tabs",
+    "symbol": "_TabItemComponent"
+  },
+  {
+    "name": "MpTabNav",
+    "path": "@maple-design/ui-react/tabs",
+    "symbol": "_TabNavComponent"
+  },
+  {
+    "name": "MpTabPane",
+    "path": "@maple-design/ui-react/tabs",
+    "symbol": "_TabPaneComponent"
+  },
+  {
+    "name": "MpTable",
+    "path": "@maple-design/ui-react/table",
+    "symbol": "_TableComponent"
+  },
+  {
+    "name": "MpTableColumn",
+    "path": "@maple-design/ui-react/table",
+    "symbol": "_TableColumnComponent"
+  },
+  {
+    "name": "MpTabs",
+    "path": "@maple-design/ui-react/tabs",
+    "symbol": "_TabsComponent"
+  },
+  {
+    "name": "MpTabsItems",
+    "path": "@maple-design/ui-react/tabs",
+    "symbol": "_TabsItemsComponent"
+  },
+  {
+    "name": "MpTabsNavs",
+    "path": "@maple-design/ui-react/tabs",
+    "symbol": "_TabsNavsComponent"
+  },
+  {
+    "name": "MpTag",
+    "path": "@maple-design/ui-react/tag",
+    "symbol": "_TagComponent"
+  },
+  {
+    "name": "MpTbody",
+    "path": "@maple-design/ui-react/table",
+    "symbol": "_TbodyComponent"
+  },
+  {
+    "name": "MpTd",
+    "path": "@maple-design/ui-react/table",
+    "symbol": "_TdComponent"
+  },
+  {
+    "name": "MpTextarea",
+    "path": "@maple-design/ui-react/textarea",
+    "symbol": "_TextareaComponent"
+  },
+  {
+    "name": "MpTh",
+    "path": "@maple-design/ui-react/table",
+    "symbol": "_ThComponent"
+  },
+  {
+    "name": "MpThead",
+    "path": "@maple-design/ui-react/table",
+    "symbol": "_TheadComponent"
+  },
+  {
+    "name": "MpThemeProvider",
+    "path": "@maple-design/ui-react/theme-provider",
+    "symbol": "_ThemeProviderComponent"
+  },
+  {
+    "name": "MpTime",
+    "path": "@maple-design/ui-react/time",
+    "symbol": "_TimeComponent"
+  },
+  {
+    "name": "MpTimePicker",
+    "path": "@maple-design/ui-react/time",
+    "symbol": "_TimePickerComponent"
+  },
+  {
+    "name": "MpTimeRange",
+    "path": "@maple-design/ui-react/time-range",
+    "symbol": "_TimeRangeComponent"
+  },
+  {
+    "name": "MpTimeRangePicker",
+    "path": "@maple-design/ui-react/time-range",
+    "symbol": "_TimeRangePickerComponent"
+  },
+  {
+    "name": "MpTimeline",
+    "path": "@maple-design/ui-react/timeline",
+    "symbol": "_TimelineComponent"
+  },
+  {
+    "name": "MpTimelineItem",
+    "path": "@maple-design/ui-react/timeline",
+    "symbol": "_TimelineItemComponent"
+  },
+  {
+    "name": "MpTooltip",
+    "path": "@maple-design/ui-react/tooltip",
+    "symbol": "_TooltipComponent"
+  },
+  {
+    "name": "MpTr",
+    "path": "@maple-design/ui-react/table",
+    "symbol": "_TrComponent"
+  },
+  {
+    "name": "MpTrigger",
+    "path": "@maple-design/ui-react/trigger",
+    "symbol": "_TriggerComponent"
+  },
+  {
+    "name": "MpUpload",
+    "path": "@maple-design/ui-react/upload",
+    "symbol": "_UploadComponent"
+  },
+  {
+    "name": "MpVerificationCode",
+    "path": "@maple-design/ui-react/verification-code",
+    "symbol": "_VerificationCodeComponent"
+  },
+  {
+    "name": "MpWatermark",
+    "path": "@maple-design/ui-react/watermark",
+    "symbol": "_WatermarkComponent"
+  }
+]

@@ -1,0 +1,5 @@
+import { createIcon } from "./create-icon";
+
+export const IconNav = createIcon("nav", {"stroke": "currentColor", "viewBox": "0 0 48 48", "fill": "none"}, <>
+  <path d="M6 19h10m0 0h26m-26 0V9m0 10v10m0 0v10m0-10H6m10 0h26M6 9h36v30H6z"/>
+</>);

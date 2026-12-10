@@ -1,0 +1,2492 @@
+{
+  "name": "@maple-design/ui-react",
+  "version": "0.1.0-alpha.0",
+  "description": "Maple Design Mobile components for React",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sparknest-team/maple-design-mobile-react.git",
+    "directory": "packages/ui"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "files": [
+    "es",
+    "reset",
+    "json"
+  ],
+  "main": "./es/index.cjs",
+  "module": "./es/index.js",
+  "types": "./es/index.d.ts",
+  "sideEffects": [
+    "**/*.css",
+    "**/*.less",
+    "**/style.ts",
+    "**/style/index.*"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./es/index.d.ts",
+        "default": "./es/index.js"
+      },
+      "require": {
+        "types": "./es/index.d.cts",
+        "default": "./es/index.cjs"
+      }
+    },
+    "./button": {
+      "import": {
+        "types": "./es/button/index.d.ts",
+        "default": "./es/button/index.js"
+      },
+      "require": {
+        "types": "./es/button/index.d.cts",
+        "default": "./es/button/index.cjs"
+      }
+    },
+    "./button/style": {
+      "import": {
+        "types": "./es/button/style/index.d.ts",
+        "default": "./es/button/style/index.js"
+      },
+      "require": {
+        "types": "./es/button/style/index.d.cts",
+        "default": "./es/button/style/index.cjs"
+      }
+    },
+    "./reset.css": {
+      "types": "./reset/index.d.ts",
+      "default": "./reset/index.css"
+    },
+    "./style": {
+      "types": "./es/style.d.ts",
+      "default": "./es/style.css"
+    },
+    "./style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/style.css"
+    },
+    "./utilities/style": {
+      "import": {
+        "types": "./es/utilities/style/index.d.ts",
+        "default": "./es/utilities/style/index.js"
+      },
+      "require": {
+        "types": "./es/utilities/style/index.d.cts",
+        "default": "./es/utilities/style/index.cjs"
+      }
+    },
+    "./utilities/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/utilities/style.css"
+    },
+    "./button/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/button/style.css"
+    },
+    "./json/area.json": "./json/area.json",
+    "./package.json": "./package.json",
+    "./input": {
+      "import": {
+        "types": "./es/input/index.d.ts",
+        "default": "./es/input/index.js"
+      },
+      "require": {
+        "types": "./es/input/index.d.cts",
+        "default": "./es/input/index.cjs"
+      }
+    },
+    "./input/style": {
+      "import": {
+        "types": "./es/input/style/index.d.ts",
+        "default": "./es/input/style/index.js"
+      },
+      "require": {
+        "types": "./es/input/style/index.d.cts",
+        "default": "./es/input/style/index.cjs"
+      }
+    },
+    "./input/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/input/style.css"
+    },
+    "./badge": {
+      "import": {
+        "types": "./es/badge/index.d.ts",
+        "default": "./es/badge/index.js"
+      },
+      "require": {
+        "types": "./es/badge/index.d.cts",
+        "default": "./es/badge/index.cjs"
+      }
+    },
+    "./badge/style": {
+      "import": {
+        "types": "./es/badge/style/index.d.ts",
+        "default": "./es/badge/style/index.js"
+      },
+      "require": {
+        "types": "./es/badge/style/index.d.cts",
+        "default": "./es/badge/style/index.cjs"
+      }
+    },
+    "./badge/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/badge/style.css"
+    },
+    "./space": {
+      "import": {
+        "types": "./es/space/index.d.ts",
+        "default": "./es/space/index.js"
+      },
+      "require": {
+        "types": "./es/space/index.d.cts",
+        "default": "./es/space/index.cjs"
+      }
+    },
+    "./space/style": {
+      "import": {
+        "types": "./es/space/style/index.d.ts",
+        "default": "./es/space/style/index.js"
+      },
+      "require": {
+        "types": "./es/space/style/index.d.cts",
+        "default": "./es/space/style/index.cjs"
+      }
+    },
+    "./space/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/space/style.css"
+    },
+    "./divider": {
+      "import": {
+        "types": "./es/divider/index.d.ts",
+        "default": "./es/divider/index.js"
+      },
+      "require": {
+        "types": "./es/divider/index.d.cts",
+        "default": "./es/divider/index.cjs"
+      }
+    },
+    "./divider/style": {
+      "import": {
+        "types": "./es/divider/style/index.d.ts",
+        "default": "./es/divider/style/index.js"
+      },
+      "require": {
+        "types": "./es/divider/style/index.d.cts",
+        "default": "./es/divider/style/index.cjs"
+      }
+    },
+    "./divider/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/divider/style.css"
+    },
+    "./skeleton": {
+      "import": {
+        "types": "./es/skeleton/index.d.ts",
+        "default": "./es/skeleton/index.js"
+      },
+      "require": {
+        "types": "./es/skeleton/index.d.cts",
+        "default": "./es/skeleton/index.cjs"
+      }
+    },
+    "./skeleton/style": {
+      "import": {
+        "types": "./es/skeleton/style/index.d.ts",
+        "default": "./es/skeleton/style/index.js"
+      },
+      "require": {
+        "types": "./es/skeleton/style/index.d.cts",
+        "default": "./es/skeleton/style/index.cjs"
+      }
+    },
+    "./skeleton/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/skeleton/style.css"
+    },
+    "./paper": {
+      "import": {
+        "types": "./es/paper/index.d.ts",
+        "default": "./es/paper/index.js"
+      },
+      "require": {
+        "types": "./es/paper/index.d.cts",
+        "default": "./es/paper/index.cjs"
+      }
+    },
+    "./paper/style": {
+      "import": {
+        "types": "./es/paper/style/index.d.ts",
+        "default": "./es/paper/style/index.js"
+      },
+      "require": {
+        "types": "./es/paper/style/index.d.cts",
+        "default": "./es/paper/style/index.cjs"
+      }
+    },
+    "./paper/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/paper/style.css"
+    },
+    "./row": {
+      "import": {
+        "types": "./es/row/index.d.ts",
+        "default": "./es/row/index.js"
+      },
+      "require": {
+        "types": "./es/row/index.d.cts",
+        "default": "./es/row/index.cjs"
+      }
+    },
+    "./row/style": {
+      "import": {
+        "types": "./es/row/style/index.d.ts",
+        "default": "./es/row/style/index.js"
+      },
+      "require": {
+        "types": "./es/row/style/index.d.cts",
+        "default": "./es/row/style/index.cjs"
+      }
+    },
+    "./row/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/row/style.css"
+    },
+    "./col": {
+      "import": {
+        "types": "./es/col/index.d.ts",
+        "default": "./es/col/index.js"
+      },
+      "require": {
+        "types": "./es/col/index.d.cts",
+        "default": "./es/col/index.cjs"
+      }
+    },
+    "./col/style": {
+      "import": {
+        "types": "./es/col/style/index.d.ts",
+        "default": "./es/col/style/index.js"
+      },
+      "require": {
+        "types": "./es/col/style/index.d.cts",
+        "default": "./es/col/style/index.cjs"
+      }
+    },
+    "./col/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/col/style.css"
+    },
+    "./safe-area": {
+      "import": {
+        "types": "./es/safe-area/index.d.ts",
+        "default": "./es/safe-area/index.js"
+      },
+      "require": {
+        "types": "./es/safe-area/index.d.cts",
+        "default": "./es/safe-area/index.cjs"
+      }
+    },
+    "./safe-area/style": {
+      "import": {
+        "types": "./es/safe-area/style/index.d.ts",
+        "default": "./es/safe-area/style/index.js"
+      },
+      "require": {
+        "types": "./es/safe-area/style/index.d.cts",
+        "default": "./es/safe-area/style/index.cjs"
+      }
+    },
+    "./safe-area/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/safe-area/style.css"
+    },
+    "./tag": {
+      "import": {
+        "types": "./es/tag/index.d.ts",
+        "default": "./es/tag/index.js"
+      },
+      "require": {
+        "types": "./es/tag/index.d.cts",
+        "default": "./es/tag/index.cjs"
+      }
+    },
+    "./tag/style": {
+      "import": {
+        "types": "./es/tag/style/index.d.ts",
+        "default": "./es/tag/style/index.js"
+      },
+      "require": {
+        "types": "./es/tag/style/index.d.cts",
+        "default": "./es/tag/style/index.cjs"
+      }
+    },
+    "./tag/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/tag/style.css"
+    },
+    "./alert": {
+      "import": {
+        "types": "./es/alert/index.d.ts",
+        "default": "./es/alert/index.js"
+      },
+      "require": {
+        "types": "./es/alert/index.d.cts",
+        "default": "./es/alert/index.cjs"
+      }
+    },
+    "./alert/style": {
+      "import": {
+        "types": "./es/alert/style/index.d.ts",
+        "default": "./es/alert/style/index.js"
+      },
+      "require": {
+        "types": "./es/alert/style/index.d.cts",
+        "default": "./es/alert/style/index.cjs"
+      }
+    },
+    "./alert/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/alert/style.css"
+    },
+    "./notice-bar": {
+      "import": {
+        "types": "./es/notice-bar/index.d.ts",
+        "default": "./es/notice-bar/index.js"
+      },
+      "require": {
+        "types": "./es/notice-bar/index.d.cts",
+        "default": "./es/notice-bar/index.cjs"
+      }
+    },
+    "./notice-bar/style": {
+      "import": {
+        "types": "./es/notice-bar/style/index.d.ts",
+        "default": "./es/notice-bar/style/index.js"
+      },
+      "require": {
+        "types": "./es/notice-bar/style/index.d.cts",
+        "default": "./es/notice-bar/style/index.cjs"
+      }
+    },
+    "./notice-bar/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/notice-bar/style.css"
+    },
+    "./loading-bar": {
+      "import": {
+        "types": "./es/loading-bar/index.d.ts",
+        "default": "./es/loading-bar/index.js"
+      },
+      "require": {
+        "types": "./es/loading-bar/index.d.cts",
+        "default": "./es/loading-bar/index.cjs"
+      }
+    },
+    "./loading-bar/style": {
+      "import": {
+        "types": "./es/loading-bar/style/index.d.ts",
+        "default": "./es/loading-bar/style/index.js"
+      },
+      "require": {
+        "types": "./es/loading-bar/style/index.d.cts",
+        "default": "./es/loading-bar/style/index.cjs"
+      }
+    },
+    "./loading-bar/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/loading-bar/style.css"
+    },
+    "./pagination": {
+      "import": {
+        "types": "./es/pagination/index.d.ts",
+        "default": "./es/pagination/index.js"
+      },
+      "require": {
+        "types": "./es/pagination/index.d.cts",
+        "default": "./es/pagination/index.cjs"
+      }
+    },
+    "./pagination/style": {
+      "import": {
+        "types": "./es/pagination/style/index.d.ts",
+        "default": "./es/pagination/style/index.js"
+      },
+      "require": {
+        "types": "./es/pagination/style/index.d.cts",
+        "default": "./es/pagination/style/index.cjs"
+      }
+    },
+    "./pagination/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/pagination/style.css"
+    },
+    "./steps": {
+      "import": {
+        "types": "./es/steps/index.d.ts",
+        "default": "./es/steps/index.js"
+      },
+      "require": {
+        "types": "./es/steps/index.d.cts",
+        "default": "./es/steps/index.cjs"
+      }
+    },
+    "./steps/style": {
+      "import": {
+        "types": "./es/steps/style/index.d.ts",
+        "default": "./es/steps/style/index.js"
+      },
+      "require": {
+        "types": "./es/steps/style/index.d.cts",
+        "default": "./es/steps/style/index.cjs"
+      }
+    },
+    "./steps/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/steps/style.css"
+    },
+    "./watermark": {
+      "import": {
+        "types": "./es/watermark/index.d.ts",
+        "default": "./es/watermark/index.js"
+      },
+      "require": {
+        "types": "./es/watermark/index.d.cts",
+        "default": "./es/watermark/index.cjs"
+      }
+    },
+    "./watermark/style": {
+      "import": {
+        "types": "./es/watermark/style/index.d.ts",
+        "default": "./es/watermark/style/index.js"
+      },
+      "require": {
+        "types": "./es/watermark/style/index.d.cts",
+        "default": "./es/watermark/style/index.cjs"
+      }
+    },
+    "./watermark/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/watermark/style.css"
+    },
+    "./textarea": {
+      "import": {
+        "types": "./es/textarea/index.d.ts",
+        "default": "./es/textarea/index.js"
+      },
+      "require": {
+        "types": "./es/textarea/index.d.cts",
+        "default": "./es/textarea/index.cjs"
+      }
+    },
+    "./textarea/style": {
+      "import": {
+        "types": "./es/textarea/style/index.d.ts",
+        "default": "./es/textarea/style/index.js"
+      },
+      "require": {
+        "types": "./es/textarea/style/index.d.cts",
+        "default": "./es/textarea/style/index.cjs"
+      }
+    },
+    "./textarea/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/textarea/style.css"
+    },
+    "./number-keyboard": {
+      "import": {
+        "types": "./es/number-keyboard/index.d.ts",
+        "default": "./es/number-keyboard/index.js"
+      },
+      "require": {
+        "types": "./es/number-keyboard/index.d.cts",
+        "default": "./es/number-keyboard/index.cjs"
+      }
+    },
+    "./number-keyboard/style": {
+      "import": {
+        "types": "./es/number-keyboard/style/index.d.ts",
+        "default": "./es/number-keyboard/style/index.js"
+      },
+      "require": {
+        "types": "./es/number-keyboard/style/index.d.cts",
+        "default": "./es/number-keyboard/style/index.cjs"
+      }
+    },
+    "./number-keyboard/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/number-keyboard/style.css"
+    },
+    "./tabs": {
+      "import": {
+        "types": "./es/tabs/index.d.ts",
+        "default": "./es/tabs/index.js"
+      },
+      "require": {
+        "types": "./es/tabs/index.d.cts",
+        "default": "./es/tabs/index.cjs"
+      }
+    },
+    "./tabs/style": {
+      "import": {
+        "types": "./es/tabs/style/index.d.ts",
+        "default": "./es/tabs/style/index.js"
+      },
+      "require": {
+        "types": "./es/tabs/style/index.d.cts",
+        "default": "./es/tabs/style/index.cjs"
+      }
+    },
+    "./tabs/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/tabs/style.css"
+    },
+    "./tab-bar": {
+      "import": {
+        "types": "./es/tab-bar/index.d.ts",
+        "default": "./es/tab-bar/index.js"
+      },
+      "require": {
+        "types": "./es/tab-bar/index.d.cts",
+        "default": "./es/tab-bar/index.cjs"
+      }
+    },
+    "./tab-bar/style": {
+      "import": {
+        "types": "./es/tab-bar/style/index.d.ts",
+        "default": "./es/tab-bar/style/index.js"
+      },
+      "require": {
+        "types": "./es/tab-bar/style/index.d.cts",
+        "default": "./es/tab-bar/style/index.cjs"
+      }
+    },
+    "./tab-bar/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/tab-bar/style.css"
+    },
+    "./pull-refresh": {
+      "import": {
+        "types": "./es/pull-refresh/index.d.ts",
+        "default": "./es/pull-refresh/index.js"
+      },
+      "require": {
+        "types": "./es/pull-refresh/index.d.cts",
+        "default": "./es/pull-refresh/index.cjs"
+      }
+    },
+    "./pull-refresh/style": {
+      "import": {
+        "types": "./es/pull-refresh/style/index.d.ts",
+        "default": "./es/pull-refresh/style/index.js"
+      },
+      "require": {
+        "types": "./es/pull-refresh/style/index.d.cts",
+        "default": "./es/pull-refresh/style/index.cjs"
+      }
+    },
+    "./pull-refresh/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/pull-refresh/style.css"
+    },
+    "./code": {
+      "import": {
+        "types": "./es/code/index.d.ts",
+        "default": "./es/code/index.js"
+      },
+      "require": {
+        "types": "./es/code/index.d.cts",
+        "default": "./es/code/index.cjs"
+      }
+    },
+    "./code/style": {
+      "import": {
+        "types": "./es/code/style/index.d.ts",
+        "default": "./es/code/style/index.js"
+      },
+      "require": {
+        "types": "./es/code/style/index.d.cts",
+        "default": "./es/code/style/index.cjs"
+      }
+    },
+    "./code/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/code/style.css"
+    },
+    "./fab": {
+      "import": {
+        "types": "./es/fab/index.d.ts",
+        "default": "./es/fab/index.js"
+      },
+      "require": {
+        "types": "./es/fab/index.d.cts",
+        "default": "./es/fab/index.cjs"
+      }
+    },
+    "./fab/style": {
+      "import": {
+        "types": "./es/fab/style/index.d.ts",
+        "default": "./es/fab/style/index.js"
+      },
+      "require": {
+        "types": "./es/fab/style/index.d.cts",
+        "default": "./es/fab/style/index.cjs"
+      }
+    },
+    "./fab/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/fab/style.css"
+    },
+    "./message": {
+      "import": {
+        "types": "./es/message/index.d.ts",
+        "default": "./es/message/index.js"
+      },
+      "require": {
+        "types": "./es/message/index.d.cts",
+        "default": "./es/message/index.cjs"
+      }
+    },
+    "./message/style": {
+      "import": {
+        "types": "./es/message/style/index.d.ts",
+        "default": "./es/message/style/index.js"
+      },
+      "require": {
+        "types": "./es/message/style/index.d.cts",
+        "default": "./es/message/style/index.cjs"
+      }
+    },
+    "./message/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/message/style.css"
+    },
+    "./people-select": {
+      "import": {
+        "types": "./es/people-select/index.d.ts",
+        "default": "./es/people-select/index.js"
+      },
+      "require": {
+        "types": "./es/people-select/index.d.cts",
+        "default": "./es/people-select/index.cjs"
+      }
+    },
+    "./people-select/style": {
+      "import": {
+        "types": "./es/people-select/style/index.d.ts",
+        "default": "./es/people-select/style/index.js"
+      },
+      "require": {
+        "types": "./es/people-select/style/index.d.cts",
+        "default": "./es/people-select/style/index.cjs"
+      }
+    },
+    "./people-select/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/people-select/style.css"
+    },
+    "./select": {
+      "import": {
+        "types": "./es/select/index.d.ts",
+        "default": "./es/select/index.js"
+      },
+      "require": {
+        "types": "./es/select/index.d.cts",
+        "default": "./es/select/index.cjs"
+      }
+    },
+    "./select/style": {
+      "import": {
+        "types": "./es/select/style/index.d.ts",
+        "default": "./es/select/style/index.js"
+      },
+      "require": {
+        "types": "./es/select/style/index.d.cts",
+        "default": "./es/select/style/index.cjs"
+      }
+    },
+    "./select/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/select/style.css"
+    },
+    "./search": {
+      "import": {
+        "types": "./es/search/index.d.ts",
+        "default": "./es/search/index.js"
+      },
+      "require": {
+        "types": "./es/search/index.d.cts",
+        "default": "./es/search/index.cjs"
+      }
+    },
+    "./search/style": {
+      "import": {
+        "types": "./es/search/style/index.d.ts",
+        "default": "./es/search/style/index.js"
+      },
+      "require": {
+        "types": "./es/search/style/index.d.cts",
+        "default": "./es/search/style/index.cjs"
+      }
+    },
+    "./search/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/search/style.css"
+    },
+    "./auto-complete": {
+      "import": {
+        "types": "./es/auto-complete/index.d.ts",
+        "default": "./es/auto-complete/index.js"
+      },
+      "require": {
+        "types": "./es/auto-complete/index.d.cts",
+        "default": "./es/auto-complete/index.cjs"
+      }
+    },
+    "./auto-complete/style": {
+      "import": {
+        "types": "./es/auto-complete/style/index.d.ts",
+        "default": "./es/auto-complete/style/index.js"
+      },
+      "require": {
+        "types": "./es/auto-complete/style/index.d.cts",
+        "default": "./es/auto-complete/style/index.cjs"
+      }
+    },
+    "./auto-complete/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/auto-complete/style.css"
+    },
+    "./nav-menu": {
+      "import": {
+        "types": "./es/nav-menu/index.d.ts",
+        "default": "./es/nav-menu/index.js"
+      },
+      "require": {
+        "types": "./es/nav-menu/index.d.cts",
+        "default": "./es/nav-menu/index.cjs"
+      }
+    },
+    "./nav-menu/style": {
+      "import": {
+        "types": "./es/nav-menu/style/index.d.ts",
+        "default": "./es/nav-menu/style/index.js"
+      },
+      "require": {
+        "types": "./es/nav-menu/style/index.d.cts",
+        "default": "./es/nav-menu/style/index.cjs"
+      }
+    },
+    "./nav-menu/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/nav-menu/style.css"
+    },
+    "./mention": {
+      "import": {
+        "types": "./es/mention/index.d.ts",
+        "default": "./es/mention/index.js"
+      },
+      "require": {
+        "types": "./es/mention/index.d.cts",
+        "default": "./es/mention/index.cjs"
+      }
+    },
+    "./mention/style": {
+      "import": {
+        "types": "./es/mention/style/index.d.ts",
+        "default": "./es/mention/style/index.js"
+      },
+      "require": {
+        "types": "./es/mention/style/index.d.cts",
+        "default": "./es/mention/style/index.cjs"
+      }
+    },
+    "./mention/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/mention/style.css"
+    },
+    "./time": {
+      "import": {
+        "types": "./es/time/index.d.ts",
+        "default": "./es/time/index.js"
+      },
+      "require": {
+        "types": "./es/time/index.d.cts",
+        "default": "./es/time/index.cjs"
+      }
+    },
+    "./time/style": {
+      "import": {
+        "types": "./es/time/style/index.d.ts",
+        "default": "./es/time/style/index.js"
+      },
+      "require": {
+        "types": "./es/time/style/index.d.cts",
+        "default": "./es/time/style/index.cjs"
+      }
+    },
+    "./time/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/time/style.css"
+    },
+    "./time-range": {
+      "import": {
+        "types": "./es/time-range/index.d.ts",
+        "default": "./es/time-range/index.js"
+      },
+      "require": {
+        "types": "./es/time-range/index.d.cts",
+        "default": "./es/time-range/index.cjs"
+      }
+    },
+    "./time-range/style": {
+      "import": {
+        "types": "./es/time-range/style/index.d.ts",
+        "default": "./es/time-range/style/index.js"
+      },
+      "require": {
+        "types": "./es/time-range/style/index.d.cts",
+        "default": "./es/time-range/style/index.cjs"
+      }
+    },
+    "./time-range/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/time-range/style.css"
+    },
+    "./dialog": {
+      "import": {
+        "types": "./es/dialog/index.d.ts",
+        "default": "./es/dialog/index.js"
+      },
+      "require": {
+        "types": "./es/dialog/index.d.cts",
+        "default": "./es/dialog/index.cjs"
+      }
+    },
+    "./dialog/style": {
+      "import": {
+        "types": "./es/dialog/style/index.d.ts",
+        "default": "./es/dialog/style/index.js"
+      },
+      "require": {
+        "types": "./es/dialog/style/index.d.cts",
+        "default": "./es/dialog/style/index.cjs"
+      }
+    },
+    "./dialog/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/dialog/style.css"
+    },
+    "./index-bar": {
+      "import": {
+        "types": "./es/index-bar/index.d.ts",
+        "default": "./es/index-bar/index.js"
+      },
+      "require": {
+        "types": "./es/index-bar/index.d.cts",
+        "default": "./es/index-bar/index.cjs"
+      }
+    },
+    "./index-bar/style": {
+      "import": {
+        "types": "./es/index-bar/style/index.d.ts",
+        "default": "./es/index-bar/style/index.js"
+      },
+      "require": {
+        "types": "./es/index-bar/style/index.d.cts",
+        "default": "./es/index-bar/style/index.cjs"
+      }
+    },
+    "./index-bar/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/index-bar/style.css"
+    },
+    "./carousel": {
+      "import": {
+        "types": "./es/carousel/index.d.ts",
+        "default": "./es/carousel/index.js"
+      },
+      "require": {
+        "types": "./es/carousel/index.d.cts",
+        "default": "./es/carousel/index.cjs"
+      }
+    },
+    "./carousel/style": {
+      "import": {
+        "types": "./es/carousel/style/index.d.ts",
+        "default": "./es/carousel/style/index.js"
+      },
+      "require": {
+        "types": "./es/carousel/style/index.d.cts",
+        "default": "./es/carousel/style/index.cjs"
+      }
+    },
+    "./carousel/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/carousel/style.css"
+    },
+    "./upload": {
+      "import": {
+        "types": "./es/upload/index.d.ts",
+        "default": "./es/upload/index.js"
+      },
+      "require": {
+        "types": "./es/upload/index.d.cts",
+        "default": "./es/upload/index.cjs"
+      }
+    },
+    "./upload/style": {
+      "import": {
+        "types": "./es/upload/style/index.d.ts",
+        "default": "./es/upload/style/index.js"
+      },
+      "require": {
+        "types": "./es/upload/style/index.d.cts",
+        "default": "./es/upload/style/index.cjs"
+      }
+    },
+    "./upload/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/upload/style.css"
+    },
+    "./cascader": {
+      "import": {
+        "types": "./es/cascader/index.d.ts",
+        "default": "./es/cascader/index.js"
+      },
+      "require": {
+        "types": "./es/cascader/index.d.cts",
+        "default": "./es/cascader/index.cjs"
+      }
+    },
+    "./cascader/presentations": {
+      "import": {
+        "types": "./es/cascader/presentations/index.d.ts",
+        "default": "./es/cascader/presentations/index.js"
+      },
+      "require": {
+        "types": "./es/cascader/presentations/index.d.cts",
+        "default": "./es/cascader/presentations/index.cjs"
+      }
+    },
+    "./cascader/style": {
+      "import": {
+        "types": "./es/cascader/style/index.d.ts",
+        "default": "./es/cascader/style/index.js"
+      },
+      "require": {
+        "types": "./es/cascader/style/index.d.cts",
+        "default": "./es/cascader/style/index.cjs"
+      }
+    },
+    "./cascader/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/cascader/style.css"
+    },
+    "./picker": {
+      "import": {
+        "types": "./es/picker/index.d.ts",
+        "default": "./es/picker/index.js"
+      },
+      "require": {
+        "types": "./es/picker/index.d.cts",
+        "default": "./es/picker/index.cjs"
+      }
+    },
+    "./picker/style": {
+      "import": {
+        "types": "./es/picker/style/index.d.ts",
+        "default": "./es/picker/style/index.js"
+      },
+      "require": {
+        "types": "./es/picker/style/index.d.cts",
+        "default": "./es/picker/style/index.cjs"
+      }
+    },
+    "./picker/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/picker/style.css"
+    },
+    "./floating-panel": {
+      "import": {
+        "types": "./es/floating-panel/index.d.ts",
+        "default": "./es/floating-panel/index.js"
+      },
+      "require": {
+        "types": "./es/floating-panel/index.d.cts",
+        "default": "./es/floating-panel/index.cjs"
+      }
+    },
+    "./floating-panel/style": {
+      "import": {
+        "types": "./es/floating-panel/style/index.d.ts",
+        "default": "./es/floating-panel/style/index.js"
+      },
+      "require": {
+        "types": "./es/floating-panel/style/index.d.cts",
+        "default": "./es/floating-panel/style/index.cjs"
+      }
+    },
+    "./floating-panel/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/floating-panel/style.css"
+    },
+    "./drag": {
+      "import": {
+        "types": "./es/drag/index.d.ts",
+        "default": "./es/drag/index.js"
+      },
+      "require": {
+        "types": "./es/drag/index.d.cts",
+        "default": "./es/drag/index.cjs"
+      }
+    },
+    "./drag/style": {
+      "import": {
+        "types": "./es/drag/style/index.d.ts",
+        "default": "./es/drag/style/index.js"
+      },
+      "require": {
+        "types": "./es/drag/style/index.d.cts",
+        "default": "./es/drag/style/index.cjs"
+      }
+    },
+    "./drag/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/drag/style.css"
+    },
+    "./swipe-cell": {
+      "import": {
+        "types": "./es/swipe-cell/index.d.ts",
+        "default": "./es/swipe-cell/index.js"
+      },
+      "require": {
+        "types": "./es/swipe-cell/index.d.cts",
+        "default": "./es/swipe-cell/index.cjs"
+      }
+    },
+    "./swipe-cell/style": {
+      "import": {
+        "types": "./es/swipe-cell/style/index.d.ts",
+        "default": "./es/swipe-cell/style/index.js"
+      },
+      "require": {
+        "types": "./es/swipe-cell/style/index.d.cts",
+        "default": "./es/swipe-cell/style/index.cjs"
+      }
+    },
+    "./swipe-cell/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/swipe-cell/style.css"
+    },
+    "./field-decorator": {
+      "import": {
+        "types": "./es/field-decorator/index.d.ts",
+        "default": "./es/field-decorator/index.js"
+      },
+      "require": {
+        "types": "./es/field-decorator/index.d.cts",
+        "default": "./es/field-decorator/index.cjs"
+      }
+    },
+    "./field-decorator/style": {
+      "import": {
+        "types": "./es/field-decorator/style/index.d.ts",
+        "default": "./es/field-decorator/style/index.js"
+      },
+      "require": {
+        "types": "./es/field-decorator/style/index.d.cts",
+        "default": "./es/field-decorator/style/index.cjs"
+      }
+    },
+    "./field-decorator/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/field-decorator/style.css"
+    },
+    "./date": {
+      "import": {
+        "types": "./es/date/index.d.ts",
+        "default": "./es/date/index.js"
+      },
+      "require": {
+        "types": "./es/date/index.d.cts",
+        "default": "./es/date/index.cjs"
+      }
+    },
+    "./date/style": {
+      "import": {
+        "types": "./es/date/style/index.d.ts",
+        "default": "./es/date/style/index.js"
+      },
+      "require": {
+        "types": "./es/date/style/index.d.cts",
+        "default": "./es/date/style/index.cjs"
+      }
+    },
+    "./date/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/date/style.css"
+    },
+    "./date-range": {
+      "import": {
+        "types": "./es/date-range/index.d.ts",
+        "default": "./es/date-range/index.js"
+      },
+      "require": {
+        "types": "./es/date-range/index.d.cts",
+        "default": "./es/date-range/index.cjs"
+      }
+    },
+    "./date-range/style": {
+      "import": {
+        "types": "./es/date-range/style/index.d.ts",
+        "default": "./es/date-range/style/index.js"
+      },
+      "require": {
+        "types": "./es/date-range/style/index.d.cts",
+        "default": "./es/date-range/style/index.cjs"
+      }
+    },
+    "./date-range/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/date-range/style.css"
+    },
+    "./signature": {
+      "import": {
+        "types": "./es/signature/index.d.ts",
+        "default": "./es/signature/index.js"
+      },
+      "require": {
+        "types": "./es/signature/index.d.cts",
+        "default": "./es/signature/index.cjs"
+      }
+    },
+    "./signature/style": {
+      "import": {
+        "types": "./es/signature/style/index.d.ts",
+        "default": "./es/signature/style/index.js"
+      },
+      "require": {
+        "types": "./es/signature/style/index.d.cts",
+        "default": "./es/signature/style/index.cjs"
+      }
+    },
+    "./signature/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/signature/style.css"
+    },
+    "./input-number": {
+      "import": {
+        "types": "./es/input-number/index.d.ts",
+        "default": "./es/input-number/index.js"
+      },
+      "require": {
+        "types": "./es/input-number/index.d.cts",
+        "default": "./es/input-number/index.cjs"
+      }
+    },
+    "./input-number/style": {
+      "import": {
+        "types": "./es/input-number/style/index.d.ts",
+        "default": "./es/input-number/style/index.js"
+      },
+      "require": {
+        "types": "./es/input-number/style/index.d.cts",
+        "default": "./es/input-number/style/index.cjs"
+      }
+    },
+    "./input-number/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/input-number/style.css"
+    },
+    "./list": {
+      "import": {
+        "types": "./es/list/index.d.ts",
+        "default": "./es/list/index.js"
+      },
+      "require": {
+        "types": "./es/list/index.d.cts",
+        "default": "./es/list/index.cjs"
+      }
+    },
+    "./list/style": {
+      "import": {
+        "types": "./es/list/style/index.d.ts",
+        "default": "./es/list/style/index.js"
+      },
+      "require": {
+        "types": "./es/list/style/index.d.cts",
+        "default": "./es/list/style/index.cjs"
+      }
+    },
+    "./list/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/list/style.css"
+    },
+    "./input-tag": {
+      "import": {
+        "types": "./es/input-tag/index.d.ts",
+        "default": "./es/input-tag/index.js"
+      },
+      "require": {
+        "types": "./es/input-tag/index.d.cts",
+        "default": "./es/input-tag/index.cjs"
+      }
+    },
+    "./input-tag/style": {
+      "import": {
+        "types": "./es/input-tag/style/index.d.ts",
+        "default": "./es/input-tag/style/index.js"
+      },
+      "require": {
+        "types": "./es/input-tag/style/index.d.cts",
+        "default": "./es/input-tag/style/index.cjs"
+      }
+    },
+    "./input-tag/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/input-tag/style.css"
+    },
+    "./slider": {
+      "import": {
+        "types": "./es/slider/index.d.ts",
+        "default": "./es/slider/index.js"
+      },
+      "require": {
+        "types": "./es/slider/index.d.cts",
+        "default": "./es/slider/index.cjs"
+      }
+    },
+    "./slider/style": {
+      "import": {
+        "types": "./es/slider/style/index.d.ts",
+        "default": "./es/slider/style/index.js"
+      },
+      "require": {
+        "types": "./es/slider/style/index.d.cts",
+        "default": "./es/slider/style/index.cjs"
+      }
+    },
+    "./slider/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/slider/style.css"
+    },
+    "./verification-code": {
+      "import": {
+        "types": "./es/verification-code/index.d.ts",
+        "default": "./es/verification-code/index.js"
+      },
+      "require": {
+        "types": "./es/verification-code/index.d.cts",
+        "default": "./es/verification-code/index.cjs"
+      }
+    },
+    "./verification-code/style": {
+      "import": {
+        "types": "./es/verification-code/style/index.d.ts",
+        "default": "./es/verification-code/style/index.js"
+      },
+      "require": {
+        "types": "./es/verification-code/style/index.d.cts",
+        "default": "./es/verification-code/style/index.cjs"
+      }
+    },
+    "./verification-code/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/verification-code/style.css"
+    },
+    "./locale": {
+      "import": {
+        "types": "./es/locale/index.d.ts",
+        "default": "./es/locale/index.js"
+      },
+      "require": {
+        "types": "./es/locale/index.d.cts",
+        "default": "./es/locale/index.cjs"
+      }
+    },
+    "./lazy": {
+      "import": {
+        "types": "./es/lazy/index.d.ts",
+        "default": "./es/lazy/index.js"
+      },
+      "require": {
+        "types": "./es/lazy/index.d.cts",
+        "default": "./es/lazy/index.cjs"
+      }
+    },
+    "./highlighter-provider": {
+      "import": {
+        "types": "./es/highlighter-provider/index.d.ts",
+        "default": "./es/highlighter-provider/index.js"
+      },
+      "require": {
+        "types": "./es/highlighter-provider/index.d.cts",
+        "default": "./es/highlighter-provider/index.cjs"
+      }
+    },
+    "./locale-provider": {
+      "import": {
+        "types": "./es/locale-provider/index.d.ts",
+        "default": "./es/locale-provider/index.js"
+      },
+      "require": {
+        "types": "./es/locale-provider/index.d.cts",
+        "default": "./es/locale-provider/index.cjs"
+      }
+    },
+    "./empty": {
+      "import": {
+        "types": "./es/empty/index.d.ts",
+        "default": "./es/empty/index.js"
+      },
+      "require": {
+        "types": "./es/empty/index.d.cts",
+        "default": "./es/empty/index.cjs"
+      }
+    },
+    "./empty/style": {
+      "import": {
+        "types": "./es/empty/style/index.d.ts",
+        "default": "./es/empty/style/index.js"
+      },
+      "require": {
+        "types": "./es/empty/style/index.d.cts",
+        "default": "./es/empty/style/index.cjs"
+      }
+    },
+    "./empty/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/empty/style.css"
+    },
+    "./loading": {
+      "import": {
+        "types": "./es/loading/index.d.ts",
+        "default": "./es/loading/index.js"
+      },
+      "require": {
+        "types": "./es/loading/index.d.cts",
+        "default": "./es/loading/index.cjs"
+      }
+    },
+    "./loading/style": {
+      "import": {
+        "types": "./es/loading/style/index.d.ts",
+        "default": "./es/loading/style/index.js"
+      },
+      "require": {
+        "types": "./es/loading/style/index.d.cts",
+        "default": "./es/loading/style/index.cjs"
+      }
+    },
+    "./loading/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/loading/style.css"
+    },
+    "./avatar": {
+      "import": {
+        "types": "./es/avatar/index.d.ts",
+        "default": "./es/avatar/index.js"
+      },
+      "require": {
+        "types": "./es/avatar/index.d.cts",
+        "default": "./es/avatar/index.cjs"
+      }
+    },
+    "./avatar/style": {
+      "import": {
+        "types": "./es/avatar/style/index.d.ts",
+        "default": "./es/avatar/style/index.js"
+      },
+      "require": {
+        "types": "./es/avatar/style/index.d.cts",
+        "default": "./es/avatar/style/index.cjs"
+      }
+    },
+    "./avatar/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/avatar/style.css"
+    },
+    "./popover": {
+      "import": {
+        "types": "./es/popover/index.d.ts",
+        "default": "./es/popover/index.js"
+      },
+      "require": {
+        "types": "./es/popover/index.d.cts",
+        "default": "./es/popover/index.cjs"
+      }
+    },
+    "./popover/style": {
+      "import": {
+        "types": "./es/popover/style/index.d.ts",
+        "default": "./es/popover/style/index.js"
+      },
+      "require": {
+        "types": "./es/popover/style/index.d.cts",
+        "default": "./es/popover/style/index.cjs"
+      }
+    },
+    "./popover/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/popover/style.css"
+    },
+    "./tooltip": {
+      "import": {
+        "types": "./es/tooltip/index.d.ts",
+        "default": "./es/tooltip/index.js"
+      },
+      "require": {
+        "types": "./es/tooltip/index.d.cts",
+        "default": "./es/tooltip/index.cjs"
+      }
+    },
+    "./tooltip/style": {
+      "import": {
+        "types": "./es/tooltip/style/index.d.ts",
+        "default": "./es/tooltip/style/index.js"
+      },
+      "require": {
+        "types": "./es/tooltip/style/index.d.cts",
+        "default": "./es/tooltip/style/index.cjs"
+      }
+    },
+    "./tooltip/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/tooltip/style.css"
+    },
+    "./trigger": {
+      "import": {
+        "types": "./es/trigger/index.d.ts",
+        "default": "./es/trigger/index.js"
+      },
+      "require": {
+        "types": "./es/trigger/index.d.cts",
+        "default": "./es/trigger/index.cjs"
+      }
+    },
+    "./trigger/style": {
+      "import": {
+        "types": "./es/trigger/style/index.d.ts",
+        "default": "./es/trigger/style/index.js"
+      },
+      "require": {
+        "types": "./es/trigger/style/index.d.cts",
+        "default": "./es/trigger/style/index.cjs"
+      }
+    },
+    "./trigger/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/trigger/style.css"
+    },
+    "./switch": {
+      "import": {
+        "types": "./es/switch/index.d.ts",
+        "default": "./es/switch/index.js"
+      },
+      "require": {
+        "types": "./es/switch/index.d.cts",
+        "default": "./es/switch/index.cjs"
+      }
+    },
+    "./switch/style": {
+      "import": {
+        "types": "./es/switch/style/index.d.ts",
+        "default": "./es/switch/style/index.js"
+      },
+      "require": {
+        "types": "./es/switch/style/index.d.cts",
+        "default": "./es/switch/style/index.cjs"
+      }
+    },
+    "./switch/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/switch/style.css"
+    },
+    "./form": {
+      "import": {
+        "types": "./es/form/index.d.ts",
+        "default": "./es/form/index.js"
+      },
+      "require": {
+        "types": "./es/form/index.d.cts",
+        "default": "./es/form/index.cjs"
+      }
+    },
+    "./form/style": {
+      "import": {
+        "types": "./es/form/style/index.d.ts",
+        "default": "./es/form/style/index.js"
+      },
+      "require": {
+        "types": "./es/form/style/index.d.cts",
+        "default": "./es/form/style/index.cjs"
+      }
+    },
+    "./form/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/form/style.css"
+    },
+    "./form-details": {
+      "import": {
+        "types": "./es/form-details/index.d.ts",
+        "default": "./es/form-details/index.js"
+      },
+      "require": {
+        "types": "./es/form-details/index.d.cts",
+        "default": "./es/form-details/index.cjs"
+      }
+    },
+    "./form-details/style": {
+      "import": {
+        "types": "./es/form-details/style/index.d.ts",
+        "default": "./es/form-details/style/index.js"
+      },
+      "require": {
+        "types": "./es/form-details/style/index.d.cts",
+        "default": "./es/form-details/style/index.cjs"
+      }
+    },
+    "./form-details/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/form-details/style.css"
+    },
+    "./link": {
+      "import": {
+        "types": "./es/link/index.d.ts",
+        "default": "./es/link/index.js"
+      },
+      "require": {
+        "types": "./es/link/index.d.cts",
+        "default": "./es/link/index.cjs"
+      }
+    },
+    "./link/style": {
+      "import": {
+        "types": "./es/link/style/index.d.ts",
+        "default": "./es/link/style/index.js"
+      },
+      "require": {
+        "types": "./es/link/style/index.d.cts",
+        "default": "./es/link/style/index.cjs"
+      }
+    },
+    "./link/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/link/style.css"
+    },
+    "./result": {
+      "import": {
+        "types": "./es/result/index.d.ts",
+        "default": "./es/result/index.js"
+      },
+      "require": {
+        "types": "./es/result/index.d.cts",
+        "default": "./es/result/index.cjs"
+      }
+    },
+    "./result/style": {
+      "import": {
+        "types": "./es/result/style/index.d.ts",
+        "default": "./es/result/style/index.js"
+      },
+      "require": {
+        "types": "./es/result/style/index.d.cts",
+        "default": "./es/result/style/index.cjs"
+      }
+    },
+    "./result/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/result/style.css"
+    },
+    "./progress": {
+      "import": {
+        "types": "./es/progress/index.d.ts",
+        "default": "./es/progress/index.js"
+      },
+      "require": {
+        "types": "./es/progress/index.d.cts",
+        "default": "./es/progress/index.cjs"
+      }
+    },
+    "./progress/style": {
+      "import": {
+        "types": "./es/progress/style/index.d.ts",
+        "default": "./es/progress/style/index.js"
+      },
+      "require": {
+        "types": "./es/progress/style/index.d.cts",
+        "default": "./es/progress/style/index.cjs"
+      }
+    },
+    "./progress/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/progress/style.css"
+    },
+    "./progress-group": {
+      "import": {
+        "types": "./es/progress-group/index.d.ts",
+        "default": "./es/progress-group/index.js"
+      },
+      "require": {
+        "types": "./es/progress-group/index.d.cts",
+        "default": "./es/progress-group/index.cjs"
+      }
+    },
+    "./progress-group/style": {
+      "import": {
+        "types": "./es/progress-group/style/index.d.ts",
+        "default": "./es/progress-group/style/index.js"
+      },
+      "require": {
+        "types": "./es/progress-group/style/index.d.cts",
+        "default": "./es/progress-group/style/index.cjs"
+      }
+    },
+    "./progress-group/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/progress-group/style.css"
+    },
+    "./timeline": {
+      "import": {
+        "types": "./es/timeline/index.d.ts",
+        "default": "./es/timeline/index.js"
+      },
+      "require": {
+        "types": "./es/timeline/index.d.cts",
+        "default": "./es/timeline/index.cjs"
+      }
+    },
+    "./timeline/style": {
+      "import": {
+        "types": "./es/timeline/style/index.d.ts",
+        "default": "./es/timeline/style/index.js"
+      },
+      "require": {
+        "types": "./es/timeline/style/index.d.cts",
+        "default": "./es/timeline/style/index.cjs"
+      }
+    },
+    "./timeline/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/timeline/style.css"
+    },
+    "./card": {
+      "import": {
+        "types": "./es/card/index.d.ts",
+        "default": "./es/card/index.js"
+      },
+      "require": {
+        "types": "./es/card/index.d.cts",
+        "default": "./es/card/index.cjs"
+      }
+    },
+    "./card/style": {
+      "import": {
+        "types": "./es/card/style/index.d.ts",
+        "default": "./es/card/style/index.js"
+      },
+      "require": {
+        "types": "./es/card/style/index.d.cts",
+        "default": "./es/card/style/index.cjs"
+      }
+    },
+    "./card/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/card/style.css"
+    },
+    "./count-to": {
+      "import": {
+        "types": "./es/count-to/index.d.ts",
+        "default": "./es/count-to/index.js"
+      },
+      "require": {
+        "types": "./es/count-to/index.d.cts",
+        "default": "./es/count-to/index.cjs"
+      }
+    },
+    "./count-to/style": {
+      "import": {
+        "types": "./es/count-to/style/index.d.ts",
+        "default": "./es/count-to/style/index.js"
+      },
+      "require": {
+        "types": "./es/count-to/style/index.d.cts",
+        "default": "./es/count-to/style/index.cjs"
+      }
+    },
+    "./count-to/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/count-to/style.css"
+    },
+    "./statistic": {
+      "import": {
+        "types": "./es/statistic/index.d.ts",
+        "default": "./es/statistic/index.js"
+      },
+      "require": {
+        "types": "./es/statistic/index.d.cts",
+        "default": "./es/statistic/index.cjs"
+      }
+    },
+    "./statistic/style": {
+      "import": {
+        "types": "./es/statistic/style/index.d.ts",
+        "default": "./es/statistic/style/index.js"
+      },
+      "require": {
+        "types": "./es/statistic/style/index.d.cts",
+        "default": "./es/statistic/style/index.cjs"
+      }
+    },
+    "./statistic/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/statistic/style.css"
+    },
+    "./countdown": {
+      "import": {
+        "types": "./es/countdown/index.d.ts",
+        "default": "./es/countdown/index.js"
+      },
+      "require": {
+        "types": "./es/countdown/index.d.cts",
+        "default": "./es/countdown/index.cjs"
+      }
+    },
+    "./countdown/style": {
+      "import": {
+        "types": "./es/countdown/style/index.d.ts",
+        "default": "./es/countdown/style/index.js"
+      },
+      "require": {
+        "types": "./es/countdown/style/index.d.cts",
+        "default": "./es/countdown/style/index.cjs"
+      }
+    },
+    "./countdown/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/countdown/style.css"
+    },
+    "./breadcrumb": {
+      "import": {
+        "types": "./es/breadcrumb/index.d.ts",
+        "default": "./es/breadcrumb/index.js"
+      },
+      "require": {
+        "types": "./es/breadcrumb/index.d.cts",
+        "default": "./es/breadcrumb/index.cjs"
+      }
+    },
+    "./breadcrumb/style": {
+      "import": {
+        "types": "./es/breadcrumb/style/index.d.ts",
+        "default": "./es/breadcrumb/style/index.js"
+      },
+      "require": {
+        "types": "./es/breadcrumb/style/index.d.cts",
+        "default": "./es/breadcrumb/style/index.cjs"
+      }
+    },
+    "./breadcrumb/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/breadcrumb/style.css"
+    },
+    "./menu": {
+      "import": {
+        "types": "./es/menu/index.d.ts",
+        "default": "./es/menu/index.js"
+      },
+      "require": {
+        "types": "./es/menu/index.d.cts",
+        "default": "./es/menu/index.cjs"
+      }
+    },
+    "./menu/style": {
+      "import": {
+        "types": "./es/menu/style/index.d.ts",
+        "default": "./es/menu/style/index.js"
+      },
+      "require": {
+        "types": "./es/menu/style/index.d.cts",
+        "default": "./es/menu/style/index.cjs"
+      }
+    },
+    "./menu/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/menu/style.css"
+    },
+    "./split-button": {
+      "import": {
+        "types": "./es/split-button/index.d.ts",
+        "default": "./es/split-button/index.js"
+      },
+      "require": {
+        "types": "./es/split-button/index.d.cts",
+        "default": "./es/split-button/index.cjs"
+      }
+    },
+    "./split-button/style": {
+      "import": {
+        "types": "./es/split-button/style/index.d.ts",
+        "default": "./es/split-button/style/index.js"
+      },
+      "require": {
+        "types": "./es/split-button/style/index.d.cts",
+        "default": "./es/split-button/style/index.cjs"
+      }
+    },
+    "./split-button/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/split-button/style.css"
+    },
+    "./page-header": {
+      "import": {
+        "types": "./es/page-header/index.d.ts",
+        "default": "./es/page-header/index.js"
+      },
+      "require": {
+        "types": "./es/page-header/index.d.cts",
+        "default": "./es/page-header/index.cjs"
+      }
+    },
+    "./page-header/style": {
+      "import": {
+        "types": "./es/page-header/style/index.d.ts",
+        "default": "./es/page-header/style/index.js"
+      },
+      "require": {
+        "types": "./es/page-header/style/index.d.cts",
+        "default": "./es/page-header/style/index.cjs"
+      }
+    },
+    "./page-header/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/page-header/style.css"
+    },
+    "./section": {
+      "import": {
+        "types": "./es/section/index.d.ts",
+        "default": "./es/section/index.js"
+      },
+      "require": {
+        "types": "./es/section/index.d.cts",
+        "default": "./es/section/index.cjs"
+      }
+    },
+    "./section/style": {
+      "import": {
+        "types": "./es/section/style/index.d.ts",
+        "default": "./es/section/style/index.js"
+      },
+      "require": {
+        "types": "./es/section/style/index.d.cts",
+        "default": "./es/section/style/index.cjs"
+      }
+    },
+    "./section/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/section/style.css"
+    },
+    "./back-top": {
+      "import": {
+        "types": "./es/back-top/index.d.ts",
+        "default": "./es/back-top/index.js"
+      },
+      "require": {
+        "types": "./es/back-top/index.d.cts",
+        "default": "./es/back-top/index.cjs"
+      }
+    },
+    "./back-top/style": {
+      "import": {
+        "types": "./es/back-top/style/index.d.ts",
+        "default": "./es/back-top/style/index.js"
+      },
+      "require": {
+        "types": "./es/back-top/style/index.d.cts",
+        "default": "./es/back-top/style/index.cjs"
+      }
+    },
+    "./back-top/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/back-top/style.css"
+    },
+    "./theme-provider": {
+      "import": {
+        "types": "./es/theme-provider/index.d.ts",
+        "default": "./es/theme-provider/index.js"
+      },
+      "require": {
+        "types": "./es/theme-provider/index.d.cts",
+        "default": "./es/theme-provider/index.cjs"
+      }
+    },
+    "./theme-provider/style": {
+      "import": {
+        "types": "./es/theme-provider/style/index.d.ts",
+        "default": "./es/theme-provider/style/index.js"
+      },
+      "require": {
+        "types": "./es/theme-provider/style/index.d.cts",
+        "default": "./es/theme-provider/style/index.cjs"
+      }
+    },
+    "./theme-provider/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/theme-provider/style.css"
+    },
+    "./themes": {
+      "import": {
+        "types": "./es/themes/index.d.ts",
+        "default": "./es/themes/index.js"
+      },
+      "require": {
+        "types": "./es/themes/index.d.cts",
+        "default": "./es/themes/index.cjs"
+      }
+    },
+    "./themes/dark": {
+      "import": {
+        "types": "./es/themes/dark/index.d.ts",
+        "default": "./es/themes/dark/index.js"
+      },
+      "require": {
+        "types": "./es/themes/dark/index.d.cts",
+        "default": "./es/themes/dark/index.cjs"
+      }
+    },
+    "./themes/maple-dark": {
+      "import": {
+        "types": "./es/themes/maple-dark/index.d.ts",
+        "default": "./es/themes/maple-dark/index.js"
+      },
+      "require": {
+        "types": "./es/themes/maple-dark/index.d.cts",
+        "default": "./es/themes/maple-dark/index.cjs"
+      }
+    },
+    "./themes/maple-light": {
+      "import": {
+        "types": "./es/themes/maple-light/index.d.ts",
+        "default": "./es/themes/maple-light/index.js"
+      },
+      "require": {
+        "types": "./es/themes/maple-light/index.d.cts",
+        "default": "./es/themes/maple-light/index.cjs"
+      }
+    },
+    "./themes/alps-light": {
+      "import": {
+        "types": "./es/themes/alps-light/index.d.ts",
+        "default": "./es/themes/alps-light/index.js"
+      },
+      "require": {
+        "types": "./es/themes/alps-light/index.d.cts",
+        "default": "./es/themes/alps-light/index.cjs"
+      }
+    },
+    "./themes/firefly-light": {
+      "import": {
+        "types": "./es/themes/firefly-light/index.d.ts",
+        "default": "./es/themes/firefly-light/index.js"
+      },
+      "require": {
+        "types": "./es/themes/firefly-light/index.d.cts",
+        "default": "./es/themes/firefly-light/index.cjs"
+      }
+    },
+    "./infinite-scroll": {
+      "import": {
+        "types": "./es/infinite-scroll/index.d.ts",
+        "default": "./es/infinite-scroll/index.js"
+      },
+      "require": {
+        "types": "./es/infinite-scroll/index.d.cts",
+        "default": "./es/infinite-scroll/index.cjs"
+      }
+    },
+    "./infinite-scroll/style": {
+      "import": {
+        "types": "./es/infinite-scroll/style/index.d.ts",
+        "default": "./es/infinite-scroll/style/index.js"
+      },
+      "require": {
+        "types": "./es/infinite-scroll/style/index.d.cts",
+        "default": "./es/infinite-scroll/style/index.cjs"
+      }
+    },
+    "./infinite-scroll/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/infinite-scroll/style.css"
+    },
+    "./affix": {
+      "import": {
+        "types": "./es/affix/index.d.ts",
+        "default": "./es/affix/index.js"
+      },
+      "require": {
+        "types": "./es/affix/index.d.cts",
+        "default": "./es/affix/index.cjs"
+      }
+    },
+    "./affix/style": {
+      "import": {
+        "types": "./es/affix/style/index.d.ts",
+        "default": "./es/affix/style/index.js"
+      },
+      "require": {
+        "types": "./es/affix/style/index.d.cts",
+        "default": "./es/affix/style/index.cjs"
+      }
+    },
+    "./affix/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/affix/style.css"
+    },
+    "./collapse": {
+      "import": {
+        "types": "./es/collapse/index.d.ts",
+        "default": "./es/collapse/index.js"
+      },
+      "require": {
+        "types": "./es/collapse/index.d.cts",
+        "default": "./es/collapse/index.cjs"
+      }
+    },
+    "./collapse/style": {
+      "import": {
+        "types": "./es/collapse/style/index.d.ts",
+        "default": "./es/collapse/style/index.js"
+      },
+      "require": {
+        "types": "./es/collapse/style/index.d.cts",
+        "default": "./es/collapse/style/index.cjs"
+      }
+    },
+    "./collapse/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/collapse/style.css"
+    },
+    "./ellipsis": {
+      "import": {
+        "types": "./es/ellipsis/index.d.ts",
+        "default": "./es/ellipsis/index.js"
+      },
+      "require": {
+        "types": "./es/ellipsis/index.d.cts",
+        "default": "./es/ellipsis/index.cjs"
+      }
+    },
+    "./ellipsis/style": {
+      "import": {
+        "types": "./es/ellipsis/style/index.d.ts",
+        "default": "./es/ellipsis/style/index.js"
+      },
+      "require": {
+        "types": "./es/ellipsis/style/index.d.cts",
+        "default": "./es/ellipsis/style/index.cjs"
+      }
+    },
+    "./ellipsis/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/ellipsis/style.css"
+    },
+    "./checkbox": {
+      "import": {
+        "types": "./es/checkbox/index.d.ts",
+        "default": "./es/checkbox/index.js"
+      },
+      "require": {
+        "types": "./es/checkbox/index.d.cts",
+        "default": "./es/checkbox/index.cjs"
+      }
+    },
+    "./checkbox/style": {
+      "import": {
+        "types": "./es/checkbox/style/index.d.ts",
+        "default": "./es/checkbox/style/index.js"
+      },
+      "require": {
+        "types": "./es/checkbox/style/index.d.cts",
+        "default": "./es/checkbox/style/index.cjs"
+      }
+    },
+    "./checkbox/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/checkbox/style.css"
+    },
+    "./radio": {
+      "import": {
+        "types": "./es/radio/index.d.ts",
+        "default": "./es/radio/index.js"
+      },
+      "require": {
+        "types": "./es/radio/index.d.cts",
+        "default": "./es/radio/index.cjs"
+      }
+    },
+    "./radio/style": {
+      "import": {
+        "types": "./es/radio/style/index.d.ts",
+        "default": "./es/radio/style/index.js"
+      },
+      "require": {
+        "types": "./es/radio/style/index.d.cts",
+        "default": "./es/radio/style/index.cjs"
+      }
+    },
+    "./radio/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/radio/style.css"
+    },
+    "./rate": {
+      "import": {
+        "types": "./es/rate/index.d.ts",
+        "default": "./es/rate/index.js"
+      },
+      "require": {
+        "types": "./es/rate/index.d.cts",
+        "default": "./es/rate/index.cjs"
+      }
+    },
+    "./rate/style": {
+      "import": {
+        "types": "./es/rate/style/index.d.ts",
+        "default": "./es/rate/style/index.js"
+      },
+      "require": {
+        "types": "./es/rate/style/index.d.cts",
+        "default": "./es/rate/style/index.cjs"
+      }
+    },
+    "./rate/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/rate/style.css"
+    },
+    "./icon": {
+      "import": {
+        "types": "./es/icon/index.d.ts",
+        "default": "./es/icon/index.js"
+      },
+      "require": {
+        "types": "./es/icon/index.d.cts",
+        "default": "./es/icon/index.cjs"
+      }
+    },
+    "./icon/style": {
+      "import": {
+        "types": "./es/icon/style/index.d.ts",
+        "default": "./es/icon/style/index.js"
+      },
+      "require": {
+        "types": "./es/icon/style/index.d.cts",
+        "default": "./es/icon/style/index.cjs"
+      }
+    },
+    "./icon/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/icon/style.css"
+    },
+    "./grid": {
+      "import": {
+        "types": "./es/grid/index.d.ts",
+        "default": "./es/grid/index.js"
+      },
+      "require": {
+        "types": "./es/grid/index.d.cts",
+        "default": "./es/grid/index.cjs"
+      }
+    },
+    "./grid/utils": {
+      "import": {
+        "types": "./es/grid/utils/index.d.ts",
+        "default": "./es/grid/utils/index.js"
+      },
+      "require": {
+        "types": "./es/grid/utils/index.d.cts",
+        "default": "./es/grid/utils/index.cjs"
+      }
+    },
+    "./grid/style": {
+      "import": {
+        "types": "./es/grid/style/index.d.ts",
+        "default": "./es/grid/style/index.js"
+      },
+      "require": {
+        "types": "./es/grid/style/index.d.cts",
+        "default": "./es/grid/style/index.cjs"
+      }
+    },
+    "./grid/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/grid/style.css"
+    },
+    "./context": {
+      "import": {
+        "types": "./es/context/index.d.ts",
+        "default": "./es/context/index.js"
+      },
+      "require": {
+        "types": "./es/context/index.d.cts",
+        "default": "./es/context/index.cjs"
+      }
+    },
+    "./ripple": {
+      "import": {
+        "types": "./es/ripple/index.d.ts",
+        "default": "./es/ripple/index.js"
+      },
+      "require": {
+        "types": "./es/ripple/index.d.cts",
+        "default": "./es/ripple/index.cjs"
+      }
+    },
+    "./ripple/style": {
+      "import": {
+        "types": "./es/ripple/style/index.d.ts",
+        "default": "./es/ripple/style/index.js"
+      },
+      "require": {
+        "types": "./es/ripple/style/index.d.cts",
+        "default": "./es/ripple/style/index.cjs"
+      }
+    },
+    "./ripple/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/ripple/style.css"
+    },
+    "./hover": {
+      "import": {
+        "types": "./es/hover/index.d.ts",
+        "default": "./es/hover/index.js"
+      },
+      "require": {
+        "types": "./es/hover/index.d.cts",
+        "default": "./es/hover/index.cjs"
+      }
+    },
+    "./hover/style": {
+      "import": {
+        "types": "./es/hover/style/index.d.ts",
+        "default": "./es/hover/style/index.js"
+      },
+      "require": {
+        "types": "./es/hover/style/index.d.cts",
+        "default": "./es/hover/style/index.cjs"
+      }
+    },
+    "./hover/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/hover/style.css"
+    },
+    "./cell": {
+      "import": {
+        "types": "./es/cell/index.d.ts",
+        "default": "./es/cell/index.js"
+      },
+      "require": {
+        "types": "./es/cell/index.d.cts",
+        "default": "./es/cell/index.cjs"
+      }
+    },
+    "./cell/style": {
+      "import": {
+        "types": "./es/cell/style/index.d.ts",
+        "default": "./es/cell/style/index.js"
+      },
+      "require": {
+        "types": "./es/cell/style/index.d.cts",
+        "default": "./es/cell/style/index.cjs"
+      }
+    },
+    "./cell/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/cell/style.css"
+    },
+    "./image": {
+      "import": {
+        "types": "./es/image/index.d.ts",
+        "default": "./es/image/index.js"
+      },
+      "require": {
+        "types": "./es/image/index.d.cts",
+        "default": "./es/image/index.cjs"
+      }
+    },
+    "./image/style": {
+      "import": {
+        "types": "./es/image/style/index.d.ts",
+        "default": "./es/image/style/index.js"
+      },
+      "require": {
+        "types": "./es/image/style/index.d.cts",
+        "default": "./es/image/style/index.cjs"
+      }
+    },
+    "./image/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/image/style.css"
+    },
+    "./overlay": {
+      "import": {
+        "types": "./es/overlay/index.d.ts",
+        "default": "./es/overlay/index.js"
+      },
+      "require": {
+        "types": "./es/overlay/index.d.cts",
+        "default": "./es/overlay/index.cjs"
+      }
+    },
+    "./overlay/style": {
+      "import": {
+        "types": "./es/overlay/style/index.d.ts",
+        "default": "./es/overlay/style/index.js"
+      },
+      "require": {
+        "types": "./es/overlay/style/index.d.cts",
+        "default": "./es/overlay/style/index.cjs"
+      }
+    },
+    "./overlay/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/overlay/style.css"
+    },
+    "./popup": {
+      "import": {
+        "types": "./es/popup/index.d.ts",
+        "default": "./es/popup/index.js"
+      },
+      "require": {
+        "types": "./es/popup/index.d.cts",
+        "default": "./es/popup/index.cjs"
+      }
+    },
+    "./popup/style": {
+      "import": {
+        "types": "./es/popup/style/index.d.ts",
+        "default": "./es/popup/style/index.js"
+      },
+      "require": {
+        "types": "./es/popup/style/index.d.cts",
+        "default": "./es/popup/style/index.cjs"
+      }
+    },
+    "./popup/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/popup/style.css"
+    },
+    "./action-sheet": {
+      "import": {
+        "types": "./es/action-sheet/index.d.ts",
+        "default": "./es/action-sheet/index.js"
+      },
+      "require": {
+        "types": "./es/action-sheet/index.d.cts",
+        "default": "./es/action-sheet/index.cjs"
+      }
+    },
+    "./action-sheet/style": {
+      "import": {
+        "types": "./es/action-sheet/style/index.d.ts",
+        "default": "./es/action-sheet/style/index.js"
+      },
+      "require": {
+        "types": "./es/action-sheet/style/index.d.cts",
+        "default": "./es/action-sheet/style/index.cjs"
+      }
+    },
+    "./action-sheet/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/action-sheet/style.css"
+    },
+    "./table": {
+      "import": {
+        "types": "./es/table/index.d.ts",
+        "default": "./es/table/index.js"
+      },
+      "require": {
+        "types": "./es/table/index.d.cts",
+        "default": "./es/table/index.cjs"
+      }
+    },
+    "./table/features/filter": {
+      "import": {
+        "types": "./es/table/features/filter/index.d.ts",
+        "default": "./es/table/features/filter/index.js"
+      },
+      "require": {
+        "types": "./es/table/features/filter/index.d.cts",
+        "default": "./es/table/features/filter/index.cjs"
+      }
+    },
+    "./table/features/filter/client": {
+      "import": {
+        "types": "./es/table/features/filter/client/index.d.ts",
+        "default": "./es/table/features/filter/client/index.js"
+      },
+      "require": {
+        "types": "./es/table/features/filter/client/index.d.cts",
+        "default": "./es/table/features/filter/client/index.cjs"
+      }
+    },
+    "./table/features/sort": {
+      "import": {
+        "types": "./es/table/features/sort/index.d.ts",
+        "default": "./es/table/features/sort/index.js"
+      },
+      "require": {
+        "types": "./es/table/features/sort/index.d.cts",
+        "default": "./es/table/features/sort/index.cjs"
+      }
+    },
+    "./table/features/sort/client": {
+      "import": {
+        "types": "./es/table/features/sort/client/index.d.ts",
+        "default": "./es/table/features/sort/client/index.js"
+      },
+      "require": {
+        "types": "./es/table/features/sort/client/index.d.cts",
+        "default": "./es/table/features/sort/client/index.cjs"
+      }
+    },
+    "./table/style": {
+      "import": {
+        "types": "./es/table/style/index.d.ts",
+        "default": "./es/table/style/index.js"
+      },
+      "require": {
+        "types": "./es/table/style/index.d.cts",
+        "default": "./es/table/style/index.cjs"
+      }
+    },
+    "./table/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/table/style.css"
+    }
+  },
+  "peerDependencies": {
+    "react": "^18.3.1 || ^19.0.0",
+    "react-dom": "^18.3.1 || ^19.0.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5180",
+    "build:doc": "vite build && node ../../scripts/quality/check-doc-direction.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 5180",
+    "build:lib": "node ../cli/src/build.mjs"
+  },
+  "devDependencies": {
+    "@maple-design/icons-react": "workspace:*",
+    "@maple-design/shared-react": "workspace:*",
+    "@maple-design/use-react": "workspace:*",
+    "@sparknest/ui-doc-preview-react": "^0.1.0",
+    "shiki": "4.6.0"
+  },
+  "dependencies": {
+    "dayjs": "1.11.23",
+    "decimal.js": "10.6.0"
+  }
+}

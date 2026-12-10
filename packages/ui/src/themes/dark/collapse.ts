@@ -1,0 +1,16 @@
+export default {
+  '--mp-collapse-title-text-color': '#fff',
+  '--mp-collapse-title-bg': 'var(--mp-color-bg-4)',
+  '--mp-collapse-title-bg-active': 'var(--mp-color-bg-4)',
+  '--mp-collapse-title-bg-disabled': 'var(--mp-color-bg-4)',
+  '--mp-collapse-content-bg': 'var(--mp-color-bg-4)',
+  '--mp-collapse-content-text-color': '#fff',
+  '--mp-collapse-title-font-size': 'var(--mp-font-size-lg)',
+  '--mp-collapse-title-padding-vertical': '10px',
+  '--mp-collapse-title-padding-horizontal': '12px',
+  '--mp-collapse-content-font-size': 'var(--mp-font-size-md)',
+  '--mp-collapse-content-padding-vertical': '10px',
+  '--mp-collapse-item-margin-top': '16px',
+  '--mp-collapse-title-text-color-disabled': '#bdbdbd',
+  '--mp-collapse-item-border-color': 'var(--mp-color-border-2)',
+}

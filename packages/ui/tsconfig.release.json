@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "react",
+      "react-dom"
+    ],
+    "rootDir": ".."
+  },
+  "include": [
+    "src/index.ts",
+    "src/cascader/presentations/index.ts",
+    "src/table/features/filter/index.ts",
+    "src/table/features/filter/client/index.ts",
+    "src/table/features/sort/index.ts",
+    "src/table/features/sort/client/index.ts"
+  ]
+}

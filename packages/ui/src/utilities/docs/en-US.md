@@ -1,0 +1,38 @@
+# Utility classes
+
+[Open the example source](../example/basic.en-US.tsx)
+
+```tsx
+import "@maple-design/ui-react/utilities/style";
+
+const statuses = ["primary", "success", "warning", "danger", "info"];
+
+export default function UtilitiesExample() {
+  return (
+    <section aria-label="Utility classes">
+      <h3>Color</h3>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        {statuses.map(status => <span key={status} className={`mp-${status} mp-bg-${status}`}>mp-{status}</span>)}
+      </div>
+      {[1, 2, 3, 4].map(level => (
+        <p key={level} className={`mp-text-${level} mp-fill-${level}`}>mp-text-{level} · mp-fill-{level}</p>
+      ))}
+      {[0, 1, 2].map(level => <p key={level} className={`mp-bg-${level}`}>mp-bg-{level}</p>)}
+      <h3>Spacing</h3>
+      <div className="mp-fill-2" style={{ display: "flow-root" }}>
+        <div className="mp-bg-primary" style={{ marginTop: 16, paddingInline: 8 }}>16px / 8px</div>
+        <div className="mp-bg-primary" style={{ padding: 16 }}>16px</div>
+        <div className="mp-bg-primary" style={{ margin: "8px 24px" }}>8px / 24px</div>
+      </div>
+      <h3>Flex layout</h3>
+      <div className="mp-fill-1" style={{ display: "flex", justifyContent: "space-between", padding: 8 }}>
+        <span>Start</span><span>space-between</span><span className="mp-primary">End</span>
+      </div>
+      <h3>Corner radius</h3>
+      {[4, 6, 8].map(radius => (
+        <p key={radius} className="mp-bg-1" style={{ padding: 8, borderRadius: radius }}>{radius}px</p>
+      ))}
+    </section>
+  );
+}
+```

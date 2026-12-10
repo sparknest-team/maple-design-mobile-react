@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maple react Playground</title>
+</head>
+<body>
+  <header><h1>Maple Playground</h1></header>
+  <main>
+    <section>
+      <label for="source">Example source</label>
+      <textarea id="source" spellcheck="false"></textarea>
+      <div class="actions">
+        <button id="run">Run</button><button id="share">Copy share link</button><button id="download">Download source</button>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+    <section aria-label="Preview"><div id="preview"></div></section>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

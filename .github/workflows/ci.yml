@@ -1,15 +1,67 @@
 name: CI
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      pull_request_number:
+        description: Optional PR number from release automation
+        required: false
+        type: string
+  workflow_call:
+    inputs:
+      prepare_release:
+        type: boolean
+        default: false
+    secrets:
+      DESIGN_UI_TOKEN:
+        required: true
 jobs:
   quality:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: source
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: source
+      - uses: actions/checkout@v4
+        with:
+          repository: sparknest-team/design-ui-react
+          path: design-ui-react
+          token: ${{ secrets.DESIGN_UI_TOKEN }}
       - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: source/package.json
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 26.13.1
           cache: pnpm
+          cache-dependency-path: |
+            source/pnpm-lock.yaml
+            design-ui-react/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+        working-directory: design-ui-react
+      - run: pnpm check
+        working-directory: design-ui-react
       - run: pnpm install --frozen-lockfile
       - run: pnpm check:styles
       - run: pnpm quality
+      - name: Verify packed UI with React 18 peers
+        run: |
+          npm install --prefix "$RUNNER_TEMP/react18" --ignore-scripts --no-audit --no-fund react@18.3.1 react-dom@18.3.1 @types/react@18.3.32 @types/react-dom@18.3.7
+          REACT_CONSUMER_MODULES="$RUNNER_TEMP/react18/node_modules" pnpm package:check
+      - name: Pack verified packages for release
+        if: inputs.prepare_release
+        run: |
+          mkdir -p "$RUNNER_TEMP/verified-packages"
+          for dir in icons preset-tailwindcss preset-unocss resolver touch-emulator ui vite-plugins; do
+            pnpm --dir "packages/$dir" pack --pack-destination "$RUNNER_TEMP/verified-packages"
+          done
+      - uses: actions/upload-artifact@v4
+        if: inputs.prepare_release
+        with:
+          name: verified-packages
+          path: ${{ runner.temp }}/verified-packages/*.tgz
+          if-no-files-found: error

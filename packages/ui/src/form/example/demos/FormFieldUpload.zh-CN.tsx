@@ -1,0 +1,39 @@
+import { useState } from "react";
+import { zhCN } from "@maple-design/ui-react/locale";
+import type { UploadFileItem } from "@maple-design/ui-react/upload";
+
+type EditMode = "direct" | "popup";
+const presentations = [
+  { value: "direct", label: "直接编辑" },
+  { value: "popup", label: "弹层编辑" },
+];
+
+type Model = { attachments: UploadFileItem[] };
+
+export default function FormFieldUpload() {
+  const [editMode, setEditMode] = useState<EditMode>("popup");
+  const [model, setModel] = useState<Model>({ attachments: [] });
+
+  return (
+    <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}>
+      <section aria-label="附件字段">
+        <MpForm.Item layout="vertical" label="字段展示方式">
+          <MpRadioGroup aria-label="字段展示方式" options={presentations}
+            variant="button" size="sm" value={editMode} editMode="direct"
+            onValueChange={mode => {
+              if (mode === "direct" || mode === "popup") setEditMode(mode);
+            }}/>
+        </MpForm.Item>
+        <MpForm model={model} editMode={editMode}>
+          <MpForm.Item field="attachments" label="附件">
+            <MpUpload autoUpload={false} value={model.attachments}
+              onValueChange={attachments => setModel(previous => ({ ...previous, attachments }))}/>
+          </MpForm.Item>
+        </MpForm>
+        <pre aria-label="当前模型">{JSON.stringify({
+          attachments: model.attachments.map(({ name, status }) => ({ name, status })),
+        }, null, 2)}</pre>
+      </section>
+    </MpLocaleProvider>
+  );
+}

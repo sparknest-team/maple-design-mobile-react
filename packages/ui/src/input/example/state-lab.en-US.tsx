@@ -1,0 +1,38 @@
+import { useState } from "react";
+export default function InputStates() {
+  const [value, setValue] = useState("Example content");
+  const [disabled, setDisabled] = useState(false),
+    [readOnly, setReadOnly] = useState(false),
+    [error, setError] = useState(false);
+  return (
+    <MpSpace direction="column" size={16}>
+      <MpSpace wrap>
+        <MpCheckbox
+          checked={disabled}
+          onValueChange={(next) => setDisabled(next === true)}
+        >
+          disabled
+        </MpCheckbox>
+        <MpCheckbox
+          checked={readOnly}
+          onValueChange={(next) => setReadOnly(next === true)}
+        >
+          readonly
+        </MpCheckbox>
+        <MpCheckbox
+          checked={error}
+          onValueChange={(next) => setError(next === true)}
+        >
+          error
+        </MpCheckbox>
+      </MpSpace>
+      <MpInput
+        value={value}
+        onValueChange={(next) => setValue(next ?? "")}
+        disabled={disabled}
+        readOnly={readOnly}
+        error={error}
+      />
+    </MpSpace>
+  );
+}
