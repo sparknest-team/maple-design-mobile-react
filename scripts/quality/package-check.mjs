@@ -775,7 +775,8 @@ try {
       globalThis.process = runtime;
     }
   `], { cwd: consumer, stdio: "inherit" });
-  execFileSync(process.execPath, ["--no-experimental-require-module", "--input-type=module", "--eval", `
+  const runtimeCheckFile = path.join(consumer, "check-runtime-exports.mjs");
+  await writeFile(runtimeCheckFile, `
     import assert from "node:assert/strict";
     import { createRequire } from "node:module";
     const require = createRequire(import.meta.url);
@@ -2116,7 +2117,8 @@ try {
         throw new Error(entry + " does not expose the same component from its root and subpath");
       }
     }
-  `], { cwd: consumer, stdio: "inherit" });
+  `);
+  execFileSync(process.execPath, ["--no-experimental-require-module", runtimeCheckFile], { cwd: consumer, stdio: "inherit" });
   const paletteImports = uiBuild.modules.filter(name => name.startsWith("themes/"))
     .map((name, index) => `import palette${index} from "${pkg.name}/${name}";\nthemes.push(palette${index});`);
   await writeFile(path.join(consumer, "date-types.tsx"), [
