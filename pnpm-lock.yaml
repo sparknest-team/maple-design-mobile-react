@@ -69,8 +69,8 @@ importers:
   packages/cli:
     dependencies:
       '@sparknest/ui-build-react':
-        specifier: ^0.2.0
-        version: 0.2.0(typescript@7.1.0-beta)
+        specifier: ^0.3.2
+        version: 0.3.2(typescript@7.1.0-beta)
 
   packages/icons:
     dependencies:
@@ -128,8 +128,8 @@ importers:
         specifier: workspace:*
         version: link:../use
       '@sparknest/ui-doc-preview-react':
-        specifier: ^0.2.0
-        version: 0.2.0(react@19.2.0)
+        specifier: ^0.3.2
+        version: 0.3.2(react@19.2.0)
       shiki:
         specifier: 4.6.0
         version: 4.6.0
@@ -826,14 +826,14 @@ packages:
   '@shikijs/vscode-textmate@10.1.0':
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
 
-  '@sparknest/ui-build-react@0.2.0':
-    resolution: {integrity: sha512-bxicnoBKPzcOXxfgIclIBYNy11QEY4pcqGCe07Ikf094Up3bZ6P+3Cgpci9PY0kRHLoUymdLTYyhjd2U6fF6JA==}
+  '@sparknest/ui-build-react@0.3.2':
+    resolution: {integrity: sha512-jQ13GpXnQjfHWhhtgtP41OhVVW91cM7Saquyt1k+ly24wr8SVZiIYJP+6WUNw82za+fRuOhuZTk0W73p4PAMow==}
     engines: {node: '>=26.13.1'}
     peerDependencies:
       typescript: '>=7.1.0-beta'
 
-  '@sparknest/ui-doc-preview-react@0.2.0':
-    resolution: {integrity: sha512-W8rh6601elBwjFZ34L/KZJXoTX7leQKLs/6YbcFEOJa2Vp09duLdtuLnlMthLkh9lhTbsQmHHZh+j0nIqyVVSw==}
+  '@sparknest/ui-doc-preview-react@0.3.2':
+    resolution: {integrity: sha512-Gig4rfUEUttLYazC+1LamtDn9F5CbOh3BW+mXT3Oq7v7ChaKybuYz21rqy4qqIRShqSwd+26yikPJZdy6Q/SMA==}
     engines: {node: '>=26.13.1'}
     peerDependencies:
       react: ^18.3.1 || ^19.0.0
@@ -3011,7 +3011,7 @@ snapshots:
 
   '@shikijs/vscode-textmate@10.1.0': {}
 
-  '@sparknest/ui-build-react@0.2.0(typescript@7.1.0-beta)':
+  '@sparknest/ui-build-react@0.3.2(typescript@7.1.0-beta)':
     dependencies:
       less: 4.2.2
       tsdown: 0.23.7(typescript@7.1.0-beta)
@@ -3032,7 +3032,7 @@ snapshots:
       - unrun
       - vue-tsc
 
-  '@sparknest/ui-doc-preview-react@0.2.0(react@19.2.0)':
+  '@sparknest/ui-doc-preview-react@0.3.2(react@19.2.0)':
     dependencies:
       prism-react-renderer: 2.4.1(react@19.2.0)
       react: 19.2.0
