@@ -1,0 +1,5 @@
+import { createIcon } from "./create-icon";
+
+export const IconShareFill = createIcon("share-fill", {"viewBox": "0 0 24 24", "fill": "currentColor"}, <>
+  <path d="m21 12-7-7v4C7 10 4 15 3 20c2.5-3.5 6-5.1 11-5.1V19z"/>
+</>);

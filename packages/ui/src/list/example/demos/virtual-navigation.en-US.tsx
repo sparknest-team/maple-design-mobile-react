@@ -1,0 +1,28 @@
+import { useRef, useState } from "react";
+import type { ListInstance } from "@maple-design/ui-react/list";
+
+const locations = ["Reception", "South gate", "East gate"];
+const parcels = Array.from({ length: 100 }, (_, index) => ({
+  id: String(index + 1).padStart(3, "0"),
+  location: locations[index % locations.length],
+}));
+const reversedParcels = [...parcels].reverse();
+
+export default function PickupList() {
+  const list = useRef<ListInstance>(null);
+  const [reversed, setReversed] = useState(false);
+  const [virtual, setVirtual] = useState(true);
+  return (
+    <div>
+      <label><input type="checkbox" checked={virtual} onChange={event => setVirtual(event.target.checked)} />Virtual scrolling</label>
+      <MpList ref={list} header="Parcels for pickup" data={reversed ? reversedParcels : parcels}
+        maxHeight={160} scrollbar={{ type: "track" }}
+        virtualListProps={virtual ? { height: 160, estimatedSize: 40, itemKey: "id", buffer: 2 } : undefined}
+        footer={<>
+          <button type="button" onClick={() => setReversed(value => !value)}>Reverse order</button>
+          <button type="button" disabled={!virtual} onClick={() => list.current?.scrollIntoView({ key: "075", align: "top" })}>Find parcel 075</button>
+        </>}
+        renderItem={({ item }) => <MpList.Item prefix={item.id}>{item.location}</MpList.Item>} />
+    </div>
+  );
+}

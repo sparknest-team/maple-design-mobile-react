@@ -1,0 +1,13 @@
+.mp-split-button > .mp-trigger > .mp-button {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.mp-split-button > :is(.mp-button--variant-outline, .mp-button--variant-standard)
+  + .mp-trigger > :is(.mp-button--variant-outline, .mp-button--variant-standard) {
+  border-inline-start: none;
+}
+
+.mp-split-button > .mp-button--variant-text + .mp-trigger > .mp-button--variant-text {
+  border-inline-start: thin solid currentColor;
+}

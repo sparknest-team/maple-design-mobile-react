@@ -1,0 +1,89 @@
+.mp-col {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.create-span(@i) when (@i >= 0) {
+  .mp-col--span-@{i} when (@i = 0) {
+    display: none;
+  }
+  .mp-col--span-@{i} when (@i > 0) {
+    display: block;
+    flex: 0 0 (@i * 100% / 24);
+    width: (@i * 100% / 24);
+  }
+  .create-span(@i - 1);
+}
+
+.create-offset(@i) when (@i >= 0) {
+  .mp-col--offset-@{i} {
+    margin-inline-start: (@i * 100% / 24);
+  }
+  .create-offset(@i - 1);
+}
+
+.mp-col--order {
+  order: var(--mp-col-order);
+}
+
+.create-responsive(@mode, @i) when (@i >= 0) {
+  .mp-col--span-@{mode}-@{i} when (@i = 0) {
+    display: none;
+  }
+  .mp-col--span-@{mode}-@{i} when (@i > 0) {
+    display: block;
+    flex: 0 0 (@i * 100% / 24);
+    width: (@i * 100% / 24);
+  }
+  .create-responsive(@mode, @i - 1);
+}
+
+.create-responsive-offset(@mode, @i) when (@i >= 0) {
+  .mp-col--offset-@{mode}-@{i} {
+    margin-inline-start: (@i * 100% / 24);
+  }
+  .create-responsive-offset(@mode, @i - 1);
+}
+
+.create-responsive-order(@mode) {
+  .mp-col--order-@{mode} {
+    order: var(~'--mp-col-order-@{mode}');
+  }
+}
+
+.create-span(24);
+.create-offset(24);
+
+.create-responsive(xs, 24);
+.create-responsive-offset(xs, 24);
+.create-responsive-order(xs);
+
+@media (min-width: 576px) {
+  .create-responsive(sm, 24);
+  .create-responsive-offset(sm, 24);
+  .create-responsive-order(sm);
+}
+
+@media (min-width: 768px) {
+  .create-responsive(md, 24);
+  .create-responsive-offset(md, 24);
+  .create-responsive-order(md);
+}
+
+@media (min-width: 992px) {
+  .create-responsive(lg, 24);
+  .create-responsive-offset(lg, 24);
+  .create-responsive-order(lg);
+}
+
+@media (min-width: 1200px) {
+  .create-responsive(xl, 24);
+  .create-responsive-offset(xl, 24);
+  .create-responsive-order(xl);
+}
+
+@media (min-width: 1600px) {
+  .create-responsive(xxl, 24);
+  .create-responsive-offset(xxl, 24);
+  .create-responsive-order(xxl);
+}

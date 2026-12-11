@@ -1,0 +1,7 @@
+import { createIcon } from "./create-icon";
+
+export const IconSoundFill = createIcon("sound-fill", {"stroke": "currentColor", "viewBox": "0 0 48 48", "fill": "none"}, <>
+  <path fill="currentColor" stroke="none" d="m14 15 10-7v32l-10-7H6V15z"/>
+  <path fill="currentColor" stroke="none" d="M24.924 6.226A2 2 0 0 1 26 8v32a2 2 0 0 1-3.147 1.639L13.37 35H6a2 2 0 0 1-2-2V15a2 2 0 0 1 2-2h7.37l9.483-6.638a2 2 0 0 1 2.07-.136M35.314 35.042c6.248-6.249 6.248-16.38 0-22.628l2.828-2.828c7.81 7.81 7.81 20.474 0 28.284z"/>
+  <path fill="currentColor" stroke="none" d="M29.657 29.728a8 8 0 0 0 0-11.314l2.828-2.828c4.687 4.686 4.687 12.284 0 16.97z"/>
+</>);

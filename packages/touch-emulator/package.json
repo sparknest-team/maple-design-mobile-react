@@ -1,0 +1,26 @@
+{
+  "name": "@maple-design/touch-emulator-react",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sparknest-team/maple-design-mobile-react.git",
+    "directory": "packages/touch-emulator"
+  },
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./auto": "./auto.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "auto.js"
+  ],
+  "sideEffects": [
+    "./auto.js"
+  ]
+}

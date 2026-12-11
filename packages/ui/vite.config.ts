@@ -1,0 +1,49 @@
+import AutoImport from "unplugin-auto-import/vite";
+import { MapleResolver } from "../resolver/index.cjs";
+import { defineConfig } from "vite";
+import { demoSourceModules, localizedDocsPages, standaloneDemoSources } from "@sparknest/ui-doc-preview-react/vite";
+import react from "@vitejs/plugin-react";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { docLanguages, localizedComponentPages, localizedGuidePages } from "./docs/doc-routes.ts";
+import { documentationReference } from "./docs/reference-assets.ts";
+import { standaloneSource } from "./docs/standalone-source.ts";
+import { uiSourceEntries } from "./source-entries.ts";
+// Lightning CSS Features.DirSelector. Preserve document direction independently of language.
+const preserveDirSelector = 1 << 2;
+const resolverIdentifiers: string[] = (
+  JSON.parse(readFileSync(fileURLToPath(new URL("../resolver/registry.json", import.meta.url)), "utf8")) as [string, unknown][]
+).map(([name]) => name);
+
+export default defineConfig({
+  plugins: [AutoImport({ resolvers: [MapleResolver()], include: [/\.tsx$/], dts: false }),
+    react(),
+    demoSourceModules(MapleResolver(), { identifiers: resolverIdentifiers }),
+    standaloneDemoSources(standaloneSource, { query: "?standalone" }),
+    localizedDocsPages({
+      languages: docLanguages,
+      componentPaths: localizedComponentPages,
+      guidePaths: localizedGuidePages,
+      examplesDir: "src",
+      examplesPattern: (language) => `*/example/**/*.${language}.tsx`,
+    }),
+    documentationReference(),
+    uiSourceEntries,
+  ],
+  base: "./",
+  resolve: {
+    dedupe: ["react", "react-dom"],
+    alias: {
+      "@maple-design/icons-react/style.css": fileURLToPath(new URL("../icons/style.css", import.meta.url)),
+      "@maple-design/icons-react": fileURLToPath(new URL("../icons/src", import.meta.url)),
+      "@maple-design/shared-react": fileURLToPath(
+        new URL("../shared/src/index.ts", import.meta.url),
+      ),
+      "@maple-design/use-react": fileURLToPath(
+        new URL("../use/src/index.ts", import.meta.url),
+      ),
+    },
+  },
+  css: { lightningcss: { exclude: preserveDirSelector }, preprocessorOptions: { less: { javascriptEnabled: true } } },
+  build: { outDir: "dist" },
+});

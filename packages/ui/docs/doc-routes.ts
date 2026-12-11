@@ -1,0 +1,104 @@
+import navigation from "./component-navigation.json" with { type: "json" };
+
+export const docLanguages = ["zh-CN", "en-US"] as const;
+export const dedicatedComponentPages = ["button", "input", "date", "date-range", "time", "time-range"];
+export const localizedComponentPages = navigation.components
+  .map(({ id }) => id)
+  .filter(id => id !== "map");
+
+export const i18nGuideRoute = "guide/i18n";
+export const quickstartRoute = "guide/quickstart";
+export const toolsRoute = "guide/ai";
+export const referenceGuideRoute = "guide/llms";
+export const mcpGuideRoute = "guide/mcp";
+export const practicesRoute = "practices";
+export const formPracticeRoute = "practices/form";
+export const listPracticeRoute = "practices/list";
+export const detailPracticeRoute = "practices/detail";
+export const cardPracticeRoute = "practices/card";
+export const resultPracticeRoute = "practices/result";
+export const dashboardPracticeRoute = "practices/dashboard";
+export const practicePages = [
+  { id: "dashboard", route: dashboardPracticeRoute, demo: "ProjectDashboard" },
+  { id: "form", route: formPracticeRoute, demo: "ProjectApplication" },
+  { id: "list", route: listPracticeRoute, demo: "ProjectList" },
+  { id: "detail", route: detailPracticeRoute, demo: "ProjectDetail" },
+  { id: "card", route: cardPracticeRoute, demo: "ProjectCards" },
+  { id: "result", route: resultPracticeRoute, demo: "ProjectResult" },
+] as const;
+
+export function isPracticeRoute(route: string) {
+  return route === practicesRoute || practicePages.some(page => page.route === route);
+}
+const themesRoute = "themes";
+export const styleGuideRoute = "guide/style";
+export const styleUtilitiesRoute = styleGuideRoute + "/utilities";
+export const styleTopics = ["color", "palette", "typography", "elevation", "atomic-css", "atomic-usage"] as const;
+export type StyleTopic = typeof styleTopics[number];
+export const localizedGuidePages = [quickstartRoute, i18nGuideRoute, toolsRoute, referenceGuideRoute, mcpGuideRoute, practicesRoute, ...practicePages.map(page => page.route), themesRoute, styleGuideRoute, styleUtilitiesRoute, ...styleTopics.map(topic => styleGuideRoute + "/" + topic)];
+
+export function styleGuideSection(hash: string) {
+  if (hash === styleGuideRoute || hash === "components/style") return "style";
+  if (hash === styleUtilitiesRoute || hash === "components/utilities") return "utilities";
+  return styleTopics.find(topic => hash === styleGuideRoute + "/" + topic);
+}
+
+const localizedDocsPath = /\/(zh-CN|en-US)\/((?:components\/[^/]+|guide\/[\w-]+(?:\/[\w-]+)?|practices(?:\/[\w-]+)?|themes))(\/(?:index\.html)?)?$/;
+
+function isPublishedPage(page: string) {
+  if (page.startsWith("components/")) return localizedComponentPages.includes(page.slice("components/".length));
+  return localizedGuidePages.includes(page);
+}
+
+function localizedPage(pathname: string) {
+  const match = localizedDocsPath.exec(pathname);
+  return match && isPublishedPage(match[2]) ? match : undefined;
+}
+
+export function docsHref(
+  route: string,
+  language: (typeof docLanguages)[number],
+  pathname = window.location.pathname,
+) {
+  const page = route === "components/themes" ? themesRoute : route;
+  if (!isPublishedPage(page)) return "#" + route;
+  return docsAssetHref(language + "/" + page + "/", pathname);
+}
+
+export function docsAssetHref(filename: string, pathname = window.location.pathname) {
+  const current = localizedPage(pathname);
+  const base = current ? pathname.slice(0, current.index) : pathname.replace(/(?:\/index\.html|\/)$/, "");
+  return base + "/" + filename;
+}
+
+export function localizeDocsPath(pathname: string, language: (typeof docLanguages)[number]) {
+  if (localizedPage(pathname)) {
+    return pathname.replace(localizedDocsPath, `/${language}/$2$3`);
+  }
+}
+
+export function readDocsLocation({ pathname, hash }: Pick<Location, "pathname" | "hash">) {
+  const route = hash.slice(1);
+  const localized = localizedPage(pathname);
+  if (!localized) return { hash: route };
+  const [, language, path] = localized;
+  const page = path === themesRoute ? "components/themes" : path;
+
+  if (!route) return { hash: page, language };
+  if (route.includes("/") || ["start", "tools", "layout"].includes(route)) {
+    return { hash: route, language };
+  }
+  if (localizedGuidePages.includes(page)) {
+    return { hash: styleGuideSection(page) && route === "utilities" ? styleUtilitiesRoute : page, language };
+  }
+  const component = page.slice("components/".length);
+  const pickerId = component.replace(/-/g, "") + "picker";
+  if (["date", "date-range", "time", "time-range"].includes(component) &&
+    ["picker", component + "-picker", pickerId, pickerId + "-range-panel"].includes(route)) {
+    return { hash: page + "/" + component + "-picker", language };
+  }
+  const anchor = route === "api" || (component === "form" && route === "formitem-props")
+    ? component + "-api"
+    : route;
+  return { hash: page + "/" + anchor, language };
+}

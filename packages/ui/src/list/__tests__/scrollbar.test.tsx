@@ -1,0 +1,20 @@
+import { afterEach, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { List } from "..";
+afterEach(cleanup);
+it("honors ordinary viewport options, forwards the original event, and bypasses custom bars in virtual mode",()=>{
+  const scroll=vi.fn();
+  const options={type:"track" as const,hide:true,outerClass:["frame",{accent:true}],outerStyle:{paddingTop:7}};
+  const view=render(<List scrollbar={options} onScroll={scroll} maxHeight="12rem"><List.Item>Row</List.Item></List>);
+  const viewport=screen.getByRole("list").parentElement!;
+  expect(viewport.parentElement?.className).toContain("frame accent");
+  expect(viewport.parentElement?.style.paddingTop).toBe("7px");
+  expect(viewport.style.maxHeight).toBe("12rem");
+  const event=new Event("scroll");
+  fireEvent(viewport,event);
+  expect(scroll.mock.calls).toEqual([[event]]);
+  view.rerender(<List scrollbar={false}><List.Item>Row</List.Item></List>);
+  expect(document.querySelector(".frame")).toBeNull();
+  view.rerender(<List data={[1]} scrollbar={options} virtualListProps={{height:45}} renderItem={()=> <List.Item>Virtual</List.Item>}/>);
+  expect(document.querySelector(".frame")).toBeNull();
+});

@@ -1,0 +1,17 @@
+@import './token.less';
+
+.mp-watermark {
+  position: relative;
+  overflow: hidden;
+
+  &__layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-repeat: repeat;
+
+    &--fullscreen {
+      position: fixed;
+    }
+  }
+}

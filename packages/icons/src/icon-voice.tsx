@@ -1,0 +1,5 @@
+import { createIcon } from "./create-icon";
+
+export const IconVoice = createIcon("voice", {"stroke": "currentColor", "viewBox": "0 0 48 48", "fill": "none"}, <>
+  <path d="M41 21v1c0 8.837-7.163 16-16 16h-2c-8.837 0-16-7.163-16-16v-1m17 17v6m0-14a9 9 0 0 1-9-9v-6a9 9 0 1 1 18 0v6a9 9 0 0 1-9 9Z"/>
+</>);

@@ -1,0 +1,38 @@
+@import '../../_components/picker-field/style/temporal-mixins.less';
+.mp-time-picker {
+  width: 100%;
+  min-width: ~'min(100%, var(--mp-time-picker-min-width))';
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--mp-time-picker-border-radius);
+  font-size: var(--mp-time-picker-font-size);
+  background: var(--mp-time-picker-body-background);
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--mp-sys-space-2);
+    > .mp-button--variant-text {
+      margin-inline-end: auto;
+    }
+    padding: var(--mp-time-picker-actions-padding);
+  }
+}
+.mp-time-picker {
+  &__wheel {
+    .temporal-wheel();
+    .temporal-inset();
+  }
+  &__wheel-panel {
+    min-width: 0;
+  }
+  &__column-labels {
+    .temporal-column-labels();
+    height: var(--mp-time-picker-column-label-height);
+    margin-inline: var(--mp-internal-temporal-panel-inset);
+  }
+  &__column-label {
+    .temporal-column-label();
+  }
+}

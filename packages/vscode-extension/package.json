@@ -1,0 +1,62 @@
+{
+  "name": "maple-vscode-extension-react",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "displayName": "Maple React",
+  "publisher": "sparknest",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./extension.cjs",
+  "files": [
+    "extension.cjs",
+    "catalog.json"
+  ],
+  "activationEvents": [
+    "onLanguage:typescriptreact",
+    "onLanguage:javascriptreact"
+  ],
+  "scripts": {
+    "build": "node generate.mjs",
+    "prepack": "node generate.mjs"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "maple-react.openDocumentation",
+        "title": "Maple React: Open documentation"
+      },
+      {
+        "command": "maple-react.openPlayground",
+        "title": "Maple React: Open playground"
+      },
+      {
+        "command": "maple-react.openSelection",
+        "title": "Maple React: Open selection in playground"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "maple-react.openSelection",
+          "when": "editorHasSelection"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Maple React",
+      "properties": {
+        "maple-react.documentationUrl": {
+          "type": "string",
+          "default": "https://github.com/sparknest-team/maple-design-mobile-react"
+        },
+        "maple-react.playgroundUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:5173/"
+        }
+      }
+    }
+  }
+}

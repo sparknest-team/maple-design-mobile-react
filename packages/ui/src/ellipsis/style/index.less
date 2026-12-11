@@ -1,0 +1,27 @@
+@import './token.less';
+
+.mp-ellipsis {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  vertical-align: bottom;
+  -webkit-tap-highlight-color: transparent;
+  &--clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+  }
+  &--line {
+    display: block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  &--cursor {
+    cursor: pointer;
+  }
+  &--expand {
+    display: block;
+    white-space: normal;
+    overflow: visible;
+  }
+}

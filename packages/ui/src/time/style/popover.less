@@ -1,0 +1,45 @@
+:root {
+  --mp-time-popover-width: 320px;
+  --mp-time-popover-gap: 32px;
+  --mp-time-popover-max-height: calc(100dvh - var(--mp-time-popover-gap));
+  --mp-time-panel-background: var(--mp-sys-color-surface-overlay);
+  --mp-time-panel-border: var(--mp-color-border-2);
+  --mp-time-panel-radius: 8px;
+  --mp-time-panel-actions-padding: 8px;
+}
+
+.mp-time-field-popover {
+  .mp-time__panel,
+  .mp-time-range__panel {
+    box-sizing: border-box;
+    width: var(--mp-time-popover-width);
+    max-width: calc(100vw - var(--mp-time-popover-gap));
+    max-height: min(var(--mp-time-popover-max-height), var(--mp-trigger-available-height, 100dvh));
+    background: var(--mp-time-panel-background);
+    border: 1px solid var(--mp-time-panel-border);
+    border-radius: var(--mp-time-panel-radius);
+    overflow: auto;
+    --mp-time-picker-min-width: 0px;
+  }
+
+  .mp-time-picker,
+  .mp-time-range-picker {
+    overflow: visible;
+    box-shadow: none;
+  }
+
+  .mp-time-picker__actions,
+  .mp-time-range-picker__actions {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 1;
+    padding: var(--mp-time-panel-actions-padding);
+    background: var(--mp-time-panel-background);
+    border-top: 1px solid var(--mp-time-panel-border);
+  }
+
+  .mp-picker__option {
+    box-sizing: border-box;
+    padding-inline: 0;
+  }
+}

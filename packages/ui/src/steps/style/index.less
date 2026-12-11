@@ -1,0 +1,94 @@
+@import './token.less';
+@import './circle.less';
+@import './dot.less';
+@import './arrow.less';
+@import './navigation.less';
+
+.mp-steps {
+  display: flex;
+
+  &-changeable {
+    .mp-steps-item-title,
+    .mp-steps-item-description {
+      transition: all var(~'--mp-steps-transition-duration-1') var(~'--mp-steps-transition-timing-function-linear');
+    }
+  }
+
+  &-changeable:not(&-mode-arrow) &-item:not(&-item-active):not(&-item-disabled),
+  &-changeable&-mode-arrow &-item:not(&-item-active):not(&-item-disabled):not(&-item-process):not(&-item-error) {
+    cursor: pointer;
+
+    &:hover {
+      .mp-steps-item-content {
+        .mp-steps-item-title,
+        .mp-steps-item-description {
+          color: var(~'--mp-steps-changeable-hover-text-color');
+        }
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-steps-item-title,
+  .mp-steps-item-description {
+    transition: none !important;
+  }
+}
+
+// Line Less
+.mp-steps {
+  &-show-line:not(&-vertical):not(&-mode-arrow):not(&-mode-navigation) &-item-title::after {
+    display: flex !important;
+  }
+}
+
+// Direction
+.mp-steps {
+  &-vertical {
+    flex-direction: column;
+  }
+
+  &-vertical &-item {
+    &:not(:last-child) {
+      min-height: var(~'--mp-steps-vertical-item-min-height');
+    }
+
+    &-title::after {
+      display: none !important;
+    }
+
+    &-description {
+      max-width: none;
+    }
+  }
+}
+
+// Label vertical
+.mp-steps {
+  &-label-vertical &-item {
+    &:last-child {
+      flex: 1;
+    }
+
+    &-content {
+      display: block;
+      width: 100%;
+      text-align: center;
+    }
+
+    &-description {
+      max-width: none;
+    }
+  }
+}
+
+// Only directional geometry is mirrored; titles, numbers and custom icons stay readable.
+.mp-steps:dir(rtl) {
+  &.mp-steps-mode-dot.mp-steps-vertical .mp-steps-item-tail {
+    transform: translateX(50%);
+  }
+  &.mp-steps-mode-navigation .mp-steps-item-content::after {
+    transform: rotate(-45deg);
+  }
+}

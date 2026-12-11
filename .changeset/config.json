@@ -1,0 +1,32 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
+  "changelog": [
+    "@changesets/changelog-github",
+    {
+      "repo": "sparknest-team/maple-design-mobile-react"
+    }
+  ],
+  "commit": false,
+  "fixed": [
+    [
+      "@maple-design/icons-react",
+      "@maple-design/preset-tailwindcss-react",
+      "@maple-design/preset-unocss-react",
+      "@maple-design/resolver-react",
+      "@maple-design/touch-emulator-react",
+      "@maple-design/ui-react",
+      "@maple-design/vite-plugins-react"
+    ]
+  ],
+  "linked": [],
+  "access": "public",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": [
+    "@maple-design/cli-react",
+    "@maple-design/shared-react",
+    "@maple-design/ui-playground-react",
+    "@maple-design/use-react",
+    "maple-vscode-extension-react"
+  ]
+}

@@ -1,0 +1,88 @@
+import { useEffect, useRef, useState } from "react";
+import type { CheckboxValue } from "@maple-design/ui-react/checkbox";
+
+const devices = [
+  { label: "异步设备", value: "remote" },
+  { label: "设备 A", value: "a" },
+  { label: "设备 B", value: "b" },
+  { label: "停用设备", value: "locked", disabled: true },
+];
+
+export default function AsyncSelection() {
+  const [value, setValue] = useState<CheckboxValue[] | null>(["remote"]);
+  const [options, setOptions] = useState<typeof devices>([]);
+  const [manual, setManual] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [applied, setApplied] = useState(0);
+  const [ignored, setIgnored] = useState(0);
+  const [changes, setChanges] = useState(0);
+  const [pending, setPending] = useState(0);
+  const queued = useRef<Array<() => void>>([]);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const version = useRef(0);
+  const sequence = useRef(0);
+
+  useEffect(() => () => {
+    clearTimeout(timer.current);
+    queued.current = [];
+    version.current++;
+  }, []);
+
+  function cancel() {
+    clearTimeout(timer.current);
+    version.current++;
+    setLoading(false);
+  }
+
+  function remove() {
+    cancel();
+    setOptions([]);
+  }
+
+  function load() {
+    cancel();
+    const ticket = version.current;
+    const id = ++sequence.current;
+    setLoading(true);
+    function complete() {
+      if (ticket !== version.current) {
+        setIgnored(count => count + 1);
+        return;
+      }
+      setApplied(id);
+      setOptions(devices);
+      setLoading(false);
+    }
+    if (manual) {
+      queued.current.push(complete);
+      setPending(queued.current.length);
+    } else {
+      timer.current = setTimeout(complete, 800);
+    }
+  }
+
+  function settle(latest: boolean) {
+    const complete = latest ? queued.current.pop() : queued.current.shift();
+    setPending(queued.current.length);
+    complete?.();
+  }
+
+  return <MpSpace className="checkbox-async-demo" direction="column">
+    <p>业务值独立于当前选项，加载或移除选项不会清空已选值：{JSON.stringify(value, null, 2)}</p>
+    <MpCheckbox editMode="direct" checked={manual} onValueChange={next => {
+      setManual(next === true);
+      remove();
+    }}>Manual responses / 手动返回</MpCheckbox>
+    <MpSpace wrap>
+      <MpButton size="sm" onClick={load}>加载选项</MpButton>
+      <MpButton size="sm" onClick={remove}>移除选项</MpButton>
+      <MpButton size="sm" disabled={!pending} onClick={() => settle(false)}>返回最早加载</MpButton>
+      <MpButton size="sm" disabled={!pending} onClick={() => settle(true)}>返回最新加载</MpButton>
+    </MpSpace>
+    <p aria-live="polite">{loading ? "加载中，可在完成前移除选项以取消本次加载。" : "加载完成后保留当前选值和键盘焦点。"}</p>
+    <MpCheckbox.Group editMode="direct" value={value} onValueChange={setValue} options={options} max={2}
+      onChange={() => setChanges(count => count + 1)} />
+    <p>用户变更次数：{changes}</p>
+    <p role="status">Applied: {applied} · Ignored: {ignored} · Pending: {pending}</p>
+  </MpSpace>;
+}

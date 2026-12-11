@@ -1,0 +1,48 @@
+import { useState } from "react";
+import type { TimeModelValue } from "@maple-design/ui-react/time";
+
+export default function SelectionEvents() {
+  const [value, setValue] = useState<TimeModelValue>("09:00");
+  const [readOnly, setReadOnly] = useState(false);
+  const [disabled, setDisabled] = useState(false);
+  const [immediate, setImmediate] = useState(false);
+  const [events, setEvents] = useState<{ id: number; detail: string }[]>([]);
+
+  function record(event: string, next?: TimeModelValue | boolean, dates?: Date | (Date | undefined)[]) {
+    const time = Array.isArray(dates)
+      ? dates.map(date => date?.toLocaleTimeString("en-US"))
+      : dates?.toLocaleTimeString("en-US");
+    const detail = JSON.stringify({ event, value: next ?? null, time: time ?? null });
+    setEvents(previous => [{ id: (previous[0]?.id ?? 0) + 1, detail }, ...previous].slice(0, 5));
+  }
+
+  return (
+    <MpSpace direction="column" size={12} style={{ width: "100%" }}>
+      <MpCheckbox checked={readOnly} onValueChange={v => setReadOnly(v === true)}>Read-only: focus allowed, edits blocked</MpCheckbox>
+      <MpCheckbox checked={disabled} onValueChange={v => setDisabled(v === true)}>Disabled: focus released, edits blocked</MpCheckbox>
+      <MpCheckbox checked={immediate} onValueChange={v => setImmediate(v === true)}>Commit immediately on selection</MpCheckbox>
+      <p style={{ margin: 0 }}>Select records drafts. Change records commits. Cancel leaves the model unchanged. Clear returns undefined.</p>
+      <MpTime
+        value={value}
+        onValueChange={setValue}
+        editMode="direct"
+        format="HH:mm"
+        clearable
+        readOnly={readOnly}
+        disabled={disabled}
+        disableConfirm={immediate}
+        onSelect={(next, dates) => record("select", next, dates)}
+        onChange={(next, dates) => record("change", next, dates)}
+        onClear={() => record("clear")}
+        onClick={() => record("click")}
+        onOpenChange={open => record("open-change", open)}
+        onFocus={() => record("focus")}
+        onBlur={() => record("blur")}
+      />
+      <span>Model: {value === undefined ? "undefined" : String(value ?? "")}</span>
+      <MpButton variant="outline" onClick={() => setValue("15:30")}>Replace model externally</MpButton>
+      <small>External replacement updates the display without emitting select or change.</small>
+      {events.map(event => <div key={event.id} style={{ overflowWrap: "anywhere" }}>{event.detail}</div>)}
+    </MpSpace>
+  );
+}
