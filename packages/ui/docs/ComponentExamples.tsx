@@ -1,12 +1,15 @@
-import type { ComponentType } from "react";
+import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from "react";
 import { ComponentApi } from "./ComponentApi";
 import { DemoSource } from "@sparknest/ui-doc-preview-react";
 import { LocaleProvider } from "@maple-design/ui-react/locale-provider";
 import { enUS, zhCN } from "@maple-design/ui-react/locale";
 
-const demos = import.meta.glob<ComponentType>("../src/*/example/**/*.{zh-CN,en-US}.tsx", { eager: true, import: "default" });
-const sources = import.meta.glob<string>("../src/*/example/**/*.{zh-CN,en-US}.tsx", { eager: true, query: "?raw", import: "default" });
+const demos = import.meta.glob<{ default: ComponentType }>("../src/*/example/**/*.{zh-CN,en-US}.tsx");
+const sources = import.meta.glob<string>("../src/*/example/**/*.{zh-CN,en-US}.tsx", { query: "?raw", import: "default" });
 const exampleGuides = import.meta.glob<string>("../src/*/docs/examples.{zh-CN,en-US}.md", { eager: true, query: "?raw", import: "default" });
+const lazyDemos: Record<string, LazyExoticComponent<ComponentType>> = Object.fromEntries(
+  Object.entries(demos).map(([path, loader]) => [path, lazy(loader)]),
+);
 type ExampleLocale = "zh-CN" | "en-US";
 
 function componentGuide(id: string, locale: ExampleLocale) {
@@ -48,8 +51,17 @@ export const componentLinks = [...groups.keys()].sort().map(id => ({
 }));
 
 export function LocalizedExample({path, locale}: {path: string; locale: ExampleLocale}) {
-  const Demo = demos[path];
-  return <><div className="docs-demo-content"><Demo /></div><DemoSource locale={locale} source={sources[path]} sourcePath={path.slice(2)} collapsible /></>;
+  const Demo = lazyDemos[path];
+  return (
+    <>
+      <div className="docs-demo-content">
+        <Suspense fallback={<div className="docs-demo-loading" aria-busy="true" />}>
+          <Demo />
+        </Suspense>
+      </div>
+      <DemoSource locale={locale} loadSource={sources[path]} sourcePath={path.slice(2)} collapsible />
+    </>
+  );
 }
 
 export function ExampleOutline({id, english, route}: {id: string; english: boolean; route?: string}) {

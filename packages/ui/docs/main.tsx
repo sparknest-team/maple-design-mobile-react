@@ -8,8 +8,8 @@ import App from "./App";
 import "../src/style";
 import "./site.css";
 
-const files = import.meta.glob<string>(["/src/**/*.{en-US,zh-CN}.tsx", "/docs/**/*.{en-US,zh-CN}.tsx"], { eager: true, query: "?raw", import: "default" });
-const copyFiles = import.meta.glob<string>(["/src/**/*.{en-US,zh-CN}.tsx", "/docs/**/*.{en-US,zh-CN}.tsx"], { eager: true, query: "?standalone", import: "default" });
+const files = import.meta.glob<string>(["/src/**/*.{en-US,zh-CN}.tsx", "/docs/**/*.{en-US,zh-CN}.tsx"], { query: "?raw", import: "default" });
+const copyFiles = import.meta.glob<string>(["/src/**/*.{en-US,zh-CN}.tsx", "/docs/**/*.{en-US,zh-CN}.tsx"], { query: "?standalone", import: "default" });
 const loadModules = async () => (await import("virtual:demo-source-modules")).default;
 
 function PreviewLocale({ locale, children }: { locale: "en-US" | "zh-CN"; children: ReactNode }) {
