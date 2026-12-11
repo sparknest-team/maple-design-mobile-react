@@ -1,0 +1,26 @@
+{
+  "name": "@maple-design/resolver-react",
+  "version": "0.1.0-alpha.0",
+  "description": "JSX auto-import resolver for Maple React",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sparknest-team/maple-design-mobile-react.git",
+    "directory": "packages/resolver"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./index.cjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": { "types": "./index.d.cts", "default": "./index.cjs" },
+    "./icons": { "types": "./icons.d.ts" },
+    "./globals": { "types": "./globals.d.ts" }
+  },
+  "peerDependencies": { "@maple-design/ui-react": "^0.1.0-alpha.0", "@maple-design/icons-react": "^0.1.0" },
+  "peerDependenciesMeta": { "@maple-design/icons-react": { "optional": true } },
+  "devDependencies": { "@maple-design/ui-react": "workspace:*", "@maple-design/icons-react": "workspace:*" },
+  "files": ["README.en-US.md", "index.cjs", "index.d.cts", "registry.json", "globals.d.ts", "icons.d.ts"],
+  "scripts": { "build": "node generate.mjs" }
+}

@@ -1,0 +1,97 @@
+.mp-button-group {
+  display: inline-flex;
+  border-radius: var(--mp-button-border-radius);
+  max-width: 100%;
+  box-sizing: border-box;
+  align-items: stretch;
+  overflow: visible;
+
+  > .mp-button {
+    border-radius: var(--mp-button-border-radius);
+    flex-shrink: 0;
+    &:active {
+      box-shadow: none;
+    }
+  }
+
+  // The group owns joining edges; a child's local text direction must not move them.
+  &--horizontal {
+    > .mp-button {
+      border-radius: 0;
+    }
+
+    &:dir(ltr) > .mp-button:first-child {
+      border-top-left-radius: var(--mp-button-border-radius);
+      border-bottom-left-radius: var(--mp-button-border-radius);
+    }
+    &:dir(ltr) > .mp-button:last-child {
+      border-top-right-radius: var(--mp-button-border-radius);
+      border-bottom-right-radius: var(--mp-button-border-radius);
+    }
+    &:dir(rtl) > .mp-button:first-child {
+      border-top-right-radius: var(--mp-button-border-radius);
+      border-bottom-right-radius: var(--mp-button-border-radius);
+    }
+    &:dir(rtl) > .mp-button:last-child {
+      border-top-left-radius: var(--mp-button-border-radius);
+      border-bottom-left-radius: var(--mp-button-border-radius);
+    }
+  }
+
+  // Join effective child variants, independently of the group default.
+  &--horizontal:dir(ltr) {
+    > :is(.mp-button--variant-outline, .mp-button--variant-standard) + :is(.mp-button--variant-outline, .mp-button--variant-standard) {
+      border-left: none;
+    }
+    > .mp-button--variant-text + .mp-button--variant-text {
+      border-left: thin solid currentColor;
+    }
+  }
+
+  &--horizontal:dir(rtl) {
+    > :is(.mp-button--variant-outline, .mp-button--variant-standard) + :is(.mp-button--variant-outline, .mp-button--variant-standard) {
+      border-right: none;
+    }
+    > .mp-button--variant-text + .mp-button--variant-text {
+      border-right: thin solid currentColor;
+    }
+  }
+
+  &--vertical {
+    flex-direction: column;
+
+    // Align icon/text columns even when action labels have different lengths.
+    > .mp-button:not(.mp-button--stacked):not(.mp-button--round):not(.mp-button--icon-only) {
+      justify-content: flex-start;
+    }
+
+    > .mp-button {
+      &:first-child {
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+      }
+
+      &:last-child {
+        border-start-start-radius: 0;
+        border-start-end-radius: 0;
+      }
+
+      &:not(:first-child):not(:last-child) {
+        border-radius: 0;
+      }
+    }
+  }
+
+  &--vertical {
+    > :is(.mp-button--variant-outline, .mp-button--variant-standard) + :is(.mp-button--variant-outline, .mp-button--variant-standard) {
+      border-top: none;
+    }
+    > .mp-button--variant-text + .mp-button--variant-text {
+      border-top: thin solid currentColor;
+    }
+  }
+}
+
+.mp-button-group > .mp-button:only-child {
+  border-radius: var(--mp-button-border-radius);
+}

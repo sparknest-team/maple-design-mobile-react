@@ -1,0 +1,5 @@
+import { createIcon } from "./create-icon";
+
+export const IconFacebook = createIcon("facebook", {"stroke": "currentColor", "viewBox": "0 0 48 48", "fill": "none"}, <>
+  <path fill="currentColor" stroke="none" d="M35.184 15.727 34.312 24h-6.613v24h-9.933V24h-4.95v-8.273h4.95v-4.98C17.766 4.016 20.564 0 28.518 0h6.61v8.273H30.99c-3.086 0-3.292 1.166-3.292 3.32v4.134z"/>
+</>);

@@ -1,0 +1,10 @@
+import { useState } from "react";
+
+export default function HeartIcon() {
+  const [value, setValue] = useState(false);
+  return <MpRadio modelValue={value} onValueChange={next => setValue(next === true)}
+    checkedColor="var(--mp-color-danger)" uncheckedColor="var(--mp-color-warning)"
+    checkedIcon={<MIconHeartFill size="24px" />} uncheckedIcon={<MIconHeartHalfFull size="24px" />}>
+    当前的值: {String(value)}
+  </MpRadio>;
+}

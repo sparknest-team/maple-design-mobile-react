@@ -1,0 +1,40 @@
+.mp-space {
+  box-sizing: border-box;
+  display: inline-flex;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+  }
+
+  &--block {
+    display: flex;
+  }
+
+  &--auto {
+    width: auto;
+  }
+
+  &__group {
+    display: contents;
+  }
+
+  &--split-wrap &__group {
+    display: inline-flex;
+    flex-direction: inherit;
+    align-items: inherit;
+    gap: inherit;
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__item-split {
+    align-self: stretch;
+    display: inline-flex;
+    align-items: center;
+  }
+}

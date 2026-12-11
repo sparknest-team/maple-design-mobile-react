@@ -1,0 +1,22 @@
+export default function DragDemo() {
+  return (
+    <div
+      style={{
+        position: "relative",
+        height: 180,
+        boxSizing: "content-box",
+        overflow: "hidden",
+        border: "1px dashed var(--mp-color-border-2)",
+        borderRadius: 8,
+      }}
+    >
+      <MpDrag
+        popupContainer={false}
+        style={{ left: 16, top: 16 }}
+        boundary={{ top: 12, right: 12, bottom: 12, left: 12 }}
+      >
+        <MpButton status="primary">Basic usage</MpButton>
+      </MpDrag>
+    </div>
+  );
+}

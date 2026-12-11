@@ -1,7 +1,7 @@
 {
   "sourceRepository": "loca-spirit/maple-design-mobile",
   "sourceCommit": "f2c60197852275839bd1cfbd41116e8e27d4d41b",
-  "note": "Copied from the local working tree; per-file hashes, not commit alone, identify the exact source. React-only styles are separate.",
+  "note": "Historical initial-copy provenance only. Build and checks read this React repository exclusively; styles and baseline hashes evolve independently of Vue.",
   "files": [
     {
       "path": "style/index.less",
@@ -9,7 +9,7 @@
     },
     {
       "path": "style/elevation.less",
-      "sha256": "e38bcccd95db2e405b033ea204eb78beb80e910119525d49e317da07cb8f286b"
+      "sha256": "838462d9ed54113167d3bac87501611ade53ff3f59434e08cd60cb011ffd8c54"
     },
     {
       "path": "style/common.less",
@@ -21,7 +21,7 @@
     },
     {
       "path": "style/color/css-variables.less",
-      "sha256": "8b401a1a41188259dbbdfcb6bcd136c53bc1421a06519e14dce87d61559f1d46"
+      "sha256": "b6543fbe37dacfc19bddbc4b771f7f0e66e8848367968a596d55c23ecc4f1ab4"
     },
     {
       "path": "style/color/get-rgb-str.js",
@@ -29,19 +29,19 @@
     },
     {
       "path": "style/theme/system.less",
-      "sha256": "e78cc14b97f68fdbaf5135f2ad3f32bea40258827448b3a9eca59df8625a2e30"
+      "sha256": "9cf91b38f55254a744e18e72a0592b43a29b33e2cbc582eea95b6667650256c0"
     },
     {
       "path": "style/theme/css-variables.less",
-      "sha256": "ee0a0b44b8bc8bf83d1b7b73366e5a95a834e1e3bc7c284e6c95565b7cfb981a"
+      "sha256": "94798088a4918a4920d84b0d29a0daf3dccab477896cae08e62da67e5b98147b"
     },
     {
       "path": "button/style/button.less",
-      "sha256": "af1848ea9b81d260005f7030fecbf5ae803d60069e039a0bd3d68da83d33c02b"
+      "sha256": "21d411c4e344ac75099caebdb0c53c4a6756fc2bbb0136fc28f8bde426f144b2"
     },
     {
       "path": "button/style/button-group.less",
-      "sha256": "721bee4dbdc99684e9a64244ea811a46bddf192fe894a1796317e36d6d63ae39"
+      "sha256": "72f011b3a948f7fa91766709b7dbca74ffb1d9eb0f4b0adc068079df80eb0632"
     },
     {
       "path": "button/style/index.less",
@@ -49,11 +49,11 @@
     },
     {
       "path": "button/style/token.less",
-      "sha256": "c89b41046c2ca0e47f0df9fc9d4fd93fea4597a6ac3e6ce1895d7d2e36c2d22f"
+      "sha256": "9f9b993cffc0ce196f2e07dc2d4a53b71e7c779c7e8cc7faf0bd4501532513bf"
     },
     {
       "path": "loading/style/index.less",
-      "sha256": "c79f72db95daec648a8d597f00319288abc791c8ec78939c58d174d4b5efd3ca"
+      "sha256": "77c012b1e8cb5c9c4207fe6d6d17f81a8ae174928f9fe3d0e707314ac1679769"
     },
     {
       "path": "loading/style/loading.less",
@@ -61,7 +61,7 @@
     },
     {
       "path": "loading/style/token.less",
-      "sha256": "97d454f5773b3927f67c16dc28975fb691062ffdaa436f94e297b6bc9225b912"
+      "sha256": "b9a8f88291b779947edb5be47ae714e047fc3dd8fab30df3409bbd306bab4a39"
     },
     {
       "path": "hover/style/hover-overlay.less",
@@ -73,7 +73,7 @@
     },
     {
       "path": "hover/style/token.less",
-      "sha256": "9c6242b8466ccaa43face51dbfaa64396d71dbe529d96118edd2ef551b445560"
+      "sha256": "4ba0b6fdb5b3652f38612581f46060209d07a35dacb2853523cd8c5521291a22"
     },
     {
       "path": "ripple/style/index.less",
@@ -81,7 +81,7 @@
     },
     {
       "path": "ripple/style/token.less",
-      "sha256": "338bf0f79f63b24a7d3f92ba3f26cee0785c506569cb38231b11a470e24de796"
+      "sha256": "5c13e14ca9f89076830cc7364367ea9bd7d38ee3b4e4486b50a45578a1da09f2"
     },
     {
       "path": "ripple/style/ripple.less",
@@ -97,7 +97,7 @@
     },
     {
       "path": "safe-area/style/token.less",
-      "sha256": "b2ad4ce459e1f95e8b88bb76cabee1d7893d00c5e7747c266d00be424add8cc0"
+      "sha256": "22c9df8e0de869ed84671450eefa43a4963204ed7dc030e5e32c534ac2c4161e"
     },
     {
       "path": "input/style/group.less",
@@ -105,19 +105,19 @@
     },
     {
       "path": "input/style/index.less",
-      "sha256": "3d26c5b47db606e41632f35c5a9d84a95e0f4d4fb5373ffc64d6812458fd0642"
+      "sha256": "2aeb0e274fe0176cdfce4eff6a9b9b41de779bd920144761fa391312178adee6"
     },
     {
       "path": "input/style/token.less",
-      "sha256": "6e8b82c8dad9f83d47bec03242a2f6e7d9f95f582afdedda605bbae5ff75aacb"
+      "sha256": "d6b472d8c41e06a9838eb3d84b1138c299338542b7d98d6cbe97dbaaccc476b2"
     },
     {
       "path": "input/style/input.less",
-      "sha256": "2a52e5d0fd85a948b24d92fbe0c5a7ce4c9d3ab40db1d8d047aa9fc5f3ca4601"
+      "sha256": "d3adcb274172b4c8553f4cc134581942318afcaedf311f531549b50af873467c"
     },
     {
       "path": "field-decorator/style/field-decorator.less",
-      "sha256": "356798270d70e6f3b78a7e9873cd44492f2f21a76ce9c4513172df31c3c2f72e"
+      "sha256": "03bcd3cf847ccb1fa3f9dfc1e513a8fccd455b6d2e3d6eddee495521d01d3218"
     },
     {
       "path": "field-decorator/style/index.less",
@@ -125,7 +125,8 @@
     },
     {
       "path": "field-decorator/style/token.less",
-      "sha256": "82d41b8e7902d770e6b548864299e6c5e97d5720ac8af0f8562229508c0af8ae"
+      "sha256": "fcb1c75aa516c3659a0474a8becd59de252e77ab433120794130a90e2be8c4e8"
     }
-  ]
+  ],
+  "provenanceOnly": true
 }

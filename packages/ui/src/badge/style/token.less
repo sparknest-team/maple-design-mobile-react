@@ -1,0 +1,95 @@
+@import '../../style/theme/local-scope.less';
+:root {
+  --mp-badge-font-weight: var(--mp-sys-font-weight-medium);
+
+  // description size
+  --mp-badge-description-size-xs-font-size: var(--mp-sys-font-size-xs);
+  --mp-badge-description-size-sm-font-size: var(--mp-sys-font-size-xs);
+  --mp-badge-description-size-md-font-size: var(--mp-sys-font-size-md);
+  --mp-badge-description-size-lg-font-size: var(--mp-sys-font-size-lg);
+  --mp-badge-description-size-xl-font-size: var(--mp-sys-font-size-xl);
+  --mp-badge-description-text-color: var(--mp-sys-color-content-primary);
+
+  // size: font-size
+  --mp-badge-size-xs-font-size: var(--mp-sys-font-size-xs);
+  --mp-badge-size-sm-font-size: var(--mp-sys-font-size-xs);
+  --mp-badge-size-md-font-size: var(--mp-sys-font-size-xs);
+  --mp-badge-size-lg-font-size: var(--mp-sys-font-size-md);
+  --mp-badge-size-xl-font-size: var(--mp-sys-font-size-lg);
+  // size: scale
+  --mp-badge-size-xs-scale: 0.6667;
+  --mp-badge-size-sm-scale: 0.8333;
+  --mp-badge-size-md-scale: 1;
+  --mp-badge-size-lg-scale: 1;
+  --mp-badge-size-xl-scale: 1;
+  // size: dot
+  --mp-badge-size-xs-dot-width: 4px;
+  --mp-badge-size-sm-dot-width: 5px;
+  --mp-badge-size-md-dot-width: 6px;
+  --mp-badge-size-lg-dot-width: 7px;
+  --mp-badge-size-xl-dot-width: 8px;
+  --mp-badge-size-xs-dot-height: 4px;
+  --mp-badge-size-sm-dot-height: 5px;
+  --mp-badge-size-md-dot-height: 6px;
+  --mp-badge-size-lg-dot-height: 7px;
+  --mp-badge-size-xl-dot-height: 8px;
+  // size: inline space
+  --mp-badge-size-xs-space: 0px;
+  --mp-badge-size-sm-space: var(--mp-sys-space-1);
+  --mp-badge-size-md-space: var(--mp-sys-space-3);
+  --mp-badge-size-lg-space: var(--mp-sys-space-3);
+  --mp-badge-size-xl-space: var(--mp-sys-space-4);
+  // size: padding
+  --mp-badge-size-xs-padding: 0 var(--mp-sys-space-3);
+  --mp-badge-size-sm-padding: 0 var(--mp-sys-space-3);
+  --mp-badge-size-md-padding: 0 var(--mp-sys-space-4);
+  --mp-badge-size-lg-padding: 0 var(--mp-sys-space-4);
+  --mp-badge-size-xl-padding: 0 10px;
+  // size: height
+  --mp-badge-size-xs-height: 20px;
+  --mp-badge-size-sm-height: 20px;
+  --mp-badge-size-md-height: 24px;
+  --mp-badge-size-lg-height: 28px;
+  --mp-badge-size-xl-height: 32px;
+  // size: border-radius
+  --mp-badge-size-xs-border-radius: 20px;
+  --mp-badge-size-sm-border-radius: 20px;
+  --mp-badge-size-md-border-radius: 24px;
+  --mp-badge-size-lg-border-radius: 28px;
+  --mp-badge-size-xl-border-radius: 32px;
+
+  // status
+  --mp-badge-bg-color: rgb(var(--mp-danger-7));
+  --mp-badge-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-badge-status-default-bg-color: #e0e0e0;
+  --mp-badge-status-default-text-color: var(--mp-sys-color-content-on-bright);
+  --mp-badge-status-info-bg-color: var(--mp-sys-color-status-info);
+  --mp-badge-status-info-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-badge-status-success-bg-color: var(--mp-sys-color-status-success);
+  --mp-badge-status-success-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-badge-status-warning-bg-color: var(--mp-sys-color-status-warning);
+  --mp-badge-status-warning-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-badge-status-danger-bg-color: rgb(var(--mp-danger-7));
+  --mp-badge-status-danger-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-badge-status-primary-bg-color: var(--mp-sys-color-action-primary);
+  --mp-badge-status-primary-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-badge-status-secondary-bg-color: rgb(var(--mp-gray-6));
+  --mp-badge-status-secondary-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-badge-status-tertiary-bg-color: rgb(var(--mp-gray-7));
+  --mp-badge-status-tertiary-text-color: var(--mp-sys-color-content-on-dark);
+
+  // variant=outline
+  --mp-badge-variant-outline-bg-color: transparent;
+  --mp-badge-variant-outline-text-color: var(--mp-sys-color-content-danger);
+  --mp-badge-variant-outline-status-info-text-color: var(--mp-sys-color-content-info);
+  --mp-badge-variant-outline-status-success-text-color: var(--mp-sys-color-content-success);
+  --mp-badge-variant-outline-status-warning-text-color: var(--mp-sys-color-content-warning);
+  --mp-badge-variant-outline-status-danger-text-color: var(--mp-sys-color-content-danger);
+  --mp-badge-variant-outline-status-primary-text-color: var(--mp-sys-color-content-brand);
+  --mp-badge-variant-outline-status-default-text-color: var(--mp-sys-color-content-primary);
+  --mp-badge-variant-outline-status-secondary-text-color: var(--mp-sys-color-content-secondary);
+  --mp-badge-variant-outline-status-tertiary-text-color: var(--mp-sys-color-content-secondary);
+  --mp-badge-border-color: var(--mp-sys-color-surface-default);
+  --mp-badge-offset: 2px;
+  --mp-badge-ring-width: 2px;
+}

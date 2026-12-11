@@ -1,0 +1,163 @@
+.mp-input-number {
+  --mp-internal-input-number-step-width: var(--mp-input-number-step-button-width);
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+
+  .size(@size) {
+    &--size-@{size} {
+      --mp-internal-input-number-step-width: var(~'--mp-input-number-size-@{size}-step-button-width');
+    }
+  }
+  .size(xs);
+  .size(sm);
+  .size(md);
+  .size(lg);
+  .size(xl);
+
+  &__field {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  &__input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: calc(var(--mp-internal-field-height) - var(--mp-field-border-width) * 2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    caret-color: var(--mp-input-number-caret-color);
+    cursor: inherit;
+    appearance: none;
+    &::placeholder {
+      color: var(--mp-field-placeholder-text-color);
+    }
+    &:disabled {
+      color: var(--mp-field-control-text-color-disabled);
+      -webkit-text-fill-color: var(--mp-field-control-text-color-disabled);
+    }
+  }
+  &__addon {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    padding: 0 var(--mp-field-padding-horizontal);
+    color: var(--mp-input-number-addon-color);
+    background: var(--mp-input-number-addon-background);
+    border: var(--mp-input-number-border-width) solid var(--mp-input-number-addon-border-color);
+  }
+  &__prepend {
+    border-inline-end: 0;
+    border-start-start-radius: var(--mp-input-number-border-radius);
+    border-end-start-radius: var(--mp-input-number-border-radius);
+  }
+  &__append {
+    border-inline-start: 0;
+    border-start-end-radius: var(--mp-input-number-border-radius);
+    border-end-end-radius: var(--mp-input-number-border-radius);
+  }
+  &__prefix,
+  &__suffix {
+    display: inline-flex;
+    align-items: center;
+  }
+  &__step-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    box-sizing: border-box;
+    width: var(--mp-internal-input-number-step-width);
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    color: var(--mp-input-number-step-button-color);
+    background: var(--mp-input-number-step-button-background);
+    font: inherit;
+    font-size: var(--mp-input-number-step-button-icon-size);
+    cursor: pointer;
+    user-select: none;
+    touch-action: none;
+    transition:
+      background-color var(--mp-input-number-step-button-transition-duration),
+      color var(--mp-input-number-step-button-transition-duration);
+    > svg {
+      width: 1em;
+      height: 1em;
+    }
+    &:active {
+      background: var(--mp-input-number-step-button-active-background);
+    }
+    &:disabled {
+      color: var(--mp-input-number-step-button-disabled-color);
+      background: var(--mp-input-number-step-button-background);
+      cursor: not-allowed;
+    }
+  }
+  &__step {
+    height: var(--mp-internal-field-height);
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    flex: none;
+    width: var(--mp-internal-input-number-step-width);
+    margin-inline-end: calc(-1 * var(--mp-field-padding-horizontal));
+    border-inline-start: var(--mp-input-number-border-width) solid var(--mp-input-number-step-button-border-color);
+    border-start-end-radius: var(--mp-input-number-border-radius);
+    border-end-end-radius: var(--mp-input-number-border-radius);
+    overflow: hidden;
+    .mp-input-number__step-button {
+      width: 100%;
+    }
+    .mp-input-number__step-button + .mp-input-number__step-button {
+      border-top: var(--mp-input-number-border-width) solid var(--mp-input-number-step-button-border-color);
+    }
+  }
+  &--mode-button {
+    .mp-field-decorator__prefix > .mp-input-number__step-button {
+      align-self: stretch;
+      border-start-start-radius: var(--mp-input-number-border-radius);
+      border-end-start-radius: var(--mp-input-number-border-radius);
+      margin-inline-start: calc(-1 * var(--mp-field-padding-horizontal));
+      border-inline-end: var(--mp-input-number-border-width) solid var(--mp-input-number-step-button-border-color);
+    }
+    .mp-field-decorator__suffix > .mp-input-number__step-button {
+      align-self: stretch;
+      border-start-end-radius: var(--mp-input-number-border-radius);
+      border-end-end-radius: var(--mp-input-number-border-radius);
+      margin-inline-end: calc(-1 * var(--mp-field-padding-horizontal));
+      border-inline-start: var(--mp-input-number-border-width) solid var(--mp-input-number-step-button-border-color);
+    }
+  }
+  // Standard fields have no horizontal padding to cancel out.
+  .mp-field-decorator--variant-standard {
+    .mp-input-number__step {
+      margin-inline-end: 0;
+    }
+    .mp-field-decorator__prefix > .mp-input-number__step-button {
+      margin-inline-start: 0;
+    }
+    .mp-field-decorator__suffix > .mp-input-number__step-button {
+      margin-inline-end: 0;
+    }
+  }
+}
+@media (hover: hover) {
+  .mp-input-number__step-button:not(:disabled):hover {
+    background: var(--mp-input-number-step-button-hover-background);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mp-input-number__step-button {
+    transition: none;
+  }
+}

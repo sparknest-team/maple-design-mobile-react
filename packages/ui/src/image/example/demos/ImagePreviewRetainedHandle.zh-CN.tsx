@@ -1,0 +1,33 @@
+import { useRef, useState } from "react";
+import type { ImagePreviewInstance } from "@maple-design/ui-react/image";
+
+const picture = "data:image/svg+xml," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160">' +
+  '<rect width="240" height="160" fill="#4172c9"/></svg>',
+);
+
+export default function ImagePreviewRetainedHandle() {
+  const preview = useRef<ImagePreviewInstance>(null);
+  const previous = useRef<ImagePreviewInstance | null>(null);
+  const [mounted, setMounted] = useState(true);
+  const [saved, setSaved] = useState(false);
+  const [requests, setRequests] = useState(0);
+  const [open, setOpen] = useState(false);
+  return (
+    <section>
+      <button type="button" disabled={!mounted || open} onClick={() => {
+        previous.current = preview.current;
+        setSaved(true);
+        setMounted(false);
+      }}>保存句柄并卸载</button>{" "}
+      <button type="button" disabled={!saved} onClick={() => previous.current?.open()}>用旧句柄打开</button>{" "}
+      <button type="button" disabled={mounted} onClick={() => setMounted(true)}>挂载预览</button>{" "}
+      <button type="button" disabled={!mounted} onClick={() => preview.current?.open()}>打开当前预览</button>
+      <p><output>打开或关闭请求 {requests}</output></p>
+      {mounted && <MpImagePreview ref={preview} open={open} onOpenChange={value => {
+        setRequests(count => count + 1);
+        setOpen(value);
+      }} src={picture} previewedImgProps={{ alt: "蓝色预览图" }} />}
+    </section>
+  );
+}

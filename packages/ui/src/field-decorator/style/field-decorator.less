@@ -1,0 +1,300 @@
+.mp-field-decorator {
+  --mp-internal-field-height: var(--mp-field-size-md-height);
+  --mp-internal-field-font-size: var(--mp-field-size-md-font-size);
+
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--mp-internal-field-height);
+  width: 100%;
+  padding: 0 var(--mp-field-padding-horizontal);
+  color: var(--mp-field-custom-text, var(--mp-field-control-text-color));
+  font-size: var(--mp-internal-field-font-size);
+  line-height: var(--mp-field-line-height);
+  border: 0;
+  border-radius: var(--mp-field-border-radius);
+  background: transparent;
+  cursor: text;
+  transition: background-color var(--mp-field-hint-duration);
+
+  .size(@size) {
+    &--size-@{size} {
+      --mp-internal-field-height: var(~'--mp-field-size-@{size}-height');
+      --mp-internal-field-font-size: var(~'--mp-field-size-@{size}-font-size');
+    }
+  }
+  .size(xs);
+  .size(sm);
+  .size(md);
+  .size(lg);
+  .size(xl);
+
+  &__middle {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    min-width: 0;
+  }
+
+  &__prefix,
+  &__suffix {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--mp-field-content-gap);
+    white-space: nowrap;
+    color: var(--mp-field-suffix-text-color);
+    font-size: var(--mp-field-icon-size);
+  }
+  &__prefix {
+    padding-inline-end: var(--mp-field-content-gap);
+    color: var(--mp-field-prefix-text-color);
+  }
+  &__suffix {
+    padding-inline-start: var(--mp-field-content-gap);
+  }
+
+  &__clear-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    align-self: center;
+    padding: var(--mp-field-clear-padding);
+    border: 0;
+    border-radius: var(--mp-field-clear-radius);
+    background: transparent;
+    color: var(--mp-field-clear-icon-color);
+    font: inherit;
+    font-size: var(--mp-field-clear-icon-size);
+    cursor: pointer;
+    visibility: var(--mp-field-clear-visibility);
+    > svg {
+      width: 1em;
+      height: 1em;
+    }
+  }
+  &:hover &__clear-btn,
+  &:focus-within &__clear-btn {
+    visibility: visible;
+  }
+
+  &__placeholder {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: var(--mp-internal-field-content-offset, var(--mp-field-padding-horizontal));
+    max-width: var(--mp-internal-field-content-width, calc(100% - var(--mp-field-padding-horizontal) * 2));
+    margin: 0;
+    overflow: hidden;
+    color: var(--mp-field-custom-blur, var(--mp-field-placeholder-text-color));
+    font-size: inherit;
+    line-height: var(--mp-field-line-height);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transform-origin: var(--mp-internal-field-hint-origin, left center);
+    transition:
+      top var(--mp-field-hint-duration),
+      transform var(--mp-field-hint-duration),
+      color var(--mp-field-hint-duration);
+  }
+  &--multiline &__placeholder {
+    top: calc(var(--mp-field-content-padding-vertical) + 0.5em * var(--mp-field-line-height));
+  }
+  // Browser autofill can paint a value before Vue receives an input event.
+  &--floating &__placeholder,
+  &:has(input:autofill) &__placeholder {
+    top: 0;
+    transform: translateY(-50%) scale(var(--mp-field-hint-scale));
+  }
+
+  &__border,
+  &__border-state {
+    position: absolute;
+    box-sizing: border-box;
+    inset: 0;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: var(--mp-field-border-width) solid transparent;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  &__border-state {
+    opacity: 0;
+    transition:
+      opacity var(--mp-field-hint-duration),
+      border-color var(--mp-field-hint-duration);
+  }
+  &__border--notched {
+    top: calc(-0.5em * var(--mp-field-hint-scale));
+    // Preserve CSS max()/calc(); Less 3 otherwise evaluates this expression to 0px.
+    padding-inline-start: ~'max(0px, calc(var(--mp-internal-field-content-offset, var(--mp-field-padding-horizontal)) - var(--mp-field-hint-space) - var(--mp-field-border-width)))';
+  }
+  &__legend {
+    display: block;
+    box-sizing: border-box;
+    max-width: 0;
+    height: 1em;
+    padding: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-size: calc(1em * var(--mp-field-hint-scale));
+    line-height: 1;
+    white-space: nowrap;
+    transition: max-width var(--mp-field-hint-duration);
+    > span {
+      padding: 0 var(--mp-field-hint-space);
+    }
+    &--open {
+      max-width: var(--mp-internal-field-content-width, 100%);
+    }
+  }
+  &:has(input:autofill) &__legend {
+    max-width: var(--mp-internal-field-content-width, 100%);
+  }
+
+  &--variant-outline {
+    background: var(--mp-field-variant-outline-background);
+  }
+
+  &--variant-outline &__border {
+    border-color: var(--mp-field-variant-outline-border-color);
+  }
+  &--variant-outline:where(:hover):not(&--disabled) &__border-state {
+    opacity: 1;
+    border-color: var(--mp-field-variant-outline-border-color-hover);
+  }
+
+  &--variant-filled {
+    background: var(--mp-field-variant-filled-background);
+  }
+  &--variant-filled:where(:hover):not(&--disabled) {
+    background: var(--mp-field-variant-filled-background-hover);
+  }
+
+  &--variant-standard {
+    padding-inline: 0;
+    border-radius: 0;
+    --mp-internal-field-content-offset: 0px;
+    .mp-field-decorator__border,
+    .mp-field-decorator__border-state {
+      border: 0;
+      border-bottom: var(--mp-field-variant-standard-line-size) solid
+        var(--mp-field-custom-blur, var(--mp-field-variant-standard-line-color));
+    }
+    .mp-field-decorator__border-state {
+      border-bottom-width: var(--mp-field-variant-standard-line-size-focus);
+      border-bottom-color: var(--mp-field-custom-focus, var(--mp-field-variant-standard-line-color-focus));
+      transform: scaleX(0);
+      transition: transform var(--mp-field-hint-duration);
+      opacity: 1;
+    }
+  }
+
+  &&--error {
+    .mp-field-decorator__placeholder {
+      color: var(--mp-field-error-color);
+    }
+    .mp-field-decorator__border,
+    .mp-field-decorator__border-state {
+      border-color: var(--mp-field-error-color);
+    }
+  }
+  &&--variant-outline&--error {
+    .mp-field-decorator__border,
+    .mp-field-decorator__border-state {
+      border-color: var(--mp-field-variant-outline-border-color-error);
+    }
+  }
+  &&--variant-standard&--error {
+    .mp-field-decorator__border,
+    .mp-field-decorator__border-state {
+      border-bottom-color: var(--mp-field-variant-standard-line-color-error);
+    }
+  }
+  &--variant-filled&--error {
+    background: var(--mp-field-variant-filled-background-error);
+  }
+  &&--disabled {
+    color: var(--mp-field-control-text-color-disabled);
+    cursor: not-allowed;
+    .mp-field-decorator__prefix,
+    .mp-field-decorator__suffix,
+    .mp-field-decorator__placeholder {
+      color: inherit;
+    }
+    .mp-field-decorator__border {
+      border-color: var(--mp-field-variant-outline-border-color-disabled);
+    }
+    .mp-field-decorator__border-state {
+      opacity: 0;
+    }
+  }
+  &&--variant-outline&--disabled .mp-field-decorator__border {
+    border-color: var(--mp-field-variant-outline-border-color-disabled);
+  }
+  &&--variant-standard&--disabled .mp-field-decorator__border {
+    border-bottom-color: var(--mp-field-variant-standard-line-color-disabled);
+  }
+  &--variant-filled&--disabled {
+    background: var(--mp-field-variant-filled-background-disabled);
+  }
+}
+
+@media (hover: none) {
+  .mp-field-decorator__clear-btn {
+    visibility: visible;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mp-field-decorator {
+    --mp-field-hint-duration: 0s;
+  }
+}
+
+.mp-field-decorator__middle > input,
+.mp-field-decorator__middle > textarea {
+  text-align: var(--mp-form-content-align, inherit);
+}
+
+.mp-field-decorator__loading-icon {
+  display: inline-flex;
+  align-items: center;
+  pointer-events: none;
+}
+.mp-field-decorator__loading-line {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--mp-field-loading-line-size);
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  color: var(--mp-field-loading-color);
+  > span {
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: currentColor;
+    animation: mp-field-loading-line var(--mp-field-loading-duration) linear infinite;
+  }
+}
+@keyframes mp-field-loading-line {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mp-field-decorator__loading-line > span {
+    animation: none;
+    width: 100%;
+    opacity: 0.5;
+  }
+}

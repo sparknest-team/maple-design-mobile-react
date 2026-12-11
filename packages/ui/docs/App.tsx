@@ -1,0 +1,380 @@
+import { IconGithub, IconLanguage, IconPalette } from "@maple-design/icons-react";
+import { ComponentExamples, ExampleChapters, ExampleOutline, componentLinks } from "./ComponentExamples";
+import { DocsNavigation, DocsSearch, MobilePreview, type DocsSearchItem } from "@sparknest/ui-doc-preview-react";
+import "@sparknest/ui-doc-preview-react/style.css";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useState, type MouseEvent } from "react";
+import { useDocsLocale } from "./i18n/use-docs-locale";
+import navigation from "./component-navigation.json";
+import { dedicatedComponentPages, docsHref, i18nGuideRoute, isPracticeRoute, localizeDocsPath, mcpGuideRoute, quickstartRoute, readDocsLocation, referenceGuideRoute, styleGuideRoute, styleGuideSection, toolsRoute } from "./doc-routes";
+import brandLogo from "./brand-logo.png";
+import { Themes } from "../src/themes";
+import LayoutPage from "./LayoutPage";
+import InputPage from "./InputPage";
+import { ComponentApi, hasComponentApi } from "./ComponentApi";
+import { HeaderSelect } from "./HeaderSelect";
+import I18nGuidePage from "./I18nGuidePage";
+import { AiGuidePage, McpGuidePage, ReferenceGuidePage } from "./ToolsGuidePages";
+import { PracticesPage } from "./PracticesPage";
+import QuickstartPage from "./QuickstartPage";
+import StyleGuide from "./StyleGuide";
+import { temporalPageFor, temporalPageIds, temporalPages, temporalRoute, TemporalPage } from "./TemporalPage";
+
+const themes = [
+  { value: "light", brand: "default", mode: "light", zh: "默认亮色", en: "Default Light" },
+  { value: "dark", brand: "default", mode: "dark", zh: "默认暗色", en: "Default Dark" },
+  { value: "maple-light", brand: "maple", mode: "light", zh: "枫叶亮色", en: "Maple Light" },
+  { value: "maple-dark", brand: "maple", mode: "dark", zh: "枫叶暗色", en: "Maple Dark" },
+  { value: "alps-light", brand: "alps", mode: "light", zh: "Alps 乐道", en: "Alps Light" },
+  { value: "firefly-light", brand: "firefly", mode: "light", zh: "Firefly 萤火虫", en: "Firefly Light" },
+  { value: "alps-dark", brand: "alps", mode: "dark", zh: "Alps 乐道暗色", en: "Alps Dark" },
+  { value: "firefly-dark", brand: "firefly", mode: "dark", zh: "Firefly 萤火虫暗色", en: "Firefly Dark" },
+] as const;
+
+const componentHome = "components/button";
+const dedicatedPages = new Set(dedicatedComponentPages);
+
+function componentRoute(route: string) {
+  return dedicatedPages.has(route) ? "components/" + route : route;
+}
+
+function componentAnchor(hash: string) {
+  const temporal = temporalRoute(hash);
+  if (temporal) return temporal.anchor;
+  const [section, id, anchor] = hash.split("/");
+  if (section === "components" && dedicatedPages.has(id)) {
+    return anchor ?? id;
+  }
+  return hash;
+}
+
+function repeatOutlineJump(event: MouseEvent<HTMLElement>) {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || !(event.target instanceof Element)) return;
+  const link = event.target.closest<HTMLAnchorElement>("a[href^='#']");
+  if (!link || link.hash !== window.location.hash) return;
+  const hash = link.hash.slice(1);
+  const id = temporalRoute(hash)?.anchor ?? hash.split("/").at(-1);
+  const target = id ? document.getElementById(id) : undefined;
+  if (!target) return;
+  event.preventDefault();
+  target.scrollIntoView();
+}
+
+const demoLinks = componentLinks.filter(({route}) => {
+  const id = route.split("/")[1];
+  return id !== "input" && id !== "button" && !styleGuideSection(route) && !temporalPageFor(id);
+});
+
+
+const available = new Map([
+  ["button", {route: "button", name: "Button"}],
+  ["input", {route: "input", name: "Input"}],
+  ...temporalPageIds.map(id => [id, {route: id, name: temporalPages[id].name}] as const),
+  ...demoLinks.map(link => [link.route.split("/")[1], link] as const),
+] as const);
+const catalogIds = new Set(navigation.components.map(component => component.id));
+const groupedNavigation = navigation.groups.flatMap(group => {
+  const links = navigation.components.flatMap(component => {
+    if (component.group !== group.id) return [];
+    const link = available.get(component.id);
+    if (!link) return [];
+    const name = component.name.startsWith(link.name) ? component.name : link.name + " " + component.name;
+    return [{...link, label: name}];
+  });
+  return links.length ? [{...group, links}] : [];
+});
+const additionalLinks = Array.from(available, ([id, link]) => ({id, ...link}))
+  .filter(link => !catalogIds.has(link.id))
+  .map(link => ({...link, label: link.name}));
+if (additionalLinks.length) groupedNavigation.push({
+  id: "additional", label: "补充示例", en: "Additional examples", links: additionalLinks,
+});
+
+function currentPage(hash: string, fallback = "button") {
+  if (hash === quickstartRoute) return "start";
+  if (hash === toolsRoute) return "tools";
+  if (hash === referenceGuideRoute || hash === mcpGuideRoute) return hash;
+  if (isPracticeRoute(hash)) return hash;
+  if (hash === i18nGuideRoute) return i18nGuideRoute;
+  if (styleGuideSection(hash)) return styleGuideRoute;
+  const [section, id] = hash.split("/");
+  if (section === "components" && dedicatedPages.has(id)) return id;
+  const temporalPage = temporalRoute(hash)?.page;
+  if (temporalPage) return temporalPage;
+  const examplesRoute = hash.split("/", 2).join("/");
+  if (demoLinks.some(link => link.route === examplesRoute)) return examplesRoute;
+  if (hash === "layout" || hash === "start" || hash === "tools") return hash;
+  if (hash.startsWith("input")) return "input";
+  if (hash.startsWith("button-") || ["button", "basic", "appearance", "events", "loading", "group"].includes(hash)) return "button";
+  return fallback;
+}
+
+function readPreference(name: "language" | "direction" | "theme") {
+  try {
+    return localStorage.getItem(`maple-react-docs-${name}`);
+  } catch {
+    return null;
+  }
+}
+
+export default function Docs() {
+  const [{hash, page}, setRoute] = useState(() => {
+    const {hash} = readDocsLocation(window.location);
+    return {hash, page: currentPage(hash)};
+  });
+  const [temporalEnglish, setTemporalEnglish] = useState(() => (readDocsLocation(window.location).language ?? readPreference("language")) === "en-US");
+  const language = temporalEnglish ? "en-US" : "zh-CN";
+  useDocsLocale(language);
+  const href = (route: string) => docsHref(route, language);
+  const anchor = componentAnchor(hash);
+  const temporalPage = temporalPageIds.find(id => id === page);
+  const examplesPage = page.startsWith("components/");
+  const exampleComponent = examplesPage ? page.slice("components/".length) : "";
+  const practice = isPracticeRoute(page);
+  const section = page === "start" || page === styleGuideRoute || page === i18nGuideRoute || practice || page === "components/themes" ? "start" : page === "tools" || page === referenceGuideRoute || page === mcpGuideRoute ? "tools" : "components";
+
+  const updateRoute = useCallback(() => {
+    const {hash: nextHash, language} = readDocsLocation(window.location);
+    setRoute(previous => ({hash: nextHash, page: currentPage(nextHash, previous.page)}));
+    if (language) setTemporalEnglish(language === "en-US");
+  }, []);
+
+  const navigate = useCallback((url: string) => {
+    window.history.pushState(null, "", url);
+    updateRoute();
+  }, [updateRoute]);
+
+  useEffect(() => {
+    function followDocsLink(event: globalThis.MouseEvent) {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+          event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>('a[data-docs-link][href^="/"]');
+      if (!link || link.origin !== window.location.origin) return;
+      event.preventDefault();
+      if (link.href !== window.location.href) navigate(link.href);
+    }
+    document.addEventListener("click", followDocsLink);
+    window.addEventListener("hashchange", updateRoute);
+    window.addEventListener("popstate", updateRoute);
+    return () => {
+      document.removeEventListener("click", followDocsLink);
+      window.removeEventListener("hashchange", updateRoute);
+      window.removeEventListener("popstate", updateRoute);
+    };
+  }, [navigate, updateRoute]);
+
+  useEffect(() => {
+    const styleSection = styleGuideSection(hash);
+    if (styleSection === "utilities") {
+      document.getElementById("utilities")?.scrollIntoView();
+    } else if (examplesPage && hash.startsWith(page + "/")) {
+      const frame = requestAnimationFrame(() =>
+        document.getElementById(hash.slice(page.length + 1))?.scrollIntoView(),
+      );
+      return () => cancelAnimationFrame(frame);
+    } else if (hash === page || hash === "components/" + page || hash === quickstartRoute || hash === toolsRoute || styleSection) {
+      window.scrollTo(0, 0);
+    } else if (hash.startsWith("components/" + page + "/") || temporalPage === page || /^(button-|input-)/.test(anchor)) {
+      document.getElementById(anchor)?.scrollIntoView();
+    }
+  }, [anchor, examplesPage, hash, page, temporalPage]);
+  const [theme, setTheme] = useState(() => themes.find(option => option.value === readPreference("theme")) ?? themes[0]);
+  const [rtl, setRtl] = useState(() => readPreference("direction") === "rtl");
+  useEffect(() => {
+    function syncPreference(event: StorageEvent) {
+      if (event.key === "maple-react-docs-theme") {
+        const selected = themes.find(option => option.value === event.newValue);
+        if (selected) setTheme(selected);
+      } else if (event.key === "maple-react-docs-direction") {
+        setRtl(event.newValue === "rtl");
+      } else if (event.key === "maple-react-docs-language" && event.newValue) {
+        if (!readDocsLocation(window.location).language) setTemporalEnglish(event.newValue === "en-US");
+      }
+    }
+    window.addEventListener("storage", syncPreference);
+    return () => window.removeEventListener("storage", syncPreference);
+  }, []);
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.lang = temporalEnglish ? "en-US" : "zh-CN";
+    root.dir = rtl ? "rtl" : "ltr";
+    try {
+      localStorage.setItem("maple-react-docs-direction", root.dir);
+    } catch {
+      // The current selection still applies when browser storage is unavailable.
+    }
+  }, [temporalEnglish, rtl]);
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.setAttribute("maple-theme", theme.mode);
+    root.dataset.mapleDocsBrand = theme.brand;
+    const tokens = theme.brand === "default" ? [] : Object.entries(Themes[theme.brand][theme.mode]);
+    for (const [name, value] of tokens) root.style.setProperty(name, value);
+    try {
+      localStorage.setItem("maple-react-docs-theme", theme.value);
+    } catch {
+      // The current theme still applies when browser storage is unavailable.
+    }
+    return () => {
+      for (const [name] of tokens) root.style.removeProperty(name);
+    };
+  }, [theme]);
+  const searchItems = useMemo<DocsSearchItem[]>(() => [
+    { path: quickstartRoute, title: temporalEnglish ? "Getting started" : "快速上手", category: temporalEnglish ? "Guide" : "指南", lang: language },
+    { path: styleGuideRoute, title: temporalEnglish ? "Style & Tokens" : "样式与令牌", category: temporalEnglish ? "Guide" : "指南", lang: language },
+    { path: i18nGuideRoute, title: temporalEnglish ? "Internationalization" : "国际化", category: temporalEnglish ? "Guide" : "指南", lang: language },
+    { path: toolsRoute, title: temporalEnglish ? "AI and tools" : "AI 与工具", category: temporalEnglish ? "Tools" : "工具", lang: language },
+    { path: referenceGuideRoute, title: temporalEnglish ? "Reference" : "参考手册", category: temporalEnglish ? "Tools" : "工具", lang: language },
+    { path: mcpGuideRoute, title: "MCP", category: temporalEnglish ? "Tools" : "工具", lang: language },
+    ...groupedNavigation.flatMap((group) =>
+      group.links.map((link) => ({
+        path: componentRoute(link.route),
+        title: temporalEnglish ? link.name : link.label,
+        category: temporalEnglish ? group.en : group.label,
+        lang: language,
+      })),
+    ),
+  ], [language, temporalEnglish]);
+
+  return (
+    <>
+      <a href="#main-content" className="ds-skip-link">
+        {temporalEnglish ? "Skip to main content" : "跳至主要内容"}
+      </a>
+      <header className="site-header">
+        <a className="brand" aria-label="Maple Design Mobile React" data-docs-link href={href(quickstartRoute)}>
+          <img src={brandLogo} alt="" className="site-logo" />
+          <strong>Maple Design Mobile <small>React</small></strong>
+        </a>
+        <DocsNavigation className="site-tabs" label={temporalEnglish ? "Main navigation" : "主导航"}>
+          {[
+            { section: "start", route: quickstartRoute, label: temporalEnglish ? "Getting started" : "开始使用" },
+            { section: "components", route: componentHome, label: temporalEnglish ? "Components" : "组件" },
+            { section: "tools", route: toolsRoute, label: temporalEnglish ? "AI and tools" : "AI 与工具" },
+          ].map(entry => (
+            <a key={entry.route} data-docs-link href={href(entry.route)}
+              aria-current={section === entry.section ? "page" : undefined}>
+              {entry.label}
+            </a>
+          ))}
+        </DocsNavigation>
+        <div className="site-actions">
+          <DocsSearch
+            items={searchItems}
+            locale={language}
+            resolveHref={(item) => href(item.path)}
+            onSelect={(item) => navigate(href(item.path))}
+          />
+          <button type="button" className="site-action site-direction" onClick={() => setRtl(value => !value)} aria-label={temporalEnglish ? "Switch reading direction" : "切换阅读方向"}>
+            {rtl ? "RTL ←" : "LTR →"}
+          </button>
+          <a href="https://github.com/sparknest-team/maple-design-mobile-react" className="site-action"
+            target="_blank" rel="noopener noreferrer" aria-label={temporalEnglish ? "Source on GitHub" : "GitHub 源码"}
+            title={temporalEnglish ? "Source on GitHub" : "GitHub 源码"}>
+            <IconGithub aria-hidden="true" />
+          </a>
+          <HeaderSelect
+            label={temporalEnglish ? "Theme" : "主题"}
+            icon={<IconPalette aria-hidden="true" />}
+            value={theme.value}
+            options={themes.map(option => ({ value: option.value, label: temporalEnglish ? option.en : option.zh }))}
+            onChange={value => {
+              const option = themes.find(entry => entry.value === value);
+              if (option) setTheme(option);
+            }}
+          />
+          <HeaderSelect
+            label={temporalEnglish ? "Language" : "语言"}
+            icon={<IconLanguage aria-hidden="true" />}
+            value={temporalEnglish ? "en-US" : "zh-CN"}
+            options={[
+              { value: "zh-CN", label: "中文" },
+              { value: "en-US", label: "English" },
+            ]}
+            onChange={value => {
+              const language = value === "en-US" ? "en-US" : "zh-CN";
+              const { pathname, search, hash } = window.location;
+              const localized = localizeDocsPath(pathname, language);
+              if (localized && localized !== pathname) {
+                window.history.replaceState(window.history.state, "", localized + search + hash);
+              }
+              setTemporalEnglish(language === "en-US");
+              try {
+                localStorage.setItem("maple-react-docs-language", language);
+              } catch {
+                // The language still applies in this tab when browser storage is unavailable.
+              }
+            }}
+          />
+        </div>
+      </header>
+      <div id="main-content" tabIndex={-1} style={{ display: "contents" }}>
+      {page === styleGuideRoute ? <StyleGuide english={temporalEnglish} section={styleGuideSection(hash)} /> : page === i18nGuideRoute ? (
+        <I18nGuidePage english={temporalEnglish} />
+      ) : page === "start" ? (
+        <QuickstartPage english={temporalEnglish} componentHome={componentHome} />
+      ) : page === "tools" ? (
+        <AiGuidePage english={temporalEnglish} />
+      ) : page === referenceGuideRoute ? (
+        <ReferenceGuidePage english={temporalEnglish} />
+      ) : page === mcpGuideRoute ? (
+        <McpGuidePage english={temporalEnglish} />
+      ) : practice ? (
+        <PracticesPage english={temporalEnglish} route={page} />
+      ) : <div className="layout">
+        <div className="mobile-components">
+          <label>
+            {temporalEnglish ? "Find a component" : "查找组件"}
+            <select value={href(componentRoute(page))} onChange={event => navigate(event.target.value)}>
+              {groupedNavigation.map(group => (
+                <optgroup key={group.id} label={temporalEnglish ? group.en : group.label}>
+                  {group.links.map(link => <option key={link.route} value={href(componentRoute(link.route))}>{temporalEnglish ? link.name : link.label}</option>)}
+                </optgroup>
+              ))}
+              <option value="#layout">{temporalEnglish ? "Layout and feedback" : "布局与反馈"}</option>
+            </select>
+          </label>
+        </div>
+        <nav className="component-sidebar" aria-label={temporalEnglish ? "Component navigation" : "组件导航"}>
+          {groupedNavigation.map(group => <Fragment key={group.id}>
+            <p className="nav-label">{temporalEnglish ? group.en : group.label}</p>
+            {group.links.map(link => <a key={link.route} data-docs-link href={href(componentRoute(link.route))}
+              className={page === link.route ? "active" : undefined}
+              aria-current={page === link.route ? "page" : undefined}>{temporalEnglish ? link.name : link.label}</a>)}
+          </Fragment>)}
+          <a href="#layout" className={page === "layout" ? "active" : ""}
+            aria-current={page === "layout" ? "page" : undefined}>{temporalEnglish ? "Layout and feedback" : "布局与反馈"}</a>
+        </nav>
+        {page.startsWith("components/") ? <ComponentExamples route={page} english={temporalEnglish} /> : temporalPage ? <TemporalPage key={temporalPage} page={temporalPage} english={temporalEnglish} /> : page === "layout" ? <LayoutPage english={temporalEnglish} /> : page === "input" ? (
+          <InputPage english={temporalEnglish} />
+        ) : (
+          <main id="button" lang={temporalEnglish ? "en-US" : "zh-CN"}>
+            <h1>{temporalEnglish ? "Button" : "Button 按钮"}</h1>
+            <p className="lead">{temporalEnglish
+              ? "Trigger an action with a button. Use a link button for navigation."
+              : "按钮用来触发操作，链接按钮用来导航。"}</p>
+            <ExampleChapters id="button" english={temporalEnglish} />
+            <ComponentApi page="button" english={temporalEnglish} />
+          </main>
+        )}
+        <MobilePreview src={window.location.href} locale={language} preferenceKey="maple-react-docs-panel">
+          <nav className="toc" onClick={repeatOutlineJump} aria-label={temporalEnglish ? "On this page" : "本页目录"}>
+            {examplesPage ? (
+              <>
+                <ExampleOutline id={exampleComponent} english={temporalEnglish} route={page} />
+                {hasComponentApi(exampleComponent, temporalEnglish) &&
+                  <a href={"#" + page + "/" + exampleComponent + "-api"}>API</a>}
+              </>
+            ) : temporalPage || page === "button" || page === "input" ? (
+              <>
+                <ExampleOutline id={page} english={temporalEnglish} route={temporalPage ? undefined : "components/" + page} />
+                <a href={temporalPage ? "#" + temporalPage + "-api" : "#" + componentRoute(page) + "/" + page + "-api"}>API</a>
+              </>
+            ) : null}
+          </nav>
+        </MobilePreview>
+      </div>}
+      </div>
+    </>
+  );
+}

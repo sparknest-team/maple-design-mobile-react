@@ -1,0 +1,198 @@
+.mp-fab-transition-default {
+  &-enter-active {
+    transition: 0.3s var(--mp-fab-transition-standard-easing) !important;
+  }
+
+  &-leave-active {
+    transition: 0.3s var(--mp-fab-transition-standard-easing) !important;
+  }
+}
+
+.mp-fab {
+  &__trigger[mp-fab-cover] {
+    width: var(--mp-fab-trigger-size);
+    min-width: var(--mp-fab-trigger-size);
+    height: var(--mp-fab-trigger-size);
+    border-radius: var(--mp-fab-trigger-border-radius);
+  }
+
+  &__trigger-inactive-icon[mp-fab-cover] {
+    font-size: var(--mp-fab-trigger-inactive-icon-size);
+  }
+
+  &__trigger-active-icon[mp-fab-cover] {
+    font-size: var(--mp-fab-trigger-active-icon-size);
+  }
+
+  &__actions {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--mp-fab-actions-padding);
+  }
+
+  &__action {
+    margin: var(--mp-fab-action-margin);
+
+    .mp-button {
+      width: var(--mp-fab-action-size);
+      min-width: var(--mp-fab-action-size);
+      height: var(--mp-fab-action-size);
+      border-radius: var(--mp-fab-action-border-radius);
+    }
+  }
+
+  &--position {
+    &-top-left {
+      top: var(--mp-fab-top);
+      left: var(--mp-fab-left);
+    }
+
+    &-top-right {
+      top: var(--mp-fab-top);
+      right: var(--mp-fab-right);
+    }
+
+    &-bottom-left {
+      bottom: var(--mp-fab-bottom);
+      left: var(--mp-fab-left);
+    }
+
+    &-bottom-right {
+      bottom: var(--mp-fab-bottom);
+      right: var(--mp-fab-right);
+    }
+  }
+
+  &--direction {
+    &-left,
+    &-right {
+      .mp-fab__actions {
+        height: 100%;
+        top: 0;
+        padding: 0 var(--mp-fab-actions-padding);
+      }
+    }
+
+    &-left {
+      .mp-fab__actions {
+        flex-direction: row-reverse;
+        right: 100%;
+      }
+    }
+
+    &-right {
+      .mp-fab__actions {
+        flex-direction: row;
+        left: 100%;
+      }
+    }
+
+    &-top,
+    &-bottom {
+      .mp-fab__actions {
+        width: 100%;
+        left: 0;
+      }
+    }
+
+    &-top {
+      .mp-fab__actions {
+        flex-direction: column-reverse;
+        bottom: 100%;
+      }
+    }
+
+    &-bottom {
+      .mp-fab__actions {
+        flex-direction: column;
+        top: 100%;
+      }
+    }
+  }
+
+  &--fixed {
+    position: fixed;
+  }
+
+  &--absolute {
+    position: absolute;
+  }
+
+  &--active-transition {
+    .mp-fab-transition-default();
+
+    &-enter-from,
+    &-leave-to {
+      transform: scale(0);
+    }
+  }
+
+  &--actions-transition-top {
+    .mp-fab-transition-default();
+
+    &-enter-from,
+    &-leave-to {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+  }
+
+  &--actions-transition-bottom {
+    .mp-fab-transition-default();
+
+    &-enter-from,
+    &-leave-to {
+      opacity: 0;
+      transform: translateY(-40px);
+    }
+  }
+
+  &--actions-transition-left {
+    .mp-fab-transition-default();
+
+    &-enter-from,
+    &-leave-to {
+      opacity: 0;
+      transform: translateX(40px);
+    }
+  }
+
+  &--actions-transition-right {
+    .mp-fab-transition-default();
+
+    &-enter-from,
+    &-leave-to {
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+  }
+
+  &--trigger-icon-animation {
+    transform: scale(0.4);
+    opacity: 0;
+    transition-property: transform, opacity;
+  }
+
+  &--position-top-left > &--safe-area,
+  &--position-top-right > &--safe-area {
+    margin-top: var(--mp-safe-area-top, env(safe-area-inset-top, 0px));
+  }
+
+  &--position-bottom-left > &--safe-area,
+  &--position-bottom-right > &--safe-area {
+    margin-bottom: constant(safe-area-inset-bottom);
+    margin-bottom: var(--mp-safe-area-bottom, env(safe-area-inset-bottom, 0px));
+  }
+
+  &--position-top-left > &--safe-area,
+  &--position-bottom-left > &--safe-area {
+    margin-left: var(--mp-safe-area-left, env(safe-area-inset-left, 0px));
+  }
+
+  &--position-top-right > &--safe-area,
+  &--position-bottom-right > &--safe-area {
+    margin-right: var(--mp-safe-area-right, env(safe-area-inset-right, 0px));
+  }
+}

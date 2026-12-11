@@ -1,0 +1,9 @@
+{
+  "name": "@maple-design/cli-react",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@sparknest/ui-build-react": "^0.2.0"
+  }
+}

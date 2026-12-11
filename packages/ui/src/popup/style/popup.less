@@ -1,0 +1,185 @@
+.mp {
+  &-fade-enter-from,
+  &-fade-leave-to {
+    opacity: 0;
+  }
+  &-fade-enter-active,
+  &-fade-leave-active {
+    transition: opacity var(--mp-popup-transition-duration) var(--mp-popup-transition-timing-function);
+  }
+
+  &-pop-center-enter-from,
+  &-pop-center-leave-to {
+    transform: scale(0.3);
+  }
+  &-pop-center-enter-active,
+  &-pop-center-leave-active {
+    transition: all var(--mp-popup-transition-duration) var(--mp-popup-transition-timing-function);
+  }
+
+  &-pop-bottom-enter-from,
+  &-pop-bottom-leave-to {
+    transform: translateY(100%);
+  }
+  &-pop-bottom-enter-active,
+  &-pop-bottom-leave-active {
+    transition: all var(--mp-popup-transition-duration) var(--mp-popup-transition-timing-function);
+  }
+
+  &-pop-top-enter-from,
+  &-pop-top-leave-to {
+    transform: translateY(-100%);
+  }
+  &-pop-top-enter-active,
+  &-pop-top-leave-active {
+    transition: all var(--mp-popup-transition-duration) var(--mp-popup-transition-timing-function);
+  }
+
+  &-pop-left-enter-from,
+  &-pop-left-leave-to {
+    transform: translateX(-100%);
+  }
+  &-pop-left-enter-active,
+  &-pop-left-leave-active {
+    transition: all var(--mp-popup-transition-duration) var(--mp-popup-transition-timing-function);
+  }
+
+  &-pop-right-enter-from,
+  &-pop-right-leave-to {
+    transform: translateX(100%);
+  }
+  &-pop-right-enter-active,
+  &-pop-right-leave-active {
+    transition: all var(--mp-popup-transition-duration) var(--mp-popup-transition-timing-function);
+  }
+}
+
+.mp-popup {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: auto;
+  scrollbar-width: none;
+
+  &__overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: var(--mp-popup-overlay-background-color);
+    transition: all var(--mp-popup-transition-duration) var(--mp-popup-transition-timing-function);
+  }
+
+  &__content {
+    overflow: auto;
+    transition: all var(--mp-popup-transition-duration) var(--mp-popup-transition-timing-function);
+    pointer-events: auto;
+  }
+
+  &--content-background-color {
+    color: var(--mp-popup-content-text-color);
+    background-color: var(--mp-popup-content-background-color);
+  }
+
+  &--center {
+    position: relative;
+  }
+
+  &--bottom {
+    width: 100%;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+  }
+
+  &--top {
+    width: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  &--left {
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  &--right {
+    height: 100%;
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+
+  &--safe-area-inset-bottom {
+    padding-bottom: constant(safe-area-inset-bottom);
+    padding-bottom: var(--mp-safe-area-bottom, env(safe-area-inset-bottom, 0px));
+  }
+
+  &--safe-area-inset-top {
+    padding-top: constant(safe-area-inset-top);
+    padding-top: var(--mp-safe-area-top, env(safe-area-inset-top, 0px));
+  }
+
+  &--pointer-events-none {
+    pointer-events: none;
+  }
+}
+// Cover built-in motion classes, not arbitrary consumer-supplied transitions.
+.popup-reduced-motion(@name) {
+  .@{name}-enter-active,
+  .@{name}-leave-active,
+  .@{name}-enter-from,
+  .@{name}-leave-to {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .popup-reduced-motion(mp-fade);
+  .popup-reduced-motion(mp-pop-center);
+  .popup-reduced-motion(mp-pop-left);
+  .popup-reduced-motion(mp-pop-right);
+  .popup-reduced-motion(mp-pop-top);
+  .popup-reduced-motion(mp-pop-bottom);
+  .mp-popup__content,
+  .mp-popup__overlay {
+    transition: none !important;
+  }
+}
+
+.mp-popup--safe-area-inset-top > * {
+  --mp-safe-area-top: 0px;
+}
+
+.mp-popup--safe-area-inset-bottom > * {
+  --mp-safe-area-bottom: 0px;
+}
+
+.mp-popup--safe-area-inset-left {
+  padding-left: var(--mp-safe-area-left, env(safe-area-inset-left, 0px));
+}
+.mp-popup--safe-area-inset-left > * {
+  --mp-safe-area-left: 0px;
+}
+
+.mp-popup--safe-area-inset-right {
+  padding-right: var(--mp-safe-area-right, env(safe-area-inset-right, 0px));
+}
+.mp-popup--safe-area-inset-right > * {
+  --mp-safe-area-right: 0px;
+}
+
+.mp-popup--swipe-to-close [data-popup-swipe-handle] {
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}

@@ -1,40 +1,55 @@
 {
-  "name": "maple-design-mobile-react-monorepo",
+  "name": "@maple-design/workspace-react",
   "private": true,
   "type": "module",
   "version": "0.1.0",
-  "packageManager": "pnpm@10.14.0",
+  "packageManager": "pnpm@10.23.0",
+  "volta": {
+    "node": "26.13.1",
+    "pnpm": "10.23.0"
+  },
   "engines": {
-    "node": ">=20.19.0"
+    "node": ">=26.13.1"
   },
   "scripts": {
-    "dev": "pnpm --filter @maple-design/react dev",
-    "build:lib": "pnpm --filter @maple-design/react build:lib",
-    "build:doc": "pnpm --filter @maple-design/react build:doc",
+    "build:addons": "pnpm --filter @maple-design/preset-tailwindcss-react --filter @maple-design/preset-unocss-react build && pnpm --filter @maple-design/ui-playground-react build && pnpm --filter maple-vscode-extension-react build",
+    "dev": "pnpm --filter @maple-design/ui-react dev",
+    "build:lib": "pnpm --filter @maple-design/icons-react build && pnpm --filter @maple-design/ui-react build:lib && pnpm --filter @maple-design/resolver-react build",
+    "build:doc": "pnpm --filter @maple-design/ui-react build:doc",
     "build": "pnpm build:lib && pnpm build:doc",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "check:styles": "node scripts/quality/style-source-check.mjs",
-    "package:check": "node scripts/quality/package-check.mjs",
-    "quality": "pnpm typecheck && pnpm test && pnpm build && pnpm package:check",
-    "preview": "pnpm --filter @maple-design/react preview"
+    "package:check": "node packages/resolver/generate.mjs --check && node scripts/quality/resolver-check.mjs && node scripts/quality/package-check.mjs",
+    "check:publish-metadata": "node --test scripts/quality/publish-metadata-check.test.mjs && node scripts/quality/publish-metadata-check.mjs --repo sparknest-team/maple-design-mobile-react",
+    "changeset": "changeset",
+    "version-packages": "node scripts/quality/check-major-release.mjs && changeset version && pnpm install --lockfile-only --ignore-scripts",
+    "quality": "pnpm lint:check && pnpm check:packages && pnpm check:publish-metadata && pnpm check:styles && pnpm build:lib && pnpm --filter @maple-design/preset-unocss-react test && pnpm typecheck && pnpm test && pnpm build:doc && pnpm build:addons && pnpm package:check",
+    "preview": "pnpm --filter @maple-design/ui-react preview",
+    "check:packages": "node --test scripts/quality/package-boundary-check.test.mjs && node scripts/quality/package-boundary-check.mjs",
+    "lint:check": "node scripts/quality/lint.mjs --max-warnings 0",
+    "lint:fix": "node scripts/quality/lint.mjs --fix"
   },
   "devDependencies": {
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
+    "@changesets/changelog-github": "^1.0.1",
+    "@changesets/cli": "^3.0.3",
+    "@testing-library/dom": "10.4.0",
+    "@testing-library/react": "16.1.0",
+    "@testing-library/user-event": "14.5.2",
+    "@types/node": "26.6.11",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
-    "@types/node": "22.10.5",
-    "typescript": "5.6.3",
-    "vite": "6.1.1",
-    "@vitejs/plugin-react": "4.3.4",
-    "vitest": "3.0.6",
+    "@vitejs/plugin-react": "^6.0.0",
     "jsdom": "24.1.1",
-    "@testing-library/react": "16.1.0",
-    "@testing-library/dom": "10.4.0",
-    "@testing-library/user-event": "14.5.2",
     "less": "4.2.2",
-    "tsup": "8.3.6"
+    "oxlint": "1.96.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "tsdown": "0.23.7",
+    "typescript": "7.1.0-beta",
+    "unplugin-auto-import": "21.1.0",
+    "vite": "8.3.8",
+    "vitest": "5.1.2"
   }
 }

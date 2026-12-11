@@ -1,0 +1,94 @@
+name: Publish
+on:
+  pull_request:
+    branches: [main]
+    types: [closed]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [design-system-release]
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'pull_request' ||
+       (github.event.pull_request.merged &&
+        github.event.pull_request.head.ref == 'changeset-release/main' &&
+        github.event.pull_request.head.repo.full_name == github.repository))
+    uses: ./.github/workflows/ci.yml
+    with:
+      prepare_release: true
+    secrets:
+      DESIGN_UI_TOKEN: ${{ secrets.DESIGN_UI_TOKEN }}
+
+  publish:
+    needs: verify
+    concurrency:
+      group: npm-publish-main
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26.13.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-packages
+          path: release
+      - name: Publish verified packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          archives=(./release/*.tgz)
+          [[ ${#archives[@]} -gt 0 ]]
+          new_tags=()
+          for archive in "${archives[@]}"; do
+            tar -xOzf "$archive" package/package.json > "$RUNNER_TEMP/pkg-manifest.json"
+            export PKG_MANIFEST="$RUNNER_TEMP/pkg-manifest.json"
+            meta=$(node --input-type=module -e '
+              import { readFileSync } from "node:fs";
+              const pkg = JSON.parse(readFileSync(process.env.PKG_MANIFEST, "utf8"));
+              if (pkg.private || !pkg.name.startsWith("@maple-design/") || !pkg.name.endsWith("-react")) {
+                throw Error("Unexpected release package: " + pkg.name);
+              }
+              const endpoint = "https://registry.npmjs.org/" + encodeURIComponent(pkg.name) + "/" + encodeURIComponent(pkg.version);
+              const response = await fetch(endpoint);
+              if (response.ok) {
+                const published = await response.json();
+                if (published.name !== pkg.name || published.version !== pkg.version) throw Error("Unexpected npm metadata");
+                process.exit(0);
+              }
+              if (response.status !== 404) throw Error("npm lookup failed: " + response.status);
+              const prerelease = pkg.version.split("+")[0].split("-").slice(1).join("-");
+              const channel = prerelease.split(".")[0];
+              const tag = channel ? (/^[0-9]+$/.test(channel) ? "next" : channel) : "latest";
+              process.stdout.write(`${pkg.name}@${pkg.version}\t${tag}`);
+            ')
+            if [[ -z "$meta" ]]; then
+              echo "Already published: $archive"
+              continue
+            fi
+            release_tag=${meta%%$'\t'*}
+            dist_tag=${meta#*$'\t'}
+            npm publish "$archive" --access public --tag "$dist_tag"
+            if ! git rev-parse -q --verify "refs/tags/$release_tag" >/dev/null; then
+              git tag "$release_tag"
+              new_tags+=("$release_tag")
+            fi
+          done
+          if [[ ${#new_tags[@]} -eq 0 ]]; then
+            echo "No new tags; skipping tag push and GitHub Releases."
+            exit 0
+          fi
+          git push origin --tags
+          GH_TOKEN="${{ github.token }}" node scripts/github-releases.mjs "${new_tags[@]}"

@@ -1,0 +1,39 @@
+import { useState } from "react";
+import type { TimePickerField } from "@maple-design/ui-react/time-range";
+
+export default function VisibleRangeWheels() {
+  const [preset, setPreset] = useState("hour-minute");
+  const [value, setValue] = useState(["09:30:17", "18:00:23"]);
+  const fields: readonly TimePickerField[] = preset === "minute-hour"
+    ? ["minute", "hour"]
+    : preset === "second"
+      ? ["second"]
+      : ["hour", "minute"];
+
+  return (
+    <MpSpace direction="column" align="stretch">
+      <MpFormItem layout="vertical" size="sm" label="Visible wheel fields">
+        <MpRadioGroup
+          value={preset}
+          onValueChange={next => setPreset(String(next ?? "hour-minute"))}
+          aria-label="Visible wheel fields"
+          options={[
+            { label: "Hour / Minute", value: "hour-minute" },
+            { label: "Minute / Hour", value: "minute-hour" },
+            { label: "Second only", value: "second" },
+          ]}
+          variant="button"
+          size="sm"
+        />
+      </MpFormItem>
+      <MpTimeRangePicker
+        value={value}
+        onValueChange={setValue}
+        format="HH:mm:ss"
+        timeFields={fields}
+        showNowButton={false}
+      />
+      <p style={{ margin: 0 }}>Hidden fields preserve saved values: {value.join(" / ")}</p>
+    </MpSpace>
+  );
+}

@@ -1,0 +1,566 @@
+{
+  "groups": [
+    {
+      "id": "general",
+      "label": "基础与操作",
+      "en": "General and actions"
+    },
+    {
+      "id": "layout",
+      "label": "布局与容器",
+      "en": "Layout and containers"
+    },
+    {
+      "id": "navigation",
+      "label": "导航与定位",
+      "en": "Navigation and location"
+    },
+    {
+      "id": "text",
+      "label": "文本与数值输入",
+      "en": "Text and number entry"
+    },
+    {
+      "id": "selection",
+      "label": "选项与人员选择",
+      "en": "Options and people"
+    },
+    {
+      "id": "datetime",
+      "label": "日期时间与颜色",
+      "en": "Date, time and color"
+    },
+    {
+      "id": "forms",
+      "label": "表单与文件",
+      "en": "Forms and files"
+    },
+    {
+      "id": "data",
+      "label": "数据与内容展示",
+      "en": "Data and content"
+    },
+    {
+      "id": "scheduling",
+      "label": "业务与资源",
+      "en": "Business and resources"
+    },
+    {
+      "id": "feedback",
+      "label": "反馈与浮层",
+      "en": "Feedback and overlays"
+    },
+    {
+      "id": "foundation",
+      "label": "配置与交互基础",
+      "en": "Configuration and interaction"
+    }
+  ],
+  "components": [
+    {
+      "id": "code",
+      "group": "general",
+      "name": "代码块"
+    },
+    {
+      "id": "button",
+      "group": "general",
+      "name": "Button 按钮"
+    },
+    {
+      "id": "icon",
+      "group": "general",
+      "name": "Icon 图标"
+    },
+    {
+      "id": "link",
+      "group": "general",
+      "name": "Link 链接"
+    },
+    {
+      "id": "typography",
+      "group": "general",
+      "name": "Typography 排版"
+    },
+    {
+      "id": "split-button",
+      "group": "general",
+      "name": "SplitButton 分裂按钮"
+    },
+    {
+      "id": "cell",
+      "group": "layout",
+      "name": "单元格"
+    },
+    {
+      "id": "safe-area",
+      "group": "layout",
+      "name": "SafeArea 安全区"
+    },
+    {
+      "id": "space",
+      "group": "layout",
+      "name": "Space 间距"
+    },
+    {
+      "id": "section",
+      "group": "layout",
+      "name": "Section 内容分区"
+    },
+    {
+      "id": "divider",
+      "group": "layout",
+      "name": "Divider 分割线"
+    },
+    {
+      "id": "grid",
+      "group": "layout",
+      "name": "Grid 栅格"
+    },
+    {
+      "id": "row",
+      "group": "layout",
+      "name": "Row 行"
+    },
+    {
+      "id": "col",
+      "group": "layout",
+      "name": "Col 列"
+    },
+    {
+      "id": "paper",
+      "group": "layout",
+      "name": "Paper 基础表面"
+    },
+    {
+      "id": "card",
+      "group": "layout",
+      "name": "Card 卡片"
+    },
+    {
+      "id": "index-bar",
+      "group": "navigation",
+      "name": "索引栏"
+    },
+    {
+      "id": "tab-bar",
+      "group": "navigation",
+      "name": "底部标签栏"
+    },
+    {
+      "id": "nav-menu",
+      "group": "navigation",
+      "name": "NavMenu 导航菜单"
+    },
+    {
+      "id": "menu",
+      "group": "navigation",
+      "name": "Menu 菜单"
+    },
+    {
+      "id": "breadcrumb",
+      "group": "navigation",
+      "name": "Breadcrumb 面包屑"
+    },
+    {
+      "id": "page-header",
+      "group": "navigation",
+      "name": "PageHeader 页头"
+    },
+    {
+      "id": "tabs",
+      "group": "navigation",
+      "name": "Tabs 标签页"
+    },
+    {
+      "id": "steps",
+      "group": "navigation",
+      "name": "Steps 步骤条"
+    },
+    {
+      "id": "pagination",
+      "group": "navigation",
+      "name": "Pagination 分页"
+    },
+    {
+      "id": "affix",
+      "group": "navigation",
+      "name": "Affix 固钉"
+    },
+    {
+      "id": "back-top",
+      "group": "navigation",
+      "name": "BackTop 返回顶部"
+    },
+    {
+      "id": "number-keyboard",
+      "group": "text",
+      "name": "数字键盘"
+    },
+    {
+      "id": "signature",
+      "group": "text",
+      "name": "签名"
+    },
+    {
+      "id": "input",
+      "group": "text",
+      "name": "Input 输入框"
+    },
+    {
+      "id": "textarea",
+      "group": "text",
+      "name": "Textarea 文本域"
+    },
+    {
+      "id": "input-number",
+      "group": "text",
+      "name": "InputNumber 数字输入框"
+    },
+    {
+      "id": "input-tag",
+      "group": "text",
+      "name": "InputTag 标签输入"
+    },
+    {
+      "id": "verification-code",
+      "group": "text",
+      "name": "VerificationCode 验证码输入"
+    },
+    {
+      "id": "auto-complete",
+      "group": "text",
+      "name": "AutoComplete 自动补全"
+    },
+    {
+      "id": "mention",
+      "group": "text",
+      "name": "Mention 提及"
+    },
+    {
+      "id": "search",
+      "group": "text",
+      "name": "Search 搜索框"
+    },
+    {
+      "id": "picker",
+      "group": "selection",
+      "name": "多列选择器"
+    },
+    {
+      "id": "select",
+      "group": "selection",
+      "name": "Select 下拉框"
+    },
+    {
+      "id": "people-select",
+      "group": "selection",
+      "name": "PeopleSelect 人员选择"
+    },
+    {
+      "id": "cascader",
+      "group": "selection",
+      "name": "Cascader 级联选择"
+    },
+    {
+      "id": "checkbox",
+      "group": "selection",
+      "name": "Checkbox 复选框"
+    },
+    {
+      "id": "radio",
+      "group": "selection",
+      "name": "Radio 单选框"
+    },
+    {
+      "id": "switch",
+      "group": "selection",
+      "name": "Switch 开关"
+    },
+    {
+      "id": "slider",
+      "group": "selection",
+      "name": "Slider 滑块"
+    },
+    {
+      "id": "rate",
+      "group": "selection",
+      "name": "Rate 评分"
+    },
+    {
+      "id": "date",
+      "group": "datetime",
+      "name": "Date 日期字段"
+    },
+    {
+      "id": "date-range",
+      "group": "datetime",
+      "name": "DateRange 日期范围字段"
+    },
+    {
+      "id": "time",
+      "group": "datetime",
+      "name": "Time 时间字段"
+    },
+    {
+      "id": "time-range",
+      "group": "datetime",
+      "name": "TimeRange 时间范围字段"
+    },
+    {
+      "id": "color",
+      "group": "datetime",
+      "name": "Color 颜色字段"
+    },
+    {
+      "id": "form-details",
+      "group": "forms",
+      "name": "FormDetails"
+    },
+    {
+      "id": "form",
+      "group": "forms",
+      "name": "Form 表单"
+    },
+    {
+      "id": "upload",
+      "group": "forms",
+      "name": "Upload 上传"
+    },
+    {
+      "id": "highlighter-provider",
+      "group": "data",
+      "name": "HighlighterProvider"
+    },
+    {
+      "id": "notice-bar",
+      "group": "data",
+      "name": "通知栏"
+    },
+    {
+      "id": "pull-refresh",
+      "group": "data",
+      "name": "下拉刷新 PullRefresh"
+    },
+    {
+      "id": "swipe-cell",
+      "group": "data",
+      "name": "滑动单元格"
+    },
+    {
+      "id": "table",
+      "group": "data",
+      "name": "Table 表格"
+    },
+    {
+      "id": "list",
+      "group": "data",
+      "name": "List 列表"
+    },
+    {
+      "id": "infinite-scroll",
+      "group": "data",
+      "name": "InfiniteScroll 无限滚动"
+    },
+    {
+      "id": "avatar",
+      "group": "data",
+      "name": "Avatar 头像"
+    },
+    {
+      "id": "badge",
+      "group": "data",
+      "name": "Badge 徽标数"
+    },
+    {
+      "id": "tag",
+      "group": "data",
+      "name": "Tag 标签"
+    },
+    {
+      "id": "ellipsis",
+      "group": "data",
+      "name": "Ellipsis 文本省略"
+    },
+    {
+      "id": "collapse",
+      "group": "data",
+      "name": "Collapse 折叠面板"
+    },
+    {
+      "id": "carousel",
+      "group": "data",
+      "name": "Carousel 图片轮播"
+    },
+    {
+      "id": "image",
+      "group": "data",
+      "name": "Image 图片"
+    },
+    {
+      "id": "timeline",
+      "group": "data",
+      "name": "Timeline 时间轴"
+    },
+    {
+      "id": "statistic",
+      "group": "data",
+      "name": "Statistic 数值展示"
+    },
+    {
+      "id": "count-to",
+      "group": "data",
+      "name": "CountTo 数字动画"
+    },
+    {
+      "id": "countdown",
+      "group": "data",
+      "name": "Countdown 倒计时"
+    },
+    {
+      "id": "action-sheet",
+      "group": "feedback",
+      "name": "动作面板"
+    },
+    {
+      "id": "fab",
+      "group": "feedback",
+      "name": "悬浮动作按钮"
+    },
+    {
+      "id": "floating-panel",
+      "group": "feedback",
+      "name": "浮动面板"
+    },
+    {
+      "id": "loading-bar",
+      "group": "feedback",
+      "name": "加载条"
+    },
+    {
+      "id": "popup",
+      "group": "feedback",
+      "name": "弹出层"
+    },
+    {
+      "id": "alert",
+      "group": "feedback",
+      "name": "Alert 警告提示"
+    },
+    {
+      "id": "message",
+      "group": "feedback",
+      "name": "Message 消息"
+    },
+    {
+      "id": "result",
+      "group": "feedback",
+      "name": "Result 结果"
+    },
+    {
+      "id": "empty",
+      "group": "feedback",
+      "name": "Empty 空状态"
+    },
+    {
+      "id": "loading",
+      "group": "feedback",
+      "name": "Loading 加载"
+    },
+    {
+      "id": "skeleton",
+      "group": "feedback",
+      "name": "Skeleton 骨架屏"
+    },
+    {
+      "id": "progress",
+      "group": "feedback",
+      "name": "Progress 进度条"
+    },
+    {
+      "id": "progress-group",
+      "group": "feedback",
+      "name": "ProgressGroup 分组进度"
+    },
+    {
+      "id": "tooltip",
+      "group": "feedback",
+      "name": "Tooltip 文字气泡"
+    },
+    {
+      "id": "popover",
+      "group": "feedback",
+      "name": "Popover 气泡卡片"
+    },
+    {
+      "id": "dialog",
+      "group": "feedback",
+      "name": "Dialog 对话框"
+    },
+    {
+      "id": "overlay",
+      "group": "feedback",
+      "name": "Overlay 背景层"
+    },
+    {
+      "id": "drag",
+      "group": "foundation",
+      "name": "拖拽"
+    },
+    {
+      "id": "lazy",
+      "group": "foundation",
+      "name": "图片懒加载"
+    },
+    {
+      "id": "locale",
+      "group": "foundation",
+      "name": "国际化"
+    },
+    {
+      "id": "locale-provider",
+      "group": "foundation",
+      "name": "LocaleProvider"
+    },
+    {
+      "id": "context",
+      "group": "foundation",
+      "name": "Context 组件上下文"
+    },
+    {
+      "id": "theme-provider",
+      "group": "foundation",
+      "name": "ThemeProvider"
+    },
+    {
+      "id": "themes",
+      "group": "foundation",
+      "name": "Themes 主题预设"
+    },
+    {
+      "id": "field-decorator",
+      "group": "foundation",
+      "name": "FieldDecorator 字段外壳"
+    },
+    {
+      "id": "trigger",
+      "group": "foundation",
+      "name": "Trigger 浮层触发"
+    },
+    {
+      "id": "watermark",
+      "group": "foundation",
+      "name": "Watermark 水印"
+    },
+    {
+      "id": "ripple",
+      "group": "foundation",
+      "name": "Ripple 水波指令"
+    },
+    {
+      "id": "hover",
+      "group": "foundation",
+      "name": "Hover 悬停反馈"
+    }
+  ]
+}

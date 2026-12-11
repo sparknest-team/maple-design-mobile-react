@@ -1,0 +1,9 @@
+import "../../style/index.less";
+import "../../badge/style/index.less";
+import "../../button/style/index.less";
+import "../../button/style/react.less";
+import "../../icon/style/index.less";
+import "../../loading/style/index.less";
+import "../../hover/style/index.less";
+import "../../ripple/style/index.less";
+import "./index.less";

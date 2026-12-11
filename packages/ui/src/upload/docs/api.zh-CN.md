@@ -1,0 +1,114 @@
+## Upload API
+
+从 `@maple-design/ui-react/upload` 导入 `Upload`、`useUploader` 及类型 `UploadProps`、`UploadInstance`、`UploadFileItem`、`UploadRequestOptions`、`UploadRejectedFile`。样式入口为 `@maple-design/ui-react/upload/style`。
+
+### 属性
+
+每个 `UploadFileItem` 包含稳定的 `uid`、`status` 和 `percent`，并可携带 `File`、`url`、`thumbnailUrl`、`duration`、`response` 与 `error`。已接受的文件或仍打开的预览引用本地对象地址（`object-url`）时，该地址始终保持可用。所选文件的 `onRead` 通知全部发出后才开始自动提交；上传过程中切换为 `disabled` 或 `readOnly` 时，已开始的请求仍会更新内部队列，但在锁定期间抑制 `onProgress`、`onSuccess` 和 `onError` 通知。`disabled` 时阻止激活下载链接，`readOnly` 时仍可正常下载文件。受控队列在 `beforeRemove` 等待期间为同一 `uid` 换入新的 `File` 或 `url` 后，新附件可发起独立删除确认，旧确认结果不会改动当前列表；仅有 `url` 的条目更换 `url` 时会取消旧请求并忽略迟到回调；在 `onValueChange` 中同步重试同一文件时，旧请求尚未发出的完成通知会停止；若 `abort()` 同步替换受控队列中的文件，旧文件的取消或删除不会影响替换后的新条目。取消弹层延迟编辑后，同批到达的选文件、接收文件、移除和上传操作不会执行；父组件保持受控编辑器打开时后续仍可正常操作。
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `value` | `UploadFileItem[] \| null` | `undefined` | 受控文件队列数组。 |
+| `defaultValue` | `UploadFileItem[]` | `[]` | 非受控初始文件队列数组。 |
+| `accept` | `string` | - | 允许接收的文件 MIME 类型或扩展名列表。 |
+| `multiple` | `boolean` | `false` | 是否支持一次选择多个文件。 |
+| `directory` | `boolean` | `false` | 是否开启文件夹目录选择。 |
+| `capture` | `boolean \| 'user' \| 'environment'` | - | 移动端设备媒体直接捕获模式。 |
+| `draggable` | `boolean` | `false` | 是否允许拖拽文件到触发区（指针在同一拖放区子元素间移动时保留 `dragOver`，不可用时清除；嵌套拖放区由指针下最近的可用区域接收）。 |
+| `reupload` | `boolean` | `false` | 是否允许替换已有上传项。 |
+| `maxFiles` | `number` | - | 最大允许上传的文件总数。 |
+| `maxFileSize` | `number` | - | 单个文件最大字节数限制。 |
+| `maxTotalSize` | `number` | - | 队列所有文件合计最大字节数限制。 |
+| `autoUpload` | `boolean` | `true` | 文件读取完成后是否自动发起上传请求。 |
+| `action` | `string` | - | 默认上传请求目标 URL。 |
+| `method` | `string` | `'post'` | 默认上传 HTTP 请求方法。 |
+| `name` | `string \| ((file: UploadFileItem) => string)` | `'file'` | 上传表单字段名或按文件返回字段名的函数。 |
+| `headers` | `UploadHeaders` | - | 请求头对象或按文件返回请求头（支持 Promise）的函数。 |
+| `data` | `UploadData` | - | 附加表单字段对象或按文件返回附加字段（支持 Promise）的函数。 |
+| `withCredentials` | `boolean` | `false` | 跨域上传请求是否携带凭据（Cookie）。 |
+| `isSuccessResponse` | `(xhr: XMLHttpRequest, file: UploadFileItem) => boolean` | - | 自定义判断默认 XHR 响应是否成功的断言函数。 |
+| `customRequest` | `UploadCustomRequest` | - | 自定义上传传输实现，可返回带 `abort()` 的句柄并通过参数回调报告进度、成功或失败。 |
+| `resolveType` | `'file' \| 'data-url' \| 'object-url'` | `'object-url'` | 本地文件读取与预览 URL 解析方式。 |
+| `createThumbnailUrl` | `UploadCreateThumbnailUrl` | - | 自定义生成缩略图 URL 的同步或异步函数。 |
+| `listType` | `'text' \| 'picture' \| 'picture-card'` | `'text'` | 文件列表展示样式。 |
+| `imageFit` | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | `'cover'` | 缩略图填充裁剪方式。 |
+| `triggerPosition` | `'before' \| 'after'` | `'after'` | 文件选择触发器相对于列表的排列位置。 |
+| `initialTriggerInteractive` | `boolean` | `false` | 初始挂载阶段触发区交互标志。 |
+| `requestChoose` | `(chooseFile: () => Promise<void>, event: Event) => void \| Promise<void>` | - | 拦截用户点击触发选择文件动作，按需手动调用 `chooseFile()`。 |
+| `preview` | `boolean` | `true` | 是否开启内置图片/视频预览弹层。 |
+| `showFileList` | `boolean` | `true` | 是否展示已选文件列表。 |
+| `showUploadButton` | `boolean` | `true` | 是否展示文件选择触发按钮。 |
+| `showPreviewButton` | `boolean` | `true` | 列表项是否展示预览操作按钮。 |
+| `showRemoveButton` | `boolean` | `true` | 列表项是否展示移除按钮。 |
+| `showRetryButton` | `boolean` | `true` | 上传失败项是否展示重试按钮。 |
+| `showCancelButton` | `boolean` | `true` | 上传进行中是否展示取消按钮。 |
+| `showDownloadButton` | `boolean` | `false` | 已完成项是否展示下载按钮。 |
+| `beforeAdd` | `(files: File[]) => File[] \| Promise<File[]>` | - | 批量加入队列前调整或过滤文件列表。 |
+| `beforeRead` | `(file: File) => boolean \| File \| Promise<boolean \| File>` | - | 读取单个文件前校验或替换待处理 `File`。 |
+| `beforeUpload` | `(file: UploadFileItem) => boolean \| File \| Blob \| Promise<boolean \| File \| Blob>` | - | 发送上传请求前拦截或替换待上传文件。 |
+| `beforeRemove` | `(file: UploadFileItem, fileList: UploadFileItem[]) => boolean \| Promise<boolean>` | - | 移除文件前的确认守卫。 |
+| `elevation` | `boolean \| number` | `false` | 卡片表面阴影层级。 |
+| `ripple` | `boolean` | `true` | 是否开启点击水波纹反馈。 |
+| `disabled` | `boolean` | `undefined` | 禁用上传与下载交互。 |
+| `readOnly` | `boolean` | `undefined` | 只读模式（禁止增删改文件，保留预览与下载）。 |
+| `editMode` | `'direct' \| 'popup'` | `'direct'` | 直接编辑或移动端弹层草稿编辑模式。 |
+| `open` | `boolean` | `undefined` | 弹层编辑模式下的受控打开状态。 |
+| `defaultOpen` | `boolean` | `false` | 弹层编辑模式下的非受控初始打开状态。 |
+| `openTriggerTarget` | `'field' \| 'icon'` | `'field'` | 延迟编辑入口触发点击区域。 |
+| `popupContainer` | `string \| HTMLElement \| false` | - | 预览或延迟编辑弹层的挂载容器。 |
+| `beforeCommit` | `BeforeFieldCommit<UploadFileItem[] \| null>` | - | 延迟编辑确认提交前的守卫。 |
+| `clearable` | `boolean` | `false` | 延迟编辑弹层是否允许一键清空队列。 |
+| `emptyValue` | `UploadFileItem[] \| null \| (() => UploadFileItem[] \| null)` | `undefined` | 清空时写入的模型值或工厂函数。 |
+| `emptyValues` | `readonly unknown[]` | - | 自定义判为空值的列表。 |
+| `placeholder` | `string` | - | 延迟编辑触发器为空时的占位文本。 |
+| `readPretty` | `boolean` | `undefined` | 是否启用纯阅读摘要展示态。 |
+| `emptyText` | `string` | `'-'` | 纯阅读态为空时的占位文本。 |
+
+### 渲染属性
+
+默认文件选择器仅由 DOM 触发区内部的点击启动；渲染在 `Portal` 中的自定义控件请显式调用 `scope.chooseFile()`。
+
+| 属性 | 参数 / 类型 | 说明 |
+| --- | --- | --- |
+| `renderTrigger` | `(scope: { chooseFile: () => Promise<void>; dragOver: boolean; disabled: boolean; describedBy: string \| undefined }) => ReactNode` | 自定义文件选择与拖拽触发区域。 |
+| `renderItem` | `(scope: { file: UploadFileItem; index: number; remove: () => Promise<void>; retry: () => Promise<void>; abort: () => void; replace: () => Promise<void> }) => ReactNode` | 自定义单个文件列表项内容与操作。 |
+| `renderRemoveButton` | `(scope: UploadItemSlotProps) => ReactNode` | 自定义文件项的移除按钮控件。 |
+| `renderRead` | `(scope: { value: UploadFileItem[] \| null; text: string }) => ReactNode` | 自定义 `readPretty` 阅读态文件摘要内容。 |
+
+### 事件回调
+
+进度与完成回调均携带当前队列项的最新文件名、URL 等元数据。
+
+| 事件 | 参数 | 说明 |
+| --- | --- | --- |
+| `onValueChange` | `(files: UploadFileItem[] \| null) => void` | 文件队列模型请求更新时触发。 |
+| `onChange` | `(files: UploadFileItem[] \| null, changed?: UploadFileItem) => void` | 文件队列更新时触发，可选携带本次发生变化的单个条目。 |
+| `onRead` | `(file: UploadFileItem) => void` | 本地文件读取与缩略图准备完成时触发。 |
+| `onProgress` | `(file: UploadFileItem, event: UploadProgressEvent) => void` | 上传进度更新时触发。 |
+| `onSuccess` | `(file: UploadFileItem) => void` | 单个文件上传成功时触发。 |
+| `onError` | `(file: UploadFileItem) => void` | 单个文件上传失败时触发。 |
+| `onRejected` | `(files: UploadRejectedFile[]) => void` | 文件因类型、大小、数量或前置守卫被拒绝时触发，携带拒绝原因。 |
+| `onExceed` | `(files: File[], current: UploadFileItem[]) => void` | 所选文件超出 `maxFiles` 数量上限时触发。 |
+| `onRemove` | `(file: UploadFileItem) => void` | 文件从队列移除后触发。 |
+| `onReplace` | `(file: UploadFileItem, previous: UploadFileItem) => void` | 替换已有文件条目完成后触发。 |
+| `onPreview` | `(file: UploadFileItem, event: UploadPreviewEvent) => void` | 点击预览文件时触发；调用 `event.preventDefault()` 可接管内置预览弹层。 |
+| `onOpenChange` | `(open: boolean) => void` | 延迟编辑弹层显隐请求变化时触发。 |
+
+### 实例方法
+
+通过 `ref` 获取 `UploadInstance`。不传参数调用 `abort()` 会取消正在上传的请求并阻止队列中尚未发出的自动上传，尚未开始上传的文件保留原状态以便后续手动 `submit()`。
+
+| 方法 | 参数 / 返回值 | 说明 |
+| --- | --- | --- |
+| `chooseFile` | `() => Promise<void>` | 打开系统文件选择器添加文件。 |
+| `submit` | `(file?: UploadFileItem) => Promise<void>` | 手动提交指定文件或队列中所有待上传文件。 |
+| `retry` | `(file: UploadFileItem) => Promise<void>` | 重新上传指定的失败或已取消文件。 |
+| `abort` | `(file?: UploadFileItem) => void` | 取消指定文件或全部活动中的上传请求。 |
+| `remove` | `(file: UploadFileItem) => Promise<void>` | 经由 `beforeRemove` 守卫请求移除指定文件。 |
+| `replace` | `(file: UploadFileItem, replacement?: File) => Promise<void>` | 用传入的 `File` 或打开文件选择器替换指定队列条目。 |
+| `reset` | `() => void` | 中止活动请求并清空重置内部文件队列。 |
+| `clearSuccess` | `() => void` | 从队列中批量清除状态为 `'success'` 的文件。 |
+| `clearError` | `() => void` | 从队列中批量清除状态为 `'error'` 的文件。 |
+| `getFiles` | `(status?: UploadStatus) => UploadFileItem[]` | 获取全部或按指定 `UploadStatus` 筛选的文件条目副本列表。 |
+| `preview` | `(file: UploadFileItem) => void` | 打开内置预览查看指定文件（也可传入列表外的独立图片条目）。 |
+| `closePreview` | `() => void` | 关闭当前打开的内置预览弹层。 |

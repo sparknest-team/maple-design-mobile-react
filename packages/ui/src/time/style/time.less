@@ -1,0 +1,39 @@
+.mp-time {
+  width: 100%;
+  text-align: start;
+  outline: none;
+
+  &__panel {
+    background: var(--mp-color-fill-2);
+  }
+
+  &__toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: var(--mp-time-toolbar-height);
+    padding: var(--mp-time-toolbar-padding);
+  }
+
+  &__title {
+    color: var(--mp-time-title-text-color);
+    font-size: var(--mp-time-title-font-size);
+  }
+}
+
+.mp-time__input-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+}

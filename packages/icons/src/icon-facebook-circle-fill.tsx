@@ -1,0 +1,5 @@
+import { createIcon } from "./create-icon";
+
+export const IconFacebookCircleFill = createIcon("facebook-circle-fill", {"stroke": "currentColor", "viewBox": "0 0 48 48", "fill": "none"}, <>
+  <path fill="currentColor" stroke="none" d="M24 1C11.29 1 1 11.29 1 24s10.29 23 23 23 23-10.29 23-23S36.71 1 24 1m6.172 22.88H26.18v14.404h-5.931V23.88H17.22v-4.962h3.027V15.89c0-3.993 1.695-6.414 6.414-6.414h3.993v4.962h-2.421c-1.815 0-1.936.727-1.936 1.936v2.421h4.478l-.605 5.084z"/>
+</>);
