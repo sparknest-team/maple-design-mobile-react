@@ -1,8 +1,8 @@
 import { IconGithub, IconLanguage, IconPalette } from "@maple-design/icons-react";
 import { ComponentExamples, ExampleChapters, ExampleOutline, componentLinks } from "./ComponentExamples";
-import { DocsNavigation, MobilePreview } from "@sparknest/ui-doc-preview-react";
+import { DocsNavigation, DocsSearch, MobilePreview, type DocsSearchItem } from "@sparknest/ui-doc-preview-react";
 import "@sparknest/ui-doc-preview-react/style.css";
-import { Fragment, useCallback, useEffect, useLayoutEffect, useState, type MouseEvent } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useState, type MouseEvent } from "react";
 import { useDocsLocale } from "./i18n/use-docs-locale";
 import navigation from "./component-navigation.json";
 import { dedicatedComponentPages, docsHref, i18nGuideRoute, isPracticeRoute, localizeDocsPath, mcpGuideRoute, quickstartRoute, readDocsLocation, referenceGuideRoute, styleGuideRoute, styleGuideSection, toolsRoute } from "./doc-routes";
@@ -219,8 +219,28 @@ export default function Docs() {
       for (const [name] of tokens) root.style.removeProperty(name);
     };
   }, [theme]);
+  const searchItems = useMemo<DocsSearchItem[]>(() => [
+    { path: quickstartRoute, title: temporalEnglish ? "Getting started" : "快速上手", category: temporalEnglish ? "Guide" : "指南", lang: language },
+    { path: styleGuideRoute, title: temporalEnglish ? "Style & Tokens" : "样式与令牌", category: temporalEnglish ? "Guide" : "指南", lang: language },
+    { path: i18nGuideRoute, title: temporalEnglish ? "Internationalization" : "国际化", category: temporalEnglish ? "Guide" : "指南", lang: language },
+    { path: toolsRoute, title: temporalEnglish ? "AI and tools" : "AI 与工具", category: temporalEnglish ? "Tools" : "工具", lang: language },
+    { path: referenceGuideRoute, title: temporalEnglish ? "Reference" : "参考手册", category: temporalEnglish ? "Tools" : "工具", lang: language },
+    { path: mcpGuideRoute, title: "MCP", category: temporalEnglish ? "Tools" : "工具", lang: language },
+    ...groupedNavigation.flatMap((group) =>
+      group.links.map((link) => ({
+        path: componentRoute(link.route),
+        title: temporalEnglish ? link.name : link.label,
+        category: temporalEnglish ? group.en : group.label,
+        lang: language,
+      })),
+    ),
+  ], [language, temporalEnglish]);
+
   return (
     <>
+      <a href="#main-content" className="ds-skip-link">
+        {temporalEnglish ? "Skip to main content" : "跳至主要内容"}
+      </a>
       <header className="site-header">
         <a className="brand" aria-label="Maple Design Mobile React" data-docs-link href={href(quickstartRoute)}>
           <img src={brandLogo} alt="" className="site-logo" />
@@ -239,6 +259,12 @@ export default function Docs() {
           ))}
         </DocsNavigation>
         <div className="site-actions">
+          <DocsSearch
+            items={searchItems}
+            locale={language}
+            resolveHref={(item) => href(item.path)}
+            onSelect={(item) => navigate(href(item.path))}
+          />
           <button type="button" className="site-action site-direction" onClick={() => setRtl(value => !value)} aria-label={temporalEnglish ? "Switch reading direction" : "切换阅读方向"}>
             {rtl ? "RTL ←" : "LTR →"}
           </button>
@@ -282,6 +308,7 @@ export default function Docs() {
           />
         </div>
       </header>
+      <div id="main-content" tabIndex={-1} style={{ display: "contents" }}>
       {page === styleGuideRoute ? <StyleGuide english={temporalEnglish} section={styleGuideSection(hash)} /> : page === i18nGuideRoute ? (
         <I18nGuidePage english={temporalEnglish} />
       ) : page === "start" ? (
@@ -347,6 +374,7 @@ export default function Docs() {
           </nav>
         </MobilePreview>
       </div>}
+      </div>
     </>
   );
 }

@@ -5,6 +5,7 @@ import Docs from "../App";
 vi.mock("@sparknest/ui-doc-preview-react", () => ({
   DemoSource: () => null,
   DocsNavigation: ({ label, children }: { label: string; children: React.ReactNode }) => <nav aria-label={label}>{children}</nav>,
+  DocsSearch: () => null,
   MobilePreview: ({ children }: { children: React.ReactNode }) => children,
 }));
 vi.mock("../ComponentExamples", () => ({

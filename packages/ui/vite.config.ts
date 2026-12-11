@@ -1,9 +1,9 @@
 import AutoImport from "unplugin-auto-import/vite";
 import { MapleResolver } from "../resolver/index.cjs";
 import { defineConfig } from "vite";
-import { demoSourceModules, standaloneDemoSources } from "@sparknest/ui-doc-preview-react/vite";
+import { demoSourceModules, localizedDocsPages, standaloneDemoSources } from "@sparknest/ui-doc-preview-react/vite";
 import react from "@vitejs/plugin-react";
-import { globSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { docLanguages, localizedComponentPages, localizedGuidePages } from "./docs/doc-routes.ts";
 import { documentationReference } from "./docs/reference-assets.ts";
@@ -20,41 +20,13 @@ export default defineConfig({
     react(),
     demoSourceModules(MapleResolver(), { identifiers: resolverIdentifiers }),
     standaloneDemoSources(standaloneSource, { query: "?standalone" }),
-    {
-      name: "documentation-localized-pages",
-      generateBundle: {
-        order: "post",
-        handler(_options, bundle) {
-          const entry = bundle["index.html"];
-          if (entry?.type !== "asset" || typeof entry.source !== "string") {
-            throw new Error("The documentation build is missing index.html");
-          }
-          const paths = [
-            ...localizedComponentPages.map(component => "components/" + component),
-            ...localizedGuidePages,
-          ];
-          for (const language of docLanguages) {
-            const examples = new Set(globSync(`*/example/**/*.${language}.tsx`, {
-              cwd: fileURLToPath(new URL("./src/", import.meta.url)),
-            }).map(path => path.split(/[\\/]/, 1)[0]));
-            for (const component of localizedComponentPages) {
-              if (!examples.has(component)) {
-                throw new Error(`Missing ${language} documentation examples for ${component}`);
-              }
-            }
-            const localized = entry.source.replace('<html lang="zh-CN">', `<html lang="${language}">`);
-            for (const path of paths) {
-              const root = "../".repeat(path.split("/").length + 1);
-              this.emitFile({
-                type: "asset",
-                fileName: `${language}/${path}/index.html`,
-                source: localized.replace(/((?:src|href)=["'])\.\//g, "$1" + root),
-              });
-            }
-          }
-        },
-      },
-    },
+    localizedDocsPages({
+      languages: docLanguages,
+      componentPaths: localizedComponentPages,
+      guidePaths: localizedGuidePages,
+      examplesDir: "src",
+      examplesPattern: (language) => `*/example/**/*.${language}.tsx`,
+    }),
     documentationReference(),
     uiSourceEntries,
   ],

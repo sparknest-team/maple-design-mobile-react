@@ -15,7 +15,7 @@ on:
         default: false
     secrets:
       DESIGN_UI_TOKEN:
-        required: true
+        required: false
 jobs:
   quality:
     runs-on: ubuntu-latest
@@ -26,11 +26,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: source
-      - uses: actions/checkout@v4
-        with:
-          repository: sparknest-team/design-ui-react
-          path: design-ui-react
-          token: ${{ secrets.DESIGN_UI_TOKEN }}
       - uses: pnpm/action-setup@v4
         with:
           package_json_file: source/package.json
@@ -38,13 +33,7 @@ jobs:
         with:
           node-version: 26.13.1
           cache: pnpm
-          cache-dependency-path: |
-            source/pnpm-lock.yaml
-            design-ui-react/pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
-        working-directory: design-ui-react
-      - run: pnpm check
-        working-directory: design-ui-react
+          cache-dependency-path: source/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm check:styles
       - run: pnpm quality
