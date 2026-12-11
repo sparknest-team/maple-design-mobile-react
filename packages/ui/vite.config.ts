@@ -26,6 +26,7 @@ export default defineConfig({
       guidePaths: localizedGuidePages,
       examplesDir: "src",
       examplesPattern: (language) => `*/example/**/*.${language}.tsx`,
+      siteTitle: "Maple Design Mobile React",
     }),
     documentationReference(),
     uiSourceEntries,
@@ -45,5 +46,18 @@ export default defineConfig({
     },
   },
   css: { lightningcss: { exclude: preserveDirSelector }, preprocessorOptions: { less: { javascriptEnabled: true } } },
-  build: { outDir: "dist" },
+  build: {
+    outDir: "dist",
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: "vendor-react", test: /node_modules\/(?:react|react-dom|scheduler)\// },
+            { name: "vendor-prism", test: /node_modules\/prism-react-renderer\// },
+            { name: "vendor-docs-shell", test: /@sparknest\/ui-doc-preview-react/ },
+          ],
+        },
+      },
+    },
+  },
 });
