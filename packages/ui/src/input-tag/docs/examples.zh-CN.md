@@ -8,6 +8,10 @@
 
 ## 外观与状态
 
+### 外观配置对比
+
+<demo src="../example/demos/Appearance.zh-CN.tsx"></demo>
+
 ### 标签输入尺寸与状态
 
 比较尺寸和禁用/只读/错误外观，操作可编辑实例观察标签布局。

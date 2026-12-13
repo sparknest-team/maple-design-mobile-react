@@ -22,11 +22,9 @@ export default function FieldDecoration() {
         value={value}
         onValueChange={setValue}
         options={options}
-        placeholder="自定义颜色"
-        focusColor="#6750a4"
-        textColor="#386a20"
+        placeholder="搜索账号"
         enterKeyHint="search"
-        aria-label="自定义颜色"
+        aria-label="搜索账号"
         prefix={"@"}
         suffix={".com"}
       />

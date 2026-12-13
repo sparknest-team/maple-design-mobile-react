@@ -24,6 +24,7 @@ Range thumbs never cross each other. When `disabled`, `readOnly`, `error` or `re
 | `disabled` | `boolean` | `undefined` | Disables slider interaction. |
 | `readOnly` | `boolean` | `undefined` | Makes the slider read-only. |
 | `error` | `boolean` | `undefined` | Applies error styling. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `activeColor` | `string` | - | Fill color of the active track segment. |
 | `trackColor` | `string` | - | Background color of the inactive track. |
 | `thumbColor` | `string` | - | Color of the slider thumb(s). |

@@ -4,6 +4,12 @@
 
 <demo src="../example/demos/SliderDemo.zh-CN.tsx"></demo>
 
+## 外观与状态
+
+### 外观配置对比
+
+<demo src="../example/demos/Appearance.zh-CN.tsx"></demo>
+
 ## 布局与排列
 
 ### 垂直方向

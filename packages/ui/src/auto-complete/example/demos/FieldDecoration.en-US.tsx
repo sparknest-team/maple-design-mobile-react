@@ -22,11 +22,9 @@ export default function FieldDecoration() {
         value={value}
         onValueChange={setValue}
         options={options}
-        placeholder="Custom colors"
-        focusColor="#6750a4"
-        textColor="#386a20"
+        placeholder="Search handle"
         enterKeyHint="search"
-        aria-label="Custom colors"
+        aria-label="Search handle"
         prefix={"@"}
         suffix={".com"}
       />

@@ -42,7 +42,7 @@ export default function FormLabelWidths() {
       <MpForm
         model={model}
         layout="horizontal"
-        labelAlign="left"
+        labelAlign="start"
         autoLabelWidth={mode === "auto"}
         labelColFlex={mode === "fixed" ? "6rem" : undefined}
         labelColProps={mode === "columns" ? { span: 6, xs: 24, sm: 6 } : undefined}

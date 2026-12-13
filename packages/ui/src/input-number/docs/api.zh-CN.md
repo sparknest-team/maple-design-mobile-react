@@ -40,6 +40,7 @@
 | `variant` | `"filled" \| "outline" \| "standard"` | `"standard"` | 字段外观变体。 |
 | `hint` | `boolean` | `false` | 是否开启浮动提示线样式。 |
 | `error` | `boolean` | - | 是否呈现错误状态外观。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `loading` | `boolean` | `false` | 是否展示加载状态。 |
 | `loadingMode` | `"default" \| "line"` | `"default"` | 加载反馈模式。 |
 | `instanceRef` | `Ref<InputNumberHandle>` | - | 获取 `InputNumberHandle` 控制实例。 |

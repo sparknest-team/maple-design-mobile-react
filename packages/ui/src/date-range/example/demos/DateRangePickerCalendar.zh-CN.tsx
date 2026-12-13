@@ -16,7 +16,7 @@ export default function DateRangePickerCalendar() {
       <MpFormItem layout="vertical" size="sm" label="选择模式">
         <MpRadioGroup
           aria-label="选择模式"
-          variant="button"
+          variant="enclosed"
           size="sm"
           options={[
             { label: "日历选择", value: "calendar" },

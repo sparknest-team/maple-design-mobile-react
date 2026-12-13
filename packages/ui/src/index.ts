@@ -7,13 +7,15 @@ export type {
   ButtonProps,
   ButtonInstance,
   ButtonVariant,
+  ButtonShape,
   ButtonLoadingMode,
   ButtonGroupProps,
+  ButtonGroupShape,
   ButtonGroupInstance,
   LoadingType,
 } from "./button";
-export { componentSizes, semanticStatuses } from "./utils/constants";
-export type { ComponentSize, SemanticStatus } from "./utils/constants";
+export { componentSizes, controlShapes, buttonShapes, semanticStatuses } from "./utils/constants";
+export type { ComponentSize, ControlShape, SemanticStatus } from "./utils/constants";
 
 export {
   Input,

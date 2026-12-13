@@ -50,6 +50,7 @@
 | `elevation` | `boolean \| number` | `false` | 卡片表面阴影层级。 |
 | `ripple` | `boolean` | `true` | 是否开启点击水波纹反馈。 |
 | `disabled` | `boolean` | `undefined` | 禁用上传与下载交互。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `readOnly` | `boolean` | `undefined` | 只读模式（禁止增删改文件，保留预览与下载）。 |
 | `editMode` | `'direct' \| 'popup'` | `'direct'` | 直接编辑或移动端弹层草稿编辑模式。 |
 | `open` | `boolean` | `undefined` | 弹层编辑模式下的受控打开状态。 |

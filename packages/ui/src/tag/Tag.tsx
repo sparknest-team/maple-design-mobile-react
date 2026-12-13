@@ -1,7 +1,8 @@
 "use client";
 import { useI18n } from "../locale-provider/LocaleProvider";
 import { forwardRef, useCallback, useRef, useState, type HTMLAttributes, type MouseEvent, type ReactNode } from "react";
-import type { ComponentSize, SemanticStatus } from "../utils/constants";
+import { controlShapes, type ComponentSize, type ControlShape, type SemanticStatus } from "../utils/constants";
+import { surfaceVariants, type SurfaceVariant } from "../utils/surface-variants";
 
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
@@ -10,22 +11,26 @@ import { useOverlayPhase } from "../overlay/phase";
 
 export const TAG_COLORS = ["red", "orangered", "orange", "gold", "lime", "green", "cyan", "blue", "brand", "purple", "pinkpurple", "magenta", "gray"] as const;
 export type TagColor = typeof TAG_COLORS[number];
-export const tagVariants = ["default", "outline"] as const;
-export type TagVariant = typeof tagVariants[number];
+export const tagVariants = surfaceVariants;
+export type TagVariant = SurfaceVariant;
+export const tagShapes = controlShapes;
+export type TagShape = ControlShape;
 export const tagProps = {
   color: String, size: { type: String, default: "md" }, status: { type: String, default: "default" },
-  variant: { type: String, default: "default", validator: (value: unknown) => tagVariants.includes(value as TagVariant) },
+  variant: { type: String, default: "tonal", validator: (value: unknown) => tagVariants.includes(value as TagVariant) },
+  shape: { type: String, default: "default", validator: (value: unknown) => tagShapes.includes(value as TagShape) },
   show: { type: Boolean, default: undefined }, defaultShow: { type: Boolean, default: true },
   value: { type: Boolean, default: undefined }, defaultValue: { type: Boolean, default: true },
   loading: { type: Boolean, default: false }, closable: { type: Boolean, default: false },
   checkable: { type: Boolean, default: false }, nowrap: { type: Boolean, default: false },
-  round: { type: Boolean, default: false }, closeButtonAriaLabel: String, textColor: String,
+  closeButtonAriaLabel: String, textColor: String,
 } as const;
 export type TagInstance = HTMLSpanElement;
 export interface TagProps extends Omit<HTMLAttributes<HTMLSpanElement>, "defaultValue" | "onChange"> {
   size?: ComponentSize;
   status?: SemanticStatus;
   variant?: TagVariant;
+  shape?: TagShape;
   show?: boolean;
   defaultShow?: boolean;
   checkable?: boolean;
@@ -35,7 +40,6 @@ export interface TagProps extends Omit<HTMLAttributes<HTMLSpanElement>, "default
   closable?: boolean;
   closeButtonAriaLabel?: string;
   nowrap?: boolean;
-  round?: boolean;
   textColor?: string;
   icon?: ReactNode;
   closeIcon?: ReactNode;
@@ -52,9 +56,9 @@ export type TagEmits = Pick<TagProps, "onShowChange" | "onValueChange" | "onChan
 const interactive = 'a[href],button,input,select,textarea,[contenteditable]:not([contenteditable="false"]),[role="button"],[role="link"],[role="checkbox"],[role="switch"]';
 
 const TagControl = forwardRef<TagInstance, TagProps>(function Tag({
-  size = "md", status = "default", variant = "default", show, defaultShow = true,
+  size = "md", status = "default", variant = "tonal", shape = "default", show, defaultShow = true,
   checkable = false, value, defaultValue = true, closable, loading, closeButtonAriaLabel,
-  icon, closeIcon, nowrap, round, color, textColor, onShowChange, onClose, onValueChange, onChange, onCheck,
+  icon, closeIcon, nowrap, color, textColor, onShowChange, onClose, onValueChange, onChange, onCheck,
   children, className, style, onClick, onKeyDown, ...attrs
 }, ref) {
   const { t } = useI18n();
@@ -89,11 +93,22 @@ const TagControl = forwardRef<TagInstance, TagProps>(function Tag({
   const palette = color ? custom ? "custom-color" : color : "status-" + status;
   const rootClass = ["mp-tag", "mp-tag--size-" + size, "mp-tag--variant-" + variant, "mp-tag--" + palette,
     loading && "mp-tag--loading", checkable && "mp-tag--checkable", checked && "mp-tag--checked",
-    nowrap && "mp-tag--nowrap", round && "mp-tag--round", className].filter(Boolean).join(" ");
-  const colors = custom ? {
-    borderColor: color, color: textColor || (variant === "outline" ? color : undefined),
-    background: variant === "outline" ? "transparent" : color,
-  } : textColor ? { color: textColor } : {};
+    nowrap && "mp-tag--nowrap", shape !== "default" && "mp-tag--shape-" + shape, className].filter(Boolean).join(" ");
+  const colors = custom
+    ? variant === "outline"
+      ? { borderColor: color, color: textColor || color, background: "transparent" }
+      : variant === "text"
+        ? { borderColor: "transparent", color: textColor || color, background: "transparent" }
+        : variant === "tonal" || variant === "standard"
+          ? {
+              borderColor: variant === "standard" ? `color-mix(in srgb, ${color} 40%, transparent)` : "transparent",
+              color: textColor || color,
+              background: `color-mix(in srgb, ${color} 16%, transparent)`,
+            }
+          : { borderColor: color, color: textColor, background: color }
+    : textColor
+      ? { color: textColor }
+      : {};
   return <span {...attrs} ref={attachRoot} className={rootClass} style={{ ...colors, ...style }}
     role={checkable ? "checkbox" : attrs.role} aria-checked={checkable ? checked : attrs["aria-checked"]}
     aria-busy={loading || attrs["aria-busy"]} aria-disabled={(checkable && loading) || attrs["aria-disabled"]}

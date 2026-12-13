@@ -26,7 +26,7 @@ export default function AsyncDevices() {
   return (
     <MpSpace direction="column" align="stretch" size={16}>
       <MpFormItem layout="vertical" size="sm" label="Presentation">
-        <MpRadioGroup aria-label="Presentation" style={{ width: 200 }} size="sm" variant="button"
+        <MpRadioGroup aria-label="Presentation" style={{ width: 200 }} size="sm" variant="enclosed"
           value={mode} onValueChange={next => setMode(next === "direct" ? "direct" : "popup")}
           options={[{ label: "Direct", value: "direct" }, { label: "Popup", value: "popup" }]} />
       </MpFormItem>

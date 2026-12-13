@@ -26,7 +26,7 @@ type OwnedTriggerKey = "open" | "defaultOpen" | "disabled" | "onOpenChange";
 export type SelectTriggerOptions = Omit<TriggerProps,OwnedTriggerKey> & Partial<Record<OwnedTriggerKey,never>>;
 export interface SelectInstance { focus(): void; blur(): void; refresh(): Promise<void> }
 export interface DirectSelectProps extends AriaAttributes, ExtraOptionProps, SelectMenuProps,
-  Pick<InputProps, "loadingIcon" | "size" | "variant" | "hint" | "line" | "textColor" | "focusColor" | "blurColor" | "error" |
+  Pick<InputProps, "loadingIcon" | "size" | "variant" | "status" | "hint" | "error" |
     "prefix" | "suffix" | "onFocus" | "onBlur"> {
   renderArrowIcon?: (scope: {focus: boolean; menuOpen: boolean}) => ReactNode;
   renderSearchIcon?: () => ReactNode;
@@ -311,8 +311,8 @@ export const DirectSelect = forwardRef<SelectInstance, DirectSelectProps & {comm
           aria-busy={props["aria-busy"] ?? (busy || undefined)} aria-controls={controls}
           aria-activedescendant={activeDescendant}
           disabled={disabled} readOnly={readOnly || !searchable} editMode="direct" readPretty={false}
-          loading={busy} loadingIcon={props.loadingIcon} loadingMode={props.loadingMode} size={props.size} hint={props.hint} line={props.line} variant={props.variant}
-          textColor={props.textColor} focusColor={props.focusColor} blurColor={props.blurColor} error={props.error}
+          loading={busy} loadingIcon={props.loadingIcon} loadingMode={props.loadingMode} size={props.size} hint={props.hint} variant={props.variant} status={props.status}
+          error={props.error}
           prefix={fieldPrefix} suffix={<>
             {props.clearable && hasSelection && !busy && !disabled && !readOnly &&
               <FieldClearButton label={t("common.clear")} renderIcon={props.renderClearIcon} onClear={clear} />}

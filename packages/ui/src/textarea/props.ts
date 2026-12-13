@@ -12,8 +12,8 @@ export type TextareaMaxLength = InputMaxLength;
 export type TextareaVariant = InputVariant;
 export type TextareaInstance = HTMLTextAreaElement;
 type Native = TextareaHTMLAttributes<HTMLTextAreaElement>;
-type FieldOptions = Pick<InputProps, "value" | "defaultValue" | "size" | "variant" | "disabled" | "readOnly" | "error" |
-  "clearable" | "renderClearIcon" | "hint" | "line" | "prefix" | "suffix" | "textColor" | "focusColor" | "blurColor" | "ariaLabel" |
+type FieldOptions = Pick<InputProps, "value" | "defaultValue" | "size" | "variant" | "status" | "disabled" | "readOnly" | "error" |
+  "clearable" | "renderClearIcon" | "hint" | "prefix" | "suffix" | "ariaLabel" |
   "loading" | "loadingMode" | "maxLength" | "showWordLimit" | "wordLength" | "wordSlice" | "modelModifiers" | "editMode" |
   "open" | "defaultOpen" | "onOpenChange" | "popupContainer" | "beforeCommit" | "readPretty" | "emptyText" | "emptyValue" | "emptyValues" | "onValueChange" | "onClear">;
 type FieldClickEvents = Pick<DOMAttributes<HTMLElement>, "onClick" | "onClickCapture">;

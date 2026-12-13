@@ -28,6 +28,14 @@ Focus or hover over the first title to read it in full. Widen the column with it
 
 <demo src="../example/demos/FrozenOrders.en-US.tsx"></demo>
 
+### Sticky header
+
+<demo src="../example/demos/StickyOrderHeader.en-US.tsx"></demo>
+
+### Sticky pagination
+
+<demo src="../example/demos/StickyOrderPager.en-US.tsx"></demo>
+
 ### Virtual scrolling
 
 <demo src="../example/demos/VirtualBinDirectory.en-US.tsx"></demo>

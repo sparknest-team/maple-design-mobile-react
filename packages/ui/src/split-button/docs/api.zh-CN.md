@@ -8,7 +8,8 @@
 | --- | --- | --- | --- |
 | `disabled` | `boolean` | `false` | 同时禁用主操作按钮与菜单触发按钮。 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 按钮组整体尺寸。 |
-| `variant` | `ButtonGroupProps['variant']` | - | 按钮组视觉外观变体。 |
+| `variant` | `ButtonGroupProps['variant']` | `'outline'` | 按钮组视觉外观变体。 |
+| `shape` | `ButtonGroupProps['shape']` | `'default'` | 分裂按钮组圆角形态。 |
 | `status` | `ButtonGroupProps['status']` | - | 按钮组语义状态色。 |
 | `color` | `string` | - | 自定义按钮背景/主题色。 |
 | `textColor` | `string` | - | 自定义按钮文字颜色。 |

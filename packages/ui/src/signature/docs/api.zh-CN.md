@@ -10,6 +10,7 @@
 | --- | --- | --- | --- |
 | `lineWidth` | `number \| string` | `2` | 签名笔画线条宽度。 |
 | `strokeStyle` | `string` | `'currentColor'` | 签名笔画线条颜色。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `dataUrlType` | `'png' \| 'jpg'` | `'png'` | `confirm()` 导出的图片格式：`'png'` 保留透明背景，`'jpg'` 填充白色背景导出 JPEG。 |
 
 ### 事件回调

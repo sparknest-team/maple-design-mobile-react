@@ -17,7 +17,7 @@ export default function States() {
         <MpFormItem label="附件状态">
           <MpRadioGroup
             aria-label="附件状态"
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={mode}
             options={[

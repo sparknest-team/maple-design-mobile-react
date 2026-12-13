@@ -10,10 +10,10 @@ While `loading` is `true`, `Tag` blocks `checkable` toggling and removes the clo
 | --- | --- | --- | --- |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Tag size scale. |
 | `status` | `'default' \| 'primary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'default'` | Semantic color status. |
-| `variant` | `'default' \| 'outline'` | `'default'` | Filled or outlined appearance. |
+| `variant` | `'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'` | `'tonal'` | Surface appearance variant (`default` solid filled, `tonal` soft translucent). |
 | `color` | `TagColor \| string` | - | Named palette color (such as `'blue'` or `'brand'`) or custom CSS color string. |
 | `textColor` | `string` | - | Custom text color override. |
-| `round` | `boolean` | `false` | Applies pill-shaped rounded corners. |
+| `shape` | `'default' \| 'rounded' \| 'pill'` | `'default'` | Outer corner shape of the tag. |
 | `nowrap` | `boolean` | `false` | Keeps label text on a single line with ellipsis truncation. |
 | `checkable` | `boolean` | `false` | Enables checkbox-like selection toggling (`role="checkbox"`). |
 | `value` | `boolean` | `undefined` | Controlled checked state when `checkable` is enabled. |

@@ -186,3 +186,12 @@ it("removes conditional title and action layout while preserving numeric content
   expect(alert.querySelector(title)).toBeNull();
   expect(alert.querySelector(action)).toBeNull();
 });
+
+it.each(["default", "standard", "text", "outline", "tonal"] as const)("renders tag surface variant %s, defaults to tonal, and supports control shapes", variant => {
+  const view = render(<Tag>Default</Tag>);
+  expect(view.getByText("Default").closest(".mp-tag")?.classList.contains("mp-tag--variant-tonal")).toBe(true);
+  view.rerender(<Tag variant={variant} shape="pill">Label</Tag>);
+  const tag = view.getByText("Label").closest(".mp-tag")!;
+  expect(tag.classList.contains("mp-tag--variant-" + variant)).toBe(true);
+  expect(tag.classList.contains("mp-tag--shape-pill")).toBe(true);
+});

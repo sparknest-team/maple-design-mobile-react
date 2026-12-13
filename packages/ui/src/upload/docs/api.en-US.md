@@ -50,6 +50,7 @@ Each `UploadFileItem` carries a stable `uid`, `status` and `percent`, along with
 | `elevation` | `boolean \| number` | `false` | Surface shadow elevation level. |
 | `ripple` | `boolean` | `true` | Enables press ripple feedback. |
 | `disabled` | `boolean` | `undefined` | Disables uploading, removing and downloading. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `readOnly` | `boolean` | `undefined` | Prevents queue modifications while keeping preview and download available. |
 | `editMode` | `'direct' \| 'popup'` | `'direct'` | In-place direct editing or deferred popup draft editing. |
 | `open` | `boolean` | `undefined` | Controlled visibility of the deferred popup editor. |

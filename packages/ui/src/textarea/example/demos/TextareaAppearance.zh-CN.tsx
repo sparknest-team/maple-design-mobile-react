@@ -2,16 +2,20 @@ import { useState } from "react";
 
 const variants = ["filled", "outline", "standard"] as const;
 const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
+const statuses = ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"] as const;
 
-export default function TextareaAppearance() {
+export default function Appearance() {
   const [variant, setVariant] = useState<(typeof variants)[number]>("filled");
   const [size, setSize] = useState<(typeof sizes)[number]>("md");
+  const [status, setStatus] = useState<(typeof statuses)[number]>("default");
   const [axis, setAxis] = useState("variant");
   const [value, setValue] = useState("这是一段可以编辑的多行内容。");
   const samples =
     axis === "variant"
-      ? variants.map((sample) => ({ label: sample, variant: sample, size }))
-      : sizes.map((sample) => ({ label: sample, variant, size: sample }));
+      ? variants.map((sample) => ({ label: sample, variant: sample, size, status }))
+      : axis === "size"
+      ? sizes.map((sample) => ({ label: sample, variant, size: sample, status }))
+      : statuses.map((sample) => ({ label: sample, variant, size, status: sample }));
 
   return (
     <MpSpace direction="column" size={16}>
@@ -19,7 +23,7 @@ export default function TextareaAppearance() {
         <MpFormItem layout="vertical" size="sm" label="variant">
           <MpRadioGroup
             aria-label="variant"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...variants]}
             value={variant}
@@ -29,28 +33,35 @@ export default function TextareaAppearance() {
         <MpFormItem layout="vertical" size="sm" label="size">
           <MpRadioGroup
             aria-label="size"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...sizes]}
             value={size}
             onValueChange={(next) => setSize(next as typeof size)}
           />
         </MpFormItem>
+        <MpFormItem layout="vertical" size="sm" label="status">
+          <MpRadioGroup
+            aria-label="status"
+            variant="enclosed"
+            size="sm"
+            options={[...statuses]}
+            value={status}
+            onValueChange={(next) => setStatus(next as typeof status)}
+          />
+        </MpFormItem>
       </MpForm>
-      <p>
-        选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。
-      </p>
+      <p>选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。</p>
       <MpRadioGroup
         aria-label="对比配置"
-        options={["variant", "size"]}
+        options={["variant", "size", "status"]}
         value={axis}
         onValueChange={(next) => setAxis(String(next))}
       />
       <div
         style={{
           display: "grid",
-          gridTemplateColumns:
-            "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
           gap: 20,
           minWidth: 0,
           maxWidth: "100%",
@@ -66,20 +77,13 @@ export default function TextareaAppearance() {
                   fontSize: "0.875em",
                   padding: "3px 6px",
                   borderRadius: 4,
-                  backgroundColor: "rgba(142, 150, 170, 0.14)",
-                  color: "inherit",
+                  backgroundColor: "rgba(142, 150, 170, 0.14)", color: "inherit",
                 }}
               >
                 {`${axis}=${sample.label}`}
               </code>
             </p>
-            <MpTextarea
-              aria-label={axis + "=" + sample.label}
-              size={sample.size}
-              variant={sample.variant}
-              value={value}
-              onValueChange={(next) => setValue(next ?? "")}
-            />
+            <MpTextarea aria-label={axis + "=" + sample.label} variant={sample.variant} size={sample.size} status={sample.status} value={value} onValueChange={(next) => setValue(next ?? "")} />
           </section>
         ))}
       </div>

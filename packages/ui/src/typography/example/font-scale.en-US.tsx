@@ -12,7 +12,7 @@ export default function FontScale() {
           <MpFormItem label="Font size">
             <MpRadioGroup
               aria-label="Font size"
-              variant="button"
+              variant="enclosed"
               size="sm"
               options={[...sizes]}
               value={size}

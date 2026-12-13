@@ -7,6 +7,7 @@ export function useButton(props: ButtonOwnProps) {
   const state = {
     status: props.status ?? group?.status ?? "default",
     variant: props.variant ?? group?.variant ?? "outline",
+    shape: props.shape ?? group?.shape ?? "default",
     size: props.size ?? group?.size ?? "md",
     color: props.color ?? group?.color,
     textColor: props.textColor ?? group?.textColor,

@@ -1,5 +1,9 @@
 export const componentSizes = ["xs", "sm", "md", "lg", "xl"] as const;
 export type ComponentSize = (typeof componentSizes)[number];
+export const controlShapes = ["default", "rounded", "pill"] as const;
+export type ControlShape = (typeof controlShapes)[number];
+export const buttonShapes = [...controlShapes, "circle"] as const;
+export type ButtonShape = (typeof buttonShapes)[number];
 export const semanticStatuses = [
   "default",
   "primary",

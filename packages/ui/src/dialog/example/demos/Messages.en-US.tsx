@@ -19,7 +19,7 @@ export default function Messages() {
           onClick={() => MpDialog[type]({ title, message })}>{label}</MpButton>
       ))}
       <MpButton status="warning" block style={{ marginBottom: 11 }} onClick={() => setOpen(true)}>Component invocation</MpButton>
-      <MpDialog open={open} onOpenChange={setOpen} type="warning" title={warning.title} message={warning.message}
+      <MpDialog open={open} onOpenChange={setOpen} status="warning" title={warning.title} message={warning.message}
         onClickOverlay={() => Message.info("click-overlay")} />
     </>
   );

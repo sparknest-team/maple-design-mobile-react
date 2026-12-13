@@ -369,21 +369,22 @@ it("forwards native pointer and touch events on a busy link while blocking activ
 
 it("shares the compound group and respects configured defaults, overrides and resets", () => {
   expect(Button.Group).toBe(ButtonGroup);
-  ButtonGroup.setPropsDefaults({ vertical: true, size: "lg" });
-  Button.setPropsDefaults({ round: true, htmlType: "submit" });
+  ButtonGroup.setPropsDefaults({ vertical: true, size: "lg", shape: "rounded" });
+  Button.setPropsDefaults({ shape: "pill", htmlType: "submit" });
   try {
     const { rerender } = render(<Button.Group><Button>Apply</Button></Button.Group>);
     const button = screen.getByRole("button");
     expect(screen.getByRole("group").className).toContain("--vertical");
+    expect(screen.getByRole("group").className).toContain("--shape-rounded");
     expect(button.className).toContain("--size-lg");
-    expect(button.className).toContain("--round");
+    expect(button.className).toContain("--shape-pill");
     expect(button.getAttribute("type")).toBe("submit");
-    rerender(<Button.Group><Button round={false} htmlType="reset">Apply</Button></Button.Group>);
-    expect(button.className).not.toContain("--round");
+    rerender(<Button.Group><Button shape="default" htmlType="reset">Apply</Button></Button.Group>);
+    expect(button.className).not.toContain("--shape-pill");
     expect(button.getAttribute("type")).toBe("reset");
   } finally {
-    Button.setPropsDefaults({ round: undefined, htmlType: undefined });
-    ButtonGroup.setPropsDefaults({ vertical: undefined, size: undefined });
+    Button.setPropsDefaults({ shape: undefined, htmlType: undefined });
+    ButtonGroup.setPropsDefaults({ vertical: undefined, size: undefined, shape: undefined });
   }
   expect(renderToString(<Button>Apply</Button>)).toContain('type="button"');
 });

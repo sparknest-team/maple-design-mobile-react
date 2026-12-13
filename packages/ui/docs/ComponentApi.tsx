@@ -19,7 +19,7 @@ function inlineFormatting(text: string, keyPrefix: string): ReactNode[] {
     if (match[1] !== undefined) {
       nodes.push(<strong key={`${keyPrefix}-b-${partIndex++}`}>{match[1]}</strong>);
     } else if (match[2] !== undefined && match[3] !== undefined) {
-      nodes.push(<a key={`${keyPrefix}-a-${partIndex++}`} href={match[3]}>{match[2]}</a>);
+      nodes.push(<a key={`${keyPrefix}-a-${partIndex++}`} className="ds-md-link" href={match[3]}>{match[2]}</a>);
     } else {
       nodes.push(<br key={`${keyPrefix}-br-${partIndex++}`} />);
     }
@@ -34,7 +34,7 @@ function inlineFormatting(text: string, keyPrefix: string): ReactNode[] {
 function apiText(text: string) {
   return text.split(/`([^`]+)`/).map((part, index) =>
     index % 2
-      ? <code key={index}>{part}</code>
+      ? <code key={index} className="ds-md-code">{part}</code>
       : <Fragment key={index}>{inlineFormatting(part, String(index))}</Fragment>,
   );
 }
@@ -90,14 +90,14 @@ export function ComponentApi({page, english, reference = componentReference(page
     {blocks.map((block, blockIndex) => {
       if (block.startsWith("## ")) {
         const id = blockIndex === primaryHeadingIndex ? page + "-api-heading" : undefined;
-        return <h2 id={id} key={`h2-${blockIndex}`}>{apiText(block.slice(3).trim())}</h2>;
+        return <h2 id={id} key={`h2-${blockIndex}`} className="ds-md-heading ds-md-h2">{apiText(block.slice(3).trim())}</h2>;
       }
-      if (block.startsWith("### ")) return <h3 key={`h3-${blockIndex}`}>{apiText(block.slice(4).trim())}</h3>;
-      if (block.startsWith("#### ")) return <h4 key={`h4-${blockIndex}`}>{apiText(block.slice(5).trim())}</h4>;
+      if (block.startsWith("### ")) return <h3 key={`h3-${blockIndex}`} className="ds-md-heading ds-md-h3">{apiText(block.slice(4).trim())}</h3>;
+      if (block.startsWith("#### ")) return <h4 key={`h4-${blockIndex}`} className="ds-md-heading ds-md-h4">{apiText(block.slice(5).trim())}</h4>;
       if (block.startsWith("```")) {
         const lines = block.split("\n");
         const code = lines.slice(1, lines[lines.length - 1]?.trim() === "```" ? -1 : undefined).join("\n");
-        return <pre key={`pre-${blockIndex}`}><code>{code}</code></pre>;
+        return <pre key={`pre-${blockIndex}`} className="ds-md-pre" dir="ltr"><code>{code}</code></pre>;
       }
       const lines = block.split("\n");
       if (!block.startsWith("|") && lines.every(line => /^[-*]\s+/.test(line.trim()))) {
@@ -110,7 +110,7 @@ export function ComponentApi({page, english, reference = componentReference(page
       const [columns, , ...rows] = lines;
       const headerCells = cells(columns);
       return <div className="component-api-table" key={`tbl-${blockIndex}`}>
-        <table>
+        <table className="ds-md-table">
           <thead><tr>{headerCells.map((column, colIdx) => <th key={`${colIdx}-${column}`} scope="col">{apiText(column)}</th>)}</tr></thead>
           <tbody>{rows.filter(r => r.trim().startsWith("|")).map((row, rowIndex) => {
             const [prop = "", ...rest] = cells(row);

@@ -12,6 +12,12 @@
 
 <demo src="../example/demos/SignatureLifecycle.zh-CN.tsx"></demo>
 
+## 外观与状态
+
+### 外观配置对比
+
+<demo src="../example/demos/Appearance.zh-CN.tsx"></demo>
+
 ## 导出图片
 
 ### 预览和清空

@@ -20,7 +20,7 @@ export default function GridCollapse() {
       <MpSpace wrap align="center" size={12}>
         <MpSwitch value={collapsed} aria-label="折叠" onValueChange={value => setCollapsed(Boolean(value))} />
         <span>折叠</span>
-        <MpRadioGroup value={rows} variant="button" onValueChange={value => setRows(Number(value ?? 1))}>
+        <MpRadioGroup value={rows} variant="enclosed" onValueChange={value => setRows(Number(value ?? 1))}>
           <MpRadio value={1}>1 行</MpRadio>
           <MpRadio value={2}>2 行</MpRadio>
         </MpRadioGroup>

@@ -24,6 +24,7 @@ export const uploadProps = {
   draggable: Boolean,
   disabled: inputProps.disabled,
   readOnly: inputProps.readOnly,
+  status: inputProps.status,
   elevation: { type: [Boolean, Number], default: false },
   ripple: { type: Boolean, default: true },
   requestChoose: Function,

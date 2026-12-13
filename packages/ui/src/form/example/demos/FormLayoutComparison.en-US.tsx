@@ -2,7 +2,7 @@ import { useState } from "react";
 
 type Layout = "vertical" | "horizontal" | "inline";
 type EditMode = "direct" | "popup";
-type ContentAlign = "start" | "end" | "left" | "center" | "right";
+type ContentAlign = "start" | "center" | "end";
 
 const layoutOptions = (["vertical", "horizontal", "inline"] as const).map((value) => ({ label: value, value }));
 const itemLayoutOptions = [{ label: "Inherit", value: "inherit" }, ...layoutOptions];
@@ -10,7 +10,7 @@ const modeOptions = [
   { label: "Direct", value: "direct" },
   { label: "Popup", value: "popup" },
 ];
-const contentAlignOptions = (["start", "end", "left", "center", "right"] as const).map((value) => ({
+const contentAlignOptions = (["start", "center", "end"] as const).map((value) => ({
   label: value,
   value,
 }));
@@ -47,7 +47,7 @@ export default function FormLayoutComparison() {
             value={layout}
             aria-label="Form layout"
             options={layoutOptions}
-            variant="button"
+            variant="enclosed"
             size="sm"
             onValueChange={(v) => {
               if (v === "vertical" || v === "horizontal" || v === "inline") setLayout(v);
@@ -70,7 +70,7 @@ export default function FormLayoutComparison() {
             value={mode}
             aria-label="Edit mode"
             options={modeOptions}
-            variant="button"
+            variant="enclosed"
             size="sm"
             onValueChange={(v) => {
               if (v === "direct" || v === "popup") setMode(v);
@@ -82,10 +82,10 @@ export default function FormLayoutComparison() {
             value={contentAlign}
             aria-label="Content alignment"
             options={contentAlignOptions}
-            variant="button"
+            variant="enclosed"
             size="sm"
             onValueChange={(v) => {
-              if (v === "start" || v === "end" || v === "left" || v === "center" || v === "right") setContentAlign(v);
+              if (v === "start" || v === "center" || v === "end") setContentAlign(v);
             }}
           />
         </MpFormItem>
@@ -108,7 +108,7 @@ export default function FormLayoutComparison() {
         contentAlign={contentAlign}
         editMode={mode}
         readPretty={readPretty}
-        labelAlign="left"
+        labelAlign="start"
         labelColFlex="6rem"
       >
         <MpFormItem field="name" label="Name" required>

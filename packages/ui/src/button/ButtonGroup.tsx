@@ -12,6 +12,7 @@ const GroupControl = forwardRef<ButtonGroupInstance, ButtonGroupProps>(
       status = "default",
       size = "md",
       variant = "outline",
+      shape = "default",
       color,
       textColor,
       disabled = false,
@@ -25,13 +26,14 @@ const GroupControl = forwardRef<ButtonGroupInstance, ButtonGroupProps>(
     ref,
   ) {
     const provider = useMemo(() => Object.freeze({
-      status, size: size, variant, color, textColor, disabled, stacked, vertical, elevation,
-    }), [status, size, variant, color, textColor, disabled, stacked, vertical, elevation]);
+      status, size: size, variant, shape, color, textColor, disabled, stacked, vertical, elevation,
+    }), [status, size, variant, shape, color, textColor, disabled, stacked, vertical, elevation]);
     const current = useRef(provider);
     const settings = useMemo(() => Object.freeze({
       get status() { return current.current.status; },
       get size() { return current.current.size; },
       get variant() { return current.current.variant; },
+      get shape() { return current.current.shape; },
       get color() { return current.current.color; },
       get textColor() { return current.current.textColor; },
       get disabled() { return current.current.disabled; },
@@ -55,6 +57,7 @@ const GroupControl = forwardRef<ButtonGroupInstance, ButtonGroupProps>(
             n(),
             "mp--box",
             n(`--variant-${variant}`),
+            shape !== "default" && n(`--shape-${shape}`),
             n(vertical ? "--vertical" : "--horizontal"),
             variant === "default" && !disabled && elevationClass(elevation === false ? false : Number.isFinite(elevation) ? elevation : 1),
             className,

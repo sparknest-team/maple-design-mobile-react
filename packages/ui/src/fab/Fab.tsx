@@ -1,4 +1,6 @@
 "use client";
+import { IconClose } from "@maple-design/icons-react/icon-close";
+import { IconPlus } from "@maple-design/icons-react/icon-plus";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { inertAttribute } from "../_utils/inert";
@@ -106,7 +108,7 @@ const FabControl = forwardRef<FabInstance, FabProps>(function Fab({open, default
         <Button {...triggerProps} aria-label={label ?? (labelledBy ? undefined : t("fab.actions","Actions"))}
           mp-fab-cover="" className="mp-fab__trigger" status={status} color={color} disabled={disabled} elevation={elevation} variant="tonal"
           icon={<Icon mp-fab-cover="" className={"mp-fab__trigger-"+(shown?"active":"inactive")+"-icon"} name={icon} size={shown?openIconSize:closedIconSize}
-            transition={200} animationClass="mp-fab--trigger-icon-animation">{(icon==="plus" || icon==="close") ? <svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor"><path d={icon==="plus"?"M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z":"M13.46,12L19,17.54V19H17.54L12,13.46L6.46,19H5V17.54L10.54,12L5,6.46V5H6.46L12,10.54L17.54,5H19V6.46L13.46,12Z"} /></svg> : undefined}</Icon>} />}
+            transition={200} animationClass="mp-fab--trigger-icon-animation">{icon==="plus" ? <IconPlus /> : icon==="close" ? <IconClose /> : undefined}</Icon>} />}
       <div ref={setActions} id={id} className="mp-fab__actions" role="presentation"
         aria-hidden={!actionsAvailable || undefined} {...(!actionsAvailable && inertAttribute)}
         style={phase==="closed"?{display:"none"}:undefined}

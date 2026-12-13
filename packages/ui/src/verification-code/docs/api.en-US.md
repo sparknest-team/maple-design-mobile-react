@@ -15,7 +15,7 @@ Always use strings to preserve leading zeros. Every native cell input declares `
 | `formatter` | `(character: string, index: number) => string` | - | Formats each character before writing to cell `index`. |
 | `masked` | `boolean` | `false` | Masks entered characters visually. |
 | `maskSymbol` | `string` | `'•'` | Mask symbol displayed when `masked` is `true`. |
-| `gutter` | `number \| string` | - | Gap between adjacent cells. |
+| `gutter` | `number \| string` | - | Gap between adjacent cells (`0` or `'0px'` enables compact collapsed-border mode). |
 | `align` | `'start' \| 'center' \| 'end'` | `'center'` | Alignment of the cell group. |
 | `autoFocus` | `boolean` | `false` | Automatically focuses on mount. |
 | `allowPaste` | `boolean` | `true` | Allows pasting character sequences from the clipboard. |
@@ -23,12 +23,10 @@ Always use strings to preserve leading zeros. Every native cell input declares `
 | `ariaLabel` | `string` | - | Accessible name for the verification code group. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Cell size scale. |
 | `variant` | `'outline' \| 'filled' \| 'standard'` | `'outline'` | Cell border and surface variant. |
-| `textColor` | `string` | - | Custom cell character color. |
-| `focusColor` | `string` | - | Custom accent color on the focused cell. |
-| `blurColor` | `string` | - | Custom border color on unfocused cells. |
 | `disabled` | `boolean` | `undefined` | Disables all cells. |
 | `readOnly` | `boolean` | `undefined` | Makes all cells read-only. |
 | `error` | `boolean` | `undefined` | Applies error state styling. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `editMode` | `'direct' \| 'popup'` | `'direct'` | Edits in place (`'direct'`) or edits a draft inside a popup (`'popup'`) published on confirmation. |
 | `open` | `boolean` | `undefined` | Controlled visibility of the deferred popup editor. |
 | `defaultOpen` | `boolean` | `false` | Initial visibility of the deferred popup editor. |

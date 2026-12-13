@@ -37,7 +37,7 @@ export default function TriggerControlled() {
         <MpFormItem label="锚点间距">
           <MpRadioGroup
             aria-label="锚点间距"
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={offset}
             options={[

@@ -20,7 +20,7 @@ function UploaderExample() {
         <MpFormItem label="Button position">
           <MpRadioGroup
             aria-label="Button position"
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={after ? "after" : "before"}
             options={[

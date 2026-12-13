@@ -13,6 +13,7 @@ import { cloneEditorValue, sameEditorSnapshot } from "../_components/clone-edito
 import { mergeDescription, useFieldEmptyValues, useFormField } from "../form/context";
 import { matchesFieldSnapshot } from "../form/field-path";
 import { InputPendingFeedback } from "../input/InputEditor";
+import { useDecoratedInputGroup } from "../input/context";
 import { CascaderEditor, type CascaderSearchProps } from "./CascaderEditor";
 import { DirectCascader, type CascaderTagItem } from "./DirectCascader";
 import { cascaderProps } from "./props";
@@ -83,6 +84,7 @@ const CascaderField = forwardRef<CascaderExpose,CascaderProps>((props,ref) => {
       }
     }
   }, [maxTagCount, searchDelay]);
+  const group = useDecoratedInputGroup({ ...props, hint: props.hint ?? cascaderProps.hint.default });
   const [local, setLocal] = useState<FieldValue>(() => props.defaultValue !== undefined ? props.defaultValue : (props.multiple ? [] : props.pathMode ? undefined : ""));
   const controlled = Object.hasOwn(props, "value");
   const value = controlled ? props.value : local;
@@ -97,7 +99,7 @@ const CascaderField = forwardRef<CascaderExpose,CascaderProps>((props,ref) => {
   }, []);
   const disabledByFieldset = useFieldsetDisabled(reference);
   const blockedByFieldset = disabledByFieldset || !reference;
-  const source = useOptionSource(props.options, blockedByFieldset || !!((props.disabled ?? settings.disabled) || (props.readPretty ?? settings.readPretty)), props.onLoadError);
+  const source = useOptionSource(props.options, blockedByFieldset || !!(group.disabled || (props.readPretty ?? settings.readPretty)), props.onLoadError);
   const { t } = useI18n();
   const editor = useRef<FieldEditorHandle>(null);
   const activateOption = useRef<((origin: HTMLElement) => boolean) | null>(null);
@@ -120,7 +122,7 @@ const CascaderField = forwardRef<CascaderExpose,CascaderProps>((props,ref) => {
   }, [disabledByFieldset]);
   const busy = !!props.loading || source.loading || (source.remote && searchPending);
   const model = useCascaderOptions({ options: source.options, fieldNames: props.fieldNames, checkStrictly: props.checkStrictly,
-    loadMore: props.loadMore }, blockedByFieldset || !!((props.disabled ?? settings.disabled) || (props.readOnly ?? settings.readOnly) || (props.readPretty ?? settings.readPretty)),
+    loadMore: props.loadMore }, blockedByFieldset || !!(group.disabled || group.readOnly || (props.readPretty ?? settings.readPretty)),
     () => !fieldsetDisablesControl(reference));
   const { tree } = model;
   const currentTree = useRef(tree);
@@ -151,7 +153,7 @@ const CascaderField = forwardRef<CascaderExpose,CascaderProps>((props,ref) => {
   useLayoutEffect(() => {
     finishDirectClear.current = (previous, next, wasMultiple, event, resetQuery) => {
       if (mode !== "direct" || wasMultiple !== !!props.multiple || !props.clearable ||
-        (props.readPretty ?? settings.readPretty) || (props.disabled ?? settings.disabled) || (props.readOnly ?? settings.readOnly) || busy ||
+        (props.readPretty ?? settings.readPretty) || group.disabled || group.readOnly || busy ||
         !event.currentTarget.isConnected || fieldsetDisablesControl(event.currentTarget) ||
         !sameEditorSnapshot(previous, readValue())) return;
       publish(next);
@@ -268,9 +270,9 @@ const CascaderField = forwardRef<CascaderExpose,CascaderProps>((props,ref) => {
     onActivateOption={origin => activateOption.current?.(origin) ?? false}
     prefix={props.prefix} suffix={props.suffix} loadingIcon={props.loadingIcon} renderClearIcon={props.renderClearIcon}
     onFocus={props.onFocus} onBlur={props.onBlur} onKeyDown={props.onKeyDown}
-    size={props.size ?? settings.size} variant={props.variant} error={props.error ?? settings.invalid}
-    hint={!(settings.hasOuterLabel ?? settings.labelId) && (props.hint ?? cascaderProps.hint.default)} line={props.line}
-    loadingMode={props.loadingMode} textAlign={props.textAlign} textColor={props.textColor} focusColor={props.focusColor} blurColor={props.blurColor}
+    size={group.size} variant={group.variant} status={group.status} error={props.error ?? settings.invalid}
+    hint={group.hint}
+    loadingMode={props.loadingMode} textAlign={props.textAlign}
     openTriggerTarget={props.openTriggerTarget} searchable={props.filterable ?? !!props.multiple} multiple={props.multiple}
     inputValue={props.inputValue} defaultInputValue={props.defaultInputValue} onInputValueChange={props.onInputValueChange}
     searchDelay={props.searchDelay} onSearch={handleSearch}
@@ -283,7 +285,7 @@ const CascaderField = forwardRef<CascaderExpose,CascaderProps>((props,ref) => {
     }} open={props.open} defaultOpen={props.defaultOpen}
     onOpenChange={props.onOpenChange} popupContainer={props.popupContainer} triggerProps={props.triggerProps}
     autoFitPopupWidth={props.autoFitPopupWidth} unmountOnClose={props.unmountOnClose}
-    disabled={props.disabled ?? settings.disabled} readOnly={props.readOnly ?? settings.readOnly}
+    disabled={group.disabled} readOnly={group.readOnly}
     items={selectedItems} showTags={!!props.multiple && (props.showTags ?? true)} separator={props.separator}
     renderLabel={props.renderLabel} renderSelected={props.renderSelected}
     renderArrowIcon={props.renderArrowIcon} renderSearchIcon={props.renderSearchIcon}
@@ -293,7 +295,7 @@ const CascaderField = forwardRef<CascaderExpose,CascaderProps>((props,ref) => {
     onClear={props.clearable && selectedItems.length > 0 ? clearDirect : undefined}
     renderEditor={(id, commitSelection, canInteract, query, listId, active) => renderEditor(value, next => commitSelection(() => publish(next)), false, id, readValue, query, listId, active, canInteract)} />;
   return <FieldEditor<FieldValue> referenceRef={attachReference} panelTitle={t("pickerTitle")} referenceEvents={{ onFocus: props.onFocus, onBlur: props.onBlur, onKeyDown: props.onKeyDown }} editorRef={editor} id={controlId} value={value} text={text}
-    options={{ ...props, ...names }} blocked={!!((props.disabled ?? settings.disabled) || (props.readOnly ?? settings.readOnly))}
+    options={{ ...props, ...names }} blocked={!!(group.disabled || group.readOnly)}
     referenceLoading={busy} referenceFeedback={<InputPendingFeedback />}
     equal={matchesFieldSnapshot} valid={() => !busy} publish={publish} publishSelection={(props.needConfirm ?? props.multiple) ? undefined : publish}
     clear={props.clearable ? clearDraft : undefined} onStageClear={props.onClear} clearDisabled={busy} copyValue={cloneEditorValue} showAuxiliaryActions={props.multiple}

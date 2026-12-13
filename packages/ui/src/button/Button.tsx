@@ -16,7 +16,7 @@ const ButtonControl = forwardRef<ButtonInstance, ButtonProps>(
     const {
       component = "button",
       htmlType = "button",
-      round,
+      shape: _shape,
       block,
       loading = false,
       loadingType = "circle",
@@ -98,7 +98,7 @@ const ButtonControl = forwardRef<ButtonInstance, ButtonProps>(
       n(`--status-${state.status}`),
       n(`--variant-${state.variant}`),
       block && n("--block"),
-      round && n("--round"),
+      state.shape !== "default" && n(`--shape-${state.shape}`),
       state.stacked && n("--stacked"),
       hasIcon && !hasContent && n("--icon-only"),
       state.variant === "default" && state.elevation,
@@ -157,6 +157,8 @@ const ButtonControl = forwardRef<ButtonInstance, ButtonProps>(
           </span>
         )}
         <HoverOverlay hovering={hovering} />
+        <span className={n("border")} aria-hidden="true" />
+        <span className={n("border-state")} aria-hidden="true" />
       </>
     );
     // The root union keeps native handlers and refs specific to button/link at the public boundary.

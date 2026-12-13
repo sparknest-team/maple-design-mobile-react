@@ -1,13 +1,13 @@
 export default function TagRound() {
   return (
     <MpSpace wrap size={["2.666vmin", "2.666vmin"]}>
-      <MpTag round status="primary">
+      <MpTag shape="rounded" status="primary">
         Rounded tag
       </MpTag>
-      <MpTag round variant="outline" status="success">
-        Rounded outline
+      <MpTag shape="pill" variant="outline" status="success">
+        Pill outline
       </MpTag>
-      <MpTag round status="danger" closable>
+      <MpTag shape="pill" status="danger" closable>
         Closable tag
       </MpTag>
     </MpSpace>

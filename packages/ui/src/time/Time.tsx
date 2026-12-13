@@ -9,7 +9,8 @@ import { panelPresentation, popupPresentation, type TimePanelPresentationProps, 
 import { splitDirectPickerAttributes, type InputFormAttributes } from "../_utils/input-form-attributes";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { timeProps } from "./props";
-import { forwardRef, useId, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
+import { forwardRef, useContext, useId, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
+import { InputGroupContext } from "../input/context";
 import { InputPendingFeedback } from "../input/InputEditor";
 import { FieldEditor, type CommitGuard, type EditorOptions, type FieldEditorHandle } from "../_components/FieldEditor";
 import { cloneEditorValue } from "../_components/clone-editor-value";
@@ -27,7 +28,7 @@ import { formatTimeValue, getFormattedTimeChoices, isFormattedTimeAllowed, parse
 
 export type TimeModelValue = TimeValue | null | undefined;
 export interface TimeInstance { focus(index?: number): void; blur(): void }
-type Decoration = Pick<InputProps, "hint"|"line"|"textColor"|"focusColor"|"blurColor"|"variant"|"size"|"loading"|"loadingMode"|"error"|"prefix"|"suffix"|"renderClearIcon">;
+type Decoration = Pick<InputProps, "hint"|"variant"|"status"|"size"|"loading"|"loadingMode"|"error"|"prefix"|"suffix"|"renderClearIcon">;
 export interface TimeProps extends Omit<TimePickerProps, "onValueChange"|"onChange"|"value"|"elevation"|"prefix"|"defaultFormat">, Decoration, InputFormAttributes {
   ref?: Ref<TimeInstance>;
   editMode?: EditorOptions<TimeModelValue>["editMode"];
@@ -64,12 +65,13 @@ const TimeField = forwardRef<TimeInstance, TimeProps>(function TimeField(props, 
     clearable, onClear, emptyValue, emptyValues, emptyText, readPretty, renderRead, renderSelected, renderSuffixIcon, inputEditable,
     openTriggerTarget="field", popupContainer, popupProps, timePickerProps, placeholder, format, min, max, step,
     disabledHours, disabledMinutes, disabledSeconds, use12Hours, timeFields, hideDisabledOptions, showNowButton,
-    disableConfirm, readOnly, disabled, renderExtra, renderActions, pickerProps, hint=false, line, textColor,
-    focusColor, blurColor, variant="outline", size, loading, loadingMode, error, prefix, suffix, renderClearIcon,
+    disableConfirm, readOnly, disabled, renderExtra, renderActions, pickerProps, hint,
+    variant, status, size, loading, loadingMode, error, prefix, suffix, renderClearIcon,
     id, className, style, "aria-label": ariaLabel,
     "aria-labelledby": ariaLabelledBy, "aria-describedby": ariaDescribedBy, "aria-invalid": ariaInvalid, ...attrs} = props;
   const rules = {format, min, max, step, disabledHours, disabledMinutes, disabledSeconds, use12Hours};
   const {settings, controlId} = useFormField(id);
+  const group = useContext(InputGroupContext);
   useFieldEmptyValues(settings, emptyValues);
   const fieldError = error ?? settings.invalid;
   const {t} = useI18n();
@@ -78,8 +80,8 @@ const TimeField = forwardRef<TimeInstance, TimeProps>(function TimeField(props, 
   const value = controlled ? supplied : local;
   const isEmpty = (emptyValues ?? settings.emptyValues ?? [null, undefined, ""]).includes(value);
   const text = isEmpty ? "" : formatTimeValue(value, rules) ?? "";
-  const locked = disabled ?? settings.disabled ?? false;
-  const readonly = readOnly ?? settings.readOnly ?? false;
+  const locked = disabled ?? group?.disabled ?? settings.disabled ?? false;
+  const readonly = readOnly ?? group?.readOnly ?? settings.readOnly ?? false;
   const blocked = locked || readonly;
   const pretty = readPretty ?? settings.readPretty;
   const mode = editMode ?? settings.editMode ?? "popup";
@@ -208,9 +210,9 @@ const TimeField = forwardRef<TimeInstance, TimeProps>(function TimeField(props, 
       attrs.onClick?.(event);
       if (!event.defaultPrevented && !blocked && isFieldBodyClick(event.target, openTriggerTarget)) openFromField();
     }}>
-      <FieldDecorator size={size ?? settings.size ?? "md"} variant={variant} hint={!(settings.hasOuterLabel ?? settings.labelId) && hint} line={line} placeholder={placeholderText}
+      <FieldDecorator size={size ?? group?.size ?? settings.size ?? "md"} variant={variant ?? group?.variant ?? "outline"} status={status ?? group?.status ?? settings.status} hint={!(settings.hasOuterLabel ?? settings.labelId) && Boolean(hint ?? group?.hint)} placeholder={placeholderText}
         disabled={locked || disabledByFieldset} readOnly={readonly} filled={!!text} focused={focused} composing={composing} error={fieldError}
-        loading={loading} loadingMode={loadingMode} textColor={textColor} focusColor={focusColor} blurColor={blurColor}
+        loading={loading} loadingMode={loadingMode}
         prefix={prefix} suffix={<><TimeOpenTrigger className="mp-time__input-trigger" label={placeholderText}
           panelId={popupId} focus={focused} popupOpen={open} disabled={blocked}
           onToggle={() => { commitText(false); setOpen(!open); }} renderIcon={renderSuffixIcon}/>{suffix}</>}

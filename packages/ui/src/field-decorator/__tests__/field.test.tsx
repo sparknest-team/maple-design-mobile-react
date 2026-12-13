@@ -60,7 +60,7 @@ it("separates readonly and loading from emptiness, composition, and multiline hi
       composing={composing}
       loading
       loadingMode="line"
-      line={false}
+      variant="filled"
     />
   );
   const { container, rerender } = render(view([]));

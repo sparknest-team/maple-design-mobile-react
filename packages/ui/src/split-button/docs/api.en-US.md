@@ -8,7 +8,8 @@ Import `SplitButton`, `SplitButtonProps` and `SplitButtonInstance` from `@maple-
 | --- | --- | --- | --- |
 | `disabled` | `boolean` | `false` | Disables both the primary action button and the menu trigger button. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Shared size scale for the split button group. |
-| `variant` | `ButtonGroupProps['variant']` | - | Shared visual variant for the button group. |
+| `variant` | `ButtonGroupProps['variant']` | `'outline'` | Shared visual variant for the button group. |
+| `shape` | `ButtonGroupProps['shape']` | `'default'` | Outer corner shape for the split button group. |
 | `status` | `ButtonGroupProps['status']` | - | Semantic status palette for the button group. |
 | `color` | `string` | - | Custom button color override. |
 | `textColor` | `string` | - | Custom button text color override. |

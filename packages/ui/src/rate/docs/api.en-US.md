@@ -17,6 +17,7 @@ During consecutive interactions, uncontrolled mode builds on the latest local sc
 | `emptyValue` | `number \| null \| (() => number \| null)` | `undefined` | Value or factory published when cleared. |
 | `emptyValues` | `readonly unknown[]` | - | Custom values treated as empty. |
 | `disabled` | `boolean` | `undefined` | Disables rating interaction. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `readOnly` | `boolean` | `undefined` | Displays the score as read-only without allowing edits. |
 | `ariaLabel` | `string` | - | Accessible label for the rating control. |
 | `color` | `string \| Record<string, string>` | - | Active icon color or threshold-to-color map. |

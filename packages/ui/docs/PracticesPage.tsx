@@ -73,10 +73,10 @@ export function PracticesPage({ english, route }: { english: boolean; route: str
   const path = Object.keys(examples).includes(route) ? route as keyof typeof examples : undefined;
   const example = path && examples[path][language];
   if (!example) return (
-    <main className="guide-page" lang={language}>
-      <h1>{english ? "Business scenarios" : "业务场景"}</h1>
+    <main className="guide-page ds-md-doc" lang={language}>
+      <h1 className="ds-md-heading ds-md-h1">{english ? "Business scenarios" : "业务场景"}</h1>
       <ul>{Object.entries(examples).map(([url, details]) => (
-        <li key={url}><a data-docs-link href={docsHref(url, language)}>{details[language].title}</a></li>
+        <li key={url}><a className="ds-md-link" data-docs-link href={docsHref(url, language)}>{details[language].title}</a></li>
       ))}</ul>
     </main>
   );
@@ -108,12 +108,12 @@ export function PracticesPage({ english, route }: { english: boolean; route: str
   }
   const paragraphs = example.guide.trim().split(/\n\n/).slice(1);
   return (
-    <main className="guide-page" lang={language}>
-      <h1>{example.title}</h1>
+    <main className="guide-page ds-md-doc" lang={language}>
+      <h1 className="ds-md-heading ds-md-h1">{example.title}</h1>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
-        <a data-docs-link href={docsHref(practicesRoute, language)}>{english ? "Business scenarios" : "业务场景"}</a>
+        <a className="ds-md-link" data-docs-link href={docsHref(practicesRoute, language)}>{english ? "Business scenarios" : "业务场景"}</a>
         {Object.entries(examples).filter(([url]) => url !== path).map(([url, details]) => (
-          <a key={url} data-docs-link href={docsHref(url, language)}>{details[language].title}</a>
+          <a key={url} className="ds-md-link" data-docs-link href={docsHref(url, language)}>{details[language].title}</a>
         ))}
       </div>
       {paragraphs.map(text => <p key={text}>{text}</p>)}

@@ -1,5 +1,6 @@
+import { componentSizeProp } from "../_utils/component-size-prop";
 import { fieldEditModeProp } from "../_components/field-edit-mode";
-import { fieldLoadingProps } from "../field-decorator/props";
+import { fieldLoadingProps, fieldStatusProp, fieldVariantProp } from "../field-decorator/props";
 import { triggerProps } from "../trigger/props";
 import type { ReactNode } from "react";
 import type { SelectProps, SelectInstance, SelectSlots } from "../select";
@@ -78,6 +79,10 @@ export const peopleSelectProps = {
   showAvatar: { type: Boolean, default: true },
   disabled: inheritedBoolean,
   readOnly: inheritedBoolean,
+  size: componentSizeProp,
+  variant: { ...fieldVariantProp, default: undefined },
+  status: fieldStatusProp,
+  error: inheritedBoolean,
   options: { type: [Array, Function], default: undefined },
   filterable: { type: Boolean, default: true },
   filterOption: { type: [Boolean, Function], default: undefined },

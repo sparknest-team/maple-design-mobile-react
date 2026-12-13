@@ -16,7 +16,7 @@ export default function DateRangeCalendarMode() {
       <MpFormItem layout="vertical" size="sm" label="Selection mode">
         <MpRadioGroup
           aria-label="Selection mode"
-          variant="button"
+          variant="enclosed"
           size="sm"
           options={[
             { label: "Calendar selection", value: "calendar" },

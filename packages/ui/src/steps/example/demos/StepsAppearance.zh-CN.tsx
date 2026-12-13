@@ -18,7 +18,7 @@ export default function StepsAppearance() {
         <MpFormItem layout="vertical" size="sm" label="status">
           <MpRadioGroup
             aria-label="status"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...statuses]}
             value={status}
@@ -28,7 +28,7 @@ export default function StepsAppearance() {
         <MpFormItem layout="vertical" size="sm" label="size">
           <MpRadioGroup
             aria-label="size"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...sizes]}
             value={size}

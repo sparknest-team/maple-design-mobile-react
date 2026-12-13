@@ -62,12 +62,9 @@ In a searchable popup, **Clear search** clears the query, returns focus to the s
 | `variant` | `'outline' \| 'filled' \| 'standard'` | `'outline'` | Field decorator visual variant. |
 | `placeholder` | `string` | - | Placeholder text shown when unselected. |
 | `hint` | `boolean` | `false` | Enables the floating placeholder hint. |
-| `line` | `boolean` | `true` | Shows the bottom underline in the `'standard'` variant. |
 | `error` | `boolean` | `undefined` | Applies error styling. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `textAlign` | `'left' \| 'center' \| 'right'` | - | Physical text alignment inside the field. |
-| `textColor` | `string` | - | Custom field text color. |
-| `focusColor` | `string` | - | Custom accent color when focused. |
-| `blurColor` | `string` | - | Custom border or underline color when unfocused. |
 | `loading` | `boolean` | `false` | Shows loading state and pauses selection, clearing, tag removal and confirmation. |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | Chooses between a spinner icon and a bottom progress line. |
 

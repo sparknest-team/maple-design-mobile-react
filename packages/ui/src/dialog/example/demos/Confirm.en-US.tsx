@@ -22,7 +22,7 @@ export default function Confirm() {
       <MpButton status="primary" block style={{ marginBottom: 11 }} onClick={() => confirm(false)}>Confirmation dialog</MpButton>
       <MpButton status="danger" block style={{ marginBottom: 11 }} onClick={() => confirm(true)}>Confirm destructive action</MpButton>
       <MpButton status="warning" block style={{ marginBottom: 11 }} onClick={() => setOpen(true)}>Component invocation</MpButton>
-      <MpDialog open={open} onOpenChange={setOpen} type="warning" title="Confirm action" message="Proceed with this action??" />
+      <MpDialog open={open} onOpenChange={setOpen} status="warning" title="Confirm action" message="Proceed with this action??" />
     </>
   );
 }

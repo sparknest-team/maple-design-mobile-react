@@ -663,14 +663,44 @@ it("renders caller actions only on leaf data columns and keeps their activation 
   expect(sort).toHaveBeenCalledWith("units","ascend");
 });
 
-it("tracks the outer scrollport offset and releases the grouped header when stickiness is disabled", () => {
-  const table = (stickyHeader: boolean | number) => <div style={{overflowY:"auto"}}>
-    <Table stickyHeader={stickyHeader} columns={columns} data={records} pagination={false}/>
+it("splits a native sticky header, syncs horizontal scroll, opens the root scrollport, and releases when disabled", () => {
+  const table = (stickyHeader: boolean | number, stickyPagination: boolean | number = false) => <div style={{overflowY:"auto"}}>
+    <Table stickyHeader={stickyHeader} stickyPagination={stickyPagination} columns={columns} data={records} pagination={stickyPagination !== false ? {pageSize: 1} : false}/>
+  </div>;
+  const view = render(table(12));
+  const root = view.container.querySelector<HTMLElement>(".mp-table")!;
+  const stickyHead = view.container.querySelector<HTMLElement>(".mp-table-header-sticky")!;
+  const headerPanel = view.container.querySelector<HTMLElement>(".mp-table-header")!;
+  const body = view.container.querySelector<HTMLElement>(".mp-table-container")!;
+  expect(root.classList.contains("mp-table-scrollport-visible")).toBe(true);
+  expect(stickyHead.style.top).toBe("12px");
+  expect(headerPanel.querySelector("thead")!.rows.length).toBe(2);
+  const firstCell = body.querySelector<HTMLTableCellElement>("tbody td")!;
+  for (const id of firstCell.headers.split(" ")) {
+    expect(document.getElementById(id)?.closest("table")).toBe(firstCell.closest("table"));
+  }
+  body.scrollLeft = 64;
+  fireEvent.scroll(body);
+  expect(headerPanel.scrollLeft).toBe(64);
+  view.rerender(table(false, 8));
+  expect(view.container.querySelector(".mp-table-header-sticky")).toBeNull();
+  expect(root.classList.contains("mp-table-scrollport-visible")).toBe(true);
+  expect(view.container.querySelector<HTMLElement>(".mp-table-footer-sticky")?.style.bottom).toBe("8px");
+  view.rerender(table(false, false));
+  expect(root.classList.contains("mp-table-scrollport-visible")).toBe(false);
+  expect(view.container.querySelector(".mp-table-footer-sticky")).toBeNull();
+});
+
+it("tracks the real outer scrollport for fixed-height sticky headers and skips overflow-hidden wrappers", () => {
+  const table = (stickyHeader: boolean | number) => <div data-outer="" style={{overflowY:"auto"}}>
+    <div data-clip="" style={{overflowY:"hidden"}}>
+      <Table height={180} stickyHeader={stickyHeader} columns={columns} data={records} pagination={false}/>
+    </div>
   </div>;
   const view = render(table(12));
   const body = view.container.querySelector<HTMLElement>(".mp-table-container")!;
   const head = view.container.querySelector("thead")!;
-  const outer = view.container.firstElementChild!;
+  const outer = view.container.querySelector<HTMLElement>("[data-outer]")!;
   expect(head.rows.length).toBe(2);
   expect(head.classList.contains("mp-table-thead-sticky")).toBe(true);
   Object.defineProperty(body, "clientHeight", {value:180});
@@ -681,7 +711,8 @@ it("tracks the outer scrollport offset and releases the grouped header when stic
   expect(head.style.getPropertyValue("--mp-table-sticky-header-offset")).toBe("42px");
   view.rerender(table(false));
   expect(head.style.getPropertyValue("--mp-table-sticky-header-offset")).toBe("");
-  expect(head.classList.contains("mp-table-thead-sticky")).toBe(false);
+  // Fixed-height tables keep their header pinned at the top of the internal viewport even when stickyHeader is false.
+  expect(head.classList.contains("mp-table-thead-sticky")).toBe(true);
 });
 
 it("uses the caller's operation columns across grouped headers, rows and summaries", () => {
