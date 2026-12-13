@@ -13,6 +13,9 @@ Both `Checkbox` and `CheckboxGroup` also accept the field-presentation and popup
 | `checked` | `boolean \| CheckboxValue[] \| null` | - | Standalone controlled model: a boolean tracks checked state, while an array adds or removes `value`. Inside `CheckboxGroup`, the group owns the model unless `uninjectGroupContext` is set. |
 | `defaultChecked` | `boolean \| CheckboxValue[] \| null` | `false` | Standalone initial model in uncontrolled mode. |
 | `value` | `string \| number \| boolean` | - | Option identifier added to or removed from an array/group model. |
+| `variant` | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` | Visual variant; group setting takes precedence |
+| `size` | `ComponentSize` | `undefined` | Segment control size (`xs`–`xl`); inherits group or form when omitted |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color when checked; inherits group when omitted |
 | `indeterminate` | `boolean` | `false` | Displays the mixed (indeterminate) visual and ARIA state. |
 | `disabled` | `boolean` | - | Disables the checkbox. |
 | `readOnly` | `boolean` | - | Makes the checkbox read-only while remaining focusable. |
@@ -62,7 +65,11 @@ Access `CheckboxInstance` via `ref`:
 | `value` | `CheckboxValue[] \| null` | - | Controlled array of selected values. |
 | `defaultValue` | `CheckboxValue[]` | `[]` | Initial uncontrolled array of selected values. |
 | `max` | `number` | - | Maximum number of selections allowed. |
+| `variant` | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` | Group visual variant |
+| `size` | `ComponentSize` | `undefined` | Group segment size (`xs`–`xl`); inherits form when omitted |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color inherited by checked items |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Layout axis of grouped checkboxes. |
+| `block` | `boolean` | `false` | Whether to stretch to the parent width; equal-width items in horizontal segmented variants. |
 | `options` | `readonly (CheckboxValue \| CheckboxOption)[] \| OptionsLoader` | - | Primitives, option records, or an async/sync loader receiving `("", { signal })`. |
 | `fieldNames` | `ChoiceFieldNames` | - | Maps custom keys for `value`, `label`, `disabled`, `readonly`, and `indeterminate`. |
 | `disabled` | `boolean` | - | Disables all checkboxes in the group. |

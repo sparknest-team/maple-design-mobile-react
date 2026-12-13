@@ -15,7 +15,7 @@
 | `formatter` | `(character: string, index: number) => string` | - | 单格输入字符格式化转换函数。 |
 | `masked` | `boolean` | `false` | 是否遮蔽隐藏已输入的字符。 |
 | `maskSymbol` | `string` | `'•'` | 开启 `masked` 时展示的遮蔽符号。 |
-| `gutter` | `number \| string` | - | 相邻输入格之间的间距。 |
+| `gutter` | `number \| string` | - | 相邻输入格之间的间距（设为 `0` 或 `'0px'` 时启用紧凑叠边模式）。 |
 | `align` | `'start' \| 'center' \| 'end'` | `'center'` | 输入格组在容器内的对齐方式。 |
 | `autoFocus` | `boolean` | `false` | 挂载后是否自动聚焦。 |
 | `allowPaste` | `boolean` | `true` | 是否允许从剪贴板批量粘贴填入。 |
@@ -23,12 +23,10 @@
 | `ariaLabel` | `string` | - | 验证码输入组的无障碍名称。 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 输入格尺寸档位。 |
 | `variant` | `'outline' \| 'filled' \| 'standard'` | `'outline'` | 输入格边框与底色变体。 |
-| `textColor` | `string` | - | 自定义输入字符颜色。 |
-| `focusColor` | `string` | - | 自定义聚焦格高亮色。 |
-| `blurColor` | `string` | - | 自定义未聚焦格边框色。 |
 | `disabled` | `boolean` | `undefined` | 禁用所有输入格。 |
 | `readOnly` | `boolean` | `undefined` | 设为只读状态。 |
 | `error` | `boolean` | `undefined` | 展示错误校验样式。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `editMode` | `'direct' \| 'popup'` | `'direct'` | 编辑模式：原地直输或通过弹层编辑草稿并在确认后发布。 |
 | `open` | `boolean` | `undefined` | 弹层编辑模式下的受控打开状态。 |
 | `defaultOpen` | `boolean` | `false` | 弹层编辑模式下的非受控初始打开状态。 |

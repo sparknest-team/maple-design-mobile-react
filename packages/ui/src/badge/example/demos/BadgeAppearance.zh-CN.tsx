@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 const choices = {
-  variant: ["default", "outline"],
+  variant: ["default", "outline", "tonal"],
   status: [
     "default",
     "primary",
@@ -28,7 +28,7 @@ export default function BadgeAppearance() {
         <MpFormItem layout="vertical" size="sm" label="variant">
           <MpRadioGroup
             aria-label="variant"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...choices.variant]}
             value={variant}
@@ -47,7 +47,7 @@ export default function BadgeAppearance() {
         <MpFormItem layout="vertical" size="sm" label="size">
           <MpRadioGroup
             aria-label="size"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...choices.size]}
             value={size}

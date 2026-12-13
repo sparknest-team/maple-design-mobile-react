@@ -21,8 +21,8 @@ Omitting `content` renders a dot indicator by default. When neither `children` n
 | `offsetY` | `number` | `0` | Vertical offset in pixels. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Badge size. |
 | `status` | `"info" \| "success" \| "warning" \| "danger" \| "default"` | `"danger"` | Semantic status color. |
-| `variant` | `"default" \| "outline"` | `"default"` | Visual variant (`"default"` filled or `"outline"` bordered). |
-| `color` | `string` | - | Custom background color (or border and default text color when `variant="outline"`). |
+| `variant` | `"default" \| "outline" \| "tonal"` | `"default"` | Visual variant (`"default"` filled, `"outline"` bordered, or `"tonal"` translucent soft fill). |
+| `color` | `string` | - | Custom background color (border and default text color for `outline`; translucent soft fill and text color for `tonal`). |
 | `textColor` | `string` | - | Custom indicator text color. |
 
 ### Render Props

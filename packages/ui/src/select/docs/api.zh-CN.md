@@ -62,12 +62,9 @@
 | `variant` | `'outline' \| 'filled' \| 'standard'` | `'outline'` | 字段边框与底色变体。 |
 | `placeholder` | `string` | - | 未选择时的占位提示文案。 |
 | `hint` | `boolean` | `false` | 是否启用浮动标签提示动画。 |
-| `line` | `boolean` | `true` | `standard` 变体下是否显示底部线条。 |
 | `error` | `boolean` | `undefined` | 是否展示错误校验态。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `textAlign` | `'left' \| 'center' \| 'right'` | - | 字段内容文本物理对齐方式。 |
-| `textColor` | `string` | - | 自定义字段文字颜色。 |
-| `focusColor` | `string` | - | 自定义字段聚焦高亮色。 |
-| `blurColor` | `string` | - | 自定义字段未聚焦边框或线条颜色。 |
 | `loading` | `boolean` | `false` | 是否处于加载中（暂停选择、清空、标签移除与确认）。 |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | 加载反馈样式：旋转图标或底部加载线。 |
 

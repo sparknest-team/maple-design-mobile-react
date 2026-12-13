@@ -47,8 +47,8 @@
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | 字段与延迟编辑触发器尺寸。 |
 | `variant` | `"filled" \| "outline" \| "standard"` | `"standard"` | 直输字段外观变体。 |
 | `hint` | `boolean` | `false` | 直输字段是否启用浮动提示标签。 |
-| `line` | `boolean` | `true` | 直输字段是否显示底边线。 |
 | `error` | `boolean` | - | 直输字段是否展示错误状态。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `loading` | `boolean` | `false` | 显示加载反馈（编辑入口仍可正常打开）。 |
 | `loadingMode` | `"default" \| "line"` | `"default"` | 加载反馈样式。 |
 

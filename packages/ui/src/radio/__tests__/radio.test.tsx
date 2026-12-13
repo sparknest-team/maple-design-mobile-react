@@ -360,7 +360,7 @@ it("keeps a single keyboard entry after options are replaced and rejects stale l
   view.rerender(
     <Radio.Group
       value="future"
-      variant="button"
+      variant="capsule"
       options={[{ value: "skip", disabled: true }, "new", "future"]}
     />,
   );
@@ -368,7 +368,8 @@ it("keeps a single keyboard entry after options are replaced and rejects stale l
   await act(async () => resolve!(["obsolete"]));
   expect(input("future").checked).toBe(true);
   expect([input("new").tabIndex, input("future").tabIndex]).toEqual([-1, 0]);
-  expect(input("future").closest("label")?.className).toContain("--button");
+  expect(input("future").closest("label")?.className).toContain("--segment");
+  expect(input("future").closest("label")?.className).toContain("--variant-capsule");
   expect(screen.queryByRole("radio", { name: "obsolete" })).toBeNull();
 });
 

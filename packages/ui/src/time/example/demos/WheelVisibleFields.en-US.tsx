@@ -22,7 +22,7 @@ export default function WheelVisibleFields() {
             { label: "Minute / hour", value: "minute-hour" },
             { label: "Second only", value: "second" },
           ]}
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </MpFormItem>

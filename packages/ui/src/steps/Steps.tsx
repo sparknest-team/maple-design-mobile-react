@@ -1,4 +1,6 @@
 "use client";
+import { IconCheck } from "@maple-design/icons-react/icon-check";
+import { IconClose } from "@maple-design/icons-react/icon-close";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { anchorDirection } from "../trigger/anchor-direction";
 import { LocaleDirectionContext } from "../locale-provider/direction";
@@ -159,24 +161,10 @@ const StepControl = forwardRef<StepInstance, StepProps>(function Step(
         ? item?.errorIcon
         : undefined;
   const mark =
-    scope.status === "finish" || scope.status === "error" ? (
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        width="1em"
-        height="1em"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2}
-      >
-        <path
-          d={
-            scope.status === "finish"
-              ? "m4 12 5 5 11-11"
-              : "m6 6 12 12M18 6 6 18"
-          }
-        />
-      </svg>
+    scope.status === "finish" ? (
+      <IconCheck />
+    ) : scope.status === "error" ? (
+      <IconClose />
     ) : (
       index
     );

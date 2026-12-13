@@ -30,6 +30,7 @@ export const inputTagProps = {
   fieldNames: Object,
   size: textFieldProps.size,
   variant: { ...textFieldProps.variant, default: undefined },
+  status: textFieldProps.status,
   placeholder: String,
   disabled: inheritedBoolean,
   readOnly: inheritedBoolean,

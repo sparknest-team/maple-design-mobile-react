@@ -9,6 +9,7 @@ import { forwardRef, useImperativeHandle, useRef, useState, type CSSProperties }
 import { ChoicePresentation, splitPresentation, useChoiceModel, type ChoicePresentationProps } from "../checkbox/ChoicePresentation";
 import { mergeDescription, useFieldEmptyValues, useFormField } from "../form/context";
 import { positiveLength } from "../utils/size-length";
+import { semanticStatuses, type SemanticStatus } from "../utils/constants";
 import { SliderTrack, type SliderInstance, type SliderTrackProps } from "./SliderTrack";
 import type { SliderValue } from "./model";
 
@@ -34,7 +35,7 @@ const inheritedBoolean = { type: Boolean, default: undefined } as const;
 export const sliderProps = {
   value: [Number, Array], defaultValue: { default: 0 }, step: { default: 1 }, min: { default: 0 }, max: { default: 100 },
   range: Boolean, marks: Object, orientation: orientationProp, showTicks: Boolean, showInput: Boolean, showTooltip: { type: [Boolean, String], default: true, validator: (value: unknown) => typeof value === "boolean" || value === "always" },
-  disabled: inheritedBoolean, readOnly: inheritedBoolean, error: inheritedBoolean, formatTooltip: Function, ariaLabel: [String, Array],
+  disabled: inheritedBoolean, readOnly: inheritedBoolean, error: inheritedBoolean, status: { type: String, validator: (value: SemanticStatus) => semanticStatuses.includes(value) }, formatTooltip: Function, ariaLabel: [String, Array],
   activeColor: String, trackColor: String, thumbColor: String, labelColor: String, labelTextColor: String,
   trackHeight: [String, Number], thumbSize: [String, Number], readPretty: inheritedBoolean, editMode: fieldEditModeProp,
   emptyText: String, emptyValues: Array, emptyValue: { default: undefined }, clearable: Boolean,
@@ -55,6 +56,7 @@ const SliderComponent = forwardRef<SliderInstance, SliderProps>(function Slider(
   const disabled = track.disabled ?? settings.disabled;
   const readOnly = track.readOnly ?? settings.readOnly;
   const error = track.error ?? settings.invalid;
+  const status = track.status ?? settings.status;
   const editor = useRef<FieldEditorHandle>(null);
   const thumbs = useRef<SliderInstance>(null);
   const [focusRequest, setFocusRequest] = useState<{ index: number } | null>(null);
@@ -87,7 +89,7 @@ const SliderComponent = forwardRef<SliderInstance, SliderProps>(function Slider(
   } as CSSProperties;
   const targetedLabel = settings.labelTarget === controlId ? settings.labelId : undefined;
   const singleLabel = track.ariaLabel == null && track["aria-label"] == null ? targetedLabel : undefined;
-  const options = { ...track, style: styles, id: controlId, disabled, readOnly, error,
+  const options = { ...track, style: styles, id: controlId, disabled, readOnly, error, status,
     "aria-labelledby": track["aria-labelledby"] ?? (track.range && track.role == null ? targetedLabel : undefined),
     "aria-describedby": mergeDescription(track["aria-describedby"], settings.descriptionId),
   };
@@ -103,7 +105,7 @@ const SliderComponent = forwardRef<SliderInstance, SliderProps>(function Slider(
     attrs={{...options, "aria-label": typeof track.ariaLabel === "string" ? track.ariaLabel : track["aria-label"]}}
     resetControlOnClose
     renderControl={(draft, update, pending, readDraft, canInteract) => (
-      <SliderTrack {...options} singleLabel={singleLabel} ref={thumbs} value={trackValue(draft)}
+      <SliderTrack {...options} status={track.status} error={track.error} singleLabel={singleLabel} ref={thumbs} value={trackValue(draft)}
         readValue={() => trackValue(readDraft())} canInteract={canInteract} onChange={update} disabled={disabled || pending} />
     )}/>;
 });

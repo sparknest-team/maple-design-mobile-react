@@ -22,7 +22,7 @@ export default function VisibleRangeWheels() {
             { label: "Minute / Hour", value: "minute-hour" },
             { label: "Second only", value: "second" },
           ]}
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </MpFormItem>

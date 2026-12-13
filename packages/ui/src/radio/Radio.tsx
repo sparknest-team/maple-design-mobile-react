@@ -40,11 +40,17 @@ import type {
   ChoiceOption as RadioOption,
 } from "../checkbox/choice-options";
 import { positiveLength, positiveLengthProp } from "../utils/size-length";
-import { componentSizes, type ComponentSize } from "../utils/constants";
+import {
+  componentSizes,
+  semanticStatuses,
+  type ComponentSize,
+  type SemanticStatus,
+} from "../utils/constants";
 export type { RadioOption };
 export type RadioValue = string | number | boolean;
 type Model = RadioValue | null;
-export type RadioVariant = "radio" | "button";
+export const radioVariants = ["default", "capsule", "enclosed", "outline"] as const;
+export type RadioVariant = (typeof radioVariants)[number];
 export interface RadioMethods {
   select(): void;
   focus(options?: FocusOptions): void;
@@ -66,6 +72,8 @@ export interface RadioGroupSlots {
 }
 interface Appearance {
   variant?: RadioVariant;
+  size?: ComponentSize;
+  status?: SemanticStatus;
   disabled?: boolean;
   readOnly?: boolean;
   error?: boolean;
@@ -82,6 +90,7 @@ export interface RadioProps
       | "children"
       | "checked"
       | "defaultChecked"
+      | "size"
     >,
     NativeDataAttributes,
     Appearance,
@@ -108,8 +117,8 @@ export interface RadioGroupProps
   defaultValue?: Model;
   options?: ChoiceOptions;
   fieldNames?: ChoiceFieldNames;
-  size?: ComponentSize;
   orientation?: "horizontal" | "vertical";
+  block?: boolean;
   onValueChange?: (value: Model) => void;
   onChange?: (value: Model, event?: Event) => void;
   onLoadError?: (reason: unknown) => void;
@@ -123,7 +132,13 @@ export type RadioGroupEmits = Pick<
   "onValueChange" | "onChange" | "onLoadError" | "onOpenChange"
 >;
 const appearanceProps = {
-  variant: { type: String, default: "radio", validator: (value: unknown) => value === "radio" || value === "button" },
+  variant: {
+    type: String,
+    default: "default",
+    validator: (value: unknown) => value === "default" || value === "capsule" || value === "enclosed" || value === "outline",
+  },
+  size: { type: String, validator: (value: ComponentSize) => componentSizes.includes(value) },
+  status: { type: String, validator: (value: SemanticStatus) => semanticStatuses.includes(value) },
   disabled: { type: Boolean, default: undefined },
   readOnly: { type: Boolean, default: undefined },
   error: { type: Boolean, default: undefined },
@@ -161,8 +176,8 @@ export const radioGroupProps = {
   defaultValue: { type: [String, Number, Boolean], default: null },
   options: [Array, Function],
   fieldNames: Object,
-  size: { type: String, validator: (value: ComponentSize) => componentSizes.includes(value) },
   orientation: orientationProp,
+  block: { type: Boolean, default: false },
 } as const;
 const base = "mp-radio";
 interface Member {
@@ -273,7 +288,9 @@ const RadioControl = forwardRef<RadioInstance, CoreProps>(function RadioControl(
     value = true,
     onChange,
     uninjectGroupContext,
-    variant = "radio",
+    variant = "default",
+    size,
+    status,
     checkedColor,
     uncheckedColor,
     iconSize,
@@ -307,7 +324,12 @@ const RadioControl = forwardRef<RadioInstance, CoreProps>(function RadioControl(
     inactive = Boolean(group ? group.disabled || disabled : disabled ?? form.disabled),
     readonly = Boolean(group ? group.readOnly || readOnly : readOnly ?? form.readOnly),
     invalid = Boolean(group ? group.error || error : error ?? form.invalid);
-  const asButton = (group?.variant ?? variant) === "button";
+  const resolvedVariant = group?.variant ?? variant;
+  const resolvedSize = group?.size ?? size ?? form.size ?? "md";
+  const resolvedStatus = status ?? group?.status ?? form.status;
+  const isSegment = resolvedVariant === "capsule" || resolvedVariant === "enclosed";
+  const isOutline = resolvedVariant === "outline";
+  const isButton = isSegment || isOutline;
   const input = useNativeCheckedReset(native.form, checked, (owner, event) => {
     held.current = false;
     const read = group ? group.readValue : readValue;
@@ -359,7 +381,10 @@ const RadioControl = forwardRef<RadioInstance, CoreProps>(function RadioControl(
     <label
       className={[
         base,
-        asButton && base + "--button",
+        isSegment && base + "--segment",
+        isButton && base + "--variant-" + resolvedVariant,
+        isButton && !group && base + "--size-" + resolvedSize,
+        resolvedStatus && base + "--status-" + resolvedStatus,
         checked && base + "--checked",
         inactive && base + "--disabled",
         readonly && base + "--readonly",
@@ -450,8 +475,16 @@ const RadioControl = forwardRef<RadioInstance, CoreProps>(function RadioControl(
           if (activate) event.currentTarget.click();
         }}
       />
-      {asButton ? (
-        <span className={base + "__button-label"}>{label}</span>
+      {isButton ? (
+        <>
+          <span className={base + "__button-label"}>{label}</span>
+          {isOutline && (
+            <>
+              <span className={base + "__border"} aria-hidden="true" />
+              <span className={base + "__border-state"} aria-hidden="true" />
+            </>
+          )}
+        </>
       ) : custom ? (
         custom(state)
       ) : (
@@ -584,8 +617,10 @@ const RadioGroupControl = forwardRef<RadioGroupInstance, RadioGroupProps>(
       ariaLabel,
       name,
       size,
+      status,
       orientation,
-      variant = "radio",
+      block,
+      variant = "default",
       error,
       disabled,
       readOnly,
@@ -632,6 +667,8 @@ const RadioGroupControl = forwardRef<RadioGroupInstance, RadioGroupProps>(
       readValue: () => Model,
       nativeReset = false,
     ) {
+      const groupError = nativeReset ? invalid : error;
+      const groupStatus = nativeReset ? status ?? form.status : status;
       return (
         <GroupContext.Provider
           value={{
@@ -641,8 +678,10 @@ const RadioGroupControl = forwardRef<RadioGroupInstance, RadioGroupProps>(
             name,
             disabled: pending || locked,
             readOnly: readonly,
-            error: invalid,
+            error: groupError,
             variant,
+            size: size ?? form.size ?? "md",
+            status: groupStatus,
             renderRadio,
             navigation: nav,
             restoreForReset: nativeReset ? restoreForReset : undefined,
@@ -660,7 +699,7 @@ const RadioGroupControl = forwardRef<RadioGroupInstance, RadioGroupProps>(
             }
             aria-disabled={pending || locked || attrs["aria-disabled"]}
             aria-readonly={readonly || attrs["aria-readonly"]}
-            aria-invalid={invalid || attrs["aria-invalid"]}
+            aria-invalid={groupError || attrs["aria-invalid"]}
             aria-busy={loading || attrs["aria-busy"]}
             className={[
               base + "-group",
@@ -668,7 +707,9 @@ const RadioGroupControl = forwardRef<RadioGroupInstance, RadioGroupProps>(
                 "-group--" +
                 (orientation === "vertical" ? "vertical" : "horizontal"),
               base + "-group--size-" + (size ?? form.size ?? "md"),
-              variant === "button" && base + "-group--button",
+              (variant === "capsule" || variant === "enclosed") && base + "-group--segment",
+              (variant === "capsule" || variant === "enclosed" || variant === "outline") && base + "-group--variant-" + variant,
+              block && base + "-group--block",
               attrs.className,
             ]
               .filter(Boolean)

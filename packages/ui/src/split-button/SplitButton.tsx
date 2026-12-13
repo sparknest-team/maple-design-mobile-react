@@ -19,7 +19,7 @@ export type SplitButtonInstance = Pick<MenuInstance, "open" | "close" | "resize"
 export const splitButtonProps = {
   open: menuProps.open, defaultOpen: menuProps.defaultOpen, disabled: Boolean,
   buttonProps: Object, triggerButtonProps: Object, status: buttonGroupProps.status,
-  size: buttonGroupProps.size, variant: buttonGroupProps.variant, color: String, textColor: String,
+  size: buttonGroupProps.size, variant: buttonGroupProps.variant, shape: buttonGroupProps.shape, color: String, textColor: String,
   elevation: buttonGroupProps.elevation, trigger: menuProps.trigger, placement: menuProps.placement,
   popupContainer: menuProps.popupContainer, popupMaxHeight: menuProps.popupMaxHeight,
   popupClass: menuProps.popupClass, offsetX: menuProps.offsetX, offsetY: menuProps.offsetY,

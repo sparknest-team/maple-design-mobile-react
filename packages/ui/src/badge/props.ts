@@ -26,7 +26,7 @@ const positions = ['top-right', 'top-left', 'bottom-right', 'bottom-left', 'left
 export type BadgePosition = (typeof positions)[number]
 const inlinePositions = ['start', 'end'] as const
 export type BadgeInlinePosition = (typeof inlinePositions)[number]
-const variants = ['default', 'outline'] as const
+const variants = ['default', 'outline', 'tonal'] as const
 export type BadgeVariant = (typeof variants)[number]
 
 export const badgeProps = {

@@ -12,15 +12,15 @@ const statuses = [
   "danger",
 ] as const;
 const backgrounds = [
-  { label: "Navy", value: "navy", color: "#17224B" },
   { label: "White", value: "light", color: "#FFFFFF" },
   { label: "Light gray", value: "muted", color: "#F5F5F5" },
+  { label: "Navy", value: "navy", color: "#17224B" },
   { label: "Dark gray", value: "dark", color: "#252525" },
 ];
 export default function ButtonVariants() {
   const [size, setSize] = useState<(typeof sizes)[number]>("md");
   const [variant, setVariant] = useState<(typeof variants)[number]>("default");
-  const [background, setBackground] = useState("navy");
+  const [background, setBackground] = useState("light");
   const color = backgrounds.find((item) => item.value === background)?.color;
   return (
     <MpSpace direction="column" block align="stretch" size={16}>
@@ -29,7 +29,7 @@ export default function ButtonVariants() {
           <MpRadioGroup
             value={variant}
             options={[...variants]}
-            variant="button"
+            variant="enclosed"
             aria-label="Button variant"
             onValueChange={(next) => {
               const selected = variants.find((item) => item === next);
@@ -41,7 +41,7 @@ export default function ButtonVariants() {
           <MpRadioGroup
             value={size}
             options={[...sizes]}
-            variant="button"
+            variant="enclosed"
             aria-label="Button size"
             onValueChange={(next) => {
               const selected = sizes.find((item) => item === next);
@@ -51,7 +51,7 @@ export default function ButtonVariants() {
         </MpFormItem>
         <MpFormItem label="Background" field="background">
           <MpRadioGroup
-            variant="button"
+            variant="enclosed"
             options={backgrounds}
             value={background}
             aria-label="Button background"
@@ -65,7 +65,7 @@ export default function ButtonVariants() {
         className="button-variant-card"
         data-background={background}
         elevation={false}
-        style={{ ["--mp-card-background" as string]: color }}
+        style={{ ["--mp-card-background" as string]: color, backgroundColor: color }}
       >
         <MpSpace wrap>
           {statuses.map((status) => (

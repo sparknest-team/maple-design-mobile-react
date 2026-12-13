@@ -15,7 +15,7 @@ export default function ExternalTrigger() {
         <MpFormItem label="按钮位置">
           <MpRadioGroup
             aria-label="按钮位置"
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={after ? "after" : "before"}
             options={[

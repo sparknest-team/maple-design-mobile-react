@@ -3,8 +3,8 @@ export default {
   root: import.meta.dirname,
   tsconfig: "tsconfig.release.json",
   modules: [
-    'lazy', 'context', 'themes', 'themes/dark', 'themes/maple-dark', 'themes/maple-light',
-    'themes/alps-light', 'themes/firefly-light', 'locale', 'highlighter-provider', 'locale-provider',
+    'lazy', 'context', 'themes', 'themes/dark',
+    'themes/firefly-light', 'locale', 'highlighter-provider', 'locale-provider',
     'grid/utils', 'cascader/presentations', 'table/features/filter', 'table/features/filter/client',
     'table/features/sort', 'table/features/sort/client',
   ],

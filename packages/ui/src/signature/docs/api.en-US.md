@@ -10,6 +10,7 @@ Each stroke is owned by the touch contact that initiated it; lifting that contac
 | --- | --- | --- | --- |
 | `lineWidth` | `number \| string` | `2` | Stroke line width. |
 | `strokeStyle` | `string` | `'currentColor'` | Stroke color. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `dataUrlType` | `'png' \| 'jpg'` | `'png'` | Image format exported by `confirm()`: `'png'` preserves transparency, while `'jpg'` composites over a white background. |
 
 ### Event Callbacks

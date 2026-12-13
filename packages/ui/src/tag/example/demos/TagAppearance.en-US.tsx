@@ -1,7 +1,8 @@
 import { useState } from "react";
 
 const choices = {
-  variant: ["default", "outline"],
+  variant: ["default", "standard", "text", "outline", "tonal"],
+  shape: ["default", "rounded", "pill"],
   status: [
     "default",
     "primary",
@@ -17,7 +18,9 @@ const choices = {
 
 export default function TagAppearance() {
   const [variant, setVariant] =
-    useState<(typeof choices.variant)[number]>("default");
+    useState<(typeof choices.variant)[number]>("tonal");
+  const [shape, setShape] =
+    useState<(typeof choices.shape)[number]>("default");
   const [status, setStatus] =
     useState<(typeof choices.status)[number]>("default");
   const [size, setSize] = useState<(typeof choices.size)[number]>("md");
@@ -28,11 +31,21 @@ export default function TagAppearance() {
         <MpFormItem layout="vertical" size="sm" label="variant">
           <MpRadioGroup
             aria-label="variant"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...choices.variant]}
             value={variant}
             onValueChange={(next) => setVariant(next as typeof variant)}
+          />
+        </MpFormItem>
+        <MpFormItem layout="vertical" size="sm" label="shape">
+          <MpRadioGroup
+            aria-label="shape"
+            variant="enclosed"
+            size="sm"
+            options={[...choices.shape]}
+            value={shape}
+            onValueChange={(next) => setShape(next as typeof shape)}
           />
         </MpFormItem>
         <MpFormItem layout="vertical" size="sm" label="status">
@@ -47,7 +60,7 @@ export default function TagAppearance() {
         <MpFormItem layout="vertical" size="sm" label="size">
           <MpRadioGroup
             aria-label="size"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...choices.size]}
             value={size}
@@ -76,7 +89,7 @@ export default function TagAppearance() {
         }}
       >
         {choices[axis].map((sample) => {
-          const appearance = { variant, status, size, [axis]: sample };
+          const appearance = { variant, shape, status, size, [axis]: sample };
           return (
             <section key={axis + sample} style={{ minWidth: 0 }}>
               <p style={{ margin: "0 0 8px", color: "inherit" }}>

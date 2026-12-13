@@ -167,7 +167,7 @@ function ApplicationPreview() {
               <MpFormItem label="Field editing mode">
                 <MpRadioGroup
                   aria-label="Field editing mode"
-                  variant="button"
+                  variant="enclosed"
                   size="sm"
                   value={mode}
                   options={[{ label: "Direct", value: "direct" }, { label: "Popup", value: "popup" }]}
@@ -177,7 +177,7 @@ function ApplicationPreview() {
               <MpFormItem label="Form state">
                 <MpRadioGroup
                   aria-label="Form state"
-                  variant="button"
+                  variant="enclosed"
                   size="sm"
                   value={state}
                   options={[
@@ -192,7 +192,7 @@ function ApplicationPreview() {
               <MpFormItem label="Close policy">
                 <MpRadioGroup
                   aria-label="Close policy"
-                  variant="button"
+                  variant="enclosed"
                   size="sm"
                   value={guard}
                   options={[{ label: "Allow closing", value: "allow" }, { label: "Keep draft", value: "keep" }]}

@@ -14,7 +14,7 @@ export default function Advanced() {
       <MpButton status="warning" block style={{ marginBottom: 11 }} onClick={() => show("body")}>Custom body</MpButton>
       <MpButton status="warning" block style={{ marginBottom: 11 }} onClick={() => show("unmount")}>Unmount on close</MpButton>
       <MpDialog open={open} onOpenChange={setOpen} title="Orchid Pavilion Preface" aria-label="Orchid Pavilion Preface"
-        type={mode === "title" ? "warning" : mode === "unmount" ? undefined : "info"}
+        status={mode === "title" ? "warning" : mode === "unmount" ? undefined : "info"}
         footer={mode !== "footer"} hideTitle={mode === "title"} unmountOnClose={mode === "unmount"}
         message={mode === "body" ? undefined : "Calligraphy practice Flowing brushwork"}
         messageAlign={mode === "body" ? "center" : undefined}

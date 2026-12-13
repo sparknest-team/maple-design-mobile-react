@@ -17,7 +17,7 @@ export default function EditorTriggerAppearance() {
           }}
           aria-label="Field size"
           options={sizes.map(option => ({ label: option.toUpperCase(), value: option }))}
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </MpFormItem>

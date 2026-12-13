@@ -30,6 +30,12 @@
 
 <demo src="../example/demos/SectionInlineForm.zh-CN.tsx"></demo>
 
+## 外观与状态
+
+### 外观配置对比
+
+<demo src="../example/demos/Appearance.zh-CN.tsx"></demo>
+
 ## 更多示例
 
 ### 切换描边与浅色分区

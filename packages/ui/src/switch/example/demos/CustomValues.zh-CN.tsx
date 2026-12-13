@@ -3,7 +3,7 @@ import { useState } from "react";
 export default function CustomValues() {
   const [value, setValue] = useState("paused");
   return <div>
-    <MpSwitch aria-label="配送提醒" variant="round" size="lg"
+    <MpSwitch aria-label="配送提醒" shape="rounded" size="lg"
       checkedValue="active" uncheckedValue="paused" value={value}
       onValueChange={next => { if (typeof next === "string") setValue(next); }}
       checkedColor="#08705d" uncheckedColor="#586170" handleElevation={4} ripple={false}

@@ -1,6 +1,6 @@
 ## NoticeBar API
 
-从 `@maple-design/ui-react/notice-bar` 导入 `NoticeBar` 及公开类型 `NoticeBarProps`、`NoticeBarType`、`NoticeBarMode`、`NoticeBarInstance`。按需加载样式时导入 `@maple-design/ui-react/notice-bar/style`。
+从 `@maple-design/ui-react/notice-bar` 导入 `NoticeBar` 及公开类型 `NoticeBarProps`、`NoticeBarStatus`、`NoticeBarVariant`、`NoticeBarInstance`。按需加载样式时导入 `@maple-design/ui-react/notice-bar/style`。
 
 ### 属性
 
@@ -9,10 +9,11 @@
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `text` | `string` | - | 通知纯文本内容；同时传入 `children` 时以 `children` 优先。 |
-| `type` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'warning'` | 预设语义状态配色。 |
+| `status` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'warning'` | 语义状态色。 |
+| `variant` | `'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'` | `'tonal'` | 表面视觉外观变体。 |
 | `color` | `string` | - | 覆盖通知栏文字与图标颜色。 |
 | `background` | `string` | - | 覆盖通知栏背景颜色。 |
-| `mode` | `'closeable' \| undefined` | `undefined` | 设为 `'closeable'` 时在尾部显示内置关闭按钮；传入自定义 `action` 时以 `action` 优先。 |
+| `closable` | `boolean` | `false` | 是否显示尾部内置关闭按钮；传入自定义 `action` 时以 `action` 优先。 |
 | `scrollable` | `boolean` | `false` | 是否开启横向跑马灯滚动。 |
 | `paused` | `boolean` | `false` | 是否在当前位置暂停滚动动画。 |
 | `speed` | `number \| string` | `50` | 跑马灯滚动速度，单位为像素每秒（px/s）。 |

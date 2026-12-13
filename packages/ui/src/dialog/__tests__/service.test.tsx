@@ -42,7 +42,7 @@ it('merges method defaults, updates the existing panel and resolves with the cho
     onClose:()=>events.push('close'),onClosed:()=>events.push('closed')}) })
   const panel = screen.getByRole('dialog',{name:'Revision'})
   expect(panel.classList.contains('order-dialog')).toBe(true)
-  expect(panel.classList.contains('mp-dialog--type-warning')).toBe(true)
+  expect(panel.classList.contains('mp-dialog--status-warning')).toBe(true)
   await act(async () => handle.update({title:'Publish',message:'Second'}))
   expect(screen.getByRole('dialog',{name:'Publish'})).toBe(panel)
   expect(screen.getByText('Second')).toBeTruthy()

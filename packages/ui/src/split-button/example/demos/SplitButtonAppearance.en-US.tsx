@@ -35,7 +35,7 @@ export default function SplitButtonAppearance() {
             value={size}
             aria-label="size"
             options={sizes.map(item => ({ label: item, value: item }))}
-            variant="button"
+            variant="enclosed"
             size="sm"
             onValueChange={next => setSize((next ?? "md") as Size)}
           />

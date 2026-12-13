@@ -56,7 +56,7 @@ export default function FormFieldSelection() {
       <section aria-label="Select and autocomplete fields">
         <MpForm.Item layout="vertical" label="Field presentation">
           <MpRadioGroup aria-label="Field presentation" options={presentations}
-            variant="button" size="sm" value={editMode} editMode="direct"
+            variant="enclosed" size="sm" value={editMode} editMode="direct"
             onValueChange={mode => {
               if (mode === "direct" || mode === "popup") setEditMode(mode);
             }}/>

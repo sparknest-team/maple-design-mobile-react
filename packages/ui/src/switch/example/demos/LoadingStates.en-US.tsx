@@ -1,4 +1,4 @@
-const variants = ["circle", "round", "line", "tonal"] as const;
+const variants = ["default", "outline", "tonal", "line"] as const;
 
 export default function LoadingStates() {
   return <MpSpace wrap>

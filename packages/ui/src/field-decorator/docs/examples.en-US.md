@@ -18,6 +18,12 @@ Toggle the visual hint. The date input keeps its accessible name.
 
 <demo src="../example/demos/DecorativeDateHint.en-US.tsx"></demo>
 
+## Appearance and states
+
+### Appearance configuration comparison
+
+<demo src="../example/demos/Appearance.en-US.tsx"></demo>
+
 ## Loading and waiting
 
 ### Shared field loading

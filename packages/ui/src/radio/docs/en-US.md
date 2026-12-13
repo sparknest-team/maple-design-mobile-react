@@ -27,7 +27,7 @@ Use `value` and `onChange` on the group to control the selected option. Use `def
 
 Tab enters the group at the selected enabled option, or at the first enabled option when the selection is absent. Arrow keys move in the rendered order and wrap at either end. Left and right follow the reading direction. Home and End move to the first and last enabled options. Read-only options can receive focus. The native input owns the checked state.
 
-Set `variant="button"` for button-style options. Pass `options` for data-driven rendering and `fieldNames` for custom keys. An option loader receives a query and an abort signal. A replaced request cannot overwrite the current options. Use `readPretty` to show the selected label, and `beforeCommit` to validate an edit before publishing it.
+Set `variant="capsule"`, `variant="enclosed"`, or `variant="outline"` for segmented or collapsed-outline button options. Pass `options` for data-driven rendering and `fieldNames` for custom keys. An option loader receives a query and an abort signal. A replaced request cannot overwrite the current options. Use `readPretty` to show the selected label, and `beforeCommit` to validate an edit before publishing it.
 
 ## Data-driven groups
 

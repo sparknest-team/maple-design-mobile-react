@@ -25,7 +25,7 @@ export default function InboxBadge() {
 | `children`、`description`、`mode` | children 提供宿主，未传时使用 description。默认采用 floating 模式，独立徽标采用 inline 布局。 |
 | `position`、`inlinePosition` | 浮动位置支持 top-left、top-right（默认）、bottom-left、bottom-right、left、right，在 RTL 下保持物理位置。内联位置 start、end（默认）跟随书写方向。 |
 | `offsetX`、`offsetY` | 接受有限像素值，默认为 0。内联布局只使用 offsetY，作用于对应的块轴外边距。 |
-| `size`、`status`、`variant` | 默认值分别为 md、danger、default。variant 也可设为 outline。 |
+| `size`、`status`、`variant` | 默认值分别为 md、danger、default。variant 也可设为 outline 或 tonal。 |
 | `color`、`textColor` | color 设置填充或描边颜色，textColor 可单独覆盖标记文字颜色。 |
 
 ref 指向根 span。原生属性及 ARIA 属性透传到该元素。

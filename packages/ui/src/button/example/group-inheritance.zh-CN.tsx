@@ -12,7 +12,7 @@ export default function ButtonGroupInheritance() {
           <MpRadioGroup
             value={size}
             options={[...sizes]}
-            variant="button"
+            variant="enclosed"
             aria-label="按钮组尺寸"
             onValueChange={(next) => {
               const selected = sizes.find((item) => item === next);

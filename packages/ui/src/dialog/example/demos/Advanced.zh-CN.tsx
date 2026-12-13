@@ -14,7 +14,7 @@ export default function Advanced() {
       <MpButton status="warning" block style={{ marginBottom: 11 }} onClick={() => show("body")}>自定义 body</MpButton>
       <MpButton status="warning" block style={{ marginBottom: 11 }} onClick={() => show("unmount")}>关闭后卸载</MpButton>
       <MpDialog open={open} onOpenChange={setOpen} title="兰亭序" aria-label="兰亭序"
-        type={mode === "title" ? "warning" : mode === "unmount" ? undefined : "info"}
+        status={mode === "title" ? "warning" : mode === "unmount" ? undefined : "info"}
         footer={mode !== "footer"} hideTitle={mode === "title"} unmountOnClose={mode === "unmount"}
         message={mode === "body" ? undefined : "兰亭临帖 行书如行云流水"}
         messageAlign={mode === "body" ? "center" : undefined}

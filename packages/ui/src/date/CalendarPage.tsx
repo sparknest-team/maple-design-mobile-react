@@ -69,7 +69,7 @@ export function CalendarPage(
     const target = first.add(sign * span, "month");
     return (
       <Button
-        round
+        shape="circle"
         variant="text"
         className="mp-date-picker-header__arrow"
         aria-label={t(

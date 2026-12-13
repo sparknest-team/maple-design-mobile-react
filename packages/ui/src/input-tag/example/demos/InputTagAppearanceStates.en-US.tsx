@@ -17,7 +17,7 @@ export default function InputTagAppearanceStates() {
           <MpSpace direction="column" size="lg">
             <MpRadioGroup
               value={size}
-              variant="button"
+              variant="enclosed"
               aria-label="Tag input size"
               onValueChange={value => setSize((value ?? "md") as TagInputSize)}
             >

@@ -10,7 +10,7 @@ export default function SpaceLayout() {
       <MpForm layout="vertical">
         <MpFormItem layout="vertical" size="sm" label="direction">
           <MpRadioGroup
-            variant="button"
+            variant="enclosed"
             size="sm"
             aria-label="direction"
             value={direction}
@@ -20,7 +20,7 @@ export default function SpaceLayout() {
         </MpFormItem>
         <MpFormItem layout="vertical" size="sm" label="align">
           <MpRadioGroup
-            variant="button"
+            variant="enclosed"
             size="sm"
             aria-label="align"
             value={align}

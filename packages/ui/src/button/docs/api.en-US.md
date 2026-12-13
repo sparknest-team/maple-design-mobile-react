@@ -15,7 +15,7 @@ Native ARIA attributes (`aria-label`, `aria-labelledby`, `aria-busy`) are forwar
 | `htmlType` | `"button" \| "submit" \| "reset"` | `"button"` | Native `type` attribute when `component="button"`. |
 | `form` | `string` | - | Associates a submit button with an external `<form>` by ID. |
 | `formAction` | `ButtonHTMLAttributes<HTMLButtonElement>["formAction"]` | - | Overrides the form action for this submitter (accepts a function in React 19). |
-| `round` | `boolean` | `false` | Enables pill-rounded corners. |
+| `shape` | `"default" \| "rounded" \| "pill" \| "circle"` | `"default"` | Outer corner shape; inherits from `ButtonGroup` when omitted, falling back to `"default"`. |
 | `block` | `boolean` | `false` | Expands the button to fill available inline width. |
 | `disabled` | `boolean` | - | Blocks activation; inherits from `ButtonGroup` when omitted, while an explicit `false` overrides a disabled group. Native buttons also honor ancestor `fieldset` rules, including the first-`legend` exception. |
 | `loading` | `boolean` | `false` | Displays busy feedback and blocks activation; loading state is owned by the caller. |
@@ -63,6 +63,7 @@ Native event handlers attach directly to the rendered `<button>` or `<a>` elemen
 | --- | --- | --- | --- |
 | `status` | `SemanticStatus` | `"default"` | Default semantic status inherited by child buttons. |
 | `variant` | `"default" \| "standard" \| "text" \| "outline" \| "tonal"` | `"outline"` | Default visual variant inherited by child buttons. |
+| `shape` | `"default" \| "rounded" \| "pill"` | `"default"` | Default outer corner shape inherited by child buttons. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | - | Default size inherited by child buttons (inherits global config when omitted). |
 | `color` | `string` | - | Default base color inherited by child buttons. |
 | `textColor` | `string` | - | Default text color inherited by child buttons. |

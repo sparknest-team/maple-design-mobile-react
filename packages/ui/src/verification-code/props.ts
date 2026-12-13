@@ -1,4 +1,5 @@
 import { fieldEditModeProp } from "../_components/field-edit-mode";
+import { fieldStatusProp } from "../field-decorator/props";
 import { popupContainerProp } from "../_utils/popup-container-prop";
 import { componentSizes, type ComponentSize } from "@maple-design/shared-react";
 import { inputVariants, type InputVariant } from "../input/props";
@@ -23,6 +24,7 @@ export const verificationCodeProps = {
     type: String,
     validator: (v: InputVariant) => inputVariants.includes(v),
   },
+  status: fieldStatusProp,
   disabled: { type: Boolean, default: undefined },
   readOnly: { type: Boolean, default: undefined },
   error: { type: Boolean, default: undefined },
@@ -40,9 +42,6 @@ export const verificationCodeProps = {
   separator: Function,
   formatter: Function,
   ariaLabel: String,
-  textColor: String,
-  focusColor: String,
-  blurColor: String,
   clearable: Boolean,
   emptyValue: { type: [String, Function], default: undefined },
   emptyValues: Array,

@@ -20,7 +20,7 @@ export default function TriggerPlacementDemo() {
         <MpFormItem label="Popup placement">
           <MpRadioGroup
             aria-label="Popup placement"
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={placement}
             options={[

@@ -21,7 +21,7 @@ export default function ThemeNested() {
         <MpFormItem label="嵌套主题">
           <MpRadioGroup
             aria-label="嵌套主题"
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={boundary}
             options={[
@@ -34,7 +34,7 @@ export default function ThemeNested() {
         <MpFormItem label="弹层位置">
           <MpRadioGroup
             aria-label="弹层位置"
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={destination}
             options={[
@@ -51,7 +51,7 @@ export default function ThemeNested() {
       <MpCheckbox checked={override} onValueChange={next => setOverride(next === true)}>
         使用嵌套强调色
       </MpCheckbox>
-      <MpThemeProvider theme={Themes.maple.dark} styleVars={{ "--mp-button-primary-color": "#00657f" }}
+      <MpThemeProvider theme={Themes.default.dark} styleVars={{ "--mp-button-primary-color": "#00657f" }}
         tag="section" aria-label="外层主题" style={panel}>
         <p style={{ margin: "0 0 8px" }}>深色品牌预设</p>
         <MpThemeProvider theme={boundary === "inherit" ? undefined : "light"}

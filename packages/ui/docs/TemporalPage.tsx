@@ -29,8 +29,8 @@ export function temporalRoute(hash: string) {
 export function TemporalPage({page, english}: {page: TemporalPageId; english: boolean}) {
   const {name, label} = temporalPages[page];
 
-  return <main id={page} lang={english ? "en-US" : "zh-CN"}>
-    <h1>{english ? name : name + " " + label}</h1>
+  return <main id={page} className="ds-md-doc" lang={english ? "en-US" : "zh-CN"}>
+    <h1 className="ds-md-heading ds-md-h1">{english ? name : name + " " + label}</h1>
     <p><a className="guide-link" href={"#" + page + "-picker"}>
       {english ? "Standalone " + name + "Picker" : name + "Picker 独立面板"}
     </a>{" · "}<a className="guide-link" href={"#" + page + "-api"}>API</a></p>

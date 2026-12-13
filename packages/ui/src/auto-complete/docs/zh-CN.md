@@ -27,8 +27,7 @@
 | `readPretty`、`emptyValues`、`emptyText` | 展示阅读文本，可配置空值集合与空值文案。 |
 | `clearable`、`emptyValue` | 显示清空操作，可指定清空后的值或其工厂函数。 |
 | `disabled`、`readOnly`、`error`、`loading`、`loadingMode` | 控制可编辑性、错误和加载外观。只读文本可获得焦点并复制。 |
-| `variant`、`size`、`line`、`hint`、`placeholder` | 设置输入框外观、尺寸、边线和提示文字。 |
-| `textColor`、`focusColor`、`blurColor` | 自定义文字、聚焦和失焦提示颜色。 |
+| `variant`、`size`、`status`、`hint`、`placeholder` | 设置输入框外观、尺寸、语义状态、浮动提示和占位文字。 |
 | `maxLength`、`wordLength`、`wordSlice`、`showWordLimit` | 键入与选择采用相同的长度规则。可自定义计数与截断，或使用 `{ length, errorOnly: true }` 只标记超长。 |
 | `enterKeyHint`、`ariaLabel`、`name` | 设置软键盘回车提示、可访问名称和原生输入属性。支持原生 aria-label、aria-labelledby、aria-describedby。 |
 

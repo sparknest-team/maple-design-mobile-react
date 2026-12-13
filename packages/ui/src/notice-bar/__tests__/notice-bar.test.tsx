@@ -6,8 +6,8 @@ import { LocaleProvider } from "../../locale-provider";
 
 describe("NoticeBar", () => {
   it("uses the nearest close label and hides the notice on keyboard activation", async () => {
-    NoticeBar.setPropsDefaults({mode:"closeable"});
-    onTestFinished(() => NoticeBar.setPropsDefaults({mode:undefined}));
+    NoticeBar.setPropsDefaults({closable:true, variant:"standard"});
+    onTestFinished(() => NoticeBar.setPropsDefaults({closable:undefined, variant:undefined}));
     const onClose = vi.fn();
     const view = render(
       <LocaleProvider
@@ -15,13 +15,16 @@ describe("NoticeBar", () => {
         messages={{ "en-US": { "common.close": "Dismiss notice" } }}
       >
         <NoticeBar
-          type="success"
+          status="success"
           text="Saved"
           onClose={onClose}
         />
       </LocaleProvider>,
     );
-    expect(view.getByRole("status").getAttribute("aria-live")).toBe("polite");
+    const root = view.getByRole("status");
+    expect(root.getAttribute("aria-live")).toBe("polite");
+    expect(root.classList.contains("mp-notice-bar--success")).toBe(true);
+    expect(root.classList.contains("mp-notice-bar--variant-standard")).toBe(true);
     const close = view.getByRole("button", { name: "Dismiss notice" });
     close.focus();
     await userEvent.keyboard("{Enter}");

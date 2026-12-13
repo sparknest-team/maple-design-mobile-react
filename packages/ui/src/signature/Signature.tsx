@@ -2,16 +2,20 @@
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import {
   forwardRef,
+  useContext,
   useImperativeHandle,
   useRef,
   type HTMLAttributes,
 } from "react";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
+import { FormFieldContext } from "../form/context";
+import { semanticStatuses, type SemanticStatus } from "../utils/constants";
 
 export interface SignatureProps extends HTMLAttributes<HTMLDivElement> {
   lineWidth?: number | string;
   strokeStyle?: string;
   dataUrlType?: "png" | "jpg";
+  status?: SemanticStatus;
   onStart?: () => void;
   onSigning?: () => void;
   onEnd?: () => void;
@@ -24,6 +28,7 @@ export const signatureProps = {
   lineWidth: { type: [Number, String], default: 2 },
   strokeStyle: { type: String, default: "currentColor" },
   dataUrlType: { type: String, default: "png" },
+  status: { type: String, validator: (value: SemanticStatus) => semanticStatuses.includes(value) },
 } as const;
 function exportImage(canvas: HTMLCanvasElement, format: "png" | "jpg") {
   if (!canvas.width || !canvas.height) return "";
@@ -61,6 +66,7 @@ const Base = forwardRef<SignatureInstance, SignatureProps>(function Signature(
     lineWidth = 2,
     strokeStyle = "currentColor",
     dataUrlType = "png",
+    status,
     onStart,
     onSigning,
     onEnd,
@@ -69,6 +75,8 @@ const Base = forwardRef<SignatureInstance, SignatureProps>(function Signature(
   },
   ref,
 ) {
+  const form = useContext(FormFieldContext);
+  const resolvedStatus = status ?? form.status;
   const root = useRef<HTMLDivElement>(null),
     pad = useRef<HTMLCanvasElement>(null);
   const bitmap = useRef({ width: 0, height: 0, ratio: 1 });
@@ -280,7 +288,13 @@ const Base = forwardRef<SignatureInstance, SignatureProps>(function Signature(
     <div
       {...attrs}
       ref={root}
-      className={["mp-signature", className].filter(Boolean).join(" ")}
+      className={[
+        "mp-signature",
+        resolvedStatus && "mp-signature--status-" + resolvedStatus,
+        form.invalid && "mp-signature--error",
+        form.disabled && "mp-signature--disabled",
+        className,
+      ].filter(Boolean).join(" ")}
     >
       <canvas ref={pad} width={0} height={0} />
     </div>

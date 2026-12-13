@@ -10,7 +10,7 @@ import type {
   KeyboardEvent,
   HTMLAttributes,
 } from "react";
-import type { ComponentSize } from "../utils/constants";
+import type { ComponentSize, SemanticStatus } from "../utils/constants";
 import { inputVariants, textFieldProps } from "./text-field-props";
 export const inputTypes = [
   "text",
@@ -45,18 +45,15 @@ export interface InputProps extends Omit<
   type?: InputType;
   size?: ComponentSize;
   variant?: InputVariant;
+  status?: SemanticStatus;
   disabled?: boolean;
   readOnly?: boolean;
   error?: boolean;
   clearable?: boolean;
   renderClearIcon?: (scope: InputClearIconScope) => ReactNode;
   hint?: boolean;
-  line?: boolean;
   prefix?: ReactNode;
   suffix?: ReactNode;
-  textColor?: string;
-  focusColor?: string;
-  blurColor?: string;
   ariaLabel?: string;
   loading?: boolean;
   loadingMode?: "default" | "line";
@@ -109,7 +106,7 @@ export interface InputPasswordProps extends Omit<InputProps, "type"> {
 }
 export type InputGroupProps = Pick<
   InputProps,
-  "size" | "variant" | "disabled" | "readOnly" | "hint"
+  "size" | "variant" | "status" | "disabled" | "readOnly" | "hint"
 > &
   HTMLAttributes<HTMLDivElement>;
 
@@ -131,6 +128,7 @@ export const inputProps = {
 export const inputGroupProps = {
   size: inputProps.size,
   variant: inputProps.variant,
+  status: inputProps.status,
   disabled: inputProps.disabled,
   readOnly: inputProps.readOnly,
   hint: inputProps.hint,

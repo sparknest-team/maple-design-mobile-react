@@ -27,7 +27,7 @@ export default function DeliverySpeed() {
 
 按 Tab 进入分组时，焦点落在已选且可用的选项上。如果没有对应选项，焦点落在第一个可用选项。方向键按页面顺序移动，到达末尾后可回到开头。左右键跟随阅读方向，Home 和 End 跳到首尾可用选项。只读选项仍可获得焦点。选中状态由原生输入框表达。
 
-设置 `variant="button"` 可使用按钮外观。通过 `options` 传入选项，通过 `fieldNames` 映射业务字段。异步加载函数会收到查询文本和取消信号，更换数据源后旧请求不会覆盖当前选项。`readPretty` 显示选中项标签，`beforeCommit` 可在发布编辑结果前校验改动。
+设置 `variant="capsule"`、`variant="enclosed"` 或 `variant="outline"` 可使用分段或紧贴线框按钮外观。通过 `options` 传入选项，通过 `fieldNames` 映射业务字段。异步加载函数会收到查询文本和取消信号，更换数据源后旧请求不会覆盖当前选项。`readPretty` 显示选中项标签，`beforeCommit` 可在发布编辑结果前校验改动。
 
 ## 通过数据声明分组
 

@@ -61,14 +61,11 @@ Disabling an ancestor native `fieldset` closes the direct menu (including menus 
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Field size. |
 | `variant` | `"filled" \| "outline" \| "standard"` | `"standard"` | Visual field variant. |
 | `hint` | `boolean` | `false` | Enables floating hint label styling. |
-| `line` | `boolean` | `true` | Renders the bottom underline indicator. |
 | `error` | `boolean` | - | Displays error styling. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `loading` | `boolean` | `false` | Displays a loading indicator. |
 | `loadingMode` | `"default" \| "line"` | `"default"` | Loading indicator presentation mode. |
 | `textAlign` | `"left" \| "center" \| "right"` | - | Alignment of selected field text. |
-| `textColor` | `string` | - | Custom field text color. |
-| `focusColor` | `string` | - | Accent color while focused. |
-| `blurColor` | `string` | - | Border/line color while unfocused. |
 
 ### Cascader Render Props
 

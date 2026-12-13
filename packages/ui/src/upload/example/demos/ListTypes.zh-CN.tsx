@@ -17,7 +17,7 @@ export default function ListTypes() {
         <MpFormItem label="列表样式">
           <MpRadioGroup
             aria-label="列表样式"
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={type}
             options={[

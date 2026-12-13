@@ -3,8 +3,10 @@ import type {
   ButtonHTMLAttributes,
   ReactNode,
 } from "react";
-import { componentSizes, semanticStatuses, type ComponentSize, type SemanticStatus } from "../utils/constants";
+import { buttonShapes, componentSizes, semanticStatuses, type ButtonShape, type ComponentSize, type SemanticStatus } from "../utils/constants";
 import { surfaceVariants } from "../utils/surface-variants";
+export { buttonShapes };
+export type { ButtonShape };
 export const buttonVariants = surfaceVariants;
 export const buttonLoadingModes = ["default", "fill", "line"] as const;
 export type ButtonVariant = (typeof buttonVariants)[number];
@@ -16,7 +18,7 @@ export interface ButtonOwnProps {
   variant?: ButtonVariant;
   size?: ComponentSize;
   htmlType?: "button" | "submit" | "reset";
-  round?: boolean;
+  shape?: ButtonShape;
   block?: boolean;
   loading?: boolean;
   loadingType?: LoadingType;
@@ -58,7 +60,7 @@ export const buttonProps = {
   size: { type: String, validator: (v: ComponentSize) => componentSizes.includes(v) },
   htmlType: { type: String, default: "button", validator: (v: typeof buttonHtmlTypes[number]) => buttonHtmlTypes.includes(v) },
   component: { type: String, default: "button", validator: (v: typeof buttonComponents[number]) => buttonComponents.includes(v) },
-  round: Boolean,
+  shape: { type: String, validator: (v: ButtonShape) => buttonShapes.includes(v) },
   block: Boolean,
   loading: Boolean,
   loadingType: { type: String, default: "circle" },

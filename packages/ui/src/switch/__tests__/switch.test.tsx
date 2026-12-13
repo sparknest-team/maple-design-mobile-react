@@ -212,7 +212,7 @@ it("skips the change guard when the click listener unmounts the switch", () => {
   expect(change).not.toHaveBeenCalled();
 });
 
-it.each(["circle", "round", "line", "tonal"] as const)("reflects field validation on the %s switch", variant => {
+it.each(["default", "outline", "tonal", "line"] as const)("reflects field validation on the %s switch", variant => {
   const tree = (invalid: boolean) => (
     <FormItem validateStatus={invalid ? "error" : "success"} label="Delivery">
       <Switch variant={variant} aria-invalid="grammar" />
@@ -227,9 +227,14 @@ it.each(["circle", "round", "line", "tonal"] as const)("reflects field validatio
   expect(button.getAttribute("aria-invalid")).toBe("grammar");
 });
 
-it.each(["circle", "round", "line", "tonal"] as const)("renders each supported size of the %s variant", variant => {
+it.each(["default", "outline", "tonal", "line"] as const)("renders each supported size and shape of the %s variant", variant => {
   expect(switchProps.variant.validator(variant)).toBe(true);
   const view = render(<Switch />);
+  for (const shape of ["default", "rounded", "pill"] as const) {
+    expect(switchProps.shape.validator(shape)).toBe(true);
+    view.rerender(<Switch shape={shape} variant={variant} />);
+    expect(view.getByRole("switch").classList.contains("mp-switch--shape-" + shape)).toBe(shape !== "default");
+  }
   for (const size of ["sm", "md", "lg"] as const) {
     expect(switchProps.size.validator(size)).toBe(true);
     for (const value of [false, true]) {

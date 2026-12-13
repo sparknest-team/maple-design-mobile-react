@@ -19,7 +19,7 @@ export default function FormFieldRating() {
       <section aria-label="进度和评分">
         <MpForm.Item layout="vertical" label="字段展示方式">
           <MpRadioGroup aria-label="字段展示方式" options={presentations}
-            variant="button" size="sm" value={editMode} editMode="direct"
+            variant="enclosed" size="sm" value={editMode} editMode="direct"
             onValueChange={mode => {
               if (mode === "direct" || mode === "popup") setEditMode(mode);
             }}/>

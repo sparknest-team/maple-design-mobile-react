@@ -9,7 +9,7 @@ export default function IconButtonDemo() {
     <MpSpace align="center" size={12}>
       <MpButton
         variant="text"
-        round
+        shape="circle"
         aria-label="确认操作"
         icon={<MIconCheckCircle />}
         onClick={() => {

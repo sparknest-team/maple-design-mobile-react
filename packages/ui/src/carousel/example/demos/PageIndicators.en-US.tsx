@@ -12,7 +12,7 @@ export default function PageIndicators() {
         {Array.from({ length }, (_, index) => {
           const page = index + 1;
           return (
-            <MpButton key={page} size="xs" round
+            <MpButton key={page} size="xs" shape="circle"
               variant={page === slideNumber ? "default" : "tonal"} status={page === slideNumber ? "primary" : "default"}
               aria-label={`Go to page ${page} page`} onClick={() => to(page)}>
               {page}

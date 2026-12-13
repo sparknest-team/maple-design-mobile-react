@@ -28,7 +28,7 @@
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `type` | `"info" \| "success" \| "warning" \| "error"` | - | 状态图标类型。 |
+| `status` | `"info" \| "success" \| "warning" \| "danger"` | - | 标题语义状态与状态图标。 |
 | `simple` | `boolean` | `false` | 是否启用简洁紧凑布局呈现。 |
 | `width` | `number \| string` | - | 对话框宽度。 |
 | `top` | `number \| string` | - | 非居中模式下距离视口顶部的偏移距离。 |

@@ -19,7 +19,7 @@ import { tagCandidates, useTagSearch, type PositionedCandidate, type TagCandidat
 
 const defaultEmptyValues = [null, undefined, ""];
 
-export interface TagFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>,"value"|"defaultValue"|"onChange"|"onSelect"|"multiple"|"size"|"prefix">, Omit<TagLabels,"options">, Pick<InputProps,"size"|"prefix"|"suffix"|"variant"|"hint"|"line"|"error"|"loadingMode"|"focusColor"|"blurColor"|"textColor"> {
+export interface TagFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>,"value"|"defaultValue"|"onChange"|"onSelect"|"multiple"|"size"|"prefix">, Omit<TagLabels,"options">, Pick<InputProps,"size"|"prefix"|"suffix"|"variant"|"status"|"hint"|"error"|"loadingMode"> {
   options?: TagLabels["options"] | TagOptionsLoader;
   minSearchLength?:number;
   searchDelay?:number;
@@ -56,11 +56,11 @@ export const TagField = forwardRef<HTMLInputElement, TagFieldProps & { canIntera
   uniqueValue,maxTagCount,tagNowrap,renderLabel,options,cachedOptions,fieldNames,fallbackOption,formatLabel,
   minSearchLength = 1,searchDelay = 250,autoCommitSingle,loading,onSearch,onLoadError,onSelect,onResolveOptions,
   onChange,onInputValueChange,onPressEnter,onRemove,onKeyDown,onBlur,onFocus,disabled: disabledProp,readOnly: readOnlyProp,className,style,
-  inlineCandidates,canInteract,localModel=value === undefined,id,size,variant,hint,line=true,error,prefix,suffix,loadingMode,textColor,focusColor,blurColor,placeholder,clearable,renderClearIcon,emptyValue,emptyValues,onClear,...attrs}, ref) {
+  inlineCandidates,canInteract,localModel=value === undefined,id,size,variant,status,hint,error,prefix,suffix,loadingMode,placeholder,clearable,renderClearIcon,emptyValue,emptyValues,onClear,...attrs}, ref) {
   const { settings, controlId } = useFormField(id);
   const { describe } = useFormErrorDescription();
   const { t } = useI18n();
-  const group = useInputGroup({size,variant,hint,disabled:disabledProp,readOnly:readOnlyProp});
+  const group = useInputGroup({size,variant,status,hint,disabled:disabledProp,readOnly:readOnlyProp});
   const merged = {...group, hint: group.hint ?? true};
   const {disabled,readOnly} = merged;
   const invalid = error ?? settings.invalid;
@@ -333,8 +333,7 @@ export const TagField = forwardRef<HTMLInputElement, TagFieldProps & { canIntera
       prefix != null && "mp-input-tag--has-prefix",suffix != null && "mp-input-tag--has-suffix",readOnly && "mp-input-tag--readonly"].filter(Boolean).join(" ")}
       filled={!!items.length || !!text} focused={focused} composing={composition !== undefined}
       error={invalid} prefix={prefix} suffix={clear || suffix != null ? <>{clear}{suffix}</> : undefined}
-      placeholder={placeholder} loading={busy} loadingMode={loadingMode} line={line}
-      textColor={textColor} focusColor={focusColor} blurColor={blurColor}>
+      placeholder={placeholder} loading={busy} loadingMode={loadingMode}>
     <span ref={mirror} className="mp-input-tag__mirror" aria-hidden="true">{mirrorText}</span>
     <span ref={inner} className="mp-input-tag__inner">
     <SelectedTags tags={tags} blocked={blocked} maxTagCount={maxTagCount} tagNowrap={tagNowrap} renderLabel={renderLabel}

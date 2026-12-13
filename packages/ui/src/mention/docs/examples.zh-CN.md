@@ -8,6 +8,12 @@
 
 <demo src="../example/demos/MentionDemo.zh-CN.tsx"></demo>
 
+## 外观与状态
+
+### 外观配置对比
+
+<demo src="../example/demos/Appearance.zh-CN.tsx"></demo>
+
 ## 数据与选项
 
 ### 候选筛选与异步搜索

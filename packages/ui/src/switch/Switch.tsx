@@ -11,10 +11,12 @@ import { FieldEditor, type EditorOptions } from "../_components/FieldEditor";
 import { useChoiceModel } from "../checkbox/ChoicePresentation";
 import { InputPendingFeedback } from "../input/InputEditor";
 import { invokeBeforeHook, type BeforeHookDone } from "../utils/before-hook";
+import type { ControlShape, SemanticStatus } from "../utils/constants";
 
 export type SwitchValue = string | number | boolean;
 export type SwitchSize = "sm" | "md" | "lg";
-export type SwitchVariant = "circle" | "round" | "line" | "tonal";
+export type SwitchShape = ControlShape;
+export type SwitchVariant = "default" | "outline" | "tonal" | "line";
 export type SwitchInstance = HTMLButtonElement;
 type Activation = MouseEvent<HTMLButtonElement> | KeyboardEvent<HTMLButtonElement>;
 export type SwitchBeforeChange = (
@@ -29,8 +31,10 @@ interface ControlProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "va
   uncheckedValue?: SwitchValue;
   readOnly?: boolean;
   loading?: boolean;
+  shape?: SwitchShape;
   variant?: SwitchVariant;
   size?: SwitchSize;
+  status?: SemanticStatus;
   checkedColor?: string;
   uncheckedColor?: string;
   loadingColor?: string;
@@ -51,7 +55,7 @@ interface ControlProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "va
 
 const SwitchControl = forwardRef<SwitchInstance, ControlProps>(function SwitchControl({
   value, readValue, checkedValue = true, uncheckedValue = false, readOnly, loading, disabled,
-  variant = "circle", size, checkedColor, uncheckedColor, loadingColor, beforeChange, checkedText,
+  shape = "default", variant = "default", size, status, checkedColor, uncheckedColor, loadingColor, beforeChange, checkedText,
   uncheckedText, checkedIcon, uncheckedIcon, ripple = true, handleElevation = true, onClick,
   onChange, canInteract, controlled, fieldInvalid, onPendingChange, onKeyDown, onFocus, onBlur, style, className, ...attrs
 }, ref) {
@@ -108,7 +112,8 @@ const SwitchControl = forwardRef<SwitchInstance, ControlProps>(function SwitchCo
     ? Math.max(0, Math.min(24, Math.trunc(handleElevation))) : 0;
   const colors = { "--mp-switch-current-track": checked ? checkedColor : uncheckedColor,
     "--mp-switch-loading-color": loadingColor, ...style } as CSSProperties;
-  const classes = ["mp-switch", "mp-switch--variant-" + variant, "mp-switch--size-" + resolvedSize,
+  const classes = ["mp-switch", shape !== "default" && "mp-switch--shape-" + shape, "mp-switch--variant-" + variant, "mp-switch--size-" + resolvedSize,
+    status && "mp-switch--status-" + status,
     checked && "mp-switch--checked", busy && "mp-switch--loading", disabled && "mp-switch--disabled", fieldInvalid && "mp-switch--error", className].filter(Boolean).join(" ");
   return <button {...attrs} ref={ref} type="button" role="switch" aria-checked={checked} aria-busy={busy || attrs["aria-busy"]}
     aria-describedby={describe(attrs["aria-describedby"])}
@@ -164,6 +169,7 @@ const PresentedSwitch = forwardRef<SwitchInstance, SwitchProps>(function Switch(
   } = props;
   const control = { ...localControl, disabled: localControl.disabled ?? settings.disabled,
     readOnly: localControl.readOnly ?? settings.readOnly,
+    status: localControl.status ?? settings.status,
     "aria-invalid": settings.invalid || localControl["aria-invalid"],
     "aria-describedby": mergeDescription(localControl["aria-describedby"], settings.descriptionId),
   };

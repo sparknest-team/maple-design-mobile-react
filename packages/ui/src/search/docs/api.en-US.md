@@ -18,7 +18,7 @@ After switching the active search `field`, subsequent queries apply to the newly
 | `recentSearches` | `readonly string[]` | `[]` | Recent search history entries. |
 | `maxSearchHistoryCount` | `number` | `5` | Maximum number of history entries retained and displayed. |
 | `editMode` | `'direct' \| 'popup'` | `'direct'` | Inline or popup history editing mode. |
-| `shape` | `'round' \| 'square'` | `'round'` | Outer corner shape of the search field. |
+| `shape` | `'default' \| 'rounded' \| 'pill'` | `'default'` | Outer corner shape of the search field. |
 | `background` | `string` | - | Background color of the outer search bar wrapper. |
 | `inputBackground` | `string` | - | Background color of the inner input surface. |
 | `label` | `string` | - | Leading plain-text label; also serves as a fallback `aria-label` when `ariaLabel` is omitted. |
@@ -34,6 +34,7 @@ After switching the active search `field`, subsequent queries apply to the newly
 | `emptyValue` | `string \| null \| (() => string \| null)` | `undefined` | Value or factory published on clear. |
 | `emptyValues` | `readonly unknown[]` | - | Custom values treated as empty. |
 | `disabled` | `boolean` | `undefined` | Disables the search input and action controls. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `readOnly` | `boolean` | `undefined` | Makes the search input read-only. |
 | `loading` | `boolean` | `false` | Shows loading feedback and sets `aria-busy` on the input. |
 | `readPretty` | `boolean` | `undefined` | Renders the read-pretty presentation. |

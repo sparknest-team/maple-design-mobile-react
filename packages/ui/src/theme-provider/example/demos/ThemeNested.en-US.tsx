@@ -21,7 +21,7 @@ export default function ThemeNested() {
         <MpFormItem label="Nested theme">
           <MpRadioGroup
             aria-label="Nested theme"
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={boundary}
             options={[
@@ -34,7 +34,7 @@ export default function ThemeNested() {
         <MpFormItem label="Popup destination">
           <MpRadioGroup
             aria-label="Popup destination"
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={destination}
             options={[
@@ -51,7 +51,7 @@ export default function ThemeNested() {
       <MpCheckbox checked={override} onValueChange={next => setOverride(next === true)}>
         Use nested accent
       </MpCheckbox>
-      <MpThemeProvider theme={Themes.maple.dark} styleVars={{ "--mp-button-primary-color": "#00657f" }}
+      <MpThemeProvider theme={Themes.default.dark} styleVars={{ "--mp-button-primary-color": "#00657f" }}
         tag="section" aria-label="Outer theme" style={panel}>
         <p style={{ margin: "0 0 8px" }}>Dark brand preset</p>
         <MpThemeProvider theme={boundary === "inherit" ? undefined : "light"}

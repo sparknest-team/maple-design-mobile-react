@@ -37,11 +37,11 @@
     },
     {
       "path": "button/style/button.less",
-      "sha256": "21d411c4e344ac75099caebdb0c53c4a6756fc2bbb0136fc28f8bde426f144b2"
+      "sha256": "4aff05e764599ec206123c2b9fcc7cabff045149a72479a40b5fd36cd05cad9d"
     },
     {
       "path": "button/style/button-group.less",
-      "sha256": "72f011b3a948f7fa91766709b7dbca74ffb1d9eb0f4b0adc068079df80eb0632"
+      "sha256": "c645d6574e9fc9a4795d1fa9fca7bee6e021580b9a8a01a5e2fcaaa7f405dbeb"
     },
     {
       "path": "button/style/index.less",
@@ -49,7 +49,7 @@
     },
     {
       "path": "button/style/token.less",
-      "sha256": "9f9b993cffc0ce196f2e07dc2d4a53b71e7c779c7e8cc7faf0bd4501532513bf"
+      "sha256": "4982d38103abf9d95b80de9f7d7723029c370b7f48059033e1ca2123ff722e5a"
     },
     {
       "path": "loading/style/index.less",
@@ -101,7 +101,7 @@
     },
     {
       "path": "input/style/group.less",
-      "sha256": "2a547e01ec3898639edda370aced26b2e292c7c639fa0e404b431521985caf20"
+      "sha256": "cce75613c9e49ff92d60b29752cb5232acd6df979bb5170f611a47f7c51aff0a"
     },
     {
       "path": "input/style/index.less",
@@ -113,19 +113,19 @@
     },
     {
       "path": "input/style/input.less",
-      "sha256": "d3adcb274172b4c8553f4cc134581942318afcaedf311f531549b50af873467c"
+      "sha256": "7ce71c23e920b214e8e99311f7c44014e32bbfc36e3e8c0e9958e3c4c0b46066"
     },
     {
       "path": "field-decorator/style/field-decorator.less",
-      "sha256": "03bcd3cf847ccb1fa3f9dfc1e513a8fccd455b6d2e3d6eddee495521d01d3218"
+      "sha256": "d6a730e7935f8278f56c93e549fa6581df94937982772675e9fa38a6f3ff6799"
     },
     {
       "path": "field-decorator/style/index.less",
-      "sha256": "5d1ab7115826dd43caf4f35128d2b0b3e282294d55d1ebcdabcd98fa95869f8d"
+      "sha256": "e36a09834d7f8322d55bd2ec55815b122ed62bd507bdf6b306dc1b436ec35d6b"
     },
     {
       "path": "field-decorator/style/token.less",
-      "sha256": "fcb1c75aa516c3659a0474a8becd59de252e77ab433120794130a90e2be8c4e8"
+      "sha256": "22c681351a16be989545927a7cb83a84ccfec07ce1886742781d9cde2fde04ac"
     }
   ],
   "provenanceOnly": true

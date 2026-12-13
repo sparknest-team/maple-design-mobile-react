@@ -3,8 +3,8 @@ import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { useCallback, useRef, useState, type CSSProperties } from "react";
 import type { ColProps } from "../col";
 
-export type FormLabelAlign = "start" | "end" | "left" | "right";
-export type FormContentAlign = FormLabelAlign | "center";
+export type FormLabelAlign = "start" | "end";
+export type FormContentAlign = "start" | "center" | "end";
 export type FormColProps = ColProps;
 export type FormLabelFlex = string | number;
 export interface FormLayoutProps {
@@ -17,7 +17,7 @@ export interface FormLayoutProps {
   labelColFlex?: FormLabelFlex;
 }
 
-export const justify = {start:"flex-start", end:"flex-end", left:"left", right:"right", center:"center"} as const;
+export const justify = {start:"flex-start", center:"center", end:"flex-end"} as const;
 
 export function useLabelWidths() {
   const widths = useRef(new Map<HTMLElement | number | symbol, number>());
