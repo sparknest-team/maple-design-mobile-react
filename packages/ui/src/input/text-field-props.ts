@@ -1,6 +1,6 @@
 import { popupContainerProp } from "../_utils/popup-container-prop";
 import { fieldEditModeProp } from "../_components/field-edit-mode";
-import { fieldLoadingProps, fieldVariantProp, fieldVariants } from "../field-decorator/props";
+import { fieldLoadingProps, fieldStatusProp, fieldVariantProp, fieldVariants } from "../field-decorator/props";
 import { componentSizeProp } from "../_utils/component-size-prop";
 import { isValidTextLimit } from "../utils/text-input-value";
 
@@ -12,19 +12,16 @@ export const textFieldProps = {
   modelModifiers: { type: Object, default: () => ({}) },
   size: componentSizeProp,
   variant: fieldVariantProp,
+  status: fieldStatusProp,
   clearable: { type: Boolean, default: false },
   disabled: { type: Boolean, default: undefined },
   readOnly: { type: Boolean, default: undefined },
   error: { type: Boolean, default: undefined },
   hint: { type: Boolean, default: undefined },
-  line: { type: Boolean, default: true },
   placeholder: String,
   ariaLabel: String,
   autoFocus: Boolean,
   enterKeyHint: String,
-  textColor: String,
-  focusColor: String,
-  blurColor: String,
   maxLength: { type: [Number, Object], default: 0, validator: isValidTextLimit },
   showWordLimit: { type: Boolean, default: false },
   wordLength: Function,

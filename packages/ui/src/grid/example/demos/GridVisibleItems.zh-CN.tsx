@@ -15,7 +15,7 @@ export default function GridVisibleItems() {
     <MpSpace direction="column" size={12} aria-label="计算网格可见区域">
       <MpRadioGroup
         value={cols}
-        variant="button"
+        variant="enclosed"
         size="sm"
         aria-label="列数"
         options={[{ label: "3 列", value: 3 }, { label: "5 列", value: 5 }]}

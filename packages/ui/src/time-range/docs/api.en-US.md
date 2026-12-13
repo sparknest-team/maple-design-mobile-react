@@ -45,13 +45,10 @@ Supplying the `value` prop opts the field into controlled mode even when its val
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Size scale applied to both the direct field and delayed editor trigger. |
 | `variant` | `'outline' \| 'filled' \| 'standard'` | `'outline'` | Direct field decorator variant. |
 | `hint` | `boolean` | `false` | Enables floating hint presentation on the direct field. |
-| `line` | `boolean` | `true` | Shows the bottom line in the `'standard'` variant. |
 | `error` | `boolean` | `undefined` | Applies error state styling. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `loading` | `boolean` | `false` | Shows loading feedback while keeping the editor trigger available. |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | Loading indicator style. |
-| `textColor` | `string` | - | Custom field text color. |
-| `focusColor` | `string` | - | Custom focused accent color. |
-| `blurColor` | `string` | - | Custom unfocused border/underline color. |
 
 ### TimeRange Render Props
 

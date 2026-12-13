@@ -16,7 +16,7 @@ export default function AlertAppearanceDemo() {
         <MpFormItem layout="vertical" size="sm" label="variant">
           <MpRadioGroup
             aria-label="variant"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={["default", "text", "tonal", "outline", "standard"]}
             value={variant}
@@ -26,7 +26,7 @@ export default function AlertAppearanceDemo() {
         <MpFormItem layout="vertical" size="sm" label="status">
           <MpRadioGroup
             aria-label="status"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...choices.status]}
             value={status}

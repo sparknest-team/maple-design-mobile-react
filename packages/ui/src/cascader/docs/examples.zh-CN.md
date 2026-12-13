@@ -36,6 +36,13 @@
 
 <demo src="../example/demos/ManageSelectedPaths.zh-CN.tsx"></demo>
 
+
+## 外观与状态
+
+### 字段外观
+
+<demo src="../example/demos/FieldAppearance.zh-CN.tsx"></demo>
+
 ## 搜索与编辑
 
 ### 按路径搜索
@@ -103,7 +110,3 @@
 打开港口并点击原泊位发起加载。替换选项后点击新泊位，先交付旧请求，再交付当前请求。界面只显示新泊位子项。
 
 <demo src="../example/demos/ChildSourceReplacement.zh-CN.tsx"></demo>
-
-### 字段外观
-
-<demo src="../example/demos/FieldAppearance.zh-CN.tsx"></demo>

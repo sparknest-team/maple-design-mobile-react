@@ -19,16 +19,13 @@ Import `FieldDecorator` and its types from `@maple-design/ui-react/field-decorat
 | `composing` | `boolean` | `false` | Marks active IME composition (keeps the hint label floated). |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Shell size from `xs` through `xl`. |
 | `variant` | `"outline" \| "filled" \| "standard"` | `"outline"` | Shell surface and border variant. |
-| `line` | `boolean` | `true` | Renders the border or underline indicator when `true`. |
 | `disabled` | `boolean` | `false` | Applies disabled visual styling (set native `disabled` and ARIA descriptions on the inner control itself). |
 | `readOnly` | `boolean` | `false` | Applies read-only visual styling. |
 | `error` | `boolean` | `false` | Applies error visual styling. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color controlling border, underline, surface and focus ring |
 | `clearable` | `boolean` | `false` | Displays a clear button when the field is editable and non-empty. |
 | `loading` | `boolean` | `false` | Displays busy feedback on the shell without altering the control's disabled state. |
 | `loadingMode` | `"default" \| "line"` | `"default"` | Loading indicator style (`"default"` inline icon or `"line"` bottom progress line). |
-| `textColor` | `string` | - | Custom shell text color. |
-| `focusColor` | `string` | - | Custom border/underline color while focused. |
-| `blurColor` | `string` | - | Custom border/underline color while unfocused. |
 | `cursor` | `CSSProperties["cursor"]` | - | Custom CSS cursor on the shell wrapper. |
 
 ### Render Props

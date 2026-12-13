@@ -93,7 +93,7 @@ const InputNumberComponent = forwardRef<HTMLInputElement, InputNumberProps>(func
       resetControlOnClose
       renderField={(draft, update, pending, confirm, _error, _select, _actions, readDraft, canInteract) => (
         <TextEditorContext.Provider value={{ input: attach, canEdit: () => canInteract(true) }}>
-          <NumberField {...opts} className={undefined} style={undefined}
+          <NumberField {...opts} error={props.error} className={undefined} style={undefined}
             descriptionOrigin={origin} aria-describedby={props["aria-describedby"]}
             value={draft} readValue={readDraft} draftRef={draftHandle} beforeCommit={undefined} sessionPending={pending}
             confirmDraft={confirm} onChange={update} onCommit={undefined} onStep={undefined} onInput={undefined} onClear={undefined}/>

@@ -40,6 +40,7 @@ Intermediate text may remain while typing; committed values are normalized again
 | `variant` | `"filled" \| "outline" \| "standard"` | `"standard"` | Visual field variant. |
 | `hint` | `boolean` | `false` | Enables floating hint presentation. |
 | `error` | `boolean` | - | Displays error styling. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `loading` | `boolean` | `false` | Displays loading feedback. |
 | `loadingMode` | `"default" \| "line"` | `"default"` | Loading indicator style. |
 | `instanceRef` | `Ref<InputNumberHandle>` | - | Imperative `InputNumberHandle` reference. |

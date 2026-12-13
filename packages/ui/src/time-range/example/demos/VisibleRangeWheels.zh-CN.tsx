@@ -22,7 +22,7 @@ export default function VisibleRangeWheels() {
             { label: "分 / 时", value: "minute-hour" },
             { label: "仅秒", value: "second" },
           ]}
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </MpFormItem>

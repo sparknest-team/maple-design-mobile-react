@@ -5,7 +5,8 @@ import { handleTimeFieldKey } from "../time/field-keyboard";
 import { isFieldBodyClick } from "../_components/picker-field/open-trigger";
 import { popupPresentation } from "../time/presentation-props";
 import { splitDirectPickerAttributes, type InputFormAttributes } from "../_utils/input-form-attributes";
-import { forwardRef, Fragment, useId, useImperativeHandle, useRef, useState, type HTMLAttributes, type KeyboardEvent } from "react";
+import { forwardRef, Fragment, useContext, useId, useImperativeHandle, useRef, useState, type HTMLAttributes, type KeyboardEvent } from "react";
+import { InputGroupContext } from "../input/context";
 import { InternalTrigger } from "../trigger/Trigger";
 import { FieldDecorator } from "../_components/FieldDecorator";
 import { FieldClearButton } from "../_components/FieldClearButton";
@@ -26,7 +27,7 @@ import { isTimeRangeNextDay } from "./picker-utils";
 
 interface DirectProps extends Pick<TimeRangeProps,"open"|"defaultOpen"|"onOpenChange"|"popupContainer"|"popupProps"|"openTriggerTarget"|
   "renderSelected"|"renderSeparator"|"renderSuffixIcon"|"inputEditable"|"disabled"|"readOnly"|"clearable"|"emptyValue"|"onClear"|"disableConfirm"|"onConfirm"> {
-  decoration: Pick<TimeRangeProps,"size"|"variant"|"line"|"hint"|"textColor"|"focusColor"|"blurColor"|"loading"|"loadingMode"|"error"|"prefix"|"suffix"|"renderClearIcon">;
+  decoration: Pick<TimeRangeProps,"size"|"variant"|"status"|"hint"|"loading"|"loadingMode"|"error"|"prefix"|"suffix"|"renderClearIcon">;
   value: TimeRangeModelValue;
   publish(next: TimeRangeModelValue): void;
   controlId: string;
@@ -43,14 +44,15 @@ interface DirectProps extends Pick<TimeRangeProps,"open"|"defaultOpen"|"onOpenCh
 }
 export const DirectTimeRange = forwardRef<TimeInstance, DirectProps>(function DirectTimeRange(props, ref) {
   const {value,settings,panelProps,decoration}=props;
+  const group = useContext(InputGroupContext);
   const { input: native, root: rootAttrs } = splitDirectPickerAttributes({ ...props.formAttributes, ...props.rootAttrs });
   const error = decoration.error ?? settings.invalid;
   const rangeLabel = useRangeFieldLabel(props.controlId);
   const groupLabel = props.renderSelected ? undefined : rangeLabel;
   const labelEndpoints = groupLabel && settings.labelTarget && props.name == null && props.labelId == null;
   const {t}=useI18n();
-  const disabled=props.disabled ?? settings.disabled ?? false;
-  const readOnly=props.readOnly ?? settings.readOnly ?? false;
+  const disabled=props.disabled ?? group?.disabled ?? settings.disabled ?? false;
+  const readOnly=props.readOnly ?? group?.readOnly ?? settings.readOnly ?? false;
   const blocked=disabled || readOnly;
   const { open, setOpen, setReference, disabledByFieldset, canInteract } = useDirectPickerOpen(
     props.open, props.defaultOpen, blocked, props.onOpenChange,
@@ -139,7 +141,7 @@ export const DirectTimeRange = forwardRef<TimeInstance, DirectProps>(function Di
         rootAttrs.onClick?.(event);
         if (!event.defaultPrevented && !blocked && isFieldBodyClick(event.target, props.openTriggerTarget)) openFromField();
       }}>
-      <FieldDecorator {...decoration} size={decoration.size ?? settings.size ?? "md"} variant={decoration.variant ?? "outline"} disabled={disabled || disabledByFieldset} readOnly={readOnly} hint={!(settings.hasOuterLabel ?? settings.labelId) && (decoration.hint ?? false)}
+      <FieldDecorator {...decoration} size={decoration.size ?? group?.size ?? settings.size ?? "md"} variant={decoration.variant ?? group?.variant ?? "outline"} status={decoration.status ?? group?.status ?? settings.status} disabled={disabled || disabledByFieldset} readOnly={readOnly} hint={!(settings.hasOuterLabel ?? settings.labelId) && Boolean(decoration.hint ?? group?.hint)}
         filled={texts.some(Boolean)} focused={focused} composing={composing} error={error} placeholder={props.placeholders[0]}
         clearButton={props.clearable && !blocked && texts.some(Boolean) && <FieldClearButton renderIcon={decoration.renderClearIcon} label={t("common.clear")}
           onClear={clearDirect}/>}

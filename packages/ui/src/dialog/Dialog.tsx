@@ -24,7 +24,8 @@ export interface DialogInstance {
   confirm(event?: Event): void
   cancel(event?: Event): void
 }
-export type DialogType = 'info' | 'success' | 'warning' | 'error'
+export const dialogStatuses = ['info', 'success', 'warning', 'danger'] as const
+export type DialogStatus = (typeof dialogStatuses)[number]
 export type DialogTitleAlign = 'start' | 'center'
 export type DialogMessageAlign = 'left' | 'center' | 'right'
 export interface DialogProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'onConfirm' | 'onCancel'> {
@@ -33,7 +34,7 @@ export interface DialogProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title
   defaultOpen?: boolean
   title?: ReactNode
   message?: ReactNode
-  type?: DialogType
+  status?: DialogStatus
   simple?: boolean
   width?: number | string
   top?: number | string
@@ -90,7 +91,7 @@ const classes = (...values: (string | false | undefined)[]) => values.filter(Boo
 function size(value: string | number | undefined) {
   return typeof value === 'string' && /^[-+]?\d+$/.test(value) ? value+'px' : value
 }
-const DialogControl = forwardRef<DialogInstance, DialogProps>(function Dialog({ open, defaultOpen = false, title, message, children, type, simple,
+const DialogControl = forwardRef<DialogInstance, DialogProps>(function Dialog({ open, defaultOpen = false, title, message, children, status, simple,
   width, top, titleAlign = 'center', messageAlign = 'left', alignCenter = true, footer = true,
   confirmButton = true, cancelButton = true, confirmButtonText, cancelButtonText, confirmButtonProps,
   cancelButtonProps, confirmButtonLoading, cancelButtonLoading, confirmButtonDisabled, cancelButtonDisabled,
@@ -160,11 +161,11 @@ const DialogControl = forwardRef<DialogInstance, DialogProps>(function Dialog({ 
         if (valid && isOpen() && isTop(e.nativeEvent)) { onClickOverlay?.(e.nativeEvent); if (overlayClosable) void request('close',e.nativeEvent) } }}/>}
     <div role="dialog" aria-modal="true" tabIndex={-1} data-modal-focus-root="" ref={setPanel} aria-busy={!!pending || undefined}
       aria-label={typeof title === 'string' ? title : undefined} aria-labelledby={typeof title !== 'string' && title != null && !hideTitle && !attrs['aria-label'] ? titleId : undefined}
-      {...attrs} className={classes('mp--box mp-dialog',type && 'mp-dialog--type-'+type,simple && 'mp-dialog--simple',
+      {...attrs} className={classes('mp--box mp-dialog',status && 'mp-dialog--status-'+status,simple && 'mp-dialog--simple',
         alignCenter && 'mp-dialog--align-center',draggable && !fullscreen && 'mp-dialog--draggable',fullscreen && 'mp-dialog--fullscreen',dialogClass,className)}
       style={{width:fullscreen ? undefined : size(width),top:alignCenter || fullscreen ? undefined : size(top),transform:drag.transform,zIndex:layer.level,...dialogStyle,...style}}>
       {!hideTitle && (title != null || closable) && <div onPointerDown={drag.pointerDown} className={classes('mp-dialog__title','mp-dialog__title--'+titleAlign,topDivider && 'mp-dialog__title--divider')}>
-        {title != null && <div id={titleId} className="mp-dialog__title-content">{type && <Icon className="mp-dialog__title-icon" size={20}><MessageIcon name={type==='error'?'danger':type}/></Icon>}{title}</div>}
+        {title != null && <div id={titleId} className="mp-dialog__title-content">{status && <Icon className="mp-dialog__title-icon" size={20}><MessageIcon name={status}/></Icon>}{title}</div>}
         {closable && <button type="button" aria-label={closeButtonAriaLabel} className="mp-dialog__close-button" onClick={e=>void request('close',e.nativeEvent)}><MessageIcon name="close"/></button>}
       </div>}
       <div className={classes('mp-dialog__message',bodyClass,bottomDivider && showFooter && 'mp-dialog__message--bottom-divider')} style={{textAlign:messageAlign,...bodyStyle}}>

@@ -4,6 +4,12 @@
 
 <demo src="../example/demos/CheckboxDemo.zh-CN.tsx"></demo>
 
+## 外观与状态
+
+### 外观配置对比
+
+<demo src="../example/demos/Appearance.zh-CN.tsx"></demo>
+
 ## 分组与布局
 
 ### 选项声明方式对比

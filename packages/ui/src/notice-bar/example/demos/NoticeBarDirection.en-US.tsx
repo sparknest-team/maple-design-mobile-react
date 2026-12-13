@@ -6,7 +6,7 @@ export default function DirectionalNotice() {
   return <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
     <label><input type="checkbox" checked={rtl} onChange={event => setRtl(event.target.checked)} /> RTL</label>
     <div dir={rtl ? "rtl" : "ltr"}>
-      <MpNoticeBar aria-label="Service update" type="info" mode="closeable" scrollable
+      <MpNoticeBar aria-label="Service update" status="info" closable scrollable
         text="Pickup lockers stay open until 10 in the evening." />
     </div>
   </MpLocaleProvider>;

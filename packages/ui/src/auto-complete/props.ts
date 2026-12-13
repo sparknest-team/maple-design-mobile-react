@@ -21,8 +21,8 @@ export const autoCompleteProps = {
   options:[Array,Function], fieldNames:Object, filterOption:{type:[Boolean,Function],default:undefined},
   caseSensitive:Boolean, searchFields:{type:Array,default:()=>["label"]}, popupContainer: popupContainerProp,
   shouldOpen:{type:Function,default:(text:string)=>text.length>0}, triggerProps:Object, virtualListProps:Object,
-  variant:inputProps.variant, size:inputProps.size, hint:inputProps.hint, line:inputProps.line,
-  textColor:String, focusColor:String, blurColor:String, enterKeyHint:String, ariaLabel:String,
+  variant:inputProps.variant, size:inputProps.size, status:inputProps.status, hint:inputProps.hint,
+  enterKeyHint:String, ariaLabel:String,
   clearable:inputProps.clearable, disabled:inherit, readOnly:inherit, error:inherit, placeholder:String,
   maxLength:inputProps.maxLength, showWordLimit:inputProps.showWordLimit, wordLength:Function, wordSlice:Function,
 } as const satisfies Partial<Record<keyof AutoCompleteProps,unknown>>;

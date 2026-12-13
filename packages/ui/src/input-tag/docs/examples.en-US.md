@@ -8,6 +8,10 @@ Basic usage of InputTag.
 
 ## Appearance and states
 
+### Appearance configuration comparison
+
+<demo src="../example/demos/Appearance.en-US.tsx"></demo>
+
 ### Tag input sizes and states
 
 Compare sizes and disabled, read-only or error appearance.

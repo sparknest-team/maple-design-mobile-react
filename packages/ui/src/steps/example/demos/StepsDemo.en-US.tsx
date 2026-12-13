@@ -14,7 +14,7 @@ export default function StepsDemo() {
         <MpRadioGroup
           aria-label="Current step"
           value={current}
-          variant="button"
+          variant="enclosed"
           size="sm"
           options={[1, 2, 3].map((value) => ({ label: String(value), value }))}
           onValueChange={(value) => setCurrent(Number(value))}

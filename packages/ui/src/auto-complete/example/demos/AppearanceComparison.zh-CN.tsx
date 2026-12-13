@@ -2,17 +2,21 @@ import { useState } from "react";
 
 const variants = ["filled", "outline", "standard"] as const;
 const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
+const statuses = ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"] as const;
 const options = [{ value: "研发" }, { value: "研发平台" }, { value: "设计" }];
 
-export default function AppearanceComparison() {
+export default function Appearance() {
   const [variant, setVariant] = useState<(typeof variants)[number]>("filled");
   const [size, setSize] = useState<(typeof sizes)[number]>("md");
+  const [status, setStatus] = useState<(typeof statuses)[number]>("default");
   const [axis, setAxis] = useState("variant");
   const [value, setValue] = useState<string | null>("研发");
   const samples =
     axis === "variant"
-      ? variants.map((sample) => ({ label: sample, variant: sample, size }))
-      : sizes.map((sample) => ({ label: sample, variant, size: sample }));
+      ? variants.map((sample) => ({ label: sample, variant: sample, size, status }))
+      : axis === "size"
+      ? sizes.map((sample) => ({ label: sample, variant, size: sample, status }))
+      : statuses.map((sample) => ({ label: sample, variant, size, status: sample }));
 
   return (
     <MpSpace direction="column" size={16}>
@@ -20,7 +24,7 @@ export default function AppearanceComparison() {
         <MpFormItem layout="vertical" size="sm" label="variant">
           <MpRadioGroup
             aria-label="variant"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...variants]}
             value={variant}
@@ -30,28 +34,35 @@ export default function AppearanceComparison() {
         <MpFormItem layout="vertical" size="sm" label="size">
           <MpRadioGroup
             aria-label="size"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...sizes]}
             value={size}
             onValueChange={(next) => setSize(next as typeof size)}
           />
         </MpFormItem>
+        <MpFormItem layout="vertical" size="sm" label="status">
+          <MpRadioGroup
+            aria-label="status"
+            variant="enclosed"
+            size="sm"
+            options={[...statuses]}
+            value={status}
+            onValueChange={(next) => setStatus(next as typeof status)}
+          />
+        </MpFormItem>
       </MpForm>
-      <p>
-        选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。
-      </p>
+      <p>选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。</p>
       <MpRadioGroup
         aria-label="对比配置"
-        options={["variant", "size"]}
+        options={["variant", "size", "status"]}
         value={axis}
         onValueChange={(next) => setAxis(String(next))}
       />
       <div
         style={{
           display: "grid",
-          gridTemplateColumns:
-            "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
           gap: 20,
           minWidth: 0,
           maxWidth: "100%",
@@ -67,22 +78,13 @@ export default function AppearanceComparison() {
                   fontSize: "0.875em",
                   padding: "3px 6px",
                   borderRadius: 4,
-                  backgroundColor: "rgba(142, 150, 170, 0.14)",
-                  color: "inherit",
+                  backgroundColor: "rgba(142, 150, 170, 0.14)", color: "inherit",
                 }}
               >
                 {`${axis}=${sample.label}`}
               </code>
             </p>
-            <MpAutoComplete
-              aria-label={axis + "=" + sample.label}
-              variant={sample.variant}
-              size={sample.size}
-              options={options}
-              value={value}
-              onValueChange={setValue}
-              clearable
-            />
+            <MpAutoComplete editMode="direct" aria-label={axis + "=" + sample.label} variant={sample.variant} size={sample.size} status={sample.status} options={options} value={value} onValueChange={setValue} clearable />
           </section>
         ))}
       </div>

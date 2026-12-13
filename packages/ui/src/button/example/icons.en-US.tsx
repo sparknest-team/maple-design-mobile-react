@@ -21,7 +21,7 @@ export default function ButtonIcons() {
           <MpRadioGroup
             value={variant}
             options={[...variants]}
-            variant="button"
+            variant="enclosed"
             aria-label="Icon button variant"
             onValueChange={(next) => {
               const selected = variants.find((item) => item === next);
@@ -33,7 +33,7 @@ export default function ButtonIcons() {
           <MpRadioGroup
             value={size}
             options={[...sizes]}
-            variant="button"
+            variant="enclosed"
             aria-label="Icon button size"
             onValueChange={(next) => {
               const selected = sizes.find((item) => item === next);
@@ -59,7 +59,7 @@ export default function ButtonIcons() {
                 variant={variant}
                 size={size}
                 stacked={layout === "stacked"}
-                round={layout === "icon"}
+                shape={layout === "icon" ? "circle" : "default"}
                 aria-label={item.label}
                 icon={item.icon}
               >

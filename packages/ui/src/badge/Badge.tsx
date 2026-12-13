@@ -29,7 +29,12 @@ const BadgeControl = forwardRef<BadgeInstance, BadgeProps>(function Badge(props,
   const offset: CSSProperties = {}
   if (!inline && Number.isFinite(offsetX) && offsetX !== 0) offset[position.includes('left') ? 'marginLeft' : 'marginRight'] = offsetX
   if (Number.isFinite(offsetY) && offsetY !== 0) offset[inline ? (inlinePosition === 'start' ? 'marginBlockStart':'marginBlockEnd') : position.startsWith('bottom') ? 'marginBottom':'marginTop'] = offsetY
-  const paint: CSSProperties = variant === 'outline' ? {borderColor:color,color:textColor || color} : {backgroundColor:color,color:textColor}
+  const paint: CSSProperties =
+    variant === 'outline'
+      ? { borderColor: color, color: textColor || color }
+      : variant === 'tonal'
+        ? { backgroundColor: color ? `color-mix(in srgb, ${color} 15%, transparent)` : undefined, color: textColor || color }
+        : { backgroundColor: color, color: textColor }
   const classes = ['mp-badge', 'mp-badge--mode-'+(inline?'inline':'floating'), inline?'mp-badge--inline-position-'+inlinePosition:'mp-badge--position-'+position, 'mp-badge--size-'+size, 'mp-badge--status-'+status, 'mp-badge--variant-'+variant, dot && 'mp-badge--dot', className]
   return <span {...attrs} ref={ref} className={classes.filter(Boolean).join(' ')}><span className="mp-badge__wrapper">
     {visible && <span className={'mp-badge__content-wrapper'+(hasBadgeContent?' mp-badge__custom-dot':'')} style={offset}>{hasBadgeContent ? badgeContent : <span className={dot?'mp-badge__dot-content':'mp-badge__content'} style={paint}>{dot ? null : value}</span>}</span>}

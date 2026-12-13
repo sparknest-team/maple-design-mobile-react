@@ -15,7 +15,7 @@ export default function DateCalendarMode() {
       <MpFormItem layout="vertical" size="sm" label="Panel presentation">
         <MpRadioGroup
           aria-label="Panel presentation"
-          variant="button"
+          variant="enclosed"
           size="sm"
           options={[
             { label: "Calendar", value: "calendar" },

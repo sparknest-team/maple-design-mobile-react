@@ -12,6 +12,7 @@ import { dateRangeProps } from "../date-range/props";
 import {
   Fragment,
   forwardRef,
+  useContext,
   useId,
   useImperativeHandle,
   useRef,
@@ -20,6 +21,7 @@ import {
   type Ref,
   type ReactNode,
 } from "react";
+import { InputGroupContext } from "../input/context";
 import { InternalTrigger } from "../trigger/Trigger";
 import { InputPendingFeedback } from "../input/InputEditor";
 import {
@@ -63,14 +65,11 @@ type Decoration = Pick<
   InputProps,
   | "size"
   | "variant"
+  | "status"
   | "hint"
-  | "line"
   | "error"
   | "loadingMode"
   | "loading"
-  | "textColor"
-  | "focusColor"
-  | "blurColor"
   | "prefix"
   | "suffix"
 >;
@@ -158,15 +157,12 @@ function Field({
     separator,
     readOnly,
     size,
-    variant = "outline",
-    hint = false,
-    line,
+    variant,
+    status,
+    hint,
     error,
     loadingMode,
     loading,
-    textColor,
-    focusColor,
-    blurColor,
     prefix,
     suffix,
     ...rest
@@ -183,8 +179,12 @@ function Field({
   const { className, style, id, onFocus, onBlur, onClick, inputAttrs: _removedInputAttrs, ...attrs } =
     rootProps as typeof rootProps & { inputAttrs?: unknown };
   const { settings, controlId } = useFormField(id);
+  const group = useContext(InputGroupContext);
   useFieldEmptyValues(settings, emptyValues);
   const fieldError = error ?? settings.invalid;
+  const resolvedSize = size ?? group?.size ?? settings.size ?? "md";
+  const resolvedVariant = variant ?? group?.variant ?? "outline";
+  const fieldStatus = status ?? group?.status ?? settings.status;
   const rangeLabel = useRangeFieldLabel(controlId);
   const groupLabel = range && !renderSelected ? rangeLabel : undefined;
   const { language: locale, t } = useI18n();
@@ -196,8 +196,8 @@ function Field({
   const [local, setLocal] = useState<DateSelection>(props.defaultValue);
   const controlled = Object.hasOwn(props, "value"),
     value = controlled ? props.value : local;
-  const readonly = readOnly ?? props.readonly ?? settings.readOnly ?? false;
-  const disabled = props.disabled ?? settings.disabled ?? false;
+  const readonly = readOnly ?? props.readonly ?? group?.readOnly ?? settings.readOnly ?? false;
+  const disabled = props.disabled ?? group?.disabled ?? settings.disabled ?? false;
   const locks = [0, 1].map((i) =>
     Array.isArray(disabled) ? !!disabled[i] : !!disabled,
   );
@@ -409,7 +409,7 @@ function Field({
         {renderRead ? renderRead({ value, text: summary }) : summary}
       </div>
     );
-  const showHint = !(settings.hasOuterLabel ?? settings.labelId) && hint;
+  const showHint = !(settings.hasOuterLabel ?? settings.labelId) && Boolean(hint ?? group?.hint);
   if (mode !== "direct")
     return (
       <div className={className} style={style}>
@@ -465,8 +465,8 @@ function Field({
                   if (first) openReference(first);
                 }
               }}>
-              <FieldDecorator decorativeHint className="mp-picker-field mp-date-range" id={controlId}
-              size={size ?? settings.size ?? "md"} variant={variant} line={false} hint={showHint} placeholder={prompt}
+              <FieldDecorator decorativeHint className="mp-picker-field mp-picker-field--text-reference mp-date-range" id={controlId}
+              size={resolvedSize} variant={resolvedVariant} status={fieldStatus} hint={showHint} placeholder={prompt}
               prefix={prefix} suffix={<>
                 {clearReference && <FieldClearButton label={t("common.clear")} renderIcon={renderClearIcon} onClear={event => {
                   clearReference(event);
@@ -481,7 +481,7 @@ function Field({
                 </button>{suffix}
               </>}
               disabled={disabledByFieldset || locks.every(Boolean)} readOnly={readonly} loading={loading} loadingMode={loadingMode}
-              error={fieldError} textColor={textColor} focusColor={focusColor} blurColor={blurColor}
+              error={fieldError}
               filled={texts.some(Boolean)} focused={focused} composing={false}>
               <span className="mp-picker-field__controls">
                 {renderSelected ? renderSelected() : indexes.map((index, position) => {
@@ -623,18 +623,15 @@ function Field({
           decorativeHint
           className={"mp-picker-field " + (range ? "mp-date-range" : "mp-date")}
           id={controlId}
-          size={size ?? settings.size ?? "md"}
-          variant={variant}
+          size={resolvedSize}
+          variant={resolvedVariant}
+          status={fieldStatus}
           disabled={disabledByFieldset || (range ? locks.every(Boolean) : !!locks[0])}
           readOnly={readonly}
           hint={showHint}
-          line={line}
           error={fieldError}
           loading={loading}
           loadingMode={loadingMode}
-          textColor={textColor}
-          focusColor={focusColor}
-          blurColor={blurColor}
           filled={texts.some(Boolean)}
           focused={focused}
           composing={false}

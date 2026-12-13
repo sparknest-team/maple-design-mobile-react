@@ -1,60 +1,62 @@
 import { useState } from "react";
 
-type CalendarDay = string | number | Date | null | undefined;
-type CalendarSelection = CalendarDay | CalendarDay[];
-
 const variants = ["filled", "outline", "standard"] as const;
 const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
+const statuses = ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"] as const;
 
-export default function DateAppearanceComparison() {
+export default function Appearance() {
   const [variant, setVariant] = useState<(typeof variants)[number]>("filled");
   const [size, setSize] = useState<(typeof sizes)[number]>("md");
-  const [axis, setAxis] = useState<"variant" | "size">("variant");
-  const [value, setValue] = useState<CalendarSelection>("2026-10-23");
+  const [status, setStatus] = useState<(typeof statuses)[number]>("default");
+  const [axis, setAxis] = useState("variant");
+  const [value, setValue] = useState("2026-10-23");
   const samples =
     axis === "variant"
-      ? variants.map(sample => ({ label: sample, variant: sample, size }))
-      : sizes.map(sample => ({ label: sample, variant, size: sample }));
+      ? variants.map((sample) => ({ label: sample, variant: sample, size, status }))
+      : axis === "size"
+      ? sizes.map((sample) => ({ label: sample, variant, size: sample, status }))
+      : statuses.map((sample) => ({ label: sample, variant, size, status: sample }));
 
   return (
     <MpSpace direction="column" size={16}>
       <MpForm layout="vertical">
         <MpFormItem layout="vertical" size="sm" label="variant">
           <MpRadioGroup
-            aria-label="Field variant"
-            variant="button"
+            aria-label="variant"
+            variant="enclosed"
             size="sm"
             options={[...variants]}
             value={variant}
-            onValueChange={next => {
-              const found = variants.find(item => item === next);
-              if (found) setVariant(found);
-            }}
+            onValueChange={(next) => setVariant(next as typeof variant)}
           />
         </MpFormItem>
         <MpFormItem layout="vertical" size="sm" label="size">
           <MpRadioGroup
-            aria-label="Control size"
-            variant="button"
+            aria-label="size"
+            variant="enclosed"
             size="sm"
             options={[...sizes]}
             value={size}
-            onValueChange={next => {
-              const found = sizes.find(item => item === next);
-              if (found) setSize(found);
-            }}
+            onValueChange={(next) => setSize(next as typeof size)}
+          />
+        </MpFormItem>
+        <MpFormItem layout="vertical" size="sm" label="status">
+          <MpRadioGroup
+            aria-label="status"
+            variant="enclosed"
+            size="sm"
+            options={[...statuses]}
+            value={status}
+            onValueChange={(next) => setStatus(next as typeof status)}
           />
         </MpFormItem>
       </MpForm>
-      <p>Compare one dimension while keeping the other settings and content identical. All fields share the same date value.</p>
+      <p>Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
       <MpRadioGroup
         aria-label="Compare configuration"
-        options={[
-          { label: "variant", value: "variant" },
-          { label: "size", value: "size" },
-        ]}
+        options={["variant", "size", "status"]}
         value={axis}
-        onValueChange={next => setAxis(next === "size" ? "size" : "variant")}
+        onValueChange={(next) => setAxis(String(next))}
       />
       <div
         style={{
@@ -65,20 +67,23 @@ export default function DateAppearanceComparison() {
           maxWidth: "100%",
         }}
       >
-        {samples.map(sample => (
-          <section key={`${axis}-${sample.label}`} aria-label={`${axis}=${sample.label}`} style={{ minWidth: 0 }}>
-            <p style={{ margin: "0 0 8px" }}>
-              <code>{`${axis}=${sample.label}`}</code>
+        {samples.map((sample) => (
+          <section key={axis + sample.label} style={{ minWidth: 0, margin: 0 }}>
+            <p style={{ margin: "0 0 8px", color: "inherit" }}>
+              <code
+                style={{
+                  fontFamily:
+                    'ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+                  fontSize: "0.875em",
+                  padding: "3px 6px",
+                  borderRadius: 4,
+                  backgroundColor: "rgba(142, 150, 170, 0.14)", color: "inherit",
+                }}
+              >
+                {`${axis}=${sample.label}`}
+              </code>
             </p>
-            <MpDate
-              aria-label={`${axis}=${sample.label}`}
-              editMode="direct"
-              variant={sample.variant}
-              size={sample.size}
-              valueFormat="YYYY-MM-DD"
-              value={value}
-              onValueChange={setValue}
-            />
+            <MpDate aria-label={axis + "=" + sample.label} variant={sample.variant} size={sample.size} status={sample.status} valueFormat="YYYY-MM-DD" value={value} onValueChange={(next) => setValue(typeof next === "string" ? next : "")} />
           </section>
         ))}
       </div>

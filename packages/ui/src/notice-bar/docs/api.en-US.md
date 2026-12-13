@@ -1,6 +1,6 @@
 ## NoticeBar API
 
-Import `NoticeBar` along with `NoticeBarProps`, `NoticeBarType`, `NoticeBarMode` and `NoticeBarInstance` from `@maple-design/ui-react/notice-bar`. Load `@maple-design/ui-react/notice-bar/style` for on-demand styles.
+Import `NoticeBar` along with `NoticeBarProps`, `NoticeBarStatus`, `NoticeBarVariant` and `NoticeBarInstance` from `@maple-design/ui-react/notice-bar`. Load `@maple-design/ui-react/notice-bar/style` for on-demand styles.
 
 ### Props
 
@@ -9,10 +9,11 @@ Reduced-motion system preferences (`prefers-reduced-motion`) disable marquee ani
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `text` | `string` | - | Plain-text notice message; `children` takes precedence when both are provided. |
-| `type` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'warning'` | Semantic color preset. |
+| `status` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'warning'` | Semantic status color. |
+| `variant` | `'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'` | `'tonal'` | Surface appearance variant. |
 | `color` | `string` | - | Overrides text and icon color. |
 | `background` | `string` | - | Overrides bar background color. |
-| `mode` | `'closeable' \| undefined` | `undefined` | Pass `'closeable'` to display the built-in close button; custom `action` content takes precedence. |
+| `closable` | `boolean` | `false` | Displays the built-in close button; custom `action` content takes precedence. |
 | `scrollable` | `boolean` | `false` | Enables horizontal marquee scrolling. |
 | `paused` | `boolean` | `false` | Pauses marquee scrolling at its current position. |
 | `speed` | `number \| string` | `50` | Marquee scroll speed in pixels per second. |

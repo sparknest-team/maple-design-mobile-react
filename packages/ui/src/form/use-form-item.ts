@@ -1,6 +1,6 @@
 "use client";
 import { useContext, useMemo } from "react";
-import type { ComponentSize } from "../utils/constants";
+import type { ComponentSize, SemanticStatus } from "../utils/constants";
 import { FormFieldContext } from "./context";
 
 export interface UseFormItemOptions {
@@ -8,6 +8,7 @@ export interface UseFormItemOptions {
   readOnly?: boolean;
   readonly?: boolean;
   size?: ComponentSize;
+  status?: SemanticStatus;
   error?: boolean;
   formDisabled?: boolean;
   formReadonly?: boolean;
@@ -33,6 +34,7 @@ export function useFormItem(options: UseFormItemOptions = {}) {
     disabled: Boolean(item.disabled),
     readonly: Boolean(item.readOnly),
     size: item.size,
+    status: item.status,
     hasOuterLabel: Boolean(item.hasOuterLabel ?? item.labelId),
     feedback: item.feedbackStatus,
     eventHandlers,
@@ -44,6 +46,7 @@ export function useFormItem(options: UseFormItemOptions = {}) {
     mergedDisabled: options.disabled ?? formItem?.disabled ?? options.formDisabled ?? settings?.disabled ?? false,
     mergedReadonly: options.readOnly ?? options.readonly ?? formItem?.readonly ?? options.formReadonly ?? settings?.readOnly ?? false,
     mergedSize: options.size ?? formItem?.size ?? options.formSize ?? settings?.size ?? "md",
+    mergedStatus: options.status ?? formItem?.status,
     mergedError: options.error ?? formItem?.error ?? false,
     errorMessage: formItem?.errorMessage ?? "",
     hasOuterLabel: formItem?.hasOuterLabel ?? false,

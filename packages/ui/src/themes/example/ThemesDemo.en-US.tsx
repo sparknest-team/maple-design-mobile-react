@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Themes } from "@maple-design/ui-react/themes";
 
-type Family = "default" | "maple" | "alps" | "firefly";
+type Family = "default" | "firefly";
 export default function BrandPreview() {
   const [family, setFamily] = useState<Family>("default");
   const [dark, setDark] = useState(false);
@@ -10,8 +10,6 @@ export default function BrandPreview() {
       style={{padding: 12, background: "var(--mp-sys-color-surface-page)", color: "var(--mp-sys-color-content-primary)"}}>
     <select aria-label="Color theme" value={family} onChange={event => setFamily(event.target.value as Family)}>
       <option value="default">Default</option>
-      <option value="maple">Maple</option>
-      <option value="alps">Alps</option>
       <option value="firefly">Firefly</option>
     </select>
     <label><input type="checkbox" checked={dark} onChange={event => setDark(event.target.checked)} />Dark preset</label>

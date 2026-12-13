@@ -46,8 +46,8 @@
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | 输入框尺寸。 |
 | `variant` | `"filled" \| "outline" \| "standard"` | `"standard"` | 输入框视觉变体。 |
 | `error` | `boolean` | - | 是否展示错误状态外观。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `hint` | `boolean` | `false` | 是否开启浮动占位提示样式。 |
-| `line` | `boolean` | `true` | 是否显示底部指示线。 |
 | `loading` | `boolean` | `false` | 是否处于加载状态。 |
 | `loadingMode` | `"default" \| "line"` | `"default"` | 加载指示器展示位置（行内图标或底部进度线）。 |
 | `maxLength` | `number \| { length: number; errorOnly?: boolean }` | - | 最大字符数限制。 |

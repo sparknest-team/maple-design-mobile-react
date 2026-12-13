@@ -2,7 +2,7 @@ import { useState } from "react";
 
 type Layout = "vertical" | "horizontal" | "inline";
 type EditMode = "direct" | "popup";
-type ContentAlign = "start" | "end" | "left" | "center" | "right";
+type ContentAlign = "start" | "center" | "end";
 
 const layoutOptions = (["vertical", "horizontal", "inline"] as const).map((value) => ({ label: value, value }));
 const itemLayoutOptions = [{ label: "继承表单", value: "inherit" }, ...layoutOptions];
@@ -10,7 +10,7 @@ const modeOptions = [
   { label: "直接编辑", value: "direct" },
   { label: "弹窗编辑", value: "popup" },
 ];
-const contentAlignOptions = (["start", "end", "left", "center", "right"] as const).map((value) => ({
+const contentAlignOptions = (["start", "center", "end"] as const).map((value) => ({
   label: value,
   value,
 }));
@@ -47,7 +47,7 @@ export default function FormLayoutComparison() {
             value={layout}
             aria-label="表单布局"
             options={layoutOptions}
-            variant="button"
+            variant="enclosed"
             size="sm"
             onValueChange={(v) => {
               if (v === "vertical" || v === "horizontal" || v === "inline") setLayout(v);
@@ -70,7 +70,7 @@ export default function FormLayoutComparison() {
             value={mode}
             aria-label="编辑模式 editMode"
             options={modeOptions}
-            variant="button"
+            variant="enclosed"
             size="sm"
             onValueChange={(v) => {
               if (v === "direct" || v === "popup") setMode(v);
@@ -82,10 +82,10 @@ export default function FormLayoutComparison() {
             value={contentAlign}
             aria-label="内容对齐 contentAlign"
             options={contentAlignOptions}
-            variant="button"
+            variant="enclosed"
             size="sm"
             onValueChange={(v) => {
-              if (v === "start" || v === "end" || v === "left" || v === "center" || v === "right") setContentAlign(v);
+              if (v === "start" || v === "center" || v === "end") setContentAlign(v);
             }}
           />
         </MpFormItem>
@@ -96,7 +96,7 @@ export default function FormLayoutComparison() {
         </MpFormItem>
       </MpForm>
       <p style={{ margin: 0, overflowWrap: "anywhere" }}>
-        组合切换表单布局与 direct / popup 编辑方式，并独立开关 readPretty；通过 contentAlign 切换内容左、中、右对齐；备注还可单独设置布局。
+        组合切换表单布局与 direct / popup 编辑方式，并独立开关 readPretty；通过 contentAlign 切换内容起点、居中、终点对齐；备注还可单独设置布局。
         <br />
         {description[layout]}
         <br />
@@ -108,7 +108,7 @@ export default function FormLayoutComparison() {
         contentAlign={contentAlign}
         editMode={mode}
         readPretty={readPretty}
-        labelAlign="left"
+        labelAlign="start"
         labelColFlex="6rem"
       >
         <MpFormItem field="name" label="姓名" required>

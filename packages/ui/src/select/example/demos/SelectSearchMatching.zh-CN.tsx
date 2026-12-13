@@ -20,7 +20,7 @@ export default function SelectSearchMatching() {
           onValueChange={(next) => setMode(String(next))}
           aria-label="匹配字段"
           options={modes}
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </MpFormItem>

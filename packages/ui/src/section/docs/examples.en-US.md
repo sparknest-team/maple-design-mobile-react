@@ -28,6 +28,12 @@ Inside `Form`, `Section` defaults to `heading-line`. Pass `showMarker` to displa
 
 <demo src="../example/demos/SectionInlineForm.en-US.tsx"></demo>
 
+## Appearance and states
+
+### Appearance configuration comparison
+
+<demo src="../example/demos/Appearance.en-US.tsx"></demo>
+
 ## Additional examples
 
 ### Switch between outline and tonal variants

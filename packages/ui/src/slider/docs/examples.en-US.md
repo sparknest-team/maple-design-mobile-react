@@ -4,6 +4,12 @@
 
 <demo src="../example/demos/SliderDemo.en-US.tsx"></demo>
 
+## Appearance and states
+
+### Appearance configuration comparison
+
+<demo src="../example/demos/Appearance.en-US.tsx"></demo>
+
 ## Layout and arrangement
 
 ### Vertical

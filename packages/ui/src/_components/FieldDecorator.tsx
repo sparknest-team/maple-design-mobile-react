@@ -17,15 +17,12 @@ type Props = Required<
   Pick<
     InputProps,
     | "placeholder"
-    | "line"
     | "prefix"
     | "suffix"
+    | "status"
     | "error"
     | "loading"
     | "loadingMode"
-    | "textColor"
-    | "focusColor"
-    | "blurColor"
   > & {
     className?: string;
     id?: string;
@@ -101,11 +98,6 @@ export function FieldDecorator(props: Props) {
   const hasHint = props.hint && !!props.placeholder;
   const floating =
     hasHint && (props.focused || props.composing || props.filled);
-  const custom = {
-    "--mp-field-custom-text": props.textColor,
-    "--mp-field-custom-focus": props.focusColor,
-    "--mp-field-custom-blur": props.blurColor,
-  } as CSSProperties;
   const border = (state: boolean) => {
     const className = n(state ? "border-state" : "border");
     return props.variant === "outline" && hasHint ? (
@@ -134,6 +126,7 @@ export function FieldDecorator(props: Props) {
         props.className,
         n(`--size-${props.size}`),
         n(`--variant-${props.variant}`),
+        props.status && n(`--status-${props.status}`),
         props.disabled && n("--disabled"),
         props.readOnly && n("--readonly"),
         props.error && n("--error"),
@@ -144,7 +137,7 @@ export function FieldDecorator(props: Props) {
       ]
         .filter(Boolean)
         .join(" ")}
-      style={{ ...geometry, ...custom, ...props.rootAttrs?.style }}
+      style={{ ...geometry, ...props.rootAttrs?.style }}
     >
       {props.prefix != null && (
         <span className={n("prefix")}>{props.prefix}</span>
@@ -182,7 +175,8 @@ export function FieldDecorator(props: Props) {
           <span />
         </span>
       )}
-      {props.line !== false && [border(false), border(true)]}
+      {border(false)}
+      {border(true)}
     </Tag>
   );
 }

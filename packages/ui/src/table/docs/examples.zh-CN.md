@@ -28,6 +28,14 @@
 
 <demo src="../example/demos/FrozenOrders.zh-CN.tsx"></demo>
 
+### 表头吸顶
+
+<demo src="../example/demos/StickyOrderHeader.zh-CN.tsx"></demo>
+
+### 分页吸底
+
+<demo src="../example/demos/StickyOrderPager.zh-CN.tsx"></demo>
+
 ### 千行虚拟滚动
 
 <demo src="../example/demos/VirtualBinDirectory.zh-CN.tsx"></demo>

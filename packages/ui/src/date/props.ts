@@ -1,6 +1,6 @@
 import { openTriggerTargetProp } from "../_components/picker-field/open-trigger";
 import { datePickerFieldsProp, timePickerFieldsProp } from "../_components/picker-field/fields";
-import { fieldDecoratorProps as fieldAppearance } from "../field-decorator/props";
+import { fieldDecoratorProps as fieldAppearance, fieldVariantProp } from "../field-decorator/props";
 import { fieldEditModeProp } from "../_components/field-edit-mode";
 import { popupContainerProp } from "../_utils/popup-container-prop";
 import type { DateProps } from "./DateField";
@@ -39,7 +39,7 @@ export const dateProps = {
   disabled: inherited, readOnly: inherited, error: inherited, clearable: { type: Boolean, default: true },
   editMode: fieldEditModeProp, beforeCommit: Function, readPretty: inherited, emptyText: String, emptyValues: Array,
   renderRead: Function, placeholder: String, separator: { type: String, default: ", " },
-  size: fieldAppearance.size, variant: fieldAppearance.variant, hint: Boolean, line: fieldAppearance.line,
-  textColor: String, focusColor: String, blurColor: String, loading: Boolean, loadingMode: fieldAppearance.loadingMode,
+  size: fieldAppearance.size, variant: { ...fieldVariantProp, default: undefined }, status: fieldAppearance.status, hint: Boolean,
+  loading: Boolean, loadingMode: fieldAppearance.loadingMode,
   disableConfirm: Boolean, onClear: Function,
 } as const satisfies Partial<Record<keyof DateProps, unknown>>;

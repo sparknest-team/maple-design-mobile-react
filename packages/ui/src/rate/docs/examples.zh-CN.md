@@ -6,6 +6,10 @@
 
 ## 外观与状态
 
+### 外观配置对比
+
+<demo src="../example/demos/Appearance.zh-CN.tsx"></demo>
+
 ### 禁用与只读
 
 <demo src="../example/demos/RateAppearanceStates.zh-CN.tsx"></demo>

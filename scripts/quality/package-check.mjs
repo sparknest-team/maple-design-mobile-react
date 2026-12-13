@@ -373,7 +373,7 @@ try {
     'root.IndexBar.Anchor.setPropsDefaults({index:0});',
     'root.Drag.setPropsDefaults({axis:"x",popupContainer:false});',
     'root.Fab.setPropsDefaults({placement:"left",defaultOpen:true});',
-    'root.NoticeBar.setPropsDefaults({mode:"closeable",text:"Saved"});',
+    'root.NoticeBar.setPropsDefaults({closable:true,text:"Saved"});',
     'root.Carousel.Item.setPropsDefaults({});',
     'root.NavMenu.setPropsDefaults({defaultActiveItem:0});',
     'root.NavMenu.Item.setPropsDefaults({label:"Archive"});',
@@ -545,13 +545,14 @@ try {
     'export const sliderPropsForConsumer: root.SliderProps = { ...sliderEvents, ...sliderContent };',
     'root.Form.setPropsDefaults({ layout: formProps.layout.default, labelColProps: formProps.labelColProps.default() });',
     'root.Form.Item.setPropsDefaults({ htmlFor: "delivery-note", labelComponent: formItemProps.labelComponent.default, validateTrigger: formItemProps.validateTrigger.default });',
-    `import { switchProps, type SwitchProps, type SwitchSize, type SwitchVariant, type SwitchInstance } from "${pkg.name}/switch";`,
+    `import { switchProps, type SwitchProps, type SwitchShape, type SwitchSize, type SwitchVariant, type SwitchInstance } from "${pkg.name}/switch";`,
     'export const popupHosts: root.PopupContainer[] = [false, "#app", document.body];',
     'export function triggerHost(host: root.PopupContainer): NonNullable<root.TriggerProps["popupContainer"]> { return host; }',
-    'root.Switch.setPropsDefaults({ variant: switchProps.variant.default, checkedValue: switchProps.checkedValue.default });',
+    'root.Switch.setPropsDefaults({ shape: switchProps.shape.default, variant: switchProps.variant.default, checkedValue: switchProps.checkedValue.default });',
+    'export const switchShapes: readonly SwitchShape[] = ["default","rounded","pill"] satisfies root.SwitchShape[];',
     'export const switchSizes: readonly SwitchSize[] = ["sm","md","lg"] satisfies root.SwitchSize[];',
-    'export const switchVariants: readonly SwitchVariant[] = ["circle","round","line","tonal"] satisfies root.SwitchVariant[];',
-    'export const switchAppearance = { size: switchSizes[0], variant: switchVariants[0] } satisfies SwitchProps & root.SwitchProps;',
+    'export const switchVariants: readonly SwitchVariant[] = ["default","outline","tonal","line"] satisfies root.SwitchVariant[];',
+    'export const switchAppearance = { shape: switchShapes[0], size: switchSizes[0], variant: switchVariants[0] } satisfies SwitchProps & root.SwitchProps;',
     'export function focusSwitch(node: SwitchInstance | root.SwitchInstance | null) { node?.focus(); }',
     `import { formDetailsProps } from "${pkg.name}/form-details";`,
     'root.FormDetails.setPropsDefaults({ errorMessage: formDetailsProps.errorMessage.default });',
@@ -1449,8 +1450,8 @@ try {
       const feed = renderToString(React.createElement(infinite.default, {status:"finished", finished:"Complete"}, "Updates"));
       if (!feed.includes('role="status"') || !feed.includes("Complete") || !feed.includes("Updates")) throw new Error("InfiniteScroll SSR failed");
       const palettes = await load(${JSON.stringify(pkg.name + "/themes")});
-      if (palettes.default !== palettes.Themes || palettes.Themes.maple.dark['--mp-color-scheme'] !== 'dark') throw new Error("Themes export mismatch");
-      for (const [path, family, mode] of [["dark", "default", "dark"], ["maple-dark", "maple", "dark"], ["maple-light", "maple", "light"], ["alps-light", "alps", "light"], ["firefly-light", "firefly", "light"]]) {
+      if (palettes.default !== palettes.Themes || palettes.Themes.default.dark['--mp-color-scheme'] !== 'dark') throw new Error("Themes export mismatch");
+      for (const [path, family, mode] of [["dark", "default", "dark"], ["firefly-light", "firefly", "light"]]) {
         const palette = await load(${JSON.stringify(pkg.name + "/themes/")} + path);
         if (palette.default !== palettes.Themes[family][mode]) throw new Error("Theme subpath mismatch: " + path);
       }
@@ -1566,7 +1567,7 @@ try {
       if (![0, 1, 2].every(ui.checkboxGroupProps.max.validator) ||
           [-1, 1.5, Infinity, "2"].some(ui.checkboxGroupProps.max.validator) ||
           ![true, false, "always"].every(ui.sliderProps.showTooltip.validator) || ui.sliderProps.showTooltip.validator("hover") ||
-          !["button", "radio"].every(ui.radioProps.variant.validator) || ui.radioGroupProps.variant.validator("plain") ||
+          !["default", "capsule", "enclosed"].every(ui.radioProps.variant.validator) || ui.radioGroupProps.variant.validator("plain") ||
           !ui.radioGroupProps.size.validator("xs") || ui.radioGroupProps.size.validator("compact"))
         throw new Error("Choice group or slider prop metadata mismatch");
       const sectionMarkup = renderToString(React.createElement(section.default, {id: "ship", title: "Shipping", headingLevel: 2}));
@@ -1692,13 +1693,13 @@ try {
       if (root.switchProps !== switchEntry.switchProps || !root.switchProps.variant.validator("tonal") ||
           root.switchProps.size.validator("xs") || root.switchProps.checkedValue.default !== true)
         throw new Error("Switch metadata differs across package entries");
-      root.Switch.setPropsDefaults({ variant: "round", readOnly: true });
+      root.Switch.setPropsDefaults({ shape: "rounded", variant: "outline", readOnly: true });
       try {
         const markup = renderToString(React.createElement(switchEntry.default, { defaultValue: true }));
-        if (!markup.includes("switch--variant-round") || !markup.includes('aria-readonly="true"') || !markup.includes('aria-checked="true"'))
+        if (!markup.includes("switch--shape-rounded") || !markup.includes("switch--variant-outline") || !markup.includes('aria-readonly="true"') || !markup.includes('aria-checked="true"'))
           throw new Error("Switch configured defaults failed");
       } finally {
-        root.Switch.setPropsDefaults({ variant: undefined, readOnly: undefined });
+        root.Switch.setPropsDefaults({ shape: undefined, variant: undefined, readOnly: undefined });
       }
       const formEntry = await load(${JSON.stringify(pkg.name + "/form")});
       const explicitLabel = renderToString(React.createElement(root.Form.Item, {label:"Delivery",htmlFor:"consumer-input"},
@@ -1852,7 +1853,7 @@ try {
       if (ui.NoticeBar !== notice.default || ui.noticeBarProps !== notice.noticeBarProps)
         throw new Error("NoticeBar exports differ across entries");
       const noticeHtml = renderToString(React.createElement(provider, {locale:"en-US",messages:{"en-US":languages.enUS}},
-        React.createElement(notice.default, {mode:"closeable", scrollable:true, text:"Delivery notice"})));
+        React.createElement(notice.default, {closable:true, scrollable:true, text:"Delivery notice"})));
       if (!noticeHtml.includes('aria-label="Close"') || !noticeHtml.includes('aria-live="off"') || !noticeHtml.includes("Delivery notice"))
         throw new Error("NoticeBar scoped locale and scroll status SSR failed");
       const Alert = (await load(${JSON.stringify(pkg.name + "/alert")})).default;
@@ -1943,10 +1944,10 @@ try {
         !selectMarkup.includes('aria-haspopup="dialog"') || !selectMarkup.includes("Harbor")) throw new Error("Select SSR or export mismatch");
       const searchModule = api === rootESM ? await import("${pkg.name}/search") : require("${pkg.name}/search");
       if (api.searchProps !== searchModule.searchProps) throw Error("Search property export mismatch");
-      searchModule.Search.setPropsDefaults({ shape:"square" });
+      searchModule.Search.setPropsDefaults({ shape:"rounded" });
       const searchMarkup = renderToString(React.createElement(searchModule.default, {label:"Find stop", name:"keyword", defaultValue:"Harbor"}));
       searchModule.Search.setPropsDefaults({ shape:undefined });
-      if (!searchMarkup.includes("mp-search--square") || api.Search !== searchModule.default || !searchMarkup.includes('name="keyword"') || !searchMarkup.includes('value="Harbor"')) throw new Error("Search SSR or export mismatch");
+      if (!searchMarkup.includes("mp-search--shape-rounded") || api.Search !== searchModule.default || !searchMarkup.includes('name="keyword"') || !searchMarkup.includes('value="Harbor"')) throw new Error("Search SSR or export mismatch");
       const dialogModule = api === rootESM ? await import("${pkg.name}/dialog") : require("${pkg.name}/dialog");
       const ssrDialog = dialogModule.default.alert("Server notice");
       ssrDialog.close();
@@ -2051,7 +2052,7 @@ try {
         api.swipeCellProps.rightWidth.default !== "auto") throw new Error("SwipeCell server rendering or exports failed");
       for (const name of ["dateProps", "dateRangeProps", "timeProps", "timeRangeProps"]) {
         const field = api[name];
-        if (field.line.default !== true || field.loadingMode.default !== "default" || !field.loadingMode.validator("line") ||
+        if (field.loadingMode.default !== "default" || !field.loadingMode.validator("line") ||
             field.loadingMode.validator("unknown") || field.size.default !== "md") throw new Error("Field appearance metadata mismatch for " + name);
       }
       const field = renderToString(React.createElement(api.FieldDecorator, {tag:"span",id:"order-code",placeholder:"Order",hint:true,value:0,clearable:true,loading:true,loadingMode:"line"}));

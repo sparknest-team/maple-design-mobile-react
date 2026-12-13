@@ -167,7 +167,7 @@ function ApplicationPreview() {
               <MpFormItem label="字段编辑方式">
                 <MpRadioGroup
                   aria-label="字段编辑方式"
-                  variant="button"
+                  variant="enclosed"
                   size="sm"
                   value={mode}
                   options={[{ label: "直接编辑", value: "direct" }, { label: "浮层确认", value: "popup" }]}
@@ -177,7 +177,7 @@ function ApplicationPreview() {
               <MpFormItem label="表单状态">
                 <MpRadioGroup
                   aria-label="表单状态"
-                  variant="button"
+                  variant="enclosed"
                   size="sm"
                   value={state}
                   options={[
@@ -192,7 +192,7 @@ function ApplicationPreview() {
               <MpFormItem label="关闭策略">
                 <MpRadioGroup
                   aria-label="关闭策略"
-                  variant="button"
+                  variant="enclosed"
                   size="sm"
                   value={guard}
                   options={[{ label: "允许关闭", value: "allow" }, { label: "保留草稿", value: "keep" }]}

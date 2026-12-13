@@ -7,7 +7,7 @@ import { cloneEditorValue } from "../_components/clone-editor-value";
 import { TextEditorContext } from "../_components/text-editor-events";
 import { FieldEditor, type EditorOptions, type FieldEditorHandle } from "../_components/FieldEditor";
 import { FormFieldContext, mergeDescription, useFieldEmptyValues } from "../form/context";
-import { useInputGroup } from "../input/context";
+import { InputGroupContext, useInputGroup } from "../input/context";
 import { TagField, type TagFieldProps } from "./TagField";
 import { indexCandidates, selectedTags, tagItems, type TagData, type TagValue, type InputTagFieldNames, type InputTagItem,
   type InputTagOption, type InputTagValue } from "./SelectedTags";
@@ -40,6 +40,7 @@ function matchingLabels(items: readonly InputTagItem[], options: readonly InputT
 const InputTagComponent = forwardRef<InputTagInstance, InputTagProps>(function InputTag({value,defaultValue,multiple=true,onValueChange,onChange,editMode,readPretty,renderRead,emptyText,
   open,defaultOpen,onOpenChange,popupContainer,beforeCommit,onSelect,...props}, ref) {
   const form = useContext(FormFieldContext);
+  const inputGroup = useContext(InputGroupContext);
   useFieldEmptyValues(form, props.emptyValues);
   const group = useInputGroup(props);
   const mode = editMode ?? form.editMode ?? "direct";
@@ -100,7 +101,7 @@ const InputTagComponent = forwardRef<InputTagInstance, InputTagProps>(function I
     publish={(next,event)=>commit(next,event.nativeEvent)} publishShortcut={commit}
     renderField={(draft,update,pending,_confirm,_error,_select,_actions,_readDraft,canInteract)=><FormFieldContext.Provider value={{descriptionId:form.descriptionId}}>
       <TextEditorContext.Provider value={{ input, canEdit: () => canInteract(true) }}>
-        <TagField {...common}
+        <TagField {...common} status={props.status ?? inputGroup?.status} error={props.error}
           ref={input} value={draft} localModel inlineCandidates canInteract={canInteract} disabled={pending || group.disabled} onChange={update}/>
       </TextEditorContext.Provider>
     </FormFieldContext.Provider>}/>;

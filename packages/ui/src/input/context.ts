@@ -14,7 +14,7 @@ export const InputGroupContext = createContext<InputGroupProps | null>(null);
 export function useInputGroup(
   props: Pick<
     InputProps,
-    "size" | "variant" | "disabled" | "readOnly" | "hint"
+    "size" | "variant" | "status" | "disabled" | "readOnly" | "hint"
   >,
 ) {
   const field = useContext(FormFieldContext);
@@ -22,6 +22,7 @@ export function useInputGroup(
   return {
     size: props.size ?? group?.size ?? field.size ?? "md",
     variant: props.variant ?? group?.variant ?? "outline",
+    status: props.status ?? group?.status ?? field.status,
     disabled: props.disabled ?? group?.disabled ?? field.disabled ?? false,
     readOnly: props.readOnly ?? group?.readOnly ?? field.readOnly ?? false,
     hint: props.hint ?? group?.hint,

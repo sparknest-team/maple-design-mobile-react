@@ -4,10 +4,10 @@ import { InputGroupContext, useInputGroup } from "./context";
 import type { InputGroupProps } from "./props";
 export const InputGroup = forwardRef<HTMLDivElement, InputGroupProps>(
   function InputGroup(
-    { children, className, size, variant, disabled, readOnly, hint, ...attrs },
+    { children, className, size, variant, status, disabled, readOnly, hint, ...attrs },
     ref,
   ) {
-    const merged = useInputGroup({ size, variant, disabled, readOnly, hint });
+    const merged = useInputGroup({ size, variant, status, disabled, readOnly, hint });
     return (
       <InputGroupContext.Provider value={merged}>
         <div

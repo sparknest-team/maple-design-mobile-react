@@ -6,6 +6,10 @@
 
 ## 外观与状态
 
+### 外观配置对比
+
+<demo src="../example/demos/Appearance.zh-CN.tsx"></demo>
+
 ### 禁用
 
 <demo src="../example/demos/Disabled.zh-CN.tsx"></demo>
@@ -28,7 +32,7 @@
 
 <demo src="../example/demos/GroupState.zh-CN.tsx"></demo>
 
-### 按钮尺寸
+### 分段尺寸
 
 <demo src="../example/demos/ButtonSizes.zh-CN.tsx"></demo>
 
@@ -88,7 +92,7 @@
 
 <demo src="../example/demos/FieldStates.zh-CN.tsx"></demo>
 
-### 方向与按钮类型
+### 方向与分段变体
 
 <demo src="../example/demos/GroupLayout.zh-CN.tsx"></demo>
 

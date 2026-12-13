@@ -1,9 +1,14 @@
 import { componentSizeProp } from "../_utils/component-size-prop";
+import { semanticStatuses, type SemanticStatus } from "../utils/constants";
 
 export const fieldVariants = ["filled", "outline", "standard"] as const;
 export const fieldVariantProp = {
   type: String,
   validator: (value: unknown) => fieldVariants.includes(value as typeof fieldVariants[number]),
+} as const;
+export const fieldStatusProp = {
+  type: String,
+  validator: (value: unknown) => semanticStatuses.includes(value as SemanticStatus),
 } as const;
 
 export const fieldLoadingProps = {
@@ -18,18 +23,15 @@ export const fieldDecoratorProps = {
   title: String,
   size: { ...componentSizeProp, default: "md" },
   variant: { ...fieldVariantProp, default: "outline" },
+  status: fieldStatusProp,
   placeholder: String,
   hint: { type: Boolean, default: false as boolean },
   hintCenter: { type: Boolean, default: true },
-  line: { type: Boolean, default: true },
   focused: Boolean,
   error: Boolean,
   disabled: Boolean,
   readOnly: Boolean,
   clearable: Boolean,
   composing: Boolean,
-  textColor: String,
-  focusColor: String,
-  blurColor: String,
   cursor: String,
 } as const;

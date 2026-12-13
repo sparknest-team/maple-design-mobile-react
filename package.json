@@ -12,7 +12,7 @@
     "node": ">=26.13.1"
   },
   "scripts": {
-    "build:addons": "pnpm --filter @maple-design/preset-tailwindcss-react --filter @maple-design/preset-unocss-react build && pnpm --filter @maple-design/ui-playground-react build && pnpm --filter maple-vscode-extension-react build",
+    "build:addons": "pnpm --filter @maple-design/preset-tailwindcss-react --filter @maple-design/preset-unocss-react build && pnpm --filter maple-vscode-extension-react build",
     "dev": "pnpm --filter @maple-design/ui-react dev",
     "build:lib": "pnpm --filter @maple-design/icons-react build && pnpm --filter @maple-design/ui-react build:lib && pnpm --filter @maple-design/resolver-react build",
     "build:doc": "pnpm --filter @maple-design/ui-react build:doc",

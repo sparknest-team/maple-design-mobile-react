@@ -11,7 +11,9 @@
 | `modelValue` | `RadioValue \| null` | `undefined` | 独立单选框的受控模型值；与 `value` 相等时呈选中状态。 |
 | `defaultValue` | `RadioValue \| null` | `null` | 独立单选框的非受控初始模型值。 |
 | `value` | `RadioValue` | `true` | 当前单选框代表的选项值（支持 `string \| number \| boolean`）。 |
-| `variant` | `'radio' \| 'button'` | `'radio'` | 外观变体：普通单选图标或按钮样式。 |
+| `variant` | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` | 外观变体：普通单选图标、胶囊分段（capsule）、围合分段（enclosed）或紧贴线框按钮（outline）。 |
+| `size` | `ComponentSize` | `undefined` | 分段控件尺寸（`xs`–`xl`）；未设置时继承分组或表单 |
+| `status` | `SemanticStatus` | `undefined` | 选中态语义色彩状态；未设置时继承分组 |
 | `disabled` | `boolean` | `undefined` | 是否禁用控件交互。 |
 | `readOnly` | `boolean` | `undefined` | 是否只读；只读控件仍可获得焦点但保持原有选中状态。 |
 | `error` | `boolean` | `undefined` | 是否展示校验错误态外观。 |
@@ -75,8 +77,10 @@
 | `options` | `ChoiceOptions` | - | 支持基础值数组、选项对象数组，或接收 `('', { signal })` 的异步选项加载函数。 |
 | `fieldNames` | `ChoiceFieldNames` | - | 将 `value`、`label`、`disabled`、`readonly` 映射为业务选项字段名。 |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | 组内单选项排列方向。 |
+| `block` | `boolean` | `false` | 是否撑满父容器宽度；分段外观水平排列时各选项等宽分布。 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | - | 组内按钮或单选项尺寸。 |
-| `variant` | `'radio' \| 'button'` | `'radio'` | 组内统一外观变体。 |
+| `status` | `SemanticStatus` | `undefined` | 组内选中项继承的语义色彩状态 |
+| `variant` | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` | 组内统一外观变体。 |
 | `name` | `string` | - | 组内所有未显式覆盖 `name` 的原生单选输入共享的名称。 |
 | `disabled` | `boolean` | `undefined` | 是否禁用整组单选框。 |
 | `readOnly` | `boolean` | `undefined` | 是否将整组设为只读。 |

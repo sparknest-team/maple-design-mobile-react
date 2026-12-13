@@ -45,13 +45,10 @@
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 直输字段及延迟编辑触发入口尺寸。 |
 | `variant` | `'outline' \| 'filled' \| 'standard'` | `'outline'` | 直输字段外观变体。 |
 | `hint` | `boolean` | `false` | 直输字段是否启用浮动提示。 |
-| `line` | `boolean` | `true` | `standard` 变体是否显示底线。 |
 | `error` | `boolean` | `undefined` | 是否展示错误状态。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `loading` | `boolean` | `false` | 显示加载反馈（编辑触发入口仍可打开）。 |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | 加载指示器形态。 |
-| `textColor` | `string` | - | 自定义字段文字颜色。 |
-| `focusColor` | `string` | - | 自定义字段聚焦高亮色。 |
-| `blurColor` | `string` | - | 自定义字段未聚焦颜色。 |
 
 ### TimeRange 渲染属性
 

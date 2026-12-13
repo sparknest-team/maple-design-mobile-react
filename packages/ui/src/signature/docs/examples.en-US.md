@@ -12,6 +12,12 @@
 
 <demo src="../example/demos/SignatureLifecycle.en-US.tsx"></demo>
 
+## Appearance and states
+
+### Appearance configuration comparison
+
+<demo src="../example/demos/Appearance.en-US.tsx"></demo>
+
 ## Image export
 
 ### Preview and clear

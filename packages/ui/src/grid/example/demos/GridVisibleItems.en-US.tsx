@@ -15,7 +15,7 @@ export default function GridVisibleItems() {
     <MpSpace direction="column" size={12} aria-label="Calculate visible grid items">
       <MpRadioGroup
         value={cols}
-        variant="button"
+        variant="enclosed"
         size="sm"
         aria-label="Columns"
         options={[{ label: "3 cols", value: 3 }, { label: "5 cols", value: 5 }]}

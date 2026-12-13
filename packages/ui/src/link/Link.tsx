@@ -1,4 +1,6 @@
 "use client";
+import { IconLink } from "@maple-design/icons-react/icon-link";
+import { IconLoading } from "@maple-design/icons-react/icon-loading";
 import { isDevelopment } from "../_utils/development";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { forwardRef, type AnchorHTMLAttributes, type ReactNode } from "react";
@@ -56,11 +58,7 @@ const LinkControl = forwardRef<LinkInstance, LinkProps>(function Link({
       else onClick?.(event);
     }}>
     {showIcon && <span className="mp-link__icon" aria-hidden="true">
-      {loading ? <svg className="mp-link__spinner" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor">
-        <path d="M8 1.5a6.5 6.5 0 1 1-6.5 6.5" strokeWidth="2" strokeLinecap="round"/>
-      </svg> : icon === true ? <svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-        <path d="m6 10 4-4m-4.8.2L3.5 7.9a3.25 3.25 0 0 0 4.6 4.6l1.7-1.7m1-1L12.5 8A3.25 3.25 0 0 0 8 3.5L6.2 5.2"/>
-      </svg> : icon}
+      {loading ? <IconLoading className="mp-link__spinner" /> : icon === true ? <IconLink /> : icon}
     </span>}
     {children}
   </a>;

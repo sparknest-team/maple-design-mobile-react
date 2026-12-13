@@ -1,17 +1,21 @@
 import { useState } from "react";
 
-const variants = ["circle", "round", "line", "tonal"] as const;
+const variants = ["default", "outline", "tonal", "line"] as const;
 const sizes = ["sm", "md", "lg"] as const;
+const statuses = ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"] as const;
 
 export default function Appearance() {
-  const [variant, setVariant] = useState<(typeof variants)[number]>("circle");
+  const [variant, setVariant] = useState<(typeof variants)[number]>("default");
   const [size, setSize] = useState<(typeof sizes)[number]>("md");
+  const [status, setStatus] = useState<(typeof statuses)[number]>("primary");
   const [axis, setAxis] = useState("variant");
-  const [value, setValue] = useState(false);
+  const [value, setValue] = useState(true);
   const samples =
     axis === "variant"
-      ? variants.map((sample) => ({ label: sample, variant: sample, size }))
-      : sizes.map((sample) => ({ label: sample, variant, size: sample }));
+      ? variants.map((sample) => ({ label: sample, variant: sample, size, status }))
+      : axis === "size"
+      ? sizes.map((sample) => ({ label: sample, variant, size: sample, status }))
+      : statuses.map((sample) => ({ label: sample, variant, size, status: sample }));
 
   return (
     <MpSpace direction="column" size={16}>
@@ -19,7 +23,7 @@ export default function Appearance() {
         <MpFormItem layout="vertical" size="sm" label="variant">
           <MpRadioGroup
             aria-label="variant"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...variants]}
             value={variant}
@@ -29,18 +33,28 @@ export default function Appearance() {
         <MpFormItem layout="vertical" size="sm" label="size">
           <MpRadioGroup
             aria-label="size"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...sizes]}
             value={size}
             onValueChange={(next) => setSize(next as typeof size)}
           />
         </MpFormItem>
+        <MpFormItem layout="vertical" size="sm" label="status">
+          <MpRadioGroup
+            aria-label="status"
+            variant="enclosed"
+            size="sm"
+            options={[...statuses]}
+            value={status}
+            onValueChange={(next) => setStatus(next as typeof status)}
+          />
+        </MpFormItem>
       </MpForm>
       <p>选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。</p>
       <MpRadioGroup
         aria-label="对比配置"
-        options={["variant", "size"]}
+        options={["variant", "size", "status"]}
         value={axis}
         onValueChange={(next) => setAxis(String(next))}
       />
@@ -69,8 +83,7 @@ export default function Appearance() {
                 {`${axis}=${sample.label}`}
               </code>
             </p>
-            <MpSwitch aria-label={axis + "=" + sample.label} variant={sample.variant} size={sample.size}
-              value={value} onValueChange={next => setValue(next === true)} />
+            <MpSwitch aria-label={axis + "=" + sample.label} variant={sample.variant} size={sample.size} status={sample.status} value={value} onValueChange={(next) => setValue(next === true)} />
           </section>
         ))}
       </div>

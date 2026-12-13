@@ -1,6 +1,8 @@
 "use client";
+import { IconSearch } from "@maple-design/icons-react/icon-search";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
-import { searchProps } from "./props";
+import { searchProps, searchShapes, type SearchShape } from "./props";
+export { searchShapes, type SearchShape };
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { createElement, forwardRef, useContext, useImperativeHandle, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode, type Ref } from "react";
 import { DirectSelect } from "../select/DirectSelect";
@@ -18,7 +20,6 @@ import { useRegisteredIcon } from "../icon/Icon";
 import { useSearchControl, type SearchControlOptions } from "./useSearchControl";
 import { useSearchInput } from "./useSearchInput";
 
-export type SearchShape = "square" | "round";
 export type SearchEditMode = "direct" | "popup";
 export type SearchActionType = "cancel" | "search";
 export interface SearchInstance { focus(): void; blur(): void }
@@ -47,13 +48,13 @@ export interface SearchProps extends Omit<InputProps, "onSearch" | "onCancel" | 
 
 const SearchControl = forwardRef<SearchInstance, SearchProps>(({value, defaultValue, field, defaultField, fields, model, recentSearches = [], maxSearchHistoryCount,
   onValueChange, onFieldChange, onModelChange, onSearch, onCancel, onCommit, onInput, onChange, onClear, onFocus, onBlur,
-  editMode = "direct", readPretty, disabled, readOnly, loading, loadingMode, selectStyle, label, renderLabel, renderRead, shape = "round",
+  editMode = "direct", readPretty, disabled, readOnly, loading, loadingMode, selectStyle, label, renderLabel, renderRead, shape = "default",
   background, inputBackground, actionText, actionType = "cancel", showAction, searchButton, searchIcon = "search",
   buttonProps, buttonText, action, buttonIcon, buttonContent, id, name, form, ariaLabel,
   placeholder, prefix, suffix, variant = "outline", className, style, ...inputProps}, ref) => {
   const settings = useContext(FormFieldContext);
   const reading = readPretty ?? settings.readPretty;
-  const merged = useInputGroup({ disabled, readOnly, size: inputProps.size, variant });
+  const merged = useInputGroup({ disabled, readOnly, size: inputProps.size, variant, status: inputProps.status });
   const blocked = !!(merged.disabled || merged.readOnly || loading || reading);
   const control = useSearchControl({value, defaultValue, field, defaultField, fields, model, recentSearches, maxSearchHistoryCount,
     disabled:blocked, onValueChange, onFieldChange, onModelChange, onSearch, onCancel, onCommit: publishCommit});
@@ -77,9 +78,7 @@ const SearchControl = forwardRef<SearchInstance, SearchProps>(({value, defaultVa
   const popupActive = active && editMode === "popup";
   const { t } = useI18n();
   const registered = useRegisteredIcon(searchIcon);
-  const icon = registered ? createElement(registered) : searchIcon === "search" ? <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M9.5 3a6.5 6.5 0 0 1 5.1 10.53l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 1 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/>
-  </svg> : null;
+  const icon = registered ? createElement(registered) : searchIcon === "search" ? <IconSearch /> : null;
   const controls = useSearchInput(popupActive, {id,name,form,"aria-label":inputProps["aria-label"],tabIndex:inputProps.tabIndex,"aria-busy":inputProps["aria-busy"],"aria-hidden":inputProps["aria-hidden"]}, ariaLabel, renderLabel && !fields?.length ? undefined : label, loading);
   const [previous, setPrevious] = useState({editMode, blocked, count:recentSearches.length});
   if (previous.editMode !== editMode || previous.blocked !== blocked || previous.count !== recentSearches.length || (reading && closing)) {
@@ -165,9 +164,9 @@ const SearchControl = forwardRef<SearchInstance, SearchProps>(({value, defaultVa
       onProcessedInput: (_, next, event) => { onInput?.(next, event); openHistory(); },
     }}><Input {...inputProps} ref={inside ? popup : reference} id={attrs.id} name={attrs.name}
       form={attrs.form} tabIndex={attrs.tabIndex} aria-label={attrs["aria-label"]} aria-hidden={attrs["aria-hidden"]}
-      aria-busy={attrs["aria-busy"]} className="mp-search__input" editMode="direct" readPretty={false} value={control.value} hint={false} line={false}
+      aria-busy={attrs["aria-busy"]} className="mp-search__input" editMode="direct" readPretty={false} value={control.value} hint={false}
       disabled={merged.disabled} readOnly={merged.readOnly || (!inside && popupActive)}
-      variant={variant} loading={inside && loading && loadingMode === "line"} loadingMode={loadingMode}
+      variant={variant} status={inside ? merged.status : undefined} loading={inside && loading && loadingMode === "line"} loadingMode={loadingMode}
       enterKeyHint={inputProps.enterKeyHint ?? "search"} placeholder={control.fieldPlaceholder ?? placeholder}
       prefix={prefix ?? (!inside && <button ref={searchButtonRef} type="button" className="mp-search__icon-button" aria-label={buttonText || searchText}
         disabled={blocked} onClick={event => submit(event.nativeEvent)}>{loading && loadingMode !== "line" ? <Loading size="sm"/> : <span className="mp-search__search-icon" aria-hidden="true">{icon}</span>}</button>)}
@@ -183,7 +182,7 @@ const SearchControl = forwardRef<SearchInstance, SearchProps>(({value, defaultVa
       onPressEnter={event => { inputProps.onPressEnter?.(event); if (!event.defaultPrevented) submit(event.nativeEvent); }} /></InputInteractionContext.Provider>;
   };
   function fieldPrefix(inside: boolean) {
-    if (fields?.length) return <FormFieldContext.Provider value={{...settings, register:undefined, notify:undefined}}>
+    if (fields?.length) return <FormFieldContext.Provider value={{...settings, register:undefined, notify:undefined, status:undefined, invalid:undefined}}>
       <DirectSelect className="mp-search__select" style={selectStyle} disabled={blocked} value={control.field}
         options={fields.map(item => ({value:item.value,label:item.label}))}
         aria-label={fields.find(item => item.value === control.field)?.label}
@@ -203,14 +202,14 @@ const SearchControl = forwardRef<SearchInstance, SearchProps>(({value, defaultVa
     renderRead={renderRead ? value => renderRead({ value, text: value ?? "" }) : undefined} />;
   const searchAction = searchButton || actionType === "search";
   const actionLabel = (searchButton ? buttonText : actionText) ?? (searchAction ? searchText : cancelText);
-  return <div className={["mp-search mp--box", "mp-search--"+shape, merged.disabled && "mp-search--disabled", className].filter(Boolean).join(" ")}
+  return <div className={["mp-search mp--box", shape !== "default" && "mp-search--shape-"+shape, merged.disabled && "mp-search--disabled", className].filter(Boolean).join(" ")}
     style={{background,...style}} aria-busy={loading || undefined}>
     {editMode === "direct" && !!recentSearches.length && <Menu reference={anchor ?? undefined} open={active}
       disabled={blocked} onOpenChange={open => open ? openHistory() : closeHistory()} placement="bottom-start" autoFitPopupWidth
       popupClass="mp-search__history-menu" options={recentSearches.map(item => ({label:item,value:item}))}
       onSelect={(item,_option,event) => select(String(item),event.nativeEvent)}/>}
     <FieldDecorator ref={setAnchor} className="mp-search__field" style={{background:inputBackground}}
-      size={merged.size} variant={variant} disabled={merged.disabled}
+      size={merged.size} variant={variant} status={merged.status} disabled={merged.disabled}
       readOnly={merged.readOnly} error={inputProps.error ?? settings.invalid}
       loading={loading && loadingMode === "line"} loadingMode={loadingMode}>
       {fieldPrefix(false)}{editor(false)}

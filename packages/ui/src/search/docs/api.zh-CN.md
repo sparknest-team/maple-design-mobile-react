@@ -18,7 +18,7 @@
 | `recentSearches` | `readonly string[]` | `[]` | 最近搜索历史词条列表。 |
 | `maxSearchHistoryCount` | `number` | `5` | 历史记录展示与结果整理的最大条数上限。 |
 | `editMode` | `'direct' \| 'popup'` | `'direct'` | 搜索历史与输入交互模式（原地展开或弹层模式）。 |
-| `shape` | `'round' \| 'square'` | `'round'` | 搜索框外形轮廓。 |
+| `shape` | `'default' \| 'rounded' \| 'pill'` | `'default'` | 搜索框外框圆角形态。 |
 | `background` | `string` | - | 搜索栏外层容器背景色。 |
 | `inputBackground` | `string` | - | 内部输入区域背景色。 |
 | `label` | `string` | - | 搜索框前置文本标签，未设置 `ariaLabel` 时也可作为输入框无障碍名称回退。 |
@@ -34,6 +34,7 @@
 | `emptyValue` | `string \| null \| (() => string \| null)` | `undefined` | 清空时提交的值或工厂函数。 |
 | `emptyValues` | `readonly unknown[]` | - | 字段自定义判空值列表。 |
 | `disabled` | `boolean` | `undefined` | 是否禁用搜索栏及操作按钮。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `readOnly` | `boolean` | `undefined` | 是否将搜索输入设为只读。 |
 | `loading` | `boolean` | `false` | 是否显示加载态并标记 `aria-busy`。 |
 | `readPretty` | `boolean` | `undefined` | 是否启用纯阅读态展示。 |

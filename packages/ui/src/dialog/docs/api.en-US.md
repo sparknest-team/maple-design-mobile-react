@@ -28,7 +28,7 @@ When focus wraps from a modal boundary into a named native `radio` group, it lan
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `type` | `"info" \| "success" \| "warning" \| "error"` | - | Semantic status icon preset. |
+| `status` | `"info" \| "success" \| "warning" \| "danger"` | - | Semantic status and title icon preset. |
 | `simple` | `boolean` | `false` | Enables compact presentation. |
 | `width` | `number \| string` | - | Dialog panel width. |
 | `top` | `number \| string` | - | Vertical top offset when `alignCenter` is `false`. |

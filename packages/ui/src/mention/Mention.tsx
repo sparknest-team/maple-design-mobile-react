@@ -114,7 +114,7 @@ const MentionComponent = forwardRef<MentionInstance, MentionProps>(function Ment
     <FieldEditor id={controlId} editorRef={editor} options={{...shared,editMode:mode,open,onOpenChange}} value={value} text={text}
       blocked={disabled || readOnly}
       publish={next=>publish(next,draftLabels.current)}
-      renderField={(draft,update,pending,_confirm,_error,_select,_actions,_readDraft,canInteract)=><FormFieldContext.Provider value={fieldSettings}>
+      renderField={(draft,update,pending,_confirm,_error,_select,_actions,_readDraft,canInteract)=><FormFieldContext.Provider value={{...fieldSettings,status:undefined,feedbackStatus:undefined,invalid:false}}>
         <MentionControl {...shared} className={undefined} style={undefined} inlineCandidates value={draft}
           disabled={disabled || pending} canInteract={canInteract} onChange={(next,labels)=>{draftLabels.current=labels;update(next);}}/>
       </FormFieldContext.Provider>}/>

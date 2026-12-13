@@ -18,7 +18,7 @@ export default function TagDemo() {
         <MpTag
           key={tag}
           closable
-          round
+          shape="pill"
           status="info"
           onClose={() =>
             setTags((previous) => previous.filter((item) => item !== tag))

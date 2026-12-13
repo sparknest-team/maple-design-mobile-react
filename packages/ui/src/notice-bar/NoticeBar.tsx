@@ -1,4 +1,5 @@
 "use client";
+import { IconClose } from "@maple-design/icons-react/icon-close";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import {
   forwardRef,
@@ -12,17 +13,21 @@ import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { Icon } from "../icon";
 import { useI18n } from "../locale-provider/LocaleProvider";
 import { toNumber } from "@maple-design/shared-react";
+import { surfaceVariants, type SurfaceVariant } from "../utils/surface-variants";
 
-export type NoticeBarMode = "closeable" | undefined;
-export type NoticeBarType = "info" | "success" | "warning" | "danger";
+export const noticeBarStatuses = ["info", "success", "warning", "danger"] as const;
+export type NoticeBarStatus = (typeof noticeBarStatuses)[number];
+export const noticeBarVariants = surfaceVariants;
+export type NoticeBarVariant = SurfaceVariant;
 export type NoticeBarInstance = HTMLDivElement;
 export interface NoticeBarProps extends HTMLAttributes<HTMLDivElement> {
   text?: string;
   color?: string;
   background?: string;
   icon?: ReactNode;
-  type?: NoticeBarType;
-  mode?: NoticeBarMode;
+  status?: NoticeBarStatus;
+  variant?: NoticeBarVariant;
+  closable?: boolean;
   scrollable?: boolean;
   paused?: boolean;
   speed?: number | string;
@@ -37,8 +42,9 @@ export const noticeBarProps = {
   color: String,
   background: String,
   icon: { type: String, default: "info-circle" },
-  type: { type: String, default: "warning" },
-  mode: String,
+  status: { type: String, default: "warning", validator: (value: unknown) => noticeBarStatuses.includes(value as NoticeBarStatus) },
+  variant: { type: String, default: "tonal", validator: (value: unknown) => noticeBarVariants.includes(value as NoticeBarVariant) },
+  closable: { type: Boolean, default: false },
   scrollable: { type: Boolean, default: false },
   paused: { type: Boolean, default: false },
   speed: { type: [Number, String], default: 50 },
@@ -52,8 +58,9 @@ const NoticeBarControl = forwardRef<NoticeBarInstance, NoticeBarProps>(
       color,
       background,
       icon = "info-circle",
-      type = "warning",
-      mode,
+      status = "warning",
+      variant = "tonal",
+      closable = false,
       scrollable = false,
       paused = false,
       speed = 50,
@@ -115,7 +122,8 @@ const NoticeBarControl = forwardRef<NoticeBarInstance, NoticeBarProps>(
         {...attrs}
         className={[
           "mp-notice-bar",
-          "mp-notice-bar--" + type,
+          "mp-notice-bar--" + status,
+          "mp-notice-bar--variant-" + variant,
           "mp--box",
           className,
         ]
@@ -162,7 +170,7 @@ const NoticeBarControl = forwardRef<NoticeBarInstance, NoticeBarProps>(
             {children ?? text}
           </div>
         </div>
-        {(action != null || mode === "closeable") && (
+        {(action != null || closable) && (
           <div className="mp-notice-bar__right">
             {action ?? (
               <button
@@ -177,14 +185,7 @@ const NoticeBarControl = forwardRef<NoticeBarInstance, NoticeBarProps>(
                 }}
               >
                 <Icon aria-hidden="true">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
-                    <path d="m6 6 12 12M18 6 6 18" />
-                  </svg>
+                  <IconClose />
                 </Icon>
               </button>
             )}

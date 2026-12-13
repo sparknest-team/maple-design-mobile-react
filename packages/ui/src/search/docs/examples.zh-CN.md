@@ -6,6 +6,10 @@
 
 ## 外观与状态
 
+### 外观配置对比
+
+<demo src="../example/demos/Appearance.zh-CN.tsx"></demo>
+
 ### 搜索框形状
 
 <demo src="../example/demos/SearchShapes.zh-CN.tsx"></demo>

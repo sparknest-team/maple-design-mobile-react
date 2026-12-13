@@ -25,6 +25,12 @@ import { useChoiceOptions, type ChoiceOptions } from "./use-choice-options";
 import { useRippleRef } from "../ripple";
 import { positiveLength, positiveLengthProp } from "../utils/size-length";
 import {
+  componentSizes,
+  semanticStatuses,
+  type ComponentSize,
+  type SemanticStatus,
+} from "../utils/constants";
+import {
   ChoicePresentation,
   splitPresentation,
   useChoiceModel,
@@ -34,6 +40,8 @@ import { bulkChoices, choiceLimit, toggleChoice } from "./choice-state";
 import { type ChoiceFieldNames, type CheckboxOption } from "./choice-options";
 
 export type CheckboxValue = string | number | boolean;
+export const checkboxVariants = ["default", "capsule", "enclosed", "outline"] as const;
+export type CheckboxVariant = (typeof checkboxVariants)[number];
 type Model = boolean | CheckboxValue[] | null;
 export interface CheckboxMethods {
   toggle(checked?: boolean): void;
@@ -68,12 +76,16 @@ export interface CheckboxProps
       | "defaultValue"
       | "children"
       | "onChange"
+      | "size"
     >,
     CheckboxSlots,
     ChoicePresentationProps<Model> {
   checked?: Model;
   defaultChecked?: Model;
   value?: CheckboxValue;
+  variant?: CheckboxVariant;
+  size?: ComponentSize;
+  status?: SemanticStatus;
   indeterminate?: boolean;
   error?: boolean;
   uninjectGroupContext?: boolean;
@@ -101,7 +113,11 @@ export interface CheckboxGroupProps
   value?: CheckboxValue[] | null;
   defaultValue?: CheckboxValue[];
   max?: number;
+  variant?: CheckboxVariant;
+  size?: ComponentSize;
+  status?: SemanticStatus;
   orientation?: "horizontal" | "vertical";
+  block?: boolean;
   disabled?: boolean;
   readOnly?: boolean;
   error?: boolean;
@@ -130,6 +146,13 @@ export const checkboxProps = {
   checked: { type: [Boolean, Array], default: undefined },
   defaultChecked: { type: [Boolean, Array], default: false },
   value: { type: [String, Number, Boolean], default: true },
+  variant: {
+    type: String,
+    default: "default",
+    validator: (value: unknown) => value === "default" || value === "capsule" || value === "enclosed" || value === "outline",
+  },
+  size: { type: String, validator: (value: ComponentSize) => componentSizes.includes(value) },
+  status: { type: String, validator: (value: SemanticStatus) => semanticStatuses.includes(value) },
   indeterminate: Boolean,
   disabled: { type: Boolean, default: undefined },
   readOnly: { type: Boolean, default: undefined },
@@ -149,7 +172,15 @@ export const checkboxGroupProps = {
   max: { type: Number, validator: (value: number) => Number.isInteger(value) && value >= 0 },
   options: [Array, Function],
   fieldNames: Object,
+  variant: {
+    type: String,
+    default: "default",
+    validator: (value: unknown) => value === "default" || value === "capsule" || value === "enclosed" || value === "outline",
+  },
+  size: { type: String, validator: (value: ComponentSize) => componentSizes.includes(value) },
+  status: { type: String, validator: (value: SemanticStatus) => semanticStatuses.includes(value) },
   orientation: orientationProp,
+  block: { type: Boolean, default: false },
   disabled: { type: Boolean, default: undefined },
   readOnly: { type: Boolean, default: undefined },
   error: { type: Boolean, default: undefined },
@@ -164,6 +195,9 @@ interface Entry {
 }
 interface Group {
   value: CheckboxValue[];
+  variant?: CheckboxVariant;
+  size?: ComponentSize;
+  status?: SemanticStatus;
   name?: string;
   disabled?: boolean;
   readOnly?: boolean;
@@ -203,6 +237,9 @@ const Control = forwardRef<
     restoreChecked,
     readResetRevision,
     value = true,
+    variant = "default",
+    size,
+    status,
     indeterminate = false,
     disabled,
     readOnly,
@@ -257,6 +294,12 @@ const Control = forwardRef<
     Boolean(group && !checked && group.value.length >= choiceLimit(group.max));
   const readonly = Boolean(group ? group.readOnly || readOnly : readOnly ?? form.readOnly),
     invalid = Boolean(group ? group.error || error : error ?? form.invalid);
+  const resolvedVariant = group?.variant ?? variant;
+  const resolvedSize = group?.size ?? size ?? form.size ?? "md";
+  const resolvedStatus = status ?? group?.status ?? form.status;
+  const isSegment = resolvedVariant === "capsule" || resolvedVariant === "enclosed";
+  const isOutline = resolvedVariant === "outline";
+  const isButton = isSegment || isOutline;
   const rippleRef = useRippleRef({ disabled: !ripple || inactive || readonly });
   const snapshot = useRef({ value, disabled: locked, readonly });
   useLayoutEffect(() => {
@@ -326,10 +369,100 @@ const Control = forwardRef<
       ) : null}
     </span>
   );
+  const labelContent = typeof children === "function" ? children({ checked }) : children;
+  const inputNode = (
+    <input
+      autoComplete="off"
+      {...attrs}
+      ref={input}
+      id={fieldId}
+      className={base + "__input"}
+      type="checkbox"
+      name={name ?? group?.name}
+      value={String(value)}
+      checked={checked}
+      disabled={inactive}
+      aria-label={ariaLabel ?? attrs["aria-label"]}
+      aria-readonly={readonly || attrs["aria-readonly"]}
+      aria-describedby={group ? description : describe(description)}
+      aria-invalid={invalid || attrs["aria-invalid"]}
+      onClick={(event) => {
+        const node = event.currentTarget;
+        const native = event.nativeEvent;
+        onClick?.(event);
+        afterNativeFieldEvent(native, () => {
+          // Canceled native activation rolls back both DOM properties at the end of dispatch.
+          if (!native.defaultPrevented || input.current !== node) return;
+          node.checked = committedState.current.checked;
+          node.indeterminate = committedState.current.indeterminate;
+        });
+      }}
+      onChange={(event) => {
+        // Native activation clears indeterminate. Restore it before callbacks can commit new props.
+        event.currentTarget.indeterminate = committedState.current.indeterminate;
+        if (!event.nativeEvent.defaultPrevented) {
+          toggle(event.currentTarget.checked, event.nativeEvent);
+        }
+      }}
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        if (
+          event.defaultPrevented ||
+          event.nativeEvent.isComposing ||
+          event.keyCode === 229 ||
+          inactive ||
+          readonly ||
+          event.altKey ||
+          event.ctrlKey ||
+          event.metaKey
+        ) {
+          held.current = false;
+          return;
+        }
+        if (event.key === " " || event.key === "Enter")
+          event.preventDefault();
+        if (event.key === " ") held.current = true;
+        if (event.key === "Enter" && !event.repeat)
+          event.currentTarget.click();
+      }}
+      onKeyUp={(event) => {
+        onKeyUp?.(event);
+        if (event.nativeEvent.isComposing || event.keyCode === 229) {
+          held.current = false;
+          return;
+        }
+        if (event.key !== " ") return;
+        const activate =
+          held.current &&
+          !event.defaultPrevented &&
+          !inactive &&
+          !readonly &&
+          !event.altKey &&
+          !event.ctrlKey &&
+          !event.metaKey;
+        held.current = false;
+        event.preventDefault();
+        if (activate) event.currentTarget.click();
+      }}
+      onFocus={(event) => {
+        onFocus?.(event);
+        form.notify?.("focus");
+      }}
+      onBlur={(event) => {
+        held.current = false;
+        onBlur?.(event);
+        form.notify?.("blur");
+      }}
+    />
+  );
   return (
     <label
       className={[
         base,
+        isSegment && base + "--segment",
+        isButton && base + "--variant-" + resolvedVariant,
+        isButton && !group && base + "--size-" + resolvedSize,
+        resolvedStatus && base + "--status-" + resolvedStatus,
         checked && base + "--checked",
         indeterminate && base + "--indeterminate",
         inactive && base + "--disabled",
@@ -342,107 +475,38 @@ const Control = forwardRef<
       style={colors}
       aria-disabled={inactive || undefined}
     >
-      <span className={base + "__control"} ref={rippleRef}>
-        <input
-          autoComplete="off"
-          {...attrs}
-          ref={input}
-          id={fieldId}
-          className={base + "__input"}
-          type="checkbox"
-          name={name ?? group?.name}
-          value={String(value)}
-          checked={checked}
-          disabled={inactive}
-          aria-label={ariaLabel ?? attrs["aria-label"]}
-          aria-readonly={readonly || attrs["aria-readonly"]}
-          aria-describedby={group ? description : describe(description)}
-          aria-invalid={invalid || attrs["aria-invalid"]}
-          onClick={(event) => {
-            const node = event.currentTarget;
-            const native = event.nativeEvent;
-            onClick?.(event);
-            afterNativeFieldEvent(native, () => {
-              // Canceled native activation rolls back both DOM properties at the end of dispatch.
-              if (!native.defaultPrevented || input.current !== node) return;
-              node.checked = committedState.current.checked;
-              node.indeterminate = committedState.current.indeterminate;
-            });
-          }}
-          onChange={(event) => {
-            // Native activation clears indeterminate. Restore it before callbacks can commit new props.
-            event.currentTarget.indeterminate = committedState.current.indeterminate;
-            if (!event.nativeEvent.defaultPrevented) {
-              toggle(event.currentTarget.checked, event.nativeEvent);
-            }
-          }}
-          onKeyDown={(event) => {
-            onKeyDown?.(event);
-            if (
-              event.defaultPrevented ||
-              event.nativeEvent.isComposing ||
-              event.keyCode === 229 ||
-              inactive ||
-              readonly ||
-              event.altKey ||
-              event.ctrlKey ||
-              event.metaKey
-            ) {
-              held.current = false;
-              return;
-            }
-            if (event.key === " " || event.key === "Enter")
-              event.preventDefault();
-            if (event.key === " ") held.current = true;
-            if (event.key === "Enter" && !event.repeat)
-              event.currentTarget.click();
-          }}
-          onKeyUp={(event) => {
-            onKeyUp?.(event);
-            if (event.nativeEvent.isComposing || event.keyCode === 229) {
-              held.current = false;
-              return;
-            }
-            if (event.key !== " ") return;
-            const activate =
-              held.current &&
-              !event.defaultPrevented &&
-              !inactive &&
-              !readonly &&
-              !event.altKey &&
-              !event.ctrlKey &&
-              !event.metaKey;
-            held.current = false;
-            event.preventDefault();
-            if (activate) event.currentTarget.click();
-          }}
-          onFocus={(event) => {
-            onFocus?.(event);
-            form.notify?.("focus");
-          }}
-          onBlur={(event) => {
-            held.current = false;
-            onBlur?.(event);
-            form.notify?.("blur");
-          }}
-        />
-        <span
-          className={base + "__visual"}
-          aria-hidden={custom ? undefined : true}
-        >
-          {custom
-            ? custom({ checked, disabled: inactive, indeterminate })
-            : ((indeterminate
-                ? indeterminateIcon
-                : checked
-                  ? checkedIcon
-                  : uncheckedIcon) ?? fallback)}
-        </span>
-      </span>
-      {children != null && (
-        <span className={base + "__label"}>
-          {typeof children === "function" ? children({ checked }) : children}
-        </span>
+      {isButton ? (
+        <>
+          {inputNode}
+          <span className={base + "__button-label"}>{labelContent}</span>
+          {isOutline && (
+            <>
+              <span className={base + "__border"} aria-hidden="true" />
+              <span className={base + "__border-state"} aria-hidden="true" />
+            </>
+          )}
+        </>
+      ) : (
+        <>
+          <span className={base + "__control"} ref={rippleRef}>
+            {inputNode}
+            <span
+              className={base + "__visual"}
+              aria-hidden={custom ? undefined : true}
+            >
+              {custom
+                ? custom({ checked, disabled: inactive, indeterminate })
+                : ((indeterminate
+                    ? indeterminateIcon
+                    : checked
+                      ? checkedIcon
+                      : uncheckedIcon) ?? fallback)}
+            </span>
+          </span>
+          {children != null && (
+            <span className={base + "__label"}>{labelContent}</span>
+          )}
+        </>
       )}
     </label>
   );
@@ -476,7 +540,11 @@ const GroupControl = forwardRef<
     restoreValue,
     readResetRevision,
     max,
+    variant = "default",
+    size,
+    status,
     orientation = "horizontal",
+    block,
     disabled,
     readOnly,
     error,
@@ -500,7 +568,10 @@ const GroupControl = forwardRef<
   const { describe } = useFormErrorDescription();
   const locked = disabled ?? form.disabled,
     readonly = readOnly ?? form.readOnly,
-    invalid = error ?? form.invalid;
+    invalid = error ?? form.invalid,
+    resolvedSize = size ?? form.size ?? "md",
+    isSegment = variant === "capsule" || variant === "enclosed",
+    isButton = isSegment || variant === "outline";
   const current = value ?? [];
   const entries = useRef(new Set<() => Entry>());
   const handledResets = useRef(new WeakSet<Event>());
@@ -558,6 +629,9 @@ const GroupControl = forwardRef<
     <Context.Provider
       value={{
         value: current,
+        variant,
+        size: resolvedSize,
+        status: status ?? form.status,
         name,
         disabled: locked,
         readOnly: readonly,
@@ -587,6 +661,10 @@ const GroupControl = forwardRef<
           base +
             "-group--" +
             (orientation === "vertical" ? "vertical" : "horizontal"),
+          isButton && base + "-group--size-" + resolvedSize,
+          isSegment && base + "-group--segment",
+          isButton && base + "-group--variant-" + variant,
+          block && base + "-group--block",
           className,
         ]
           .filter(Boolean)

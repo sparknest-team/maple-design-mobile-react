@@ -70,3 +70,14 @@ it('distinguishes omitted slots from explicitly empty children and badge content
   expect(root().querySelector('.mp-badge__description-wrapper')).toBeNull();
   expect(view.getByText('7')).toBeTruthy();
 });
+
+it('supports tonal variant with semantic status and custom color', () => {
+  expect(badgeProps.variant.validator('tonal')).toBe(true)
+  const view = render(<Badge variant="tonal" status="primary" content="New" />)
+  const root = view.container.firstElementChild!
+  expect(root.classList.contains('mp-badge--variant-tonal')).toBe(true)
+  expect(root.classList.contains('mp-badge--status-primary')).toBe(true)
+  view.rerender(<Badge variant="tonal" color="#7816ff" content="Custom" />)
+  const content = view.container.querySelector<HTMLElement>('.mp-badge__content')!
+  expect(content.style.color).toBe('rgb(120, 22, 255)')
+})
