@@ -12,8 +12,10 @@ Calling `event.preventDefault()` inside `onClick` cancels the state change for p
 | `defaultValue` | `SwitchValue` | `undefined` | Initial state value in uncontrolled mode (defaults to `uncheckedValue`). |
 | `checkedValue` | `SwitchValue` | `true` | Value representing the checked state. |
 | `uncheckedValue` | `SwitchValue` | `false` | Value representing the unchecked state. |
-| `variant` | `'circle' \| 'round' \| 'line' \| 'tonal'` | `'circle'` | Track and handle visual variant. |
+| `shape` | `'default' \| 'rounded' \| 'pill'` | `'default'` | Track and handle corner shape. |
+| `variant` | `'default' \| 'outline' \| 'tonal' \| 'line'` | `'default'` | Track and handle visual variant. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Switch size scale. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color when checked; preserves default look when omitted. |
 | `ripple` | `boolean` | `true` | Enables press ripple feedback. |
 | `handleElevation` | `boolean \| number` | `true` | Handle shadow elevation (`true` maps to level `2`; numbers clamp to `0–24`). |
 | `checkedColor` | `string` | - | Track color when checked. |

@@ -25,7 +25,6 @@
   "ignore": [
     "@maple-design/cli-react",
     "@maple-design/shared-react",
-    "@maple-design/ui-playground-react",
     "@maple-design/use-react",
     "maple-vscode-extension-react"
   ]

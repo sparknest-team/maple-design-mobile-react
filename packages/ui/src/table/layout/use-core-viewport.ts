@@ -170,8 +170,12 @@ export function useCoreViewport(auto: boolean, direction?: string, stickyHeader:
     const root = body?.closest(".mp-table");
     if (stickyHeader === false || !head || !body || !root || !win) return;
     let outer = root.parentElement;
-    while (outer && outer !== grid.ownerDocument.body && outer !== grid.ownerDocument.documentElement &&
-      !/^(auto|scroll|overlay|hidden)$/.test(win.getComputedStyle(outer).overflowY)) {
+    while (outer && outer !== grid.ownerDocument.body && outer !== grid.ownerDocument.documentElement) {
+      const overflowY = win.getComputedStyle(outer).overflowY;
+      const scrollable =
+        /^(auto|scroll|overlay)$/.test(overflowY) &&
+        (outer.clientHeight === 0 || outer.scrollHeight > outer.clientHeight || outer.scrollTop > 0);
+      if (scrollable) break;
       outer = outer.parentElement;
     }
     const scrollport = outer === grid.ownerDocument.body || outer === grid.ownerDocument.documentElement ? null : outer;

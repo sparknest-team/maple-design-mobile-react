@@ -22,7 +22,7 @@ function UploaderExample() {
         <MpFormItem label="List layout">
           <MpRadioGroup
             aria-label="List layout"
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={type}
             options={[

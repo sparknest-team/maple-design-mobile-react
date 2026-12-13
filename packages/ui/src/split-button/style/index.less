@@ -1,13 +1,50 @@
+@mp-split-button-bordered: ~':is(.mp-button--variant-outline, .mp-button--variant-standard)';
+@mp-split-button-neutral: ~':is(.mp-button--status-default, .mp-button--status-secondary, .mp-button--status-tertiary)';
+@mp-split-button-semantic: ~':is(.mp-button--status-primary, .mp-button--status-info, .mp-button--status-success, .mp-button--status-warning, .mp-button--status-danger)';
+@mp-split-button-filled: ~':is(.mp-button--variant-default, .mp-button--variant-tonal)';
+
 .mp-split-button > .mp-trigger > .mp-button {
+  border-radius: var(--mp-internal-button-group-radius);
   border-start-start-radius: 0;
   border-end-start-radius: 0;
+  flex-shrink: 0;
+
+  &:active {
+    box-shadow: none;
+  }
+  &.mp-button--disabled {
+    z-index: 0;
+  }
+  &@{mp-split-button-semantic}:not(.mp-button--disabled) {
+    z-index: 1;
+  }
+  &:is(.mp-button--hovering, :hover):not(.mp-button--disabled):not(.mp-button--loading) {
+    z-index: 2;
+  }
+  &:is(:active, .mp-button--focus, :focus-visible):not(.mp-button--disabled):not(.mp-button--loading) {
+    z-index: 3;
+  }
 }
 
-.mp-split-button > :is(.mp-button--variant-outline, .mp-button--variant-standard)
-  + .mp-trigger > :is(.mp-button--variant-outline, .mp-button--variant-standard) {
-  border-inline-start: none;
+.mp-split-button > @{mp-split-button-bordered} + .mp-trigger > @{mp-split-button-bordered} {
+  margin-inline-start: calc(-1 * var(--mp-internal-button-border-width));
 }
 
-.mp-split-button > .mp-button--variant-text + .mp-trigger > .mp-button--variant-text {
-  border-inline-start: thin solid currentColor;
+.mp-split-button > @{mp-split-button-bordered}:not(.mp-button--disabled)
+  + .mp-trigger > @{mp-split-button-bordered}:is(@{mp-split-button-neutral}, .mp-button--disabled)
+  > .mp-button__border {
+  border-inline-start-color: transparent;
+}
+
+.mp-split-button > @{mp-split-button-bordered}.mp-button--disabled:has(+ .mp-trigger > @{mp-split-button-bordered}:not(.mp-button--disabled))
+  > .mp-button__border {
+  border-inline-end-color: transparent;
+}
+
+.mp-split-button > @{mp-split-button-filled} + .mp-trigger > @{mp-split-button-filled} > .mp-button__border {
+  border-inline-start: var(--mp-internal-button-border-width) solid color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.mp-split-button > .mp-button--variant-text + .mp-trigger > .mp-button--variant-text > .mp-button__border {
+  border-inline-start: var(--mp-internal-button-border-width) solid color-mix(in srgb, currentColor 24%, transparent);
 }

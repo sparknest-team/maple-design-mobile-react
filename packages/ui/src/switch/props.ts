@@ -1,5 +1,6 @@
 import { fieldEditModeProp } from "../_components/field-edit-mode";
 import { triggerProps } from "../trigger/props";
+import { controlShapes, semanticStatuses, type SemanticStatus } from "../utils/constants";
 import type { SwitchProps } from "./Switch";
 
 const valueTypes = [String, Number, Boolean] as const;
@@ -13,8 +14,10 @@ export const switchProps = {
   readOnly: optionalBoolean,
   disabled: optionalBoolean,
   loading: Boolean,
-  variant: { type: String, default: "circle", validator: (value: string) => ["circle", "round", "line", "tonal"].includes(value) },
+  shape: { type: String, default: "default", validator: (value: string) => controlShapes.includes(value as typeof controlShapes[number]) },
+  variant: { type: String, default: "default", validator: (value: string) => ["default", "outline", "tonal", "line"].includes(value) },
   size: { type: String, validator: (value: string) => ["sm", "md", "lg"].includes(value) },
+  status: { type: String, validator: (value: SemanticStatus) => semanticStatuses.includes(value) },
   checkedColor: String,
   uncheckedColor: String,
   loadingColor: String,

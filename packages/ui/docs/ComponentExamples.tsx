@@ -1,5 +1,6 @@
-import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from "react";
+import { Fragment, lazy, Suspense, type ComponentType, type LazyExoticComponent } from "react";
 import { ComponentApi } from "./ComponentApi";
+import navigation from "./component-navigation.json";
 import { DemoSource } from "@sparknest/ui-doc-preview-react";
 import { LocaleProvider } from "@maple-design/ui-react/locale-provider";
 import { enUS, zhCN } from "@maple-design/ui-react/locale";
@@ -64,12 +65,20 @@ export function LocalizedExample({path, locale}: {path: string; locale: ExampleL
   );
 }
 
-export function ExampleOutline({id, english, route}: {id: string; english: boolean; route?: string}) {
+export function ExampleOutline({id, english, route, activeId}: {id: string; english: boolean; route?: string; activeId?: string}) {
   const guide = componentGuide(id, english ? "en-US" : "zh-CN");
   if (!guide) return null;
+  const prefix = "#" + (route ? route + "/" : "");
   return <>
-    <p>{english ? "On this page" : "本页内容"}</p>
-    {guide.map(group => <a key={group.id} href={"#" + (route ? route + "/" : "") + group.id}>{group.title}</a>)}
+    <p className="toc-title">{english ? "On this page" : "本页目录"}</p>
+    {guide.map(group => (
+      <Fragment key={group.id}>
+        <a href={prefix + group.id} className={activeId === group.id ? "active" : undefined}>{group.title}</a>
+        {group.entries.map(entry => (
+          <a key={entry.id} href={prefix + entry.id} className={activeId === entry.id ? "toc-sub active" : "toc-sub"}>{entry.heading}</a>
+        ))}
+      </Fragment>
+    ))}
   </>;
 }
 
@@ -79,10 +88,10 @@ export function ExampleChapters({id, english}: {id: string; english: boolean}) {
   return <LocaleProvider locale={locale} messages={{"en-US": enUS, "zh-CN": zhCN}}>
     {guide ? guide.map(group => (
       <section id={group.id} key={group.id} className="example-group">
-        <h2>{group.title}</h2>
+        <h2 className="ds-md-heading ds-md-h2">{group.title}</h2>
         {group.entries.map(entry => (
           <section id={entry.id} className="example-card" key={entry.path}>
-            <h3>{entry.heading}</h3>
+            <h3 className="ds-md-heading ds-md-h3">{entry.heading}</h3>
             {entry.description && <p>{entry.description}</p>}
             <LocalizedExample path={entry.path} locale={locale} />
           </section>
@@ -95,10 +104,18 @@ export function ExampleChapters({id, english}: {id: string; english: boolean}) {
   </LocaleProvider>;
 }
 
+function componentTitle(id: string, english: boolean) {
+  const pascal = componentLinks.find(link => link.route === "components/" + id)?.name ?? id;
+  if (english) return pascal;
+  const nav = navigation.components.find(item => item.id === id);
+  if (!nav) return pascal;
+  return nav.name.startsWith(pascal) ? nav.name : `${pascal} ${nav.name}`;
+}
+
 export function ComponentExamples({route, english}: {route: string; english: boolean}) {
   const id = route.slice("components/".length);
-  return <main lang={english ? "en-US" : "zh-CN"}>
-    <h1>{componentLinks.find(link => link.route === route)?.name}</h1>
+  return <main className="ds-md-doc" lang={english ? "en-US" : "zh-CN"}>
+    <h1 className="ds-md-heading ds-md-h1">{componentTitle(id, english)}</h1>
     <ExampleChapters id={id} english={english} />
     <ComponentApi page={id} english={english} />
   </main>;

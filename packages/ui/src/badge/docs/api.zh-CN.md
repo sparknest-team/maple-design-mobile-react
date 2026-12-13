@@ -21,8 +21,8 @@
 | `offsetY` | `number` | `0` | 角标的垂直偏移量（单位 px）。 |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | 角标尺寸。 |
 | `status` | `"info" \| "success" \| "warning" \| "danger" \| "default"` | `"danger"` | 角标语义颜色状态。 |
-| `variant` | `"default" \| "outline"` | `"default"` | 角标外观变体（实心填充或描边）。 |
-| `color` | `string` | - | 自定义角标背景色（`outline` 变体下为边框与默认文字色）。 |
+| `variant` | `"default" \| "outline" \| "tonal"` | `"default"` | 角标外观变体（实心填充、描边或浅底半透明）。 |
+| `color` | `string` | - | 自定义角标背景色（`outline` 变体下为边框与默认文字色，`tonal` 变体下自动派生半透明浅底与文字色）。 |
 | `textColor` | `string` | - | 自定义角标内部文字颜色。 |
 
 ### 渲染属性

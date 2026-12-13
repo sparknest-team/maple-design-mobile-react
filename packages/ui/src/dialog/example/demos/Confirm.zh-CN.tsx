@@ -22,7 +22,7 @@ export default function Confirm() {
       <MpButton status="primary" block style={{ marginBottom: 11 }} onClick={() => confirm(false)}>确认对话框</MpButton>
       <MpButton status="danger" block style={{ marginBottom: 11 }} onClick={() => confirm(true)}>危险操作确认</MpButton>
       <MpButton status="warning" block style={{ marginBottom: 11 }} onClick={() => setOpen(true)}>组件调用</MpButton>
-      <MpDialog open={open} onOpenChange={setOpen} type="warning" title="确认操作" message="确定要执行此操作吗？" />
+      <MpDialog open={open} onOpenChange={setOpen} status="warning" title="确认操作" message="确定要执行此操作吗？" />
     </>
   );
 }

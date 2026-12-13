@@ -84,7 +84,7 @@ export default function EmptyKeyword() {
 - 输入法组合期间保留草稿，不进行数字归一化或长度截断；组合结束发布一次。
 - `type="number"` 使用 text + inputMode=decimal，保留负号和一个小数点。
 - maxLength 为数字时截断；`{ length, errorOnly: true }` 仅标记错误。wordLength/wordSlice 支持自定义 Unicode 计数与截断，默认 UTF-16 计数但不切断代理对。
-- variant 为 outline（默认）、filled、standard；size 为 xs/sm/md/lg/xl；hint 默认 true，line 默认 true。
+- variant 为 outline（默认）、filled、standard；size 为 xs/sm/md/lg/xl；hint 默认 false。
 - disabled、readOnly、error、loading、loadingMode、textColor、focusColor、blurColor；加载指示不会自动禁用输入。
 - prefix/suffix 为 ReactNode，className/style 作用于容器；原生属性、aria-* 与 data-* 作用于 input。组件控制 value/type/disabled/readOnly 等受管属性。
 - ref 指向原生 HTMLInputElement，支持 focus/blur/select/setSelectionRange。

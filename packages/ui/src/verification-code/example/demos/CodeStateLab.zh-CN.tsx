@@ -14,7 +14,7 @@ export default function SwitchingCodeEditor() {
         <MpFormItem label="编辑模式">
           <MpRadioGroup
             aria-label="编辑模式"
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={mode}
             options={[

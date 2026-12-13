@@ -140,19 +140,19 @@ it("applies configured defaults, explicit overrides and the public focus handle"
   expect(searchProps.editMode.validator("popup")).toBe(true);
   expect(searchProps.editMode.validator("dialog")).toBe(false);
   const ref = createRef<SearchInstance>();
-  Search.setPropsDefaults({ shape:"square", defaultValue:"Station", showAction:true, actionText:"Stop" });
+  Search.setPropsDefaults({ shape:"rounded", defaultValue:"Station", showAction:true, actionText:"Stop" });
   try {
     const view = render(<Search ref={ref}/>);
     const input = screen.getByRole("textbox");
     expect((input as HTMLInputElement).value).toBe("Station");
-    expect(view.container.querySelector(".mp-search--square")).toBeTruthy();
+    expect(view.container.querySelector(".mp-search--shape-rounded")).toBeTruthy();
     expect(screen.getByRole("button",{name:"Stop"})).toBeTruthy();
     ref.current!.focus();
     expect(document.activeElement).toBe(input);
     ref.current!.blur();
     expect(document.activeElement).not.toBe(input);
-    view.rerender(<Search shape="round" showAction={false}/>);
-    expect(view.container.querySelector(".mp-search--round")).toBeTruthy();
+    view.rerender(<Search shape="pill" showAction={false}/>);
+    expect(view.container.querySelector(".mp-search--shape-pill")).toBeTruthy();
     expect(screen.queryByRole("button",{name:"Stop"})).toBeNull();
   } finally {
     Search.setPropsDefaults({ shape:undefined, defaultValue:undefined, showAction:undefined, actionText:undefined });

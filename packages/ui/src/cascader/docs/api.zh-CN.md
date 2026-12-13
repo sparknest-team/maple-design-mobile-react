@@ -61,14 +61,11 @@
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | 字段尺寸。 |
 | `variant` | `"filled" \| "outline" \| "standard"` | `"standard"` | 字段边框与底色变体。 |
 | `hint` | `boolean` | `false` | 是否使用浮动提示标签样式。 |
-| `line` | `boolean` | `true` | 是否展示底部指示线。 |
 | `error` | `boolean` | - | 是否显示错误状态外观。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `loading` | `boolean` | `false` | 是否显示加载状态。 |
 | `loadingMode` | `"default" \| "line"` | `"default"` | 加载指示器模式。 |
 | `textAlign` | `"left" \| "center" \| "right"` | - | 字段回显文本对齐方式。 |
-| `textColor` | `string` | - | 字段文字颜色。 |
-| `focusColor` | `string` | - | 聚焦态主题颜色。 |
-| `blurColor` | `string` | - | 失焦态边框/指示颜色。 |
 
 ### Cascader 渲染属性
 

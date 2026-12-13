@@ -128,8 +128,22 @@ const TableRoot = forwardRef<TableInstance, TableProps>(function Table({expandab
   const interaction=useTableEvents({onRowClick,onRowDoubleClick,onRowContextMenu,onRowTouchStart,onRowTouchEnd,onRowTouchCancel,
     onCellClick,onCellDoubleClick,onCellContextMenu,onCellMouseEnter,onCellMouseLeave,onHeaderClick});
   const {t}=useI18n();
-  const sizing=useCoreViewport(requestedLayout==="auto",dir,showHeader && stickyHeader);
+  const structural=hasTableContent(children);
+  const splitStickyHeader = !structural && !virtualListProps && showHeader && stickyHeader !== false && height == null && maxHeight == null;
+  const sizing=useCoreViewport(requestedLayout==="auto" && !splitStickyHeader,dir,showHeader && !splitStickyHeader ? stickyHeader : false);
   const direction=sizing.dir;
+  const headerPanel=useRef<HTMLDivElement>(null);
+  const syncHeaderScroll = () => {
+    const panel = headerPanel.current;
+    const viewport = sizing.viewport.current;
+    if (panel && viewport && panel.scrollLeft !== viewport.scrollLeft) {
+      panel.scrollLeft = viewport.scrollLeft;
+    }
+  };
+  const handleViewportScroll = () => {
+    sizing.onScroll();
+    syncHeaderScroll();
+  };
   const [resizing,setResizing]=useState<string | null>(null);
   const resizeOwner=useRef<HTMLElement | null>(null);
   const [columnWidths,setColumnWidths]=useState<Record<string,number>>(()=>Object.create(null));
@@ -150,7 +164,7 @@ const TableRoot = forwardRef<TableInstance, TableProps>(function Table({expandab
   const {dataColumns,groupColumns}=getGroupColumns(displayColumns,new Map(),columnWidths,direction);
   const businessColumns = extra.enabled ? dataColumns.filter(column => !isTableExtraColumn(column)) : dataColumns;
   const slots = renderExtraCell ? {...cellSlots, "extra-column-cell": renderExtraCell} : cellSlots;
-  const tableLayout = maxHeight != null || dataColumns.some(column=>column.ellipsis) ? "fixed" : requestedLayout;
+  const tableLayout = maxHeight != null || splitStickyHeader || dataColumns.some(column=>column.ellipsis) ? "fixed" : requestedLayout;
   const hasFixedColumn = dataColumns.some(column => column.fixed);
   const operation: TableOperationColumn = {name:rowSelection?.type === "radio" ? "selection-radio" : "selection-checkbox",
     title:rowSelection?.title, width:rowSelection?.width ?? 40, fixed:!!(rowSelection?.fixed || hasFixedColumn)};
@@ -190,6 +204,20 @@ const TableRoot = forwardRef<TableInstance, TableProps>(function Table({expandab
   const headings=headerRows.map((group,level)=>withSelection(group,level===0)
     .map((column,index)=>({id:id+"-h-"+level+"-"+index,column,colSpan:column.colSpan,rowSpan:column.rowSpan})));
   const {headersForSpan}=buildHeaderAssociations(headings);
+  const headersFor = (start: number, width: number) => {
+    if (!showHeader) return undefined;
+    const ids = headersForSpan(start, width);
+    if (!ids.length) return undefined;
+    return (splitStickyHeader ? ids.map(item => item + "-body") : ids).join(" ");
+  };
+  useLayoutEffect(() => {
+    if (!splitStickyHeader) return;
+    const panel = headerPanel.current;
+    const viewport = sizing.viewport.current;
+    if (panel && viewport && panel.scrollLeft !== viewport.scrollLeft) {
+      panel.scrollLeft = viewport.scrollLeft;
+    }
+  }, [splitStickyHeader, direction, sizing.metrics.width, widths.bodyWidth, sizing.viewport]);
   const root = useRef<HTMLDivElement>(null);
   const sorterRevision = useRef(0);
   const filterRevision = useRef(0);
@@ -303,7 +331,7 @@ const TableRoot = forwardRef<TableInstance, TableProps>(function Table({expandab
           const attrs = {
             rowSpan: span.rowSpan > 1 ? span.rowSpan : undefined,
             colSpan: span.colSpan > 1 ? span.colSpan : undefined,
-            headers: showHeader ? headersForSpan(index, span.colSpan).join(" ") : undefined,
+            headers: headersFor(index, span.colSpan),
           };
           const op = byLayoutColumn.get(column);
           if (op) {
@@ -333,32 +361,60 @@ const TableRoot = forwardRef<TableInstance, TableProps>(function Table({expandab
           : detail ? <tr aria-rowindex={positions?.extraIndices.get(key)} className="mp-table-tr-expand"><td className="mp-table-td" colSpan={leaves.length || 1}>{detail}</td></tr> : null)}
       </Fragment>;
   }
-  const structural=hasTableContent(children);
   const totals = structural ? [] : buildSummaryRows(summary, summaryText, rowKey, dataColumns, rows);
   function renderSummary(precedingRows?: number) {
     if (!totals.length) return null;
     return <SummaryRows rows={totals} layout={layout} precedingRows={precedingRows} spanMethod={summarySpanMethod}
-      headersForSpan={(start, width) => showHeader ? headersForSpan(start, width).join(" ") : undefined}
+      headersForSpan={headersFor}
       renderCell={renderSummaryCell} renderCellElement={renderCellElement} rowClass={rowClass} renderRow={customRow} rowEvents={interaction.row}
       cellEvents={interaction.cell}/>;
   }
   const overflow = !structural && widths.hasHorizontalOverflow;
   const border = typeof bordered === "boolean" ? {wrapper:bordered} : {wrapper:true,...bordered};
-  const classes = ["mp-table",drag.source && "mp-table-dragging","mp-table-size-"+size,border.wrapper && "mp-table-border",border.cell && "mp-table-border-cell",
+  const scrollportVisible = stickyHeader !== false || (stickyPagination ?? false) !== false;
+  const classes = ["mp-table",scrollportVisible && "mp-table-scrollport-visible",drag.source && "mp-table-dragging","mp-table-size-"+size,border.wrapper && "mp-table-border",border.cell && "mp-table-border-cell",
     !border.cell && border.headerCell && "mp-table-border-header-cell",!border.cell && border.bodyCell && "mp-table-border-body-cell",
     rowSelection && "mp-table-type-selection",stripe && "mp-table-stripe",hoverable && "mp-table-hover",tableLayout === "fixed" && "mp-table-layout-fixed",className];
   const loadingProps = typeof loading === "boolean" ? {loading} : loading;
   const scrollFrameClass = [
     "mp-table-scroll-frame",
+    splitStickyHeader && "mp-table-sticky-split",
     sizing.scrollPosition && "mp-table-scroll-position-" + sizing.scrollPosition,
     !structural && leaves.some(column => column.fixed === "left") && "mp-table-has-fixed-col-left",
     !structural && leaves.some(column => column.fixed === "right") && "mp-table-has-fixed-col-right",
   ].filter(Boolean).join(" ");
   const baseIndent=rows.some(record=>record.hasSubtree) ? 20 : 0;
   const headerCount=showHeader ? headings.length : 0;
+  const renderColGroup = () => tableLayout === "fixed" ? (
+    <colgroup>{leaves.map(column => <col key={byLayoutColumn.has(column) ? "operation:" + byLayoutColumn.get(column)!.name : "data:" + getColumnLayoutKey(column)} style={{ width: column._realWidth ?? column.width }} />)}</colgroup>
+  ) : null;
+  const renderSemanticHeader = () => (
+    <thead className="mp-table-semantic-thead" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)" }}>
+      {headings.map((group, i) => (
+        <tr key={i}>
+          {group.map(({ column, id: headerId, colSpan, rowSpan }) => {
+            const op = byLayoutColumn.get(column);
+            const order = !op && !isTableExtraColumn(column) && sorting.sorter && sorting.sorter.field === column.dataIndex ? sorting.sorter.direction : undefined;
+            const cellProps = {
+              id: headerId + "-body",
+              scope: (column.children?.length ? "colgroup" : "col") as "colgroup" | "col",
+              colSpan,
+              rowSpan,
+              "aria-sort": (order === "ascend" ? "ascending" : order === "descend" ? "descending" : undefined) as "ascending" | "descending" | undefined,
+            };
+            const custom = !op ? renderHeaderCellElement?.({ column, props: cellProps, surface: "body" }) : undefined;
+            const label = custom?.props["aria-label"]?.trim() || undefined;
+            const labelledBy = custom?.props["aria-labelledby"]?.trim() || undefined;
+            return <th key={headerId} {...cellProps} aria-label={labelledBy ? undefined : label} aria-labelledby={labelledBy ?? (label ? undefined : headerId)} />;
+          })}
+        </tr>
+      ))}
+    </thead>
+  );
+  const pinInternalHeader = !splitStickyHeader && (stickyHeader !== false || height != null || maxHeight != null || virtualListProps != null);
   const renderHeader = (positions?: VirtualRowPositions) => {
     const head = showHeader ? {
-      className: stickyHeader !== false ? "mp-table-thead-sticky" : undefined,
+      className: pinInternalHeader ? "mp-table-thead-sticky" : undefined,
       children: headings.map((group, i) => <tr key={i} aria-rowindex={positions ? i+1 : undefined}>{group.map(({column,id,colSpan,rowSpan})=>{
             const op = byLayoutColumn.get(column);
             if (op) {
@@ -389,7 +445,7 @@ const TableRoot = forwardRef<TableInstance, TableProps>(function Table({expandab
       })}</tr>),
     } : undefined;
     return <>
-      {tableLayout==="fixed" && <colgroup>{leaves.map(column=><col key={byLayoutColumn.has(column) ? "operation:"+byLayoutColumn.get(column)!.name : "data:"+getColumnLayoutKey(column)} style={{width:column._realWidth ?? column.width}}/>)}</colgroup>}
+      {renderColGroup()}
       {head && (renderHead?.(head) ?? <thead {...head} />)}
     </>;
   };
@@ -409,17 +465,37 @@ const TableRoot = forwardRef<TableInstance, TableProps>(function Table({expandab
         horizontalOverflow={overflow} prefix="mp-table" tableRef={sizing.table} tableStyle={{tableLayout,width:widths.bodyWidth || "100%"}}
         rows={rows} plan={plan} rowGroups={bodySpan.rowGroups} colSpan={leaves.length} headerRows={headerCount} renderHeader={renderHeader} summaryCount={totals.length} renderSummary={renderSummary}
         renderRow={(record,index,positions)=>renderRow(record,index,baseIndent,positions)} renderBody={renderBody} onScroll={sizing.onScroll}/> :
-    <TableViewport viewportRef={sizing.viewport} scrollbar={scrollbar} role="region" aria-label={t("table.scrollable")} className={overflow ? "mp-table-container mp-table-scroll-x" : "mp-table-container"}
-      data-tabs-no-swipe={overflow ? "" : undefined} onScroll={sizing.onScroll} onKeyDown={sizing.onKeyDown}
-      tabIndex={0} style={{height:virtualListProps?.height ?? height,maxHeight,overflow:"auto"}}>
-      <table ref={sizing.table} className="mp-table-element" style={{tableLayout,width:!structural && widths.bodyWidth ? widths.bodyWidth : "100%"}}>
-        {structural ? children : <>
-          {renderHeader()}
-          {renderBody ? renderBody({ children: bodyRows }) : <tbody>{bodyRows}</tbody>}
-          {renderSummary()}
-        </>}
-      </table>
-    </TableViewport>}</div>
+    <>
+      {splitStickyHeader && (
+        <div
+          className="mp-table-header-sticky"
+          style={{
+            direction: "ltr",
+            top: typeof stickyHeader === "number" ? stickyHeader : 0,
+          }}
+        >
+          <div className="mp-table-header" ref={headerPanel} dir={direction} style={{ overflow: "hidden" }}>
+            <table className="mp-table-element" style={{ tableLayout, width: widths.bodyWidth ? widths.bodyWidth : "100%" }}>
+              {renderHeader()}
+            </table>
+          </div>
+        </div>
+      )}
+      <TableViewport viewportRef={sizing.viewport} scrollbar={scrollbar} role="region" aria-label={t("table.scrollable")} className={overflow ? "mp-table-container mp-table-scroll-x" : "mp-table-container"}
+        data-tabs-no-swipe={overflow ? "" : undefined} onScroll={handleViewportScroll} onKeyDown={sizing.onKeyDown}
+        tabIndex={0} style={{height:virtualListProps?.height ?? height,maxHeight,overflow:"auto"}}>
+        <table ref={sizing.table} className="mp-table-element" style={{tableLayout,width:!structural && widths.bodyWidth ? widths.bodyWidth : "100%"}}>
+          {structural ? children : <>
+            {splitStickyHeader ? <>
+              {renderColGroup()}
+              {renderSemanticHeader()}
+            </> : renderHeader()}
+            {renderBody ? renderBody({ children: bodyRows }) : <tbody>{bodyRows}</tbody>}
+            {renderSummary()}
+          </>}
+        </table>
+      </TableViewport>
+    </>}</div>
     {footer}
     {!structural && <TablePagination pagination={pagination} page={page} pageSize={pageSize} readPagination={readPagination} filteredTotal={filtered.length}
       hasRows={filtered.length>0} dir={dir} stickyPagination={stickyPagination} left={paginationLeft} right={paginationRight}

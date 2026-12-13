@@ -4,6 +4,12 @@
 
 <demo src="../example/demos/ChooseReviewers.zh-CN.tsx"></demo>
 
+## 外观与状态
+
+### 外观配置对比
+
+<demo src="../example/demos/Appearance.zh-CN.tsx"></demo>
+
 ## 异步数据
 
 ### 通过 options 加载候选人

@@ -15,7 +15,7 @@
 | `htmlType` | `"button" \| "submit" \| "reset"` | `"button"` | `component="button"` 时原生按钮的 `type` 属性。 |
 | `form` | `string` | - | 提交按钮通过表单 `id` 关联外部 `<form>` 元素。 |
 | `formAction` | `ButtonHTMLAttributes<HTMLButtonElement>["formAction"]` | - | 覆盖该按钮提交时调用的表单操作（在 React 19 中支持传入函数）。 |
-| `round` | `boolean` | `false` | 是否启用胶囊圆角外观。 |
+| `shape` | `"default" \| "rounded" \| "pill" \| "circle"` | `"default"` | 按钮圆角形态；省略时优先继承 `ButtonGroup`，否则回退为 `"default"`。 |
 | `block` | `boolean` | `false` | 是否撑满父容器可用宽度。 |
 | `disabled` | `boolean` | - | 阻止交互激活；省略时继承 `ButtonGroup`，显式传 `false` 可覆盖组的禁用状态。原生按钮同时遵循外层 `fieldset` 禁用规则（含首个 `legend` 的原生例外）。 |
 | `loading` | `boolean` | `false` | 显示等待反馈并阻止激活；加载状态由调用方管理。 |
@@ -63,6 +63,7 @@
 | --- | --- | --- | --- |
 | `status` | `SemanticStatus` | `"default"` | 组内子按钮默认继承的语义色状态。 |
 | `variant` | `"default" \| "standard" \| "text" \| "outline" \| "tonal"` | `"outline"` | 组内子按钮默认继承的视觉变体。 |
+| `shape` | `"default" \| "rounded" \| "pill"` | `"default"` | 组内子按钮默认继承的圆角形态。 |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | - | 组内子按钮默认继承的尺寸；省略时继续继承全局配置。 |
 | `color` | `string` | - | 组内子按钮默认继承的外观底色。 |
 | `textColor` | `string` | - | 组内子按钮默认继承的文字颜色。 |

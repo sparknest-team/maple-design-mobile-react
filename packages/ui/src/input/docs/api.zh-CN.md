@@ -16,15 +16,12 @@
 | `disabled` | `boolean` | - | 是否禁用，依次读取 `Input`、`Input.Group`、`Form.Item` 和 `Form`；输入法组合期间切为禁用会丢弃未完成组字并保留已接受的值。 |
 | `readOnly` | `boolean` | - | 是否只读（只读输入框仍可聚焦），依次读取 `Input`、`Input.Group`、`Form.Item` 和 `Form`；组合期间切为只读同样丢弃未完成组字。 |
 | `error` | `boolean` | - | 是否展示错误状态外观。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `hint` | `boolean` | `false` | 是否启用浮动提示标签。 |
-| `line` | `boolean` | `true` | 是否显示聚焦底边线。 |
 | `placeholder` | `string` | - | 原生输入占位提示。 |
 | `autoFocus` | `boolean` | `false` | 挂载时是否请求初始焦点。 |
 | `enterKeyHint` | `InputHTMLAttributes<HTMLInputElement>["enterKeyHint"]` | - | 软键盘回车键提示文案。 |
 | `ariaLabel` | `string` | - | 输入元素无障碍名称。 |
-| `textColor` | `string` | - | 字段文字颜色。 |
-| `focusColor` | `string` | - | 聚焦时的字段主题色。 |
-| `blurColor` | `string` | - | 未聚焦时的字段边框/边线色。 |
 | `clearable` | `boolean` | `false` | 字段可编辑且非空时是否显示清空按钮。 |
 | `emptyValue` | `string \| null \| (() => string \| null)` | `""` | 清空操作写入的结果值。 |
 | `emptyValues` | `readonly unknown[]` | - | 整体覆盖继承的判空值集合，用于阅读态空态与必填校验。 |

@@ -5,9 +5,9 @@ export default function GroupLayout() {
   const [buttons, setButtons] = useState(true);
   return <div style={{ display: "grid", gap: 12 }}>
     <MpCheckbox checked={vertical} onValueChange={next => setVertical(next === true)}>垂直布局</MpCheckbox>
-    <MpCheckbox checked={buttons} onValueChange={next => setButtons(next === true)}>按钮外观</MpCheckbox>
+    <MpCheckbox checked={buttons} onValueChange={next => setButtons(next === true)}>胶囊分段外观</MpCheckbox>
     <MpRadio.Group aria-label="配送速度" orientation={vertical ? "vertical" : "horizontal"}
-      variant={buttons ? "button" : "radio"} defaultValue="standard">
+      variant={buttons ? "capsule" : "default"} defaultValue="standard">
       <MpRadio value="standard">标准</MpRadio>
       <MpRadio value="express">加急</MpRadio>
     </MpRadio.Group>

@@ -4,7 +4,7 @@ import { createContext, useContext, useId, useInsertionEffect, useRef } from "re
 import type { ReportFeedback } from "./nested-feedback";
 import type { ValidateTrigger } from "./validate-trigger";
 import type { EditorOptions } from "../_components/FieldEditor";
-import type { ComponentSize } from "../utils/constants";
+import type { ComponentSize, SemanticStatus } from "../utils/constants";
 
 export interface FormFieldSettings {
   disabled?: boolean;
@@ -19,6 +19,7 @@ export type FormLayout = "horizontal" | "vertical" | "inline";
 export const FormLayoutContext = createContext<FormLayout | undefined>(undefined);
 export interface OpenEditor { field?: string; focus(): void; reset(): void }
 export interface FieldState extends FormFieldSettings {
+  status?: SemanticStatus;
   layout?: FormLayout;
   labelId?: string;
   hasOuterLabel?: boolean;

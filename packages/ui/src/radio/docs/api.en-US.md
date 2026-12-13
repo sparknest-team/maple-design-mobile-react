@@ -11,7 +11,9 @@ On native form reset, uncontrolled items restore their initial value while contr
 | `modelValue` | `RadioValue \| null` | `undefined` | Controlled standalone model value; checked when equal to `value`. |
 | `defaultValue` | `RadioValue \| null` | `null` | Initial standalone model value in uncontrolled mode. |
 | `value` | `RadioValue` | `true` | Option value represented by this radio (`string \| number \| boolean`). |
-| `variant` | `'radio' \| 'button'` | `'radio'` | Chooses standard radio indicator or button appearance. |
+| `variant` | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` | Chooses standard radio indicator, `'capsule'`, `'enclosed'`, or `'outline'` button appearance. |
+| `size` | `ComponentSize` | `undefined` | Segment control size (`xs`–`xl`); inherits group or form when omitted |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color when checked; inherits group when omitted |
 | `disabled` | `boolean` | `undefined` | Disables user interaction. |
 | `readOnly` | `boolean` | `undefined` | Keeps the control focusable while preventing selection changes. |
 | `error` | `boolean` | `undefined` | Applies validation error styling. |
@@ -75,8 +77,10 @@ Arrow keys, Home and End navigate within the group, with Left and Right followin
 | `options` | `ChoiceOptions` | - | Array of primitives or option records, or an async `('', { signal })` loader function. |
 | `fieldNames` | `ChoiceFieldNames` | - | Maps `value`, `label`, `disabled` and `readonly` to custom option record keys. |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout direction of radios in the group. |
+| `block` | `boolean` | `false` | Whether to stretch to the parent width; equal-width items in horizontal segmented variants. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | - | Size scale applied to group items. |
-| `variant` | `'radio' \| 'button'` | `'radio'` | Shared visual variant for items in the group. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color inherited by checked items |
+| `variant` | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` | Shared visual variant for items in the group. |
 | `name` | `string` | - | Shared `name` applied to native radio inputs in the group. |
 | `disabled` | `boolean` | `undefined` | Disables all radios in the group. |
 | `readOnly` | `boolean` | `undefined` | Makes all radios in the group read-only. |

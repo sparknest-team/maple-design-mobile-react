@@ -50,7 +50,7 @@ export default function DateRangeZonedField() {
       <MpFormItem layout="vertical" size="sm" label="Range time zone">
         <MpRadioGroup
           aria-label="Range time zone"
-          variant="button"
+          variant="enclosed"
           size="sm"
           options={["Asia/Shanghai", "America/New_York", "UTC", "Australia/Lord_Howe"]}
           value={zone}
@@ -62,7 +62,7 @@ export default function DateRangeZonedField() {
       <MpFormItem layout="vertical" size="sm" label="Range calendar mode">
         <MpRadioGroup
           aria-label="Range calendar mode"
-          variant="button"
+          variant="enclosed"
           size="sm"
           options={[
             { label: "Page", value: "page" },
@@ -78,7 +78,7 @@ export default function DateRangeZonedField() {
       <MpFormItem layout="vertical" size="sm" label="Range locks">
         <MpRadioGroup
           aria-label="Range locks"
-          variant="button"
+          variant="enclosed"
           size="sm"
           options={[
             { label: "Both editable", value: "none" },

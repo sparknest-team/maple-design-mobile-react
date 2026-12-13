@@ -16,15 +16,12 @@ A native form reset discards pending IME composition text. While an ancestor nat
 | `disabled` | `boolean` | - | Resolves from `Input`, `Input.Group`, `Form.Item`, then `Form`; enabling `disabled` mid-composition clears uncommitted IME text while preserving the accepted value. |
 | `readOnly` | `boolean` | - | Read-only inputs remain focusable; resolves from `Input`, `Input.Group`, `Form.Item`, then `Form`, and discards uncommitted IME text if toggled mid-composition. |
 | `error` | `boolean` | - | Displays error presentation. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `hint` | `boolean` | `false` | Enables floating hint label styling. |
-| `line` | `boolean` | `true` | Shows the bottom focus line. |
 | `placeholder` | `string` | - | Native input placeholder text. |
 | `autoFocus` | `boolean` | `false` | Requests initial focus on mount. |
 | `enterKeyHint` | `InputHTMLAttributes<HTMLInputElement>["enterKeyHint"]` | - | Soft-keyboard Enter key label hint. |
 | `ariaLabel` | `string` | - | Accessible name for the input element. |
-| `textColor` | `string` | - | Custom text color. |
-| `focusColor` | `string` | - | Field accent color while focused. |
-| `blurColor` | `string` | - | Field border/line color while unfocused. |
 | `clearable` | `boolean` | `false` | Shows a clear button when editable and non-empty. |
 | `emptyValue` | `string \| null \| (() => string \| null)` | `""` | Value written when clearing. |
 | `emptyValues` | `readonly unknown[]` | - | Overrides the inherited empty-value list for read-pretty display and required validation. |

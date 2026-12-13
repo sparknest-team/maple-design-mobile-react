@@ -13,6 +13,9 @@
 | `checked` | `boolean \| CheckboxValue[] \| null` | - | 独立使用时的受控模型：传布尔值表示勾选状态，传数组则根据勾选增删当前项的 `value`；位于 `CheckboxGroup` 内时由组统一管理（除非开启 `uninjectGroupContext`）。 |
 | `defaultChecked` | `boolean \| CheckboxValue[] \| null` | `false` | 独立使用时的非受控初始模型。 |
 | `value` | `string \| number \| boolean` | - | 当前复选框代表的选项标识值（用于数组模型或 `CheckboxGroup` 匹配）。 |
+| `variant` | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` | 复选框外观变体；分组设置优先 |
+| `size` | `ComponentSize` | `undefined` | 分段控件尺寸（`xs`–`xl`）；未设置时继承分组或表单 |
+| `status` | `SemanticStatus` | `undefined` | 选中态语义色彩状态；未设置时继承分组 |
 | `indeterminate` | `boolean` | `false` | 是否呈现半选（混合）状态。 |
 | `disabled` | `boolean` | - | 是否禁用复选框。 |
 | `readOnly` | `boolean` | - | 是否设为只读（只读状态下原生输入仍可获得键盘焦点）。 |
@@ -62,7 +65,11 @@
 | `value` | `CheckboxValue[] \| null` | - | 受控已选值数组。 |
 | `defaultValue` | `CheckboxValue[]` | `[]` | 非受控初始已选值数组。 |
 | `max` | `number` | - | 允许勾选的最大数量上限。 |
+| `variant` | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` | 复选框组外观变体 |
+| `size` | `ComponentSize` | `undefined` | 复选框组尺寸（`xs`–`xl`）；未设置时继承表单 |
+| `status` | `SemanticStatus` | `undefined` | 组内选中项继承的语义色彩状态 |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | 组内复选框的排列方向。 |
+| `block` | `boolean` | `false` | 是否撑满父容器宽度；分段外观水平排列时各选项等宽分布。 |
 | `options` | `readonly (CheckboxValue \| CheckboxOption)[] \| OptionsLoader` | - | 选项数组（支持基础值或选项对象），或接收空查询与 `{ signal }` 的远程加载函数。 |
 | `fieldNames` | `ChoiceFieldNames` | - | 自定义选项对象中 `value`、`label`、`disabled`、`readonly`、`indeterminate` 的字段名映射。 |
 | `disabled` | `boolean` | - | 是否禁用整组复选框。 |

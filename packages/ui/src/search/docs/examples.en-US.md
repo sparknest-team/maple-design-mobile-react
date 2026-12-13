@@ -6,6 +6,10 @@
 
 ## Appearance and states
 
+### Appearance configuration comparison
+
+<demo src="../example/demos/Appearance.en-US.tsx"></demo>
+
 ### Search shape
 
 <demo src="../example/demos/SearchShapes.en-US.tsx"></demo>

@@ -17,6 +17,7 @@
 | `emptyValue` | `number \| null \| (() => number \| null)` | `undefined` | 清空操作提交的分值覆盖项。 |
 | `emptyValues` | `readonly unknown[]` | - | 自定义判为空值的列表。 |
 | `disabled` | `boolean` | `undefined` | 是否禁用评分交互。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `readOnly` | `boolean` | `undefined` | 是否设为只读展示，禁止修改分值。 |
 | `ariaLabel` | `string` | - | 评分控件无障碍名称。 |
 | `color` | `string \| Record<string, string>` | - | 激活图标颜色，支持单一颜色或按分值阈值分段映射的颜色对象。 |

@@ -102,7 +102,7 @@ export default function FormPresentationState() {
           value={scenario}
           aria-label="Asynchronous save"
           options={scenarios}
-          variant="button"
+          variant="enclosed"
           size="sm"
           editMode="direct"
           onValueChange={(v) => {

@@ -22,7 +22,7 @@ function UploaderExample() {
         <MpFormItem label="Attachment state">
           <MpRadioGroup
             aria-label="Attachment state"
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={mode}
             options={[

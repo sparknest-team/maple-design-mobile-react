@@ -20,7 +20,7 @@ export default function TriggerPlacementDemo() {
         <MpFormItem label="弹层方位">
           <MpRadioGroup
             aria-label="弹层方位"
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={placement}
             options={[

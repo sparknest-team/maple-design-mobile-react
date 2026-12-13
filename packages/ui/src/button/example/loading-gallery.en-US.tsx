@@ -14,7 +14,7 @@ export default function ButtonLoadingGallery() {
           <MpRadioGroup
             value={mode}
             options={[...modes]}
-            variant="button"
+            variant="enclosed"
             aria-label="Loading mode"
             onValueChange={(next) => {
               const selected = modes.find((item) => item === next);
@@ -27,7 +27,7 @@ export default function ButtonLoadingGallery() {
             disabled={mode === "line"}
             value={size}
             options={[...sizes]}
-            variant="button"
+            variant="enclosed"
             aria-label="Loading size"
             onValueChange={(next) => {
               const selected = sizes.find((item) => item === next);

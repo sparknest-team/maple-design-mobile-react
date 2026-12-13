@@ -6,6 +6,10 @@
 
 ## Appearance and states
 
+### Appearance configuration comparison
+
+<demo src="../example/demos/Appearance.en-US.tsx"></demo>
+
 ### Disabled
 
 <demo src="../example/demos/Disabled.en-US.tsx"></demo>
@@ -28,7 +32,7 @@
 
 <demo src="../example/demos/GroupState.en-US.tsx"></demo>
 
-### Button sizes
+### Segment sizes
 
 <demo src="../example/demos/ButtonSizes.en-US.tsx"></demo>
 

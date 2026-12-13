@@ -101,10 +101,10 @@ function method(preset: DialogConfig = {}): Method {
   }
 }
 const service: DialogService = {
-  open: method(), confirm: method({type:'warning'}),
+  open: method(), confirm: method({status:'warning'}),
   alert: method({cancelButton:false,overlayClosable:false,escToClose:false}),
-  info: method({type:'info',cancelButton:false}), success: method({type:'success',cancelButton:false}),
-  warning: method({type:'warning',cancelButton:false}), error: method({type:'error',cancelButton:false}),
+  info: method({status:'info',cancelButton:false}), success: method({status:'success',cancelButton:false}),
+  warning: method({status:'warning',cancelButton:false}), error: method({status:'danger',cancelButton:false}),
   close() { stack.at(-1)?.close() },
   setDefaultOptions(options) { defaults = {...options} },
   resetDefaultOptions() { defaults = {} },

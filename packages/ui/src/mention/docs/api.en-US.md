@@ -29,6 +29,10 @@ Disabling an ancestor native `fieldset` dismisses suggestions and cancels queued
 | `emptyValue` | `string \| null \| (() => string \| null)` | - | Value written when clearing. |
 | `emptyValues` | `readonly unknown[]` | - | Values treated as empty. |
 | `disabled` | `boolean` | - | Disables interaction. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Field size; inherits `InputGroup` or form size when omitted. |
+| `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | Field surface variant; inherits `InputGroup` when omitted and falls back to `'outline'`. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
+| `error` | `boolean` | - | Explicit error state; inherits form validation state when omitted. |
 | `readOnly` | `boolean` | - | Makes the field read-only. |
 | `readPretty` | `boolean` | - | Switches to read-pretty display mode. |
 | `emptyText` | `string` | - | Fallback text displayed in `readPretty` mode when empty. |

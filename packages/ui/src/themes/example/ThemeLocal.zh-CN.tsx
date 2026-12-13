@@ -9,7 +9,7 @@ export default function ThemeLocal() {
       <label>局部操作色{" "}
         <input type="color" value={accent} onChange={event => setAccent(event.target.value)} />
       </label>
-      <MpThemeProvider theme={Themes.alps.light}
+      <MpThemeProvider theme={Themes.default.light}
         styleVars={{"--mp-sys-color-action-primary": accent, "--mp-field-border-radius": "18px"}}
         tag="section" aria-label="局部定制"
         style={{padding: 12, background: "var(--mp-sys-color-surface-page)", color: "var(--mp-sys-color-content-primary)"}}>

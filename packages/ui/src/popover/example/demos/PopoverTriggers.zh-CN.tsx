@@ -8,7 +8,7 @@ export default function PopoverTriggers() {
     <>
       <MpFormItem layout="vertical" size="sm" label="trigger">
         <MpRadioGroup aria-label="trigger" value={trigger} options={[...modes]}
-          onValueChange={value => setTrigger(value as typeof trigger)} variant="button" size="sm" />
+          onValueChange={value => setTrigger(value as typeof trigger)} variant="enclosed" size="sm" />
       </MpFormItem>
       <MpPopover trigger={trigger} popupStyle={{ marginTop: 15 }} content={
         <>

@@ -12,7 +12,7 @@ import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { StepButton, type StepRepeat } from "./StepButton";
 
 export interface NumberFieldProps extends Omit<NumberEditorProps, "prefix">,
-  Pick<InputProps, "variant" | "hint" | "size" | "error" | "loading" | "loadingMode" | "renderClearIcon"> {
+  Pick<InputProps, "variant" | "status" | "hint" | "size" | "error" | "loading" | "loadingMode" | "renderClearIcon"> {
   mode?: "button" | "embed" | "input";
   descriptionOrigin?: HTMLDivElement | null;
   press?: boolean;
@@ -24,9 +24,9 @@ export interface NumberFieldProps extends Omit<NumberEditorProps, "prefix">,
   append?: ReactNode;
 }
 export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(function NumberField({ descriptionOrigin, mode = "embed", press = true, renderClearIcon, plus, minus, prefix, suffix, prepend, append,
-  variant, hint, size, error, loading, loadingMode, className, style, id, placeholder, onFocus, onBlur, ...props }, ref) {
+  variant, status, hint, size, error, loading, loadingMode, className, style, id, placeholder, onFocus, onBlur, ...props }, ref) {
   const { t } = useI18n();
-  const merged = useDecoratedInputGroup({ variant, hint, size, disabled:props.disabled, readOnly:props.readOnly });
+  const merged = useDecoratedInputGroup({ variant, status, hint, size, disabled:props.disabled, readOnly:props.readOnly });
   const fallbackId = useId(), inputId = id ?? fallbackId;
   const [focused, setFocused] = useState(false);
   const repeatRef = useRef<StepRepeat | null>(null);

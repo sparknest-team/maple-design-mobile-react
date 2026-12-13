@@ -1,6 +1,6 @@
 import { openTriggerTargetProp } from "../_components/picker-field/open-trigger";
 import { timePickerFieldsProp } from "../_components/picker-field/fields";
-import { fieldDecoratorProps as fieldAppearance } from "../field-decorator/props";
+import { fieldDecoratorProps as fieldAppearance, fieldVariantProp } from "../field-decorator/props";
 import { fieldEditModeProp } from "../_components/field-edit-mode";
 import { popupContainerProp } from "../_utils/popup-container-prop";
 import type { TimeProps } from "./Time";
@@ -21,7 +21,6 @@ export const timeProps = {
   inputEditable: Boolean, openTriggerTarget: openTriggerTargetProp,
   emptyValue: {default: undefined}, emptyValues: Array, emptyText: String, readPretty: inherited,
   timePickerProps: Object, popupProps: Object, popupContainer: popupContainerProp,
-  clearable: Boolean, placeholder: String, variant: fieldAppearance.variant,
-  size: fieldAppearance.size, hint: Boolean, line: fieldAppearance.line, error: inherited, loading: Boolean, loadingMode: fieldAppearance.loadingMode,
-  textColor: String, focusColor: String, blurColor: String,
+  clearable: Boolean, placeholder: String, variant: { ...fieldVariantProp, default: undefined }, status: fieldAppearance.status,
+  size: fieldAppearance.size, hint: Boolean, error: inherited, loading: Boolean, loadingMode: fieldAppearance.loadingMode,
 } as const satisfies Partial<Record<keyof TimeProps, unknown>>;

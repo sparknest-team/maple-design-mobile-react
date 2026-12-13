@@ -105,7 +105,22 @@ function EditorControl<V>({ renderField, draft, update, pending, confirm, error,
   readDraft: () => V;
   canInteract: (allowComposition?: boolean) => boolean;
 }) {
-  return renderField(draft, update, pending, confirm, error, select, auxiliaryActions, readDraft, canInteract);
+  const parent = useContext(FormFieldContext);
+  return (
+    <FormFieldContext.Provider
+      value={{
+        ...parent,
+        register: undefined,
+        registerEmptyValues: undefined,
+        notify: undefined,
+        status: undefined,
+        feedbackStatus: undefined,
+        invalid: false,
+      }}
+    >
+      {renderField(draft, update, pending, confirm, error, select, auxiliaryActions, readDraft, canInteract)}
+    </FormFieldContext.Provider>
+  );
 }
 
 type EditorValue = string | number | boolean | null | undefined | object;

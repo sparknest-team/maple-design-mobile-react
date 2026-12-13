@@ -1,7 +1,10 @@
+import { controlShapes, type ControlShape } from "../utils/constants";
 import { fieldLoadingProps } from "../field-decorator/props";
 import { inputProps } from "../input/props";
 import type { SearchField } from "./useSearchControl";
 
+export const searchShapes = controlShapes;
+export type SearchShape = ControlShape;
 export const searchProps = {
   ...fieldLoadingProps,
   readPretty: inputProps.readPretty,
@@ -22,7 +25,7 @@ export const searchProps = {
   buttonText: String,
   buttonProps: Object,
   label: String,
-  shape: { type: String, default: "round" },
+  shape: { type: String, default: "default", validator: (value: SearchShape) => searchShapes.includes(value) },
   background: String,
   inputBackground: String,
   actionText: String,
@@ -38,11 +41,9 @@ export const searchProps = {
   disabled: inputProps.disabled,
   autoFocus: inputProps.autoFocus,
   enterKeyHint: inputProps.enterKeyHint,
-  textColor: inputProps.textColor,
-  focusColor: inputProps.focusColor,
-  blurColor: inputProps.blurColor,
   size: inputProps.size,
   variant: { ...inputProps.variant, default: "outline" },
+  status: inputProps.status,
   clearable: inputProps.clearable,
   error: inputProps.error,
 } as const;

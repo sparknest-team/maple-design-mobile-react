@@ -27,7 +27,7 @@ export default function TooltipAppearance() {
         <MpFormItem layout="vertical" size="sm" label="size">
           <MpRadioGroup
             aria-label="size"
-            variant="button"
+            variant="enclosed"
             size="sm"
             options={[...sizes]}
             value={size}

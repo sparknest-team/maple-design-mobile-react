@@ -27,8 +27,7 @@ Enter free text or choose a suggestion. Import the component and its types from 
 | `readPretty`, `emptyValues`, `emptyText` | Show a reading view with configurable empty values and fallback text. |
 | `clearable`, `emptyValue` | Show the clear action and specify the cleared value or its factory. |
 | `disabled`, `readOnly`, `error`, `loading`, `loadingMode` | Configure interactivity, error state and loading appearance. Read-only text can receive focus and be copied. |
-| `variant`, `size`, `line`, `hint`, `placeholder` | Configure the appearance, dimensions, border and prompt. |
-| `textColor`, `focusColor`, `blurColor` | Set the text color and prompt colors for focused and unfocused states. |
+| `variant`, `size`, `status`, `hint`, `placeholder` | Configure the appearance, dimensions, semantic status, floating hint, and prompt. |
 | `maxLength`, `wordLength`, `wordSlice`, `showWordLimit` | Typing and selection use the same length rules. Supply a custom counter and truncation function, or use `{ length, errorOnly: true }` to flag excess length. |
 | `enterKeyHint`, `ariaLabel`, `name` | Set the mobile keyboard action hint, accessible name and native input attributes. Native aria-label, aria-labelledby and aria-describedby are supported. |
 

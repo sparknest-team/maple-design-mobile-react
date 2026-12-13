@@ -25,7 +25,7 @@ export default function InboxBadge() {
 | `children`, `description`, `mode` | Children provide the host, with description as a fallback. The default mode is floating. A standalone badge uses inline layout. |
 | `position`, `inlinePosition` | Floating positions are top-left, top-right (default), bottom-left, bottom-right, left and right. They stay physical in RTL. Inline start and end (default) follow writing direction. |
 | `offsetX`, `offsetY` | Finite pixel offsets default to 0. Inline mode uses only offsetY, applied to the corresponding block margin. |
-| `size`, `status`, `variant` | Defaults are md, danger and default. The other variant is outline. |
+| `size`, `status`, `variant` | Defaults are md, danger and default. Other variants are outline and tonal. |
 | `color`, `textColor` | color sets the fill or outline. textColor overrides the marker text color. |
 
 The ref points to the root span. Native attributes, including ARIA attributes, pass through to that element.

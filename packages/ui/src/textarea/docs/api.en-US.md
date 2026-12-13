@@ -25,14 +25,11 @@ A native form reset discards pending IME composition input. In direct editing, i
 | `variant` | `'outline' \| 'filled' \| 'standard'` | `'outline'` | Field decorator visual variant. |
 | `placeholder` | `string` | - | Placeholder text when empty. |
 | `hint` | `boolean` | `false` | Enables floating hint presentation. |
-| `line` | `boolean` | `true` | Shows the underline in the `'standard'` variant. |
-| `textColor` | `string` | - | Custom input text color. |
-| `focusColor` | `string` | - | Custom focused border/underline color. |
-| `blurColor` | `string` | - | Custom unfocused border/underline color. |
 | `ariaLabel` | `string` | - | Accessible label for the textarea. |
 | `disabled` | `boolean` | `undefined` | Disables the textarea. |
 | `readOnly` | `boolean` | `undefined` | Makes the textarea read-only. |
 | `error` | `boolean` | `undefined` | Applies validation error styling. |
+| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `loading` | `boolean` | `false` | Displays a loading indicator. |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | Chooses spinner or bottom progress line loading feedback. |
 | `editMode` | `'direct' \| 'popup'` | `'direct'` | Edits in place (`'direct'`) or edits a draft inside a popup (`'popup'`) published on confirmation. |

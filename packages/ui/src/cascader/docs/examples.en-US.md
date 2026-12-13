@@ -36,6 +36,13 @@ Open the selection count to review, remove, or clear draft paths. Clearing keeps
 
 <demo src="../example/demos/ManageSelectedPaths.en-US.tsx"></demo>
 
+
+## Appearance and states
+
+### Field appearance
+
+<demo src="../example/demos/FieldAppearance.en-US.tsx"></demo>
+
 ## Search and editing
 
 ### Search along a path
@@ -103,7 +110,3 @@ Focus the first item and press Arrow Up to wrap to the last option. Press it aga
 Open Port, then open Original berth to start loading. Replace the option and open Replacement berth. Complete the old request before the current one. Only the current child appears.
 
 <demo src="../example/demos/ChildSourceReplacement.en-US.tsx"></demo>
-
-### Field appearance
-
-<demo src="../example/demos/FieldAppearance.en-US.tsx"></demo>

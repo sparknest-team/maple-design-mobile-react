@@ -51,7 +51,7 @@ export default function FormFieldPresentation() {
           value={editMode}
           aria-label="Form Presentation"
           options={modeOptions}
-          variant="button"
+          variant="enclosed"
           size="sm"
           editMode="direct"
           onValueChange={(v) => {
@@ -64,7 +64,7 @@ export default function FormFieldPresentation() {
           value={layout}
           aria-label="layout"
           options={layoutOptions}
-          variant="button"
+          variant="enclosed"
           size="sm"
           editMode="direct"
           onValueChange={(v) => {

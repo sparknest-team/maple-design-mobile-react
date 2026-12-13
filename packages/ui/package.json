@@ -1959,36 +1959,6 @@
         "default": "./es/themes/dark/index.cjs"
       }
     },
-    "./themes/maple-dark": {
-      "import": {
-        "types": "./es/themes/maple-dark/index.d.ts",
-        "default": "./es/themes/maple-dark/index.js"
-      },
-      "require": {
-        "types": "./es/themes/maple-dark/index.d.cts",
-        "default": "./es/themes/maple-dark/index.cjs"
-      }
-    },
-    "./themes/maple-light": {
-      "import": {
-        "types": "./es/themes/maple-light/index.d.ts",
-        "default": "./es/themes/maple-light/index.js"
-      },
-      "require": {
-        "types": "./es/themes/maple-light/index.d.cts",
-        "default": "./es/themes/maple-light/index.cjs"
-      }
-    },
-    "./themes/alps-light": {
-      "import": {
-        "types": "./es/themes/alps-light/index.d.ts",
-        "default": "./es/themes/alps-light/index.js"
-      },
-      "require": {
-        "types": "./es/themes/alps-light/index.d.cts",
-        "default": "./es/themes/alps-light/index.cjs"
-      }
-    },
     "./themes/firefly-light": {
       "import": {
         "types": "./es/themes/firefly-light/index.d.ts",
@@ -2482,7 +2452,7 @@
     "@maple-design/icons-react": "workspace:*",
     "@maple-design/shared-react": "workspace:*",
     "@maple-design/use-react": "workspace:*",
-    "@sparknest/ui-doc-preview-react": "^0.3.2",
+    "@sparknest/ui-doc-preview-react": "^0.5.0",
     "shiki": "4.6.0"
   },
   "dependencies": {

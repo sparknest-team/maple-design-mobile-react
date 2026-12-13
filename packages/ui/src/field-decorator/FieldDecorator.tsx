@@ -28,9 +28,9 @@ export interface FieldDecoratorProps
   value?: unknown;
   size?: FieldDecoratorSize;
   variant?: FieldDecoratorVariant;
+  status?: InputProps["status"];
   hint?: boolean;
   hintCenter?: boolean;
-  line?: boolean;
   focused?: boolean;
   error?: boolean;
   disabled?: boolean;
@@ -38,9 +38,6 @@ export interface FieldDecoratorProps
   clearable?: boolean;
   composing?: boolean;
   cursor?: CSSProperties["cursor"];
-  textColor?: string;
-  focusColor?: string;
-  blurColor?: string;
   prefix?: ReactNode;
   suffix?: ReactNode;
   loadingIcon?: ReactNode;
@@ -82,11 +79,11 @@ const Decorator = forwardRef<FieldDecoratorInstance, FieldDecoratorProps>(
       value,
       size = "md",
       variant = "outline",
+      status,
       disabled = false,
       readOnly = false,
       hint = false,
       hintCenter,
-      line,
       focused = false,
       composing = false,
       error,
@@ -99,9 +96,6 @@ const Decorator = forwardRef<FieldDecoratorInstance, FieldDecoratorProps>(
       onClear,
       renderClearIcon,
       cursor,
-      textColor,
-      focusColor,
-      blurColor,
       placeholder,
       children,
       className,
@@ -124,11 +118,11 @@ const Decorator = forwardRef<FieldDecoratorInstance, FieldDecoratorProps>(
         id={id}
         size={size}
         variant={variant}
+        status={status}
         disabled={disabled}
         readOnly={readOnly}
         hint={hint}
         hintCenter={hintCenter}
-        line={line}
         focused={focused}
         composing={composing}
         error={error}
@@ -136,9 +130,6 @@ const Decorator = forwardRef<FieldDecoratorInstance, FieldDecoratorProps>(
         loading={loading}
         loadingMode={loadingMode}
         loadingIcon={loadingIcon}
-        textColor={textColor}
-        focusColor={focusColor}
-        blurColor={blurColor}
         placeholder={placeholder}
         prefix={prefix}
         suffix={suffix}

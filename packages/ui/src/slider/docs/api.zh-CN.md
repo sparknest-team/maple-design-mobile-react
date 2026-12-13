@@ -24,6 +24,7 @@
 | `disabled` | `boolean` | `undefined` | 是否禁用滑块操作。 |
 | `readOnly` | `boolean` | `undefined` | 是否设为只读状态。 |
 | `error` | `boolean` | `undefined` | 是否展示错误校验态。 |
+| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `activeColor` | `string` | - | 已选中区间轨道颜色。 |
 | `trackColor` | `string` | - | 未选中背景轨道颜色。 |
 | `thumbColor` | `string` | - | 滑块手柄颜色。 |

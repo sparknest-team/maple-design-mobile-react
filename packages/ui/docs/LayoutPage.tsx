@@ -520,22 +520,22 @@ export default function LayoutPage({english}: {english:boolean}) {
   function renderSource(zh: string, en: string) {
     return <DemoSource locale={english ? "en-US" : "zh-CN"} source={english ? en : zh} collapsible />
   }
-  return <LocaleProvider locale={english ? "en-US" : "zh-CN"} messages={{"en-US":enUS,"zh-CN":zhCN}}><main lang={english ? 'en' : 'zh-CN'}>
-    <h1>{english ? 'Layout and feedback' : '布局与反馈'}</h1>
+  return <LocaleProvider locale={english ? "en-US" : "zh-CN"} messages={{"en-US":enUS,"zh-CN":zhCN}}><main className="ds-md-doc" lang={english ? 'en' : 'zh-CN'}>
+    <h1 className="ds-md-heading ds-md-h1">{english ? 'Layout and feedback' : '布局与反馈'}</h1>
     {english ? <EnDemo/> : <ZhDemo/>}
     {renderSource(zh, en)}
-    <section id="verification-code-example">
-      <h2>{english ? 'Pickup code' : '取件码'}</h2>
+    <section id="verification-code-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Pickup code' : '取件码'}</h2>
       {english ? <EnVerificationCode/> : <ZhVerificationCode/>}
       {renderSource(zhVerificationCode, enVerificationCode)}
     </section>
-    <section id="input-number-example">
-      <h2>{english ? 'InputNumber' : '数字输入框'}</h2>
+    <section id="input-number-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'InputNumber' : '数字输入框'}</h2>
       {english ? <EnInputNumber/> : <ZhInputNumber/>}
       {renderSource(zhInputNumber, enInputNumber)}
     </section>
-    <section id="slider-example">
-      <h2>{english ? 'Slider' : '滑块'}</h2>
+    <section id="slider-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Slider' : '滑块'}</h2>
       {english ? <EnSlider/> : <ZhSlider/>}
       {renderSource(zhSlider, enSlider)}
       {english ? <EnSliderVertical/> : <ZhSliderVertical/>}
@@ -543,475 +543,475 @@ export default function LayoutPage({english}: {english:boolean}) {
       {english ? <EnSliderGesture/> : <ZhSliderGesture/>}
       {renderSource(zhSliderGesture, enSliderGesture)}
     </section>
-    <section id="input-tag-example">
-      <h2>{english ? 'Delivery cities' : '配送城市'}</h2>
+    <section id="input-tag-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Delivery cities' : '配送城市'}</h2>
       {english ? <EnInputTag/> : <ZhInputTag/>}
       {renderSource(zhInputTag, enInputTag)}
     </section>
-    <section id="number-keyboard-example">
-      <h2>{english ? 'NumberKeyboard' : '数字键盘'}</h2>
+    <section id="number-keyboard-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'NumberKeyboard' : '数字键盘'}</h2>
       {english ? <EnNumberKeyboard/> : <ZhNumberKeyboard/>}
       {renderSource(zhNumberKeyboard, enNumberKeyboard)}
     </section>
-    <section id="tab-bar-example">
-      <h2>{english ? 'TabBar' : '底部导航'}</h2>
+    <section id="tab-bar-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'TabBar' : '底部导航'}</h2>
       {english ? <EnTabBar/> : <ZhTabBar/>}
       {renderSource(zhTabBar, enTabBar)}
     </section>
-    <section id="pull-refresh-example">
-      <h2>{english ? 'PullRefresh' : '下拉刷新'}</h2>
+    <section id="pull-refresh-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'PullRefresh' : '下拉刷新'}</h2>
       {english ? <EnPullRefresh/> : <ZhPullRefresh/>}
       {renderSource(zhPullRefresh, enPullRefresh)}
     </section>
-    <section id="lazy-example">
-      <h2>{english ? 'Lazy images' : '图片懒加载'}</h2>
+    <section id="lazy-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Lazy images' : '图片懒加载'}</h2>
       {english ? <EnLazy/> : <ZhLazy/>}
       {renderSource(zhLazy, enLazy)}
     </section>
-    <section id="fab-example">
-      <h2>{english ? 'Floating action button' : '浮动操作按钮'}</h2>
+    <section id="fab-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Floating action button' : '浮动操作按钮'}</h2>
       {english ? <EnFab/> : <ZhFab/>}
       {renderSource(zhFab, enFab)}
     </section>
-    <section id="carousel-example">
-      <h2>{english ? "Trip preview" : "行程预览"}</h2>
+    <section id="carousel-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? "Trip preview" : "行程预览"}</h2>
       {english ? <EnCarousel/> : <ZhCarousel/>}
       {renderSource(zhCarousel, enCarousel)}
     </section>
-    <section id="index-bar-example">
-      <h2>{english ? "Station directory" : "车站索引"}</h2>
+    <section id="index-bar-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? "Station directory" : "车站索引"}</h2>
       {english ? <EnIndexBar/> : <ZhIndexBar/>}
       {renderSource(zhIndexBar, enIndexBar)}
     </section>
-    <section id="message-example">
-      <h2>{english ? "Draft notifications" : "草稿通知"}</h2>
+    <section id="message-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? "Draft notifications" : "草稿通知"}</h2>
       {english ? <EnMessage/> : <ZhMessage/>}
       {renderSource(zhMessage, enMessage)}
     </section>
-    <section id="select-example">
-      <h2>{english ? "Delivery stops" : "配送站点"}</h2>
+    <section id="select-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? "Delivery stops" : "配送站点"}</h2>
       {english ? <EnSelect/> : <ZhSelect/>}
       {renderSource(zhSelect, enSelect)}
-      <h2>{english ? "Review owners" : "审核负责人"}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? "Review owners" : "审核负责人"}</h2>
       {english ? <EnPeopleSelect/> : <ZhPeopleSelect/>}
       {renderSource(zhPeopleSelect, enPeopleSelect)}
-      <h2>{english ? "Team directory" : "团队通讯录"}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? "Team directory" : "团队通讯录"}</h2>
       {english ? <EnTeamDirectory/> : <ZhTeamDirectory/>}
       {renderSource(zhTeamDirectory, enTeamDirectory)}
     </section>
-    <section id="search-field-example">
-      <h2>{english ? "Find by name or code" : "按站名或编号查找"}</h2>
+    <section id="search-field-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? "Find by name or code" : "按站名或编号查找"}</h2>
       {english ? <EnSearchField/> : <ZhSearchField/>}
       {renderSource(zhSearchField, enSearchField)}
     </section>
-    <section id="search-example">
-      <h2>{english ? "Find a stop" : "查找站点"}</h2>
+    <section id="search-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? "Find a stop" : "查找站点"}</h2>
       {english ? <EnSearch/> : <ZhSearch/>}
       {renderSource(zhSearch, enSearch)}
     </section>
-    <section id="auto-complete-example">
-      <h2>{english ? "Destination suggestions" : "目的地建议"}</h2>
+    <section id="auto-complete-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? "Destination suggestions" : "目的地建议"}</h2>
       {english ? <EnAutoComplete/> : <ZhAutoComplete/>}
       {renderSource(zhAutoComplete, enAutoComplete)}
     </section>
-    <section id="time-range-example">
-      <h2>{english ? "Overnight service window" : "跨午夜服务时段"}</h2>
+    <section id="time-range-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? "Overnight service window" : "跨午夜服务时段"}</h2>
       {english ? <EnTimeRange/> : <ZhTimeRange/>}
       {renderSource(zhTimeRange, enTimeRange)}
     </section>
-    <section id="time-range-seconds-example">
-      <h2>{english ? "Time range with seconds" : "精确到秒的时间范围"}</h2>
+    <section id="time-range-seconds-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? "Time range with seconds" : "精确到秒的时间范围"}</h2>
       {english ? <EnTimeRangeSeconds/> : <ZhTimeRangeSeconds/>}
       {renderSource(zhTimeRangeSeconds, enTimeRangeSeconds)}
     </section>
-    <section id="time-example">
-      <h2>{english ? "Choose a pickup time" : "选择取件时间"}</h2>
+    <section id="time-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? "Choose a pickup time" : "选择取件时间"}</h2>
       {english ? <EnTime/> : <ZhTime/>}
       {renderSource(zhTime, enTime)}
     </section>
-    <section id="time-panel-example">
-      <h2>{english ? "TimePicker confirmation" : "TimePicker 面板确认"}</h2>
+    <section id="time-panel-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? "TimePicker confirmation" : "TimePicker 面板确认"}</h2>
       {english ? <EnTimePanel/> : <ZhTimePanel/>}
       {renderSource(zhTimePanel, enTimePanel)}
     </section>
-    <section id="mention-example">
-      <h2>{english ? "Order filters" : "订单筛选"}</h2>
+    <section id="mention-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? "Order filters" : "订单筛选"}</h2>
       {english ? <EnNavMenu/> : <ZhNavMenu/>}
       {renderSource(zhNavMenu, enNavMenu)}
-      <h2>{english ? "Mention a teammate" : "提及同事"}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? "Mention a teammate" : "提及同事"}</h2>
       {english ? <EnMention/> : <ZhMention/>}
       {renderSource(zhMention, enMention)}
     </section>
-    <section id="dialog-example">
-      <h2>{english ? "Archive draft" : "归档草稿"}</h2>
+    <section id="dialog-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? "Archive draft" : "归档草稿"}</h2>
       {english ? <EnDialog/> : <ZhDialog/>}
       {renderSource(zhDialog, enDialog)}
     </section>
-    <section id="carousel-gallery-example">
-      <h2>{english ? "Coastal stops" : "海岸站点"}</h2>
+    <section id="carousel-gallery-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? "Coastal stops" : "海岸站点"}</h2>
       {english ? <EnCarouselGallery/> : <ZhCarouselGallery/>}
       {renderSource(zhCarouselGallery, enCarouselGallery)}
     </section>
-    <section id="upload-example">
-      <h2>{english ? 'Expense attachments' : '报销附件'}</h2>
+    <section id="upload-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Expense attachments' : '报销附件'}</h2>
       {english ? <EnUpload/> : <ZhUpload/>}
       {renderSource(zhUpload, enUpload)}
       {english ? <EnUploadEditor/> : <ZhUploadEditor/>}
       {renderSource(zhUploadEditor, enUploadEditor)}
     </section>
-    <section id="cascader-example">
-      <h2>{english ? 'Cascader' : '级联选择器'}</h2>
+    <section id="cascader-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Cascader' : '级联选择器'}</h2>
       {english ? <EnCascader/> : <ZhCascader/>}
       {renderSource(zhCascader, enCascader)}
     </section>
-    <section id="picker-example">
-      <h2>{english ? 'Picker' : '滚轮选择器'}</h2>
+    <section id="picker-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Picker' : '滚轮选择器'}</h2>
       {english ? <EnPicker/> : <ZhPicker/>}
       {renderSource(zhPicker, enPicker)}
     </section>
-    <section id="delivery-region-example">
-      <h2>{english ? 'Cascading region picker' : '地区级联选择'}</h2>
+    <section id="delivery-region-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Cascading region picker' : '地区级联选择'}</h2>
       {english ? <EnDeliveryRegion/> : <ZhDeliveryRegion/>}
       {renderSource(zhDeliveryRegion, enDeliveryRegion)}
     </section>
-    <section id="floating-panel-example">
-      <h2>{english ? 'Floating panel' : '浮动面板'}</h2>
+    <section id="floating-panel-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Floating panel' : '浮动面板'}</h2>
       {english ? <EnFloatingPanel/> : <ZhFloatingPanel/>}
       {renderSource(zhFloatingPanel, enFloatingPanel)}
     </section>
-    <section id="drag-example">
-      <h2>{english ? 'Drag' : '拖动'}</h2>
+    <section id="drag-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Drag' : '拖动'}</h2>
       {english ? <EnDrag/> : <ZhDrag/>}
       {renderSource(zhDrag, enDrag)}
     </section>
-    <section id="swipe-cell-example">
-      <h2>{english ? 'Swipe cell' : '滑动单元格'}</h2>
+    <section id="swipe-cell-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Swipe cell' : '滑动单元格'}</h2>
       {english ? <EnSwipeCell/> : <ZhSwipeCell/>}
       {renderSource(zhSwipeCell, enSwipeCell)}
     </section>
-    <section id="field-decorator-example">
-      <h2>{english ? 'Field decorator' : '字段外壳'}</h2>
+    <section id="field-decorator-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Field decorator' : '字段外壳'}</h2>
       {english ? <EnFieldDecorator/> : <ZhFieldDecorator/>}
       {renderSource(zhFieldDecorator, enFieldDecorator)}
     </section>
-    <section id="date-picker-example">
-      <h2>{english ? 'Date pickers' : '日期选择器'}</h2>
+    <section id="date-picker-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Date pickers' : '日期选择器'}</h2>
       {english ? <EnDatePicker/> : <ZhDatePicker/>}
       {renderSource(zhDatePicker, enDatePicker)}
     </section>
-    <section id="signature-example">
-      <h2>{english ? 'Signature' : '签名板'}</h2>
+    <section id="signature-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Signature' : '签名板'}</h2>
       {english ? <EnSignature/> : <ZhSignature/>}
       {renderSource(zhSignature, enSignature)}
     </section>
-    <section id="code-example">
-      <h2>{english ? 'Code' : '代码高亮'}</h2>
+    <section id="code-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Code' : '代码高亮'}</h2>
       {english ? <EnCode/> : <ZhCode/>}
       {renderSource(zhCode, enCode)}
     </section>
-    <section id="tabs-example">
-      <h2>{english ? 'Tabs' : '标签页'}</h2>
+    <section id="tabs-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Tabs' : '标签页'}</h2>
       {english ? <EnTabs/> : <ZhTabs/>}
       {renderSource(zhTabs, enTabs)}
     </section>
-    <section id="list-example">
-      <h2>{english ? 'List' : '列表'}</h2>
+    <section id="list-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'List' : '列表'}</h2>
       {english ? <EnList/> : <ZhList/>}
       {renderSource(zhList, enList)}
-      <h2>{english ? 'Dispatch manifest' : '出库清单'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Dispatch manifest' : '出库清单'}</h2>
       {english ? <EnTable/> : <ZhTable/>}
       {renderSource(zhTable, enTable)}
-      <h2>{english ? 'Merge delivery routes' : '合并配送线路'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Merge delivery routes' : '合并配送线路'}</h2>
       {english ? <EnTableSpan/> : <ZhTableSpan/>}
       {renderSource(zhTableSpan, enTableSpan)}
-      <h2>{english ? 'Select depots' : '选择配送站'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Select depots' : '选择配送站'}</h2>
       {english ? <EnTableSelection/> : <ZhTableSelection/>}
       {renderSource(zhTableSelection, enTableSelection)}
-      <h2>{english ? 'Expand delivery areas' : '展开配送区域'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Expand delivery areas' : '展开配送区域'}</h2>
       {english ? <EnTableExpansion/> : <ZhTableExpansion/>}
       {renderSource(zhTableExpansion, enTableExpansion)}
-      <h2>{english ? 'Virtual depot directory' : '虚拟滚动配送站目录'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Virtual depot directory' : '虚拟滚动配送站目录'}</h2>
       {english ? <EnTableVirtual/> : <ZhTableVirtual/>}
       {renderSource(zhTableVirtual, enTableVirtual)}
     </section>
-    <section id="skeleton-example">
-      <h2>{english ? 'Delivery preview' : '配送预览'}</h2>
+    <section id="skeleton-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Delivery preview' : '配送预览'}</h2>
       {english ? <EnSkeleton/> : <ZhSkeleton/>}
       {renderSource(zhSkeleton, enSkeleton)}
     </section>
-    <section id="safe-area-example">
-      <h2>{english ? 'Footer safe area' : '页脚安全区'}</h2>
+    <section id="safe-area-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Footer safe area' : '页脚安全区'}</h2>
       {english ? <EnSafeArea/> : <ZhSafeArea/>}
       {renderSource(zhSafeArea, enSafeArea)}
     </section>
-    <section id="tag-example">
-      <h2>{english ? 'Delivery tag' : '配送标签'}</h2>
+    <section id="tag-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Delivery tag' : '配送标签'}</h2>
       {english ? <EnTag/> : <ZhTag/>}
       {renderSource(zhTag, enTag)}
     </section>
-    <section id="paper-example">
-      <h2>{english ? 'Parcel surface' : '包裹信息面板'}</h2>
+    <section id="paper-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Parcel surface' : '包裹信息面板'}</h2>
       {english ? <EnPaper/> : <ZhPaper/>}
       {renderSource(zhPaper, enPaper)}
     </section>
-    <section id="row-col-example">
-      <h2>{english ? 'Responsive delivery form' : '响应式配送表单'}</h2>
+    <section id="row-col-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Responsive delivery form' : '响应式配送表单'}</h2>
       {english ? <EnRowCol/> : <ZhRowCol/>}
       {renderSource(zhRowCol, enRowCol)}
     </section>
-    <section id="space-example">
-      <h2>{english ? 'Workflow spacing' : '流程间距'}</h2>
+    <section id="space-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Workflow spacing' : '流程间距'}</h2>
       {english ? <EnSpace/> : <ZhSpace/>}
       {renderSource(zhSpace, enSpace)}
     </section>
-    <section id="divider-example">
-      <h2>{english ? 'Section divider' : '分组分割线'}</h2>
+    <section id="divider-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Section divider' : '分组分割线'}</h2>
       {english ? <EnDivider/> : <ZhDivider/>}
       {renderSource(zhDivider, enDivider)}
     </section>
-    <section id="badge-example">
-      <h2>{english ? 'Unread message badge' : '未读消息徽标'}</h2>
+    <section id="badge-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Unread message badge' : '未读消息徽标'}</h2>
       {english ? <EnBadge/> : <ZhBadge/>}
       {renderSource(zhBadge, enBadge)}
     </section>
-    <section id="textarea-example">
-      <h2>{english ? 'Textarea' : '多行文本框'}</h2>
+    <section id="textarea-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Textarea' : '多行文本框'}</h2>
       {english ? <EnTextarea/> : <ZhTextarea/>}
       {renderSource(zhTextarea, enTextarea)}
-      <h2>{english ? "Parcel numbers" : "多行包裹编号"}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? "Parcel numbers" : "多行包裹编号"}</h2>
       {english ? <EnParcelNumbers/> : <ZhParcelNumbers/>}
       {renderSource(zhParcelNumbers, enParcelNumbers)}
-      <h2>{english ? "Edit handover notes" : "编辑交接记录"}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? "Edit handover notes" : "编辑交接记录"}</h2>
       {english ? <EnHandoverNotes/> : <ZhHandoverNotes/>}
       {renderSource(zhHandoverNotes, enHandoverNotes)}
     </section>
-    <section id="watermark-example">
-      <h2>{english ? 'Watermark' : '水印'}</h2>
+    <section id="watermark-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Watermark' : '水印'}</h2>
       {english ? <EnWatermark/> : <ZhWatermark/>}
       {renderSource(zhWatermark, enWatermark)}
     </section>
-    <section id="steps-example">
-      <h2>{english ? 'Shipment progress' : '发货进度'}</h2>
+    <section id="steps-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Shipment progress' : '发货进度'}</h2>
       {english ? <EnSteps/> : <ZhSteps/>}
       {renderSource(zhSteps, enSteps)}
     </section>
-    <section id="pagination-example">
-      <h2>{english ? 'Order pagination' : '订单分页'}</h2>
+    <section id="pagination-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Order pagination' : '订单分页'}</h2>
       {english ? <EnPagination/> : <ZhPagination/>}
       {renderSource(zhPagination, enPagination)}
     </section>
-    <section id="loading-bar-example">
-      <h2>{english ? 'Loading progress' : '加载进度'}</h2>
+    <section id="loading-bar-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Loading progress' : '加载进度'}</h2>
       {english ? <EnLoadingBar/> : <ZhLoadingBar/>}
       {renderSource(zhLoadingBar, enLoadingBar)}
     </section>
-    <section id="notice-bar-example">
-      <h2>{english ? 'Delivery notice' : '配送公告'}</h2>
+    <section id="notice-bar-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Delivery notice' : '配送公告'}</h2>
       {english ? <EnNoticeBar/> : <ZhNoticeBar/>}
       {renderSource(zhNoticeBar, enNoticeBar)}
     </section>
-    <section id="feedback-example">
-      <h2>{english ? 'Notification preferences' : '通知偏好'}</h2>
+    <section id="feedback-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Notification preferences' : '通知偏好'}</h2>
       {english ? <EnFeedback/> : <ZhFeedback/>}
       {renderSource(zhFeedback, enFeedback)}
       {english ? <EnAlertAppearance/> : <ZhAlertAppearance/>}
       {renderSource(zhAlertAppearance, enAlertAppearance)}
     </section>
-    <section id="empty-example">
-      <h2>{english ? 'Empty state' : '空状态'}</h2>
+    <section id="empty-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Empty state' : '空状态'}</h2>
       {english ? <EnEmpty/> : <ZhEmpty/>}
       {renderSource(zhEmpty, enEmpty)}
     </section>
-    <section id="loading-example">
-      <h2>{english ? 'Loading state' : '加载状态'}</h2>
+    <section id="loading-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Loading state' : '加载状态'}</h2>
       {english ? <EnLoading/> : <ZhLoading/>}
       {renderSource(zhLoading, enLoading)}
     </section>
-    <section id="loading-overlay-example">
-      <h2>{english ? 'Overlay on an existing element' : '为现有元素添加遮罩'}</h2>
+    <section id="loading-overlay-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Overlay on an existing element' : '为现有元素添加遮罩'}</h2>
       {english ? <EnOverlay/> : <ZhOverlay/>}
       {renderSource(zhOverlay, enOverlay)}
     </section>
-    <section id="avatar-example">
-      <h2>{english ? 'Avatar' : '头像'}</h2>
+    <section id="avatar-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Avatar' : '头像'}</h2>
       {english ? <EnAvatar/> : <ZhAvatar/>}
       {renderSource(zhAvatar, enAvatar)}
     </section>
-    <section id="profile-image-fallback-example">
-      <h2>{english ? 'Profile image fallback' : '头像加载失败'}</h2>
+    <section id="profile-image-fallback-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Profile image fallback' : '头像加载失败'}</h2>
       {english ? <EnProfileFallback/> : <ZhProfileFallback/>}
       {renderSource(zhProfileFallback, enProfileFallback)}
     </section>
-    <section id="reviewers-example">
-      <h2>{english ? 'Reviewer group' : '审核人分组'}</h2>
+    <section id="reviewers-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Reviewer group' : '审核人分组'}</h2>
       {english ? <EnReviewers/> : <ZhReviewers/>}
       {renderSource(zhReviewers, enReviewers)}
     </section>
-    <section id="tooltip-example">
-      <h2>{english ? 'Tooltip' : '文字提示'}</h2>
+    <section id="tooltip-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Tooltip' : '文字提示'}</h2>
       {english ? <EnTooltip/> : <ZhTooltip/>}
       {renderSource(zhTooltip, enTooltip)}
     </section>
-    <section id="trigger-example">
-      <h2>{english ? 'Custom popup' : '自定义浮层'}</h2>
+    <section id="trigger-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Custom popup' : '自定义浮层'}</h2>
       {english ? <EnTrigger/> : <ZhTrigger/>}
       {renderSource(zhTrigger, enTrigger)}
     </section>
-    <section id="switch-example">
-      <h2>{english ? 'Switch' : '开关'}</h2>
+    <section id="switch-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Switch' : '开关'}</h2>
       {english ? <EnSwitch/> : <ZhSwitch/>}
       {renderSource(zhSwitch, enSwitch)}
     </section>
-    <section id="switch-editor-example">
-      <h2>{english ? 'Save after confirmation' : '确认后保存'}</h2>
+    <section id="switch-editor-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Save after confirmation' : '确认后保存'}</h2>
       {english ? <EnSwitchEditor/> : <ZhSwitchEditor/>}
       {renderSource(zhSwitchEditor, enSwitchEditor)}
     </section>
-    <section id="form-example">
-      <h2>{english ? 'Inherited form state' : '表单状态继承'}</h2>
+    <section id="form-example" className="example-group">
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Inherited form state' : '表单状态继承'}</h2>
       {english ? <EnForm/> : <ZhForm/>}
       {renderSource(zhForm, enForm)}
-      <h2>{english ? 'Custom form fields' : '自定义表单字段'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Custom form fields' : '自定义表单字段'}</h2>
       {english ? <EnFormField/> : <ZhFormField/>}
       {renderSource(zhFormField, enFormField)}
-      <h2>{english ? 'Standalone field validation' : '独立字段校验'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Standalone field validation' : '独立字段校验'}</h2>
       {english ? <EnFormValidation/> : <ZhFormValidation/>}
       {renderSource(zhFormValidation, enFormValidation)}
-      <h2>{english ? 'Links' : '链接'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Links' : '链接'}</h2>
       {english ? <EnLink/> : <ZhLink/>}
       {renderSource(zhLink, enLink)}
-      <h2>{english ? 'Card' : '卡片'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Card' : '卡片'}</h2>
       {english ? <EnCard/> : <ZhCard/>}
       {renderSource(zhCard, enCard)}
-      <h2>{english ? 'CountTo' : '数字滚动'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'CountTo' : '数字滚动'}</h2>
       {english ? <EnCountTo/> : <ZhCountTo/>}
       {renderSource(zhCountTo, enCountTo)}
-      <h2>{english ? 'Statistic' : '统计数值'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Statistic' : '统计数值'}</h2>
       {english ? <EnStatistic/> : <ZhStatistic/>}
       {renderSource(zhStatistic, enStatistic)}
       {english ? <EnGrowth/> : <ZhGrowth/>}
       {renderSource(zhGrowthSource, enGrowthSource)}
-      <h2>{english ? 'Countdown' : '倒计时'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Countdown' : '倒计时'}</h2>
       {english ? <EnCountdown/> : <ZhCountdown/>}
       {renderSource(zhCountdown, enCountdown)}
-      <h2>{english ? 'Breadcrumb' : '面包屑'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Breadcrumb' : '面包屑'}</h2>
       {english ? <EnBreadcrumb/> : <ZhBreadcrumb/>}
       {renderSource(zhBreadcrumb, enBreadcrumb)}
-      <h2>{english ? 'Menu' : '菜单'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Menu' : '菜单'}</h2>
       {english ? <EnMenu/> : <ZhMenu/>}
       {renderSource(zhMenu, enMenu)}
-      <h2>{english ? 'SplitButton' : '分裂按钮'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'SplitButton' : '分裂按钮'}</h2>
       {english ? <EnSplitButton/> : <ZhSplitButton/>}
       {renderSource(zhSplitButton, enSplitButton)}
-      <h2>{english ? 'Page header' : '页头'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Page header' : '页头'}</h2>
       {english ? <EnPageHeader/> : <ZhPageHeader/>}
       {renderSource(zhPageHeader, enPageHeader)}
-      <h2>{english ? 'Section' : '分区'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Section' : '分区'}</h2>
       {english ? <EnSection/> : <ZhSection/>}
       {renderSource(zhSection, enSection)}
-      <h2>{english ? 'Back to top' : '回到顶部'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Back to top' : '回到顶部'}</h2>
       {english ? <EnBackTop/> : <ZhBackTop/>}
       {renderSource(zhBackTop, enBackTop)}
-      <h2>{english ? 'Infinite scroll' : '无限滚动'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Infinite scroll' : '无限滚动'}</h2>
       {english ? <EnInfiniteScroll/> : <ZhInfiniteScroll/>}
       {renderSource(zhInfiniteScroll, enInfiniteScroll)}
-      <h2>{english ? 'Affix' : '固钉'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Affix' : '固钉'}</h2>
       {english ? <EnAffix/> : <ZhAffix/>}
       {renderSource(zhAffix, enAffix)}
       {english ? <EnAffixBottom/> : <ZhAffixBottom/>}
       {renderSource(zhAffixBottom, enAffixBottom)}
-      <h2>{english ? 'Collapse' : '折叠面板'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Collapse' : '折叠面板'}</h2>
       {english ? <EnCollapse/> : <ZhCollapse/>}
       {renderSource(zhCollapse, enCollapse)}
-      <h2>{english ? 'Ellipsis' : '文本省略'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Ellipsis' : '文本省略'}</h2>
       {english ? <EnEllipsis/> : <ZhEllipsis/>}
       {renderSource(zhEllipsis, enEllipsis)}
-      <h2>{english ? 'Checkbox' : '复选框'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Checkbox' : '复选框'}</h2>
       {english ? <EnCheckbox/> : <ZhCheckbox/>}
       {renderSource(zhCheckbox, enCheckbox)}
-      <h2>{english ? 'Radio' : '单选框'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Radio' : '单选框'}</h2>
       {english ? <EnRadio/> : <ZhRadio/>}
       {renderSource(zhRadio, enRadio)}
-      <h3>{english ? 'Data-driven groups' : '通过数据声明分组'}</h3>
+      <h3 className="ds-md-heading ds-md-h3">{english ? 'Data-driven groups' : '通过数据声明分组'}</h3>
       {english ? <EnRadioOptions/> : <ZhRadioOptions/>}
       {renderSource(zhRadioOptionsSource, enRadioOptionsSource)}
-      <h2>{english ? 'Rate' : '评分'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Rate' : '评分'}</h2>
       {english ? <EnRate/> : <ZhRate/>}
       {renderSource(zhRate, enRate)}
       {english ? <EnRateAppearance/> : <ZhRateAppearance/>}
       {renderSource(zhRateAppearance, enRateAppearance)}
       {english ? <EnRateRules/> : <ZhRateRules/>}
       {renderSource(zhRateRules, enRateRules)}
-      <h2>{english ? 'Icon' : '图标'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Icon' : '图标'}</h2>
       {english ? <EnIcon/> : <ZhIcon/>}
       {renderSource(zhIcon, enIcon)}
       {english ? <EnIconCatalog/> : <ZhIconCatalog/>}
       {renderSource(zhIconCatalog, enIconCatalog)}
-      <h2>{english ? 'Grid' : '网格'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Grid' : '网格'}</h2>
       {english ? <EnGrid/> : <ZhGrid/>}
       {renderSource(zhGrid, enGrid)}
-      <h2>{english ? 'Confirm checkbox changes' : '复选框编辑确认'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Confirm checkbox changes' : '复选框编辑确认'}</h2>
       {english ? <EnCheckboxEditor/> : <ZhCheckboxEditor/>}
       {renderSource(zhCheckboxEditor, enCheckboxEditor)}
-      <h2>{english ? 'Theme provider' : '主题提供者'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Theme provider' : '主题提供者'}</h2>
       {english ? <EnThemeProvider/> : <ZhThemeProvider/>}
       {renderSource(zhThemeProvider, enThemeProvider)}
-      <h2>{english ? 'Global interaction settings' : '全局交互设置'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Global interaction settings' : '全局交互设置'}</h2>
       {english ? <EnContext/> : <ZhContext/>}
       {renderSource(zhContext, enContext)}
-      <h2>{english ? 'Ripple' : '涟漪'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Ripple' : '涟漪'}</h2>
       {english ? <EnRipple/> : <ZhRipple/>}
       {renderSource(zhRipple, enRipple)}
-      <h2>{english ? 'Hover' : '悬停'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Hover' : '悬停'}</h2>
       {english ? <EnHover/> : <ZhHover/>}
       {renderSource(zhHover, enHover)}
-      <h2>{english ? 'Fabric sample' : '布料色样'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Fabric sample' : '布料色样'}</h2>
       {english ? <EnImageThumbnail/> : <ZhImageThumbnail/>}
       {renderSource(zhImageThumbnail, enImageThumbnail)}
-      <h2>{english ? 'Share options' : '分享方式'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Share options' : '分享方式'}</h2>
       {english ? <EnShareOptions/> : <ZhShareOptions/>}
       {renderSource(zhShareOptions, enShareOptions)}
-      <h2>{english ? 'Delivery instructions' : '配送说明'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Delivery instructions' : '配送说明'}</h2>
       {english ? <EnDeliverySheet/> : <ZhDeliverySheet/>}
       {renderSource(zhDeliverySheet, enDeliverySheet)}
-      <h2>{english ? 'Delivery address' : '配送地址'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Delivery address' : '配送地址'}</h2>
       {english ? <EnAddressCell/> : <ZhAddressCell/>}
       {renderSource(zhAddressCell, enAddressCell)}
-      <h2>{english ? 'Trail map gallery' : '步道地图集'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Trail map gallery' : '步道地图集'}</h2>
       {english ? <EnImageGallery/> : <ZhImageGallery/>}
       {renderSource(zhImageGallery, enImageGallery)}
-      <h2>{english ? 'Image preview' : '图片预览'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Image preview' : '图片预览'}</h2>
       {english ? <EnImagePreview/> : <ZhImagePreview/>}
       {renderSource(zhImagePreview, enImagePreview)}
-      <h2>{english ? 'Overlay' : '背景层'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Overlay' : '背景层'}</h2>
       {english ? <EnBackdrop/> : <ZhBackdrop/>}
       {renderSource(zhBackdrop, enBackdrop)}
-      <section id="elevation-example">
-        <h2>{english ? 'Elevation' : '阴影层级'}</h2>
+      <section id="elevation-example" className="example-group">
+        <h2 className="ds-md-heading ds-md-h2">{english ? 'Elevation' : '阴影层级'}</h2>
         {english ? <EnElevation/> : <ZhElevation/>}
         {renderSource(zhElevation, enElevation)}
       </section>
-      <h2>{english ? 'Built-in themes' : '内置主题'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Built-in themes' : '内置主题'}</h2>
       {english ? <EnThemes/> : <ZhThemes/>}
       {renderSource(zhThemes, enThemes)}
-      <section id="provider-example">
-        <h2>{english ? 'Local translations' : '局部语言配置'}</h2>
+      <section id="provider-example" className="example-group">
+        <h2 className="ds-md-heading ds-md-h2">{english ? 'Local translations' : '局部语言配置'}</h2>
         {english ? <EnProvider/> : <ZhProvider/>}
         {renderSource(zhProvider, enProvider)}
       </section>
-      <h2>{english ? 'Timeline' : '时间轴'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Timeline' : '时间轴'}</h2>
       {english ? <EnTimeline/> : <ZhTimeline/>}
       {renderSource(zhTimeline, enTimeline)}
-      <h2>{english ? 'Progress group' : '分组进度条'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Progress group' : '分组进度条'}</h2>
       {english ? <EnProgressGroup/> : <ZhProgressGroup/>}
       {renderSource(zhProgressGroup, enProgressGroup)}
-      <h2>{english ? 'Progress' : '进度条'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Progress' : '进度条'}</h2>
       {english ? <EnProgress/> : <ZhProgress/>}
       {renderSource(zhProgress, enProgress)}
-      <h2>{english ? 'Result' : '结果页'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Result' : '结果页'}</h2>
       {english ? <EnResult/> : <ZhResult/>}
       {renderSource(zhResult, enResult)}
-      <h2>{english ? 'Field feedback' : '字段反馈'}</h2>
+      <h2 className="ds-md-heading ds-md-h2">{english ? 'Field feedback' : '字段反馈'}</h2>
       {english ? <EnDetails/> : <ZhDetails/>}
       {renderSource(zhDetails, enDetails)}
     </section>

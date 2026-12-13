@@ -66,15 +66,15 @@ export function StyleTopicPage({ english, topic }: { english: boolean; topic: St
   const { heading, reference, demo } = topics[topic];
   const related = topic === "color" ? "palette" : topic === "palette" ? "color" : undefined;
   return (
-    <main className="guide-page" lang={locale}>
-      <h1>{heading[locale]}</h1>
+    <main className="guide-page ds-md-doc" lang={locale}>
+      <h1 className="ds-md-heading ds-md-h1">{heading[locale]}</h1>
       <a className="guide-link" data-docs-link href={docsHref(styleGuideRoute, locale)}>{english ? "Styles and themes" : "样式与主题"}</a>
       <ComponentApi page={"style-" + topic} english={english} reference={reference[locale]} />
       {related && (
         <a className="guide-link" data-docs-link href={docsHref(styleGuideRoute + "/" + related, locale)}>{topics[related].heading[locale]}</a>
       )}
       <section className="example-card">
-        <h2>{english ? "Example" : "示例"}</h2>
+        <h2 className="ds-md-heading ds-md-h2">{english ? "Example" : "示例"}</h2>
         <LocalizedExample path={`${demo}.${locale}.tsx`} locale={locale} />
       </section>
     </main>

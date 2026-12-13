@@ -31,7 +31,7 @@ export interface CascaderTagItem {
 
 export type CascaderFieldEvents = Pick<React.DOMAttributes<HTMLElement>, "onFocus" | "onBlur" | "onKeyDown">;
 export interface CascaderFieldAppearance extends Pick<FieldDecoratorProps,
-  "size" | "variant" | "error" | "hint" | "line" | "loadingMode" | "textColor" | "focusColor" | "blurColor" |
+  "size" | "variant" | "status" | "error" | "hint" | "loadingMode" |
   "prefix" | "suffix" | "loadingIcon" | "renderClearIcon"> {
   renderSelected?: () => ReactNode;
   renderLabel?: (item: CascaderTagItem) => ReactNode;
@@ -338,10 +338,10 @@ export function DirectCascader(props: DirectProps) {
         onKeyDown={closeOnPanelEscape}>
         <DirectMenu render={props.renderEditor} id={menuId + "-editor"} commitSelection={commitSelection} canInteract={canInteract} query={query} listId={listMode ? listId : undefined} active={activeKey} />
       </div>}>
-    <FieldDecorator className="mp-cascader" size={props.size} variant={props.variant} error={props.error}
+    <FieldDecorator className="mp-cascader" size={props.size} variant={props.variant} status={props.status} error={props.error}
       prefix={props.prefix} suffix={props.suffix} loadingIcon={props.loadingIcon}
-      hint={props.hint} line={props.line} loading={props.busy} loadingMode={props.loadingMode} focused={open}
-      textColor={props.textColor} focusColor={props.focusColor} blurColor={props.blurColor} style={{textAlign:props.textAlign}}
+      hint={props.hint} loading={props.busy} loadingMode={props.loadingMode} focused={open}
+      style={{textAlign:props.textAlign}}
       placeholder={props.placeholder} value={props.text} disabled={disabled} readOnly={props.readOnly} onClick={event => {
       const target = event.target as HTMLElement;
       if (target.closest("[data-field-open-trigger]")) return;

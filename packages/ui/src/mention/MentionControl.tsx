@@ -23,7 +23,7 @@ import { diffMentionText, projectMentionParts, replaceMentionRange, sliceMention
 
 type Field = HTMLInputElement | HTMLTextAreaElement;
 export interface MentionInstance {focus():void; blur():void; refresh():Promise<void>}
-export interface ControlProps extends AriaAttributes, Pick<InputProps, "name" | "form" | "required"> {
+export interface ControlProps extends AriaAttributes, Pick<InputProps, "name" | "form" | "required" | "size" | "variant" | "status" | "error"> {
   ref?: Ref<MentionInstance>;
   id?:string;
   className?:string;
@@ -377,7 +377,7 @@ export const MentionControl = forwardRef<MentionInstance, InternalProps>(functio
     if (disabledAtEvent() || canInteract?.(true) === false) return;
     handleInputKeyDown(event);
   }
-  const shared={value:display,id:props.id,placeholder:props.placeholder,disabled,readOnly,clearable:props.clearable,renderClearIcon:props.renderClearIcon,emptyValue:props.emptyValue,loading:busy,
+  const shared={value:display,id:props.id,placeholder:props.placeholder,disabled,readOnly,size:props.size,variant:props.variant,status:props.status,error:props.error,clearable:props.clearable,renderClearIcon:props.renderClearIcon,emptyValue:props.emptyValue,loading:busy,
     name:props.name,form:props.form,required:props.required,
     "aria-invalid":props["aria-invalid"],"aria-errormessage":props["aria-errormessage"],"aria-required":props["aria-required"],
     editMode:"direct" as const,onChange:change,onClear:(e:SyntheticEvent<HTMLElement>)=>{clearEvent.current=e.nativeEvent;},

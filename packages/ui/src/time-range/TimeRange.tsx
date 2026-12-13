@@ -4,12 +4,13 @@ import { panelPresentation, type TimePanelPresentationProps, type TimePopupPrese
 import { splitInputFormAttributes, type InputFormAttributes } from "../_utils/input-form-attributes";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { timeRangeProps } from "./props";
-import { forwardRef, useCallback, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
+import { forwardRef, useCallback, useContext, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
 import { RangeEndpointContext } from "./active-endpoint";
 import { TimePopupActionsContext } from "../time/popup-actions";
 import { DirectTimeRange } from "./DirectTimeRange";
 import type { TriggerProps } from "../trigger";
 import { InputPendingFeedback } from "../input/InputEditor";
+import { InputGroupContext } from "../input/context";
 import { FieldEditor, type CommitGuard, type FieldEditorHandle } from "../_components/FieldEditor";
 import { isTabStop } from "../utils/focusable";
 import { cloneEditorValue } from "../_components/clone-editor-value";
@@ -24,7 +25,7 @@ import { HostedTimePanel } from "../time/TimePicker";
 import { TimeRangePicker, type TimeRangePickerProps } from "./TimeRangePicker";
 import { initialRange, sameRange, type TimeRangeModelValue } from "./range-value";
 
-type Decoration=Pick<InputProps,"size"|"variant"|"line"|"hint"|"textColor"|"focusColor"|"blurColor"|"loading"|"loadingMode"|"error"|"prefix"|"suffix"|"renderClearIcon">;
+type Decoration=Pick<InputProps,"size"|"variant"|"status"|"hint"|"loading"|"loadingMode"|"error"|"prefix"|"suffix"|"renderClearIcon">;
 export interface TimeRangeProps extends Omit<TimeRangePickerProps,"onValueChange"|"onChange"|"value"|"elevation"|"prefix">, Decoration, InputFormAttributes {
   ref?: Ref<TimeInstance>;
   value?: TimeRangeModelValue;
@@ -56,7 +57,7 @@ export interface TimeRangeProps extends Omit<TimeRangePickerProps,"onValueChange
 }
 const TimeRangeField = forwardRef<TimeInstance, TimeRangeProps>(function TimeRangeField(props, ref) {
   const {value: supplied, defaultValue, id, open, defaultOpen, onOpenChange, openTriggerTarget,
-    size,variant,line,hint,textColor,focusColor,blurColor,loading,loadingMode,error,prefix,suffix,renderClearIcon,
+    size,variant,status,hint,loading,loadingMode,error,prefix,suffix,renderClearIcon,
     beforeCommit, popupContainer, emptyValues, emptyValue, emptyText, clearable, readPretty, renderRead, renderSelected, renderSeparator, renderSuffixIcon,
     separator=" ~ ", placeholder, editMode, inputEditable, onClear, popupProps, timeRangePickerProps, panelType: _panelType, format, use12Hours, timeFields, step, min, max, disabledHours, disabledMinutes,
     disabledSeconds, rangeGrouping, showNextDay, disabled, readOnly, showNowButton, hideDisabledOptions, onSelect, onValueChange, onChange,
@@ -66,12 +67,13 @@ const TimeRangeField = forwardRef<TimeInstance, TimeRangeProps>(function TimeRan
   const { input: formAttributes, rest: attrs } = splitInputFormAttributes(fieldAttrs);
   const rules={format,use12Hours,step,min,max,disabledHours,disabledMinutes,disabledSeconds,showNextDay};
   const {settings,controlId}=useFormField(id);
+  const group=useContext(InputGroupContext);
   useFieldEmptyValues(settings, emptyValues);
   const {t}=useI18n();
   const editor=useRef<FieldEditorHandle>(null);
   const direct=useRef<TimeInstance>(null);
   const mode=editMode ?? settings.editMode ?? "popup";
-  const popupBlocked=Boolean((disabled ?? settings.disabled) || (readOnly ?? settings.readOnly));
+  const popupBlocked=Boolean((disabled ?? group?.disabled ?? settings.disabled) || (readOnly ?? group?.readOnly ?? settings.readOnly));
   const [popupEndpoint,setPopupEndpoint]=useState(0);
   const resetPopupEndpoint=useCallback(()=>setPopupEndpoint(0),[]);
   useImperativeHandle(ref,()=>({
@@ -108,7 +110,7 @@ const TimeRangeField = forwardRef<TimeInstance, TimeRangeProps>(function TimeRan
   const placeholders=sides.map((side,i)=>typeof placeholder==="string" ? placeholder : placeholder ? placeholder[i] ?? "" : side);
   const panelProps={...panelPresentation(timeRangePickerProps),...rules,rangeGrouping,timeFields,pickerProps,hideDisabledOptions,showNowButton,renderExtra,renderActions,onSelect};
   if (mode==="direct") return <DirectTimeRange ref={direct} value={isEmpty(value) ? undefined : value} publish={publish}
-    decoration={{size,variant,line,hint,textColor,focusColor,blurColor,loading,loadingMode,error,prefix,suffix,renderClearIcon}}
+    decoration={{size,variant,status,hint,loading,loadingMode,error,prefix,suffix,renderClearIcon}}
     controlId={controlId} settings={settings} panelProps={panelProps} disabled={disabled} readOnly={readOnly}
     formAttributes={formAttributes} rootAttrs={{...attrs,className,style}} placeholders={placeholders} labels={sides} name={name} labelId={labelledBy} description={description}
     inputEditable={inputEditable} open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}

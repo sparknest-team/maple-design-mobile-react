@@ -22,9 +22,8 @@ export default function TextareaEventLog() {
         onCommit={() => record("onCommit")}
       />
       <MpTextarea
-        line={false}
-        placeholder="无边框输入"
-        focusColor="#137547"
+        variant="filled"
+        placeholder="填充样式输入"
         rows={2}
       />
       <p style={{ margin: 0 }}>

@@ -34,6 +34,7 @@ import {
 } from "../checkbox/ChoicePresentation";
 import { useRippleRef } from "../ripple";
 import { positiveLength, nonnegativeLength } from "../utils/size-length";
+import { semanticStatuses, type SemanticStatus } from "../utils/constants";
 import { normalizeRateCount, validRateCount } from "./count";
 import { useRegisteredIcon } from "../icon/Icon";
 import { symbols } from "./symbols";
@@ -84,6 +85,7 @@ export interface RateProps
   allowHalf?: boolean;
   grading?: boolean;
   ripple?: boolean;
+  status?: SemanticStatus;
   disabled?: boolean;
   readOnly?: boolean;
 }
@@ -92,6 +94,7 @@ export const rateProps = {
   defaultValue: { type: Number, default: 0 },
   count: { type: [String, Number], default: 5, validator: validRateCount },
   ariaLabel: String,
+  status: { type: String, validator: (value: SemanticStatus) => semanticStatuses.includes(value) },
   color: [String, Object],
   icon: [String, Function, Object],
   halfIcon: [String, Function, Object],
@@ -176,6 +179,7 @@ const RateControl = forwardRef<RateInstance, ControlProps>(function RateControl(
     icon,
     emptyIcon,
     halfIcon,
+    status,
     disabled,
     readOnly,
     ripple = true,
@@ -298,6 +302,7 @@ const RateControl = forwardRef<RateInstance, ControlProps>(function RateControl(
       }
       className={[
         base,
+        status && base + "--status-" + status,
         disabled && base + "--disabled",
         readOnly && base + "--readonly",
         form.invalid && base + "--error",
@@ -471,11 +476,13 @@ const RateComponent = forwardRef<RateInstance, RateProps>(
       [],
     );
     const disabled = rest.disabled ?? settings.disabled,
-      readOnly = rest.readOnly ?? settings.readOnly;
+      readOnly = rest.readOnly ?? settings.readOnly,
+      status = rest.status ?? settings.status;
     const opts = {
       ...rest,
       ref: inner,
       id: controlId,
+      status,
       disabled,
       readOnly,
       clearable: presentation.clearable,
@@ -509,6 +516,7 @@ const RateComponent = forwardRef<RateInstance, RateProps>(
         renderControl={(draft, update, pending, readDraft) => (
           <RateControl
             {...opts}
+            status={rest.status}
             value={draft}
             readValue={readDraft}
             className={undefined}

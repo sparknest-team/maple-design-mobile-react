@@ -10,10 +10,10 @@
 | --- | --- | --- | --- |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 标签尺寸档位。 |
 | `status` | `'default' \| 'primary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'default'` | 语义状态配色。 |
-| `variant` | `'default' \| 'outline'` | `'default'` | 填充或描边外观样式。 |
+| `variant` | `'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'` | `'tonal'` | 标签表面外观变体（`default` 实心填充，`tonal` 柔和半透明底）。 |
 | `color` | `TagColor \| string` | - | 内置调色板名称（如 `'blue'`、`'brand'` 等）或自定义 CSS 颜色值。 |
 | `textColor` | `string` | - | 自定义标签文本颜色。 |
-| `round` | `boolean` | `false` | 是否使用圆角胶囊造型。 |
+| `shape` | `'default' \| 'rounded' \| 'pill'` | `'default'` | 标签圆角形态。 |
 | `nowrap` | `boolean` | `false` | 是否禁止文本换行并启用省略裁剪。 |
 | `checkable` | `boolean` | `false` | 是否启用可勾选切换交互（赋予 `role="checkbox"`）。 |
 | `value` | `boolean` | `undefined` | `checkable` 模式下的受控选中状态。 |

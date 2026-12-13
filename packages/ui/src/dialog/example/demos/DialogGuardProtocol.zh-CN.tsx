@@ -30,7 +30,7 @@ export default function DialogGuardProtocol() {
       <MpForm.Item layout="vertical" size="sm" label="mode">
         <MpRadio.Group value={mode} onValueChange={value => setMode(String(value))} aria-label="mode"
           options={[{ value: "promise", label: "Promise" }, { value: "done", label: "done 回调" }]}
-          variant="button" size="sm" />
+          variant="enclosed" size="sm" />
       </MpForm.Item>
       <MpButton onClick={() => setOpen(true)}>打开</MpButton>
       <MpDialog open={open} onOpenChange={setOpen} beforeClose={check} onGuardError={() => setStatus("错误")}>

@@ -37,7 +37,7 @@ export default function TriggerControlled() {
         <MpFormItem label="Popup gap">
           <MpRadioGroup
             aria-label="Popup gap"
-            variant="button"
+            variant="enclosed"
             size="sm"
             value={offset}
             options={[

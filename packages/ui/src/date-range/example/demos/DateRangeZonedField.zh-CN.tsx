@@ -50,7 +50,7 @@ export default function DateRangeZonedField() {
       <MpFormItem layout="vertical" size="sm" label="范围时区">
         <MpRadioGroup
           aria-label="范围时区"
-          variant="button"
+          variant="enclosed"
           size="sm"
           options={["Asia/Shanghai", "America/New_York", "UTC", "Australia/Lord_Howe"]}
           value={zone}
@@ -62,7 +62,7 @@ export default function DateRangeZonedField() {
       <MpFormItem layout="vertical" size="sm" label="范围日历模式">
         <MpRadioGroup
           aria-label="范围日历模式"
-          variant="button"
+          variant="enclosed"
           size="sm"
           options={[
             { label: "翻页", value: "page" },
@@ -78,7 +78,7 @@ export default function DateRangeZonedField() {
       <MpFormItem layout="vertical" size="sm" label="范围锁定">
         <MpRadioGroup
           aria-label="范围锁定"
-          variant="button"
+          variant="enclosed"
           size="sm"
           options={[
             { label: "两端可编辑", value: "none" },
