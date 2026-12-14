@@ -48,13 +48,26 @@ export default defineConfig({
   css: { lightningcss: { exclude: preserveDirSelector }, preprocessorOptions: { less: { javascriptEnabled: true } } },
   build: {
     outDir: "dist",
+    cssCodeSplit: false,
     rolldownOptions: {
       output: {
         codeSplitting: {
+          minSize: 20000,
           groups: [
             { name: "vendor-react", test: /node_modules\/(?:react|react-dom|scheduler)\// },
             { name: "vendor-prism", test: /node_modules\/prism-react-renderer\// },
             { name: "vendor-docs-shell", test: /@sparknest\/ui-doc-preview-react/ },
+            { name: "vendor-icons", test: /packages\/icons\// },
+            {
+              name: "vendor-ui-core",
+              test: (id) =>
+                /packages\/(?:shared|use)\//.test(id) ||
+                (/packages\/ui\/(?:src|es)\//.test(id) &&
+                  !id.includes("__demos__") &&
+                  !id.includes("/example/") &&
+                  !id.includes("/examples/") &&
+                  !id.includes("/docs/")),
+            },
           ],
         },
       },
