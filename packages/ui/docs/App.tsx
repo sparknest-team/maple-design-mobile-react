@@ -289,7 +289,85 @@ export default function Docs() {
           <img src={brandLogo} alt="" className="site-logo" />
           <strong>Maple Design Mobile <small>React</small></strong>
         </a>
-        <DocsNavigation className="site-tabs" label={temporalEnglish ? "Main navigation" : "主导航"}>
+        <DocsNavigation
+          className="site-tabs"
+          label={temporalEnglish ? "Main navigation" : "主导航"}
+          sidebar={
+            section === "components" ? (
+              <div className="drawer-sidebar-list">
+                {groupedNavigation.map(group => (
+                  <Fragment key={group.id}>
+                    <p className="nav-label">{temporalEnglish ? group.en : group.label}</p>
+                    {group.links.map(link => (
+                      <a
+                        key={link.route}
+                        data-docs-link
+                        href={href(componentRoute(link.route))}
+                        className={page === link.route ? "active" : undefined}
+                      >
+                        {temporalEnglish ? link.name : link.label}
+                      </a>
+                    ))}
+                  </Fragment>
+                ))}
+                <a href="#layout" className={page === "layout" ? "active" : undefined}>
+                  {temporalEnglish ? "Layout and feedback" : "布局与反馈"}
+                </a>
+              </div>
+            ) : section === "start" ? (
+              <div className="drawer-sidebar-list">
+                <p className="nav-label">{temporalEnglish ? "Guide" : "指南"}</p>
+                <a data-docs-link href={href(quickstartRoute)} className={page === "start" ? "active" : undefined}>
+                  {temporalEnglish ? "Getting started" : "快速上手"}
+                </a>
+                <a data-docs-link href={href(styleGuideRoute)} className={page === styleGuideRoute ? "active" : undefined}>
+                  {temporalEnglish ? "Styles and themes" : "样式与主题"}
+                </a>
+                <a data-docs-link href={href(i18nGuideRoute)} className={page === i18nGuideRoute ? "active" : undefined}>
+                  {temporalEnglish ? "Internationalization" : "国际化"}
+                </a>
+              </div>
+            ) : (
+              <div className="drawer-sidebar-list">
+                <p className="nav-label">{temporalEnglish ? "Tools" : "工具"}</p>
+                <a data-docs-link href={href(toolsRoute)} className={page === "tools" ? "active" : undefined}>
+                  {temporalEnglish ? "AI and tools" : "AI 与工具"}
+                </a>
+                <a data-docs-link href={href(referenceGuideRoute)} className={page === referenceGuideRoute ? "active" : undefined}>
+                  {temporalEnglish ? "Reference" : "参考手册"}
+                </a>
+                <a data-docs-link href={href(mcpGuideRoute)} className={page === mcpGuideRoute ? "active" : undefined}>
+                  MCP
+                </a>
+              </div>
+            )
+          }
+          extras={
+            <>
+              <div className="drawer-tool-group">
+                <span className="drawer-tool-label">{temporalEnglish ? "Direction" : "阅读方向"}</span>
+                <button
+                  type="button"
+                  className="drawer-tool-pill"
+                  onClick={() => setRtl(value => !value)}
+                  aria-label={temporalEnglish ? "Switch reading direction" : "切换阅读方向"}
+                >
+                  {rtl ? "RTL ←" : "LTR →"}
+                </button>
+              </div>
+              <a
+                href="https://github.com/sparknest-team/maple-design-mobile-react"
+                className="drawer-tool-pill"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={temporalEnglish ? "Source on GitHub" : "GitHub 源码"}
+              >
+                <IconGithub aria-hidden="true" />
+                <span>GitHub</span>
+              </a>
+            </>
+          }
+        >
           {[
             { section: "start", route: quickstartRoute, label: temporalEnglish ? "Getting started" : "开始使用" },
             { section: "components", route: componentHome, label: temporalEnglish ? "Components" : "组件" },
@@ -311,7 +389,7 @@ export default function Docs() {
           <button type="button" className="site-action site-direction" onClick={() => setRtl(value => !value)} aria-label={temporalEnglish ? "Switch reading direction" : "切换阅读方向"}>
             {rtl ? "RTL ←" : "LTR →"}
           </button>
-          <a href="https://github.com/sparknest-team/maple-design-mobile-react" className="site-action"
+          <a href="https://github.com/sparknest-team/maple-design-mobile-react" className="site-action site-github"
             target="_blank" rel="noopener noreferrer" aria-label={temporalEnglish ? "Source on GitHub" : "GitHub 源码"}
             title={temporalEnglish ? "Source on GitHub" : "GitHub 源码"}>
             <IconGithub aria-hidden="true" />
