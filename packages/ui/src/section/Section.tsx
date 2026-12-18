@@ -42,7 +42,8 @@ const SectionControl = forwardRef<SectionInstance, SectionProps>(function Sectio
   const titleId = hasContent(title) ? sectionId + "-title" : undefined;
   const descriptionId = hasContent(description) ? sectionId + "-description" : undefined;
   const Heading = `h${headingLevel}` as const;
-  const classes = [base, base + "--" + variant, base + "--size-" + size, status && base + "--" + status,
+  const classes = [base, base + "--variant-" + variant, base + "--" + variant, base + "--size-" + size,
+    status && base + "--status-" + status, status && base + "--" + status,
     layout && base + "--form", className].filter(Boolean).join(" ");
   return <section aria-labelledby={titleId} aria-describedby={descriptionId} {...attrs} ref={ref} id={sectionId} className={classes}>
     <div className={base + "__surface" + (showMarker && markerPlacement === "section" ? " " + base + "__surface--marked" : "")}>

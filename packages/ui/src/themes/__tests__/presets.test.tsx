@@ -30,3 +30,10 @@ it("uses tertiary violet for Firefly selection, hover and focus while keeping ye
   expect(dark["--mp-radio-status-secondary-color"]).toBe("#BDC5DF");
   expect(dark["--mp-radio-status-tertiary-color"]).toBe("#C5B8FF");
 });
+
+it("generates OKLCH contrast-safe themes via Themes.fromSeed", () => {
+  const lime = Themes.fromSeed({ primary: "#eaff68", accent: "#816ce0", radius: "pill" });
+  expect(lime["--mp-sys-color-action-primary"]).toBe("#eaff68");
+  expect(lime["--mp-sys-color-content-on-action"]).toBe("#1d2129");
+  expect(lime["--mp-sys-color-accent"]).toBe("#816ce0");
+});

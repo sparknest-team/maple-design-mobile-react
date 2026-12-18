@@ -14,5 +14,5 @@ const feedbackIcons = {
 export function InputFeedback({ status }: { status: FieldState["feedbackStatus"] }) {
   const Icon = status && feedbackIcons[status];
   if (!Icon) return null;
-  return <span className={"mp-input-feedback mp-input-feedback--" + status} aria-hidden="true"><Icon /></span>;
+  return <span className={"mp-input-feedback mp-input-feedback--status-" + status + " mp-input-feedback--" + status} aria-hidden="true"><Icon /></span>;
 }
