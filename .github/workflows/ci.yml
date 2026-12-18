@@ -45,7 +45,7 @@ jobs:
         if: inputs.prepare_release
         run: |
           mkdir -p "$RUNNER_TEMP/verified-packages"
-          for dir in icons preset-tailwindcss preset-unocss resolver touch-emulator ui vite-plugins; do
+          for dir in icons preset-tailwindcss preset-unocss resolver touch-emulator ui; do
             pnpm --dir "packages/$dir" pack --pack-destination "$RUNNER_TEMP/verified-packages"
           done
       - uses: actions/upload-artifact@v4
