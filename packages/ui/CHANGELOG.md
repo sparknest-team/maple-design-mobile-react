@@ -1,5 +1,11 @@
 # @maple-design/ui-react
 
+## 0.3.1
+
+### Patch Changes
+
+- [#9](https://github.com/sparknest-team/maple-design-mobile-react/pull/9) [`3e5870e`](https://github.com/sparknest-team/maple-design-mobile-react/commit/3e5870e3fc268e4806cb562b2b3942fddd76adb2) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Document npm installation in README and verify automated OIDC trusted publishing.
+
 ## 0.3.0
 
 ### Minor Changes
