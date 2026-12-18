@@ -166,7 +166,7 @@ const SearchControl = forwardRef<SearchInstance, SearchProps>(({value, defaultVa
       form={attrs.form} tabIndex={attrs.tabIndex} aria-label={attrs["aria-label"]} aria-hidden={attrs["aria-hidden"]}
       aria-busy={attrs["aria-busy"]} className="mp-search__input" editMode="direct" readPretty={false} value={control.value} hint={false}
       disabled={merged.disabled} readOnly={merged.readOnly || (!inside && popupActive)}
-      variant={variant} status={inside ? merged.status : undefined} loading={inside && loading && loadingMode === "line"} loadingMode={loadingMode}
+      variant={variant} status={merged.status} loading={inside && loading && loadingMode === "line"} loadingMode={loadingMode}
       enterKeyHint={inputProps.enterKeyHint ?? "search"} placeholder={control.fieldPlaceholder ?? placeholder}
       prefix={prefix ?? (!inside && <button ref={searchButtonRef} type="button" className="mp-search__icon-button" aria-label={buttonText || searchText}
         disabled={blocked} onClick={event => submit(event.nativeEvent)}>{loading && loadingMode !== "line" ? <Loading size="sm"/> : <span className="mp-search__search-icon" aria-hidden="true">{icon}</span>}</button>)}
@@ -182,7 +182,7 @@ const SearchControl = forwardRef<SearchInstance, SearchProps>(({value, defaultVa
       onPressEnter={event => { inputProps.onPressEnter?.(event); if (!event.defaultPrevented) submit(event.nativeEvent); }} /></InputInteractionContext.Provider>;
   };
   function fieldPrefix(inside: boolean) {
-    if (fields?.length) return <FormFieldContext.Provider value={{...settings, register:undefined, notify:undefined, status:undefined, invalid:undefined}}>
+    if (fields?.length) return <FormFieldContext.Provider value={{...settings, register:undefined, notify:undefined, status:undefined, feedbackStatus:undefined}}>
       <DirectSelect className="mp-search__select" style={selectStyle} disabled={blocked} value={control.field}
         options={fields.map(item => ({value:item.value,label:item.label}))}
         aria-label={fields.find(item => item.value === control.field)?.label}
@@ -210,7 +210,7 @@ const SearchControl = forwardRef<SearchInstance, SearchProps>(({value, defaultVa
       onSelect={(item,_option,event) => select(String(item),event.nativeEvent)}/>}
     <FieldDecorator ref={setAnchor} className="mp-search__field" style={{background:inputBackground}}
       size={merged.size} variant={variant} status={merged.status} disabled={merged.disabled}
-      readOnly={merged.readOnly} error={inputProps.error ?? settings.invalid}
+      readOnly={merged.readOnly}
       loading={loading && loadingMode === "line"} loadingMode={loadingMode}>
       {fieldPrefix(false)}{editor(false)}
     </FieldDecorator>

@@ -110,7 +110,7 @@ export default function FormAsyncFields() {
 
   function serverError() {
     runRef.current++;
-    formRef.current?.setFields({ name: { status: "error", message: "模拟服务端拒绝" } });
+    formRef.current?.setFields({ name: { status: "danger", message: "模拟服务端拒绝" } });
     setResult("服务端错误");
   }
 

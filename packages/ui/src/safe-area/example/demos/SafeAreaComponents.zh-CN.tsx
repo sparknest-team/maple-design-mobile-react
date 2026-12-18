@@ -15,7 +15,7 @@ const selectors = {
   tabs: ".mp-tab-bar",
   floating: ".mp-floating-panel",
   fab: "[class*=mp-fab--position-]",
-  editor: ".mp-input-editor__panel",
+  editor: ".mp-field-presentation__panel",
 };
 const people = [{ value: "a", label: "小林" }, { value: "b", label: "小陈" }];
 const columns = [people.map(item => ({ text: item.label, value: item.value }))];

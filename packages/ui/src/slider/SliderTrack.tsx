@@ -24,7 +24,6 @@ export interface SliderTrackProps extends Omit<HTMLAttributes<HTMLDivElement>, "
   orientation?: "horizontal" | "vertical";
   disabled?: boolean;
   readOnly?: boolean;
-  error?: boolean;
   status?: SemanticStatus;
   showTicks?: boolean;
   showInput?: boolean;
@@ -49,7 +48,7 @@ export const SliderTrack = forwardRef<SliderInstance, SliderTrackProps & {
   readValue?: () => SliderValue | null;
   canInteract?: (allowComposition?: boolean) => boolean;
 }>(function SliderTrack({ value, readValue, canInteract, defaultValue = 0, min, max, step, range = false,
-  orientation = "horizontal", disabled, readOnly, error, status, showTicks, showInput, marks, showTooltip = true,
+  orientation = "horizontal", disabled, readOnly, status, showTicks, showInput, marks, showTooltip = true,
   ariaLabel, singleLabel, formatTooltip, renderButton, onChange, onStart, onEnd, className, ...attrs }, ref) {
   const bounds = sliderBounds(min, max, step);
   const [local, setLocal] = useState(defaultValue);
@@ -217,7 +216,7 @@ export const SliderTrack = forwardRef<SliderInstance, SliderTrackProps & {
   const extent = (percent(pair[1]) - percent(pair[0])) + "%";
   const ticks = showTicks ? sliderTicks(bounds) : [];
   const description = useFormErrorDescription().describe(attrs["aria-describedby"]);
-  return <div {...attrs} ref={rootRef} className={[prefix, prefix+"--"+orientation, status && prefix+"--status-"+status, inactive && prefix+"--disabled", readOnly && prefix+"--readonly", error && prefix+"--error", marks && prefix+"--marks", className].filter(Boolean).join(" ")}
+  return <div {...attrs} ref={rootRef} className={[prefix, prefix+"--"+orientation, status && prefix+"--status-"+status, inactive && prefix+"--disabled", readOnly && prefix+"--readonly", marks && prefix+"--marks", className].filter(Boolean).join(" ")}
     role={attrs.role ?? (range && attrs["aria-labelledby"]?.trim() ? "group" : undefined)}>
     <div className={prefix+"__track"} ref={setTrack} onPointerDown={event => start(event)}
       onClick={event => {
@@ -243,7 +242,7 @@ export const SliderTrack = forwardRef<SliderInstance, SliderTrackProps & {
           aria-describedby={[description, visible && tip+index].filter(Boolean).join(" ") || undefined}
           aria-valuemin={range && index === 1 ? pair[0] : bounds.min} aria-valuemax={index === 0 ? pair[1] : bounds.max}
           aria-valuenow={n} aria-valuetext={String(text)} aria-orientation={orientation}
-          aria-invalid={error || attrs["aria-invalid"]} aria-disabled={inactive || undefined} aria-readonly={readOnly || undefined}
+          aria-invalid={status === "danger" ? true : attrs["aria-invalid"]} aria-disabled={inactive || undefined} aria-readonly={readOnly || undefined}
           onKeyDown={event => key(event, index)} onPointerDown={event => start(event, index)}
           onFocus={event => { if (event.target === event.currentTarget) setFocused(index); }}
           onBlur={event => { if (event.target === event.currentTarget) setFocused(undefined); }}
@@ -259,7 +258,7 @@ export const SliderTrack = forwardRef<SliderInstance, SliderTrackProps & {
       return <TextEditorContext.Provider key={index} value={canInteract ? { input, canEdit: () => canInteract(true) } : undefined}>
         <NumberField mode="input" ref={input} value={pair[index]} step={bounds.step}
           min={range && index === 1 ? pair[0] : bounds.min} max={index === 0 ? pair[1] : bounds.max}
-          disabled={inactive} readOnly={readOnly} error={error} status={status} aria-invalid={error || attrs["aria-invalid"]}
+          disabled={inactive} readOnly={readOnly} status={status} aria-invalid={status === "danger" ? true : attrs["aria-invalid"]}
           aria-label={Array.isArray(ariaLabel) ? ariaLabel[index] : ariaLabel ?? attrs["aria-label"]}
           aria-labelledby={range ? undefined : attrs["aria-labelledby"] ?? singleLabel} aria-description={attrs["aria-description"]}
           aria-describedby={description} onCommit={next => commitStep(index, next ?? bounds.min)}/>

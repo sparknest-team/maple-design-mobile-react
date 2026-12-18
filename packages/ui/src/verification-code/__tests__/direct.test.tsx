@@ -99,7 +99,7 @@ it("handles a paste event without clipboard data and preserves the current code"
 });
 
 it("updates native keyboard hints and error state on each code cell", () => {
-  const view = render(<DirectCode length={3} type="digit" error aria-invalid="grammar"/>);
+  const view = render(<DirectCode length={3} type="digit" status="danger" aria-invalid="grammar"/>);
   const cells = view.getAllByRole("textbox") as HTMLInputElement[];
   for (const input of cells) {
     expect(input.inputMode).toBe("numeric");

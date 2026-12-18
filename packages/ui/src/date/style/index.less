@@ -1,13 +1,29 @@
-@import '../../_components/picker-field/style/range-time-captions.less';
-@import '../../_components/picker-field/style/range-endpoint-switch.less';
 @import '../../_components/picker-field/style/temporal-mixins.less';
 @import './token.less';
+@import './token.less';
+// Auto-migrated from SFC <style> / sibling less. Do not hand-edit path layout without care.
+@import './date';
+@import './date-picker';
+
+.mp-date-panel__layout {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: var(--mp-sys-space-2);
+  align-items: flex-start;
+  flex-direction: column;
+}
+.mp-date-panel__main {
+  min-width: 0;
+  width: 100%;
+  flex: 1 1 auto;
+}
 
 .mp-date-panel__order-error {
   margin: 0;
   padding: var(--mp-sys-space-2) var(--mp-sys-space-4);
-  color: var(--mp-sys-color-content-danger);
-  font-size: var(--mp-sys-font-size-sm);
+  color: var(--mp-color-danger);
+  font-size: var(--mp-font-size-sm);
   line-height: 1.5;
 }
 
@@ -18,13 +34,135 @@
   overflow-wrap: anywhere;
 }
 
+.mp-date-panel-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--mp-sys-space-2);
+}
+
+// Date/time wheels can contain six columns; generic Picker option padding is too wide here.
+.mp-date-panel__main .mp-picker__columns {
+  container-type: inline-size;
+  --mp-picker-option-font-size: ~'clamp(var(--mp-font-size-sm), var(--mp-date-picker-wheel-font-size), var(--mp-font-size-lg))';
+}
+// Time-only editors use the same number size as standalone time panels.
+.mp-date-panel__main .mp-date-picker__datetime-picker .mp-picker__columns,
+.mp-date-panel__main .mp-date-range-picker__time-wheel .mp-picker__columns {
+  --mp-picker-option-font-size: var(--mp-font-size-lg);
+}
+.mp-date-panel__main .mp-picker__option {
+  box-sizing: border-box;
+  padding-inline: 0;
+}
+
+// The editor shell limits total height and keeps its toolbar and actions visible.
+.mp-field-presentation__body:has(.mp-date-panel__layout--embedded) {
+  max-height: none;
+}
+
+// Embedded field editors must fit the host dialog rather than the standalone panel minimum.
+.mp-field-presentation__body .mp-date-panel__layout {
+  flex-wrap: wrap;
+  --mp-date-picker-min-width: 0px;
+}
+
+.mp-date-panel__layout {
+  box-sizing: border-box;
+  background: var(--mp-date-picker-panel-background);
+  border: 1px solid var(--mp-date-picker-panel-border);
+  border-radius: var(--mp-date-picker-panel-radius);
+  overflow: hidden;
+}
+.mp-date-panel__layout--embedded {
+  border: 0;
+  border-radius: 0;
+  background: inherit;
+}
+
+.mp-date-panel-actions {
+  padding: var(--mp-date-picker-actions-padding);
+}
+.mp-field-presentation__body .mp-date-picker__title-hint,
+.mp-field-presentation__body .mp-date-picker__datetime-hint {
+  display: none;
+}
+.mp-date-panel__main > .mp-date-picker {
+  box-shadow: none;
+}
+
+.mp-date-field-popover .mp-date-panel__layout {
+  max-width: calc(100vw - var(--mp-date-picker-popover-gap));
+}
+.mp-date-field-popover .mp-date-panel__main {
+  display: flex;
+  flex-direction: column;
+  max-height: min(var(--mp-date-picker-popover-max-height), var(--mp-trigger-available-height, 100dvh));
+  // Scroll only when the complete panel cannot fit the viewport; keep actions visible.
+  > :first-child {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior-y: contain;
+  }
+  > .mp-date-panel-actions {
+    flex-shrink: 0;
+  }
+}
+
+// Six-week months need more room than the original fixed calendar body.
+// The floating panel owns overflow on short viewports; do not nest a day scroll area.
+:is(.mp-date-field-popover, .mp-date-panel__layout--embedded) .mp-date-picker__body:has(> .mp-day-picker) {
+  height: auto;
+  min-height: var(--mp-date-picker-body-height);
+  overflow: visible;
+}
+
+.mp-date-panel-actions > .mp-button--variant-text {
+  margin-inline-end: auto;
+}
+
+// Inline calendars share one preferred column width, independent of trigger width.
+.mp-date-field-popover .mp-date-field-panel {
+  width: var(--mp-date-picker-popover-width);
+  max-width: calc(100vw - var(--mp-date-picker-popover-gap));
+  --mp-date-picker-min-width: var(--mp-date-picker-panel-date-width);
+}
+// Shared preferred dimensions for independent and floating calendar panels.
+.mp-date-panel__layout--standalone {
+  width: var(--mp-date-picker-panel-preferred-width);
+  max-width: 100%;
+  > .mp-date-panel__main {
+    flex-basis: auto;
+  }
+}
+.mp-date-panel__layout--standalone.mp-date-panel__layout--time:not(.mp-date-panel__layout--range) {
+  --mp-date-picker-panel-preferred-width: var(--mp-date-picker-popover-width);
+}
+.mp-date-panel__layout--standalone {
+  --mp-date-picker-min-width: var(--mp-date-picker-panel-date-width);
+}
+
+.mp-date-panel__layout--standalone.mp-date-panel__layout--time:not(.mp-date-panel__layout--range) {
+  --mp-date-picker-panel-preferred-width: calc(
+    var(--mp-date-picker-panel-date-width) + var(--mp-internal-temporal-panel-quick-time-width) +
+      var(--mp-internal-temporal-panel-inset) + var(--mp-sys-space-2)
+  );
+}
+.mp-date-field-popover .mp-date-field-panel:has(.mp-date-picker--with-time) {
+  width: calc(
+    var(--mp-date-picker-panel-date-width) + var(--mp-internal-temporal-panel-quick-time-width) +
+      var(--mp-internal-temporal-panel-inset) + var(--mp-sys-space-2)
+  );
+}
+
 .mp-date-panel-actions:has(> .mp-date-panel-actions__quick) {
   justify-content: flex-start;
   > .mp-button--status-primary:not(.mp-date-panel-actions__quick) {
     margin-inline-start: auto;
   }
 }
-:is(.mp-date-panel-actions, .mp-temporal-current) > .mp-date-panel-actions__quick {
+.mp-date-panel-actions > .mp-date-panel-actions__quick {
   flex: 0 0 var(--mp-sys-control-touch-target);
   min-width: var(--mp-sys-control-touch-target);
   margin-inline-end: 0;
@@ -37,6 +175,20 @@
     width: var(--mp-sys-font-size-xl);
     height: var(--mp-sys-font-size-xl);
   }
+}
+.mp-temporal-current--toggle-only > .mp-date-panel-actions__quick {
+  flex: none;
+  width: var(--mp-internal-temporal-panel-touch-height);
+  height: var(--mp-internal-temporal-panel-touch-height);
+  padding: 0;
+  border-radius: var(--mp-internal-temporal-panel-radius);
+
+  &[aria-pressed='true'] {
+    background: var(--mp-color-primary-light-1);
+  }
+}
+.mp-temporal-current--toggle-only > .mp-temporal-current__time {
+  margin-inline-start: auto;
 }
 .mp-date-range-quick-panel {
   display: flex;
@@ -178,6 +330,8 @@
   }
 }
 
+// Anchor the marker to the day cell so the endpoint button and range band can paint independently.
+.mp-day-picker__body > li:has(> [aria-current='date']),
 .mp-calendar-viewport__grid > button[aria-current='date'] {
   position: relative;
 
@@ -199,256 +353,14 @@
   box-shadow: 0 0 0 1px var(--mp-date-picker-panel-background);
 }
 
-.mp-date-wheel__option[aria-selected='true'] {
-  font-weight: 600;
-  color: var(--mp-date-calendar-selected-background);
-  background: var(--mp-date-picker-range-background);
-}
-.mp-date-wheel__column { scrollbar-width: none; }
-.mp-calendar-viewport[data-mode='page'] {
-  min-width: ~"min(100%, var(--mp-date-picker-min-width))";
-  max-width: 100%;
-  font-size: var(--mp-date-picker-font-size);
-  .mp-date-picker__body {
-    box-sizing: border-box;
-    height: var(--mp-date-picker-body-height);
-    padding: var(--mp-date-picker-body-padding);
-    background: var(--mp-date-picker-body-background-color);
-    overflow: auto;
-  }
-  .mp-calendar-viewport__navigation { padding: var(--mp-date-picker-header-padding); }
-  .mp-date-picker-header__arrow { filter: var(--mp-date-picker-header-arrow-filter); }
-  .mp-calendar-viewport__grid button:enabled[aria-pressed='false'] {
-    color: var(--mp-date-picker-main-color);
-  }
-}
-:is(.mp-date-field-popover, .mp-date-panel__layout--embedded) [data-level='day'] .mp-date-picker__body {
-  min-height: var(--mp-date-picker-body-height);
+.mp-date-picker__body--viewport {
   height: auto;
   overflow: visible;
 }
 
-.mp-date-wheel__columns {
-  container-type: inline-size;
-  .mp-date-wheel__option {
-    font-size: ~"clamp(var(--mp-font-size-sm), var(--mp-date-picker-wheel-font-size), var(--mp-font-size-lg))";
-  }
-}
-.mp-date-wheel__columns--time .mp-date-wheel__option { font-size: var(--mp-font-size-lg); }
-
-// These classes also style consumer-supplied toolbar content.
-.date-toolbar(@component) {
-  .mp-@{component}__toolbar {
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    height: var(~"--mp-@{component}-toolbar-height");
-    padding: var(~"--mp-@{component}-toolbar-padding");
-  }
-  .mp-@{component}__title {
-    color: var(~"--mp-@{component}-title-text-color");
-    font-size: var(~"--mp-@{component}-title-font-size");
-  }
-}
-.date-toolbar(date);
-.date-toolbar(date-range);
-
-.mp-calendar-viewport[data-mode='page'][data-level='day'] {
-  .mp-calendar-viewport__weekdays,
-  .mp-calendar-viewport__grid {
-    display: grid;
-    grid-template-columns: repeat(7, var(--mp-day-picker-content-item-width));
-  }
-  .mp-calendar-viewport__weekday {
-    padding: var(--mp-day-picker-head-item-padding);
-    line-height: normal;
-    color: var(--mp-day-picker-head-item-color);
-    font-weight: var(--mp-day-picker-head-item-font-weight);
-  }
-  .mp-calendar-viewport__grid {
-    grid-auto-rows: minmax(var(--mp-date-calendar-row-height), auto);
-    > button {
-      min-height: var(--mp-day-picker-content-item-min-height);
-      padding: var(--mp-day-picker-content-item-padding);
-      font-size: var(--mp-day-picker-content-item-font-size);
-    }
-  }
-  .mp-calendar-viewport__day-value {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--mp-day-picker-content-item-button-width);
-    max-width: 100%;
-    height: var(--mp-day-picker-content-item-button-height);
-    font-size: var(--mp-day-picker-content-item-button-font-size);
-  }
-}
-
-.period-grid(@level) {
-  .mp-calendar-viewport[data-mode='page'][data-level='@{level}'] .mp-calendar-viewport__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(0, var(~"--mp-@{level}-picker-item-width")));
-    grid-auto-rows: var(~"--mp-@{level}-picker-item-height");
-    padding: var(~"--mp-@{level}-picker-padding");
-    justify-content: space-between;
-    > button {
-      justify-self: center;
-      width: 100%;
-      max-width: var(~"--mp-@{level}-picker-item-button-max-width");
-    }
-  }
-}
-.period-grid(month);
-.period-grid(year);
-
-:root {
-  --mp-picker-field-gap: 8px;
-  --mp-picker-field-input-min-width: 3em;
-}
-
-.mp-picker-field {
-  width: 100%;
-  min-width: 0;
-  &__controls {
-    display: flex;
-    align-items: center;
-    gap: var(--mp-picker-field-gap);
-    width: 100%;
-    min-width: 0;
-  }
-  &__input {
-    flex: 1;
-    width: 0;
-    min-width: var(--mp-picker-field-input-min-width);
-    padding: 0;
-    border: 0;
-    outline: none;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    cursor: inherit;
-  }
-  &__input::placeholder {
-    color: var(--mp-field-placeholder-text-color, var(--mp-field-blur-color));
-  }
-  &__input:read-only {
-    caret-color: transparent;
-  }
-  &__reference-text--placeholder {
-    color: var(--mp-field-placeholder-text-color, var(--mp-field-blur-color));
-  }
-  &__separator {
-    flex: none;
-  }
-}
-
-.mp-picker-field {
-  &__open-trigger {
-    border: 0;
-    padding: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    flex: none;
-  }
-  &__open-trigger:disabled {
-    cursor: default;
-  }
-  &__input--hide-placeholder::placeholder {
-    color: transparent;
-    opacity: 0;
-  }
-}
-
-.mp-calendar-viewport[data-mode='page'] .mp-calendar-viewport__grid button {
-  &[data-range-preview] {
-    background: var(--mp-date-picker-range-preview-background);
-    &:is([data-range-start], [data-range-end]) {
-      outline: var(--mp-date-picker-range-preview-outline);
-      outline-offset: -1px;
-    }
-  }
-  &:disabled:is([data-in-range], [data-range-start], [data-range-end]) {
-    background: var(--mp-date-picker-range-disabled-background);
-  }
-}
-
-.mp-date-panel__layout {
-  box-sizing: border-box;
-  border: 1px solid var(--mp-date-picker-panel-border);
-  border-radius: var(--mp-date-picker-panel-radius);
-  background: var(--mp-date-picker-panel-background);
-  overflow: hidden;
-}
-.mp-date-panel__layout--embedded {
-  border: 0;
-  border-radius: 0;
-  background: inherit;
-}
-.mp-date-panel__layout--standalone {
-  width: var(--mp-date-picker-panel-preferred-width);
-  max-width: 100%;
-}
-.mp-date-panel__layout--time {
-  --mp-date-panel-clock-width: var(--mp-internal-temporal-panel-quick-time-width);
-  &.mp-date-range-picker {
-    --mp-date-panel-clock-width: var(--mp-date-range-picker-quick-time-width);
-  }
-  --mp-date-picker-panel-preferred-width: calc(var(--mp-date-picker-panel-date-width) + var(--mp-date-panel-clock-width) + var(--mp-internal-temporal-panel-inset) + var(--mp-sys-space-2));
-}
-.mp-date-panel__editors:has(> .mp-date-panel__quick-time) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, var(--mp-date-panel-clock-width));
-  align-items: start;
-  gap: var(--mp-sys-space-2);
-  padding-inline-end: var(--mp-internal-temporal-panel-inset);
-}
-.mp-date-panel__editors:has(> .mp-date-panel__quick-time--fields) {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--mp-date-picker-panel-date-width)), 1fr));
-}
-.mp-date-wheel__labels {
-  .temporal-column-labels();
-  > span { .temporal-column-label(); }
-}
-.mp-date-range-picker .mp-date-wheel__labels {
-  height: var(--mp-date-range-picker-column-label-height);
-  > span {
-    font-size: var(--mp-date-range-picker-column-label-font-size);
-    color: var(--mp-date-range-picker-column-label-color);
-  }
-}
-.mp-date-panel-actions {
-  display: flex;
-  justify-content: flex-end;
-  padding: var(--mp-date-picker-actions-padding);
-}
-.mp-input-editor__auxiliary .mp-date-panel-actions {
-  padding: 0;
-  gap: var(--mp-field-presentation-gap);
-}
-.mp-date-field-popover .mp-date-panel__layout {
-  display: flex;
-  flex-direction: column;
-  max-height: min(var(--mp-date-picker-popover-max-height), var(--mp-trigger-available-height, 100dvh));
-
-  > .mp-date-panel__main {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-
-    > .mp-date-panel__body { min-height: 0; overflow: auto; overscroll-behavior-y: contain; }
-    > :not(.mp-date-panel__body) { flex-shrink: 0; }
-  }
-}
-.mp-date-field-popover .mp-date-field-panel {
-  width: var(--mp-date-picker-popover-width);
-  max-width: calc(100vw - var(--mp-date-picker-popover-gap));
-  &:has(.mp-date-panel__layout--time) { width: fit-content; }
+.mp-date-panel__layout--left:dir(rtl),
+.mp-date-panel__layout--right:dir(rtl) {
+  flex-direction: row-reverse;
 }
 
 .mp-date-period-picker {
@@ -463,7 +375,7 @@
   &__nav {
     justify-content: space-between;
   }
-  :is(&__nav, &__choices) button {
+  :is(&__choices, &__nav) button {
     min-height: var(--mp-internal-temporal-panel-touch-height);
     padding-inline: var(--mp-sys-space-2);
     font: inherit;
@@ -471,17 +383,13 @@
     border: 0;
     background: transparent;
   }
-  :is(&__nav, &__choices) button[aria-pressed='true'] {
+  :is(&__choices, &__nav) button[aria-pressed='true'] {
     background: var(--mp-sys-color-state-selected);
     border-radius: var(--mp-sys-radius-md);
   }
-  :is(&__nav, &__choices) button:disabled {
+  :is(&__choices, &__nav) button:disabled {
     color: var(--mp-color-text-3);
   }
-}
-
-.mp-date-period-picker__choices .mp-button__content {
-  display: contents;
 }
 
 .mp-date-period-picker--quarter {
@@ -500,8 +408,12 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
     margin: var(--mp-sys-space-3) var(--mp-internal-temporal-panel-inset);
-    button { padding-inline: 0; }
-    button[data-in-range] { background: var(--mp-date-picker-range-background); }
+    button {
+      padding-inline: 0;
+    }
+    button[data-in-range] {
+      background: var(--mp-date-picker-range-background);
+    }
     button[aria-pressed='true']:enabled {
       background: transparent;
       .mp-date-period-picker__choice-label {
@@ -514,60 +426,18 @@
         color: var(--mp-date-calendar-selected-color);
       }
     }
-    button[data-range-start]:enabled, button[data-range-end]:enabled {
+    button[data-range-start]:enabled,
+    button[data-range-end]:enabled {
       background: var(--mp-date-picker-range-background);
     }
-    button[data-range-start]:not([data-range-end]) { border-start-end-radius: 0; border-end-end-radius: 0; }
-    button[data-range-end]:not([data-range-start]) { border-start-start-radius: 0; border-end-start-radius: 0; }
-  }
-}
-
-.mp-date .mp-picker-field__open-trigger {
-  justify-content: center;
-  padding: var(--mp-date-input-trigger-padding);
-}
-
-.mp-calendar-viewport .mp-date-picker__title {
-  box-sizing: border-box;
-  display: flex;
-  flex-flow: column wrap;
-  justify-content: space-between;
-  min-height: var(--mp-date-picker-title-height);
-  padding: var(--mp-date-picker-title-padding);
-  background: var(--mp-date-picker-title-background);
-  color: var(--mp-date-picker-title-color);
-  overflow-wrap: anywhere;
-
-  &-select {
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: var(--mp-date-picker-title-year-min-height);
-    margin-bottom: var(--mp-date-picker-title-year-margin-bottom);
-  }
-  &-hint {
-    color: var(--mp-date-picker-title-hint-color);
-    font-size: var(--mp-date-picker-title-hint-font-size);
-  }
-  &-year {
-    font-size: var(--mp-date-picker-title-year-font-size);
-    font-weight: var(--mp-date-picker-title-year-font-weight);
-  }
-  &-date {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    justify-content: var(--mp-date-picker-title-date-justify-content);
-    min-height: var(--mp-date-picker-title-date-height);
-    overflow: hidden;
-    text-align: start;
-    font-size: var(--mp-date-picker-title-date-font-size);
-    font-weight: var(--mp-date-picker-title-date-font-weight);
-    opacity: 0.6;
-    transition: opacity 0.3s var(--mp-cubic-bezier);
-
-    &--active { opacity: 1; }
-    &--range { font-size: var(--mp-date-picker-title-date-range-font-size); }
+    button[data-range-start]:not([data-range-end]) {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+    button[data-range-end]:not([data-range-start]) {
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
   }
 }
 
@@ -577,139 +447,14 @@
   color: var(--mp-color-text-2);
 }
 
-.mp-date-range-picker {
-  --mp-picker-background: var(--mp-date-range-picker-background);
-  --mp-date-picker-body-background-color: var(--mp-date-range-picker-background);
-  --mp-date-picker-panel-background: var(--mp-date-range-picker-background);
-  border-radius: var(--mp-date-range-picker-border-radius);
-  background: var(--mp-date-range-picker-background);
-
-}
-
-.mp-date-range-picker__summaries,
-.mp-date-period-picker__endpoints {
-  background: var(--mp-date-range-picker-summary-background);
-  button {
-    min-height: var(--mp-date-range-picker-summary-touch-height);
-    &[aria-pressed='true'] { background: var(--mp-date-range-picker-summary-active-background); }
-    small {
-      font-size: var(--mp-date-range-picker-value-date-font-size);
-      font-weight: var(--mp-date-range-picker-values-font-weight);
-    }
-  }
-}
-
-.mp-temporal-current {
-  position: sticky;
-  inset-block-end: 0;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--mp-sys-space-4);
-  min-height: var(--mp-internal-temporal-panel-touch-height);
-  margin-inline: var(--mp-internal-temporal-panel-inset);
-  padding-block: var(--mp-sys-space-3);
-  background: var(--mp-sys-color-surface-overlay);
-  border-block-start: var(--mp-internal-temporal-panel-summary-separator-stroke) solid var(--mp-color-border-2);
-  &__date {
-    display: flex;
-    flex-direction: column;
-    gap: var(--mp-sys-space-1);
-    min-width: 0;
-  }
-  &__label {
-    color: var(--mp-color-text-3);
-    font-size: var(--mp-sys-font-size-sm);
-  }
-  &__value {
-    color: var(--mp-color-text-2);
-    font-size: var(--mp-sys-font-size-md);
-    font-variant-numeric: tabular-nums;
-  }
-  &__time {
-    display: flex;
-    align-items: center;
-    gap: var(--mp-sys-space-2);
-    min-width: 0;
-  }
-  &__time-value {
-    color: var(--mp-color-text-1);
-    font-size: var(--mp-sys-font-size-lg);
-    font-variant-numeric: tabular-nums;
-  }
-  &__toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    padding-inline: var(--mp-sys-space-3);
-    white-space: nowrap;
-    height: var(--mp-internal-temporal-panel-touch-height);
-    border-radius: var(--mp-internal-temporal-panel-radius);
-    font-size: var(--mp-sys-font-size-md);
-    cursor: pointer;
-  }
+.mp-date-period-picker__choices .mp-button__content {
+  display: contents;
 }
 
 .mp-temporal-current--toggle-only {
   flex-wrap: wrap;
 
-  > .mp-date-panel-actions__quick {
-    flex: none;
-    width: var(--mp-internal-temporal-panel-touch-height);
-    min-width: var(--mp-internal-temporal-panel-touch-height);
-    height: var(--mp-internal-temporal-panel-touch-height);
-    padding: 0;
-    border-radius: var(--mp-internal-temporal-panel-radius);
-  }
-  > .mp-temporal-current__time {
-    margin-inline-start: auto;
-    max-inline-size: 100%;
-  }
-
   .mp-temporal-current__toggle {
-    max-inline-size: 100%;
-    min-height: var(--mp-internal-temporal-panel-touch-height);
-    height: auto;
-    padding-block: var(--mp-sys-space-2);
     white-space: normal;
-    overflow-wrap: anywhere;
   }
 }
-
-.mp-date-picker-header {
-    &__value {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--mp-sys-space-2);
-      min-width: 0;
-      min-height: var(--mp-internal-temporal-panel-touch-height);
-      border: 0;
-      padding: var(--mp-sys-space-2);
-      border-radius: var(--mp-sys-radius-lg);
-      background: transparent;
-      color: inherit;
-      font: inherit;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      font-weight: 700;
-      user-select: none;
-
-      &[type='button'] {
-        cursor: pointer;
-      }
-    }
-
-    &__toggle-icon {
-      flex-shrink: 0;
-      font-size: var(--mp-sys-font-size-xs);
-      color: var(--mp-sys-color-content-secondary);
-    }
-
-}
-
-.mp-date-picker-header__arrow:dir(rtl) svg { transform: scaleX(-1); }

@@ -13,28 +13,38 @@ const lazyDemos: Record<string, LazyExoticComponent<ComponentType>> = Object.fro
 );
 type ExampleLocale = "zh-CN" | "en-US";
 
+function inlineCode(text: string) {
+  return text.split(/`([^`]+)`/).map((part, index) =>
+    index % 2 ? <code key={index} className="ds-md-code">{part}</code> : part,
+  );
+}
+
 function componentGuide(id: string, locale: ExampleLocale) {
   const guidePath = `../src/${id}/docs/examples.${locale}.md`;
   const guide = exampleGuides[guidePath];
   if (!guide) return;
-  return guide.trim().split(/^## /m).filter(Boolean).map((group, index) => {
-    const [heading, ...entries] = group.trim().split(/^### /m);
-    const anchor = /\s+\{#([a-z0-9-]+)\}$/.exec(heading.trim());
-    return {
-      id: anchor?.[1] ?? `${id}-chapter-${index + 1}`,
-      title: heading.trim().replace(anchor?.[0] ?? "", ""),
-      entries: entries.map(entry => {
-        const [heading, ...lines] = entry.trim().split("\n");
-        const body = lines.join("\n");
-        const demo = /^<demo src="([^"]+)"><\/demo>\s*$/m.exec(body);
-        if (!demo) throw new Error("Missing demo reference for " + heading);
-        const sourcePath = ".." + new URL(demo[1], new URL(guidePath, "file:///docs/")).pathname;
-        if (!demos[sourcePath] || !sources[sourcePath]) throw new Error("Unknown demo " + sourcePath);
-        const name = sourcePath.split("/").at(-1)?.replace(/\.(zh-CN|en-US)\.tsx$/, "");
-        return { id: `${id}-${name}`, heading, path: sourcePath, description: body.replace(demo[0], "").trim() };
-      }),
-    };
-  });
+  const [rawIntro = "", ...rawGroups] = guide.trim().split(/^## /m);
+  return {
+    intro: rawIntro.trim(),
+    groups: rawGroups.filter(Boolean).map((group, index) => {
+      const [heading, ...entries] = group.trim().split(/^### /m);
+      const anchor = /\s+\{#([a-z0-9-]+)\}$/.exec(heading.trim());
+      return {
+        id: anchor?.[1] ?? `${id}-chapter-${index + 1}`,
+        title: heading.trim().replace(anchor?.[0] ?? "", ""),
+        entries: entries.map(entry => {
+          const [heading, ...lines] = entry.trim().split("\n");
+          const body = lines.join("\n");
+          const demo = /^<demo src="([^"]+)"><\/demo>\s*$/m.exec(body);
+          if (!demo) throw new Error("Missing demo reference for " + heading);
+          const sourcePath = ".." + new URL(demo[1], new URL(guidePath, "file:///docs/")).pathname;
+          if (!demos[sourcePath] || !sources[sourcePath]) throw new Error("Unknown demo " + sourcePath);
+          const name = sourcePath.split("/").at(-1)?.replace(/\.(zh-CN|en-US)\.tsx$/, "");
+          return { id: `${id}-${name}`, heading, path: sourcePath, description: body.replace(demo[0], "").trim() };
+        }),
+      };
+    }),
+  };
 }
 
 const groups = new Map<string, string[]>();
@@ -71,7 +81,7 @@ export function ExampleOutline({id, english, route, activeId}: {id: string; engl
   const prefix = "#" + (route ? route + "/" : "");
   return <>
     <p className="toc-title">{english ? "On this page" : "本页目录"}</p>
-    {guide.map(group => (
+    {guide.groups.map(group => (
       <Fragment key={group.id}>
         <a href={prefix + group.id} className={activeId === group.id ? "active" : undefined}>{group.title}</a>
         {group.entries.map(entry => (
@@ -86,7 +96,8 @@ export function ExampleChapters({id, english}: {id: string; english: boolean}) {
   const locale = english ? "en-US" : "zh-CN";
   const guide = componentGuide(id, locale);
   return <LocaleProvider locale={locale} messages={{"en-US": enUS, "zh-CN": zhCN}}>
-    {guide ? guide.map(group => (
+    {guide?.intro && <p className="lead">{inlineCode(guide.intro)}</p>}
+    {guide ? guide.groups.map(group => (
       <section id={group.id} key={group.id} className="example-group">
         <h2 className="ds-md-heading ds-md-h2">{group.title}</h2>
         {group.entries.map(entry => (

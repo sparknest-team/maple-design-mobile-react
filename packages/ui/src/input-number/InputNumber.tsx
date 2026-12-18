@@ -49,7 +49,7 @@ const InputNumberComponent = forwardRef<HTMLInputElement, InputNumberProps>(func
   const label = props["aria-label"];
   const labelledBy = props["aria-labelledby"] ?? (label ? undefined : settings.labelId);
   const opts = { ...props, ref:attach, id:controlId, disabled, readOnly, emptyValues,
-    error: props.error ?? settings.invalid, "aria-describedby":describedBy, "aria-labelledby": labelledBy };
+    "aria-describedby":describedBy, "aria-labelledby": labelledBy };
   function publish(next: NumberModel, event: Event) {
     if (value === undefined) {
       localValue.current = next;
@@ -93,7 +93,7 @@ const InputNumberComponent = forwardRef<HTMLInputElement, InputNumberProps>(func
       resetControlOnClose
       renderField={(draft, update, pending, confirm, _error, _select, _actions, readDraft, canInteract) => (
         <TextEditorContext.Provider value={{ input: attach, canEdit: () => canInteract(true) }}>
-          <NumberField {...opts} error={props.error} className={undefined} style={undefined}
+          <NumberField {...opts} className={undefined} style={undefined}
             descriptionOrigin={origin} aria-describedby={props["aria-describedby"]}
             value={draft} readValue={readDraft} draftRef={draftHandle} beforeCommit={undefined} sessionPending={pending}
             confirmDraft={confirm} onChange={update} onCommit={undefined} onStep={undefined} onInput={undefined} onClear={undefined}/>

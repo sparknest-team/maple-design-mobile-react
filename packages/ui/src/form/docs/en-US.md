@@ -1,12 +1,10 @@
-# Inherited form state
+# Form
 
-[React API reference](./api.en-US.md)
+Collects, validates, and submits field data together with `FormItem`. When `FormItem` provides a `label`, an external label is rendered and the control's floating placeholder is disabled; otherwise controls keep their floating placeholder. Input and selection fields default to the `outline` variant.
 
-Use `setFields` to display a server error. The form retains the error if validation throws. A successful retry clears it. [Retry field validation](../example/demos/RetryFieldValidation.en-US.tsx)
+[React API reference](./api.en-US.md) · [Examples by section](./examples.en-US.md)
 
-When `Activity` in React 19.2 or later hides a `noStyle` field, the parent removes its visible validation feedback. Use `setFields` while the field is hidden to change the feedback it shows when visible again. [Validation for fields hidden by Activity](../example/demos/ActivityValidation.en-US.tsx)
-
-When an Input or Slider editor opens in another DOM root, its form error or plain-text help is provided inside the editor. To reference a custom hint element, mount the editor in the same root as that hint. [Form descriptions across Shadow DOM](../example/demos/ShadowEditorDescription.en-US.tsx)
+## Inherited form state
 
 ```tsx
 import { useState } from "react";
@@ -83,7 +81,7 @@ function PickupField({ id, update }: { id: string; update: (value: string) => vo
   const field = useFormItem();
   const { describe } = useFormErrorDescription();
   return <input id={id} value={value} inputMode="numeric" disabled={field.mergedDisabled}
-    readOnly={field.mergedReadonly} aria-invalid={field.mergedError}
+    readOnly={field.mergedReadonly} aria-invalid={field.mergedStatus === "danger" ? true : undefined}
     aria-describedby={describe(id + "-hint")} onBlur={field.eventHandlers.onBlur}
     onChange={event => {
       update(event.currentTarget.value);
@@ -134,6 +132,12 @@ export default function TrackingNumber() {
   </section>;
 }
 ```
+
+## Accessibility and advanced notes
+
+- Use `setFields` to display a server error. The form retains the error if validation throws. A successful retry clears it. [Retry field validation](../example/demos/RetryFieldValidation.en-US.tsx)
+- When `Activity` in React 19.2 or later hides a `noStyle` field, the parent removes its visible validation feedback. Use `setFields` while the field is hidden to change the feedback it shows when visible again. [Validation for fields hidden by Activity](../example/demos/ActivityValidation.en-US.tsx)
+- When an Input or Slider editor opens in another DOM root, its form error or plain-text help is provided inside the editor. To reference a custom hint element, mount the editor in the same root as that hint. [Form descriptions across Shadow DOM](../example/demos/ShadowEditorDescription.en-US.tsx)
 
 ## TypeScript
 

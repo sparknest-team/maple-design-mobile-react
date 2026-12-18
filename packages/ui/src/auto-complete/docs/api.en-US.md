@@ -45,7 +45,6 @@ Disabling an ancestor native `fieldset` immediately closes direct suggestions (i
 | `placeholder` | `string` | - | Placeholder text. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Field size. |
 | `variant` | `"filled" \| "outline" \| "standard"` | `"standard"` | Visual field variant. |
-| `error` | `boolean` | - | Displays error styling. |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `hint` | `boolean` | `false` | Enables floating hint label presentation. |
 | `loading` | `boolean` | `false` | Displays a loading indicator. |

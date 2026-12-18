@@ -23,7 +23,7 @@ import { diffMentionText, projectMentionParts, replaceMentionRange, sliceMention
 
 type Field = HTMLInputElement | HTMLTextAreaElement;
 export interface MentionInstance {focus():void; blur():void; refresh():Promise<void>}
-export interface ControlProps extends AriaAttributes, Pick<InputProps, "name" | "form" | "required" | "size" | "variant" | "status" | "error"> {
+export interface ControlProps extends AriaAttributes, Pick<InputProps, "name" | "form" | "required" | "size" | "variant" | "status"> {
   ref?: Ref<MentionInstance>;
   id?:string;
   className?:string;
@@ -377,7 +377,7 @@ export const MentionControl = forwardRef<MentionInstance, InternalProps>(functio
     if (disabledAtEvent() || canInteract?.(true) === false) return;
     handleInputKeyDown(event);
   }
-  const shared={value:display,id:props.id,placeholder:props.placeholder,disabled,readOnly,size:props.size,variant:props.variant,status:props.status,error:props.error,clearable:props.clearable,renderClearIcon:props.renderClearIcon,emptyValue:props.emptyValue,loading:busy,
+  const shared={value:display,id:props.id,placeholder:props.placeholder,disabled,readOnly,size:props.size,variant:props.variant,status:props.status,clearable:props.clearable,renderClearIcon:props.renderClearIcon,emptyValue:props.emptyValue,loading:busy,
     name:props.name,form:props.form,required:props.required,
     "aria-invalid":props["aria-invalid"],"aria-errormessage":props["aria-errormessage"],"aria-required":props["aria-required"],
     editMode:"direct" as const,onChange:change,onClear:(e:SyntheticEvent<HTMLElement>)=>{clearEvent.current=e.nativeEvent;},
@@ -393,7 +393,7 @@ export const MentionControl = forwardRef<MentionInstance, InternalProps>(functio
     onFocus:props.onFocus,onBlur:(e:FocusEvent<Field>)=>{closeQuery();props.onBlur?.(e);},onKeyDown:handleFieldKeyDown,"aria-label":props["aria-label"],"aria-labelledby":props["aria-labelledby"],"aria-describedby":props["aria-describedby"],"aria-autocomplete":"list" as const,
     "aria-haspopup":"listbox" as const,"aria-controls":open?id:undefined,"aria-activedescendant":open&&!busy?nav.activeId:undefined};
   const showOverlay=atomic && !isComposing && spans.some(span=>span.part.type==="mention");
-  const candidates = <div className={inlineCandidates ? "mp-select-dropdown mp-input-editor__candidates" : "mp-select-dropdown mp-mention-dropdown"}
+  const candidates = <div className={inlineCandidates ? "mp-select-dropdown" : "mp-select-dropdown mp-mention-dropdown"}
     onMouseDown={event=>event.preventDefault()}>
     <SelectMenu renderOptionInfo={props.renderOption} id={id} entries={entries} selected={new Set()} activeKey={nav.activeKey} onActive={nav.setActive}
       onChoose={choose} presentation={{}} scrollActive={nav.scrollActive} busy={busy}

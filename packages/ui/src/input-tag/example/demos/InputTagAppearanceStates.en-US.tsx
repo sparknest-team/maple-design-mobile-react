@@ -42,15 +42,15 @@ export default function InputTagAppearanceStates() {
           <MpSpace direction="column" size="lg">
             <MpInputTag aria-label="Disabled tags" defaultValue={["test"]} placeholder="Please Enter" disabled />
             <MpInputTag aria-label="Read-only tags" defaultValue={["test"]} placeholder="Please Enter" readOnly />
-            <MpInputTag aria-label="Error tags" defaultValue={["test"]} placeholder="Please Enter" error />
+            <MpInputTag aria-label="Error tags" defaultValue={["test"]} placeholder="Please Enter" status="danger" />
             <MpCheckbox checked={suppress} onValueChange={checked => setSuppress(Boolean(checked))}>
               Override inherited error appearance
             </MpCheckbox>
-            <MpForm.Item validateStatus="error" help="Review the tags.">
+            <MpForm.Item validateStatus="danger" help="Review the tags.">
               <MpInputTag
                 aria-label="Tags for review"
                 defaultValue={["Review"]}
-                error={suppress ? false : undefined}
+                status={suppress ? "default" : undefined}
                 aria-invalid="grammar"
               />
             </MpForm.Item>

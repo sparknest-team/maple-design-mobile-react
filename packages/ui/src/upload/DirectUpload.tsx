@@ -74,7 +74,6 @@ export const DirectUpload = forwardRef<UploadExpose, DirectUploadControlProps>(f
   const disabled=reading || (props.disabled ?? settings.disabled);
   const readOnly=props.readOnly ?? settings.readOnly;
   const status=props.status ?? settings.status;
-  const error=settings.invalid;
   const blocked=!!(disabled || readOnly);
   const [media,setMedia]=useState<PreviewState|null>(null);
   const lease=useRef<(()=>void)|undefined>(undefined);
@@ -174,6 +173,7 @@ export const DirectUpload = forwardRef<UploadExpose, DirectUploadControlProps>(f
       if(!props.renderTrigger || triggerEvents.hasInteractive || blocked || props.canInteract?.() === false || event.defaultPrevented || event.target!==event.currentTarget)return;
       if(event.key==="Enter" || event.key===" "){event.preventDefault();void choose(uploader.chooseFile,event.nativeEvent,true);}
     }} aria-describedby={description}
+    aria-invalid={status === "danger" ? true : props["aria-invalid"]}
     className={["mp-upload__trigger",elevation,props.draggable && "mp-upload__trigger--draggable",dragOver && "mp-upload__trigger--dragover"].filter(Boolean).join(" ")}
     onClick={event=>{
       if (eventOriginatesWithin(event)) void choose(uploader.chooseFile,event.nativeEvent);
@@ -231,9 +231,9 @@ export const DirectUpload = forwardRef<UploadExpose, DirectUploadControlProps>(f
       </div>}</Fragment>;
   })}</div>;
   return <div {...aria} aria-busy={uploader.guardPending || props["aria-busy"]} role="group" aria-labelledby={props["aria-labelledby"] ?? (props["aria-label"]?undefined:settings.labelId)}
-    aria-describedby={description} className={["mp-upload","mp-upload--"+(props.listType ?? "text"),status && "mp-upload--status-"+status,error && "mp-upload--error",disabled && "mp-upload--disabled",props.className].filter(Boolean).join(" ")} style={props.style}>
+    aria-describedby={description} className={["mp-upload","mp-upload--"+(props.listType ?? "text"),status && "mp-upload--status-"+status,disabled && "mp-upload--disabled",props.className].filter(Boolean).join(" ")} style={props.style}>
     <input id={controlId} ref={uploader.inputRef} className="mp-upload__input" type="file" disabled={blocked}
-      aria-describedby={description} accept={props.accept} capture={props.capture || undefined} multiple={props.multiple || props.directory}
+      aria-describedby={description} aria-invalid={status === "danger" ? true : props["aria-invalid"]} accept={props.accept} capture={props.capture || undefined} multiple={props.multiple || props.directory}
       {...(props.directory?{webkitdirectory:""}:{})} onChange={uploader.handleInputChange}/>
     <div className="mp-upload__content">{uploader.guardPending && <Loading size="sm" className="mp-pending-feedback" aria-busy="true"/>}{props.triggerPosition==="before"?[trigger,list]:[list,trigger]}</div>
     {media?.kind==="images" && <ImagePreviewGroup key={media.revision} open images={media.images} defaultValue={media.index}

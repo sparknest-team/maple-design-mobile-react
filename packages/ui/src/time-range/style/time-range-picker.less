@@ -1,6 +1,5 @@
-@import '../../_components/picker-field/style/range-time-captions.less';
-@import '../../_components/picker-field/style/range-endpoint-switch.less';
 @import '../../_components/picker-field/style/temporal-mixins.less';
+@import '../../_components/temporal-panel/style/paired-time-wheel.less';
 .mp-time-range-picker {
   --mp-picker-background: var(--mp-time-range-picker-background);
   width: 100%;
@@ -8,39 +7,6 @@
   border-radius: var(--mp-time-range-picker-border-radius);
   background: var(--mp-time-range-picker-background);
 
-  .mp-range-endpoint-switch button {
-    min-height: max(44px, var(--mp-internal-temporal-panel-touch-height));
-    padding-block: var(--mp-sys-space-2);
-    gap: 2px;
-
-    &[aria-pressed='true'] {
-      color: var(--mp-date-range-picker-value-active-color, var(--mp-sys-color-content-brand));
-    }
-  }
-  &__single-wheel {
-    .temporal-wheel();
-    .temporal-inset();
-  }
-  &__wheel {
-    .temporal-paired-wheel();
-    .temporal-inset();
-  }
-  &__column-labels {
-    .temporal-column-labels();
-    height: var(--mp-time-range-picker-column-label-height, var(--mp-internal-temporal-panel-column-label-height));
-    margin-inline: var(--mp-internal-temporal-panel-inset);
-
-    gap: var(--mp-internal-temporal-panel-group-gap);
-  }
-  &__units {
-    flex: 1;
-    display: flex;
-    min-width: 0;
-  }
-  &__column-label {
-    .temporal-column-label();
-    color: inherit;
-  }
   &__next-day {
     margin: var(--mp-sys-space-2) var(--mp-internal-temporal-panel-inset);
     text-align: end;

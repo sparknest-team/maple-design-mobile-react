@@ -28,7 +28,7 @@ export default function FieldAppearance() {
         variant={variant}
         placeholder={["开始时间", "结束时间"]}
         hint={hint}
-        error={error}
+        status={error ? "danger" : undefined}
         separator=" → "
       />
       <span>{value?.join(" → ") ?? ""}</span>

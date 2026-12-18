@@ -26,7 +26,7 @@
 | `needConfirm`、`beforeCommit` | 默认选择候选项立即提交，输入自定义文本后出现确认按钮。设置 needConfirm 后选择候选项也需确认。提交守卫可拒绝提交，草稿会保留。 |
 | `readPretty`、`emptyValues`、`emptyText` | 展示阅读文本，可配置空值集合与空值文案。 |
 | `clearable`、`emptyValue` | 显示清空操作，可指定清空后的值或其工厂函数。 |
-| `disabled`、`readOnly`、`error`、`loading`、`loadingMode` | 控制可编辑性、错误和加载外观。只读文本可获得焦点并复制。 |
+| `disabled`、`readOnly`、`loading`、`loadingMode` | 控制可编辑性与加载外观。只读文本可获得焦点并复制。 |
 | `variant`、`size`、`status`、`hint`、`placeholder` | 设置输入框外观、尺寸、语义状态、浮动提示和占位文字。 |
 | `maxLength`、`wordLength`、`wordSlice`、`showWordLimit` | 键入与选择采用相同的长度规则。可自定义计数与截断，或使用 `{ length, errorOnly: true }` 只标记超长。 |
 | `enterKeyHint`、`ariaLabel`、`name` | 设置软键盘回车提示、可访问名称和原生输入属性。支持原生 aria-label、aria-labelledby、aria-describedby。 |

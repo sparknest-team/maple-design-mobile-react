@@ -30,7 +30,7 @@ export default function DateInteractionStates() {
         valueFormat="YYYY-MM-DD"
         disabled={disabled}
         readOnly={readOnly}
-        error={error}
+        status={error ? "danger" : undefined}
       />
       <p>Current value: <output>{String(value || "None")}</output></p>
     </MpSpace>

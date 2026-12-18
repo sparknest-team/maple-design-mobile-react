@@ -52,7 +52,6 @@ export const cascaderProps = {
   variant: inputProps.variant,
   status: inputProps.status,
   disabled: inputProps.disabled,
-  error: inputProps.error,
   size: inputProps.size,
   filterable: { type: Boolean, default: selectProps.filterable.default },
   inputValue: { type: String, default: undefined },

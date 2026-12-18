@@ -31,7 +31,7 @@ export default function InputStates() {
         onValueChange={(next) => setValue(next ?? "")}
         disabled={disabled}
         readOnly={readOnly}
-        error={error}
+        status={error ? "danger" : undefined}
       />
     </MpSpace>
   );

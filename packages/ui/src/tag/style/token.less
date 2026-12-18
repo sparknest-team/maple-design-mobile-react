@@ -20,19 +20,43 @@
   --mp-tag-status-danger-text-color: var(--mp-sys-color-content-on-dark);
 
   // variant=tonal (translucent tonal surface + readable system content)
-  --mp-tag-variant-tonal-status-primary-bg-color: color-mix(in srgb, var(--mp-sys-color-content-brand) 12%, transparent);
+  --mp-tag-variant-tonal-status-primary-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-brand) 12%,
+    transparent
+  );
   --mp-tag-variant-tonal-status-primary-text-color: var(--mp-sys-color-content-brand);
-  --mp-tag-variant-tonal-status-secondary-bg-color: color-mix(in srgb, var(--mp-sys-color-content-secondary) 7%, transparent);
+  --mp-tag-variant-tonal-status-secondary-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-secondary) 7%,
+    transparent
+  );
   --mp-tag-variant-tonal-status-secondary-text-color: var(--mp-sys-color-content-secondary);
-  --mp-tag-variant-tonal-status-tertiary-bg-color: color-mix(in srgb, var(--mp-sys-color-content-tertiary) 5%, transparent);
+  --mp-tag-variant-tonal-status-tertiary-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-tertiary) 5%,
+    transparent
+  );
   --mp-tag-variant-tonal-status-tertiary-text-color: var(--mp-sys-color-content-tertiary);
   --mp-tag-variant-tonal-status-info-bg-color: color-mix(in srgb, var(--mp-sys-color-content-info) 12%, transparent);
   --mp-tag-variant-tonal-status-info-text-color: var(--mp-sys-color-content-info);
-  --mp-tag-variant-tonal-status-success-bg-color: color-mix(in srgb, var(--mp-sys-color-content-success) 12%, transparent);
+  --mp-tag-variant-tonal-status-success-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-success) 12%,
+    transparent
+  );
   --mp-tag-variant-tonal-status-success-text-color: var(--mp-sys-color-content-success);
-  --mp-tag-variant-tonal-status-warning-bg-color: color-mix(in srgb, var(--mp-sys-color-content-warning) 12%, transparent);
+  --mp-tag-variant-tonal-status-warning-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-warning) 12%,
+    transparent
+  );
   --mp-tag-variant-tonal-status-warning-text-color: var(--mp-sys-color-content-warning);
-  --mp-tag-variant-tonal-status-danger-bg-color: color-mix(in srgb, var(--mp-sys-color-content-danger) 12%, transparent);
+  --mp-tag-variant-tonal-status-danger-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-danger) 12%,
+    transparent
+  );
   --mp-tag-variant-tonal-status-danger-text-color: var(--mp-sys-color-content-danger);
 
   // outline: 透明背景 + 同色文字与描边
@@ -160,13 +184,37 @@
   --mp-tag-status-secondary-bg-color: rgb(var(--mp-gray-4));
   --mp-tag-status-tertiary-bg-color: rgb(var(--mp-gray-2));
   --mp-tag-status-tertiary-text-color: var(--mp-sys-color-content-primary);
-  --mp-tag-variant-tonal-status-primary-bg-color: color-mix(in srgb, var(--mp-sys-color-content-brand) 18%, transparent);
-  --mp-tag-variant-tonal-status-secondary-bg-color: color-mix(in srgb, var(--mp-sys-color-content-on-dark) 8%, transparent);
-  --mp-tag-variant-tonal-status-tertiary-bg-color: color-mix(in srgb, var(--mp-sys-color-content-on-dark) 4%, transparent);
+  --mp-tag-variant-tonal-status-primary-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-brand) 18%,
+    transparent
+  );
+  --mp-tag-variant-tonal-status-secondary-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-on-dark) 8%,
+    transparent
+  );
+  --mp-tag-variant-tonal-status-tertiary-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-on-dark) 4%,
+    transparent
+  );
   --mp-tag-variant-tonal-status-info-bg-color: color-mix(in srgb, var(--mp-sys-color-content-info) 18%, transparent);
-  --mp-tag-variant-tonal-status-success-bg-color: color-mix(in srgb, var(--mp-sys-color-content-success) 18%, transparent);
-  --mp-tag-variant-tonal-status-warning-bg-color: color-mix(in srgb, var(--mp-sys-color-content-warning) 18%, transparent);
-  --mp-tag-variant-tonal-status-danger-bg-color: color-mix(in srgb, var(--mp-sys-color-content-danger) 18%, transparent);
+  --mp-tag-variant-tonal-status-success-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-success) 18%,
+    transparent
+  );
+  --mp-tag-variant-tonal-status-warning-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-warning) 18%,
+    transparent
+  );
+  --mp-tag-variant-tonal-status-danger-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-danger) 18%,
+    transparent
+  );
   @preset-colors: red, orangered, orange, gold, lime, green, cyan, blue, brand, purple, pinkpurple, magenta, gray;
   each(@preset-colors, {
     --mp-tag-@{value}-bg: ~'rgba(var(--mp-@{value}-6), 0.2)';

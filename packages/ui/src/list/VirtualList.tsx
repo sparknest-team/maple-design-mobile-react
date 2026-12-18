@@ -1,8 +1,8 @@
 "use client";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { anchorDirection, observeAnchorDirection } from "../trigger/anchor-direction";
-import { forwardRef, useCallback, useImperativeHandle, useMemo, useRef, useState,
-  type ComponentType, type HTMLAttributes, type ReactNode, type Ref, type UIEvent } from "react";
+import { cloneElement, forwardRef, Fragment, isValidElement, useCallback, useImperativeHandle, useMemo, useRef, useState,
+  type ComponentType, type HTMLAttributes, type ReactElement, type ReactNode, type Ref, type UIEvent } from "react";
 
 type ItemKey = number | string;
 export interface ListVirtualListProps<T=unknown> {
@@ -183,7 +183,7 @@ function VirtualListRender<T>({data,options,renderItem,onScroll,contentRole="lis
     const viewport = element.clientHeight || element.offsetHeight || view;
     let from = offsets[index]!;
     let to = offsets[index + 1]!;
-    const row = body.current?.querySelector(`:scope > [data-virtual-list-index="${index}"]`);
+    const row = body.current?.querySelector(`:scope > [data-virtual-list-index="${index}"]`) ?? body.current?.children[index - start];
     const rect = row?.getBoundingClientRect();
     if (rect && rect.height > 0 && Number.isFinite(rect.top) && Number.isFinite(rect.bottom)) {
       const origin = element.getBoundingClientRect().top + element.clientTop;
@@ -200,7 +200,7 @@ function VirtualListRender<T>({data,options,renderItem,onScroll,contentRole="lis
     command.current = {
       key: keys[index]!, align, element, top, keys, offsets, view, awaitingMount: !row,
     };
-  },[keys,offsets,total,view,scroll,remember]);
+  },[keys,offsets,total,view,scroll,remember,start]);
   useImperativeHandle(ref,()=>({scrollIntoView({key,index,align="top"}) {
     command.current=null;
     const target=index ?? (key===undefined ? -1 : keys.indexOf(key));
@@ -235,9 +235,12 @@ function VirtualListRender<T>({data,options,renderItem,onScroll,contentRole="lis
     style={{height,overflow:"auto"}} onScroll={handleScroll}>
     <div ref={body} role={contentRole} style={{paddingTop:offsets[start],paddingBottom:total-offsets[end]!}}>
       {data.slice(start,end).map((item,position)=>{
-        const index=start+position,key=keys[index]!;
+        const index=start+position,key=keys[index]!,rendered=renderItem?.({item,index});
+        if (isValidElement(rendered) && rendered.type !== Fragment) {
+          return cloneElement(rendered as ReactElement<Record<string, unknown>>, { key: typeof key+":"+key, "data-virtual-list-index": index });
+        }
         return <div role="presentation" data-virtual-list-index={index} key={typeof key+":"+key} style={{display:"flow-root"}}>
-          {renderItem?.({item,index})}
+          {rendered}
         </div>;
       })}
     </div>

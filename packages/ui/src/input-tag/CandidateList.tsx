@@ -15,7 +15,7 @@ interface CandidateListProps {
   onHighlight: (option: TagCandidate) => void;
   onSelect: (option: TagCandidate,event: Event) => void;
 }
-export function CandidateList({id,inline,groups,busy,active,scrollActive,onHighlight,onSelect}: CandidateListProps) {
+export function CandidateList({id,groups,busy,active,scrollActive,onHighlight,onSelect}: CandidateListProps) {
 
   const viewport = useRef<HTMLDivElement>(null);
   const activeRow = useRef<HTMLLIElement>(null);
@@ -41,7 +41,7 @@ export function CandidateList({id,inline,groups,busy,active,scrollActive,onHighl
       <span className="mp-select-option-content">{option.label}</span>
     </li>;
   }
-  return <div className={inline ? "mp-select-dropdown mp-input-editor__candidates" : "mp-select-dropdown"}>
+  return <div className="mp-select-dropdown">
     {busy ? <Loading className="mp-select-dropdown-loading"/> : groups.length === 0 &&
       <div className="mp-select-dropdown-empty">{<Empty/>}</div>}
     <div ref={viewport} className="mp-select-dropdown-list-wrapper" hidden={busy || groups.length === 0}>

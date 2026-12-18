@@ -13,7 +13,7 @@ export default function NativeControls() {
     <MpCheckbox indeterminate aria-label="部分选中" />
     <MpCheckbox defaultChecked readOnly>只读已选</MpCheckbox>
     <MpCheckbox disabled>禁用</MpCheckbox>
-    <MpCheckbox error>错误状态</MpCheckbox>
+    <MpCheckbox status="danger">错误状态</MpCheckbox>
     <MpCheckbox.Group name="permissions" aria-label="权限" max={2} value={choices} onValueChange={setChoices}
       options={[
         { label: "读取", value: "read" },

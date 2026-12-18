@@ -1,2 +1,2 @@
-import "../../style/index.less";
-import "./utilities.less";
+import '../../style/index.less'
+import './index.less'

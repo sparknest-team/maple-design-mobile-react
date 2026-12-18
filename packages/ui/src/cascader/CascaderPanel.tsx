@@ -233,7 +233,7 @@ export function PanelColumns({stepNavigation = false, virtualListProps, rootRef,
     <nav className="mp-cascader-editor-panel__path" aria-label={t("pickerTitle")}>
       {panel.columns.map((column, level) => {
         const label = column.find(node => panel.expanded.has(node.key))?.label ?? t("pickerTitle");
-        return <button key={level} type="button" className="mp-cascader-editor-panel__step"
+        return <button key={level} type="button" className={level === levelShown ? "mp-cascader-editor-panel__step mp-cascader-editor-panel__step--active" : "mp-cascader-editor-panel__step"}
           aria-current={level === levelShown ? "step" : undefined} onClick={() => setRequestedLevel(level)}>
           <span className="mp-cascader-editor-panel__number">{level + 1}</span> {label}
         </button>;

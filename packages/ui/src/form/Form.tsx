@@ -31,11 +31,14 @@ import { validateItem, type FormRule, type FormRules, type ValidatedError } from
 export type { FormRule, FormRules, ValidatedError, FormRuleContext } from "./rules";
 export type FormValidateErrors<E extends Pick<ValidatedError, "field" | "message"> = ValidatedError> = Record<string, E> | undefined;
 export type FormItemAsteriskPosition = "start" | "end";
-export type FormItemValidateStatus = "success" | "warning" | "error" | "validating";
-export function mapValidateStatusToSemanticStatus(validateStatus?: FormItemValidateStatus | ""): SemanticStatus | undefined {
-  if (validateStatus === "error") return "danger";
+export type FormItemValidateStatus = "success" | "warning" | "danger" | "validating";
+export function mapValidateStatusToSemanticStatus(
+  validateStatus?: FormItemValidateStatus | "",
+  options?: { explicit?: boolean },
+): SemanticStatus | undefined {
+  if (validateStatus === "danger") return "danger";
   if (validateStatus === "warning") return "warning";
-  if (validateStatus === "success") return "success";
+  if (validateStatus === "success") return options?.explicit === false ? undefined : "success";
   return undefined;
 }
 export type FormSubmitError = ValidatedError | FormEditingError;
@@ -45,7 +48,7 @@ export interface FormEditingError { field: "editing"; message: string }
 interface SubmitResult { values: Record<string, unknown>; errors: FormValidateErrors }
 export interface FieldData {
   value?: unknown;
-  status?: "success" | "warning" | "error" | "validating" | "";
+  status?: "success" | "warning" | "danger" | "validating" | "";
   message?: string;
 }
 export interface FormInstance extends HTMLFormElement {
@@ -184,7 +187,7 @@ const ItemRoot = forwardRef<FormItemInstance, FormItemProps>(function FormItem({
   const validateListener = useRef(onValidate);
   useLayoutEffect(() => { validateListener.current = onValidate; }, [onValidate]);
   const baselines = useRef(new Map<string, unknown>());
-  const [feedback, setFeedback] = useState<FieldData>();
+  const [feedback, setFeedback] = useState<FieldData & { explicit?: boolean }>();
   const [pendingValidation, setPendingValidation] = useState<symbol>();
   const [error, setError] = useState<ValidatedError>();
   const nextRules = rules ?? (field ? form?.rules?.[field] : undefined);
@@ -254,7 +257,7 @@ const ItemRoot = forwardRef<FormItemInstance, FormItemProps>(function FormItem({
         const error = await validateItem({model: currentModel, field: field ?? "", label: textLabel, rules: source, required, requiredMessage, emptyValues: Array.from(fieldEmptyValues.current).at(-1)?.() ?? empties, candidate});
         const current = run === version && !signal?.aborted && matchesBaseline(baseline, readFieldModel());
         if (current) {
-          setFeedback(hasRules && !error ? { status: "success" } : undefined);
+          setFeedback(hasRules && !error ? { status: "success", explicit: false } : undefined);
           setError(error);
         }
         return { current, error };
@@ -295,7 +298,12 @@ const ItemRoot = forwardRef<FormItemInstance, FormItemProps>(function FormItem({
         setPendingValidation(undefined);
         if ("message" in data || "status" in data) {
           setError(undefined);
-          setFeedback({message: data.message, status: data.status ?? (data.message ? "error" : "")});
+          const nextStatus = data.status === "" ? "" : (data.status ?? (data.message ? "danger" : ""));
+          setFeedback({
+            message: data.message,
+            status: nextStatus,
+            explicit: Boolean(data.status),
+          });
         }
       },
       clearValidate() { run++; queued.current = []; setPendingValidation(undefined); setFeedback(undefined); setError(undefined); },
@@ -351,8 +359,8 @@ const ItemRoot = forwardRef<FormItemInstance, FormItemProps>(function FormItem({
     (await registered.current?.validateDraft(value, signal, allowInvalid)) ?? false, []);
   const clearDraftError = useCallback(() => registered.current?.clearValidate(), []);
   const hasDraftRule = !!field && !!form && (required || !!source);
-  const ownMessage = (pendingValidation ? undefined : feedback?.message) || error?.message;
-  const ownStatus = pendingValidation ? "validating" : feedback?.status ?? (error ? "error" : undefined);
+  const ownMessage = pendingValidation ? undefined : feedback?.message || error?.message;
+  const ownStatus = pendingValidation ? "validating" : (feedback?.status || undefined) ?? (error ? "danger" : undefined);
   const isReadPretty = readPretty ?? parent.readPretty;
   const wasReadPretty = useRef(isReadPretty);
   useLayoutEffect(() => {
@@ -361,8 +369,9 @@ const ItemRoot = forwardRef<FormItemInstance, FormItemProps>(function FormItem({
   }, [isReadPretty]);
   const nested = useNestedFeedback(field, validateStatus ?? ownStatus, ownMessage, !!noStyle && !isReadPretty, parent.reportFeedback);
   const status = validateStatus ?? ownStatus;
+  const isExplicitStatus = validateStatus !== undefined || Boolean(!pendingValidation && feedback?.explicit);
   const message = [...new Set(nested.entries.map(entry => entry.message))].join("；");
-  const hasError = !!message;
+  const hasError = (status === "danger" || nested.entries.length > 0) && !!message;
   const visibleError = hasError && !isReadPretty;
   const help = visibleError ? message : hasError ? undefined : explicitHelp;
   const uid = useId();
@@ -399,7 +408,9 @@ const ItemRoot = forwardRef<FormItemInstance, FormItemProps>(function FormItem({
   const single = multipleFields ? undefined : native.target ?? unique[0];
   const grouped = !!labelId && (multipleFields || labelComponent !== "label") && !htmlFor;
   const fieldLabelId = multipleFields && !htmlFor ? undefined : labelId;
-  const resolvedStatus = mapValidateStatusToSemanticStatus(status) ?? parent.status;
+  const resolvedStatus = status === undefined
+    ? parent.status
+    : mapValidateStatusToSemanticStatus(status, { explicit: isExplicitStatus });
   const state = useMemo(() => ({
     disabled: disabled ?? parent.disabled, readOnly: readOnly ?? parent.readOnly,
     size: size ?? parent.size, status: resolvedStatus, editMode: editMode ?? parent.editMode, readPretty: readPretty ?? parent.readPretty,
@@ -408,8 +419,8 @@ const ItemRoot = forwardRef<FormItemInstance, FormItemProps>(function FormItem({
     labelId: noStyle ? parent.labelId : fieldLabelId, labelTarget: noStyle ? parent.labelTarget : htmlFor, descriptionId: noStyle ? parent.descriptionId : descriptionId,
     descriptionText: noStyle ? parent.descriptionText : descriptionText,
     feedbackStatus: showFeedback && status ? status : undefined,
-    field, reportFeedback: nested.report, validationMessage: status === "error" ? message : undefined, validateDraft: hasDraftRule ? validateDraft : undefined, clearDraftError,
-    registerOpenEditor: registerItemEditor, notify, invalid: status === "error" || (noStyle && parent.invalid), register: noStyle ? parent.register : register,
+    field, reportFeedback: nested.report, validationMessage: status === "danger" ? message : undefined, validateDraft: hasDraftRule ? validateDraft : undefined, clearDraftError,
+    registerOpenEditor: registerItemEditor, notify, register: noStyle ? parent.register : register,
   }), [parent, registerItemEditor, noStyle, disabled, readOnly, size, resolvedStatus, editMode, readPretty, empties, registerEmptyValues, emptyText, resolvedLayout, hasLabel, fieldLabelId, htmlFor, descriptionId, descriptionText, status, showFeedback, register, notify, field, nested.report, message, hasDraftRule, validateDraft, clearDraftError]);
   const showRequiredSymbol = !hideAsterisk && !!required && !isReadPretty;
   return <FormFieldContext.Provider value={state}>
@@ -423,13 +434,11 @@ const ItemRoot = forwardRef<FormItemInstance, FormItemProps>(function FormItem({
           className: "mp-form-item__label",
         }, <>{showRequiredSymbol && asteriskPosition === "start" && renderRequiredSymbol()}{label}
         {showRequiredSymbol && asteriskPosition === "end" && renderRequiredSymbol()}{showColon && ":"}</>)}
-        {tooltip && <span style={{display:"contents"}} onClick={event => event.stopPropagation()}>
-          <Tooltip content={tooltip} trigger={["hover","focus","click"]}>
-            <button ref={tooltipRef} type="button" className="mp-form-item__label-tooltip" aria-label={tooltip}>
-              <IconQuestionCircle />
-            </button>
-          </Tooltip>
-        </span>}
+        {tooltip && <Tooltip content={tooltip} trigger={["hover","focus","click"]}>
+          <button ref={tooltipRef} type="button" className="mp-form-item__label-tooltip" aria-label={tooltip} onClick={event => event.stopPropagation()}>
+            <IconQuestionCircle />
+          </button>
+        </Tooltip>}
       </Col>}
       <Col {...(!hasLabel ? {} : wrapperGrid)} flex={!hasLabel || fixed ? "auto" : wrapperGrid.flex}
         id={fieldId ?? wrapperGrid.id} style={{...(wrapperColStyle ?? form?.wrapperColStyle), ...wrapperGrid.style}}

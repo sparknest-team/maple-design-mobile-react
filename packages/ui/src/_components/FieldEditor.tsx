@@ -115,7 +115,6 @@ function EditorControl<V>({ renderField, draft, update, pending, confirm, error,
         notify: undefined,
         status: undefined,
         feedbackStatus: undefined,
-        invalid: false,
       }}
     >
       {renderField(draft, update, pending, confirm, error, select, auxiliaryActions, readDraft, canInteract)}
@@ -401,7 +400,7 @@ export function FieldEditor<V extends EditorValue>({ panelTitle, renderReference
   const panelDescription = localDescription ? replaceFormDescription(description, localDescription) : description;
   const editorError = error || validationMessage;
   const actions = <>
-    {clear && <Button component="button" htmlType="button" variant="text" className={panelTitle === undefined ? undefined : "mp-field-presentation__clear"}
+    {clear && <Button component="button" htmlType="button" variant="text" className="mp-field-presentation__clear"
       aria-label={t("common.clear")} title={t("common.clear")}
       icon={<IconTrashCan aria-hidden="true" />}
       disabled={locked || pending || clearDisabled} onClick={event => {
@@ -415,7 +414,7 @@ export function FieldEditor<V extends EditorValue>({ panelTitle, renderReference
       if (publishSelection) void commit(publishSelection, next, event.nativeEvent, allowInvalidImmediateClear);
       else if (focusFieldAfterClear) focusPanel();
     }} />}
-    {showAuxiliaryActions && <div className="mp-input-editor__auxiliary" ref={setAuxiliaryActions} {...(pending ? inertAttribute : {})}/>}
+    {showAuxiliaryActions && <div className="mp-field-presentation__auxiliary" ref={setAuxiliaryActions} {...(pending ? inertAttribute : {})}/>}
     {panelTitle === undefined && <button type="button" disabled={locked || pending} onClick={cancel}>{t("pickerCancelButtonText")}</button>}
     {!publishSelection && (!confirmOnlyWhenChanged || !equal(draft,value)) && (
       <Button component="button" htmlType="button" status="primary" variant="default" loading={pending}
@@ -437,12 +436,16 @@ export function FieldEditor<V extends EditorValue>({ panelTitle, renderReference
     onMouseMoveCapture: guardEditorControlEvent,
   } : undefined;
   const editor = open && mounted ? (
-    <div {...themeScope} className="mp-input-editor__layer" onMouseDown={event => {
-      if (event.target === event.currentTarget) cancel();
-    }}>
-      <div ref={panel} id={panelId} role="dialog" tabIndex={-1} aria-modal="true" aria-label={label || t("fieldPresentation.edit")}
-        aria-labelledby={labelledBy} aria-describedby={panelDescription} aria-busy={locked || pending || undefined}
-        className={showAuxiliaryFeedback ? "mp-input-editor__panel mp-input-editor__panel--hosted-content" : "mp-input-editor__panel"}
+    <div {...themeScope} className="mp-popup mp--box" style={{ zIndex: 1000 }}>
+      <div className="mp-popup__overlay" onMouseDown={event => {
+        if (event.target === event.currentTarget) cancel();
+      }} />
+      <div className="mp-popup__content mp-popup--bottom" onMouseDown={event => {
+        if (event.target === event.currentTarget) cancel();
+      }}>
+        <div ref={panel} id={panelId} role="dialog" tabIndex={-1} aria-modal="true" aria-label={label || t("fieldPresentation.edit")}
+          aria-labelledby={labelledBy} aria-describedby={panelDescription} aria-busy={locked || pending || undefined}
+          className="mp-field-presentation__panel"
         onKeyDownCapture={event => {
           if (!belongsToPanel(event)) return;
           if (publishShortcut && !event.defaultPrevented && event.key === "Enter" && (event.ctrlKey || event.metaKey) && event.keyCode !== 229 && !event.nativeEvent.isComposing && !composed.current) {
@@ -487,7 +490,7 @@ export function FieldEditor<V extends EditorValue>({ panelTitle, renderReference
         {localDescription && <span id={localDescription.localId} hidden>{descriptionText}</span>}
         <FieldEditorOutlets.Provider value={showAuxiliaryFeedback ? {actions:auxiliaryActions, feedback:editorError ? null : auxiliaryFeedback} : undefined}>
         <EditorDescriptionContext.Provider value={localDescription}>
-          <div className="mp-input-editor__body" {...(pending ? inertAttribute : {})} {...controlEvents}>
+          <div className="mp-field-presentation__body" {...(pending ? inertAttribute : {})} {...controlEvents}>
             <EditorControl key={fieldRevision} renderField={renderField} draft={draft} readDraft={readDraft} canInteract={canInteract} pending={pending} confirm={confirm} error={editorError ?? ""} auxiliaryActions={auxiliaryActions} select={(candidate,event)=>{
               if (publishCandidate) void commit(next => publishCandidate(next, event), candidate, event);
             }} update={(next, event) => {
@@ -500,11 +503,12 @@ export function FieldEditor<V extends EditorValue>({ panelTitle, renderReference
           </div>
         </EditorDescriptionContext.Provider>
         </FieldEditorOutlets.Provider>
-        {editorError && <div role="alert">{editorError}</div>}
-        {showAuxiliaryFeedback && <div className="mp-input-editor__feedback" ref={setAuxiliaryFeedback}/>}
-        {showAuxiliaryActions || panelTitle !== undefined ? <footer className={panelTitle !== undefined ? "mp-field-presentation__footer" : "mp-input-editor__footer"}>
+        {editorError && <div role="alert" className="mp-field-presentation__error">{editorError}</div>}
+        {showAuxiliaryFeedback && <div className="mp-field-presentation__error" ref={setAuxiliaryFeedback}/>}
+        {showAuxiliaryActions || panelTitle !== undefined ? <footer className="mp-field-presentation__footer">
           {actions}
         </footer> : actions}
+        </div>
       </div>
     </div>
   ) : null;
@@ -520,7 +524,7 @@ export function FieldEditor<V extends EditorValue>({ panelTitle, renderReference
         request(true);
       }
     : undefined;
-  const referenceClass = "mp-input-editor__reference mp-field-presentation__reference mp-field-presentation__reference--size-" + referenceSize;
+  const referenceClass = "mp-field-presentation__reference mp-field-presentation__reference--size-" + referenceSize;
   const reference = <button type="button" ref={bindTrigger} id={open ? undefined : id} disabled={blocked || pending}
       className={iconOnly ? "mp-field-presentation__open-trigger" : referenceClass} aria-label={label || (iconOnly ? t("pickerTitle") : undefined)}
       aria-labelledby={labelledBy} aria-describedby={description} aria-haspopup="dialog"

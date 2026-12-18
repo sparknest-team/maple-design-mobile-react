@@ -236,7 +236,7 @@ const DeferredAutoComplete = forwardRef<AutoCompleteInstance, DeferredProps>(fun
       options={props} valid={() => !props.loading && !props.source.loading} confirmOnlyWhenChanged={!props.needConfirm}
       publish={(next,e) => publish(next,e.nativeEvent)} publishCandidate={publish}
       renderField={(draft,update,pending,_confirm,_error,select,_actions,_readDraft,canInteract) =>
-        <FormFieldContext.Provider value={{...field, notify:undefined, register:undefined, status:undefined, feedbackStatus:undefined, invalid:false}}>
+        <FormFieldContext.Provider value={{...field, notify:undefined, register:undefined, status:undefined, feedbackStatus:undefined}}>
           <AutoCompleteControl {...props} fieldRef={undefined} inEditor canInteract={canInteract} className={undefined} style={undefined}
             disabled={pending || props.disabled} value={draft} onCommit={undefined} onChange={update}
             onSelect={(next,option,event) => {

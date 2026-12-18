@@ -17,7 +17,7 @@ function CustomConfirmField({
   children?: ReactNode;
 }) {
   const { describe } = useFormErrorDescription();
-  const { mergedDisabled, mergedReadonly, mergedError, eventHandlers } = useFormItem({
+  const { mergedDisabled, mergedReadonly, mergedStatus, eventHandlers } = useFormItem({
     disabled,
     readOnly,
   });
@@ -29,7 +29,7 @@ function CustomConfirmField({
         color:
           mergedDisabled || mergedReadonly
             ? "var(--mp-color-text-disabled)"
-            : mergedError
+            : mergedStatus === "danger"
               ? "var(--mp-color-danger)"
               : undefined,
       }}

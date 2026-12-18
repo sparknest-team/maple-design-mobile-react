@@ -89,7 +89,7 @@ it("patches only registered fields and clears feedback independently of model ch
     <Form.Item field="a" label="A"><Input /></Form.Item>
     <Form.Item field="b" label="B"><Input /></Form.Item>
   </Form>);
-  act(() => ref.current!.setFields({a:{value:undefined,message:"Required"},b:{message:"Review",status:"error"},other:{value:3}}));
+  act(() => ref.current!.setFields({a:{value:undefined,message:"Required"},b:{message:"Review",status:"danger"},other:{value:3}}));
   expect(changed.mock.calls).toEqual([[{a:undefined,b:2}]]);
   expect(screen.getByLabelText("A").getAttribute("aria-invalid")).toBe("true");
   expect(screen.getByLabelText("B").getAttribute("aria-invalid")).toBe("true");

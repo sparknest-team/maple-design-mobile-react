@@ -36,7 +36,6 @@ export const selectProps = {
   status: inputProps.status,
   placeholder: String,
   disabled: inheritedBoolean,
-  error: inheritedBoolean,
   emptyValue: { type: [String, Number, Boolean, Object, Array, Function], default: undefined },
   clearable: { type: Boolean, default: true },
   filterable: { type: [Boolean, Object], default: ({ multiple = false } = {}) => multiple },

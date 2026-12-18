@@ -28,7 +28,7 @@ export default function FieldAppearance() {
         variant={variant}
         placeholder="请选择时间"
         hint={hint}
-        error={error}
+        status={error ? "danger" : undefined}
       />
       <span>{String(value ?? "")}</span>
     </MpSpace>

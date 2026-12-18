@@ -87,7 +87,6 @@ export interface CheckboxProps
   size?: ComponentSize;
   status?: SemanticStatus;
   indeterminate?: boolean;
-  error?: boolean;
   uninjectGroupContext?: boolean;
   iconSize?: number | string;
   checkedColor?: string;
@@ -120,7 +119,6 @@ export interface CheckboxGroupProps
   block?: boolean;
   disabled?: boolean;
   readOnly?: boolean;
-  error?: boolean;
   name?: string;
   ariaLabel?: string;
   options?: ChoiceOptions;
@@ -156,7 +154,6 @@ export const checkboxProps = {
   indeterminate: Boolean,
   disabled: { type: Boolean, default: undefined },
   readOnly: { type: Boolean, default: undefined },
-  error: { type: Boolean, default: undefined },
   uninjectGroupContext: Boolean,
   iconSize: positiveLengthProp,
   checkedColor: String,
@@ -183,7 +180,6 @@ export const checkboxGroupProps = {
   block: { type: Boolean, default: false },
   disabled: { type: Boolean, default: undefined },
   readOnly: { type: Boolean, default: undefined },
-  error: { type: Boolean, default: undefined },
   name: String,
   ariaLabel: String,
 } as const;
@@ -201,7 +197,6 @@ interface Group {
   name?: string;
   disabled?: boolean;
   readOnly?: boolean;
-  error?: boolean;
   max?: number;
   renderCheckbox?: CheckboxSlots["renderCheckbox"];
   register(read: () => Entry): () => void;
@@ -243,7 +238,6 @@ const Control = forwardRef<
     indeterminate = false,
     disabled,
     readOnly,
-    error,
     uninjectGroupContext,
     iconSize,
     checkedColor,
@@ -292,8 +286,7 @@ const Control = forwardRef<
   const inactive =
     locked ||
     Boolean(group && !checked && group.value.length >= choiceLimit(group.max));
-  const readonly = Boolean(group ? group.readOnly || readOnly : readOnly ?? form.readOnly),
-    invalid = Boolean(group ? group.error || error : error ?? form.invalid);
+  const readonly = Boolean(group ? group.readOnly || readOnly : readOnly ?? form.readOnly);
   const resolvedVariant = group?.variant ?? variant;
   const resolvedSize = group?.size ?? size ?? form.size ?? "md";
   const resolvedStatus = status ?? group?.status ?? form.status;
@@ -385,7 +378,7 @@ const Control = forwardRef<
       aria-label={ariaLabel ?? attrs["aria-label"]}
       aria-readonly={readonly || attrs["aria-readonly"]}
       aria-describedby={group ? description : describe(description)}
-      aria-invalid={invalid || attrs["aria-invalid"]}
+      aria-invalid={resolvedStatus === "danger" ? true : attrs["aria-invalid"]}
       onClick={(event) => {
         const node = event.currentTarget;
         const native = event.nativeEvent;
@@ -467,7 +460,6 @@ const Control = forwardRef<
         indeterminate && base + "--indeterminate",
         inactive && base + "--disabled",
         readonly && base + "--readonly",
-        invalid && base + "--error",
         className,
       ]
         .filter(Boolean)
@@ -547,7 +539,6 @@ const GroupControl = forwardRef<
     block,
     disabled,
     readOnly,
-    error,
     name,
     ariaLabel,
     normalized,
@@ -568,7 +559,6 @@ const GroupControl = forwardRef<
   const { describe } = useFormErrorDescription();
   const locked = disabled ?? form.disabled,
     readonly = readOnly ?? form.readOnly,
-    invalid = error ?? form.invalid,
     resolvedSize = size ?? form.size ?? "md",
     isSegment = variant === "capsule" || variant === "enclosed",
     isButton = isSegment || variant === "outline";
@@ -635,7 +625,6 @@ const GroupControl = forwardRef<
         name,
         disabled: locked,
         readOnly: readonly,
-        error: invalid,
         max,
         renderCheckbox,
         register,

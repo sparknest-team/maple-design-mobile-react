@@ -1,0 +1,199 @@
+@import '../../_components/picker-field/style/temporal-mixins.less';
+@import '../../_components/temporal-panel/style/paired-time-wheel.less';
+.mp-date-range-picker {
+  --mp-picker-background: var(--mp-date-range-picker-background);
+  --mp-date-picker-body-background-color: var(--mp-date-range-picker-background);
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--mp-date-range-picker-border-radius);
+  background: var(--mp-date-range-picker-background);
+
+  &--calendar,
+  &--calendar-time {
+    .mp-date-picker__title {
+      display: none;
+    }
+  }
+
+  &__datetime-picker {
+    padding-inline: var(--mp-internal-temporal-panel-inset);
+  }
+
+  &__column-labels {
+    .temporal-column-labels();
+    height: var(--mp-date-range-picker-column-label-height);
+  }
+
+  &__column-label {
+    .temporal-column-label();
+    font-size: var(--mp-date-range-picker-column-label-font-size);
+    color: var(--mp-date-range-picker-column-label-color);
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--mp-date-picker-actions-padding, 0 8px 12px);
+  }
+}
+
+.mp-date-range-picker {
+  &__date-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    min-width: 0;
+    gap: var(--mp-sys-space-2);
+  }
+  &__date-main {
+    flex: 1;
+    min-width: 0;
+    > .mp-picker {
+      .temporal-wheel();
+      .temporal-inset();
+    }
+    > .mp-date-range-picker__column-labels {
+      margin-inline: var(--mp-internal-temporal-panel-inset);
+    }
+  }
+  &__date-content--with-time .mp-date-picker-header {
+    padding-inline: var(--mp-sys-space-2);
+  }
+  &__date-content--with-time .mp-date-picker-header__value {
+    white-space: nowrap;
+    padding-inline: var(--mp-sys-space-1);
+  }
+  &__quick-time {
+    flex: 0 0 var(--mp-date-range-picker-quick-time-width);
+    min-width: 0;
+    margin-inline-end: var(--mp-internal-temporal-panel-inset);
+    border-radius: var(--mp-internal-temporal-panel-radius);
+    overflow: hidden;
+  }
+  &__quick-time-wheel {
+    --mp-picker-background: var(--mp-color-fill-1);
+    .temporal-wheel();
+  }
+  &__time-wheel {
+    .temporal-wheel();
+  }
+}
+
+// Keep the calendar's preferred width when adding the quick time column.
+.mp-date-panel__layout--standalone.mp-date-panel__layout--range.mp-date-panel__layout--time {
+  --mp-date-picker-panel-preferred-width: calc(
+    var(--mp-date-picker-panel-date-width) + var(--mp-date-range-picker-quick-time-width) +
+      var(--mp-internal-temporal-panel-inset) + var(--mp-sys-space-2)
+  );
+}
+.mp-date-field-popover .mp-date-field-panel:has(.mp-date-range-picker--with-time) {
+  width: calc(
+    var(--mp-date-picker-panel-date-width) + var(--mp-date-range-picker-quick-time-width) +
+      var(--mp-internal-temporal-panel-inset) + var(--mp-sys-space-2)
+  );
+}
+
+.mp-date-range-picker {
+  &--by-part &__datetime-picker {
+    padding-inline: 0;
+  }
+  &__time-group {
+    min-width: 0;
+  }
+}
+
+// The band spans each grid cell; its rounded caps surround the smaller endpoint circles.
+.mp-date-range-picker--by-part {
+  .mp-calendar-viewport__grid button:is([data-in-range], [data-range-start], [data-range-end])::before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    inset-inline: 0;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    height: var(--mp-day-picker-content-item-button-height);
+    background: var(--mp-date-picker-range-background);
+  }
+  .mp-day-picker__body li.mp-day-picker__range--start::before,
+  .mp-calendar-viewport__grid button[data-range-start]::before {
+    inset-inline-start: ~'max(0px, calc(50% - var(--mp-day-picker-content-item-button-height) / 2))';
+    border-start-start-radius: 999px;
+    border-end-start-radius: 999px;
+  }
+  .mp-day-picker__body li.mp-day-picker__range--end::before,
+  .mp-calendar-viewport__grid button[data-range-end]::before {
+    inset-inline-end: ~'max(0px, calc(50% - var(--mp-day-picker-content-item-button-height) / 2))';
+    border-start-end-radius: 999px;
+    border-end-end-radius: 999px;
+  }
+  .mp-day-picker__range--start .mp-day-picker__button,
+  .mp-day-picker__range--end .mp-day-picker__button {
+    border: var(--mp-sys-space-2) solid transparent;
+    // The button supplies the selected color through an inline background shorthand.
+    background-clip: padding-box !important;
+    box-shadow: none;
+    border-radius: 50%;
+    box-sizing: border-box;
+  }
+  .mp-calendar-viewport__grid button {
+    display: grid;
+    place-items: center;
+    position: relative;
+    background: transparent;
+  }
+  .mp-calendar-viewport__grid .mp-calendar-viewport__day-value {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: ~'min(100%, calc(var(--mp-day-picker-content-item-button-height) - 2 * var(--mp-sys-space-2)))';
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  .mp-calendar-viewport__grid button[aria-pressed='true'] .mp-calendar-viewport__day-value {
+    background: var(--mp-date-calendar-selected-background);
+    color: var(--mp-date-calendar-selected-color);
+  }
+}
+
+// Let the bottom sheet grow with the calendar. On short screens its popup root scrolls.
+.mp-popup--bottom:has(> .mp-field-presentation__panel .mp-date-panel__layout--range) {
+  position: relative;
+  align-self: flex-start;
+  margin-block-start: auto;
+
+  > .mp-field-presentation__panel {
+    max-height: none;
+  }
+  .mp-date-range-picker__summaries,
+  .mp-temporal-current {
+    margin-inline: var(--mp-field-presentation-padding);
+  }
+  .mp-date-range-picker__quick-time {
+    margin-inline-end: var(--mp-field-presentation-padding);
+  }
+  .mp-field-presentation__body {
+    // The range picker already supplies its own inline inset.
+    margin-inline: calc(-1 * var(--mp-field-presentation-padding));
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+.mp-date-range-picker__summaries,
+.mp-date-period-picker__endpoints {
+  background: var(--mp-date-range-picker-summary-background);
+
+  button {
+    min-height: var(--mp-date-range-picker-summary-touch-height);
+
+    &[aria-pressed='true'] {
+      background: var(--mp-date-range-picker-summary-active-background);
+    }
+
+    small {
+      font-size: var(--mp-date-range-picker-value-date-font-size);
+      font-weight: var(--mp-date-range-picker-values-font-weight);
+    }
+  }
+}

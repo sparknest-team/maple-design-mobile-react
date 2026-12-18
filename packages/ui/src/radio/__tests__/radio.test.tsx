@@ -410,8 +410,8 @@ it.each([false, true])("keeps the initial group isolation (%s) until remount", (
 
 it("respects explicit group overrides while an isolated child still inherits form restrictions", () => {
   render(
-    <FormFieldContext.Provider value={{ disabled: true, readOnly: true, invalid: true }}>
-      <Radio.Group disabled={false} readOnly={false} error={false}>
+    <FormFieldContext.Provider value={{ disabled: true, readOnly: true, status: "danger" }}>
+      <Radio.Group disabled={false} readOnly={false} status="default">
         <Radio value="member">Member</Radio>
         <Radio value="standalone" uninjectGroupContext>Standalone</Radio>
       </Radio.Group>

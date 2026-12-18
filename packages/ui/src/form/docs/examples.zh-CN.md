@@ -1,3 +1,5 @@
+具有数据收集、校验和提交功能的表单，搭配 `FormItem` 使用。`FormItem` 设置 `label` 时渲染外置标签并关闭控件浮动提示，未设置时控件继续使用浮动占位文案；输入与选择字段默认使用 `outline` 外观。
+
 ## 基础示例
 
 ### 基础表单
@@ -6,14 +8,6 @@
 
 <demo src="../example/demos/FormBasic.zh-CN.tsx"></demo>
 
-## 阅读方向
-
-### 紧凑账户表单
-
-在已绑定 `model` 的 Form 中，编辑时可用 `compact` 联动外层 `FormItem` 的 `layout` 与 `hideLabel`，内层字段保持挂载并提供可访问名称。
-
-<demo src="../example/demos/FormCompactAccount.zh-CN.tsx"></demo>
-
 ## 表单外观与布局
 
 ### 布局切换与单项覆盖
@@ -21,6 +15,12 @@
 组合切换 `vertical`、`horizontal`、`inline` 布局与 `direct / popup` 编辑方式及独立的 `readPretty` 阅读开关，并通过 `contentAlign` 控制内容对齐，备注项可单独覆盖布局或恢复继承。
 
 <demo src="../example/demos/FormLayoutComparison.zh-CN.tsx"></demo>
+
+### 紧凑账户表单
+
+在已绑定 `model` 的 Form 中，编辑时可用 `compact` 联动外层 `FormItem` 的 `layout` 与 `hideLabel`，内层字段保持挂载并提供可访问名称。
+
+<demo src="../example/demos/FormCompactAccount.zh-CN.tsx"></demo>
 
 ### 标签与内容装饰
 
@@ -144,7 +144,7 @@
 
 ### 校验展示状态
 
-显式 `validateStatus` 只控制展示外观（`success` / `warning` / `error` / `validating`），不改变实际校验结果。
+显式 `validateStatus` 只控制展示外观（`success` / `warning` / `danger` / `validating`），不改变实际校验结果。
 
 <demo src="../example/demos/FormPresentationStatus.zh-CN.tsx"></demo>
 
