@@ -136,7 +136,8 @@ const ProgressGroupControl = forwardRef<ProgressGroupInstance, ProgressGroupProp
     {renderTooltip ? renderTooltip({item:active, index:activeIndex, percent:active.percent}) :
       active.tip || (active.label ? active.label + ": " : "") + active.value + " (" + Math.round(active.percent) + "%)"}
   </span>;
-  const classes = [base, base + "--" + mode, base + "--" + (vertical ? "vertical" : "horizontal"), base + "--" + size, className];
+  const resolvedOrientation = vertical ? "vertical" : "horizontal";
+  const classes = [base, base + "--mode-" + mode, base + "--" + mode, base + "--orientation-" + resolvedOrientation, base + "--" + resolvedOrientation, base + "--size-" + size, base + "--" + size, className];
   return <div ref={root} role="group" aria-label={ariaLabel} {...attrs} onKeyDown={event => {
       if (event.key === "Escape") setDismissed(true);
       onKeyDown?.(event);

@@ -68,7 +68,8 @@ const ProgressControl = forwardRef<ProgressInstance, ProgressProps>(function Pro
   const renderLabel = (fallbackText: ReactNode) => typeof content === "function" ? content({percent: value}) : content ?? fallbackText;
   const fallback = indeterminate ? "…" : value + "%";
   const trackFill = track ? trackColor : "transparent";
-  const classes = [base, ...[mode, dimensions.preset, state].map(v => base + "--" + v),
+  const classes = [base, base + "--mode-" + mode, base + "--" + mode, base + "--size-" + dimensions.preset, base + "--" + dimensions.preset,
+    base + "--status-" + state, base + "--" + state,
     count > 0 && base + "--steps", indeterminate && base + "--indeterminate", className].filter(Boolean).join(" ");
   const textClasses = [element("text"), mode === "circle" && element("circle-text"), textClass].filter(Boolean).join(" ");
   return <div ref={ref} role="progressbar" aria-valuemin={0} aria-valuemax={100}
