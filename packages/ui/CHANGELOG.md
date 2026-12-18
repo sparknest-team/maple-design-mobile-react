@@ -1,5 +1,15 @@
 # @maple-design/ui-react
 
+## 0.3.0
+
+### Minor Changes
+
+- [#6](https://github.com/sparknest-team/maple-design-mobile-react/pull/6) [`9d6e4a0`](https://github.com/sparknest-team/maple-design-mobile-react/commit/9d6e4a08f32a60ff0d8fc58214adb6e904fd9d6e) Thanks [@sparknest-team](https://github.com/sparknest-team)! - **Breaking Change:** Remove legacy boolean `error` prop and `'error'` validation status across form and field components in favor of semantic `status="danger"`, and establish 1:1 style syncing from `maple-design-mobile` via `pnpm sync:styles`.
+
+### Patch Changes
+
+- [#7](https://github.com/sparknest-team/maple-design-mobile-react/pull/7) [`d3e0746`](https://github.com/sparknest-team/maple-design-mobile-react/commit/d3e074624bab744ea3c4ca0de42e85cadb24d95b) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Fix docs navigation drawer, search index items, and exclude style topic pages from additional component examples.
+
 ## 0.2.0
 
 ### Minor Changes
