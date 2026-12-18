@@ -120,28 +120,37 @@ function readElementRef(node: unknown): HTMLElement | SVGElement | null {
     : null;
 }
 
+function getElementRef<T>(element: ReactElement<{ ref?: Ref<T> }> & { ref?: Ref<T> }): Ref<T> | undefined {
+  return Object.prototype.propertyIsEnumerable.call(element.props, "ref")
+    ? element.props.ref
+    : element.ref;
+}
+
 function mergeElementRefs<T>(
   authoredRef: Ref<T> | undefined,
   onElement: (element: HTMLElement | SVGElement | null) => void,
 ): Ref<T> {
+  let authoredCleanup: (() => void) | undefined;
   return (node: T | null) => {
     onElement(readElementRef(node));
+    if (node === null) {
+      if (authoredCleanup) {
+        const cleanup = authoredCleanup;
+        authoredCleanup = undefined;
+        cleanup();
+      } else if (typeof authoredRef === "function") {
+        authoredRef(null);
+      } else if (authoredRef && typeof authoredRef === "object") {
+        (authoredRef as { current: T | null }).current = null;
+      }
+      return;
+    }
     if (typeof authoredRef === "function") {
       const cleanup = authoredRef(node);
-      return () => {
-        onElement(null);
-        if (typeof cleanup === "function") cleanup();
-        else authoredRef(null);
-      };
-    }
-    if (authoredRef && typeof authoredRef === "object") {
+      authoredCleanup = typeof cleanup === "function" ? cleanup : undefined;
+    } else if (authoredRef && typeof authoredRef === "object") {
       (authoredRef as { current: T | null }).current = node;
-      return () => {
-        onElement(null);
-        (authoredRef as { current: T | null }).current = null;
-      };
     }
-    return () => onElement(null);
   };
 }
 
@@ -697,7 +706,7 @@ export const AnchoredPopup = forwardRef<PopupInstance, PopupViewProps>(function 
   const clonedDirect = canCloneDirect ? (() => {
     const childEl = children as ReactElement<HTMLAttributes<Element> & { ref?: Ref<Element> }> & { ref?: Ref<Element> };
     const authored = childEl.props;
-    const authoredRef = authored.ref;
+    const authoredRef = getElementRef(childEl);
     const propsWithSemantics = !external || (shown && openedClass) ? referenceProps(authored) : {};
     return cloneElement(childEl, {
       ...propsWithSemantics,
