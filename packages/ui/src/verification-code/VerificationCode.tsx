@@ -237,7 +237,6 @@ const VerificationCodeComponent = forwardRef<
             id={id}
             size={props.size ?? form.size}
             status={props.status}
-            error={props.error}
             aria-describedby={props["aria-describedby"]}
             ref={(field) => {
               direct.current = field;

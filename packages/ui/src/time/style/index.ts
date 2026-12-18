@@ -1,6 +1,10 @@
-import "../../_components/field-editor.less";
-import "../../field-decorator/style";
-import "../../picker/style";
-import "../../button/style";
-import "../../trigger/style";
-import "./index.less";
+import '../../_components/temporal-panel/style'
+import '../../_components/field-presentation/style'
+import '../../style/index.less'
+import '../../input/style'
+import '../../button/style'
+import '../../_components/picker-field/style'
+import '../../icon/style'
+import '../../picker/style'
+import '../../trigger/style'
+import './index.less'

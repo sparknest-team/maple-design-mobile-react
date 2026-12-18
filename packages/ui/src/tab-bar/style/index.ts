@@ -1,9 +1,8 @@
-import "../../style/index.less";
-import "../../badge/style/index.less";
-import "../../button/style/index.less";
-import "../../button/style/react.less";
-import "../../icon/style/index.less";
-import "../../loading/style/index.less";
-import "../../hover/style/index.less";
-import "../../ripple/style/index.less";
-import "./index.less";
+import '../../_components/pending-feedback/style'
+import '../../style/index.less'
+import '../../badge/style'
+import '../../button/style'
+import '../../icon/style'
+import '../../loading/style'
+import '../../ripple/style'
+import './index.less'

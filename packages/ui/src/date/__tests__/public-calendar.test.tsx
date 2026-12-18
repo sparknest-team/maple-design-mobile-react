@@ -505,10 +505,10 @@ it.each([
     expect(screen.getAllByRole("alert")).toHaveLength(1);
     const confirm = button(enUS.pickerConfirmButtonText) as HTMLButtonElement;
     expect(confirm.disabled).toBe(true);
-    const feedback = alert.closest(".mp-input-editor__feedback");
+    const feedback = alert.closest(".mp-field-presentation__error");
     expect(Boolean(feedback)).toBe(mode === "popup");
     expect(feedback?.nextElementSibling ?? null).toBe(confirm.closest("footer"));
-    expect(alert.closest(".mp-input-editor__body")).toBeNull();
+    expect(alert.closest(".mp-field-presentation__body")).toBeNull();
     expect(Boolean(alert.closest(".mp-temporal-current--toggle-only")?.querySelector("button"))).toBe(mode !== "popup");
     expect(change).not.toHaveBeenCalled();
     fireEvent.click(endpoint(enUS.timeRangeEnd, "2026-10-21"));

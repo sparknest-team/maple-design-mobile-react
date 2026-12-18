@@ -12,7 +12,7 @@ import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { StepButton, type StepRepeat } from "./StepButton";
 
 export interface NumberFieldProps extends Omit<NumberEditorProps, "prefix">,
-  Pick<InputProps, "variant" | "status" | "hint" | "size" | "error" | "loading" | "loadingMode" | "renderClearIcon"> {
+  Pick<InputProps, "variant" | "status" | "hint" | "size" | "loading" | "loadingMode" | "renderClearIcon"> {
   mode?: "button" | "embed" | "input";
   descriptionOrigin?: HTMLDivElement | null;
   press?: boolean;
@@ -24,7 +24,7 @@ export interface NumberFieldProps extends Omit<NumberEditorProps, "prefix">,
   append?: ReactNode;
 }
 export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(function NumberField({ descriptionOrigin, mode = "embed", press = true, renderClearIcon, plus, minus, prefix, suffix, prepend, append,
-  variant, status, hint, size, error, loading, loadingMode, className, style, id, placeholder, onFocus, onBlur, ...props }, ref) {
+  variant, status, hint, size, loading, loadingMode, className, style, id, placeholder, onFocus, onBlur, ...props }, ref) {
   const { t } = useI18n();
   const merged = useDecoratedInputGroup({ variant, status, hint, size, disabled:props.disabled, readOnly:props.readOnly });
   const fallbackId = useId(), inputId = id ?? fallbackId;
@@ -54,7 +54,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
     className:"mp-input-number__input", placeholder:merged.hint ? undefined : placeholder,
     "aria-describedby": descriptionOrigin === undefined ? props["aria-describedby"]
       : mergeDescription(props["aria-describedby"], localHelp ? localId : descriptionId),
-    "aria-invalid":error || props["aria-invalid"], "aria-busy":loading || props["aria-busy"],
+    "aria-invalid":merged.status === "danger" ? true : props["aria-invalid"], "aria-busy":loading || props["aria-busy"],
     onFocus:event => { setFocused(true); onFocus?.(event); }, onBlur:event => { setFocused(false); onBlur?.(event); }}, () => repeatRef.current?.stop(), ref);
   const stepAction = useRef({ mode, advance: field.advance });
   useLayoutEffect(() => { stepAction.current = { mode, advance: field.advance }; });
@@ -96,7 +96,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
         event.preventDefault();
         input.current?.focus();
       }}}
-      loading={loading || field.pending} loadingMode={loadingMode} error={error}
+      loading={loading || field.pending} loadingMode={loadingMode}
       readOnly={merged.readOnly || !!props.disableInput || field.pending}
       prefix={hasPrefix ? <>{mode === "button" && minusButton}{prefix != null && <span className="mp-input-number__prefix">{prefix}</span>}</> : undefined}
       suffix={hasSuffix ? <>{clearButton}{suffix != null && <span className="mp-input-number__suffix">{suffix}</span>}<InputFeedback status={feedbackStatus} />

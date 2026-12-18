@@ -26,8 +26,7 @@ export interface FieldState extends FormFieldSettings {
   labelTarget?: string;
   descriptionId?: string;
   descriptionText?: string;
-  invalid?: boolean;
-  feedbackStatus?: "success" | "warning" | "error" | "validating";
+  feedbackStatus?: "success" | "warning" | "danger" | "validating";
   reportFeedback?: ReportFeedback;
   field?: string;
   validationMessage?: string;

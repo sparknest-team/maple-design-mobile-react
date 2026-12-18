@@ -13,6 +13,6 @@ export default function InteractionStates() {
       <MpCheckbox checked={readOnly} onValueChange={next => setReadOnly(next === true)}>readonly</MpCheckbox>
       <MpCheckbox checked={error} onValueChange={next => setError(next === true)}>error</MpCheckbox>
     </MpSpace>
-    <MpSlider value={value} onValueChange={setValue} disabled={disabled} readOnly={readOnly} error={error} />
+    <MpSlider value={value} onValueChange={setValue} disabled={disabled} readOnly={readOnly} status={error ? "danger" : undefined} />
   </MpSpace>;
 }

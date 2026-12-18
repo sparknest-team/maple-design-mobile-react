@@ -187,7 +187,7 @@ it("focuses the direct field without opening and commits a single path from its 
   fireEvent.click(screen.getByRole("menuitem", {name:"East"}));
   fireEvent.click(screen.getByRole("menuitemradio", {name:"Port"}));
   expect(events).toEqual([true, ["east","port"], false]);
-  expect(field.parentElement?.querySelector(".mp-cascader-value-label")?.textContent).toBe("East / Port");
+  expect(field.parentElement?.querySelector(".mp-selection-field__label")?.textContent).toBe("East / Port");
   expect(field.getAttribute("aria-expanded")).toBe("false");
 });
 
@@ -200,7 +200,7 @@ it("publishes multiple direct selections immediately, keeping the menu open unti
   expect(field.getAttribute("aria-expanded")).toBe("true");
   fireEvent.click(document.body);
   expect(field.getAttribute("aria-expanded")).toBe("false");
-  expect(field.getAttribute("placeholder")).toBe("East / Port");
+  expect(field.closest(".mp-field-decorator")?.textContent).toContain("East / Port");
 });
 
 it("keeps controlled values with the owner and prevents edits when read-only", () => {
@@ -209,7 +209,7 @@ it("keeps controlled values with the owner and prevents edits when read-only", (
   const view = render(<Cascader {...fieldProps} />);
   fireEvent.click(screen.getByRole("button", {name:/清空|Clear/}));
   expect(change).toHaveBeenCalledExactlyOnceWith("");
-  expect(screen.getByRole("combobox").parentElement?.querySelector(".mp-cascader-value-label")?.textContent).toBe("East / Port");
+  expect(screen.getByRole("combobox").parentElement?.querySelector(".mp-selection-field__label")?.textContent).toBe("East / Port");
   view.rerender(<Cascader {...fieldProps} readOnly />);
   fireEvent.click(screen.getByRole("combobox"));
   expect(screen.queryByRole("dialog")).toBeNull();
@@ -224,7 +224,7 @@ it("applies panel and field defaults independently and preserves explicit overri
   expect(cascaderProps.options.default).toBeUndefined();
   const root=createRef<HTMLDivElement>(), changed=vi.fn();
   Cascader.CascaderPanel.setPropsDefaults({options,pathMode:true});
-  Cascader.setPropsDefaults({editMode:"direct",size:"sm",error:true,textAlign:"right"});
+  Cascader.setPropsDefaults({editMode:"direct",size:"sm",status:"danger",textAlign:"right"});
   try {
     const view=render(<><CascaderPanel ref={root} onChange={changed}/><Cascader aria-label="Region"/></>);
     fireEvent.click(screen.getByRole("menuitem",{name:"East"}));
@@ -235,12 +235,12 @@ it("applies panel and field defaults independently and preserves explicit overri
     expect(field.closest(".mp-field-decorator--size-sm")).toBeTruthy();
     expect(field.style.textAlign).toBe("right");
     expect(field.getAttribute("aria-invalid")).toBe("true");
-    view.rerender(<Cascader error={false} size="lg"/>);
+    view.rerender(<Cascader status="default" size="lg"/>);
     expect(screen.getByRole("combobox").hasAttribute("aria-invalid")).toBe(false);
     expect(screen.getByRole("combobox").closest(".mp-field-decorator--size-lg")).toBeTruthy();
   } finally {
     CascaderPanel.setPropsDefaults({options:undefined,pathMode:undefined});
-    Cascader.setPropsDefaults({editMode:undefined,size:undefined,error:undefined,textAlign:undefined});
+    Cascader.setPropsDefaults({editMode:undefined,size:undefined,status:undefined,textAlign:undefined});
   }
 });
 
@@ -285,7 +285,7 @@ it("renders committed labels and gives the whole selection priority over individ
     defaultValue={["port"]} renderSelected={() => <strong>One stop</strong>} renderLabel={label} />);
   expect(screen.getByText("One stop").closest("button")).toBeNull();
   expect(view.container.querySelector("b")).toBeNull();
-  expect(view.container.querySelector(".mp-cascader-tags")).toBeNull();
+  expect(view.container.querySelector(".mp-selection-field__tag")).toBeNull();
 });
 
 it("switches the focused arrow to a search icon and hides a selected label while filtering", () => {

@@ -30,7 +30,7 @@ export default function DateRangeInteractionStates() {
         valueFormat="YYYY-MM-DD"
         disabled={disabled}
         readOnly={readOnly}
-        error={error}
+        status={error ? "danger" : undefined}
       />
       <p>Current value: <output>{Array.isArray(value) && value.length ? value.join(" ~ ") : "None"}</output></p>
     </MpSpace>

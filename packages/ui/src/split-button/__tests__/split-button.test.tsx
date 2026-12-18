@@ -127,16 +127,12 @@ it("keeps disabled outline/standard borders neutral and yields partial-disabled 
     render(input: string, options?: { filename?: string }): Promise<{ css: string }>;
   };
   const buttonLess = path.resolve(import.meta.dirname, "../../button/style/index.less");
-  const splitLess = path.resolve(import.meta.dirname, "../style/index.less");
-  const [{ css: buttonCss }, { css: splitCss }] = await Promise.all([
-    less.render(await readFile(buttonLess, "utf8"), { filename: buttonLess }),
-    less.render(await readFile(splitLess, "utf8"), { filename: splitLess }),
-  ]);
+  const { css: buttonCss } = await less.render(await readFile(buttonLess, "utf8"), { filename: buttonLess });
   expect(buttonCss).toContain(".mp-button--variant-outline.mp-button--status-default");
   expect(buttonCss).not.toContain(".mp-button--variant-outline.mp-button--status-default:not(.mp-button--disabled)");
   expect(buttonCss).toMatch(/\.mp-button--variant-standard\s*\{\s*border-color:\s*var\(--mp-sys-color-border-default\)/);
   expect(buttonCss).toContain(".mp-button__border");
   expect(buttonCss).toContain(".mp-button__border-state");
-  expect(splitCss).toContain("margin-inline-start: calc(-1 * var(--mp-internal-button-border-width));");
-  expect(splitCss).toContain("border-inline-end-color: transparent;");
+  expect(buttonCss).toContain("margin-left: calc(-1 * var(--mp-internal-button-border-width));");
+  expect(buttonCss).toContain("border-right-color: transparent;");
 });

@@ -61,7 +61,6 @@ Disabling an ancestor native `fieldset` closes the direct menu (including menus 
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Field size. |
 | `variant` | `"filled" \| "outline" \| "standard"` | `"standard"` | Visual field variant. |
 | `hint` | `boolean` | `false` | Enables floating hint label styling. |
-| `error` | `boolean` | - | Displays error styling. |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `loading` | `boolean` | `false` | Displays a loading indicator. |
 | `loadingMode` | `"default" \| "line"` | `"default"` | Loading indicator presentation mode. |

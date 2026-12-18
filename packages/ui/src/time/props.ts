@@ -22,5 +22,5 @@ export const timeProps = {
   emptyValue: {default: undefined}, emptyValues: Array, emptyText: String, readPretty: inherited,
   timePickerProps: Object, popupProps: Object, popupContainer: popupContainerProp,
   clearable: Boolean, placeholder: String, variant: { ...fieldVariantProp, default: undefined }, status: fieldAppearance.status,
-  size: fieldAppearance.size, hint: Boolean, error: inherited, loading: Boolean, loadingMode: fieldAppearance.loadingMode,
+  size: fieldAppearance.size, hint: Boolean, loading: Boolean, loadingMode: fieldAppearance.loadingMode,
 } as const satisfies Partial<Record<keyof TimeProps, unknown>>;

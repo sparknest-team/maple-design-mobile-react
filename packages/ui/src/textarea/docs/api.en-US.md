@@ -28,7 +28,6 @@ A native form reset discards pending IME composition input. In direct editing, i
 | `ariaLabel` | `string` | - | Accessible label for the textarea. |
 | `disabled` | `boolean` | `undefined` | Disables the textarea. |
 | `readOnly` | `boolean` | `undefined` | Makes the textarea read-only. |
-| `error` | `boolean` | `undefined` | Applies validation error styling. |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `loading` | `boolean` | `false` | Displays a loading indicator. |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | Chooses spinner or bottom progress line loading feedback. |

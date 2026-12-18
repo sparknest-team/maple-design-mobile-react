@@ -1,4 +1,6 @@
-import '../../popup/style'
+import '../../_components/pending-feedback/style'
+import '../../style/index.less'
 import '../../button/style'
 import '../../icon/style'
+import '../../popup/style'
 import './index.less'

@@ -13,6 +13,6 @@ export default function InteractionStates() {
       <MpCheckbox checked={error} onValueChange={next => setError(next === true)}>error</MpCheckbox>
     </MpSpace>
     <MpRadio modelValue={value} value="design" onValueChange={setValue}
-      disabled={disabled} readOnly={readOnly} error={error}>设计</MpRadio>
+      disabled={disabled} readOnly={readOnly} status={error ? "danger" : undefined}>设计</MpRadio>
   </MpSpace>;
 }

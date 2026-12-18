@@ -1,6 +1,6 @@
-import "../../style/index.less";
-import "../../divider/style";
-import "../../button/style";
-import "../../icon/style";
-import "../../ripple/style";
-import "./index.less";
+import '../../style/index.less'
+import '../../button/style'
+import '../../ripple/style'
+import '../../divider/style'
+import '../../icon/style'
+import './index.less'

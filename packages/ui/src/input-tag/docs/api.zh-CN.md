@@ -40,7 +40,6 @@
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | 字段尺寸。 |
 | `variant` | `"filled" \| "outline" \| "standard"` | `"standard"` | 字段外观变体。 |
 | `hint` | `boolean` | `true` | 是否开启浮动提示标签。 |
-| `error` | `boolean` | - | 是否呈现错误状态外观。 |
 | `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `loading` | `boolean` | `false` | 是否显示加载状态。 |
 

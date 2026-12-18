@@ -1,7 +1,5 @@
-import "../../style/index.less";
-import "../../loading/style/index.less";
-import "../../popup/style/index.less";
-import "../../icon/style/index.less";
-import "../../hover/style/index.less";
-import "../../ripple/style/index.less";
-import "./index.less";
+import '../../style/index.less'
+import '../../icon/style'
+import '../../popup/style'
+import '../../ripple/style'
+import './index.less'

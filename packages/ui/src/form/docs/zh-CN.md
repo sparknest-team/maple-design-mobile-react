@@ -1,12 +1,10 @@
-# 表单状态继承
+# Form 表单
 
-[React API 参考](./api.zh-CN.md)
+具有数据收集、校验和提交功能的表单，搭配 `FormItem` 使用。`FormItem` 设置 `label` 时渲染外置标签并关闭控件浮动提示，未设置时控件继续使用浮动占位文案；输入与选择字段默认使用 `outline` 外观。
 
-通过 `setFields` 显示服务端错误。校验请求抛错后，已有错误仍可读取，下一次校验成功后会清除。 [重试字段校验](../example/demos/RetryFieldValidation.zh-CN.tsx)
+[API 参考](./api.zh-CN.md) · [按章节阅读示例](./examples.zh-CN.md)
 
-React 19.2 及以上的 `Activity` 隐藏 `noStyle` 字段时，父级会移除它的可见校验说明。隐藏期间可用 `setFields` 更新错误，重新显示时会恢复最新说明。 [隐藏字段的校验反馈](../example/demos/ActivityValidation.zh-CN.tsx)
-
-当 Input 或 Slider 的编辑弹层挂载到另一个 DOM 根节点时，表单错误或纯文本帮助说明会在弹层内提供。若要引用自定义提示元素，请将弹层挂载到与提示相同的根节点。 [跨 Shadow DOM 的表单说明](../example/demos/ShadowEditorDescription.zh-CN.tsx)
+## 表单状态继承
 
 ```tsx
 import { useState } from "react";
@@ -83,7 +81,7 @@ function PickupField({ id, update }: { id: string; update: (value: string) => vo
   const field = useFormItem();
   const { describe } = useFormErrorDescription();
   return <input id={id} value={value} inputMode="numeric" disabled={field.mergedDisabled}
-    readOnly={field.mergedReadonly} aria-invalid={field.mergedError}
+    readOnly={field.mergedReadonly} aria-invalid={field.mergedStatus === "danger" ? true : undefined}
     aria-describedby={describe(id + "-hint")} onBlur={field.eventHandlers.onBlur}
     onChange={event => {
       update(event.currentTarget.value);
@@ -134,6 +132,12 @@ export default function TrackingNumber() {
   </section>;
 }
 ```
+
+## 无障碍与进阶说明
+
+- 通过 `setFields` 显示服务端错误。校验请求抛错后，已有错误仍可读取，下一次校验成功后会清除。 [重试字段校验](../example/demos/RetryFieldValidation.zh-CN.tsx)
+- React 19.2 及以上的 `Activity` 隐藏 `noStyle` 字段时，父级会移除它的可见校验说明。隐藏期间可用 `setFields` 更新错误，重新显示时会恢复最新说明。 [隐藏字段的校验反馈](../example/demos/ActivityValidation.zh-CN.tsx)
+- 当 Input 或 Slider 的编辑弹层挂载到另一个 DOM 根节点时，表单错误或纯文本帮助说明会在弹层内提供。若要引用自定义提示元素，请将弹层挂载到与提示相同的根节点。 [跨 Shadow DOM 的表单说明](../example/demos/ShadowEditorDescription.zh-CN.tsx)
 
 ## TypeScript 类型
 

@@ -25,7 +25,6 @@
 | `variant` | `'outline' \| 'filled' \| 'standard'` | `'outline'` | 输入格边框与底色变体。 |
 | `disabled` | `boolean` | `undefined` | 禁用所有输入格。 |
 | `readOnly` | `boolean` | `undefined` | 设为只读状态。 |
-| `error` | `boolean` | `undefined` | 展示错误校验样式。 |
 | `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `editMode` | `'direct' \| 'popup'` | `'direct'` | 编辑模式：原地直输或通过弹层编辑草稿并在确认后发布。 |
 | `open` | `boolean` | `undefined` | 弹层编辑模式下的受控打开状态。 |

@@ -239,7 +239,7 @@ const SelectField = forwardRef<SelectInstance,SelectProps>((props,ref) => {
     props.onValueChange?.(next);
   }
   const direct = !(props.readPretty ?? settings.readPretty) && (props.editMode ?? settings.editMode) === "direct";
-  const merged = {...props,value,onValueChange, id:controlId, size:props.size ?? settings.size, status:direct ? props.status ?? settings.status : props.status, error:direct ? props.error ?? settings.invalid : props.error, clearable:props.clearable ?? true, disabled:props.disabled ?? settings.disabled, readOnly:props.readOnly ?? settings.readOnly,
+  const merged = {...props,value,onValueChange, id:controlId, size:props.size ?? settings.size, status:direct ? props.status ?? settings.status : props.status, clearable:props.clearable ?? true, disabled:props.disabled ?? settings.disabled, readOnly:props.readOnly ?? settings.readOnly,
     readPretty:props.readPretty ?? settings.readPretty, emptyValues, emptyText:props.emptyText ?? settings.emptyText,
     "aria-labelledby":props["aria-labelledby"] ?? settings.labelId, "aria-describedby":mergeDescription(props["aria-describedby"],settings.descriptionId),
     onChange:(value:SelectValue,event:Event) => {props.onChange?.(value,event); settings.notify?.("change");}};

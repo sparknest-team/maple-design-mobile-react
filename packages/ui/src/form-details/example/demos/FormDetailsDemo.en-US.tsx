@@ -8,7 +8,7 @@ export default function OrderNote() {
         aria-label="Order note"
         placeholder="Enter an order note"
         value={note}
-        error={note.length > 12}
+        status={note.length > 12 ? "danger" : undefined}
         onValueChange={value => setNote(value ?? "")}
       />
       <MpFormDetails

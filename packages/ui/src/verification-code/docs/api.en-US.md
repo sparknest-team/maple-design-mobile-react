@@ -25,7 +25,6 @@ Always use strings to preserve leading zeros. Every native cell input declares `
 | `variant` | `'outline' \| 'filled' \| 'standard'` | `'outline'` | Cell border and surface variant. |
 | `disabled` | `boolean` | `undefined` | Disables all cells. |
 | `readOnly` | `boolean` | `undefined` | Makes all cells read-only. |
-| `error` | `boolean` | `undefined` | Applies error state styling. |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `editMode` | `'direct' \| 'popup'` | `'direct'` | Edits in place (`'direct'`) or edits a draft inside a popup (`'popup'`) published on confirmation. |
 | `open` | `boolean` | `undefined` | Controlled visibility of the deferred popup editor. |

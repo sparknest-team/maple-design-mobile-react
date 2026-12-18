@@ -183,7 +183,7 @@ export const Picker = forwardRef<PickerInstance, PickerProps>(function Picker({v
     <div className="mp-picker__columns" style={{height:count*height}}>
       {layout.map((column,i)=><PickerColumnView key={i} ref={handle=>{ handles.current[i]=handle; }} column={column} id={identifier+"-"+i}
         label={columnLabels?.[i] ?? label+" "+(i+1)} disabled={disabled || !active} fieldNames={fieldNames} selectedValues={selectedValues}
-        describedBy={mergeDescription(attrs["aria-describedby"],form.descriptionId)} invalid={form.invalid || attrs["aria-invalid"]}
+        describedBy={mergeDescription(attrs["aria-describedby"],form.descriptionId)} invalid={form.status === "danger" ? true : attrs["aria-invalid"]}
         optionHeight={height} center={center} motionSource={motionSource} layoutSize={layoutSize}
         readColumn={()=>readLayout()[i]} onSelect={(index, source) => select(i, index, source)} onIdle={flushStaged} />)}
       <div className="mp-picker__picked" style={{top:center,height}}/><div className="mp-picker__mask" style={{backgroundSize:`100% ${center}px`}}/>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-type ValidateStatus = "success" | "warning" | "error" | "validating";
-const statuses: ValidateStatus[] = ["success", "warning", "error", "validating"];
+type ValidateStatus = "success" | "warning" | "danger" | "validating";
+const statuses: ValidateStatus[] = ["success", "warning", "danger", "validating"];
 
 export default function FormPresentationStatus() {
   const [status, setStatus] = useState<ValidateStatus>("warning");

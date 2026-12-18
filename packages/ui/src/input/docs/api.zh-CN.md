@@ -15,7 +15,6 @@
 | `variant` | `"filled" \| "outline" \| "standard"` | `"standard"` | 外观变体（优先采用距离字段最近的配置）。 |
 | `disabled` | `boolean` | - | 是否禁用，依次读取 `Input`、`Input.Group`、`Form.Item` 和 `Form`；输入法组合期间切为禁用会丢弃未完成组字并保留已接受的值。 |
 | `readOnly` | `boolean` | - | 是否只读（只读输入框仍可聚焦），依次读取 `Input`、`Input.Group`、`Form.Item` 和 `Form`；组合期间切为只读同样丢弃未完成组字。 |
-| `error` | `boolean` | - | 是否展示错误状态外观。 |
 | `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `hint` | `boolean` | `false` | 是否启用浮动提示标签。 |
 | `placeholder` | `string` | - | 原生输入占位提示。 |

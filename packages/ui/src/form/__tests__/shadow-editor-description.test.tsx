@@ -16,7 +16,7 @@ it.each(["open", "closed"] as const)("keeps deferred slider descriptions local t
   const contents = (popupContainer: HTMLElement, help?: string) => (
     <Form ref={form} model={model}>
       <p id="budget-hint">Budget for this quarter</p>
-      <Form.Item field="budget" label="Budget" validateStatus={help ? "error" : undefined} help={help}>
+      <Form.Item field="budget" label="Budget" validateStatus={help ? "danger" : undefined} help={help}>
         <Slider open editMode="popup" popupContainer={popupContainer} range showInput showTooltip={false}
           aria-describedby="budget-hint" ariaLabel={["Minimum budget", "Maximum budget"]} />
       </Form.Item>

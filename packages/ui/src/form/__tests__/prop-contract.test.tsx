@@ -23,14 +23,14 @@ it("keeps root and item defaults independent and renders status only for opted-i
     <FormItem label="Contact" validateStatus="warning" rowClass={["outer", { grouped: true }]} contentClass={{ controls: true }}>
       <Input /><Textarea /><InputNumber />
     </FormItem>
-    <Form.Item feedback={false} labelComponent="label" label="Comment" validateStatus="error"><Input /></Form.Item>
+    <Form.Item feedback={false} labelComponent="label" label="Comment" validateStatus="danger"><Input /></Form.Item>
   </Form>);
   expect(view.container.querySelector("form")?.classList.contains("mp-form-layout-inline")).toBe(true);
   expect(screen.getByRole("group", { name: "Contact" }).classList.contains("controls")).toBe(true);
   expect(screen.getByText("Contact").tagName).toBe("SPAN");
   expect(screen.getByRole("textbox", { name: "Comment" })).toBeTruthy();
   expect(view.container.querySelectorAll(".outer.grouped .mp-input-feedback--warning[aria-hidden=true]")).toHaveLength(3);
-  expect(view.container.querySelectorAll(".mp-input-feedback--error")).toHaveLength(0);
+  expect(view.container.querySelectorAll(".mp-input-feedback--danger")).toHaveLength(0);
 });
 
 it("shows pending and successful validation and ignores a result after clearValidate", async () => {

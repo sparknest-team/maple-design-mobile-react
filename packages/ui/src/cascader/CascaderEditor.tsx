@@ -128,7 +128,7 @@ export function CascaderEditor(props: CascaderPanelProps & CascaderSearchProps &
   const label = t("fieldPresentation.search");
   return <div id={props.id} onKeyDown={navigate}>
     {searchable && props.directQuery === undefined && (
-      <FieldDecorator className="mp-input mp-cascader-search-field-editor" variant="outline" hint={false}
+      <FieldDecorator className="mp-input" variant="outline" hint={false}
         placeholder={label} value={composition.inputProps.value} disabled={props.searchBlocked}
         suffix={query && !props.searchBlocked && <FieldClearButton
           label={t("fieldPresentation.clearSearch", t("common.clear") + " " + label)} onClear={() => {

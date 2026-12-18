@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 export default function InputFormFeedback() {
   const [account, setAccount] = useState("");
-  const [status, setStatus] = useState<"validating" | "error" | "success">();
+  const [status, setStatus] = useState<"validating" | "danger" | "success">();
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
   function validate() {
     clearTimeout(timer.current);
     setStatus("validating");
     timer.current = setTimeout(
-      () => setStatus(account.trim() ? "success" : "error"),
+      () => setStatus(account.trim() ? "success" : "danger"),
       500,
     );
   }
@@ -19,7 +19,7 @@ export default function InputFormFeedback() {
         label="Account"
         feedback
         validateStatus={status}
-        help={status === "error" ? "Enter an account and retry" : undefined}
+        help={status === "danger" ? "Enter an account and retry" : undefined}
       >
         <MpInput
           value={account}

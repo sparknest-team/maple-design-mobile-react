@@ -138,7 +138,7 @@ it("stages Now from the same popup footer as the guarded confirmation", async ()
   const confirm = dialog.getByRole("button", { name: "确认" });
   const footer = confirm.closest("footer");
   expect(footer).not.toBeNull();
-  expect(now.closest(".mp-input-editor__body")).toBeNull();
+  expect(now.closest(".mp-field-presentation__body")).toBeNull();
   expect(now.closest("footer")).toBe(footer);
 
   fireEvent.click(now);
@@ -248,7 +248,7 @@ it.each(["time", "range"] as const)("keeps the replacement %s value when the pop
   fireEvent.click(popup().getByRole("button", { name: "清空" }));
   await act(async () => { fireEvent.click(popup().getByRole("button", { name: "确认" })); });
   expect(publish).not.toHaveBeenCalled();
-  expect(view.container.querySelector(".mp-input-editor__reference")?.textContent).toBe(kind === "time" ? "12:00" : "12:00 ~ 13:00");
+  expect(view.container.querySelector(".mp-field-presentation__reference")?.textContent).toBe(kind === "time" ? "12:00" : "12:00 ~ 13:00");
 });
 
 it.each([

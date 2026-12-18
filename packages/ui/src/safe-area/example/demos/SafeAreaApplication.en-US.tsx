@@ -84,7 +84,7 @@ function ApplicationPreview() {
       const bottom = view.getComputedStyle(footer.current).paddingBottom;
       const inner = view.getComputedStyle(nested.current).paddingBottom;
       setMeasurements(`Top ${area.paddingTop} · Right ${area.paddingRight} · Left ${area.paddingLeft} · Footer ${bottom} · Nested ${inner}`);
-      const visible = Array.from(host.querySelectorAll<HTMLElement>(".mp-input-editor__panel, .mp-popup__content"))
+      const visible = Array.from(host.querySelectorAll<HTMLElement>(".mp-field-presentation__panel, .mp-popup__content"))
         .find(element => element.getBoundingClientRect().height > 0);
       if (visible) {
         const style = view.getComputedStyle(visible);

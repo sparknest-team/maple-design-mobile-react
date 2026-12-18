@@ -7,7 +7,7 @@ function PickupField({ id, update }: { id: string; update: (value: string) => vo
   const field = useFormItem();
   const { describe } = useFormErrorDescription();
   return <input id={id} value={value} inputMode="numeric" disabled={field.mergedDisabled}
-    readOnly={field.mergedReadonly} aria-invalid={field.mergedError}
+    readOnly={field.mergedReadonly} aria-invalid={field.mergedStatus === "danger" ? true : undefined}
     aria-describedby={describe(id + "-hint")} onBlur={field.eventHandlers.onBlur}
     onChange={event => {
       update(event.currentTarget.value);

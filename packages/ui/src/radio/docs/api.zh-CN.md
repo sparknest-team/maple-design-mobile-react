@@ -16,7 +16,6 @@
 | `status` | `SemanticStatus` | `undefined` | 选中态语义色彩状态；未设置时继承分组 |
 | `disabled` | `boolean` | `undefined` | 是否禁用控件交互。 |
 | `readOnly` | `boolean` | `undefined` | 是否只读；只读控件仍可获得焦点但保持原有选中状态。 |
-| `error` | `boolean` | `undefined` | 是否展示校验错误态外观。 |
 | `name` | `string` | - | 原生单选输入框 `name` 属性；省略时继承外层 `RadioGroup` 的 `name`。 |
 | `ariaLabel` | `string` | - | 无障碍标签文本。 |
 | `iconSize` | `number \| string` | - | 普通单选外观下的图标尺寸。 |
@@ -84,7 +83,6 @@
 | `name` | `string` | - | 组内所有未显式覆盖 `name` 的原生单选输入共享的名称。 |
 | `disabled` | `boolean` | `undefined` | 是否禁用整组单选框。 |
 | `readOnly` | `boolean` | `undefined` | 是否将整组设为只读。 |
-| `error` | `boolean` | `undefined` | 是否将整组标记为错误状态。 |
 | `ariaLabel` | `string` | - | 单选组的无障碍名称。 |
 | `editMode` | `'direct' \| 'popup'` | `'direct'` | 分组编辑模式（直排或移动端弹层延迟编辑）。 |
 | `open` | `boolean` | `undefined` | 弹层编辑模式下的受控打开状态。 |

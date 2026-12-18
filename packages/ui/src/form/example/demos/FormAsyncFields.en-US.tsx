@@ -110,7 +110,7 @@ export default function FormAsyncFields() {
 
   function serverError() {
     runRef.current++;
-    formRef.current?.setFields({ name: { status: "error", message: "Synthetic server rejection" } });
+    formRef.current?.setFields({ name: { status: "danger", message: "Synthetic server rejection" } });
     setResult("Server error");
   }
 

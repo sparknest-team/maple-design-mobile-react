@@ -45,7 +45,6 @@
 | `placeholder` | `string` | - | 输入占位提示文本。 |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | 输入框尺寸。 |
 | `variant` | `"filled" \| "outline" \| "standard"` | `"standard"` | 输入框视觉变体。 |
-| `error` | `boolean` | - | 是否展示错误状态外观。 |
 | `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `hint` | `boolean` | `false` | 是否开启浮动占位提示样式。 |
 | `loading` | `boolean` | `false` | 是否处于加载状态。 |

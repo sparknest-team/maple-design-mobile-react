@@ -2,10 +2,6 @@
 
 Import `Form`, `FormItem` (or `Form.Item`), and form types from `@maple-design/ui-react/form`. Import `@maple-design/ui-react/form/style` for styles.
 
-When a validator throws or its Promise rejects, automatic validation triggered by events (such as `blur`) and form submission reports the exception via the owning window's `reportError` (falling back to `console`), settling busy feedback so validation can be retried. Callers invoking `validate()` or `validateField()` directly handle the returned Promise rejection themselves.
-
-If a nested model value or field validation rule changes while validation is running (including in-place rule mutations followed by a re-render), the stale result never updates field feedback or fires submission callbacks. Opening any field's deferred editor during submit validation invalidates that submission even if the editor closes before validation finishes. Submission and reset are handled by the native `<form>` receiving the event: a separate form portaled inside a dialog handles its own events, and external buttons can target a form via the native `form` ID attribute.
-
 ### Form Props
 
 | Prop | Type | Default | Description |
@@ -80,7 +76,7 @@ Access `FormInstance` via `ref` (which augments the root native `HTMLFormElement
 | `hideAsterisk` | `boolean` | `false` | Hides the visual required asterisk marker. |
 | `asteriskPosition` | `"start" \| "end"` | `"start"` | Places the required asterisk before (`"start"`) or after (`"end"`) the label. |
 | `validateTrigger` | `ValidateTrigger \| readonly ValidateTrigger[]` | `"change"` | Validation trigger event(s): `"change"`, `"input"`, `"focus"`, `"blur"`, `"clear"`, an array of them, or `[]` for manual/submit-only validation. |
-| `validateStatus` | `"success" \| "warning" \| "error" \| "validating"` | - | Overrides the displayed validation status. |
+| `validateStatus` | `"success" \| "warning" \| "danger" \| "validating"` | - | Overrides the displayed validation status. |
 | `feedback` | `boolean` | `false` | Enables status feedback visuals on supporting controls. |
 | `noStyle` | `boolean` | `false` | Registers a nested field without rendering visual item chrome. |
 | `rowProps` | `RowProps` | - | Extra `Row` props forwarded to the item row container. |
@@ -127,3 +123,9 @@ Access `FormItemInstance` via `ref` (augmenting the item's root `HTMLDivElement`
 | `formItemProps` | `typeof formItemProps` | Runtime prop definition object for `Form.Item`. |
 | `Form.setPropsDefaults` | `(defaults: Partial<FormProps>) => void` | Configures library-wide default props for `Form`. |
 | `Form.Item.setPropsDefaults` | `(defaults: Partial<FormItemProps>) => void` | Configures library-wide default props for `Form.Item`. |
+
+### Usage notes and edge cases
+
+- When a validator throws or its Promise rejects, automatic validation triggered by events (such as `blur`) and form submission reports the exception via the owning window's `reportError` (falling back to `console`), settling busy feedback so validation can be retried. Callers invoking `validate()` or `validateField()` directly handle the returned Promise rejection themselves.
+- If a nested model value or field validation rule changes while validation is running (including in-place rule mutations followed by a re-render), the stale result never updates field feedback or fires submission callbacks. Opening any field's deferred editor during submit validation invalidates that submission even if the editor closes before validation finishes.
+- Submission and reset are handled by the native `<form>` receiving the event: a separate form portaled inside a dialog handles its own events, and external buttons can target a form via the native `form` ID attribute.

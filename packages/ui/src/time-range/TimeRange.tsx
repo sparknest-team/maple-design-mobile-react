@@ -25,7 +25,7 @@ import { HostedTimePanel } from "../time/TimePicker";
 import { TimeRangePicker, type TimeRangePickerProps } from "./TimeRangePicker";
 import { initialRange, sameRange, type TimeRangeModelValue } from "./range-value";
 
-type Decoration=Pick<InputProps,"size"|"variant"|"status"|"hint"|"loading"|"loadingMode"|"error"|"prefix"|"suffix"|"renderClearIcon">;
+type Decoration=Pick<InputProps,"size"|"variant"|"status"|"hint"|"loading"|"loadingMode"|"prefix"|"suffix"|"renderClearIcon">;
 export interface TimeRangeProps extends Omit<TimeRangePickerProps,"onValueChange"|"onChange"|"value"|"elevation"|"prefix">, Decoration, InputFormAttributes {
   ref?: Ref<TimeInstance>;
   value?: TimeRangeModelValue;
@@ -57,7 +57,7 @@ export interface TimeRangeProps extends Omit<TimeRangePickerProps,"onValueChange
 }
 const TimeRangeField = forwardRef<TimeInstance, TimeRangeProps>(function TimeRangeField(props, ref) {
   const {value: supplied, defaultValue, id, open, defaultOpen, onOpenChange, openTriggerTarget,
-    size,variant,status,hint,loading,loadingMode,error,prefix,suffix,renderClearIcon,
+    size,variant,status,hint,loading,loadingMode,prefix,suffix,renderClearIcon,
     beforeCommit, popupContainer, emptyValues, emptyValue, emptyText, clearable, readPretty, renderRead, renderSelected, renderSeparator, renderSuffixIcon,
     separator=" ~ ", placeholder, editMode, inputEditable, onClear, popupProps, timeRangePickerProps, panelType: _panelType, format, use12Hours, timeFields, step, min, max, disabledHours, disabledMinutes,
     disabledSeconds, rangeGrouping, showNextDay, disabled, readOnly, showNowButton, hideDisabledOptions, onSelect, onValueChange, onChange,
@@ -110,7 +110,7 @@ const TimeRangeField = forwardRef<TimeInstance, TimeRangeProps>(function TimeRan
   const placeholders=sides.map((side,i)=>typeof placeholder==="string" ? placeholder : placeholder ? placeholder[i] ?? "" : side);
   const panelProps={...panelPresentation(timeRangePickerProps),...rules,rangeGrouping,timeFields,pickerProps,hideDisabledOptions,showNowButton,renderExtra,renderActions,onSelect};
   if (mode==="direct") return <DirectTimeRange ref={direct} value={isEmpty(value) ? undefined : value} publish={publish}
-    decoration={{size,variant,status,hint,loading,loadingMode,error,prefix,suffix,renderClearIcon}}
+    decoration={{size,variant,status,hint,loading,loadingMode,prefix,suffix,renderClearIcon}}
     controlId={controlId} settings={settings} panelProps={panelProps} disabled={disabled} readOnly={readOnly}
     formAttributes={formAttributes} rootAttrs={{...attrs,className,style}} placeholders={placeholders} labels={sides} name={name} labelId={labelledBy} description={description}
     inputEditable={inputEditable} open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}

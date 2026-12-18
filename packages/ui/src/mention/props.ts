@@ -11,7 +11,7 @@ export const mentionProps={
   minSearchLength:{type:Number,default:0,validator:(n:number)=>Number.isInteger(n)&&n>=0},
   searchDelay:{type:Number,default:0,validator:(n:number)=>Number.isFinite(n)&&n>=0},
   autoCommitSingle:Boolean,readOnly:inherited,disabled:inherited,loading:Boolean,
-  placeholder:String,size:componentSizeProp,variant:{...fieldVariantProp,default:undefined},status:fieldStatusProp,error:inherited,
+  placeholder:String,size:componentSizeProp,variant:{...fieldVariantProp,default:undefined},status:fieldStatusProp,
   editMode: fieldEditModeProp,openTriggerTarget:{type:String,default:"field"},readPretty:inherited,emptyText:String,
   emptyValues:Array,beforeCommit:Function,open:inherited,defaultOpen:Boolean,popupContainer: popupContainerProp,
   value:String,defaultValue:{type:String,default:""},emptyValue:{default:undefined},clearable:Boolean,

@@ -18,7 +18,7 @@ export const inputNumberProps = {
   disableInput: Boolean, disableIncrement: Boolean, disableDecrement: Boolean,
   incrementButton: {type:Boolean, default:true}, decrementButton: {type:Boolean, default:true}, press: {type:Boolean, default:true},
   parser: Function, formatter: Function, disabled: {type:Boolean, default:undefined}, readOnly: {type:Boolean, default:undefined},
-  error: {type:Boolean, default:undefined}, size: textFieldProps.size, variant: textFieldProps.variant, status: textFieldProps.status, hint: {type:Boolean, default:undefined},
+  size: textFieldProps.size, variant: textFieldProps.variant, status: textFieldProps.status, hint: {type:Boolean, default:undefined},
   ...fieldLoadingProps, clearable: Boolean, emptyValue: {default:undefined}, emptyValues: Array,
   placeholder: String, readPretty: {type:Boolean, default:undefined}, emptyText: String, editMode: fieldEditModeProp,
   open: {type:Boolean, default:undefined}, defaultOpen: Boolean, beforeCommit: Function, popupContainer: popupContainerProp,

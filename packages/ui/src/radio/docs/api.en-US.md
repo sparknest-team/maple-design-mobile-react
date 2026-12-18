@@ -16,7 +16,6 @@ On native form reset, uncontrolled items restore their initial value while contr
 | `status` | `SemanticStatus` | `undefined` | Semantic status color when checked; inherits group when omitted |
 | `disabled` | `boolean` | `undefined` | Disables user interaction. |
 | `readOnly` | `boolean` | `undefined` | Keeps the control focusable while preventing selection changes. |
-| `error` | `boolean` | `undefined` | Applies validation error styling. |
 | `name` | `string` | - | Native `<input>` `name`; inherited from `RadioGroup` when omitted. |
 | `ariaLabel` | `string` | - | Accessible label for the radio control. |
 | `iconSize` | `number \| string` | - | Indicator icon size in `'radio'` variant. |
@@ -84,7 +83,6 @@ Arrow keys, Home and End navigate within the group, with Left and Right followin
 | `name` | `string` | - | Shared `name` applied to native radio inputs in the group. |
 | `disabled` | `boolean` | `undefined` | Disables all radios in the group. |
 | `readOnly` | `boolean` | `undefined` | Makes all radios in the group read-only. |
-| `error` | `boolean` | `undefined` | Applies error state styling to the group. |
 | `ariaLabel` | `string` | - | Accessible label for the radio group. |
 | `editMode` | `'direct' \| 'popup'` | `'direct'` | Direct inline or deferred popup editing mode. |
 | `open` | `boolean` | `undefined` | Controlled visibility of the deferred popup editor. |

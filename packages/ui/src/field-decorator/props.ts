@@ -28,7 +28,6 @@ export const fieldDecoratorProps = {
   hint: { type: Boolean, default: false as boolean },
   hintCenter: { type: Boolean, default: true },
   focused: Boolean,
-  error: Boolean,
   disabled: Boolean,
   readOnly: Boolean,
   clearable: Boolean,

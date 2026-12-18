@@ -28,7 +28,7 @@ export default function ShadowCascaderDescription() {
     <div ref={attachShadow} />
     {shadow && createPortal(
       <MpForm layout="vertical">
-        <MpForm.Item label="Delivery zones" validateStatus="error" help="Choose an eligible delivery zone.">
+        <MpForm.Item label="Delivery zones" validateStatus="danger" help="Choose an eligible delivery zone.">
           <MpCascader key={popup ? "popup" : "direct"} options={zones} multiple filterable
             editMode={popup ? "popup" : "direct"} open={open} onOpenChange={setOpen}
             popupContainer={shadow.ownerDocument.body} aria-label="Delivery zones" />

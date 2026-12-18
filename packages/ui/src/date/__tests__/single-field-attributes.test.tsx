@@ -46,9 +46,9 @@ it("exports single-field property definitions without the old native attribute b
 });
 
 it.each([DateField, DateRange, Time, TimeRange])("keeps the field appearance and native validation state in sync", Field => {
-  const tree = (invalid: boolean, error?: boolean) => (
-    <FormItem validateStatus={invalid ? "error" : "success"}>
-      <Field editMode="direct" error={error} aria-invalid="spelling" />
+  const tree = (invalid: boolean, status?: "danger" | "default") => (
+    <FormItem validateStatus={invalid ? "danger" : "success"}>
+      <Field editMode="direct" status={status} aria-invalid="spelling" />
     </FormItem>
   );
   const view = render(tree(true));
@@ -56,13 +56,13 @@ it.each([DateField, DateRange, Time, TimeRange])("keeps the field appearance and
   const check = (invalid: boolean) => {
     for (const input of inputs) {
       expect(input.getAttribute("aria-invalid")).toBe(invalid ? "true" : "spelling");
-      expect(input.closest(".mp-field-decorator--error") !== null).toBe(invalid);
+      expect(input.closest(".mp-field-decorator--status-danger") !== null).toBe(invalid);
     }
   };
   check(true);
-  view.rerender(tree(true, false));
+  view.rerender(tree(true, "default"));
   check(false);
-  view.rerender(tree(false, true));
+  view.rerender(tree(false, "danger"));
   check(true);
   view.rerender(tree(false));
   check(false);

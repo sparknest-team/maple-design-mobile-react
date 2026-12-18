@@ -1,4 +1,3 @@
-import "../../style/index.less";
-import "../../ripple/style/index.less";
-import "../../style/elevation.less";
-import "./index.less";
+import '../../style/index.less'
+import '../../ripple/style'
+import './index.less'
