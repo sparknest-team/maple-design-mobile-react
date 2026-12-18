@@ -14,8 +14,7 @@
       "@maple-design/preset-unocss-react",
       "@maple-design/resolver-react",
       "@maple-design/touch-emulator-react",
-      "@maple-design/ui-react",
-      "@maple-design/vite-plugins-react"
+      "@maple-design/ui-react"
     ]
   ],
   "linked": [],

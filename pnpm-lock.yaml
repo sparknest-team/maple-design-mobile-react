@@ -69,8 +69,8 @@ importers:
   packages/cli:
     dependencies:
       '@sparknest/ui-build-react':
-        specifier: ^0.5.1
-        version: 0.5.1(typescript@7.1.0-beta)
+        specifier: ^0.5.2
+        version: 0.5.2(typescript@7.1.0-beta)
 
   packages/icons:
     dependencies:
@@ -128,28 +128,13 @@ importers:
         specifier: workspace:*
         version: link:../use
       '@sparknest/ui-doc-preview-react':
-        specifier: ^0.5.1
-        version: 0.5.1(react@19.2.0)
+        specifier: ^0.5.2
+        version: 0.5.2(react@19.2.0)
       shiki:
         specifier: 4.6.0
         version: 4.6.0
 
   packages/use: {}
-
-  packages/vite-plugins:
-    dependencies:
-      ejs:
-        specifier: 7.0.2
-        version: 7.0.2
-      highlight.js:
-        specifier: 11.12.0
-        version: 11.12.0
-      markdown-it:
-        specifier: 15.0.3
-        version: 15.0.3
-      vite:
-        specifier: ^8.3.8
-        version: 8.3.8(@types/node@26.6.11)(jiti@2.7.0)(less@4.2.2)(yaml@2.9.1)
 
   packages/vscode-extension: {}
 
@@ -804,14 +789,14 @@ packages:
   '@shikijs/vscode-textmate@10.1.0':
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
 
-  '@sparknest/ui-build-react@0.5.1':
-    resolution: {integrity: sha512-9zsajLps35L57i5MzUay6O/X39xjany0vDIZCUl0auVHLCbgw5JZUfp59ZmDzjZSdItmzXeby43BEiubZkvHjg==}
+  '@sparknest/ui-build-react@0.5.2':
+    resolution: {integrity: sha512-DFaGgId2rv72joqeKf31mo5MwnxojkoIxEVa62N0xQ8r40BEqBgyLxduLKt7KZgJ1XIgwjFMh6F0sCMTAViVgg==}
     engines: {node: '>=26.13.1'}
     peerDependencies:
       typescript: '>=7.1.0-beta'
 
-  '@sparknest/ui-doc-preview-react@0.5.1':
-    resolution: {integrity: sha512-GQTuX+IVICGRjfKojbgvsJ3RGqHoV5oy0KigJKegVVPbDF7yxiJlZoVPycBXkNYEkZnjeCUJx2xhs9aHp3yOFQ==}
+  '@sparknest/ui-doc-preview-react@0.5.2':
+    resolution: {integrity: sha512-NvFo5T1lZLSagBiDxWoGO5CFAWjlhxYxcQfsU9XDNe0Xb+OEVpYwx12aTcOMAoCOd0ClHQayJXSdO8sc/tW/tw==}
     engines: {node: '>=26.13.1'}
     peerDependencies:
       react: ^18.3.1 || ^19.0.0
@@ -1185,9 +1170,6 @@ packages:
   any-promise@1.3.0:
     resolution: {integrity: sha512-7UvmKalWRt1wgjL1RrGxoSJW/0QZFIegpeGvZG9kjp8vrRu55XTHbwnqq2GpXm9uLbcuhxm3IqX9OB4MZR1b2A==}
 
-  argparse@3.0.4:
-    resolution: {integrity: sha512-fwWK3Zq22l4XJJjx5mcBHGikIk+hJqO+32dPm0Jur7+rtG5x1scOjSfdT9ZKeWHPpsya/l0HHK4tDImBkTrtvA==}
-
   aria-query@5.3.0:
     resolution: {integrity: sha512-b0P0sZPKtyu8HkeRAfCq0IfURZK+SuwMjY1UXGBU27wpAiTwQAIlq56IbIO+ytk/JjS1fMR14ee5WBBfKi5J6A==}
 
@@ -1368,11 +1350,6 @@ packages:
   eastasianwidth@0.2.0:
     resolution: {integrity: sha512-I88TYZWc9XiYHRQ4/3c5rjjfgkjhLyW2luGIheGERbNQ6OY7yTybanSpDXZa8y7VUP9YmDcYa+eyq4ca7iLqWA==}
 
-  ejs@7.0.2:
-    resolution: {integrity: sha512-LcDSEP6Oclb9sTiSyG0MpG0RuKvLDRxCOOt+2sIk+kdk1rMkFU8SRnT0qaNt5zvU0LOV1YXXOvIoZL/sKwabvw==}
-    engines: {node: '>=0.12.18'}
-    hasBin: true
-
   emoji-regex@8.0.0:
     resolution: {integrity: sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==}
 
@@ -1386,10 +1363,6 @@ packages:
   entities@6.0.1:
     resolution: {integrity: sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g==}
     engines: {node: '>=0.12'}
-
-  entities@8.1.0:
-    resolution: {integrity: sha512-kxL7msIffSuh9aaFAMD7rxAIuTRMAHMeBtgHW2yUdWw732ZNh4MehkF2gdjvtdmikkaIP9bFDDJOPlsvm7avrA==}
-    engines: {node: '>=20.19.0'}
 
   errno@0.1.8:
     resolution: {integrity: sha512-dJ6oBr5SQ1VSd9qkk7ByRgb/1SH4JZjCHSW/mr63/QcXO9zLVxvJ6Oy13nio03rxpSnVDDjFor75SjVeZWPW/A==}
@@ -1523,10 +1496,6 @@ packages:
 
   hast-util-whitespace@3.0.0:
     resolution: {integrity: sha512-88JUN06ipLwsnv+dVn+OIYOvAuvBMy/Qoi6O7mQHxdPXpjy+Cd6xRkWwux7DKO+4sYILtLBRIKgsdpS2gQc7qw==}
-
-  highlight.js@11.12.0:
-    resolution: {integrity: sha512-nbfWpyRMcMrPMmDwJB+dhX/eiaPKtc2RB+0QZskqJ3WjRA/FDS0e9hZrx8EC/lbEv8gXy98FcDbNa/dspAaJMg==}
-    engines: {node: '>=12.0.0'}
 
   hookable@6.1.2:
     resolution: {integrity: sha512-+abwxtiEA52GCVIsQqut3S/uKTbUwYIp4Pe/vv+6py5XiXBCqMZHg6pA6Y5qhgLSEys0/cYuPbO0z1QFj5ZCmg==}
@@ -1689,9 +1658,6 @@ packages:
   lines-and-columns@1.2.4:
     resolution: {integrity: sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==}
 
-  linkify-it@6.1.0:
-    resolution: {integrity: sha512-wJ/TwpSDTLepCrQoYWYIExIKg5Zchex2Nn5yk2mFnB+6PtdkHtyLx742md9csRjjOnGkKIS/RrbY7l8D6gT9Vw==}
-
   local-pkg@1.2.1:
     resolution: {integrity: sha512-++gUqRDEvcnN6Zhqrr+y/CkVEHhlrR96vZn3nZZPYzMcBUyBtTKzB9NadClFIsIVSsu+3i9tfk/erqy9kAmt7Q==}
     engines: {node: '>=14'}
@@ -1710,10 +1676,6 @@ packages:
     resolution: {integrity: sha512-LS9X+dc8KLxXCb8dni79fLIIUA5VyZoyjSMCwTluaXA0o27cCK0bhXkpgw+sTXVpPy/lSO57ilRixqk0vDmtRA==}
     engines: {node: '>=6'}
 
-  markdown-it@15.0.3:
-    resolution: {integrity: sha512-+Az7Ojz3iRGu8KYMvJ6xVhvrxP3eE+vEtJX75Ow88XBpcQNV/0lGX5ZynIIBftREo4DC2jsveAMDaeltmm8QvQ==}
-    hasBin: true
-
   math-intrinsics@1.1.0:
     resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
     engines: {node: '>= 0.4'}
@@ -1723,9 +1685,6 @@ packages:
 
   mdn-data@2.27.1:
     resolution: {integrity: sha512-9Yubnt3e8A0OKwxYSXyhLymGW4sCufcLG6VdiDdUGVkPhpqLxlvP5vl1983gQjJl3tqbrM731mjaZaP68AgosQ==}
-
-  mdurl@2.1.0:
-    resolution: {integrity: sha512-1+HBaOx0zi/dQWht8rNv9MYf9qqpqL/kxI0hXImU6Y547zM6Sni8BQibt7ifgMcYtQg41ao3Ivd6cnSM86inpg==}
 
   micromark-util-character@2.1.1:
     resolution: {integrity: sha512-wv8tdUTJ3thSFFFJKtpYKOYiGP2+v96Hvk4Tu8KpCAsTMs6yi+nVmGh1syvSCsaxz45J6Jbw+9DD6g97+NV67Q==}
@@ -1908,10 +1867,6 @@ packages:
 
   psl@1.15.0:
     resolution: {integrity: sha512-JZd3gMVBAVQkSs6HdNZo9Sdo0LNcQeMNP3CozBJb3JYC/QUYZTnKxP+f8oWRX4rHP5EurWxqAHTSwUCjlNKa1w==}
-
-  punycode.js@2.3.1:
-    resolution: {integrity: sha512-uxFIHU0YlHYhDQtV4R9J6a52SLx28BCjT+4ieh7IGbgwVJWO+km431c4yRlREUAsAmt/uMjQUyQHNEPf0M39CA==}
-    engines: {node: '>=6'}
 
   punycode@2.3.1:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
@@ -2182,9 +2137,6 @@ packages:
     resolution: {integrity: sha512-cjWjZAJDsmZzsNC5GwHNlW0YPM65jZa5oR0KyQcYX3KSVIfTvtBq//vewISyatKk4OLi5grZjHhIVE9fdrw1UQ==}
     engines: {node: '>=16.20.0'}
     hasBin: true
-
-  uc.micro@3.0.0:
-    resolution: {integrity: sha512-U3PppEkleoTnIfi8BozMx3yju3qc/L6SwqWo2Sw+54PX+PX0q9I+r1Um5HCmqD7n9VDX5/v3vQH/AjA6deDdtw==}
 
   ufo@1.6.4:
     resolution: {integrity: sha512-JFNbkD1Svwe0KvGi8GOeLcP4kAWQ609twvCdcHxq1oSL8svv39ZuSvajcD8B+5D0eL4+s1Is2D/O6KN3qcTeRA==}
@@ -2989,7 +2941,7 @@ snapshots:
 
   '@shikijs/vscode-textmate@10.1.0': {}
 
-  '@sparknest/ui-build-react@0.5.1(typescript@7.1.0-beta)':
+  '@sparknest/ui-build-react@0.5.2(typescript@7.1.0-beta)':
     dependencies:
       less: 4.2.2
       tsdown: 0.23.7(typescript@7.1.0-beta)
@@ -3010,7 +2962,7 @@ snapshots:
       - unrun
       - vue-tsc
 
-  '@sparknest/ui-doc-preview-react@0.5.1(react@19.2.0)':
+  '@sparknest/ui-doc-preview-react@0.5.2(react@19.2.0)':
     dependencies:
       prism-react-renderer: 2.4.1(react@19.2.0)
       react: 19.2.0
@@ -3371,8 +3323,6 @@ snapshots:
 
   any-promise@1.3.0: {}
 
-  argparse@3.0.4: {}
-
   aria-query@5.3.0:
     dependencies:
       dequal: 2.0.3
@@ -3514,8 +3464,6 @@ snapshots:
 
   eastasianwidth@0.2.0: {}
 
-  ejs@7.0.2: {}
-
   emoji-regex@8.0.0: {}
 
   emoji-regex@9.2.2: {}
@@ -3523,8 +3471,6 @@ snapshots:
   empathic@2.1.0: {}
 
   entities@6.0.1: {}
-
-  entities@8.1.0: {}
 
   errno@0.1.8:
     dependencies:
@@ -3664,8 +3610,6 @@ snapshots:
   hast-util-whitespace@3.0.0:
     dependencies:
       '@types/hast': 3.0.5
-
-  highlight.js@11.12.0: {}
 
   hookable@6.1.2: {}
 
@@ -3824,10 +3768,6 @@ snapshots:
 
   lines-and-columns@1.2.4: {}
 
-  linkify-it@6.1.0:
-    dependencies:
-      uc.micro: 3.0.0
-
   local-pkg@1.2.1:
     dependencies:
       mlly: 1.8.2
@@ -3848,15 +3788,6 @@ snapshots:
       semver: 5.7.2
     optional: true
 
-  markdown-it@15.0.3:
-    dependencies:
-      argparse: 3.0.4
-      entities: 8.1.0
-      linkify-it: 6.1.0
-      mdurl: 2.1.0
-      punycode.js: 2.3.1
-      uc.micro: 3.0.0
-
   math-intrinsics@1.1.0: {}
 
   mdast-util-to-hast@13.2.2:
@@ -3872,8 +3803,6 @@ snapshots:
       vfile: 6.0.3
 
   mdn-data@2.27.1: {}
-
-  mdurl@2.1.0: {}
 
   micromark-util-character@2.1.1:
     dependencies:
@@ -4074,8 +4003,6 @@ snapshots:
   psl@1.15.0:
     dependencies:
       punycode: 2.3.1
-
-  punycode.js@2.3.1: {}
 
   punycode@2.3.1: {}
 
@@ -4357,8 +4284,6 @@ snapshots:
       '@typescript/typescript-sunos-x64': 7.1.0-beta
       '@typescript/typescript-win32-arm64': 7.1.0-beta
       '@typescript/typescript-win32-x64': 7.1.0-beta
-
-  uc.micro@3.0.0: {}
 
   ufo@1.6.4: {}
 
