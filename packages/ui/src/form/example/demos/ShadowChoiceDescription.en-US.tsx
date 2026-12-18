@@ -42,7 +42,7 @@ export default function ShadowChoiceDescription() {
     <div ref={attachShadow} />
     {shadow && createPortal(
       <MpForm key={kind} layout="vertical">
-        <MpForm.Item label="Delivery alerts" validateStatus="error" help="Add a destination before enabling delivery alerts.">{fields[kind]}</MpForm.Item>
+        <MpForm.Item label="Delivery alerts" validateStatus="danger" help="Add a destination before enabling delivery alerts.">{fields[kind]}</MpForm.Item>
       </MpForm>, shadow,
     )}
   </section>;

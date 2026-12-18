@@ -21,7 +21,6 @@
 | `variant` | `"outline" \| "filled" \| "standard"` | `"outline"` | 字段外壳边框与背景变体。 |
 | `disabled` | `boolean` | `false` | 是否呈现禁用态外观（原生控件自身的 `disabled` 与无障碍说明需设在实际控件上）。 |
 | `readOnly` | `boolean` | `false` | 是否呈现只读态外观。 |
-| `error` | `boolean` | `false` | 是否呈现错误态外观。 |
 | `status` | `SemanticStatus` | `undefined` | 语义色彩状态；控制外框、底线、填充与聚焦光环色 |
 | `clearable` | `boolean` | `false` | 字段可编辑且有值时是否显示清空按钮。 |
 | `loading` | `boolean` | `false` | 外壳是否处于加载忙碌状态（与子控件是否禁用相互独立）。 |

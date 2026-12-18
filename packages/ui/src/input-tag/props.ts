@@ -34,7 +34,6 @@ export const inputTagProps = {
   placeholder: String,
   disabled: inheritedBoolean,
   readOnly: inheritedBoolean,
-  error: inheritedBoolean,
   hint: inheritedBoolean,
   ...fieldLoadingProps,
   readPretty: inheritedBoolean,

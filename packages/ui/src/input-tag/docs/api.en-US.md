@@ -40,7 +40,6 @@ Disabling an ancestor native `fieldset` cancels queued and in-flight candidate s
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Field size. |
 | `variant` | `"filled" \| "outline" \| "standard"` | `"standard"` | Visual field variant. |
 | `hint` | `boolean` | `true` | Enables floating hint presentation. |
-| `error` | `boolean` | - | Displays error styling. |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `loading` | `boolean` | `false` | Displays loading feedback. |
 

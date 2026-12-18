@@ -76,7 +76,6 @@ interface Appearance {
   status?: SemanticStatus;
   disabled?: boolean;
   readOnly?: boolean;
-  error?: boolean;
   name?: string;
   ariaLabel?: string;
 }
@@ -141,7 +140,6 @@ const appearanceProps = {
   status: { type: String, validator: (value: SemanticStatus) => semanticStatuses.includes(value) },
   disabled: { type: Boolean, default: undefined },
   readOnly: { type: Boolean, default: undefined },
-  error: { type: Boolean, default: undefined },
   name: String,
   ariaLabel: String,
 };
@@ -297,7 +295,6 @@ const RadioControl = forwardRef<RadioInstance, CoreProps>(function RadioControl(
     ripple = true,
     disabled,
     readOnly,
-    error,
     name,
     ariaLabel,
     renderRadio,
@@ -322,8 +319,7 @@ const RadioControl = forwardRef<RadioInstance, CoreProps>(function RadioControl(
     id = native.id ?? generated;
   const checked = Object.is(group ? group.value : modelValue, value),
     inactive = Boolean(group ? group.disabled || disabled : disabled ?? form.disabled),
-    readonly = Boolean(group ? group.readOnly || readOnly : readOnly ?? form.readOnly),
-    invalid = Boolean(group ? group.error || error : error ?? form.invalid);
+    readonly = Boolean(group ? group.readOnly || readOnly : readOnly ?? form.readOnly);
   const resolvedVariant = group?.variant ?? variant;
   const resolvedSize = group?.size ?? size ?? form.size ?? "md";
   const resolvedStatus = status ?? group?.status ?? form.status;
@@ -388,7 +384,6 @@ const RadioControl = forwardRef<RadioInstance, CoreProps>(function RadioControl(
         checked && base + "--checked",
         inactive && base + "--disabled",
         readonly && base + "--readonly",
-        invalid && base + "--error",
         className,
       ]
         .filter(Boolean)
@@ -420,7 +415,7 @@ const RadioControl = forwardRef<RadioInstance, CoreProps>(function RadioControl(
         tabIndex={inactive ? undefined : group ? (checked ? 0 : -1) : 0}
         aria-label={ariaLabel ?? native["aria-label"]}
         aria-readonly={readonly || native["aria-readonly"]}
-        aria-invalid={invalid || native["aria-invalid"]}
+        aria-invalid={resolvedStatus === "danger" ? true : native["aria-invalid"]}
         aria-describedby={group ? description : describe(description)}
         onChange={(event) => {
           if (!event.nativeEvent.defaultPrevented) select(event.nativeEvent);
@@ -621,7 +616,6 @@ const RadioGroupControl = forwardRef<RadioGroupInstance, RadioGroupProps>(
       orientation,
       block,
       variant = "default",
-      error,
       disabled,
       readOnly,
       children,
@@ -635,8 +629,7 @@ const RadioGroupControl = forwardRef<RadioGroupInstance, RadioGroupProps>(
       nav = useNavigation();
     useFieldEmptyValues(form, presentation.emptyValues);
     const locked = disabled ?? form.disabled,
-      readonly = readOnly ?? form.readOnly,
-      invalid = error ?? form.invalid;
+      readonly = readOnly ?? form.readOnly;
     const reading = presentation.readPretty ?? form.readPretty;
     const { normalized, loading } = useChoiceOptions(
       options,
@@ -667,7 +660,6 @@ const RadioGroupControl = forwardRef<RadioGroupInstance, RadioGroupProps>(
       readValue: () => Model,
       nativeReset = false,
     ) {
-      const groupError = nativeReset ? invalid : error;
       const groupStatus = nativeReset ? status ?? form.status : status;
       return (
         <GroupContext.Provider
@@ -678,7 +670,6 @@ const RadioGroupControl = forwardRef<RadioGroupInstance, RadioGroupProps>(
             name,
             disabled: pending || locked,
             readOnly: readonly,
-            error: groupError,
             variant,
             size: size ?? form.size ?? "md",
             status: groupStatus,
@@ -699,7 +690,7 @@ const RadioGroupControl = forwardRef<RadioGroupInstance, RadioGroupProps>(
             }
             aria-disabled={pending || locked || attrs["aria-disabled"]}
             aria-readonly={readonly || attrs["aria-readonly"]}
-            aria-invalid={groupError || attrs["aria-invalid"]}
+            aria-invalid={groupStatus === "danger" ? true : attrs["aria-invalid"]}
             aria-busy={loading || attrs["aria-busy"]}
             className={[
               base + "-group",

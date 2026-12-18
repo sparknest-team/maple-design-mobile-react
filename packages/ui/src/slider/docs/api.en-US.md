@@ -4,7 +4,7 @@ Import `Slider`, `SliderProps` and `SliderInstance` from `@maple-design/ui-react
 
 ### Props
 
-Range thumbs never cross each other. When `disabled`, `readOnly`, `error` or `readPretty` is omitted, `Slider` inherits that state from an enclosing `Form`, and passing `false` explicitly overrides it. A disabled native `fieldset` removes thumbs from the tab order and ends any active drag at its last proposed value (controls inside the first `legend` follow the native HTML exception). In deferred popup editing (`editMode="popup"`), consecutive interactions in an open editor each build on the latest draft until confirmation publishes the value, while cancelling ends any active drag and discards queued pointer movements, steps and numeric edits.
+Range thumbs never cross each other. When `disabled`, `readOnly`, `status` or `readPretty` is omitted, `Slider` inherits that state from an enclosing `Form`, and passing explicit overrides replaces it. A disabled native `fieldset` removes thumbs from the tab order and ends any active drag at its last proposed value (controls inside the first `legend` follow the native HTML exception). In deferred popup editing (`editMode="popup"`), consecutive interactions in an open editor each build on the latest draft until confirmation publishes the value, while cancelling ends any active drag and discards queued pointer movements, steps and numeric edits.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -23,7 +23,6 @@ Range thumbs never cross each other. When `disabled`, `readOnly`, `error` or `re
 | `ariaLabel` | `string \| [string, string]` | - | Accessible thumb name (pass a two-string tuple in `range` mode to name each thumb individually; `aria-label` and `aria-describedby` are also supported). |
 | `disabled` | `boolean` | `undefined` | Disables slider interaction. |
 | `readOnly` | `boolean` | `undefined` | Makes the slider read-only. |
-| `error` | `boolean` | `undefined` | Applies error styling. |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `activeColor` | `string` | - | Fill color of the active track segment. |
 | `trackColor` | `string` | - | Background color of the inactive track. |

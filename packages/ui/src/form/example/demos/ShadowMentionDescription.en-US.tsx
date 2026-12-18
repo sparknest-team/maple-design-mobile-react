@@ -14,7 +14,7 @@ export default function ShadowMentionDescription() {
     <div ref={attachShadow} />
     {shadow && createPortal(
       <MpForm layout="vertical">
-        <MpForm.Item label="Reviewer" validateStatus="error" help="Add a reviewer before sending the request.">
+        <MpForm.Item label="Reviewer" validateStatus="danger" help="Add a reviewer before sending the request.">
           <MpMention type="textarea" options={["alice", "bob"]} editMode="popup"
             open={open} onOpenChange={setOpen} popupContainer={shadow.ownerDocument.body}
             aria-label="Reviewer" aria-describedby={hint} />

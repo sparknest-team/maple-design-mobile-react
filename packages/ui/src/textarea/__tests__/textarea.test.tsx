@@ -392,7 +392,7 @@ it.each([Input, Textarea])("restores the explicit native validity state after a 
   const view = render(<Field aria-invalid={false} />);
   const control = view.getByRole("textbox");
   expect(control.getAttribute("aria-invalid")).toBe("false");
-  view.rerender(<Field aria-invalid="spelling" error />);
+  view.rerender(<Field aria-invalid="spelling" status="danger" />);
   expect(control.getAttribute("aria-invalid")).toBe("true");
   view.rerender(<Field aria-invalid="spelling" />);
   expect(control.getAttribute("aria-invalid")).toBe("spelling");

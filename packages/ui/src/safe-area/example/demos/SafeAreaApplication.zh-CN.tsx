@@ -84,7 +84,7 @@ function ApplicationPreview() {
       const bottom = view.getComputedStyle(footer.current).paddingBottom;
       const inner = view.getComputedStyle(nested.current).paddingBottom;
       setMeasurements(`顶部 ${area.paddingTop} · 右侧 ${area.paddingRight} · 左侧 ${area.paddingLeft} · 底栏 ${bottom} · 嵌套 ${inner}`);
-      const visible = Array.from(host.querySelectorAll<HTMLElement>(".mp-input-editor__panel, .mp-popup__content"))
+      const visible = Array.from(host.querySelectorAll<HTMLElement>(".mp-field-presentation__panel, .mp-popup__content"))
         .find(element => element.getBoundingClientRect().height > 0);
       if (visible) {
         const style = view.getComputedStyle(visible);

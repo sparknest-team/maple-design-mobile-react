@@ -4,7 +4,7 @@
 
 ### 属性
 
-范围模式的两个滑块手柄不会交叉。未传入 `disabled`、`readOnly`、`error` 或 `readPretty` 时，滑块继承外层表单的对应状态；显式传入 `false` 可覆盖继承状态。原生 `fieldset` 禁用时，滑块手柄退出 Tab 键顺序，正在进行的拖动以最后提出的值立即结束（首个 `legend` 内的控件遵循原生例外保持可用）。弹层延迟编辑（`editMode="popup"`）打开后，连续操作会逐次基于最新草稿更新，确认后才发布正式值；取消弹层会结束正在拖动的手柄，并丢弃已排队的指针移动、步进和数字输入。
+范围模式的两个滑块手柄不会交叉。未传入 `disabled`、`readOnly`、`status` 或 `readPretty` 时，滑块继承外层表单的对应状态；显式传入覆盖值可替换继承状态。原生 `fieldset` 禁用时，滑块手柄退出 Tab 键顺序，正在进行的拖动以最后提出的值立即结束（首个 `legend` 内的控件遵循原生例外保持可用）。弹层延迟编辑（`editMode="popup"`）打开后，连续操作会逐次基于最新草稿更新，确认后才发布正式值；取消弹层会结束正在拖动的手柄，并丢弃已排队的指针移动、步进和数字输入。
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
@@ -23,7 +23,6 @@
 | `ariaLabel` | `string \| [string, string]` | - | 滑块手柄无障碍名称（范围模式可传长度为 2 的数组分别命名起止滑块，也支持原生 `aria-label` 与 `aria-describedby`）。 |
 | `disabled` | `boolean` | `undefined` | 是否禁用滑块操作。 |
 | `readOnly` | `boolean` | `undefined` | 是否设为只读状态。 |
-| `error` | `boolean` | `undefined` | 是否展示错误校验态。 |
 | `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `activeColor` | `string` | - | 已选中区间轨道颜色。 |
 | `trackColor` | `string` | - | 未选中背景轨道颜色。 |

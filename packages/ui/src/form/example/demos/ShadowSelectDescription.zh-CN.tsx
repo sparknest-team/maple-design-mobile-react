@@ -19,7 +19,7 @@ export default function ShadowSelectDescription() {
       <div ref={attachRoot} />
       {root && createPortal(
         <MpForm layout="vertical">
-          <MpForm.Item label="取件路线" validateStatus="error" help="请选择经过仓库的路线。">
+          <MpForm.Item label="取件路线" validateStatus="danger" help="请选择经过仓库的路线。">
             <MpSelect editMode="popup" filterable multiple options={routes} open={open}
               onOpenChange={setOpen} popupContainer={root.ownerDocument.body} />
           </MpForm.Item>

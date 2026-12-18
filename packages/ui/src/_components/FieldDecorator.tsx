@@ -20,7 +20,6 @@ type Props = Required<
     | "prefix"
     | "suffix"
     | "status"
-    | "error"
     | "loading"
     | "loadingMode"
   > & {
@@ -129,7 +128,6 @@ export function FieldDecorator(props: Props) {
         props.status && n(`--status-${props.status}`),
         props.disabled && n("--disabled"),
         props.readOnly && n("--readonly"),
-        props.error && n("--error"),
         props.focused && n("--focus"),
         hasHint && n("--hint"),
         props.hintCenter === false && n("--multiline"),

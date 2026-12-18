@@ -10,7 +10,7 @@ export default function PriceRange() {
   return (
     <MpFormItem label="Price range" htmlFor={sliderId}>
       <MpSlider id={sliderId} range showInput value={price} onValueChange={setPrice} min={0} max={100} step={5}
-        error={invalid} aria-describedby={helpId} ariaLabel={["Minimum price", "Maximum price"]} showTooltip="always"
+        status={invalid ? "danger" : undefined} aria-describedby={helpId} ariaLabel={["Minimum price", "Maximum price"]} showTooltip="always"
         formatTooltip={amount => `¥${amount}`} />
       <p id={helpId}>{invalid ? "Choose prices at least ¥10 apart." : "Drag a handle or enter a price in steps of ¥5."}</p>
     </MpFormItem>

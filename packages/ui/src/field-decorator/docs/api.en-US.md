@@ -21,7 +21,6 @@ Import `FieldDecorator` and its types from `@maple-design/ui-react/field-decorat
 | `variant` | `"outline" \| "filled" \| "standard"` | `"outline"` | Shell surface and border variant. |
 | `disabled` | `boolean` | `false` | Applies disabled visual styling (set native `disabled` and ARIA descriptions on the inner control itself). |
 | `readOnly` | `boolean` | `false` | Applies read-only visual styling. |
-| `error` | `boolean` | `false` | Applies error visual styling. |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color controlling border, underline, surface and focus ring |
 | `clearable` | `boolean` | `false` | Displays a clear button when the field is editable and non-empty. |
 | `loading` | `boolean` | `false` | Displays busy feedback on the shell without altering the control's disabled state. |

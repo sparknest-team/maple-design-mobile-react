@@ -7,7 +7,7 @@ export default function OrderReference() {
   const invalid = text.trim().length < 4;
   return <div>
     <MpFieldDecorator id={id} placeholder="订单备注"
-      hint clearable value={text} focused={focused} error={invalid}
+      hint clearable value={text} focused={focused} status={invalid ? "danger" : undefined}
       onClear={() => setText("")}>
       <input id={id} value={text} aria-describedby={id + "-help"} aria-invalid={invalid}
         onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}

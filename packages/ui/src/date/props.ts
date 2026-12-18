@@ -36,7 +36,7 @@ export const dateProps = {
   ...fieldPanelProps, shortcuts: { type: Array, default: undefined }, panelType: { type: String, default: "calendar" }, datePickerProps: Object,
   open: inherited, defaultOpen: Boolean, onOpenChange: Function, popupProps: Object, popupContainer: popupContainerProp,
   inputEditable: { type: Boolean, default: true }, openTriggerTarget: openTriggerTargetProp,
-  disabled: inherited, readOnly: inherited, error: inherited, clearable: { type: Boolean, default: true },
+  disabled: inherited, readOnly: inherited, clearable: { type: Boolean, default: true },
   editMode: fieldEditModeProp, beforeCommit: Function, readPretty: inherited, emptyText: String, emptyValues: Array,
   renderRead: Function, placeholder: String, separator: { type: String, default: ", " },
   size: fieldAppearance.size, variant: { ...fieldVariantProp, default: undefined }, status: fieldAppearance.status, hint: Boolean,

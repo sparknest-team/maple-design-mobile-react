@@ -28,7 +28,6 @@
 | `ariaLabel` | `string` | - | 文本域无障碍标签名称。 |
 | `disabled` | `boolean` | `undefined` | 是否禁用文本域。 |
 | `readOnly` | `boolean` | `undefined` | 是否设为只读。 |
-| `error` | `boolean` | `undefined` | 是否展示错误状态。 |
 | `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | `loading` | `boolean` | `false` | 是否显示加载指示器。 |
 | `loadingMode` | `'default' \| 'line'` | `'default'` | 加载指示样式。 |

@@ -1,3 +1,3 @@
-import "../../style/index.less";
-import "../../loading/style/index.less";
-import "./index.less";
+import '../../_components/pending-feedback/style'
+import '../../style/index.less'
+import './index.less'

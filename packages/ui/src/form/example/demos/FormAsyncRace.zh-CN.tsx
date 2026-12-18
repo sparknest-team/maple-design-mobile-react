@@ -68,7 +68,7 @@ export default function FormAsyncRace() {
         <MpButton disabled={!pending} onClick={() => complete(true)}>返回最新结果</MpButton>
         <MpButton disabled={!mounted} onClick={() => {
           lastRun.current++;
-          form.current?.setFields({ name: { status: "error", message: "服务端拒绝了这个用户名" } });
+          form.current?.setFields({ name: { status: "danger", message: "服务端拒绝了这个用户名" } });
           setResult("已写入服务端错误");
         }}>写入服务端错误</MpButton>
         <MpButton onClick={() => {

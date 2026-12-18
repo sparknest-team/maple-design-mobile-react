@@ -35,7 +35,7 @@ export default function FieldStates() {
         clearable
         disabled={disabled}
         readOnly={readonly}
-        error={error}
+        status={error ? "danger" : undefined}
         aria-label="输入建议"
       />
     </MpSpace>

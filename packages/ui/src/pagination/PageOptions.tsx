@@ -14,6 +14,7 @@ import {
 import { useI18n } from "../locale-provider/LocaleProvider";
 import { IconCheck } from "@maple-design/icons-react/icon-check";
 import { IconDown } from "@maple-design/icons-react/icon-down";
+import { FieldDecorator } from "../field-decorator";
 import { Trigger } from "../trigger";
 
 export interface PaginationPageSizeProps {
@@ -85,7 +86,7 @@ export function PageOptions({
     toggle(false);
     onChange(value);
   }
-  function keyDown(event: KeyboardEvent<HTMLButtonElement>) {
+  function keyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (blocked || event.defaultPrevented || event.nativeEvent.isComposing || event.keyCode === 229) return;
     switch (event.key) {
       case "ArrowDown":
@@ -158,32 +159,48 @@ export function PageOptions({
           </div>
         }
       >
-        <button
-          type="button"
-          role="combobox"
-          className={[
-            n("size-select"),
-            n("size-select--" + size),
-            selectProps?.className,
-          ]
-            .filter(Boolean)
-            .join(" ")}
+        <FieldDecorator
+          className={["mp-selection-field", selectProps?.className].filter(Boolean).join(" ")}
           style={selectProps?.style}
-          aria-label={label}
-          aria-expanded={expanded}
-          aria-haspopup="listbox"
-          aria-controls={expanded ? listId : undefined}
-          aria-activedescendant={
-            expanded && active !== undefined
-              ? listId + "-" + activeIndex
-              : undefined
-          }
+          variant="standard"
+          size={size}
           disabled={blocked}
-          onKeyDown={keyDown}
+          focused={expanded}
+          decorativeHint
+          value={pageSize + " " + label}
+          suffix={
+            <span
+              className={["mp-selection-field__icon", expanded && "mp-selection-field__icon--open"].filter(Boolean).join(" ")}
+              aria-hidden="true"
+            >
+              <IconDown />
+            </span>
+          }
         >
-          <span>{pageSize} {label}</span>
-          <IconDown aria-hidden="true" className={n("size-arrow")} />
-        </button>
+          <span className="mp-selection-field__content">
+            <span className="mp-selection-field__selection">
+              <span className="mp-selection-field__label">{pageSize} {label}</span>
+            </span>
+            <input
+              type="text"
+              readOnly
+              role="combobox"
+              className="mp-selection-field__input mp-selection-field__input--with-value"
+              aria-label={label}
+              aria-expanded={expanded}
+              aria-haspopup="listbox"
+              aria-controls={expanded ? listId : undefined}
+              aria-activedescendant={
+                expanded && active !== undefined
+                  ? listId + "-" + activeIndex
+                  : undefined
+              }
+              disabled={blocked}
+              value=""
+              onKeyDown={keyDown}
+            />
+          </span>
+        </FieldDecorator>
       </Trigger>
     </span>
   );

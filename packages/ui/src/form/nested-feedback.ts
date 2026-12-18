@@ -1,6 +1,6 @@
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { useCallback, useMemo, useState } from "react";
-export type FeedbackStatus = "success" | "warning" | "error" | "validating";
+export type FeedbackStatus = "success" | "warning" | "danger" | "validating";
 export interface FeedbackEntry { field: string; status?: FeedbackStatus; message?: string }
 export type ReportFeedback = (source: symbol, entries?: readonly FeedbackEntry[]) => void;
 export function useNestedFeedback(field: string | undefined, status: FeedbackStatus | "" | undefined, message: string | undefined,
@@ -19,7 +19,7 @@ export function useNestedFeedback(field: string | undefined, status: FeedbackSta
   const entries = useMemo(() => {
     const own: FeedbackEntry[] = status || message ? [{field:field ?? "", status:status || undefined, message}] : [];
     const all = own.concat(...children.values());
-    return all.filter(entry => entry.status === "error" && entry.message);
+    return all.filter(entry => entry.status === "danger" && entry.message);
   }, [field, status, message, children]);
   useLayoutEffect(() => { parent?.(source, delegate ? entries : undefined); }, [parent, source, delegate, entries]);
   useLayoutEffect(() => () => parent?.(source), [parent, source]);

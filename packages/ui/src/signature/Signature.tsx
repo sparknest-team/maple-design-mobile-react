@@ -288,10 +288,10 @@ const Base = forwardRef<SignatureInstance, SignatureProps>(function Signature(
     <div
       {...attrs}
       ref={root}
+      aria-invalid={resolvedStatus === "danger" ? true : attrs["aria-invalid"]}
       className={[
         "mp-signature",
         resolvedStatus && "mp-signature--status-" + resolvedStatus,
-        form.invalid && "mp-signature--error",
         form.disabled && "mp-signature--disabled",
         className,
       ].filter(Boolean).join(" ")}

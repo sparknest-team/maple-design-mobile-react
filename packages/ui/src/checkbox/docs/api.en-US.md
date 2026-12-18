@@ -19,7 +19,6 @@ Both `Checkbox` and `CheckboxGroup` also accept the field-presentation and popup
 | `indeterminate` | `boolean` | `false` | Displays the mixed (indeterminate) visual and ARIA state. |
 | `disabled` | `boolean` | - | Disables the checkbox. |
 | `readOnly` | `boolean` | - | Makes the checkbox read-only while remaining focusable. |
-| `error` | `boolean` | - | Applies error styling. |
 | `uninjectGroupContext` | `boolean` | `false` | Opts out of an enclosing `CheckboxGroup` at mount so the checkbox manages its own state. |
 | `iconSize` | `number \| string` | - | Size of the checkbox state icon. |
 | `checkedColor` | `string` | - | Accent color when checked or indeterminate. |
@@ -74,7 +73,6 @@ Access `CheckboxInstance` via `ref`:
 | `fieldNames` | `ChoiceFieldNames` | - | Maps custom keys for `value`, `label`, `disabled`, `readonly`, and `indeterminate`. |
 | `disabled` | `boolean` | - | Disables all checkboxes in the group. |
 | `readOnly` | `boolean` | - | Makes all checkboxes in the group read-only. |
-| `error` | `boolean` | - | Displays error styling on the group. |
 | `name` | `string` | - | Shared `name` attribute inherited by child checkboxes that omit their own `name`. |
 | `ariaLabel` | `string` | - | Accessible name for the checkbox group. |
 

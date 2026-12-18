@@ -52,7 +52,6 @@ export interface DirectCodeProps
       | "status"
       | "disabled"
       | "readOnly"
-      | "error"
     > {
   value?: string | null;
   defaultValue?: string;
@@ -99,7 +98,6 @@ export const DirectCode = forwardRef<VerificationCodeExpose, DirectCodeProps & {
       status,
       disabled,
       readOnly,
-      error,
       onChange,
       onInput,
       onFinish,
@@ -122,8 +120,7 @@ export const DirectCode = forwardRef<VerificationCodeExpose, DirectCodeProps & {
       chars = codeCharacters(value === undefined ? inner : value, type, count),
       current = chars.join("");
     const inactive = disabled ?? settings.disabled,
-      locked = readOnly ?? settings.readOnly,
-      invalid = error ?? settings.invalid;
+      locked = readOnly ?? settings.readOnly;
     const resolvedSize = size ?? settings.size ?? "md",
       resolvedStatus = status ?? settings.status,
       label = ariaLabel ?? attrs["aria-label"];
@@ -321,7 +318,6 @@ export const DirectCode = forwardRef<VerificationCodeExpose, DirectCodeProps & {
                       status={resolvedStatus}
                       disabled={inactive}
                       readOnly={locked}
-                      error={invalid}
                       hint={false}
                       clearable={false}
                       ariaLabel={

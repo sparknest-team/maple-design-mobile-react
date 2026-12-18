@@ -1,6 +1,5 @@
-import "../../style/index.less";
-import "../../icon/style/index.less";
-import "../../ripple/style/index.less";
-import "../../field-decorator/style/index.less";
-import "../../input/style/index.less";
-import "./index.less";
+import '../../_components/field-presentation/style'
+import '../../style/index.less'
+import '../../icon/style'
+import '../../ripple/style'
+import './index.less'

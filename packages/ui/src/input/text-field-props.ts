@@ -16,7 +16,6 @@ export const textFieldProps = {
   clearable: { type: Boolean, default: false },
   disabled: { type: Boolean, default: undefined },
   readOnly: { type: Boolean, default: undefined },
-  error: { type: Boolean, default: undefined },
   hint: { type: Boolean, default: undefined },
   placeholder: String,
   ariaLabel: String,

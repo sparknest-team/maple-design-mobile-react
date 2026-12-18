@@ -288,7 +288,7 @@ const RateControl = forwardRef<RateInstance, ControlProps>(function RateControl(
       aria-label={ariaLabel}
       {...attrs}
       ref={setRoot}
-      aria-invalid={form.invalid || attrs["aria-invalid"]}
+      aria-invalid={status === "danger" ? true : attrs["aria-invalid"]}
       aria-describedby={describe(mergeDescription(attrs["aria-describedby"]))}
       aria-labelledby={
         attrs["aria-labelledby"] ??
@@ -305,7 +305,6 @@ const RateControl = forwardRef<RateInstance, ControlProps>(function RateControl(
         status && base + "--status-" + status,
         disabled && base + "--disabled",
         readOnly && base + "--readonly",
-        form.invalid && base + "--error",
         className,
       ]
         .filter(Boolean)

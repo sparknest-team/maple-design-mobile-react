@@ -38,7 +38,6 @@
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 字段尺寸；省略时继承 `InputGroup` 或表单尺寸。 |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | 字段表面变体；省略时继承 `InputGroup`，默认回退到 `'outline'`。 |
 | `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
-| `error` | `boolean` | `undefined` | 是否显式呈现错误状态；省略时继承表单校验状态。 |
 | `readOnly` | `boolean` | `undefined` | 是否设为只读状态。 |
 | `readPretty` | `boolean` | `undefined` | 是否启用纯阅读展示态。 |
 | `emptyText` | `string` | `'-'` | 阅读态下空值的占位文案。 |

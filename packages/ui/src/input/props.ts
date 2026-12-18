@@ -48,7 +48,6 @@ export interface InputProps extends Omit<
   status?: SemanticStatus;
   disabled?: boolean;
   readOnly?: boolean;
-  error?: boolean;
   clearable?: boolean;
   renderClearIcon?: (scope: InputClearIconScope) => ReactNode;
   hint?: boolean;

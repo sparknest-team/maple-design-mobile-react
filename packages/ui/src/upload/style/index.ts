@@ -1,6 +1,7 @@
-import "../../loading/style";
-import "../../ripple/style";
-import "../../image/style";
-import "../../popup/style";
-import "../../style/index.less";
-import "./index.less";
+import '../../_components/pending-feedback/style'
+import '../../_components/field-presentation/style'
+import '../../style/index.less'
+import '../../image/style'
+import '../../ripple/style'
+import '../../popup/style'
+import './index.less'

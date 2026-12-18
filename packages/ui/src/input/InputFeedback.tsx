@@ -8,7 +8,7 @@ const feedbackIcons = {
   validating: IconLoading,
   success: IconCheckCircleFill,
   warning: IconExclamationCircleFill,
-  error: IconCloseCircleFill,
+  danger: IconCloseCircleFill,
 };
 
 export function InputFeedback({ status }: { status: FieldState["feedbackStatus"] }) {

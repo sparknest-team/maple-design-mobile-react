@@ -1,0 +1,168 @@
+@import './token.less';
+.mp-selection-field {
+  width: 100%;
+  min-width: 0;
+
+  &__content {
+    text-align: var(--mp-internal-selection-text-align, var(--mp-form-content-align, start));
+    justify-content: var(--mp-internal-selection-justify, var(--mp-form-content-justify, flex-start));
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--mp-selection-field-gap);
+    width: 100%;
+    min-width: 0;
+    position: relative;
+  }
+
+  &__selection {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--mp-selection-field-gap);
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  &__input {
+    display: block;
+    flex: 1;
+    width: 0;
+    min-width: var(--mp-selection-field-search-min-width);
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    cursor: inherit;
+
+    &::placeholder {
+      color: var(--mp-field-placeholder-text-color, var(--mp-field-blur-color));
+    }
+    &--with-value {
+      min-width: var(--mp-selection-field-input-min-width);
+    }
+    &:read-only {
+      caret-color: transparent;
+    }
+  }
+
+  &:not(&--multiple) &__selection {
+    position: absolute;
+    inset-inline: 0;
+    pointer-events: none;
+    display: block;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &--nowrap &__content,
+  &--nowrap &__selection {
+    flex-wrap: nowrap;
+  }
+
+  // Keep editing controls outside the scrollable selection viewport.
+  &--nowrap&--multiple &__selection {
+    flex: 1 1 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &--nowrap&--multiple &__input--with-value {
+    flex: 0 0 var(--mp-selection-field-search-min-width);
+    &:read-only {
+      flex-basis: var(--mp-selection-field-input-min-width);
+    }
+  }
+
+  &--nowrap &__tag,
+  &--nowrap &__summary,
+  &--nowrap &__label {
+    flex: none;
+    min-width: 0;
+    max-width: 100%;
+  }
+  &--nowrap &__label {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  &--nowrap &__tag .mp-tag__text {
+    flex: 1 1 auto;
+  }
+  &--nowrap &__tag .mp-tag__close-btn,
+  &--nowrap &__tag .mp-tag__icon,
+  &--nowrap &__tag .mp-tag__loading-icon {
+    flex: none;
+  }
+
+  &__tag-label {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  &__tag-label--truncated {
+    cursor: pointer;
+  }
+
+  &__icon {
+    display: inline-flex;
+    flex: none;
+    transition: transform var(--mp-selection-field-icon-transition-duration);
+    &--open {
+      transform: rotate(180deg);
+    }
+    &--loading {
+      animation: mp-selection-field-spin var(--mp-selection-field-loading-duration) linear infinite;
+    }
+  }
+}
+
+@keyframes mp-selection-field-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-selection-field__icon {
+    transition: none;
+    animation: none;
+  }
+}
+
+.mp-selection-field {
+  &__icon {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+  }
+  &__icon:disabled {
+    cursor: default;
+  }
+  &--icon-trigger &__selection {
+    pointer-events: auto;
+    user-select: text;
+    cursor: text;
+  }
+  &__input--hide-placeholder::placeholder {
+    color: transparent;
+    opacity: 0;
+  }
+}

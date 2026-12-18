@@ -21,6 +21,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check:styles": "node scripts/quality/style-source-check.mjs",
+    "sync:styles": "node scripts/sync-styles.mjs",
     "package:check": "node packages/resolver/generate.mjs --check && node scripts/quality/resolver-check.mjs && node scripts/quality/package-check.mjs",
     "check:publish-metadata": "node --test scripts/quality/publish-metadata-check.test.mjs && node scripts/quality/publish-metadata-check.mjs --repo sparknest-team/maple-design-mobile-react",
     "changeset": "changeset",

@@ -82,7 +82,6 @@ export const peopleSelectProps = {
   size: componentSizeProp,
   variant: { ...fieldVariantProp, default: undefined },
   status: fieldStatusProp,
-  error: inheritedBoolean,
   options: { type: [Array, Function], default: undefined },
   filterable: { type: Boolean, default: true },
   filterOption: { type: [Boolean, Function], default: undefined },

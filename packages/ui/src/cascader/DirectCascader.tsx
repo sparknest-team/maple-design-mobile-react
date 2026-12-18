@@ -6,12 +6,13 @@ import type { TriggerInstance, TriggerProps } from "../trigger";
 import { useSearchComposition } from "../_utils/use-search-composition";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { fieldsetDisablesControl, useFieldsetDisabled } from "../_utils/use-fieldset-disabled";
-import { Fragment, useCallback, useId, useImperativeHandle, useRef, useState } from "react";
-import type { KeyboardEvent, AriaAttributes, MouseEvent, ReactNode, Ref } from "react";
+import { Fragment, useCallback, useContext, useId, useImperativeHandle, useRef, useState } from "react";
+import type { CSSProperties, KeyboardEvent, AriaAttributes, MouseEvent, ReactNode, Ref } from "react";
 import { usePopupOwnership } from "./search-ownership";
 import { FieldDecorator, type FieldDecoratorProps } from "../field-decorator";
 import { FieldClearButton } from "../_components/FieldClearButton";
-import { useFormErrorDescription } from "../form/context";
+import { FormFieldContext, useFormErrorDescription } from "../form/context";
+import { InputFeedback } from "../input/InputFeedback";
 import { Tag, type TagProps } from "../tag";
 import { presentations } from "./presentations";
 import { useI18n } from "../locale-provider/LocaleProvider";
@@ -31,7 +32,7 @@ export interface CascaderTagItem {
 
 export type CascaderFieldEvents = Pick<React.DOMAttributes<HTMLElement>, "onFocus" | "onBlur" | "onKeyDown">;
 export interface CascaderFieldAppearance extends Pick<FieldDecoratorProps,
-  "size" | "variant" | "status" | "error" | "hint" | "loadingMode" |
+  "size" | "variant" | "status" | "hint" | "loadingMode" |
   "prefix" | "suffix" | "loadingIcon" | "renderClearIcon"> {
   renderSelected?: () => ReactNode;
   renderLabel?: (item: CascaderTagItem) => ReactNode;
@@ -82,6 +83,7 @@ function DirectMenu({ render, id, commitSelection, canInteract, query, listId, a
 
 export function DirectCascader(props: DirectProps) {
   const { t } = useI18n();
+  const { feedbackStatus } = useContext(FormFieldContext);
   const { describe } = useFormErrorDescription();
   const referenceNames = { ...props.names, "aria-describedby": describe(props.names["aria-describedby"]) };
   const [localOpen, setLocalOpen] = useState(props.defaultOpen ?? false);
@@ -338,35 +340,88 @@ export function DirectCascader(props: DirectProps) {
         onKeyDown={closeOnPanelEscape}>
         <DirectMenu render={props.renderEditor} id={menuId + "-editor"} commitSelection={commitSelection} canInteract={canInteract} query={query} listId={listMode ? listId : undefined} active={activeKey} />
       </div>}>
-    <FieldDecorator className="mp-cascader" size={props.size} variant={props.variant} status={props.status} error={props.error}
-      prefix={props.prefix} suffix={props.suffix} loadingIcon={props.loadingIcon}
-      hint={props.hint} loading={props.busy} loadingMode={props.loadingMode} focused={open}
+    <FieldDecorator
+      className={[
+        "mp-cascader",
+        "mp-selection-field",
+        props.multiple && "mp-selection-field--multiple",
+        props.tagNowrap && "mp-selection-field--nowrap",
+        iconOnly && "mp-selection-field--icon-trigger",
+      ].filter(Boolean).join(" ")}
+      id={props.id} size={props.size} variant={props.variant} status={props.status}
+      prefix={props.prefix}
+      suffix={<>
+        {props.onClear && !blocked && !props.busy && <FieldClearButton label={t("common.clear")} renderIcon={props.renderClearIcon}
+          onClear={event => { if (!disabledAtEvent()) props.onClear?.(event, () => updateQuery("", open)); }} />}
+        {(!props.busy || props.loadingMode === "line") && <button type="button" data-field-open-trigger="" disabled={!!blocked}
+          className={open && !props.searchable ? "mp-selection-field__icon mp-selection-field__icon--open" : "mp-selection-field__icon"}
+          tabIndex={listMode ? -1 : undefined} aria-label={props.placeholder || t("actionSheetTitle")}
+          aria-expanded={open} aria-haspopup={hasPopup} aria-controls={controls}>
+          {props.searchable && open ? (props.renderSearchIcon ? props.renderSearchIcon() :
+            <IconSearch aria-hidden="true" />) : props.renderArrowIcon ? props.renderArrowIcon({focus:focused, menuOpen:open}) :
+            <IconDown aria-hidden="true" />}
+        </button>}
+        {props.suffix}
+        <InputFeedback status={feedbackStatus} />
+      </>}
+      loadingIcon={props.loadingIcon}
+      hint={props.hint} loading={props.busy} loadingMode={props.loadingMode} focused={focused || open}
+      composing={searchInput.composing.current}
       style={{textAlign:props.textAlign}}
-      placeholder={props.placeholder} value={props.text} disabled={disabled} readOnly={props.readOnly} onClick={event => {
+      placeholder={props.placeholder} value={props.text || query} disabled={disabled} readOnly={props.readOnly} onClick={event => {
       const target = event.target as HTMLElement;
       if (target.closest("[data-field-open-trigger]")) return;
-      if (iconOnly || target.closest(".mp-cascader-tags") ||
-          (target.tagName === "INPUT" && (target as HTMLInputElement).selectionStart !== (target as HTMLInputElement).selectionEnd)) {
+      const selection = target.ownerDocument.getSelection();
+      if (iconOnly || target.closest(".mp-selection-field__selection") ||
+          target.closest('button, a, [role="button"]') ||
+          (target.tagName === "INPUT" && (target as HTMLInputElement).selectionStart !== (target as HTMLInputElement).selectionEnd) ||
+          (selection && !selection.isCollapsed && selection.containsNode(target, true))) {
         event.stopPropagation();
       }
     }}>
-      {customSelection && <span>{selectedContent}</span>}
-      {!customSelection && tags.length > 0 && <span className={props.tagNowrap ? "mp-cascader-tags mp-cascader-tags-nowrap" : "mp-cascader-tags"}>
-        {shown.map(item => <Tag {...item.tagProps} key={item.key} show size={item.tagProps?.size ?? "sm"}
-          nowrap={props.tagNowrap || item.tagProps?.nowrap} closable={!blocked && !item.disabled && !props.busy}
-          closeButtonAriaLabel={item.tagProps?.closeButtonAriaLabel ?? t("fieldPresentation.selectionRemove") + " " + item.label}
-          onClose={event => { item.tagProps?.onClose?.(event); if (!event.defaultPrevented && !disabledAtEvent()) props.onRemove(item.key); }}>
-          {props.renderLabel ? props.renderLabel(item) : item.label}
-        </Tag>)}
-        {shown.length < tags.length && <Tag size="sm">+{tags.length - shown.length}</Tag>}
-      </span>}
-      <span className="mp-cascader-search-field">
-        {showValueLabel && <span className={iconOnly ? "mp-cascader-value-label mp-cascader-value-label--selectable" : "mp-cascader-value-label"}>{props.text}</span>}
-        <input {...referenceNames} id={props.id} ref={bindTrigger} className="mp-input__inner" type="text" role="combobox"
+      <span
+        className="mp-selection-field__content"
+        style={{
+          "--mp-internal-selection-text-align": props.textAlign,
+          "--mp-internal-selection-justify": props.textAlign
+            ? { left: "left", center: "center", right: "right" }[props.textAlign]
+            : undefined,
+        } as CSSProperties}
+      >
+        {(customSelection || tags.length > 0 || showValueLabel) && (
+          <span className="mp-selection-field__selection">
+            {customSelection ? (
+              <span className="mp-selection-field__label">{selectedContent}</span>
+            ) : tags.length > 0 ? (
+              <>
+                {shown.map(item => <Tag {...item.tagProps} key={item.key} show
+                  className={["mp-selection-field__tag", item.tagProps?.className].filter(Boolean).join(" ")}
+                  size={item.tagProps?.size ?? "sm"}
+                  nowrap={props.tagNowrap || item.tagProps?.nowrap} closable={!blocked && !item.disabled && !props.busy}
+                  closeButtonAriaLabel={item.tagProps?.closeButtonAriaLabel ?? t("fieldPresentation.selectionRemove") + " " + item.label}
+                  onMouseDown={event => { event.preventDefault(); event.stopPropagation(); }}
+                  onClick={event => event.stopPropagation()}
+                  onClose={event => { item.tagProps?.onClose?.(event); if (!event.defaultPrevented && !disabledAtEvent()) props.onRemove(item.key); }}>
+                  {props.renderLabel ? props.renderLabel(item) : item.label}
+                </Tag>)}
+                {shown.length < tags.length && <Tag className="mp-selection-field__summary" show size="sm">+{tags.length - shown.length}</Tag>}
+              </>
+            ) : (
+              <span className="mp-selection-field__label">{props.text}</span>
+            )}
+          </span>
+        )}
+        <input {...referenceNames} id={props.id} ref={bindTrigger}
+          className={[
+            "mp-selection-field__input",
+            (customSelection || tags.length > 0 || showValueLabel || (props.searchable && query)) && "mp-selection-field__input--with-value",
+            Boolean(props.placeholder) && (props.hint || customSelection || tags.length > 0 || showValueLabel) && "mp-selection-field__input--hide-placeholder",
+          ].filter(Boolean).join(" ")}
+          type="text" role="combobox"
           {...(props.searchable ? searchInput.inputProps : { value: "" })}
           aria-label={referenceNames["aria-label"] ?? (!props.searchable ? props.text || props.placeholder || t("actionSheetTitle") : undefined)}
-          aria-invalid={props.error || undefined} aria-busy={props.busy || undefined} style={{textAlign:props.textAlign}}
-          autoComplete="off" placeholder={customSelection || showValueLabel ? undefined : props.text || props.placeholder}
+          aria-invalid={props.status === "danger" ? true : props.names["aria-invalid"]} aria-busy={props.busy || undefined} style={{textAlign:props.textAlign}}
+          autoComplete="off" placeholder={props.hint || customSelection || tags.length > 0 || showValueLabel ? undefined : props.text || props.placeholder}
           disabled={disabled} readOnly={!props.searchable || props.readOnly}
           aria-autocomplete={props.searchable ? "list" : "none"} aria-expanded={open} aria-haspopup={hasPopup}
           aria-controls={controls} aria-activedescendant={activeId} onFocus={fieldFocus} onBlur={fieldBlur}
@@ -385,15 +440,6 @@ export function DirectCascader(props: DirectProps) {
             }
           }} />
       </span>
-      {(!props.busy || props.loadingMode === "line") && <button type="button" data-field-open-trigger="" disabled={!!blocked}
-        tabIndex={listMode ? -1 : undefined} aria-label={props.placeholder || t("actionSheetTitle")}
-        aria-expanded={open} aria-haspopup={hasPopup} aria-controls={controls}>
-        {props.searchable && open ? (props.renderSearchIcon ? props.renderSearchIcon() :
-          <IconSearch aria-hidden="true" />) : props.renderArrowIcon ? props.renderArrowIcon({focus:focused, menuOpen:open}) :
-          <IconDown aria-hidden="true" className={open ? "mp-cascader-reference-arrow--open" : undefined} />}
-      </button>}
-      {props.onClear && !blocked && !props.busy && <FieldClearButton label={t("common.clear")} renderIcon={props.renderClearIcon}
-        onClear={event => { if (!disabledAtEvent()) props.onClear?.(event, () => updateQuery("", open)); }} />}
     </FieldDecorator>
   </InlinePresentation>;
 }

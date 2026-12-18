@@ -2,10 +2,6 @@
 
 从 `@maple-design/ui-react/form` 导入 `Form`、`FormItem`（或 `Form.Item`）和表单类型，从 `@maple-design/ui-react/form/style` 导入样式。
 
-校验器同步抛错或返回被拒绝的 Promise 时，由失焦等事件触发的自动校验以及表单提交会通过所属窗口的 `reportError` 报告异常（环境不支持时回退到控制台），清理加载态后可再次校验或提交；主动调用 `validate()` 或 `validateField()` 时，由调用方自行处理返回 Promise 的拒绝。
-
-校验执行期间，若模型中的嵌套字段值或校验规则发生变化（包括原地修改规则对象后触发重渲染），旧校验结果不会更新字段反馈或触发提交回调；提交校验期间打开任意字段的延迟编辑器会使当次提交立即失效（即使该编辑器在校验完成前关闭）。提交与重置由接收事件的原生 `<form>` 处理：弹层内通过 React Portal 渲染的独立表单各自处理提交与重置，表单外部按钮可通过原生 `form` 属性按 `id` 关联目标表单。
-
 ### Form 属性
 
 | 属性 | 类型 | 默认值 | 说明 |
@@ -80,7 +76,7 @@
 | `hideAsterisk` | `boolean` | `false` | 必填时是否隐藏视觉星号标记。 |
 | `asteriskPosition` | `"start" \| "end"` | `"start"` | 必填星号相对于标签文本的位置。 |
 | `validateTrigger` | `ValidateTrigger \| readonly ValidateTrigger[]` | `"change"` | 自动触发校验的事件时机，支持 `"change"`、`"input"`、`"focus"`、`"blur"`、`"clear"` 或其数组；传空数组 `[]` 表示仅在手动校验和表单提交时触发。 |
-| `validateStatus` | `"success" \| "warning" \| "error" \| "validating"` | - | 显式覆盖当前表单项展示的校验状态。 |
+| `validateStatus` | `"success" \| "warning" \| "danger" \| "validating"` | - | 显式覆盖当前表单项展示的校验状态。 |
 | `feedback` | `boolean` | `false` | 是否在支持的字段控件上启用校验状态反馈样式。 |
 | `noStyle` | `boolean` | `false` | 仅注册字段上下文而不渲染外层表单项行结构，常用于在外层 `Form.Item` 内嵌套注册多个子字段。 |
 | `rowProps` | `RowProps` | - | 透传给表单项外层 `Row` 的栅格行属性。 |
@@ -127,3 +123,9 @@
 | `formItemProps` | `typeof formItemProps` | `Form.Item` 运行时默认属性定义对象。 |
 | `Form.setPropsDefaults` | `(defaults: Partial<FormProps>) => void` | 修改当前组件库实例中 `Form` 的全局默认属性。 |
 | `Form.Item.setPropsDefaults` | `(defaults: Partial<FormItemProps>) => void` | 修改当前组件库实例中 `Form.Item` 的全局默认属性。 |
+
+### 使用说明与边界行为
+
+- 校验器同步抛错或返回被拒绝的 Promise 时，由失焦等事件触发的自动校验以及表单提交会通过所属窗口的 `reportError` 报告异常（环境不支持时回退到控制台），清理加载态后可再次校验或提交；主动调用 `validate()` 或 `validateField()` 时，由调用方自行处理返回 Promise 的拒绝。
+- 校验执行期间，若模型中的嵌套字段值或校验规则发生变化（包括原地修改规则对象后触发重渲染），旧校验结果不会更新字段反馈或触发提交回调；提交校验期间打开任意字段的延迟编辑器会使当次提交立即失效（即使该编辑器在校验完成前关闭）。
+- 提交与重置由接收事件的原生 `<form>` 处理：弹层内通过 React Portal 渲染的独立表单各自处理提交与重置，表单外部按钮可通过原生 `form` 属性按 `id` 关联目标表单。

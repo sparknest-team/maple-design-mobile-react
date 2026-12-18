@@ -100,7 +100,7 @@ export default function ControlSizes() {
           <MpInput
             disabled={disabled}
             readOnly={readonly}
-            error={error}
+            status={error ? "danger" : undefined}
             editMode="direct"
             size={size}
             variant={variant}
@@ -118,7 +118,7 @@ export default function ControlSizes() {
             variant={variant}
             disabled={disabled}
             readOnly={readonly}
-            error={error}
+            status={error ? "danger" : undefined}
             placeholder="Textarea"
             rows={2}
           />
@@ -138,7 +138,7 @@ export default function ControlSizes() {
           <MpSelect
             disabled={disabled}
             readOnly={readonly}
-            error={error}
+            status={error ? "danger" : undefined}
             editMode="direct"
             size={size}
             variant={variant}
@@ -153,7 +153,7 @@ export default function ControlSizes() {
           <MpDate
             disabled={disabled}
             readOnly={readonly}
-            error={error}
+            status={error ? "danger" : undefined}
             editMode="direct"
             size={size}
             variant={variant}
@@ -167,7 +167,7 @@ export default function ControlSizes() {
           <MpTime
             disabled={disabled}
             readOnly={readonly}
-            error={error}
+            status={error ? "danger" : undefined}
             editMode="direct"
             size={size}
             variant={variant}
@@ -181,7 +181,7 @@ export default function ControlSizes() {
           <MpInputNumber
             disabled={disabled}
             readOnly={readonly}
-            error={error}
+            status={error ? "danger" : undefined}
             editMode="direct"
             size={size}
             variant={variant}
@@ -196,7 +196,7 @@ export default function ControlSizes() {
           <MpAutoComplete
             disabled={disabled}
             readOnly={readonly}
-            error={error}
+            status={error ? "danger" : undefined}
             editMode="direct"
             size={size}
             variant={variant}
@@ -212,7 +212,7 @@ export default function ControlSizes() {
           <MpCascader
             disabled={disabled}
             readOnly={readonly}
-            error={error}
+            status={error ? "danger" : undefined}
             editMode="direct"
             size={size}
             variant={variant}
@@ -227,7 +227,7 @@ export default function ControlSizes() {
           <MpDateRange
             disabled={disabled}
             readOnly={readonly}
-            error={error}
+            status={error ? "danger" : undefined}
             editMode="direct"
             size={size}
             variant={variant}
@@ -241,7 +241,7 @@ export default function ControlSizes() {
           <MpTimeRange
             disabled={disabled}
             readOnly={readonly}
-            error={error}
+            status={error ? "danger" : undefined}
             editMode="direct"
             size={size}
             variant={variant}
@@ -288,7 +288,7 @@ export default function ControlSizes() {
               defaultValue={"Beijing"}
               disabled={disabled}
               readOnly={readonly}
-              error={error}
+              status={error ? "danger" : undefined}
               editMode="direct"
               size={size}
               variant={variant}
@@ -312,7 +312,7 @@ export default function ControlSizes() {
               defaultValue={"beijing"}
               disabled={disabled}
               readOnly={readonly}
-              error={error}
+              status={error ? "danger" : undefined}
               editMode="direct"
               size={size}
               variant={variant}
@@ -329,7 +329,7 @@ export default function ControlSizes() {
               defaultValue={"beijing"}
               disabled={disabled}
               readOnly={readonly}
-              error={error}
+              status={error ? "danger" : undefined}
               editMode="direct"
               size={size}
               variant={variant}
@@ -346,7 +346,7 @@ export default function ControlSizes() {
               defaultValue={["beijing", "shanghai"]}
               disabled={disabled}
               readOnly={readonly}
-              error={error}
+              status={error ? "danger" : undefined}
               editMode="direct"
               size={size}
               variant={variant}
@@ -365,7 +365,7 @@ export default function ControlSizes() {
               defaultValue={["beijing", "shanghai"]}
               disabled={disabled}
               readOnly={readonly}
-              error={error}
+              status={error ? "danger" : undefined}
               editMode="direct"
               size={size}
               variant={variant}
@@ -384,7 +384,7 @@ export default function ControlSizes() {
               defaultValue={["long", "beijing", "shanghai"]}
               disabled={disabled}
               readOnly={readonly}
-              error={error}
+              status={error ? "danger" : undefined}
               editMode="direct"
               size={size}
               variant={variant}
@@ -403,7 +403,7 @@ export default function ControlSizes() {
               defaultValue={["long", "beijing", "shanghai"]}
               disabled={disabled}
               readOnly={readonly}
-              error={error}
+              status={error ? "danger" : undefined}
               editMode="direct"
               size={size}
               variant={variant}

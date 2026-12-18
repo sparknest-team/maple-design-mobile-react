@@ -45,5 +45,4 @@ export const searchProps = {
   variant: { ...inputProps.variant, default: "outline" },
   status: inputProps.status,
   clearable: inputProps.clearable,
-  error: inputProps.error,
 } as const;

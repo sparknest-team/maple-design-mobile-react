@@ -191,8 +191,8 @@ it.each(["part", "endpoint"] as const)("keeps %s popup range validation and Now 
 
     fireEvent.click(startNow);
     const error = within(dialog).getByRole("alert");
-    expect(error.closest(".mp-input-editor__body")).toBeNull();
-    expect(error.closest(".mp-input-editor__feedback")?.nextElementSibling).toBe(footer);
+    expect(error.closest(".mp-field-presentation__body")).toBeNull();
+    expect(error.closest(".mp-field-presentation__error")?.nextElementSibling).toBe(footer);
     expect(confirm.disabled).toBe(true);
     expect(change).not.toHaveBeenCalled();
 
@@ -208,9 +208,9 @@ it.each(["part", "endpoint"] as const)("keeps %s popup range validation and Now 
 });
 
 it("applies validation and popup relationships to both direct time inputs", () => {
-  const tree = (invalid: boolean, open: boolean, error?: boolean) => (
-    <Form.Item label="Delivery" validateStatus={invalid ? "error" : "success"}>
-      <TimeRange editMode="direct" error={error} open={open} aria-invalid="grammar" aria-controls="help" />
+  const tree = (invalid: boolean, open: boolean, status?: "danger" | "default") => (
+    <Form.Item label="Delivery" validateStatus={invalid ? "danger" : "success"}>
+      <TimeRange editMode="direct" status={status} open={open} aria-invalid="grammar" aria-controls="help" />
     </Form.Item>
   );
   const view = render(tree(false, false));
@@ -225,11 +225,11 @@ it("applies validation and popup relationships to both direct time inputs", () =
     }
   };
   check("grammar", "help");
-  view.rerender(tree(false, true, true));
+  view.rerender(tree(false, true, "danger"));
   check("true", view.getByRole("dialog").id);
   view.rerender(tree(true, false));
   check("true", "help");
-  view.rerender(tree(true, false, false));
+  view.rerender(tree(true, false, "default"));
   check("grammar", "help");
 });
 

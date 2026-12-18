@@ -1,4 +1,7 @@
-import "../../drag/style";
-import "../../button/style";
-import "../../icon/style";
-import "./index.less";
+import '../../style/index.less'
+import '../../button/style'
+import '../../drag/style'
+import '../../icon/style'
+import '../../loading/style'
+import '../../ripple/style'
+import './index.less'
