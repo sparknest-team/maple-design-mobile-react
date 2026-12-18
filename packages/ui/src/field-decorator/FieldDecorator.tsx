@@ -31,8 +31,8 @@ export interface FieldDecoratorProps
   status?: InputProps["status"];
   hint?: boolean;
   hintCenter?: boolean;
+  decorativeHint?: boolean;
   focused?: boolean;
-  error?: boolean;
   disabled?: boolean;
   readOnly?: boolean;
   clearable?: boolean;
@@ -84,9 +84,9 @@ const Decorator = forwardRef<FieldDecoratorInstance, FieldDecoratorProps>(
       readOnly = false,
       hint = false,
       hintCenter,
+      decorativeHint,
       focused = false,
       composing = false,
-      error,
       loading,
       loadingMode,
       loadingIcon,
@@ -123,9 +123,9 @@ const Decorator = forwardRef<FieldDecoratorInstance, FieldDecoratorProps>(
         readOnly={readOnly}
         hint={hint}
         hintCenter={hintCenter}
+        decorativeHint={decorativeHint}
         focused={focused}
         composing={composing}
-        error={error}
         filled={filled}
         loading={loading}
         loadingMode={loadingMode}

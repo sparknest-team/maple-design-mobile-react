@@ -8,7 +8,7 @@ export default function OrderNote() {
         aria-label="订单备注"
         placeholder="输入订单备注"
         value={note}
-        error={note.length > 12}
+        status={note.length > 12 ? "danger" : undefined}
         onValueChange={value => setNote(value ?? "")}
       />
       <MpFormDetails

@@ -46,6 +46,7 @@ export interface CascaderProps extends Omit<CascaderPanelStateProps, "value" | "
   "aria-controls"?: string;
   "aria-activedescendant"?: string;
   "aria-haspopup"?: React.AriaAttributes["aria-haspopup"];
+  "aria-invalid"?: React.AriaAttributes["aria-invalid"];
   id?: string;
   value?: FieldValue;
   defaultValue?: FieldValue;
@@ -169,6 +170,7 @@ const CascaderField = forwardRef<CascaderExpose,CascaderProps>((props,ref) => {
   const names = {
     "aria-label": props["aria-label"], "aria-labelledby": props["aria-labelledby"] ?? settings.labelId,
     "aria-describedby": mergeDescription(props["aria-describedby"], settings.descriptionId),
+    "aria-invalid": props["aria-invalid"],
   };
 
 
@@ -270,7 +272,7 @@ const CascaderField = forwardRef<CascaderExpose,CascaderProps>((props,ref) => {
     onActivateOption={origin => activateOption.current?.(origin) ?? false}
     prefix={props.prefix} suffix={props.suffix} loadingIcon={props.loadingIcon} renderClearIcon={props.renderClearIcon}
     onFocus={props.onFocus} onBlur={props.onBlur} onKeyDown={props.onKeyDown}
-    size={group.size} variant={group.variant} status={group.status} error={props.error ?? settings.invalid}
+    size={group.size} variant={group.variant} status={group.status}
     hint={group.hint}
     loadingMode={props.loadingMode} textAlign={props.textAlign}
     openTriggerTarget={props.openTriggerTarget} searchable={props.filterable ?? !!props.multiple} multiple={props.multiple}

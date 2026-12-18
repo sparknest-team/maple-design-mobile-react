@@ -42,15 +42,15 @@ export default function InputTagAppearanceStates() {
           <MpSpace direction="column" size="lg">
             <MpInputTag aria-label="禁用标签" defaultValue={["禁用"]} placeholder="请输入" disabled />
             <MpInputTag aria-label="只读标签" defaultValue={["只读"]} placeholder="请输入" readOnly />
-            <MpInputTag aria-label="错误标签" defaultValue={["错误"]} placeholder="请输入" error />
+            <MpInputTag aria-label="错误标签" defaultValue={["错误"]} placeholder="请输入" status="danger" />
             <MpCheckbox checked={suppress} onValueChange={checked => setSuppress(Boolean(checked))}>
               覆盖继承的错误外观
             </MpCheckbox>
-            <MpForm.Item validateStatus="error" help="请复核标签。">
+            <MpForm.Item validateStatus="danger" help="请复核标签。">
               <MpInputTag
                 aria-label="待复核标签"
                 defaultValue={["待复核"]}
-                error={suppress ? false : undefined}
+                status={suppress ? "default" : undefined}
                 aria-invalid="grammar"
               />
             </MpForm.Item>

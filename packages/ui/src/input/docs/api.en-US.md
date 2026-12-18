@@ -15,7 +15,6 @@ A native form reset discards pending IME composition text. While an ancestor nat
 | `variant` | `"filled" \| "outline" \| "standard"` | `"standard"` | Visual variant (the nearest configured value takes precedence). |
 | `disabled` | `boolean` | - | Resolves from `Input`, `Input.Group`, `Form.Item`, then `Form`; enabling `disabled` mid-composition clears uncommitted IME text while preserving the accepted value. |
 | `readOnly` | `boolean` | - | Read-only inputs remain focusable; resolves from `Input`, `Input.Group`, `Form.Item`, then `Form`, and discards uncommitted IME text if toggled mid-composition. |
-| `error` | `boolean` | - | Displays error presentation. |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `hint` | `boolean` | `false` | Enables floating hint label styling. |
 | `placeholder` | `string` | - | Native input placeholder text. |

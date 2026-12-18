@@ -23,6 +23,6 @@ export const autoCompleteProps = {
   shouldOpen:{type:Function,default:(text:string)=>text.length>0}, triggerProps:Object, virtualListProps:Object,
   variant:inputProps.variant, size:inputProps.size, status:inputProps.status, hint:inputProps.hint,
   enterKeyHint:String, ariaLabel:String,
-  clearable:inputProps.clearable, disabled:inherit, readOnly:inherit, error:inherit, placeholder:String,
+  clearable:inputProps.clearable, disabled:inherit, readOnly:inherit, placeholder:String,
   maxLength:inputProps.maxLength, showWordLimit:inputProps.showWordLimit, wordLength:Function, wordSlice:Function,
 } as const satisfies Partial<Record<keyof AutoCompleteProps,unknown>>;

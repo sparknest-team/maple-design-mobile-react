@@ -25,7 +25,7 @@ export default function SliderStateLab() {
         <MpButton onClick={() => slider.current?.focus(1)}>Focus upper limit</MpButton>
         <MpSlider ref={slider} range showInput step={5} ariaLabel={["Minimum score", "Maximum score"]}
           value={score} onValueChange={setScore} disabled={disabled} readOnly={readOnly} readPretty={reading}
-          error={invalid} editMode={deferred ? "popup" : "direct"} beforeCommit={() => !reject}
+          status={invalid ? "danger" : undefined} editMode={deferred ? "popup" : "direct"} beforeCommit={() => !reject}
           clearable emptyValue={null} emptyText="Unset" />
         <output aria-live="polite">Saved range: {score === null ? "—" : String(score)}</output>
       </div>

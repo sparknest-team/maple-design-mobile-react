@@ -12,6 +12,7 @@ import { timeProps } from "./props";
 import { forwardRef, useContext, useId, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
 import { InputGroupContext } from "../input/context";
 import { InputPendingFeedback } from "../input/InputEditor";
+import { InputFeedback } from "../input/InputFeedback";
 import { FieldEditor, type CommitGuard, type EditorOptions, type FieldEditorHandle } from "../_components/FieldEditor";
 import { cloneEditorValue } from "../_components/clone-editor-value";
 import { FieldDecorator } from "../_components/FieldDecorator";
@@ -28,7 +29,7 @@ import { formatTimeValue, getFormattedTimeChoices, isFormattedTimeAllowed, parse
 
 export type TimeModelValue = TimeValue | null | undefined;
 export interface TimeInstance { focus(index?: number): void; blur(): void }
-type Decoration = Pick<InputProps, "hint"|"variant"|"status"|"size"|"loading"|"loadingMode"|"error"|"prefix"|"suffix"|"renderClearIcon">;
+type Decoration = Pick<InputProps, "hint"|"variant"|"status"|"size"|"loading"|"loadingMode"|"prefix"|"suffix"|"renderClearIcon">;
 export interface TimeProps extends Omit<TimePickerProps, "onValueChange"|"onChange"|"value"|"elevation"|"prefix"|"defaultFormat">, Decoration, InputFormAttributes {
   ref?: Ref<TimeInstance>;
   editMode?: EditorOptions<TimeModelValue>["editMode"];
@@ -66,14 +67,14 @@ const TimeField = forwardRef<TimeInstance, TimeProps>(function TimeField(props, 
     openTriggerTarget="field", popupContainer, popupProps, timePickerProps, placeholder, format, min, max, step,
     disabledHours, disabledMinutes, disabledSeconds, use12Hours, timeFields, hideDisabledOptions, showNowButton,
     disableConfirm, readOnly, disabled, renderExtra, renderActions, pickerProps, hint,
-    variant, status, size, loading, loadingMode, error, prefix, suffix, renderClearIcon,
+    variant, status, size, loading, loadingMode, prefix, suffix, renderClearIcon,
     id, className, style, "aria-label": ariaLabel,
     "aria-labelledby": ariaLabelledBy, "aria-describedby": ariaDescribedBy, "aria-invalid": ariaInvalid, ...attrs} = props;
   const rules = {format, min, max, step, disabledHours, disabledMinutes, disabledSeconds, use12Hours};
   const {settings, controlId} = useFormField(id);
   const group = useContext(InputGroupContext);
   useFieldEmptyValues(settings, emptyValues);
-  const fieldError = error ?? settings.invalid;
+  const resolvedStatus = status ?? group?.status ?? settings.status;
   const {t} = useI18n();
   const [local, setLocal] = useState<TimeModelValue>(defaultValue);
   const controlled = Object.hasOwn(props, "value");
@@ -210,17 +211,17 @@ const TimeField = forwardRef<TimeInstance, TimeProps>(function TimeField(props, 
       attrs.onClick?.(event);
       if (!event.defaultPrevented && !blocked && isFieldBodyClick(event.target, openTriggerTarget)) openFromField();
     }}>
-      <FieldDecorator size={size ?? group?.size ?? settings.size ?? "md"} variant={variant ?? group?.variant ?? "outline"} status={status ?? group?.status ?? settings.status} hint={!(settings.hasOuterLabel ?? settings.labelId) && Boolean(hint ?? group?.hint)} placeholder={placeholderText}
-        disabled={locked || disabledByFieldset} readOnly={readonly} filled={!!text} focused={focused} composing={composing} error={fieldError}
+      <FieldDecorator size={size ?? group?.size ?? settings.size ?? "md"} variant={variant ?? group?.variant ?? "outline"} status={resolvedStatus} hint={!(settings.hasOuterLabel ?? settings.labelId) && Boolean(hint ?? group?.hint)} placeholder={placeholderText}
+        disabled={locked || disabledByFieldset} readOnly={readonly} filled={!!text} focused={focused} composing={composing}
         loading={loading} loadingMode={loadingMode}
         prefix={prefix} suffix={<><TimeOpenTrigger className="mp-time__input-trigger" label={placeholderText}
           panelId={popupId} focus={focused} popupOpen={open} disabled={blocked}
-          onToggle={() => { commitText(false); setOpen(!open); }} renderIcon={renderSuffixIcon}/>{suffix}</>}
+          onToggle={() => { commitText(false); setOpen(!open); }} renderIcon={renderSuffixIcon}/>{suffix}<InputFeedback status={settings.feedbackStatus} /></>}
         clearButton={clearable && !blocked && !isEmpty && <FieldClearButton label={t("common.clear","Clear")} renderIcon={renderClearIcon}
           onClear={clearDirect}/>}>
         {renderSelected ? renderSelected() : <input {...native} autoComplete="off" ref={input} id={controlId} role="combobox" aria-haspopup="dialog" aria-expanded={open}
           aria-controls={open ? popupId : native["aria-controls"]} aria-label={name} aria-labelledby={labelId} aria-describedby={description}
-          aria-invalid={fieldError || ariaInvalid} placeholder={placeholderText}
+          aria-invalid={resolvedStatus === "danger" ? true : ariaInvalid} placeholder={placeholderText}
           disabled={locked} readOnly={readonly || !inputEditable} value={typed ?? text}
           onFocus={() => {setFocused(true); settings.notify?.("focus");}}
           onBlur={() => {commitText(); setFocused(false); setComposing(false); setTyped(undefined); settings.notify?.("blur");}}

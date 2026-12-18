@@ -30,7 +30,7 @@ export default function DateInteractionStates() {
         valueFormat="YYYY-MM-DD"
         disabled={disabled}
         readOnly={readOnly}
-        error={error}
+        status={error ? "danger" : undefined}
       />
       <p>当前值：<output>{String(value || "未选择")}</output></p>
     </MpSpace>

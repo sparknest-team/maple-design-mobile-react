@@ -161,7 +161,7 @@ it("applies configured defaults, explicit overrides and the public focus handle"
 
 it("notifies the form once per keyword commit, cancellation, criterion change and history selection", async () => {
   const notify = vi.fn(), commit = vi.fn();
-  render(<FormFieldContext.Provider value={{notify, descriptionId:"form-error", invalid:true}}>
+  render(<FormFieldContext.Provider value={{notify, descriptionId:"form-error", status:"danger"}}>
     <Search fields={[{value:"name",label:"Name"},{value:"code",label:"Code"}]} showAction actionText="Cancel"
       onCommit={commit} recentSearches={["Saved"]} aria-describedby="help"/>
   </FormFieldContext.Provider>);

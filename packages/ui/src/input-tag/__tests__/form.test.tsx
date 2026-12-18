@@ -66,20 +66,20 @@ it("inherits disabled and read-only state and recognizes a configured single emp
   expect(screen.queryByText("Erase")).toBeNull();
 });
 
-it("uses the effective error state in a direct field and isolates popup draft from outer Form.Item status", () => {
-  const field = (mode: "direct" | "popup", error?: boolean, ref?: RefObject<InputTagInstance | null>) => (
-    <Form.Item validateStatus="error" help="Check the tags">
-      <InputTag ref={ref} editMode={mode} error={error} aria-label="Tags" aria-invalid="grammar" />
+it("uses the effective status in a direct field and isolates popup draft from outer Form.Item status", () => {
+  const field = (mode: "direct" | "popup", status?: "danger" | "default", ref?: RefObject<InputTagInstance | null>) => (
+    <Form.Item validateStatus="danger" help="Check the tags">
+      <InputTag ref={ref} editMode={mode} status={status} aria-label="Tags" aria-invalid="grammar" />
     </Form.Item>
   );
   const direct = render(field("direct"));
   const directInput = screen.getByRole("textbox", { name: "Tags" });
   expect(directInput.getAttribute("aria-invalid")).toBe("true");
-  expect(directInput.closest(".mp-field-decorator--error")).toBeTruthy();
+  expect(directInput.closest(".mp-field-decorator--status-danger")).toBeTruthy();
 
-  direct.rerender(field("direct", false));
+  direct.rerender(field("direct", "default"));
   expect(directInput.getAttribute("aria-invalid")).toBe("grammar");
-  expect(directInput.closest(".mp-field-decorator--error")).toBeNull();
+  expect(directInput.closest(".mp-field-decorator--status-danger")).toBeNull();
   expect(directInput.getAttribute("aria-describedby")).toBeTruthy();
   direct.unmount();
 
@@ -88,12 +88,12 @@ it("uses the effective error state in a direct field and isolates popup draft fr
   act(() => ref.current?.focus());
   const draftInput = screen.getByRole("textbox", { name: "Tags" });
   expect(draftInput.getAttribute("aria-invalid")).toBe("grammar");
-  expect(draftInput.closest(".mp-field-decorator--error")).toBeNull();
+  expect(draftInput.closest(".mp-field-decorator--status-danger")).toBeNull();
   expect(draftInput.getAttribute("aria-describedby")).toBeTruthy();
 
-  draft.rerender(field("popup", true, ref));
+  draft.rerender(field("popup", "danger", ref));
   expect(draftInput.getAttribute("aria-invalid")).toBe("true");
-  expect(draftInput.closest(".mp-field-decorator--error")).toBeTruthy();
+  expect(draftInput.closest(".mp-field-decorator--status-danger")).toBeTruthy();
 });
 
 it("keeps the popup's native tag input described by current form feedback in its own DOM root", async () => {

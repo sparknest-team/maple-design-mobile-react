@@ -41,7 +41,9 @@
     border-color: var(~'--mp-tag-default-border-color');
   }
 
-  &--status-default&--checkable&--checked:not(.mp-tag--loading):not(.mp-tag--variant-outline):not(.mp-tag--variant-text):hover {
+  &--status-default&--checkable&--checked:not(.mp-tag--loading):not(.mp-tag--variant-outline):not(
+      .mp-tag--variant-text
+    ):hover {
     background-color: var(~'--mp-tag-default-bg-hover');
     border-color: var(~'--mp-tag-default-border-color-hover');
   }
@@ -296,14 +298,4 @@
   .mp-tag-fade-leave-active {
     transition: none;
   }
-}
-
-@keyframes mp-tag-spin {
-  to { transform: rotate(1turn); }
-}
-.mp-tag__loading-icon > svg {
-  animation: mp-tag-spin 1s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .mp-tag__loading-icon > svg { animation: none; }
 }

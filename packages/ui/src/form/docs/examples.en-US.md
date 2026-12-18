@@ -1,3 +1,5 @@
+Collects, validates, and submits field data together with `FormItem`. When `FormItem` provides a `label`, an external label is rendered and the control's floating placeholder is disabled; otherwise controls keep their floating placeholder. Input and selection fields default to the `outline` variant.
+
 ## Basic examples
 
 ### Basic Form
@@ -6,14 +8,6 @@ Demonstrates unified validation across multiple form controls with native submit
 
 <demo src="../example/demos/FormBasic.en-US.tsx"></demo>
 
-## Reading direction
-
-### Compact account form
-
-Inside a `Form` bound to `model`, use `compact` to switch the outer `FormItem`'s `layout` and `hideLabel` while keeping the inner field mounted with an accessible name.
-
-<demo src="../example/demos/FormCompactAccount.en-US.tsx"></demo>
-
 ## Form appearance and layout
 
 ### Layout switching and item overrides
@@ -21,6 +15,12 @@ Inside a `Form` bound to `model`, use `compact` to switch the outer `FormItem`'s
 Switch between `vertical`, `horizontal`, and `inline` layouts alongside `direct / popup` editing, independent `readPretty` display, and `contentAlign`; the notes item can override or inherit the form layout.
 
 <demo src="../example/demos/FormLayoutComparison.en-US.tsx"></demo>
+
+### Compact account form
+
+Inside a `Form` bound to `model`, use `compact` to switch the outer `FormItem`'s `layout` and `hideLabel` while keeping the inner field mounted with an accessible name.
+
+<demo src="../example/demos/FormCompactAccount.en-US.tsx"></demo>
 
 ### Label and content decoration
 
@@ -144,7 +144,7 @@ Combine `editMode` (`direct` / `popup`), `readPretty`, and `layout` with item-le
 
 ### Presentation status
 
-Explicit `validateStatus` (`success` / `warning` / `error` / `validating`) controls visual presentation only without changing actual validation results.
+Explicit `validateStatus` (`success` / `warning` / `danger` / `validating`) controls visual presentation only without changing actual validation results.
 
 <demo src="../example/demos/FormPresentationStatus.en-US.tsx"></demo>
 

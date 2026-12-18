@@ -9,7 +9,6 @@ export interface UseFormItemOptions {
   readonly?: boolean;
   size?: ComponentSize;
   status?: SemanticStatus;
-  error?: boolean;
   formDisabled?: boolean;
   formReadonly?: boolean;
   formSize?: ComponentSize;
@@ -29,7 +28,6 @@ export function useFormItem(options: UseFormItemOptions = {}) {
     onClear: (_event?: unknown) => notify("clear"),
   } : {}, [notify]);
   const formItem = useMemo(() => item && notify ? {
-    error: Boolean(item.invalid),
     errorMessage: item.validationMessage ?? "",
     disabled: Boolean(item.disabled),
     readonly: Boolean(item.readOnly),
@@ -47,7 +45,6 @@ export function useFormItem(options: UseFormItemOptions = {}) {
     mergedReadonly: options.readOnly ?? options.readonly ?? formItem?.readonly ?? options.formReadonly ?? settings?.readOnly ?? false,
     mergedSize: options.size ?? formItem?.size ?? options.formSize ?? settings?.size ?? "md",
     mergedStatus: options.status ?? formItem?.status,
-    mergedError: options.error ?? formItem?.error ?? false,
     errorMessage: formItem?.errorMessage ?? "",
     hasOuterLabel: formItem?.hasOuterLabel ?? false,
     feedback: formItem?.feedback,

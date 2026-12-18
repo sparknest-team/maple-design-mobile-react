@@ -24,6 +24,7 @@ import {
 import { InputGroupContext } from "../input/context";
 import { InternalTrigger } from "../trigger/Trigger";
 import { InputPendingFeedback } from "../input/InputEditor";
+import { InputFeedback } from "../input/InputFeedback";
 import {
   FieldEditor,
   type FieldEditorHandle,
@@ -67,7 +68,6 @@ type Decoration = Pick<
   | "variant"
   | "status"
   | "hint"
-  | "error"
   | "loadingMode"
   | "loading"
   | "prefix"
@@ -160,7 +160,6 @@ function Field({
     variant,
     status,
     hint,
-    error,
     loadingMode,
     loading,
     prefix,
@@ -181,7 +180,6 @@ function Field({
   const { settings, controlId } = useFormField(id);
   const group = useContext(InputGroupContext);
   useFieldEmptyValues(settings, emptyValues);
-  const fieldError = error ?? settings.invalid;
   const resolvedSize = size ?? group?.size ?? settings.size ?? "md";
   const resolvedVariant = variant ?? group?.variant ?? "outline";
   const fieldStatus = status ?? group?.status ?? settings.status;
@@ -478,10 +476,9 @@ function Field({
                   aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? panelId : undefined}
                   disabled={blocked || pending} data-field-open-trigger="">
                   <span aria-hidden="true">›</span>
-                </button>{suffix}
+                </button>{suffix}<InputFeedback status={settings.feedbackStatus} />
               </>}
               disabled={disabledByFieldset || locks.every(Boolean)} readOnly={readonly} loading={loading} loadingMode={loadingMode}
-              error={fieldError}
               filled={texts.some(Boolean)} focused={focused} composing={false}>
               <span className="mp-picker-field__controls">
                 {renderSelected ? renderSelected() : indexes.map((index, position) => {
@@ -495,7 +492,7 @@ function Field({
                       className={"mp-picker-field__reference-text" + (texts[index] ? "" : " mp-picker-field__reference-text--placeholder")}
                       tabIndex={disabled ? undefined : 0} aria-disabled={unavailable || undefined}
                       aria-label={index === 0 || single ? label : undefined} aria-describedby={description}
-                      aria-invalid={fieldError || attrs["aria-invalid"]} aria-haspopup={iconOnly ? undefined : "dialog"}
+                      aria-invalid={fieldStatus === "danger" ? true : attrs["aria-invalid"]} aria-haspopup={iconOnly ? undefined : "dialog"}
                       aria-expanded={iconOnly ? undefined : open} aria-controls={open && !iconOnly ? panelId : undefined}
                       data-field-open-trigger={!iconOnly && !unavailable ? "" : undefined}
                       onKeyDown={event => {
@@ -629,7 +626,6 @@ function Field({
           disabled={disabledByFieldset || (range ? locks.every(Boolean) : !!locks[0])}
           readOnly={readonly}
           hint={showHint}
-          error={fieldError}
           loading={loading}
           loadingMode={loadingMode}
           filled={texts.some(Boolean)}
@@ -673,6 +669,7 @@ function Field({
                 {renderSuffixIcon ? renderSuffixIcon({focus: focused, popupOpen: open}) : <IconCalendar aria-hidden="true" />}
               </button>
               {suffix}
+              <InputFeedback status={settings.feedbackStatus} />
             </>
           }
         >
@@ -725,7 +722,7 @@ function Field({
                         : labelledBy
                     }
                     aria-describedby={description}
-                    aria-invalid={fieldError || native["aria-invalid"]}
+                    aria-invalid={fieldStatus === "danger" ? true : native["aria-invalid"]}
                     placeholder={placeholders[i]}
                     value={text}
                     readOnly={!editable}

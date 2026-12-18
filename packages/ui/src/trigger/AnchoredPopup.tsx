@@ -7,8 +7,8 @@ import { CardAncestors, registerVisualSurface, updateVisualSurfaceLevel } from "
 import { usePopupZIndex } from "../context/z-index";
 import { useThemeScope } from "../theme-provider/ThemeProvider";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
-import { cloneElement, forwardRef, useCallback, useContext, useMemo, useEffect, useId, useImperativeHandle, 
-  useRef, useState, useSyncExternalStore, type HTMLAttributes, type MouseEvent as ReactMouseEvent, type ReactElement, type ReactNode, type CSSProperties } from "react";
+import { cloneElement, forwardRef, Fragment, isValidElement, useCallback, useContext, useMemo, useEffect, useId, useImperativeHandle, 
+  useRef, useState, useSyncExternalStore, type HTMLAttributes, type MouseEvent as ReactMouseEvent, type ReactElement, type ReactNode, type Ref, type CSSProperties } from "react";
 import { useModalScrollBranch } from "../utils/modal-focus";
 import { createFocusPointer } from "./focus-pointer";
 import { listenPopupClicks } from "./popup-click";
@@ -114,6 +114,46 @@ interface PopupViewProps extends AnchoredPopupProps {
   semanticAttrs(id: string, shown: boolean, attrs: HTMLAttributes<HTMLElement>): HTMLAttributes<HTMLElement>;
 }
 
+function readElementRef(node: unknown): HTMLElement | SVGElement | null {
+  return node && typeof node === "object" && "nodeType" in node && (node as Node).nodeType === 1
+    ? (node as HTMLElement | SVGElement)
+    : null;
+}
+
+function getElementRef<T>(element: ReactElement<{ ref?: Ref<T> }> & { ref?: Ref<T> }): Ref<T> | undefined {
+  return Object.prototype.propertyIsEnumerable.call(element.props, "ref")
+    ? element.props.ref
+    : element.ref;
+}
+
+function mergeElementRefs<T>(
+  authoredRef: Ref<T> | undefined,
+  onElement: (element: HTMLElement | SVGElement | null) => void,
+): Ref<T> {
+  let authoredCleanup: (() => void) | undefined;
+  return (node: T | null) => {
+    onElement(readElementRef(node));
+    if (node === null) {
+      if (authoredCleanup) {
+        const cleanup = authoredCleanup;
+        authoredCleanup = undefined;
+        cleanup();
+      } else if (typeof authoredRef === "function") {
+        authoredRef(null);
+      } else if (authoredRef && typeof authoredRef === "object") {
+        (authoredRef as { current: T | null }).current = null;
+      }
+      return;
+    }
+    if (typeof authoredRef === "function") {
+      const cleanup = authoredRef(node);
+      authoredCleanup = typeof cleanup === "function" ? cleanup : undefined;
+    } else if (authoredRef && typeof authoredRef === "object") {
+      (authoredRef as { current: T | null }).current = node;
+    }
+  };
+}
+
 export const AnchoredPopup = forwardRef<PopupInstance, PopupViewProps>(function AnchoredPopup({
   children, renderReference, reference: referenceProp, baseClass, hasContent, renderPanel, semanticAttrs, open, defaultOpen = false, readUncontrolledOpen,
   onOpenChange, onOpen, onOpened, onClose, onClosed, onResize, duration, animationName, onClickOutside, onEscape, disabled,
@@ -149,6 +189,11 @@ export const AnchoredPopup = forwardRef<PopupInstance, PopupViewProps>(function 
     [disabled, getRequestedOpen, parentOpen]);
   const layer = usePopupZIndex(shown);
   const [wrapper, setWrapper] = useState<HTMLSpanElement | null>(null);
+  const [directAnchor, setDirectAnchor] = useState<HTMLElement | SVGElement | null>(null);
+  const directAnchorRef = useRef<HTMLElement | SVGElement | null>(null);
+  const [boundAnchor, setBoundAnchor] = useState<HTMLElement | SVGElement | null>(null);
+  const boundAnchorRef = useRef<HTMLElement | SVGElement | null>(null);
+  const [fallbackWrap, setFallbackWrap] = useState(false);
   const hydrating = useSyncExternalStore(subscribeToHydration, clientSnapshot, serverSnapshot);
   const [host, setHost] = useState<HTMLDivElement | null>(null);
   const [override, setOverride] = useState<Reference>();
@@ -160,29 +205,69 @@ export const AnchoredPopup = forwardRef<PopupInstance, PopupViewProps>(function 
   const requested = override ?? referenceProp;
   const id = useId();
   const explicit = !!renderReference;
+  const external = requested !== undefined;
+  const childType = isValidElement(children) ? children.type : null;
+  const [prevChildType, setPrevChildType] = useState<unknown>(() => childType);
+  if (prevChildType !== childType) {
+    setPrevChildType(() => childType);
+    if (fallbackWrap) setFallbackWrap(false);
+  }
+  const canCloneDirect = !explicit && isValidElement(children) && children.type !== Fragment && !fallbackWrap;
+  const attachDirectAnchor = useCallback((element: HTMLElement | SVGElement | null) => {
+    directAnchorRef.current = element;
+    setDirectAnchor(element);
+  }, []);
+  const attachBoundAnchor = useCallback((element: HTMLElement | SVGElement | null) => {
+    boundAnchorRef.current = element;
+    setBoundAnchor(element);
+  }, []);
   const [anchor, setAnchor] = useState<HTMLElement | SVGElement | null>(null);
   const resolveAnchor = useCallback((reference?: Reference) => {
-    if (!wrapper) return null;
+    const ownerDoc = directAnchorRef.current?.ownerDocument
+      ?? boundAnchorRef.current?.ownerDocument
+      ?? wrapper?.ownerDocument
+      ?? (typeof document !== "undefined" ? document : null);
     if (typeof reference === "string") {
-      try { return wrapper.ownerDocument.querySelector<HTMLElement | SVGElement>(reference); }
+      try { return ownerDoc?.querySelector<HTMLElement | SVGElement>(reference) ?? null; }
       catch { return null; }
     }
     if (reference) return reference;
-    const selector = explicit ? `[data-mp-trigger-reference="${id}"]` : ":scope > *";
-    return wrapper.querySelector<HTMLElement | SVGElement>(selector);
-  }, [wrapper, explicit, id]);
+    if (explicit) {
+      return boundAnchorRef.current
+        ?? ownerDoc?.querySelector<HTMLElement | SVGElement>(`[data-mp-trigger-reference="${id}"]`)
+        ?? null;
+    }
+    if (canCloneDirect) return directAnchorRef.current;
+    return wrapper?.querySelector<HTMLElement | SVGElement>(":scope > *") ?? null;
+  }, [wrapper, explicit, id, canCloneDirect]);
   useLayoutEffect(() => {
-    if (!wrapper) return;
-    const document = wrapper.ownerDocument;
+    if (canCloneDirect && !directAnchorRef.current) {
+      setFallbackWrap(true);
+      return;
+    }
+    const ownerDoc = directAnchorRef.current?.ownerDocument
+      ?? boundAnchorRef.current?.ownerDocument
+      ?? wrapper?.ownerDocument
+      ?? (typeof document !== "undefined" ? document : null);
     const resolve = () => setAnchor(resolveAnchor(requested));
     resolve();
-    const Observer = document.defaultView?.MutationObserver;
+    if (!ownerDoc) return;
+    const Observer = ownerDoc.defaultView?.MutationObserver;
     if (!Observer || (requested !== undefined && typeof requested !== "string")) return;
+    const observeTarget = typeof requested === "string"
+      ? ownerDoc
+      : explicit
+        ? (wrapper ?? ownerDoc)
+        : !canCloneDirect
+          ? wrapper
+          : null;
+    if (!observeTarget) return;
     const observer = new Observer(resolve);
-    if (typeof requested === "string") observer.observe(document, { childList: true, subtree: true, attributes: true, characterData: true });
-    else observer.observe(wrapper, explicit ? { childList:true, subtree:true, attributes:true, attributeFilter:["data-mp-trigger-reference"] } : { childList:true });
+    if (typeof requested === "string") observer.observe(ownerDoc, { childList: true, subtree: true, attributes: true, characterData: true });
+    else if (explicit) observer.observe(observeTarget, { childList:true, subtree:true, attributes:true, attributeFilter:["data-mp-trigger-reference"] });
+    else observer.observe(observeTarget, { childList:true });
     return () => observer.disconnect();
-  }, [wrapper, requested, explicit, resolveAnchor]);
+  }, [wrapper, requested, explicit, canCloneDirect, directAnchor, boundAnchor, resolveAnchor]);
   const [actualPlacement, setActualPlacement] = useState(placement);
   const panel = useRef<HTMLDivElement>(null);
   const motion = useRef<HTMLDivElement>(null);
@@ -218,7 +303,7 @@ export const AnchoredPopup = forwardRef<PopupInstance, PopupViewProps>(function 
   const [arrowPosition, setArrowPosition] = useState<CSSProperties>({});
   const point = useRef<{x:number; y:number} | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const doc = anchor?.ownerDocument ?? wrapper?.ownerDocument;
+  const doc = anchor?.ownerDocument ?? directAnchor?.ownerDocument ?? boundAnchor?.ownerDocument ?? wrapper?.ownerDocument ?? (typeof document !== "undefined" ? document : undefined);
   const toggle = useCallback((next:boolean) => {
     if ((disabled && next) || next === (disabled ? getRequestedOpen() : isRequestedShown())) return;
     localRequest.current = next;
@@ -375,15 +460,16 @@ export const AnchoredPopup = forwardRef<PopupInstance, PopupViewProps>(function 
   }
   const renderPopup = (shown || leaving || !unmountOnClose) && (!hideEmpty || hasContent);
   useLayoutEffect(() => () => { measurementVersion.current++; }, [position, host, renderPopup, target]);
+  const inlineHostAnchor = directAnchor ?? boundAnchor ?? wrapper;
   useLayoutEffect(() => {
-    if (!wrapper || (!renderPopup && !host)) return;
-    const parent = popupContainer === false ? wrapper.parentNode as Element | DocumentFragment | null : target;
+    if (!renderPopup && !host) return;
+    const parent = popupContainer === false ? inlineHostAnchor?.parentNode as Element | DocumentFragment | null : target;
     if (!parent) return;
     const element = host ?? parent.ownerDocument.createElement("div");
     if (!host) element.style.display = "contents";
-    placePopupHost(element, parent, popupContainer === false ? wrapper.nextSibling : undefined, shown);
+    placePopupHost(element, parent, popupContainer === false ? inlineHostAnchor?.nextSibling : undefined, shown);
     if (!host) setHost(element);
-  }, [host, wrapper, target, popupContainer, renderPopup, shown]);
+  }, [host, inlineHostAnchor, target, popupContainer, renderPopup, shown]);
   useLayoutEffect(() => () => { host?.remove(); }, [host]);
   useLayoutEffect(() => {
     const node = panel.current;
@@ -514,7 +600,6 @@ export const AnchoredPopup = forwardRef<PopupInstance, PopupViewProps>(function 
     for (const document of documents) document.defaultView?.addEventListener("keydown", key);
     return () => {releaseClicks(); for (const document of documents) document.defaultView?.removeEventListener("keydown", key);};
   }, [shown, host, doc, scope, target, toggle, onClickOutside, onEscape, clickOutsideToClose, escToClose, restoreFocus, focusPointer]);
-  const external = requested !== undefined;
   const [owner] = useState(() => Symbol("trigger"));
   useLayoutEffect(() => {
     if (!external || !anchor) return;
@@ -596,10 +681,11 @@ export const AnchoredPopup = forwardRef<PopupInstance, PopupViewProps>(function 
   }
   function bindReference(): HTMLAttributes<Element>;
   function bindReference<P extends object>(authored: P & HTMLAttributes<Element>): P & HTMLAttributes<Element>;
-  function bindReference(authored: HTMLAttributes<Element> = {}): HTMLAttributes<Element> {
-    const bindings: HTMLAttributes<Element> & {"data-mp-trigger-reference"?:string} = referenceProps(authored);
+  function bindReference(authored: HTMLAttributes<Element> & { ref?: Ref<Element> } = {}): HTMLAttributes<Element> & { ref?: Ref<Element> } {
+    const bindings: HTMLAttributes<Element> & {"data-mp-trigger-reference"?:string; ref?: Ref<Element>} = referenceProps(authored);
     if (external) return authored;
     bindings["data-mp-trigger-reference"] = id;
+    bindings.ref = mergeElementRefs(authored.ref, attachBoundAnchor);
     return { ...bindings,
       onClick(event) {
         if (!event.nativeEvent.composedPath().includes(event.currentTarget)) return;
@@ -617,8 +703,32 @@ export const AnchoredPopup = forwardRef<PopupInstance, PopupViewProps>(function 
       onBlur(event) { authored.onBlur?.(event); if (!event.defaultPrevented) blur(event); },
     };
   }
+  const clonedDirect = canCloneDirect ? (() => {
+    const childEl = children as ReactElement<HTMLAttributes<Element> & { ref?: Ref<Element> }> & { ref?: Ref<Element> };
+    const authored = childEl.props;
+    const authoredRef = getElementRef(childEl);
+    const propsWithSemantics = !external || (shown && openedClass) ? referenceProps(authored) : {};
+    return cloneElement(childEl, {
+      ...propsWithSemantics,
+      ref: mergeElementRefs(authoredRef, attachDirectAnchor),
+      ...(external ? {} : {
+        onClick(event) {
+          authored.onClick?.(event);
+          if (!event.isPropagationStopped() && event.nativeEvent.composedPath().includes(event.currentTarget)) click(event);
+        },
+        onContextMenu(event) {
+          authored.onContextMenu?.(event);
+          if (!event.defaultPrevented && !event.isPropagationStopped() && event.nativeEvent.composedPath().includes(event.currentTarget)) contextMenu(event);
+        },
+        onMouseEnter(event) { authored.onMouseEnter?.(event); if (!event.defaultPrevented) enter(event); },
+        onMouseLeave(event) { authored.onMouseLeave?.(event); if (!event.defaultPrevented) leave(); },
+        onFocus(event) { authored.onFocus?.(event); if (!event.defaultPrevented) focus(); },
+        onBlur(event) { authored.onBlur?.(event); if (!event.defaultPrevented) blur(event); },
+      }),
+    });
+  })() : null;
   const reference = renderReference ? renderReference({open:shown, bindReference}) :
-    children && (!external || (shown && openedClass)) ? cloneElement(children, referenceProps(children.props)) : children;
+    clonedDirect ?? (children && (!external || (shown && openedClass)) ? cloneElement(children, referenceProps(children.props)) : children);
   const popup = renderPopup ? (
     <div {...themeScope} ref={panel} onFocus={focus} onBlur={event => {
       if (!host || !isPopupMoveBlur(host, event.nativeEvent)) blur(event);
@@ -637,9 +747,31 @@ export const AnchoredPopup = forwardRef<PopupInstance, PopupViewProps>(function 
         {showArrow && <span style={{...arrowPosition, ...arrowStyle}} aria-hidden="true" className={[...new Set(["mp-trigger__arrow", baseClass + "__arrow", popupClassName(arrowClass)].filter(Boolean))].join(" ")} />}
       </div>
     </div>) : null;
+  const portal = <CardAncestors.Provider value={popupAncestors}>
+    {host ? createPortal(popup, host) : hydrating && popupContainer === false ? popup : null}
+  </CardAncestors.Provider>;
+  if (canCloneDirect) {
+    return <PopupParent.Provider value={scopedValue}>
+      {reference}
+      {portal}
+    </PopupParent.Provider>;
+  }
+  if (explicit) {
+    return <PopupParent.Provider value={scopedValue}>
+      {reference}
+      {!boundAnchor && <span hidden ref={setWrapper} />}
+      {portal}
+    </PopupParent.Provider>;
+  }
+  if (external && !children) {
+    return <PopupParent.Provider value={scopedValue}>
+      {(typeof requested === "string" || popupContainer === false) && <span hidden ref={setWrapper} />}
+      {portal}
+    </PopupParent.Provider>;
+  }
   return <PopupParent.Provider value={scopedValue}>
     <span ref={setWrapper} className={baseClass} style={{display:"contents"}}
-      {...(external || explicit ? {} : {
+      {...(external ? {} : {
         onClick(event: ReactMouseEvent<HTMLSpanElement>) {
           if (event.nativeEvent.composedPath().includes(event.currentTarget)) click(event);
         },
@@ -650,8 +782,6 @@ export const AnchoredPopup = forwardRef<PopupInstance, PopupViewProps>(function 
       })}>
       {reference}
     </span>
-    <CardAncestors.Provider value={popupAncestors}>
-      {host ? createPortal(popup, host) : hydrating && popupContainer === false ? popup : null}
-    </CardAncestors.Provider>
+    {portal}
   </PopupParent.Provider>;
 });

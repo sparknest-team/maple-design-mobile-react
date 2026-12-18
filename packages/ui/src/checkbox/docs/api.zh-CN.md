@@ -19,7 +19,6 @@
 | `indeterminate` | `boolean` | `false` | 是否呈现半选（混合）状态。 |
 | `disabled` | `boolean` | - | 是否禁用复选框。 |
 | `readOnly` | `boolean` | - | 是否设为只读（只读状态下原生输入仍可获得键盘焦点）。 |
-| `error` | `boolean` | - | 是否呈现错误状态外观。 |
 | `uninjectGroupContext` | `boolean` | `false` | 挂载时脱离外层 `CheckboxGroup` 上下文，作为独立复选框自行管理状态。 |
 | `iconSize` | `number \| string` | - | 勾选状态图标尺寸。 |
 | `checkedColor` | `string` | - | 勾选/半选状态下的主题色。 |
@@ -74,7 +73,6 @@
 | `fieldNames` | `ChoiceFieldNames` | - | 自定义选项对象中 `value`、`label`、`disabled`、`readonly`、`indeterminate` 的字段名映射。 |
 | `disabled` | `boolean` | - | 是否禁用整组复选框。 |
 | `readOnly` | `boolean` | - | 是否将整组设为只读。 |
-| `error` | `boolean` | - | 是否显示错误状态。 |
 | `name` | `string` | - | 供组内未单独指定 `name` 的子复选框继承的表单字段名。 |
 | `ariaLabel` | `string` | - | 复选框组的可访问名称。 |
 

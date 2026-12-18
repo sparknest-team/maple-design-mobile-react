@@ -1,3 +1,4 @@
-import "../../style/index.less";
-import "../../loading/style/index.less";
-import "./index.less";
+import '../../loading/style'
+import '../../style/index.less'
+import '../../icon/style'
+import './index.less'

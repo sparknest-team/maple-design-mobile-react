@@ -202,7 +202,7 @@ it("discards an immediate popup clear when its empty factory replaces the select
   const view = render(<Owner />);
   fireEvent.click(within(view.getByRole("dialog")).getByRole("button", { name: "清空" }));
   expect(publish).not.toHaveBeenCalled();
-  expect(view.container.querySelector(".mp-input-editor__reference")?.textContent).toBe("Second");
+  expect(view.container.querySelector(".mp-field-presentation__reference")?.textContent).toBe("Second");
 });
 
 it.each([

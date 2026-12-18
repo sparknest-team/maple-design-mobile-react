@@ -190,10 +190,10 @@ const linkSSR = renderToString(createElement(library.Link, {href:"/guide", loadi
 if (!linkSSR.includes('role="link"') || !linkSSR.includes('aria-busy="true"') || linkSSR.includes('href=')) throw new Error("Link SSR failed");
 for (const component of ["input", "textarea"]) {
   const fieldCss = await readFile(path.join(folder, "es", component, "style.css"), "utf8");
-  for (const selector of [".mp-input-editor__panel", ".mp-button--status-primary", ".mp-button__loading", ".mp-loading__circle-block"]) {
+  for (const selector of [".mp-field-presentation__panel", ".mp-button--status-primary", ".mp-button__loading", ".mp-loading__circle-block"]) {
     if (!fieldCss.includes(selector)) throw new Error(component + " stylesheet is missing " + selector);
   }
-  const editorPanel = /\.mp-input-editor__panel\s*\{([^}]+)\}/.exec(fieldCss)?.[1] ?? "";
+  const editorPanel = /\.mp-popup\s+\.mp-field-presentation__panel\s*\{([^}]+)\}/.exec(fieldCss)?.[1] ?? "";
   for (const edge of ["left", "right", "bottom"]) {
     if (!editorPanel.includes("--mp-safe-area-" + edge))
       throw new Error(component + " field editor is missing the " + edge + " safe-area inset");
@@ -211,8 +211,8 @@ const splitCss = await readFile(path.join(folder, "es/split-button/style.css"), 
 for (const sheet of [css, splitCss]) {
   const bordered = ":is(.mp-button--variant-outline, .mp-button--variant-standard)";
   for (const selector of [
-    ".mp-split-button > " + bordered + " + .mp-trigger > " + bordered,
-    ".mp-split-button > .mp-button--variant-text + .mp-trigger > .mp-button--variant-text",
+    ".mp-button-group--horizontal:dir(ltr) > " + bordered + " + " + bordered,
+    ".mp-button-group--horizontal:dir(ltr) > .mp-button--variant-text + .mp-button--variant-text > .mp-button__border",
   ]) {
     if (!sheet.includes(selector)) throw new Error("SplitButton stylesheet is missing " + selector);
   }
@@ -267,9 +267,8 @@ for (const file of ["date/style.css", "date-range/style.css", "style.css"]) {
   ]) {
     if (!sheet.includes(selector)) throw new Error(file + " is missing range footer styling for " + selector);
   }
-  const footer = sheet.match(/\.mp-temporal-current--toggle-only\s*\{([^}]*)\}/)?.[1];
-  const toggle = sheet.match(/\.mp-temporal-current--toggle-only\s+\.mp-temporal-current__toggle\s*\{([^}]*)\}/)?.[1];
-  if (!/flex-wrap:\s*wrap/.test(footer ?? "") || !/white-space:\s*normal/.test(toggle ?? "")) {
+  if (!/\.mp-temporal-current--toggle-only\s*\{[^}]*flex-wrap:\s*wrap/.test(sheet) ||
+      !/\.mp-temporal-current--toggle-only\s+\.mp-temporal-current__toggle\s*\{[^}]*white-space:\s*normal/.test(sheet)) {
     throw new Error(file + " is missing date range footer wrapping");
   }
 }
@@ -278,7 +277,7 @@ for (const entry of ["date", "date-range", "time", "time-range"]) {
   if ((entry === "date" || entry === "date-range") && (
     !sheet.includes(".mp-date-field-popover .mp-date-panel__layout") ||
     !sheet.includes("--mp-trigger-available-height") ||
-    !sheet.includes(".mp-date-panel__main > .mp-date-panel__body")
+    !sheet.includes(".mp-date-field-popover .mp-date-panel__main > :first-child")
   )) {
     throw new Error(entry + " style is missing viewport fitting for the direct editor");
   }
@@ -305,8 +304,8 @@ for (const selector of [".mp-picker__option-check[mp-picker-cover]", ".mp-picker
 const cascaderCss = await readFile(path.join(folder, "es/cascader/style.css"), "utf8");
 for (const selector of [
   ".mp-input__inner",
-  ".mp-cascader-search-field",
-  ".mp-selection-editor--cascader .mp-cascader-search-field-editor",
+  ".mp-selection-field__input",
+  ".mp-selection-editor .mp-selected-options__options > .mp-input",
   "--mp-input-caret-color",
   ".mp-selected-options__details",
   ".mp-selected-options__remove",
@@ -454,7 +453,7 @@ try {
     `import type { FieldData, FormEditingError, FormInstance, FormItemInstance, FormRule, FormRuleContext, FormRules, ValidatedError } from "${pkg.name}/form";`,
     'export const pickupRule: FormRule<string> = (value, { field }: FormRuleContext) => field === "code" && value.length > 2 || "Required";',
     'export const pickupRules: root.FormRules = { code: pickupRule } satisfies FormRules;',
-    'export function setFieldMessage(form: FormInstance, item: FormItemInstance): Promise<root.FormValidateErrors<ValidatedError>> { const data: FieldData = { status: "error", message: "Already in use" }; form.setFields({ code: data }); void item.validate(); return form.validateField("code"); }',
+    'export function setFieldMessage(form: FormInstance, item: FormItemInstance): Promise<root.FormValidateErrors<ValidatedError>> { const data: FieldData = { status: "danger", message: "Already in use" }; form.setFields({ code: data }); void item.validate(); return form.validateField("code"); }',
     'export const editorError: root.FormEditingError = { field: "editing", message: "Finish editing" } satisfies FormEditingError;',
     'export const failedSubmit: NonNullable<root.FormProps["onSubmitFailed"]> = ({ errors }) => { const failure: FormSubmitError | undefined = errors.first; return failure?.message; };',
     'export const customErrors: root.FormValidateErrors<{ field: string; message: string; code: number }> = { first: { field: "first", message: "Required", code: 1 } };',
@@ -1717,7 +1716,7 @@ try {
         ["validating", "loading", "IconLoading"],
         ["warning", "exclamation-circle-fill", "IconExclamationCircleFill"],
         ["success", "check-circle-fill", "IconCheckCircleFill"],
-        ["error", "close-circle-fill", "IconCloseCircleFill"]
+        ["danger", "close-circle-fill", "IconCloseCircleFill"]
       ]) {
         const icon = await load("@maple-design/icons-react/icon-" + iconPath);
         const feedback = renderToString(React.createElement(root.Form, null,
@@ -1876,8 +1875,8 @@ try {
     }
     for (const api of [rootESM, rootCJS]) {
       for (const [field, count] of [["Date", 1], ["DateRange", 2], ["Time", 1], ["TimeRange", 2]]) {
-        const markup = renderToString(React.createElement(api.FormItem, { validateStatus: "error" },
-          React.createElement(api[field], { editMode: "direct", error: false, "aria-invalid": "spelling" })));
+        const markup = renderToString(React.createElement(api.FormItem, { validateStatus: "danger" },
+          React.createElement(api[field], { editMode: "direct", status: "default", "aria-invalid": "spelling" })));
         const inputs = (markup.match(/<input[^>]*>/g) ?? []).filter(tag => tag.includes('role="combobox"'));
         if (inputs.length !== count || inputs.some(tag => !tag.includes('aria-invalid="spelling"')))
           throw Error(field + " failed packed field validation precedence");

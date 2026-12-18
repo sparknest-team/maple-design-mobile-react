@@ -348,8 +348,8 @@ it.each([false, true])("keeps the initial group isolation (%s) until remount", (
 
 it("respects explicit group overrides while an isolated child still inherits form restrictions", () => {
   render(
-    <FormFieldContext.Provider value={{ disabled: true, readOnly: true, invalid: true }}>
-      <Checkbox.Group disabled={false} readOnly={false} error={false}>
+    <FormFieldContext.Provider value={{ disabled: true, readOnly: true, status: "danger" }}>
+      <Checkbox.Group disabled={false} readOnly={false} status="default">
         <Checkbox value="member">Member</Checkbox>
         <Checkbox value="standalone" uninjectGroupContext>Standalone</Checkbox>
       </Checkbox.Group>

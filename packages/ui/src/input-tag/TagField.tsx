@@ -7,6 +7,7 @@ import { CandidateList } from "./CandidateList";
 import { mergeDescription, useFormErrorDescription, useFormField } from "../form/context";
 import { useTextEditorEvents } from "../_components/text-editor-events";
 import { FieldDecorator } from "../_components/FieldDecorator";
+import { InputFeedback } from "../input/InputFeedback";
 import { useInputGroup } from "../input/context";
 import { cloneEditorValue, sameEditorSnapshot } from "../_components/clone-editor-value";
 import { FieldClearButton } from "../_components/FieldClearButton";
@@ -19,7 +20,7 @@ import { tagCandidates, useTagSearch, type PositionedCandidate, type TagCandidat
 
 const defaultEmptyValues = [null, undefined, ""];
 
-export interface TagFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>,"value"|"defaultValue"|"onChange"|"onSelect"|"multiple"|"size"|"prefix">, Omit<TagLabels,"options">, Pick<InputProps,"size"|"prefix"|"suffix"|"variant"|"status"|"hint"|"error"|"loadingMode"> {
+export interface TagFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>,"value"|"defaultValue"|"onChange"|"onSelect"|"multiple"|"size"|"prefix">, Omit<TagLabels,"options">, Pick<InputProps,"size"|"prefix"|"suffix"|"variant"|"status"|"hint"|"loadingMode"> {
   options?: TagLabels["options"] | TagOptionsLoader;
   minSearchLength?:number;
   searchDelay?:number;
@@ -56,14 +57,13 @@ export const TagField = forwardRef<HTMLInputElement, TagFieldProps & { canIntera
   uniqueValue,maxTagCount,tagNowrap,renderLabel,options,cachedOptions,fieldNames,fallbackOption,formatLabel,
   minSearchLength = 1,searchDelay = 250,autoCommitSingle,loading,onSearch,onLoadError,onSelect,onResolveOptions,
   onChange,onInputValueChange,onPressEnter,onRemove,onKeyDown,onBlur,onFocus,disabled: disabledProp,readOnly: readOnlyProp,className,style,
-  inlineCandidates,canInteract,localModel=value === undefined,id,size,variant,status,hint,error,prefix,suffix,loadingMode,placeholder,clearable,renderClearIcon,emptyValue,emptyValues,onClear,...attrs}, ref) {
+  inlineCandidates,canInteract,localModel=value === undefined,id,size,variant,status,hint,prefix,suffix,loadingMode,placeholder,clearable,renderClearIcon,emptyValue,emptyValues,onClear,...attrs}, ref) {
   const { settings, controlId } = useFormField(id);
   const { describe } = useFormErrorDescription();
   const { t } = useI18n();
   const group = useInputGroup({size,variant,status,hint,disabled:disabledProp,readOnly:readOnlyProp});
   const merged = {...group, hint: group.hint ?? true};
   const {disabled,readOnly} = merged;
-  const invalid = error ?? settings.invalid;
   const [local,setLocal] = useState<InputTagValue>(defaultValue === undefined ? multiple ? [] : null : defaultValue);
   const [localText,setLocalText] = useState(defaultInputValue);
   const [composition,setComposition] = useState<string>();
@@ -332,13 +332,13 @@ export const TagField = forwardRef<HTMLInputElement, TagFieldProps & { canIntera
     <FieldDecorator {...merged} disabled={fieldDisabled} id={controlId} className={["mp-input-tag",items.length > 0 && "mp-input-tag--has-tag",
       prefix != null && "mp-input-tag--has-prefix",suffix != null && "mp-input-tag--has-suffix",readOnly && "mp-input-tag--readonly"].filter(Boolean).join(" ")}
       filled={!!items.length || !!text} focused={focused} composing={composition !== undefined}
-      error={invalid} prefix={prefix} suffix={clear || suffix != null ? <>{clear}{suffix}</> : undefined}
+      prefix={prefix} suffix={clear || suffix != null || settings.feedbackStatus ? <>{clear}{suffix}<InputFeedback status={settings.feedbackStatus} /></> : undefined}
       placeholder={placeholder} loading={busy} loadingMode={loadingMode}>
     <span ref={mirror} className="mp-input-tag__mirror" aria-hidden="true">{mirrorText}</span>
     <span ref={inner} className="mp-input-tag__inner">
     <SelectedTags tags={tags} blocked={blocked} maxTagCount={maxTagCount} tagNowrap={tagNowrap} renderLabel={renderLabel}
       onRemove={(renderedIndex,event) => remove(currentTags.current.renderedIndices.indexOf(renderedIndex), event)}/>
-    <input {...attrs} {...editorEvents} id={controlId} style={{width: inputWidth}} placeholder={items.length || merged.hint ? undefined : placeholder} aria-invalid={invalid ? true : attrs["aria-invalid"]}
+    <input {...attrs} {...editorEvents} id={controlId} style={{width: inputWidth}} placeholder={items.length || merged.hint ? undefined : placeholder} aria-invalid={merged.status === "danger" ? true : attrs["aria-invalid"]}
       aria-describedby={describe(mergeDescription(attrs["aria-describedby"]))} className="mp-input-tag__input" ref={attachInput} role={options !== undefined ? "combobox" : attrs.role}
       aria-autocomplete={options !== undefined ? "list" : attrs["aria-autocomplete"]} aria-expanded={options !== undefined ? visible : attrs["aria-expanded"]}
       aria-controls={visible ? listId : attrs["aria-controls"]} aria-activedescendant={visible && !busy && active ? listId+"-option-"+active.position : attrs["aria-activedescendant"]}

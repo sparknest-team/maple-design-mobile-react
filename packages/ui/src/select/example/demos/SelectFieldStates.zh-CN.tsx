@@ -39,7 +39,7 @@ export default function SelectFieldStates() {
         clearable
         disabled={disabled}
         readOnly={readOnly}
-        error={error}
+        status={error ? "danger" : undefined}
         aria-label="选择部门"
       />
     </MpSpace>

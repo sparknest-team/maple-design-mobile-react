@@ -72,7 +72,7 @@ it("filters invalid sizes, places the popup in the chosen container and selects 
     fireEvent.keyDown(trigger, { key: "Enter" });
     expect(change.mock.calls).toEqual([[50]]);
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
-    expect(trigger.textContent).toBe("20 条 / 页");
+    expect(trigger.closest(".mp-pagination__options")?.textContent).toBe("20 条 / 页");
   } finally {
     host.remove();
   }

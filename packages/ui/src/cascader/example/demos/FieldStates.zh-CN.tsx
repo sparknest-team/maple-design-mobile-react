@@ -19,7 +19,7 @@ export default function FieldStates() {
         <MpCheckbox checked={error} onValueChange={next => setError(next === true)}>错误</MpCheckbox>
       </MpSpace>
       <MpCascader clearable options={options} value={value} onValueChange={setValue}
-        disabled={disabled} readOnly={readOnly} error={error} />
+        disabled={disabled} readOnly={readOnly} status={error ? "danger" : undefined} />
     </MpSpace>
   );
 }

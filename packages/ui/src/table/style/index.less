@@ -1,4 +1,3 @@
-@import "../../_components/selection-scrollbar/style/index.less";
 @import '../../style/theme/local-scope.less';
 .fixed-width(@width) {
   width: @width;
@@ -652,9 +651,9 @@
         overflow-y: hidden;
       }
     }
-
   }
 
+  &-container,
   &-scroll-frame {
     position: relative;
 
@@ -791,13 +790,15 @@
   &-border {
     .mp-table-container {
       border-top: var(~'--mp-table-border-width') var(~'--mp-table-border-style') var(~'--mp-table-border-color');
-      border-inline-start: var(~'--mp-table-border-width') var(~'--mp-table-border-style') var(~'--mp-table-border-color');
+      border-inline-start: var(~'--mp-table-border-width') var(~'--mp-table-border-style')
+        var(~'--mp-table-border-color');
     }
 
     .mp-table-sticky-split {
       > .mp-table-header-sticky {
         border-top: var(~'--mp-table-border-width') var(~'--mp-table-border-style') var(~'--mp-table-border-color');
-        border-inline-start: var(~'--mp-table-border-width') var(~'--mp-table-border-style') var(~'--mp-table-border-color');
+        border-inline-start: var(~'--mp-table-border-width') var(~'--mp-table-border-style')
+          var(~'--mp-table-border-color');
       }
 
       .mp-table-container {
@@ -876,7 +877,9 @@
 
   // stripe: true
   &-stripe {
-    &:not(.mp-table-dragging) tbody:not([data-virtual-index]) > .mp-table-tr:not(.mp-table-tr-empty):not(.mp-table-tr-summary):nth-child(even),
+    &:not(.mp-table-dragging)
+      tbody:not([data-virtual-index])
+      > .mp-table-tr:not(.mp-table-tr-empty):not(.mp-table-tr-summary):nth-child(even),
     &:not(.mp-table-dragging) tbody[data-virtual-index]:not([data-even-start]) > .mp-table-tr:nth-child(even),
     &:not(.mp-table-dragging) tbody[data-even-start] > .mp-table-tr:nth-child(odd),
     .mp-table-tr-drag {
@@ -1120,6 +1123,8 @@
 @media (prefers-reduced-motion: reduce) {
   .mp-table-col-fixed-left-last::after,
   .mp-table-col-fixed-right-first::after,
+  .mp-table-container::before,
+  .mp-table-container::after,
   .mp-table-scroll-frame::before,
   .mp-table-scroll-frame::after {
     transition: none;

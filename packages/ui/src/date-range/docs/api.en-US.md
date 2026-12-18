@@ -50,7 +50,6 @@ Disabling an ancestor native `fieldset` closes the popup editor and removes both
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Size applied to the field and deferred popup trigger. |
 | `variant` | `"filled" \| "outline" \| "standard"` | `"standard"` | Visual variant of the direct field. |
 | `hint` | `boolean` | `false` | Enables floating hint styling on the direct field. |
-| `error` | `boolean` | - | Displays error styling on the direct field. |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | `loading` | `boolean` | `false` | Displays loading feedback while keeping the editor trigger interactive. |
 | `loadingMode` | `"default" \| "line"` | `"default"` | Loading indicator style. |

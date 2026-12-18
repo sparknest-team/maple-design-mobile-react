@@ -7,6 +7,7 @@ import { popupPresentation } from "../time/presentation-props";
 import { splitDirectPickerAttributes, type InputFormAttributes } from "../_utils/input-form-attributes";
 import { forwardRef, Fragment, useContext, useId, useImperativeHandle, useRef, useState, type HTMLAttributes, type KeyboardEvent } from "react";
 import { InputGroupContext } from "../input/context";
+import { InputFeedback } from "../input/InputFeedback";
 import { InternalTrigger } from "../trigger/Trigger";
 import { FieldDecorator } from "../_components/FieldDecorator";
 import { FieldClearButton } from "../_components/FieldClearButton";
@@ -27,7 +28,7 @@ import { isTimeRangeNextDay } from "./picker-utils";
 
 interface DirectProps extends Pick<TimeRangeProps,"open"|"defaultOpen"|"onOpenChange"|"popupContainer"|"popupProps"|"openTriggerTarget"|
   "renderSelected"|"renderSeparator"|"renderSuffixIcon"|"inputEditable"|"disabled"|"readOnly"|"clearable"|"emptyValue"|"onClear"|"disableConfirm"|"onConfirm"> {
-  decoration: Pick<TimeRangeProps,"size"|"variant"|"status"|"hint"|"loading"|"loadingMode"|"error"|"prefix"|"suffix"|"renderClearIcon">;
+  decoration: Pick<TimeRangeProps,"size"|"variant"|"status"|"hint"|"loading"|"loadingMode"|"prefix"|"suffix"|"renderClearIcon">;
   value: TimeRangeModelValue;
   publish(next: TimeRangeModelValue): void;
   controlId: string;
@@ -46,7 +47,7 @@ export const DirectTimeRange = forwardRef<TimeInstance, DirectProps>(function Di
   const {value,settings,panelProps,decoration}=props;
   const group = useContext(InputGroupContext);
   const { input: native, root: rootAttrs } = splitDirectPickerAttributes({ ...props.formAttributes, ...props.rootAttrs });
-  const error = decoration.error ?? settings.invalid;
+  const resolvedStatus = decoration.status ?? group?.status ?? settings.status;
   const rangeLabel = useRangeFieldLabel(props.controlId);
   const groupLabel = props.renderSelected ? undefined : rangeLabel;
   const labelEndpoints = groupLabel && settings.labelTarget && props.name == null && props.labelId == null;
@@ -141,13 +142,13 @@ export const DirectTimeRange = forwardRef<TimeInstance, DirectProps>(function Di
         rootAttrs.onClick?.(event);
         if (!event.defaultPrevented && !blocked && isFieldBodyClick(event.target, props.openTriggerTarget)) openFromField();
       }}>
-      <FieldDecorator {...decoration} size={decoration.size ?? group?.size ?? settings.size ?? "md"} variant={decoration.variant ?? group?.variant ?? "outline"} status={decoration.status ?? group?.status ?? settings.status} disabled={disabled || disabledByFieldset} readOnly={readOnly} hint={!(settings.hasOuterLabel ?? settings.labelId) && Boolean(decoration.hint ?? group?.hint)}
-        filled={texts.some(Boolean)} focused={focused} composing={composing} error={error} placeholder={props.placeholders[0]}
+      <FieldDecorator {...decoration} size={decoration.size ?? group?.size ?? settings.size ?? "md"} variant={decoration.variant ?? group?.variant ?? "outline"} status={resolvedStatus} disabled={disabled || disabledByFieldset} readOnly={readOnly} hint={!(settings.hasOuterLabel ?? settings.labelId) && Boolean(decoration.hint ?? group?.hint)}
+        filled={texts.some(Boolean)} focused={focused} composing={composing} placeholder={props.placeholders[0]}
         clearButton={props.clearable && !blocked && texts.some(Boolean) && <FieldClearButton renderIcon={decoration.renderClearIcon} label={t("common.clear")}
           onClear={clearDirect}/>}
         suffix={<><TimeOpenTrigger className="mp-picker-field__open-trigger" label={props.labels.join(" / ")}
           panelId={popupId} focus={focused} popupOpen={open} disabled={blocked}
-          onToggle={() => { finishText(false); setOpen(!open); }} renderIcon={props.renderSuffixIcon}/>{decoration.suffix}</>}>
+          onToggle={() => { finishText(false); setOpen(!open); }} renderIcon={props.renderSuffixIcon}/>{decoration.suffix}<InputFeedback status={settings.feedbackStatus} /></>}>
         <span className="mp-picker-field__controls"
           role={groupLabel ? "group" : undefined} aria-labelledby={groupLabel}>
         {props.renderSelected ? props.renderSelected() : [0,1].map(i=>{
@@ -155,7 +156,7 @@ export const DirectTimeRange = forwardRef<TimeInstance, DirectProps>(function Di
             {labelEndpoints && <span hidden id={props.controlId + "-endpoint-" + i}>{t(i ? "fieldPresentation.rangeEnd" : "fieldPresentation.rangeStart")}</span>}
             <input {...native} autoComplete="off" id={i===0 ? props.controlId : props.controlId+"-"+i} ref={el=>{inputs.current[i]=el;}}
               className="mp-picker-field__input" role="combobox" aria-haspopup="dialog"
-              aria-expanded={open} aria-controls={open ? popupId : native["aria-controls"]} aria-invalid={error || native["aria-invalid"]}
+              aria-expanded={open} aria-controls={open ? popupId : native["aria-controls"]} aria-invalid={resolvedStatus === "danger" ? true : native["aria-invalid"]}
               aria-label={props.name ?? props.labels[i]} aria-labelledby={labelEndpoints ? groupLabel + " " + props.controlId + "-endpoint-" + i : props.labelId}
               aria-describedby={mergeDescription(props.description, i === 1 ? endHintId : undefined)}
               placeholder={props.placeholders[i]} disabled={disabled} readOnly={!editable} value={draft?.[i] ?? texts[i]}

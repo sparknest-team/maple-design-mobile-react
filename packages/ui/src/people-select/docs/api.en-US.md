@@ -38,7 +38,6 @@ Consecutive choices accumulate in uncontrolled mode, while the supplied `value` 
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Field size; inherits `InputGroup` or form size when omitted. |
 | `variant` | `'filled' \| 'outline' \| 'standard'` | `'outline'` | Field surface variant; inherits `InputGroup` when omitted and falls back to `'outline'`. |
 | `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
-| `error` | `boolean` | `undefined` | Explicit error state; inherits form validation state when omitted. |
 | `readOnly` | `boolean` | `undefined` | Makes the field read-only. |
 | `readPretty` | `boolean` | `undefined` | Displays the read-pretty presentation. |
 | `emptyText` | `string` | `'-'` | Empty placeholder text in read-pretty mode. |

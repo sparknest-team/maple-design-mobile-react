@@ -145,7 +145,8 @@ const CardControl = forwardRef<CardInstance, CardProps>(function Card({
         {!row && floatingContent != null && <div ref={content} className={name("floating-content")} onFocus={opening.reveal} {...(!requested && inertAttribute)} aria-hidden={!opening.visible || undefined}
           style={{height:opening.visible ? "auto" : 0,opacity:opening.visible ? 1 : 0, transition}}>{floatingContent}</div>}
       </div>
-      {open && <div onFocus={opening.reveal} style={{transition}} className={name("floating-buttons") + " mp--box"}>{typeof closeButton === "function" ? closeButton(close) :
+      {open && <div onFocus={opening.reveal} {...(!requested && inertAttribute)} aria-hidden={!opening.visible || undefined}
+        style={{opacity: opening.visible ? 1 : 0, transition}} className={name("floating-buttons") + " mp--box"}>{typeof closeButton === "function" ? closeButton(close) :
         closeButton ?? <Button data-card-cover="" className={name("close-button") + " mp-elevation--6"}
           aria-label={closeButtonAriaLabel ?? t("common.close","Close")} onClick={event => {event.stopPropagation();close();}}>
           <Icon data-card-cover="" className={name("close-button-icon")}><IconClose aria-hidden="true"/></Icon>

@@ -27,7 +27,6 @@ export const verificationCodeProps = {
   status: fieldStatusProp,
   disabled: { type: Boolean, default: undefined },
   readOnly: { type: Boolean, default: undefined },
-  error: { type: Boolean, default: undefined },
   masked: Boolean,
   maskSymbol: { type: String, default: "•" },
   autoFocus: Boolean,

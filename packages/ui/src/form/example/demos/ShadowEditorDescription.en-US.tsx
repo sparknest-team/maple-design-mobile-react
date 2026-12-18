@@ -34,7 +34,7 @@ export default function ShadowEditorDescription() {
         <MpForm layout="vertical">
           <MpForm.Item
             label="Budget range"
-            validateStatus={error ? "error" : undefined}
+            validateStatus={error ? "danger" : undefined}
             help={error ? "The maximum budget exceeds the approval limit." : "Choose the budget range for this quarter."}
           >
             <MpSlider
@@ -49,23 +49,23 @@ export default function ShadowEditorDescription() {
               popupContainer={shadow.ownerDocument.body}
             />
           </MpForm.Item>
-          <MpForm.Item label="Delivery note" validateStatus="error" help="Add a pickup contact to the delivery note.">
+          <MpForm.Item label="Delivery note" validateStatus="danger" help="Add a pickup contact to the delivery note.">
             <MpInput aria-label="Delivery note" defaultValue="Dock 4, after 10 a.m." editMode="popup"
               open={editor === "note"} onOpenChange={next => changeOpen("note", next)} popupContainer={shadow.ownerDocument.body} />
           </MpForm.Item>
-          <MpForm.Item label="Pickup code" validateStatus="error" help="The code has expired. Request a new code.">
+          <MpForm.Item label="Pickup code" validateStatus="danger" help="The code has expired. Request a new code.">
             <MpVerificationCode aria-label="Pickup code" length={4} editMode="popup"
               open={editor === "code"} onOpenChange={next => changeOpen("code", next)} popupContainer={shadow.ownerDocument.body} />
           </MpForm.Item>
-          <MpForm.Item label="Receipt upload" validateStatus="error" help="Attach the receipt to submit this request.">
+          <MpForm.Item label="Receipt upload" validateStatus="danger" help="Attach the receipt to submit this request.">
             <MpUpload aria-label="Receipt upload" autoUpload={false} editMode="popup"
               open={editor === "upload"} onOpenChange={next => changeOpen("upload", next)} popupContainer={shadow.ownerDocument.body} />
           </MpForm.Item>
-          <MpForm.Item label="Delivery rating" validateStatus="error" help="Review the rating before submitting.">
+          <MpForm.Item label="Delivery rating" validateStatus="danger" help="Review the rating before submitting.">
             <MpRate aria-label="Delivery rating" defaultValue={2} editMode="popup"
               open={editor === "rating"} onOpenChange={next => changeOpen("rating", next)} popupContainer={shadow.ownerDocument.body} />
           </MpForm.Item>
-          <MpForm.Item label="Delivery alerts" validateStatus="error" help="Add a destination before enabling delivery alerts.">
+          <MpForm.Item label="Delivery alerts" validateStatus="danger" help="Add a destination before enabling delivery alerts.">
             <MpSwitch aria-label="Delivery alerts" defaultValue={false} editMode="popup"
               open={editor === "alerts"} onOpenChange={next => changeOpen("alerts", next)} popupContainer={shadow.ownerDocument.body} />
           </MpForm.Item>
