@@ -220,8 +220,9 @@ for (const sheet of [css, splitCss]) {
 
 const alertCss = await readFile(path.join(folder, "es/alert/style.css"), "utf8");
 for (const stylesheet of [css, alertCss]) {
-  if (!stylesheet.includes(".mp-alert--variant-default.mp-alert--info") ||
-      !stylesheet.includes(".mp-alert--standard.mp-alert--info") ||
+  if (!stylesheet.includes(".mp-alert--status-info,") ||
+      !stylesheet.includes(".mp-alert--variant-default {") ||
+      !stylesheet.includes(".mp-alert--variant-standard,") ||
       /\.mp-alert--standard\.mp-alert--\w+--variant-/.test(stylesheet)) {
     throw new Error("Alert variants must compile independently of other variant selectors");
   }

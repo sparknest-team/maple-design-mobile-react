@@ -90,8 +90,9 @@ const TagControl = forwardRef<TagInstance, TagProps>(function Tag({
   if (phase === "closed") return null;
   const checked = !checkable || (value ?? localChecked);
   const custom = !!color && !TAG_COLORS.includes(color as TagColor);
+  const builtInColor = !!color && !custom;
   const palette = color ? custom ? "custom-color" : color : "status-" + status;
-  const rootClass = ["mp-tag", "mp-tag--size-" + size, "mp-tag--variant-" + variant, "mp-tag--" + palette,
+  const rootClass = ["mp-tag", "mp-tag--size-" + size, "mp-tag--variant-" + variant, builtInColor && "mp-tag--color-" + color, "mp-tag--" + palette,
     loading && "mp-tag--loading", checkable && "mp-tag--checkable", checked && "mp-tag--checked",
     nowrap && "mp-tag--nowrap", shape !== "default" && "mp-tag--shape-" + shape, className].filter(Boolean).join(" ");
   const colors = custom

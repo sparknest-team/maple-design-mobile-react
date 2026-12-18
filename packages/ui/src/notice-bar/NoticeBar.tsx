@@ -122,8 +122,9 @@ const NoticeBarControl = forwardRef<NoticeBarInstance, NoticeBarProps>(
         {...attrs}
         className={[
           "mp-notice-bar",
-          "mp-notice-bar--" + status,
+          "mp-notice-bar--status-" + status,
           "mp-notice-bar--variant-" + variant,
+          "mp-notice-bar--" + status,
           "mp--box",
           className,
         ]

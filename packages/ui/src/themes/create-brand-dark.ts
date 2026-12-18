@@ -74,6 +74,10 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
   aliases(['color-border-2', 'sys-color-border-default'], border)
   aliases(['color-border-3', 'color-border-4', 'sys-color-border-strong'], tertiary)
   aliases(['color-primary', 'sys-color-action-primary'], action)
+  set('sys-color-content-on-action', onAction)
+  set('sys-color-accent', accent)
+  set('sys-color-content-accent', accent)
+  set('sys-color-content-on-accent', onAction)
   set('sys-color-content-brand', 'var(--mp-sys-color-action-primary)')
   set('button-primary-foreground-color', 'var(--mp-sys-color-action-primary)')
   set('button-primary-standard-text-color', 'var(--mp-button-primary-foreground-color)')
@@ -147,12 +151,24 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
   )
   aliases(['badge-status-secondary-bg-color', 'tag-status-secondary-bg-color'], secondary)
   aliases(['badge-status-tertiary-bg-color', 'tag-status-tertiary-bg-color'], '#4D437A')
-  set('badge-variant-tonal-status-primary-bg-color', 'color-mix(in srgb, var(--mp-sys-color-action-primary) 18%, transparent)')
+  set(
+    'badge-variant-tonal-status-primary-bg-color',
+    'color-mix(in srgb, var(--mp-sys-color-action-primary) 18%, transparent)',
+  )
   set('badge-variant-tonal-status-primary-text-color', 'var(--mp-sys-color-action-primary)')
-  set('badge-variant-tonal-status-tertiary-bg-color', 'color-mix(in srgb, var(--mp-button-tertiary-foreground-color) 18%, transparent)')
-  aliases(['badge-variant-tonal-status-tertiary-text-color', 'badge-variant-outline-status-tertiary-text-color'], accent)
+  set(
+    'badge-variant-tonal-status-tertiary-bg-color',
+    'color-mix(in srgb, var(--mp-button-tertiary-foreground-color) 18%, transparent)',
+  )
+  aliases(
+    ['badge-variant-tonal-status-tertiary-text-color', 'badge-variant-outline-status-tertiary-text-color'],
+    accent,
+  )
   set('tag-default-bg-hover', 'var(--mp-sys-color-state-selected)')
-  set('tag-variant-tonal-status-primary-bg-color', 'color-mix(in srgb, var(--mp-sys-color-action-primary) 18%, transparent)')
+  set(
+    'tag-variant-tonal-status-primary-bg-color',
+    'color-mix(in srgb, var(--mp-sys-color-action-primary) 18%, transparent)',
+  )
   set('tag-variant-tonal-status-primary-text-color', 'var(--mp-sys-color-action-primary)')
   set('tag-variant-tonal-status-tertiary-bg-color', 'color-mix(in srgb, #C5B8FF 18%, transparent)')
   aliases(['tag-variant-tonal-status-tertiary-text-color', 'tag-variant-outline-status-tertiary-color'], accent)
@@ -225,7 +241,10 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
     secondary,
   )
   set('radio-status-tertiary-color', accent)
-  aliases(['checkbox-status-tertiary-color', 'radio-status-tertiary-bg-color', 'switch-status-tertiary-color'], '#4D437A')
+  aliases(
+    ['checkbox-status-tertiary-color', 'radio-status-tertiary-bg-color', 'switch-status-tertiary-color'],
+    '#4D437A',
+  )
   aliases(
     ['checkbox-status-tertiary-text-color', 'radio-status-tertiary-text-color', 'switch-status-tertiary-text-color'],
     text,
@@ -331,9 +350,28 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
   set('upload-background', muted)
   set('upload-active-color', accent)
   set('upload-error-color', danger)
-  aliases(['rate-status-primary-color', 'slider-status-primary-color', 'upload-status-primary-color', 'signature-status-primary-color'], action)
-  aliases(['rate-status-tertiary-color', 'slider-status-tertiary-color', 'upload-status-tertiary-color', 'signature-status-tertiary-color'], accent)
-  aliases(['rate-status-info-color', 'slider-status-info-color', 'upload-status-info-color', 'signature-status-info-color'], info)
+  aliases(
+    [
+      'rate-status-primary-color',
+      'slider-status-primary-color',
+      'upload-status-primary-color',
+      'signature-status-primary-color',
+    ],
+    action,
+  )
+  aliases(
+    [
+      'rate-status-tertiary-color',
+      'slider-status-tertiary-color',
+      'upload-status-tertiary-color',
+      'signature-status-tertiary-color',
+    ],
+    accent,
+  )
+  aliases(
+    ['rate-status-info-color', 'slider-status-info-color', 'upload-status-info-color', 'signature-status-info-color'],
+    info,
+  )
 
   const statusContent: Record<string, string> = {
     info: 'var(--mp-sys-color-status-info)',
@@ -352,10 +390,12 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
     set(`button-${status}-foreground-color`, statusContent[status])
     aliases([`color-${status}-light-1`, `button-${status}-disabled-color`], weak)
   }
-  // RGB channels remain compatible with rgb()/rgba() consumers throughout Maple.
+  // Standard CSS #rrggbb hex palette steps (bare RGB channel tuples are retired).
   const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+  const toHex = (arr: number[]) =>
+    '#' + arr.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('')
   const mix = (a: number[], b: number[], amount: number) =>
-    a.map((v, i) => Math.round(v + (b[i] - v) * amount)).join(', ')
+    toHex(a.map((v, i) => v + (b[i] - v) * amount))
   for (const [palette, color] of [
     ['brand', action],
     ['primary', action],
@@ -373,6 +413,6 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
       set(`${palette}-${i + 7}`, mix(channels, [255, 255, 255], amount))
     }
   }
-  set('primary-7', rgb(pressed).join(', '))
+  set('primary-7', pressed.toLowerCase())
   return dark
 }

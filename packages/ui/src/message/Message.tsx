@@ -112,7 +112,7 @@ export const MessageComponent = forwardRef<MessageInstance, MessageProps>(functi
       className={['mp-message', popupContainer !== false && 'mp-message__standalone', 'mp-message__standalone-'+position].filter(Boolean).join(' ')}>
       <div {...attrs} {...(!open ? inertAttribute : {})} role="alert"
         aria-hidden={open ? attrs["aria-hidden"] : true} onClickCapture={captureClick} className={['mp-message__wrapper', 'mp-message--variant-'+variant,
-        'mp-message__wrapper-'+status, closable && 'mp-message__wrapper--closable', className].filter(Boolean).join(' ')}>
+        'mp-message--status-'+status, 'mp-message__wrapper-'+status, closable && 'mp-message__wrapper--closable', className].filter(Boolean).join(' ')}>
         {showIcon && <span className="mp-message__icon">
           {icon || icon === 0 ? renderFeedbackContent(icon) : <MessageIcon name={loading ? 'loading' : status === 'default' || status === 'primary' ? 'info' : status}/>}
         </span>}
