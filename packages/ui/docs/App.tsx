@@ -5,7 +5,7 @@ import "@sparknest/ui-doc-preview-react/style.css";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { useDocsLocale } from "./i18n/use-docs-locale";
 import navigation from "./component-navigation.json";
-import { dedicatedComponentPages, docsHref, i18nGuideRoute, isPracticeRoute, localizeDocsPath, mcpGuideRoute, quickstartRoute, readDocsLocation, referenceGuideRoute, styleGuideRoute, styleGuideSection, toolsRoute } from "./doc-routes";
+import { dedicatedComponentPages, docsHref, i18nGuideRoute, isPracticeRoute, localizeDocsPath, mcpGuideRoute, practicePages, practicesRoute, quickstartRoute, readDocsLocation, referenceGuideRoute, styleGuideRoute, styleGuideSection, styleTopics, toolsRoute } from "./doc-routes";
 import brandLogo from "./brand-logo.png";
 import { Themes } from "../src/themes";
 import LayoutPage from "./LayoutPage";
@@ -57,7 +57,7 @@ function repeatOutlineJump(event: MouseEvent<HTMLElement>) {
 
 const demoLinks = componentLinks.filter(({route}) => {
   const id = route.split("/")[1];
-  return id !== "input" && id !== "button" && !styleGuideSection(route) && !temporalPageFor(id);
+  return id !== "input" && id !== "button" && !styleGuideSection(route) && !temporalPageFor(id) && !(styleTopics as readonly string[]).includes(id);
 });
 
 
@@ -262,22 +262,58 @@ export default function Docs() {
       for (const [name] of tokens) root.style.removeProperty(name);
     };
   }, [theme]);
-  const searchItems = useMemo<DocsSearchItem[]>(() => [
-    { path: quickstartRoute, title: temporalEnglish ? "Getting started" : "快速上手", category: temporalEnglish ? "Guide" : "指南", lang: language },
-    { path: styleGuideRoute, title: temporalEnglish ? "Style & Tokens" : "样式与令牌", category: temporalEnglish ? "Guide" : "指南", lang: language },
-    { path: i18nGuideRoute, title: temporalEnglish ? "Internationalization" : "国际化", category: temporalEnglish ? "Guide" : "指南", lang: language },
-    { path: toolsRoute, title: temporalEnglish ? "AI and tools" : "AI 与工具", category: temporalEnglish ? "Tools" : "工具", lang: language },
-    { path: referenceGuideRoute, title: temporalEnglish ? "Reference" : "参考手册", category: temporalEnglish ? "Tools" : "工具", lang: language },
-    { path: mcpGuideRoute, title: "MCP", category: temporalEnglish ? "Tools" : "工具", lang: language },
-    ...groupedNavigation.flatMap((group) =>
-      group.links.map((link) => ({
-        path: componentRoute(link.route),
-        title: temporalEnglish ? link.name : link.label,
-        category: temporalEnglish ? group.en : group.label,
+  const searchItems = useMemo<DocsSearchItem[]>(() => {
+    const guideCategory = temporalEnglish ? "Guide" : "指南";
+    const practiceTitles = {
+      dashboard: temporalEnglish ? "Team dashboard" : "团队工作台",
+      form: temporalEnglish ? "Multi-step form" : "分步表单页",
+      list: temporalEnglish ? "Project search list" : "查询列表页",
+      detail: temporalEnglish ? "Project details" : "项目详情页",
+      card: temporalEnglish ? "Project cards" : "项目卡片页",
+      result: temporalEnglish ? "Results and recovery" : "结果与恢复",
+    } as const;
+    const styleTopicTitles = {
+      color: temporalEnglish ? "Color utilities" : "颜色工具类",
+      palette: temporalEnglish ? "Color palette" : "色板",
+      typography: temporalEnglish ? "Typography styles" : "排版样式",
+      elevation: temporalEnglish ? "Elevation" : "阴影层级",
+      "atomic-css": temporalEnglish ? "Atomic CSS" : "原子样式",
+      "atomic-usage": temporalEnglish ? "Common utility recipes" : "常用原子样式",
+    } as const;
+    const hasThemesInNav = groupedNavigation.some((group) => group.links.some((link) => link.route === "components/themes"));
+    return [
+      { path: quickstartRoute, title: temporalEnglish ? "Getting started" : "快速上手", category: guideCategory, lang: language },
+      { path: styleGuideRoute, title: temporalEnglish ? "Style & Tokens" : "样式与令牌", category: guideCategory, lang: language },
+      ...styleTopics.map((topic) => ({
+        path: `${styleGuideRoute}/${topic}`,
+        title: styleTopicTitles[topic],
+        category: guideCategory,
         lang: language,
       })),
-    ),
-  ], [language, temporalEnglish]);
+      { path: practicesRoute, title: temporalEnglish ? "Business scenarios" : "业务场景", category: guideCategory, lang: language },
+      ...practicePages.map((item) => ({
+        path: item.route,
+        title: practiceTitles[item.id],
+        category: guideCategory,
+        lang: language,
+      })),
+      ...(!hasThemesInNav
+        ? [{ path: "components/themes", title: temporalEnglish ? "Themes" : "内置主题", category: guideCategory, lang: language }]
+        : []),
+      { path: i18nGuideRoute, title: temporalEnglish ? "Internationalization" : "国际化", category: guideCategory, lang: language },
+      { path: toolsRoute, title: temporalEnglish ? "AI and tools" : "AI 与工具", category: temporalEnglish ? "Tools" : "工具", lang: language },
+      { path: referenceGuideRoute, title: temporalEnglish ? "Reference" : "参考手册", category: temporalEnglish ? "Tools" : "工具", lang: language },
+      { path: mcpGuideRoute, title: "MCP", category: temporalEnglish ? "Tools" : "工具", lang: language },
+      ...groupedNavigation.flatMap((group) =>
+        group.links.map((link) => ({
+          path: componentRoute(link.route),
+          title: temporalEnglish ? link.name : link.label,
+          category: temporalEnglish ? group.en : group.label,
+          lang: language,
+        })),
+      ),
+    ];
+  }, [language, temporalEnglish]);
 
   return (
     <>
@@ -325,6 +361,12 @@ export default function Docs() {
                 </a>
                 <a data-docs-link href={href(i18nGuideRoute)} className={page === i18nGuideRoute ? "active" : undefined}>
                   {temporalEnglish ? "Internationalization" : "国际化"}
+                </a>
+                <a data-docs-link href={href(practicesRoute)} className={practice ? "active" : undefined}>
+                  {temporalEnglish ? "Business scenarios" : "业务场景"}
+                </a>
+                <a data-docs-link href={href("components/themes")} className={page === "components/themes" ? "active" : undefined}>
+                  {temporalEnglish ? "Themes" : "内置主题"}
                 </a>
               </div>
             ) : (
