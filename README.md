@@ -6,6 +6,12 @@ Maple Design Mobile 的独立 React 实现。组件公开入口与验收记录�
 
 业务页面可直接写 `<MpSelect />`，由构建工具按需引入组件和样式。见 [Vite、Webpack 和 Rsbuild 自动导入配置](packages/resolver/README.md)。
 
+## 安装
+
+```sh
+pnpm add @maple-design/ui-react
+```
+
 ## 开发
 
 ```sh
