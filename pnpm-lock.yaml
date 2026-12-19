@@ -14,6 +14,9 @@ importers:
       '@changesets/cli':
         specifier: ^3.0.3
         version: 3.1.0
+      '@sparknest/design-tokens-react':
+        specifier: ^1.1.0
+        version: 1.1.0
       '@testing-library/dom':
         specifier: 10.4.0
         version: 10.4.0
@@ -788,6 +791,11 @@ packages:
 
   '@shikijs/vscode-textmate@10.1.0':
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
+
+  '@sparknest/design-tokens-react@1.1.0':
+    resolution: {integrity: sha512-DcPitylnnphaR5wpa7VQUhDKK43eRlbS8qiWZMak1Zn/MI1MyhIS5S5l/orRJL7uqGEV7JVxuioyVpycseKlDg==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   '@sparknest/ui-build-react@1.1.0':
     resolution: {integrity: sha512-m6pbkUgpCfPMgEh6kKDJmxJEkDC/l0KlmX2bwvIqoeZHyYo8s8Fxbm/t1wgNZgKQaQD4ECAsWT4Zcgs/4/i2UQ==}
@@ -2940,6 +2948,8 @@ snapshots:
       '@types/hast': 3.0.5
 
   '@shikijs/vscode-textmate@10.1.0': {}
+
+  '@sparknest/design-tokens-react@1.1.0': {}
 
   '@sparknest/ui-build-react@1.1.0(typescript@7.1.0-beta)':
     dependencies:
