@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { Cascader, type CascaderReadScope } from "../index";
+import { Cascader, type CascaderReadSlotProps } from "../index";
 import { FormFieldContext } from "../../form/context";
 
 afterEach(cleanup);
@@ -9,7 +9,7 @@ it("inherits empty sentinels, lets the field override them, and preserves raw re
   function field(value: number | number[], emptyValues?: unknown[]) {
     return <FormFieldContext.Provider value={{readPretty:true,emptyValues:[0],emptyText:"No site"}}>
       <Cascader value={value} options={options} emptyValues={emptyValues}
-        renderRead={({value:raw,text}:CascaderReadScope) => <output>{JSON.stringify(raw)} — {text}</output>} />
+        renderRead={({value:raw,text}:CascaderReadSlotProps) => <output>{JSON.stringify(raw)} — {text}</output>} />
     </FormFieldContext.Provider>;
   }
   const view = render(field(0));

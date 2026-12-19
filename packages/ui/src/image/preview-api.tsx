@@ -24,14 +24,14 @@ export interface ImagePreviewOptions extends Omit<
   onChange?: (number: number, previous: number) => void;
   onLongPress?: (number?: number) => void;
 }
-export type UserImagePreviewOptions =
+export type ImagePreviewUserOptions =
   ImagePreviewOptions | string | readonly string[];
-export interface ImagePreviewHandle extends ImagePreviewGroupInstance {}
+export interface ImagePreviewExpose extends ImagePreviewGroupInstance {}
 let defaults: ImagePreviewOptions = {};
 let generation = 0;
-let current: { dispose(): void; handle: ImagePreviewHandle } | undefined;
+let current: { dispose(): void; handle: ImagePreviewExpose } | undefined;
 
-function normalize(input: UserImagePreviewOptions) {
+function normalize(input: ImagePreviewUserOptions) {
   const options: ImagePreviewOptions =
     typeof input === "string"
       ? { images: [input] }
@@ -51,8 +51,8 @@ function normalize(input: UserImagePreviewOptions) {
   };
 }
 export function previewImage(
-  input: UserImagePreviewOptions = {},
-): ImagePreviewHandle | undefined {
+  input: ImagePreviewUserOptions = {},
+): ImagePreviewExpose | undefined {
   if (typeof document === "undefined" || !document.body) return;
   const revision = ++generation;
   current?.dispose();
@@ -105,7 +105,7 @@ export function previewImage(
     if (binding) action(binding);
     else pending.push(action);
   }
-  const handle: ImagePreviewHandle = {
+  const handle: ImagePreviewExpose = {
     open: (n) =>
       run((i) => {
         if ("to" in i) i.open(n);

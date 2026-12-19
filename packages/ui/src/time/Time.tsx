@@ -22,7 +22,7 @@ import type { InputProps } from "../input/props";
 import { useI18n } from "../locale-provider/LocaleProvider";
 import type { TriggerProps } from "../trigger";
 import { InternalTrigger } from "../trigger/Trigger";
-import { TimeOpenTrigger, type TimeSuffixIconScope } from "./TimeOpenTrigger";
+import { TimeOpenTrigger, type TimeSuffixIconSlotProps } from "./TimeOpenTrigger";
 import { HostedTimePanel, TimePicker, type TimePickerProps } from "./TimePicker";
 import { TimePopupActionsContext } from "./popup-actions";
 import { formatTimeValue, getFormattedTimeChoices, isFormattedTimeAllowed, parseTimeValue, type TimeValue } from "./time-value";
@@ -47,7 +47,7 @@ export interface TimeProps extends Omit<TimePickerProps, "onValueChange"|"onChan
   emptyText?: string;
   readPretty?: boolean;
   renderSelected?: () => ReactNode;
-  renderSuffixIcon?: (scope: TimeSuffixIconScope) => ReactNode;
+  renderSuffixIcon?: (scope: TimeSuffixIconSlotProps) => ReactNode;
   renderRead?: (scope: {value: TimeModelValue; text: string}) => ReactNode;
   inputEditable?: boolean;
   openTriggerTarget?: "field" | "icon";

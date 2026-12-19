@@ -28,7 +28,7 @@
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | 作为触发锚点的单个子元素。 |
-| `renderReference` | `(scope: TriggerReferenceScope) => ReactNode` | 自定义触发元素渲染函数，需将 `scope.bindReference()` 返回的属性绑定到触发节点。 |
+| `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | 自定义触发元素渲染函数，需将 `scope.bindReference()` 返回的属性绑定到触发节点。 |
 | `title` | `ReactNode` | 气泡卡片标题；提供标题时会同时用于命名气泡弹层。 |
 | `content` | `ReactNode` | 气泡卡片主体内容。 |
 
@@ -54,7 +54,7 @@
 | `close` | `() => void` | 关闭气泡弹层。 |
 | `resize` | `() => void` | 重新测量并定位已打开的气泡弹层。 |
 | `focusReference` | `() => void` | 将焦点移回当前触发锚点元素。 |
-| `setReference` | `(target?: Reference) => void` | 动态替换外部触发锚点元素。 |
+| `setReference` | `(target?: TriggerReference) => void` | 动态替换外部触发锚点元素。 |
 | `getReference` | `() => HTMLElement \| SVGElement \| undefined` | 读取当前解析生效的触发锚点元素。 |
 | `isTopLayer` | `(event?: Event) => boolean` | 判断当前气泡是否处于顶层浮层或拥有指定事件。 |
 | `allowClose` | `() => void` | 解除聚焦锁定以允许后续失焦收起。 |

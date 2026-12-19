@@ -1,6 +1,6 @@
 ## Countdown API
 
-Import `Countdown`, `CountdownProps`, `CountdownInstance`, and `TimeData` from `@maple-design/ui-react/countdown`. The stylesheet is `@maple-design/ui-react/countdown/style`.
+Import `Countdown`, `CountdownProps`, `CountdownInstance`, and `CountdownTimeData` from `@maple-design/ui-react/countdown`. The stylesheet is `@maple-design/ui-react/countdown/style`.
 
 ### Props
 
@@ -14,13 +14,13 @@ Import `Countdown`, `CountdownProps`, `CountdownInstance`, and `TimeData` from `
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
-| `children` | `(time: TimeData) => ReactNode` | Custom render function receiving `TimeData` (`{ days, hours, minutes, seconds, milliseconds }`). |
+| `children` | `(time: CountdownTimeData) => ReactNode` | Custom render function receiving `CountdownTimeData` (`{ days, hours, minutes, seconds, milliseconds }`). |
 
 ### Event Callbacks
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onChange` | `(time: TimeData) => void` | Fired as remaining time updates with the current `TimeData`. |
+| `onChange` | `(time: CountdownTimeData) => void` | Fired as remaining time updates with the current `CountdownTimeData`. |
 | `onEnd` | `() => void` | Fired when the countdown reaches zero. |
 
 ### Instance Methods

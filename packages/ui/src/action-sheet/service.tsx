@@ -5,9 +5,9 @@ import { createRoot } from "react-dom/client";
 import {
   ActionSheetComponent,
   type ActionSheetProps,
-  type ActionItem,
+  type ActionSheetItem,
 } from "./ActionSheet";
-export type ActionSheetActions = ActionItem | "close";
+export type ActionSheetActions = ActionSheetItem | "close";
 export type ActionSheetOptions = Pick<
   ActionSheetProps,
   | "actions"

@@ -57,7 +57,7 @@ Each `UploadFileItem` carries a stable `uid`, `status` and `percent`, along with
 | `defaultOpen` | `boolean` | `false` | Initial visibility of the deferred popup editor. |
 | `openTriggerTarget` | `'field' \| 'icon'` | `'field'` | Pointer target for opening the deferred popup editor. |
 | `popupContainer` | `string \| HTMLElement \| false` | - | Mount container for preview and deferred editor popups. |
-| `beforeCommit` | `BeforeFieldCommit<UploadFileItem[] \| null>` | - | Guard run before committing a deferred popup draft. |
+| `beforeCommit` | `FormBeforeFieldCommit<UploadFileItem[] \| null>` | - | Guard run before committing a deferred popup draft. |
 | `clearable` | `boolean` | `false` | Enables clearing the draft inside the popup editor. |
 | `emptyValue` | `UploadFileItem[] \| null \| (() => UploadFileItem[] \| null)` | `undefined` | Value or factory written when cleared. |
 | `emptyValues` | `readonly unknown[]` | - | Custom values treated as empty. |

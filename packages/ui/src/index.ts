@@ -10,7 +10,6 @@ export type {
   ButtonShape,
   ButtonLoadingMode,
   ButtonGroupProps,
-  ButtonGroupShape,
   ButtonGroupInstance,
   LoadingType,
 } from "./button";

@@ -18,9 +18,9 @@ export type PeopleSelectOptionsLoader = OptionsLoader<PeopleSelectOption>;
 export type PeopleSelectInstance = SelectInstance;
 export type PeopleSelectAction = (person: PeopleSelectOption) => void | Promise<unknown>;
 export type PeopleSelectFallbackOption = boolean | ((value: string) => PeopleSelectOption);
-export interface PeopleSelectActionScope { person: PeopleSelectOption; disabled: boolean }
-export type PeopleSelectRenderActions = (scope: PeopleSelectActionScope) => ReactNode;
-export interface PeopleSelectReadScope {
+export interface PeopleSelectActionSlotProps { person: PeopleSelectOption; disabled: boolean }
+export type PeopleSelectRenderActions = (scope: PeopleSelectActionSlotProps) => ReactNode;
+export interface PeopleSelectReadSlotProps {
   value: PeopleSelectValue;
   person: PeopleSelectOption;
   people?: readonly PeopleSelectOption[];
@@ -46,7 +46,7 @@ export interface PeopleSelectProps extends Omit<SelectProps, "options" | "value"
   chat?: PeopleSelectAction;
   onActionError?: (error: unknown, action: "call" | "chat") => void;
   renderActions?: PeopleSelectRenderActions;
-  renderRead?: (scope: PeopleSelectReadScope) => ReactNode;
+  renderRead?: (scope: PeopleSelectReadSlotProps) => ReactNode;
   renderLabel?: (person: PeopleSelectOption) => ReactNode;
   renderOption?: (person: PeopleSelectOption) => ReactNode;
 }

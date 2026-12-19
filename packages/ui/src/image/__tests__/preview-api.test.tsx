@@ -5,7 +5,7 @@ import {
   ImagePreviewFn,
   imagePreview,
   previewImage,
-  type ImagePreviewHandle,
+  type ImagePreviewExpose,
 } from "../index";
 afterEach(async () => {
   previewImage.resetDefaultOptions();
@@ -20,7 +20,7 @@ it("accepts immediate commands, applies defaults, honors per-call sources and ig
     defaultValue: 2,
     onClosed: closed,
   });
-  let first: ImagePreviewHandle | undefined;
+  let first: ImagePreviewExpose | undefined;
   await act(async () => {
     first = Image.preview({
       src: "single",
@@ -29,7 +29,7 @@ it("accepts immediate commands, applies defaults, honors per-call sources and ig
     first?.zoomIn();
   });
   expect(screen.getByAltText("Single").style.transform).toContain("scale(1.5)");
-  let group: ImagePreviewHandle | undefined;
+  let group: ImagePreviewExpose | undefined;
   await act(async () => {
     group = previewImage({});
   });
@@ -64,7 +64,7 @@ it("preserves the replacement opened by the old preview's onClosed callback", as
 
 it("forwards the model callback before change through the preview service", async () => {
   const report = vi.fn();
-  let handle: ImagePreviewHandle | undefined;
+  let handle: ImagePreviewExpose | undefined;
   await act(async () => {
     handle = previewImage({
       images: ["a", "b", "c"],

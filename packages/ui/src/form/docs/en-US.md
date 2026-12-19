@@ -145,4 +145,4 @@ Import form types from the package root or the `/form` entry. Use `FormColProps`
 
 `FormValidateErrors` is the result of `await form.validate()`. A successful validation returns `undefined`. On failure, the result maps field names to validation errors. The `onSubmitFailed` callback uses `FormSubmitError` for each error and also covers an editor that is still open.
 
-Use `FieldEditMode` for the form’s editing mode and `BeforeFieldCommit` for a reusable draft guard. The guard receives the proposed and previous values and an abort signal. The triggering event is optional. `FormEmits` describes submit and reset callbacks. `FormSlots` and `FormItemSlots` describe React content props, including `children` and the item’s `label`, `help`, and `extra`.
+Use `FormFieldEditMode` for the form’s editing mode and `FormBeforeFieldCommit` for a reusable draft guard. The guard receives the proposed and previous values and an abort signal. The triggering event is optional. `FormEmits` describes submit and reset callbacks. `FormSlots` and `FormItemSlots` describe React content props, including `children` and the item’s `label`, `help`, and `extra`.

@@ -39,7 +39,7 @@
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | 作为菜单触发点的单个子元素。 |
-| `renderReference` | `(scope: TriggerReferenceScope) => ReactNode` | 自定义触发元素渲染函数；自定义触发点应保留 `scope.bindReference()` 提供的属性绑定。 |
+| `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | 自定义触发元素渲染函数；自定义触发点应保留 `scope.bindReference()` 提供的属性绑定。 |
 | `optionLabel` | `(context: MenuRenderContext) => ReactNode` | 根据 `{ option, active, level }` 自定义菜单项标签内容。 |
 | `optionIcon` | `(context: MenuRenderContext) => ReactNode` | 根据 `{ option, active, level }` 自定义菜单项前置图标。 |
 | `optionExtra` | `(context: MenuRenderContext) => ReactNode` | 根据 `{ option, active, level }` 自定义菜单项尾部附加内容。 |
@@ -70,7 +70,7 @@
 | `close` | `() => void` | 关闭菜单。 |
 | `resize` | `() => void` | 重新测量并更新菜单弹层定位。 |
 | `focusReference` | `() => void` | 将焦点移回触发元素。 |
-| `setReference` | `(reference?: Reference) => void` | 动态替换外部触发锚点元素。 |
+| `setReference` | `(reference?: TriggerReference) => void` | 动态替换外部触发锚点元素。 |
 
 ### MenuOption 属性
 

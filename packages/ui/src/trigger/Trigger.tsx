@@ -6,7 +6,7 @@ import { forwardRef, type ReactNode, type HTMLAttributes } from "react";
 import { AnchoredPopup, type AnchoredPopupProps, type PopupInstance } from "./AnchoredPopup";
 import { hasContent } from "./has-content";
 
-export type { TriggerReferenceScope } from "./AnchoredPopup";
+export type { TriggerReferenceSlotProps } from "./AnchoredPopup";
 export type TriggerReferenceAttrs = HTMLAttributes<HTMLElement>;
 export type TriggerInstance = PopupInstance;
 export interface TriggerProps extends AnchoredPopupProps {

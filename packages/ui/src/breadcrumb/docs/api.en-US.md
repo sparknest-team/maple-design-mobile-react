@@ -17,7 +17,7 @@ Render trails either declaratively with `Breadcrumb.Item` children or from a `ro
 | --- | --- | --- |
 | `separator` | `ReactNode` | Custom separator rendered between items; defaults to `"/"`. |
 | `itemRender` | `(scope: { route: BreadcrumbRoute; routes: BreadcrumbRoute[]; paths: string[] }) => ReactNode` | Custom renderer for each item or router link when using `routes`. |
-| `moreIcon` | `(scope: BreadcrumbMoreIconSlotData) => ReactNode` | Custom icon renderer for the collapsed middle-items indicator, receiving `{ omittedItems, count, start, end }`. |
+| `moreIcon` | `(scope: BreadcrumbMoreIconSlotProps) => ReactNode` | Custom icon renderer for the collapsed middle-items indicator, receiving `{ omittedItems, count, start, end }`. |
 | `children` | `ReactNode` | Declarative `Breadcrumb.Item` elements used when `routes` is omitted. |
 
 ### Breadcrumb Event Callbacks

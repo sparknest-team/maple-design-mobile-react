@@ -22,9 +22,9 @@
 | `searchDelay` | `number` | `250` | 触发候选搜索的防抖延迟（毫秒）。 |
 | `autoCommitSingle` | `boolean` | `false` | 搜索结果仅剩唯一可用候选项时是否自动选中提交。 |
 | `fieldNames` | `InputTagFieldNames` | - | 映射候选对象中的自定义字段键名。 |
-| `cachedOptions` | `ReadonlyMap<TagValue, TagData> \| readonly [TagValue, TagData][]` | - | 外部提供的已选标签元数据缓存，用于回显不在当前 `options` 中的标签。 |
-| `fallbackOption` | `(value: TagValue) => TagData` | - | 未命中 `options` 与缓存时的回退标签构造器。 |
-| `formatLabel` | `(data: TagData) => string` | - | 格式化已选标签纯文本的回调函数。 |
+| `cachedOptions` | `ReadonlyMap<TagValue, InputTagData> \| readonly [TagValue, InputTagData][]` | - | 外部提供的已选标签元数据缓存，用于回显不在当前 `options` 中的标签。 |
+| `fallbackOption` | `(value: TagValue) => InputTagData` | - | 未命中 `options` 与缓存时的回退标签构造器。 |
+| `formatLabel` | `(data: InputTagData) => string` | - | 格式化已选标签纯文本的回调函数。 |
 | `clearable` | `boolean` | `false` | 是否显示清空按钮。 |
 | `emptyValue` | `InputTagValue \| (() => InputTagValue)` | - | 清空操作写入的值（支持函数计算）。 |
 | `emptyValues` | `readonly unknown[]` | `[null, undefined, ""]` | 判定为空值的集合。 |
@@ -47,7 +47,7 @@
 
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
-| `renderLabel` | `(data: TagData) => ReactNode` | 自定义已选标签项内部渲染内容。 |
+| `renderLabel` | `(data: InputTagData) => ReactNode` | 自定义已选标签项内部渲染内容。 |
 | `renderRead` | `(scope: { value: InputTagValue; text: string }) => ReactNode` | 自定义 `readPretty` 阅读态展示内容。 |
 | `prefix` | `ReactNode` | 字段前置装饰内容。 |
 | `suffix` | `ReactNode` | 字段后置装饰内容。 |

@@ -22,7 +22,7 @@ export interface CarouselInstance {
   to(slideNumber: number, options?: CarouselToOptions): void
   resize(): void
 }
-export interface CarouselSlotScope extends CarouselInstance {
+export interface CarouselSlotProps extends CarouselInstance {
   slideNumber: number
   length: number
   hovering: boolean
@@ -64,8 +64,8 @@ function slides(children: ReactNode): ReactElement[] {
 }
 
 function NavigationSlot({ render, scope, children }: {
-  render?: (scope: CarouselSlotScope) => ReactNode
-  scope: CarouselSlotScope
+  render?: (scope: CarouselSlotProps) => ReactNode
+  scope: CarouselSlotProps
   children: ReactNode
 }) {
   return render?.(scope) ?? children
@@ -97,9 +97,9 @@ export interface CarouselProps extends Omit<ComponentPropsWithRef<'div'>, 'onCha
   indicatorColor?: string
   moveSpeed?: number
   transitionTimingFunction?: string
-  renderPrev?: (scope: CarouselSlotScope) => ReactNode
-  renderNext?: (scope: CarouselSlotScope) => ReactNode
-  renderIndicator?: (scope: CarouselSlotScope) => ReactNode
+  renderPrev?: (scope: CarouselSlotProps) => ReactNode
+  renderNext?: (scope: CarouselSlotProps) => ReactNode
+  renderIndicator?: (scope: CarouselSlotProps) => ReactNode
   indicator?: boolean
   indicatorType?: 'dot' | 'line' | 'slider'
   indicatorPosition?: 'bottom' | 'top' | 'left' | 'right' | 'outer'
@@ -227,7 +227,7 @@ const CarouselRoot = forwardRef<CarouselInstance, CarouselProps>(function Carous
     ? Math.ceil((windowStart - start - layout.sizes[i]! + 0.5) / cycle) * cycle : 0)
   const visible = effect === 'fade' ? [current] : visibleSlides({ ...layout, offsets: layout.offsets.map((n,i) => n + shifts[i]!) }, renderedOffset, geometry.viewport, current)
   const { t } = useI18n()
-  const scope: CarouselSlotScope = { next, prev, to, resize, slideNumber: current + 1, length: count, hovering: hover }
+  const scope: CarouselSlotProps = { next, prev, to, resize, slideNumber: current + 1, length: count, hovering: hover }
   const rootStyle = {
     '--mp-internal-carousel-duration': moveSpeed !== undefined && Number.isFinite(moveSpeed) ? Math.max(0, moveSpeed) + 'ms' : undefined,
     '--mp-internal-carousel-easing': transitionTimingFunction,

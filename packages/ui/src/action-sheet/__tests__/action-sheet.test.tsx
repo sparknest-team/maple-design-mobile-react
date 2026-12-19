@@ -9,7 +9,7 @@ import {
 import { useState } from "react";
 import { flushSync } from "react-dom";
 import { afterEach, expect, it, vi } from "vitest";
-import service, { ActionSheet, _ActionSheetComponent, type ActionItem } from "../index";
+import service, { ActionSheet, _ActionSheetComponent, type ActionSheetItem } from "../index";
 afterEach(async () => {
   cleanup();
   await act(async () => {
@@ -81,7 +81,7 @@ it("retains a vetoed service and discards queued close requests for a replaced i
   });
   expect(guard).toHaveBeenCalledTimes(1);
   expect(screen.getByRole("dialog", { name: "Old" })).toBeTruthy();
-  const choice: ActionItem = { name: "Email" };
+  const choice: ActionSheetItem = { name: "Email" };
   await act(async () => {
     service.close();
     next = service({ title: "New", actions: [choice] });
@@ -117,7 +117,7 @@ it("honors service defaults, reports model guard failures, and closes on retry",
 
 it("keeps keyboard focus on the same action when another option is inserted before it", () => {
   const select = vi.fn();
-  const draw = (actions: ActionItem[]) => <ActionSheet open actions={actions} closeOnClickAction={false} onSelect={select} />;
+  const draw = (actions: ActionSheetItem[]) => <ActionSheet open actions={actions} closeOnClickAction={false} onSelect={select} />;
   const view = render(draw([{name:"Save"}, {name:"Archive"}]));
   const focused = screen.getByRole("button", {name:"Archive"});
   focused.focus();

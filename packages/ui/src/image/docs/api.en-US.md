@@ -170,5 +170,5 @@ In addition to all `ImagePreviewInstance` methods, `ImagePreviewGroupInstance` e
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `previewImage` | `(options?: ImagePreviewOptions \| string \| readonly string[]) => ImagePreviewHandle \| undefined` | Opens a browser preview imperatively from a URL, URL array, or `ImagePreviewOptions` (supporting `src`, `images`, and group selection callbacks) and returns the `ImagePreviewGroupInstance` handle. |
-| `Image.preview` | `(options?: ImagePreviewOptions \| string \| readonly string[]) => ImagePreviewHandle \| undefined` | Alias of `previewImage(options)`. |
+| `previewImage` | `(options?: ImagePreviewOptions \| string \| readonly string[]) => ImagePreviewExpose \| undefined` | Opens a browser preview imperatively from a URL, URL array, or `ImagePreviewOptions` (supporting `src`, `images`, and group selection callbacks) and returns the `ImagePreviewGroupInstance` handle. |
+| `Image.preview` | `(options?: ImagePreviewOptions \| string \| readonly string[]) => ImagePreviewExpose \| undefined` | Alias of `previewImage(options)`. |

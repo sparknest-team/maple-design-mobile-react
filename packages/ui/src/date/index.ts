@@ -17,7 +17,7 @@ export type DatePickerPresentation = NonNullable<DatePickerProps["presentation"]
 export type DatePickerInstance = HTMLDivElement;
 export type DateWheelOptions = NonNullable<DatePickerProps["pickerProps"]>;
 export type DatePickerField = NonNullable<DatePickerProps["dateFields"]>[number];
-export type CalendarInteractiveMode = NonNullable<DatePickerProps["interactiveMode"]>;
+export type DateCalendarInteractiveMode = NonNullable<DatePickerProps["interactiveMode"]>;
 export type { DatePopupOptions } from "./presentation-options";
 export type DateWeekStart = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 

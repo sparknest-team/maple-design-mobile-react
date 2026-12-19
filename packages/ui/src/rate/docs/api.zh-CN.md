@@ -30,7 +30,7 @@
 | `open` | `boolean` | `undefined` | 弹层编辑模式下的受控打开状态。 |
 | `defaultOpen` | `boolean` | `false` | 弹层编辑模式下的非受控初始打开状态。 |
 | `popupContainer` | `string \| HTMLElement \| false` | - | 延迟编辑弹层挂载容器。 |
-| `beforeCommit` | `BeforeFieldCommit` | - | 延迟编辑确认前执行的异步守卫，可返回布尔值、Promise 或调用 `done`，并通过 `context.signal` 处理取消。 |
+| `beforeCommit` | `FormBeforeFieldCommit` | - | 延迟编辑确认前执行的异步守卫，可返回布尔值、Promise 或调用 `done`，并通过 `context.signal` 处理取消。 |
 | `readPretty` | `boolean` | `undefined` | 是否切换为纯阅读展示态。 |
 | `emptyText` | `string` | - | 阅读态下空值的占位文案。 |
 

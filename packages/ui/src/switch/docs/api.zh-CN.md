@@ -29,7 +29,7 @@
 | `open` | `boolean` | `undefined` | 弹层编辑模式下的受控打开状态。 |
 | `defaultOpen` | `boolean` | `false` | 弹层编辑模式下的非受控初始打开状态。 |
 | `popupContainer` | `string \| HTMLElement \| false` | - | 延迟编辑弹层挂载容器。 |
-| `beforeCommit` | `BeforeFieldCommit` | - | 延迟编辑确认提交前的校验守卫。 |
+| `beforeCommit` | `FormBeforeFieldCommit` | - | 延迟编辑确认提交前的校验守卫。 |
 | `clearable` | `boolean` | `false` | 弹层字段编辑中是否允许清空值。 |
 | `emptyValue` | `SwitchValue \| null \| (() => SwitchValue \| null)` | `undefined` | 清空时发布的空值。 |
 | `emptyValues` | `readonly unknown[]` | - | 自定义判空值列表。 |

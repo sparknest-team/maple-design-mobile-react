@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | `open` | `boolean` | - | 受控控制操作面板是否打开。 |
 | `defaultOpen` | `boolean` | `false` | 非受控模式下的初始打开状态。 |
-| `actions` | `readonly ActionItem[]` | `[]` | 操作项列表。退出动画期间忽略选项点击。 |
+| `actions` | `readonly ActionSheetItem[]` | `[]` | 操作项列表。退出动画期间忽略选项点击。 |
 | `closeOnClickAction` | `boolean` | `true` | 点击可用操作项并在 `onSelect` 回调执行后，若当前这次打开仍处于激活状态则请求关闭面板；若回调内主动关闭并重新打开面板，新的打开状态保持激活。 |
 | `beforeClose` | `PopupBeforeClose` | - | 关闭前守卫，支持返回布尔值或 Promise，也可调用 `done` 回调同步或异步决定是否允许关闭。 |
 | `swipeToClose` | `boolean` | `false` | 是否允许从标题区域向下滑动关闭面板。 |
@@ -34,7 +34,7 @@
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
 | `onOpenChange` | `(open: boolean) => void` | 面板开关状态请求变更时触发。 |
-| `onSelect` | `(action: ActionItem) => void` | 点击未禁用的操作项时触发，传入原始的 `ActionItem` 对象。 |
+| `onSelect` | `(action: ActionSheetItem) => void` | 点击未禁用的操作项时触发，传入原始的 `ActionSheetItem` 对象。 |
 | `onCloseError` | `(error: unknown, reason: PopupCloseReason) => void` | `beforeClose` 守卫抛出异常或返回拒绝的 Promise 时触发。 |
 | `onOpen` | `() => void` | 打开过渡开始时触发。 |
 | `onOpened` | `() => void` | 打开过渡结束时触发。 |
@@ -53,7 +53,7 @@
 
 | 方法 | 参数 / 返回值 | 说明 |
 | --- | --- | --- |
-| `showActionSheet` | `(options?: ActionSheetOptions) => Promise<ActionSheetActions \| void>` | 在 `document.body` 中打开由服务管理的操作面板。Promise 解析为所选 `ActionItem` 或字符串 `"close"`；在无 DOM 环境中直接解析为空值。 |
+| `showActionSheet` | `(options?: ActionSheetOptions) => Promise<ActionSheetActions \| void>` | 在 `document.body` 中打开由服务管理的操作面板。Promise 解析为所选 `ActionSheetItem` 或字符串 `"close"`；在无 DOM 环境中直接解析为空值。 |
 | `ActionSheet.open` | `(options?: ActionSheetOptions) => Promise<ActionSheetActions \| void>` | 同 `showActionSheet(options)`。 |
 | `showActionSheet.close` | `() => void` | 请求关闭当前活动的调用式面板。 |
 | `ActionSheet.close` | `() => void` | 同 `showActionSheet.close()`。 |
@@ -63,7 +63,7 @@
 | `ActionSheet.resetDefaultOptions` | `() => void` | 同 `showActionSheet.resetDefaultOptions()`。 |
 | `ActionSheet.Component` | `typeof ActionSheetComponent` | 服务暴露的声明式组件入口（同 `showActionSheet.Component`）。 |
 
-### ActionItem 数据结构
+### ActionSheetItem 数据结构
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
@@ -81,7 +81,7 @@
 | --- | --- |
 | `ActionSheetProps` | `ActionSheet` 组件属性类型。 |
 | `ActionSheetOptions` | 命令式调用选项类型。 |
-| `ActionSheetActions` | 命令式调用返回结果类型（`ActionItem \| "close"`）。 |
+| `ActionSheetActions` | 命令式调用返回结果类型（`ActionSheetItem \| "close"`）。 |
 | `ActionSheetInstance` | 组件根元素引用类型（`HTMLDivElement`）。 |
 
 ### CSS 变量

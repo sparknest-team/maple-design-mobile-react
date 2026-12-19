@@ -6,12 +6,12 @@ import { Button, ButtonGroup, buttonGroupProps, type ButtonProps, type ButtonGro
 import { Menu, menuProps, type MenuInstance, type MenuProps } from "../menu";
 import { useI18n } from "../locale-provider/LocaleProvider";
 
-export type SplitButtonButtonProps = ButtonProps;
+export type SplitButtonInnerProps = ButtonProps;
 type MenuOptions = Pick<MenuProps, "open" | "defaultOpen" | "onOpenChange" | "trigger" | "placement" |
   "popupContainer" | "popupMaxHeight" | "popupClass" | "offsetX" | "offsetY" | "hideOnSelect" | "onSelect" | "content">;
 export interface SplitButtonProps extends Omit<ButtonGroupProps, "onClick" | "onSelect" | "content" | "vertical" | "stacked">, MenuOptions {
-  buttonProps?: SplitButtonButtonProps;
-  triggerButtonProps?: SplitButtonButtonProps;
+  buttonProps?: SplitButtonInnerProps;
+  triggerButtonProps?: SplitButtonInnerProps;
   onClick?: MouseEventHandler<ButtonInstance>;
   icon?: ReactNode | ((open: boolean) => ReactNode);
 }

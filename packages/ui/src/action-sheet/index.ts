@@ -2,7 +2,7 @@ import { ActionSheetComponent } from "./ActionSheet";
 import { showActionSheet } from "./service";
 export {
   actionSheetProps,
-  type ActionItem,
+  type ActionSheetItem,
   type ActionSheetInstance,
   type ActionSheetProps,
 } from "./ActionSheet";

@@ -15,7 +15,7 @@ import { useI18n } from "../locale-provider/LocaleProvider";
 import { Popup, popupProps, type PopupProps } from "../popup";
 import { useRippleRef } from "../ripple";
 
-export interface ActionItem {
+export interface ActionSheetItem {
   name: string;
   color?: string;
   icon?: string;
@@ -55,10 +55,10 @@ export interface ActionSheetProps
       "onSelect" | "title" | "onClose" | "onOpen"
     > {
   title?: ReactNode;
-  actions?: readonly ActionItem[];
+  actions?: readonly ActionSheetItem[];
   closeOnClickAction?: boolean;
   safeArea?: boolean;
-  onSelect?: (action: ActionItem) => void;
+  onSelect?: (action: ActionSheetItem) => void;
 }
 export type ActionSheetInstance = HTMLDivElement;
 export const actionSheetProps = {
@@ -84,8 +84,8 @@ function ActionButton({
   action,
   select,
 }: {
-  action: ActionItem;
-  select: (action: ActionItem) => void;
+  action: ActionSheetItem;
+  select: (action: ActionSheetItem) => void;
 }) {
   const [hover, setHover] = useState(false);
   const ripple = useRippleRef<HTMLButtonElement>({ disabled: action.disabled });
@@ -181,7 +181,7 @@ const Sheet = forwardRef<ActionSheetInstance, ActionSheetProps>(
       onOpenChange?.(value);
     }
     function renderActions(isVisible: () => boolean) {
-      function select(action: ActionItem) {
+      function select(action: ActionSheetItem) {
         if (action.disabled || !isVisible()) return;
         const selectedOpening = opening.current;
         onSelect?.(action);

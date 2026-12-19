@@ -27,7 +27,7 @@
 | `open` | `boolean` | `undefined` | 弹层编辑模式下的受控打开状态。 |
 | `defaultOpen` | `boolean` | `false` | 弹层编辑模式下的非受控初始打开状态。 |
 | `popupContainer` | `string \| HTMLElement \| false` | - | 延迟编辑弹层的挂载容器。 |
-| `beforeCommit` | `BeforeFieldCommit` | - | 延迟编辑提交前的校验守卫。 |
+| `beforeCommit` | `FormBeforeFieldCommit` | - | 延迟编辑提交前的校验守卫。 |
 | `clearable` | `boolean` | `false` | 弹层编辑或字段模式下是否允许清空已选值。 |
 | `emptyValue` | `RadioValue \| null \| (() => RadioValue \| null)` | `undefined` | 清空时提交的空值。 |
 | `emptyValues` | `readonly unknown[]` | - | 字段自定义判空值列表。 |
@@ -88,7 +88,7 @@
 | `open` | `boolean` | `undefined` | 弹层编辑模式下的受控打开状态。 |
 | `defaultOpen` | `boolean` | `false` | 弹层编辑模式下的非受控初始打开状态。 |
 | `popupContainer` | `string \| HTMLElement \| false` | - | 延迟编辑弹层的挂载容器。 |
-| `beforeCommit` | `BeforeFieldCommit` | - | 延迟编辑确认前的校验守卫。 |
+| `beforeCommit` | `FormBeforeFieldCommit` | - | 延迟编辑确认前的校验守卫。 |
 | `clearable` | `boolean` | `false` | 是否允许清除已选值。 |
 | `emptyValue` | `RadioValue \| null \| (() => RadioValue \| null)` | `undefined` | 清除操作提交的空值。 |
 | `emptyValues` | `readonly unknown[]` | - | 自定义判空值列表。 |

@@ -2,7 +2,7 @@
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { createContext, useContext, useId, useInsertionEffect, useRef } from "react";
 import type { ReportFeedback } from "./nested-feedback";
-import type { ValidateTrigger } from "./validate-trigger";
+import type { FormValidateTrigger } from "./validate-trigger";
 import type { EditorOptions } from "../_components/FieldEditor";
 import type { ComponentSize, SemanticStatus } from "../utils/constants";
 
@@ -33,7 +33,7 @@ export interface FieldState extends FormFieldSettings {
   validateDraft?: (value: unknown, signal: AbortSignal, allowInvalid?: boolean) => Promise<boolean>;
   clearDraftError?: () => void;
   registerOpenEditor?: (editor: OpenEditor) => () => void;
-  notify?: (trigger: ValidateTrigger) => void;
+  notify?: (trigger: FormValidateTrigger) => void;
   register?: (id: string) => () => void;
   registerEmptyValues?: (read: () => readonly unknown[] | undefined) => () => void;
 }

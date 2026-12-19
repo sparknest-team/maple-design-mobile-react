@@ -56,7 +56,7 @@ Access `FormInstance` via `ref` (which augments the root native `HTMLFormElement
 | `validateField` | `(field: string \| string[], callback?: (errors: FormValidateErrors) => void) => Promise<FormValidateErrors>` | Validates one or more field paths; resolves to `undefined` when valid or a keyed error map on failure. |
 | `clearValidate` | `(field?: string \| string[]) => void` | Clears validation feedback and invalidates in-flight validation for the given fields (or all fields). |
 | `resetFields` | `(field?: string \| string[]) => void` | Restores captured initial baselines and cancels open drafts for the given fields (a reused item tracks baselines per field path). |
-| `setFields` | `(data: Record<string, FieldData>) => void` | Patches model values, validation status, or server messages via `FieldData` records. |
+| `setFields` | `(data: Record<string, FormFieldData>) => void` | Patches model values, validation status, or server messages via `FormFieldData` records. |
 | `scrollToField` | `(field: string) => void` | Scrolls the registered field into view within its scroll container. |
 
 ### Form.Item Props
@@ -75,7 +75,7 @@ Access `FormInstance` via `ref` (which augments the root native `HTMLFormElement
 | `required` | `boolean` | `false` | Enables built-in required validation and displays the required asterisk. |
 | `hideAsterisk` | `boolean` | `false` | Hides the visual required asterisk marker. |
 | `asteriskPosition` | `"start" \| "end"` | `"start"` | Places the required asterisk before (`"start"`) or after (`"end"`) the label. |
-| `validateTrigger` | `ValidateTrigger \| readonly ValidateTrigger[]` | `"change"` | Validation trigger event(s): `"change"`, `"input"`, `"focus"`, `"blur"`, `"clear"`, an array of them, or `[]` for manual/submit-only validation. |
+| `validateTrigger` | `FormValidateTrigger \| readonly FormValidateTrigger[]` | `"change"` | Validation trigger event(s): `"change"`, `"input"`, `"focus"`, `"blur"`, `"clear"`, an array of them, or `[]` for manual/submit-only validation. |
 | `validateStatus` | `"success" \| "warning" \| "danger" \| "validating"` | - | Overrides the displayed validation status. |
 | `feedback` | `boolean` | `false` | Enables status feedback visuals on supporting controls. |
 | `noStyle` | `boolean` | `false` | Registers a nested field without rendering visual item chrome. |
@@ -105,7 +105,7 @@ Access `FormItemInstance` via `ref` (augmenting the item's root `HTMLDivElement`
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `validate` | `() => Promise<ValidatedError \| undefined>` | Validates this form item individually. |
+| `validate` | `() => Promise<FormValidatedError \| undefined>` | Validates this form item individually. |
 | `clearValidate` | `() => void` | Clears validation feedback on this item. |
 | `resetValidation` | `() => void` | Resets the internal validation state of this item. |
 | `resetField` | `() => void` | Restores this field's baseline value and clears validation feedback. |

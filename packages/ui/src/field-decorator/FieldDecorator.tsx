@@ -11,19 +11,19 @@ import type { InputProps } from "../input/props";
 import { useI18n } from "../locale-provider/LocaleProvider";
 
 export const fieldLoadingModes = ["default", "line"] as const;
-export type FieldLoadingMode = (typeof fieldLoadingModes)[number];
+export type FieldDecoratorLoadingMode = (typeof fieldLoadingModes)[number];
 export type FieldDecoratorVariant = NonNullable<InputProps["variant"]>;
 export type FieldDecoratorSize = NonNullable<InputProps["size"]>;
 export type FieldDecoratorInstance = HTMLElement;
-export type OpenTriggerTarget = "field" | "icon";
-export interface FieldLoadingProps {
+export type FieldDecoratorOpenTriggerTarget = "field" | "icon";
+export interface FieldDecoratorLoadingProps {
   loading?: boolean;
-  loadingMode?: FieldLoadingMode;
+  loadingMode?: FieldDecoratorLoadingMode;
 }
 export interface FieldDecoratorProps
   extends
     Omit<HTMLAttributes<HTMLElement>, "prefix" | "onClear">,
-    FieldLoadingProps {
+    FieldDecoratorLoadingProps {
   tag?: "span" | "div";
   value?: unknown;
   size?: FieldDecoratorSize;

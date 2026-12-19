@@ -30,7 +30,7 @@ During consecutive interactions, uncontrolled mode builds on the latest local sc
 | `open` | `boolean` | `undefined` | Controlled visibility of the deferred popup editor. |
 | `defaultOpen` | `boolean` | `false` | Initial visibility of the deferred popup editor. |
 | `popupContainer` | `string \| HTMLElement \| false` | - | Mount target for the deferred popup editor. |
-| `beforeCommit` | `BeforeFieldCommit` | - | Async guard executed before confirming a deferred edit; return a boolean or Promise, or call `done`, and observe `context.signal` for cancellation. |
+| `beforeCommit` | `FormBeforeFieldCommit` | - | Async guard executed before confirming a deferred edit; return a boolean or Promise, or call `done`, and observe `context.signal` for cancellation. |
 | `readPretty` | `boolean` | `undefined` | Enables read-pretty presentation. |
 | `emptyText` | `string` | - | Empty placeholder text in read-pretty mode. |
 

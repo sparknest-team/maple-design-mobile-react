@@ -6,7 +6,7 @@ export {TableColumn, TableColumn as _TableColumnComponent} from "./TableColumn";
 export type {TableColumnProps, TableColumnInstance} from "./TableColumn";
 export {Thead, Thead as _TheadComponent, Tbody, Tbody as _TbodyComponent, Tr, Tr as _TrComponent,
   Th, Th as _ThComponent, Td, Td as _TdComponent} from "./structure";
-export type {TableData, TableColumnData, TablePaginationConfig, TablePaginationScope, TableBorder, TableDraggable, TableComponents, TableOperationColumn, TableChangeExtra, TableSortable, TableFilterable, TableFilterData, TableExpandable, TableRowSelection, TableRowKey} from "./types";
+export type {TableData, TableColumnData, TablePaginationConfig, TablePaginationSlotProps, TableBorder, TableDraggable, TableComponents, TableOperationColumn, TableChangeExtra, TableSortable, TableFilterable, TableFilterData, TableExpandable, TableRowSelection, TableRowKey} from "./types";
 export {tableProps} from "./props";
 export type {TableLoadMore} from "./features/expansion/use-lazy-data";
 export type {VirtualViewportOptions as TableVirtualListProps} from "./features/virtual/VirtualViewport";

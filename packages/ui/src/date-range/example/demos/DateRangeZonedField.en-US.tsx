@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { CalendarInteractiveMode } from "@maple-design/ui-react/date";
+import type { DateCalendarInteractiveMode } from "@maple-design/ui-react/date";
 
 type CalendarDay = string | number | Date | null | undefined;
 type CalendarSelection = CalendarDay | CalendarDay[];
@@ -13,7 +13,7 @@ const presets = [
 
 export default function DateRangeZonedField() {
   const [zone, setZone] = useState<string>(presets[0][1]);
-  const [mode, setMode] = useState<CalendarInteractiveMode>("page");
+  const [mode, setMode] = useState<DateCalendarInteractiveMode>("page");
   const [lock, setLock] = useState<"none" | "start" | "end" | "both">("none");
   const [range, setRange] = useState<CalendarSelection>(() => [Date.parse(presets[0][2]), Date.parse(presets[0][3])]);
   const [days, setDays] = useState<CalendarSelection>(["2026-10-01", "2026-10-03"]);

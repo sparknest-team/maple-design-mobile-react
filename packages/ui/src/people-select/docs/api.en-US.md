@@ -30,7 +30,7 @@ Consecutive choices accumulate in uncontrolled mode, while the supplied `value` 
 | `chat` | `(person: PeopleSelectOption) => void \| Promise<unknown>` | - | Application handler invoked when activating the chat action. |
 | `editMode` | `'popup' \| 'direct'` | `'popup'` | Chooses between the mobile popup editor and anchored direct dropdown. |
 | `needConfirm` | `boolean` | - | Requires explicit confirmation before committing in popup mode. |
-| `beforeCommit` | `BeforeFieldCommit` | - | Deferred commit guard receiving `({ value, previousValue }, done, context)`; return a boolean or Promise, or call `done`, and observe `context.signal` for cancellation. |
+| `beforeCommit` | `FormBeforeFieldCommit` | - | Deferred commit guard receiving `({ value, previousValue }, done, context)`; return a boolean or Promise, or call `done`, and observe `context.signal` for cancellation. |
 | `open` | `boolean` | `undefined` | Controlled visibility of the dropdown or popup editor. |
 | `defaultOpen` | `boolean` | `false` | Initial visibility in uncontrolled mode. |
 | `popupContainer` | `string \| HTMLElement \| false` | - | Mount target for the dropdown or popup editor. |
@@ -51,7 +51,7 @@ In addition to the render props below, `PeopleSelect` supports `Select`'s `prefi
 | `renderOption` | `(person: PeopleSelectOption) => ReactNode` | Customizes each candidate person row. |
 | `renderLabel` | `(person: PeopleSelectOption) => ReactNode` | Customizes each selected person label. |
 | `renderActions` | `(scope: { person: PeopleSelectOption; disabled: boolean }) => ReactNode` | Customizes contact action controls rendered next to a person. |
-| `renderRead` | `(scope: PeopleSelectReadScope) => ReactNode` | Customizes read-pretty or `isLabel` rendering with `{ value, person, people, text }`. |
+| `renderRead` | `(scope: PeopleSelectReadSlotProps) => ReactNode` | Customizes read-pretty or `isLabel` rendering with `{ value, person, people, text }`. |
 
 ### Event Callbacks
 

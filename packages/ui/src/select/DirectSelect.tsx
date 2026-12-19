@@ -18,7 +18,7 @@ import { Trigger, type TriggerProps } from "../trigger";
 import { useI18n } from "../locale-provider/LocaleProvider";
 import { SelectMenu, type SelectMenuProps } from "./SelectMenu";
 import { useOptionCatalog } from "./declarative";
-import { filterOptions, type FilterOption, type OptionInfo, type OptionSearchField,
+import { filterOptions, type SelectFilterOption, type OptionInfo, type OptionSearchField,
   type SelectEmptyValue, type SelectFieldNames, type SelectOption, type SelectOptionData, type SelectOptionValue, type SelectValue } from "./options";
 import { useSelectionDraft, useSelectionOptions, type CommittedOptionCache, type ExtraOptionProps } from "./useSelectionOptions";
 import { chooseOption, clearSelection, removeSelection, retainedSelectionOnClear } from "./selection";
@@ -74,7 +74,7 @@ export interface DirectSelectProps extends AriaAttributes, ExtraOptionProps, Sel
   emptyValue?: SelectEmptyValue;
   emptyValues?: readonly unknown[];
   filterable?: boolean | { retainInputValue?: boolean };
-  filterOption?: FilterOption;
+  filterOption?: SelectFilterOption;
   caseSensitive?: boolean;
   searchFields?: readonly OptionSearchField[];
   searchDelay?: number;

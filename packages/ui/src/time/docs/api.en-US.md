@@ -54,7 +54,7 @@ Supplying the `value` prop opts the field into controlled mode even when its val
 | `prefix` | `ReactNode` | Leading field content. |
 | `suffix` | `ReactNode` | Trailing field content. |
 | `renderSelected` | `() => ReactNode` | Customizes the selected value display inside the field. |
-| `renderSuffixIcon` | `(scope: TimeSuffixIconScope) => ReactNode` | Customizes the trailing time trigger icon. |
+| `renderSuffixIcon` | `(scope: TimeSuffixIconSlotProps) => ReactNode` | Customizes the trailing time trigger icon. |
 | `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Customizes the clear button icon. |
 | `renderRead` | `(scope: { value: TimeModelValue; text: string }) => ReactNode` | Customizes formatted `readPretty` content. |
 | `renderExtra` | `() => ReactNode` | Customizes supplementary footer content inside the time panel. |

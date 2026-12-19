@@ -35,7 +35,7 @@ A native form reset discards pending IME composition input. In direct editing, i
 | `open` | `boolean` | `undefined` | Controlled visibility of the deferred popup editor. |
 | `defaultOpen` | `boolean` | `false` | Initial visibility of the deferred popup editor. |
 | `popupContainer` | `string \| HTMLElement \| false` | - | Mount target for the deferred popup editor. |
-| `beforeCommit` | `BeforeFieldCommit<string \| null>` | - | Commit guard receiving `({ value, previousValue }, done, { signal })`; return a boolean or Promise, or call `done`. |
+| `beforeCommit` | `FormBeforeFieldCommit<string \| null>` | - | Commit guard receiving `({ value, previousValue }, done, { signal })`; return a boolean or Promise, or call `done`. |
 | `readPretty` | `boolean` | `undefined` | Enables read-pretty presentation. |
 | `emptyText` | `string` | `'-'` | Empty placeholder text in read-pretty mode. |
 | `instanceRef` | `Ref<TextareaHandle>` | - | Receives the imperative `TextareaHandle` exposing `textareaRef`, `focus`, `select` and `blur`. |

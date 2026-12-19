@@ -3,7 +3,7 @@ import { enUS } from "../../locale";
 import { createRef, useState } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { Form, type FormInstance, type ValidateTrigger } from "../index";
+import { Form, type FormInstance, type FormValidateTrigger } from "../index";
 import { Switch } from "../../switch";
 import { Input } from "../../input";
 afterEach(cleanup);
@@ -189,7 +189,7 @@ it("suppresses obsolete submit events and field feedback when model changes mid-
 it("runs only configured input triggers and validates the committed controlled model", async () => {
   const inspect = vi.fn();
   const rule = (value: unknown) => { inspect(value); return true; };
-  function Example({trigger}: {trigger?: ValidateTrigger | ValidateTrigger[]}) {
+  function Example({trigger}: {trigger?: FormValidateTrigger | FormValidateTrigger[]}) {
     const [name, setName] = useState<string | null>("a");
     return <Form model={{name}}><Form.Item field="name" label="Name" rules={rule} validateTrigger={trigger}>
       <Input clearable value={name} onChange={setName} />

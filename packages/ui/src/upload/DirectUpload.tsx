@@ -11,10 +11,10 @@ import {ImagePreviewGroup} from "../image";
 import {Popup,type PopupProps} from "../popup";
 import {formatVideoDuration,isVideo} from "./utils/video-duration";
 import {useUploadTrigger} from "./use-upload-trigger";
-import {useUploadControl,type UseUploaderOptions} from "./use-uploader";
+import {useUploadControl,type UploadUseUploaderOptions} from "./use-uploader";
 import type {UploadCapture,UploadItemSlotProps,UploadExpose,UploadFileItem,UploadListType,UploadImageFit,UploadPreviewEvent,UploadRequestChoose,UploadStyleProps,UploadTriggerPosition,UploadTriggerSlotProps} from "./interfaces";
 
-export interface DirectUploadProps extends Omit<UseUploaderOptions,"onPreview">,UploadStyleProps,AriaAttributes {
+export interface DirectUploadProps extends Omit<UploadUseUploaderOptions,"onPreview">,UploadStyleProps,AriaAttributes {
   id?:string;
   ref?:Ref<UploadExpose>;
   status?:SemanticStatus;
