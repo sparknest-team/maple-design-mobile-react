@@ -1,20 +1,48 @@
 ## Basic examples
 
-### Basic usage
+### Date range
 
 <demo src="../example/demos/DateRangeBasicUsage.en-US.tsx"></demo>
 
-### Date-time grouping
+### Date time range
 
-<demo src="../example/demos/DateRangeExample.en-US.tsx"></demo>
+<demo src="../example/demos/DateRangeDateTimeField.en-US.tsx"></demo>
+
+### Formatted value
+
+`format` controls what the field displays. `valueFormat` controls the saved strings. The month/day wheels omit the year while preserving it in a `YYYY-MM-DD` model. Use `MM-DD` as a model only for ranges within the current year. Keep `YYYY-MM-DD` when the range crosses years or needs a February 29 in a specific year.
+
+<demo src="../example/demos/DateRangeStringModels.en-US.tsx"></demo>
+
+### Month range
+
+<demo src="../example/demos/DateRangeMonth.en-US.tsx"></demo>
+
+### Year range
+
+<demo src="../example/demos/DateRangeYear.en-US.tsx"></demo>
 
 ### Quarter range
 
 <demo src="../example/demos/QuarterRange.en-US.tsx"></demo>
 
+### Week range
+
+<demo src="../example/demos/DateRangeWeek.en-US.tsx"></demo>
+
+## Range grouping and rules
+
+### Date-time grouping
+
+<demo src="../example/demos/DateRangeExample.en-US.tsx"></demo>
+
 ### Range grouping
 
 <demo src="../example/demos/DateRangeGrouping.en-US.tsx"></demo>
+
+### Date range limits
+
+<demo src="../example/demos/DateRangeLimits.en-US.tsx"></demo>
 
 ## Appearance and date display
 
@@ -26,27 +54,15 @@
 
 <demo src="../example/demos/DateRangeSeparator.en-US.tsx"></demo>
 
-## Time and range rules
+### Type overview
 
-### Date range limits
-
-<demo src="../example/demos/DateRangeLimits.en-US.tsx"></demo>
+<demo src="../example/demos/DateRangeTypes.en-US.tsx"></demo>
 
 ## Value models and input
-
-### String models for dates, months, and ranges
-
-`format` controls what the field displays. `valueFormat` controls the saved strings. The month/day wheels omit the year while preserving it in a `YYYY-MM-DD` model. Use `MM-DD` as a model only for ranges within the current year. Keep `YYYY-MM-DD` when the range crosses years or needs a February 29 in a specific year.
-
-<demo src="../example/demos/DateRangeStringModels.en-US.tsx"></demo>
 
 ### Text entry and panel selection
 
 <demo src="../example/demos/DateRangeTextEntry.en-US.tsx"></demo>
-
-### Date time
-
-<demo src="../example/demos/DateRangeDateTimeField.en-US.tsx"></demo>
 
 ## Content and presentation
 
@@ -57,10 +73,6 @@
 ### Calendar mode
 
 <demo src="../example/demos/DateRangeCalendarMode.en-US.tsx"></demo>
-
-### Type
-
-<demo src="../example/demos/DateRangeTypes.en-US.tsx"></demo>
 
 ### With FormItem
 
