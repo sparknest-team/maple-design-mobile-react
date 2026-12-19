@@ -134,6 +134,18 @@ export default function Docs() {
     if (language) setTemporalEnglish(language === "en-US");
   }, []);
 
+  useEffect(() => {
+    const { pathname, search, hash } = window.location;
+    if (readDocsLocation({ pathname, hash }).language || hash || !/\/(?:index\.html)?$/.test(pathname)) return;
+    if (/\/(?:zh-CN|en-US)\//.test(pathname)) return;
+    const localized = localizeDocsPath(pathname, language);
+    if (localized && localized !== pathname) {
+      window.history.replaceState(window.history.state, "", localized + search);
+    }
+    // Only normalize a bare docs root URL on initial mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const navigate = useCallback((url: string) => {
     window.history.pushState(null, "", url);
     updateRoute();
@@ -457,7 +469,8 @@ export default function Docs() {
             onChange={value => {
               const language = value === "en-US" ? "en-US" : "zh-CN";
               const { pathname, search, hash } = window.location;
-              const localized = localizeDocsPath(pathname, language);
+              const canonicalRoute = page === "start" ? quickstartRoute : page === "tools" ? toolsRoute : componentRoute(page);
+              const localized = localizeDocsPath(pathname, language, canonicalRoute);
               if (localized && localized !== pathname) {
                 window.history.replaceState(window.history.state, "", localized + search + hash);
               }
