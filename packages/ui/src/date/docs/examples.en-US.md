@@ -1,8 +1,32 @@
 ## Basic examples
 
-### Basic usage
+### Date
 
 <demo src="../example/demos/DateExample.en-US.tsx"></demo>
+
+### Date time
+
+<demo src="../example/demos/DateTimeField.en-US.tsx"></demo>
+
+### Formatted value
+
+<demo src="../example/demos/DateModelFormats.en-US.tsx"></demo>
+
+### Month
+
+<demo src="../example/demos/DateMonth.en-US.tsx"></demo>
+
+### Year
+
+<demo src="../example/demos/DateYear.en-US.tsx"></demo>
+
+### Quarter
+
+<demo src="../example/demos/DateQuarter.en-US.tsx"></demo>
+
+### Week
+
+<demo src="../example/demos/DateWeek.en-US.tsx"></demo>
 
 ## Appearance and date display
 
@@ -14,7 +38,7 @@
 
 <demo src="../../field-decorator/example/demos/ControlSizes.en-US.tsx"></demo>
 
-### Type
+### Type overview
 
 <demo src="../example/demos/DateTypes.en-US.tsx"></demo>
 
@@ -32,15 +56,7 @@
 
 <demo src="../example/demos/DateMultiple.en-US.tsx"></demo>
 
-### Date time
-
-<demo src="../example/demos/DateTimeField.en-US.tsx"></demo>
-
 ## Value models and input
-
-### Date model formats
-
-<demo src="../example/demos/DateModelFormats.en-US.tsx"></demo>
 
 ### String models: date, month and month/day ranges
 
