@@ -1,7 +1,7 @@
 import AutoImport from "unplugin-auto-import/vite";
 import { MapleResolver } from "../resolver/index.cjs";
 import { defineConfig } from "vite";
-import { demoSourceModules, localizedDocsPages, standaloneDemoSources } from "@sparknest/ui-doc-preview-react/vite";
+import { demoSourceModules, emitLocalizedRouteHtml, localizedDocsPages, standaloneDemoSources } from "@sparknest/ui-doc-preview-react/vite";
 import react from "@vitejs/plugin-react";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -28,6 +28,22 @@ export default defineConfig({
       examplesPattern: (language) => `*/example/**/*.${language}.tsx`,
       siteTitle: "Maple Design Mobile React",
     }),
+    {
+      name: "localized-docs-root-entries",
+      generateBundle: {
+        order: "post",
+        handler(_options, bundle) {
+          const entry = bundle["index.html"];
+          if (entry?.type !== "asset" || typeof entry.source !== "string") return;
+          emitLocalizedRouteHtml(
+            this,
+            entry.source,
+            docLanguages.map((lang) => ({ path: lang, lang, title: "Maple Design Mobile React" })),
+            { base: "./", prerender: false, siteTitle: "Maple Design Mobile React" },
+          );
+        },
+      },
+    },
     documentationReference(),
     uiSourceEntries,
   ],
