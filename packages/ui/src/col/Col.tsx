@@ -2,9 +2,9 @@
 import { isDevelopment } from "../_utils/development";
 import { forwardRef, useContext, type CSSProperties, type HTMLAttributes } from 'react'
 import { RowContext, breakpoints, type Breakpoint } from '../row/context'
-import type { ColBreakpoint, ColSizeDescriptor, FlexType } from './props'
+import type { ColBreakpoint, ColSizeDescriptor, ColFlex } from './props'
 import { formatColOrder, isColCount, isColOrder, normalizeColBreakpoint } from './validation'
-export type ColProps = ColSizeDescriptor & Partial<Record<Breakpoint, ColBreakpoint>> & HTMLAttributes<HTMLDivElement> & { flex?: FlexType }
+export type ColProps = ColSizeDescriptor & Partial<Record<Breakpoint, ColBreakpoint>> & HTMLAttributes<HTMLDivElement> & { flex?: ColFlex }
 import { withPropsDefaults } from "../_utils/with-props-defaults"
 import { colProps } from "./props"
 

@@ -9,12 +9,12 @@ import { cloneElement, createContext, forwardRef, useCallback, useContext, useId
   type HTMLAttributes, type MouseEvent, type ReactElement, type ReactNode } from "react";
 import { offsetPixels } from "../utils/offset-pixels";
 import { InternalTrigger as Trigger } from "../trigger/Trigger";
-import { type Reference, type TriggerPlacement, type TriggerProps, type TriggerInstance } from "../trigger";
+import { type TriggerReference, type TriggerPlacement, type TriggerProps, type TriggerInstance } from "../trigger";
 import { elevationClass } from "@maple-design/shared-react";
 import type { ComponentSize } from "../utils/constants";
 
 export type MenuPlacement = TriggerPlacement;
-export type MenuReference = Reference;
+export type MenuReference = TriggerReference;
 export type MenuSize = ComponentSize;
 export type MenuStrategy = NonNullable<TriggerProps["strategy"]>;
 export type MenuSubmenuTrigger = "click" | "hover";
@@ -47,7 +47,7 @@ export interface MenuOptionProps extends Omit<HTMLAttributes<HTMLButtonElement>,
   childrenTrigger?:boolean; highlight?:boolean; uninjectContext?:boolean;
 }
 export interface MenuInstance {
-  open:()=>void;close:()=>void;resize:()=>void;focusReference:()=>void;setReference:(reference?:Reference)=>void;
+  open:()=>void;close:()=>void;resize:()=>void;focusReference:()=>void;setReference:(reference?:TriggerReference)=>void;
   readonly menu: TriggerInstance | null;
   readonly panel:HTMLDivElement|null;readonly computedOpen:boolean;
 }

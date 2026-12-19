@@ -1,6 +1,6 @@
 ## Table API
 
-Import `Table`, `TableColumn`, `defineTableConfig`, structural elements `Thead`, `Tbody`, `Tr`, `Th`, `Td`, and types `TableProps`, `TableInstance`, `TableColumnData`, `TablePaginationConfig`, `TablePaginationScope` from `@maple-design/ui-react/table`, and load `@maple-design/ui-react/table/style` for styles.
+Import `Table`, `TableColumn`, `defineTableConfig`, structural elements `Thead`, `Tbody`, `Tr`, `Th`, `Td`, and types `TableProps`, `TableInstance`, `TableColumnData`, `TablePaginationConfig`, `TablePaginationSlotProps` from `@maple-design/ui-react/table`, and load `@maple-design/ui-react/table/style` for styles.
 
 ### Table Props
 
@@ -62,7 +62,7 @@ Compose native semantic markup with `Table.Thead`, `Table.Tbody`, `Table.Tr`, `T
 | `footer` | `ReactNode` | Table footer content. |
 | `paginationLeft` | `ReactNode` | Content placed before the pagination controls. |
 | `paginationRight` | `ReactNode` | Content placed after the pagination controls. |
-| `renderPagination` | `(scope: TablePaginationScope) => ReactNode` | Replaces just the pager inside the table-managed footer, receiving `{ page, pageSize, total, onChange, onPageSizeChange }`. |
+| `renderPagination` | `(scope: TablePaginationSlotProps) => ReactNode` | Replaces just the pager inside the table-managed footer, receiving `{ page, pageSize, total, onChange, onPageSizeChange }`. |
 | `renderExpandRow` | `(record: TableData) => ReactNode` | Renders expanded detail row content. |
 | `renderExpandIcon` | `(expanded: boolean, record: TableData) => ReactNode` | Customizes the row expand/collapse button icon. |
 | `renderDragHandleIcon` | `() => ReactNode` | Customizes the drag handle column icon. |

@@ -26,7 +26,6 @@ export type StepsSize = "sm" | "md";
 export type StepsContentPlacement = "right" | "bottom";
 export type StepsInstance = HTMLDivElement;
 export type StepInstance = HTMLDivElement;
-export type StepsStepInstance = StepInstance;
 interface StepScope {
   index: number;
   status: StepStatus;

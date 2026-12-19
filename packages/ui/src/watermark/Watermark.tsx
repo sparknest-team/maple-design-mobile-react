@@ -14,7 +14,7 @@ import {
 } from "./renderer";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { watermarkProps } from "./props";
-import type { WatermarkExposed, WatermarkError, WatermarkFont } from "./types";
+import type { WatermarkExpose, WatermarkError, WatermarkFont } from "./types";
 
 export interface WatermarkProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
@@ -37,7 +37,7 @@ export interface WatermarkProps extends Omit<
   fullscreen?: boolean;
   onError?: (payload: WatermarkError) => void;
 }
-export type WatermarkInstance = WatermarkExposed;
+export type WatermarkInstance = WatermarkExpose;
 const noop = async () => {};
 const layerClass = "mp-watermark__layer";
 const WatermarkControl = forwardRef<WatermarkInstance, WatermarkProps>(

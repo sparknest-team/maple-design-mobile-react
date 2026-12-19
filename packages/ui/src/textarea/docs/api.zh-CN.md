@@ -35,7 +35,7 @@
 | `open` | `boolean` | `undefined` | 弹层编辑模式下的受控打开状态。 |
 | `defaultOpen` | `boolean` | `false` | 弹层编辑模式下的非受控初始打开状态。 |
 | `popupContainer` | `string \| HTMLElement \| false` | - | 延迟编辑弹层的挂载容器。 |
-| `beforeCommit` | `BeforeFieldCommit<string \| null>` | - | 提交守卫，接收 `({ value, previousValue }, done, { signal })`；可同步返回布尔值、返回 Promise 或调用 `done` 决定是否放行。 |
+| `beforeCommit` | `FormBeforeFieldCommit<string \| null>` | - | 提交守卫，接收 `({ value, previousValue }, done, { signal })`；可同步返回布尔值、返回 Promise 或调用 `done` 决定是否放行。 |
 | `readPretty` | `boolean` | `undefined` | 是否启用纯阅读展示态。 |
 | `emptyText` | `string` | `'-'` | 阅读态下空值的占位文案。 |
 | `instanceRef` | `Ref<TextareaHandle>` | - | 绑定组件控制句柄（提供 `textareaRef` 及 `focus`、`select`、`blur` 方法）。 |

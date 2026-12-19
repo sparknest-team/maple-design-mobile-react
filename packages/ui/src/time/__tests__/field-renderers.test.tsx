@@ -1,10 +1,10 @@
 import { act, cleanup, fireEvent, render, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { Time, type TimeSuffixIconScope } from "../index";
+import { Time, type TimeSuffixIconSlotProps } from "../index";
 import { TimeRange } from "../../time-range";
 
 afterEach(cleanup);
-const icon = ({focus, popupOpen}: TimeSuffixIconScope) => <span>{[focus, popupOpen].join("/")}</span>;
+const icon = ({focus, popupOpen}: TimeSuffixIconSlotProps) => <span>{[focus, popupOpen].join("/")}</span>;
 
 it.each([Time, TimeRange])("keeps focus on the input when opening from a custom suffix icon", Field => {
   const view = render(<Field editMode="direct" renderSuffixIcon={icon}/>);

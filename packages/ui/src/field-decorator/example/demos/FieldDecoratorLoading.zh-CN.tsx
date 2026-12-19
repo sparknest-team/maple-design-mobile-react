@@ -1,11 +1,11 @@
 import { useState } from "react";
-import type { FieldLoadingMode } from "@maple-design/ui-react";
+import type { FieldDecoratorLoadingMode } from "@maple-design/ui-react/field-decorator";
 
 const services = [{ label: "门店取件", value: "pickup" }];
 
 export default function SharedFieldLoading() {
   const [busy, setBusy] = useState(true);
-  const [mode, setMode] = useState<FieldLoadingMode>("line");
+  const [mode, setMode] = useState<FieldDecoratorLoadingMode>("line");
   const [text, setText] = useState("保留派送草稿");
   const loading = {loading: busy, loadingMode: mode};
   return <div>

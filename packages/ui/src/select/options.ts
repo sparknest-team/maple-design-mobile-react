@@ -27,7 +27,7 @@ export interface SelectOptionGroup {
 }
 export type SelectOption = string | number | boolean | SelectOptionData | SelectOptionGroup;
 export type SelectFieldNames = Partial<Record<"value" | "label" | "disabled" | "tagProps" | "render", string>>;
-export type FilterOption = boolean | ((query: string, option: SelectOptionData) => boolean);
+export type SelectFilterOption = boolean | ((query: string, option: SelectOptionData) => boolean);
 
 export function optionKey(value: SelectValue, field = "value"): string {
   if (value == null || Array.isArray(value)) return "";
@@ -79,7 +79,7 @@ export function optionCatalog(options: readonly SelectOption[], fields: SelectFi
 }
 export type OptionCatalog = ReturnType<typeof optionCatalog>;
 
-export function filterOptions(entries: OptionEntry[], query: string, filter: FilterOption = true,
+export function filterOptions(entries: OptionEntry[], query: string, filter: SelectFilterOption = true,
   fields: readonly OptionSearchField[] = ["label"], caseSensitive = false): OptionEntry[] {
   if (!query || !filter) return entries;
   const needle = caseSensitive ? query : query.toLowerCase();

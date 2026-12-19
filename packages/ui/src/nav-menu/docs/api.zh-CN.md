@@ -69,10 +69,10 @@
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
 | `label` | `ReactNode \| ((context: NavMenuRenderContext) => ReactNode)` | 入口按钮显示的标题内容。 |
-| `children` | `ReactNode \| ((scope: NavMenuItemSlotContext) => ReactNode)` | 自定义入口触发内容或基于 `{ value, selectedOption, active, open, select, close }` 渲染。 |
-| `renderLabel` | `(scope: NavMenuItemSlotContext) => ReactNode` | 根据入口状态上下文自定义入口标签。 |
-| `renderIcon` | `(scope: NavMenuItemSlotContext) => ReactNode` | 根据入口状态上下文自定义入口右侧指示图标。 |
-| `renderContent` | `(scope: NavMenuItemSlotContext) => ReactNode` | 自定义下拉面板完整内容，可通过 `scope.select` 与 `scope.close` 提交选择并收起。 |
+| `children` | `ReactNode \| ((scope: NavMenuItemSlotProps) => ReactNode)` | 自定义入口触发内容或基于 `{ value, selectedOption, active, open, select, close }` 渲染。 |
+| `renderLabel` | `(scope: NavMenuItemSlotProps) => ReactNode` | 根据入口状态上下文自定义入口标签。 |
+| `renderIcon` | `(scope: NavMenuItemSlotProps) => ReactNode` | 根据入口状态上下文自定义入口右侧指示图标。 |
+| `renderContent` | `(scope: NavMenuItemSlotProps) => ReactNode` | 自定义下拉面板完整内容，可通过 `scope.select` 与 `scope.close` 提交选择并收起。 |
 | `renderOptionLabel` | `(scope: NavMenuRenderContext) => ReactNode` | 根据 `{ option, active, expanded, level }` 自定义面板内候选项标签。 |
 | `renderOptionIcon` | `(scope: NavMenuRenderContext) => ReactNode` | 根据 `{ option, active, expanded, level }` 自定义面板内候选项前置图标。 |
 | `renderOptionExtra` | `(scope: NavMenuRenderContext) => ReactNode` | 根据 `{ option, active, expanded, level }` 自定义面板内候选项尾部内容。 |

@@ -37,14 +37,14 @@ Declare slides using `Carousel.Item`; page numbers are one-based (starting at `1
 
 ### Carousel Render Props
 
-`CarouselSlotScope` includes all `CarouselInstance` navigation commands (`next`, `prev`, `to`, `resize`) plus `{ slideNumber, length, hovering }`.
+`CarouselSlotProps` includes all `CarouselInstance` navigation commands (`next`, `prev`, `to`, `resize`) plus `{ slideNumber, length, hovering }`.
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
 | `children` | `ReactNode` | Slide elements composed with `Carousel.Item`. |
-| `renderPrev` | `(scope: CarouselSlotScope) => ReactNode` | Custom renderer for the previous-slide control. |
-| `renderNext` | `(scope: CarouselSlotScope) => ReactNode` | Custom renderer for the next-slide control. |
-| `renderIndicator` | `(scope: CarouselSlotScope) => ReactNode` | Custom renderer for the pagination indicator bar. |
+| `renderPrev` | `(scope: CarouselSlotProps) => ReactNode` | Custom renderer for the previous-slide control. |
+| `renderNext` | `(scope: CarouselSlotProps) => ReactNode` | Custom renderer for the next-slide control. |
+| `renderIndicator` | `(scope: CarouselSlotProps) => ReactNode` | Custom renderer for the pagination indicator bar. |
 
 ### Carousel Event Callbacks
 

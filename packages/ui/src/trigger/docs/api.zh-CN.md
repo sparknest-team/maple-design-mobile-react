@@ -1,6 +1,6 @@
 ## 触发器 API
 
-从 `@maple-design/ui-react/trigger` 导入 `Trigger` 及类型 `TriggerProps`、`TriggerInstance`、`TriggerReferenceScope`、`TriggerEvent`、`TriggerPlacement`、`TriggerStrategy`、`TriggerPopupTranslate`、`Reference`，从 `@maple-design/ui-react/trigger/style` 导入样式。
+从 `@maple-design/ui-react/trigger` 导入 `Trigger` 及类型 `TriggerProps`、`TriggerInstance`、`TriggerReferenceSlotProps`、`TriggerEvent`、`TriggerPlacement`、`TriggerStrategy`、`TriggerPopupTranslate`、`TriggerReference`，从 `@maple-design/ui-react/trigger/style` 导入样式。
 
 ### 属性
 
@@ -57,7 +57,7 @@
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | 作为触发锚点的单个子元素。 |
-| `renderReference` | `(scope: TriggerReferenceScope) => ReactNode` | 自定义触发元素渲染函数，可读取 `scope.open` 并通过 `scope.bindReference()` 绑定交互属性。 |
+| `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | 自定义触发元素渲染函数，可读取 `scope.open` 并通过 `scope.bindReference()` 绑定交互属性。 |
 | `content` | `ReactNode` | 弹层内部展示的主体内容。 |
 
 ### 事件回调
@@ -82,7 +82,7 @@
 | `close` | `() => void` | 关闭弹层。 |
 | `resize` | `() => void` | 重新测量并定位已打开的弹层。 |
 | `focusReference` | `() => void` | 将焦点移回触发锚点元素。 |
-| `setReference` | `(target?: Reference) => void` | 动态替换外部触发锚点元素。 |
+| `setReference` | `(target?: TriggerReference) => void` | 动态替换外部触发锚点元素。 |
 | `getReference` | `() => HTMLElement \| SVGElement \| undefined` | 返回当前解析生效的触发锚点元素。 |
 | `isTopLayer` | `(event?: Event) => boolean` | 判断当前弹层是否处于最顶层浮层或拥有指定事件。 |
 | `allowClose` | `() => void` | 解除聚焦锁定以允许后续失焦收起。 |

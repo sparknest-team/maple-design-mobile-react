@@ -12,11 +12,11 @@ export { timeProps, timePickerProps } from "./props";
 export type { TimeDisabledRules, TimeStep } from "./time-rules";
 
 export type TimePickerInstance = HTMLDivElement;
-export type TimeReadScope = Parameters<NonNullable<TimeProps["renderRead"]>>[0];
-export type TimeActionsScope = Parameters<NonNullable<TimeProps["renderActions"]>>[0];
+export type TimeReadSlotProps = Parameters<NonNullable<TimeProps["renderRead"]>>[0];
+export type TimeActionsSlotProps = Parameters<NonNullable<TimeProps["renderActions"]>>[0];
 export type { TimeInstance as TimeExpose } from "./Time";
 export type { TimePanelPresentationProps, TimeWheelPresentationProps, TimePopupPresentationProps } from "./presentation-props";
-export type { TimeSuffixIconScope } from "./TimeOpenTrigger";
+export type { TimeSuffixIconSlotProps } from "./TimeOpenTrigger";
 
 export type TimeEmits = Pick<TimeProps,
   "onValueChange" | "onChange" | "onSelect" | "onClear" | "onClick" | "onFocus" | "onBlur" | "onOpenChange" | "onConfirm"

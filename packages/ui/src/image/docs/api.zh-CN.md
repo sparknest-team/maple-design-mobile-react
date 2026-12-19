@@ -170,5 +170,5 @@
 
 | 方法 | 参数 / 返回值 | 说明 |
 | --- | --- | --- |
-| `previewImage` | `(options?: ImagePreviewOptions \| string \| readonly string[]) => ImagePreviewHandle \| undefined` | 在浏览器中命令式打开单图或多图预览（支持传图片地址、地址数组或含 `src` / `images` 及切图回调的配置对象），返回 `ImagePreviewGroupInstance` 句柄以编程控制当前预览。 |
-| `Image.preview` | `(options?: ImagePreviewOptions \| string \| readonly string[]) => ImagePreviewHandle \| undefined` | 同 `previewImage(options)`。 |
+| `previewImage` | `(options?: ImagePreviewOptions \| string \| readonly string[]) => ImagePreviewExpose \| undefined` | 在浏览器中命令式打开单图或多图预览（支持传图片地址、地址数组或含 `src` / `images` 及切图回调的配置对象），返回 `ImagePreviewGroupInstance` 句柄以编程控制当前预览。 |
+| `Image.preview` | `(options?: ImagePreviewOptions \| string \| readonly string[]) => ImagePreviewExpose \| undefined` | 同 `previewImage(options)`。 |

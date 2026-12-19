@@ -27,7 +27,7 @@ Import `Tooltip`, `TooltipProps` and `TooltipInstance` from `@maple-design/ui-re
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | Single child element used as the reference trigger. |
-| `renderReference` | `(scope: TriggerReferenceScope) => ReactNode` | Custom reference renderer; apply `scope.bindReference()` attributes to the trigger element. |
+| `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | Custom reference renderer; apply `scope.bindReference()` attributes to the trigger element. |
 | `content` | `ReactNode` | Tooltip message content. |
 
 ### Event Callbacks
@@ -58,6 +58,6 @@ On `Tooltip`, `ref` exposes `TooltipInstance`. After calling `setReference()`, y
 | `close` | `() => void` | Closes the tooltip popup. |
 | `resize` | `() => void` | Remeasures and repositions the open tooltip. |
 | `focusReference` | `() => void` | Returns focus to the reference element. |
-| `setReference` | `(target?: Reference) => void` | Dynamically updates the external reference element. |
+| `setReference` | `(target?: TriggerReference) => void` | Dynamically updates the external reference element. |
 | `getReference` | `() => HTMLElement \| SVGElement \| undefined` | Returns the currently resolved reference element. |
 | `isTopLayer` | `(event?: Event) => boolean` | Checks whether this tooltip is the top layer or owns the given event. |

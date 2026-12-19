@@ -2,11 +2,11 @@ import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { notifyService } from "../_utils/notify-service";
 import { useRef, useState } from "react";
 import type { ReactNode } from "react";
-import type { InputTagFieldNames, InputTagOption, TagData, TagValue } from "./SelectedTags";
+import type { InputTagFieldNames, InputTagOption, InputTagData, TagValue } from "./SelectedTags";
 
 export type TagOptionsLoader = (query: string, context: {signal: AbortSignal}) => readonly InputTagOption[] | Promise<readonly InputTagOption[]>;
 export interface TagCandidate {
-  raw: TagData; value: TagValue; key: string; label: string; disabled: boolean; index: number; tagProps?: TagData["tagProps"]; render?: () => ReactNode; origin: "options";
+  raw: InputTagData; value: TagValue; key: string; label: string; disabled: boolean; index: number; tagProps?: InputTagData["tagProps"]; render?: () => ReactNode; origin: "options";
 }
 export interface PositionedCandidate extends TagCandidate { position: number }
 export type CandidateNode = {path: string; option: PositionedCandidate} | {path: string; label: string; children: CandidateNode[]};
@@ -24,7 +24,7 @@ export function tagCandidates(options: readonly InputTagOption[], fields: InputT
         continue;
       }
       const primitive = typeof option !== "object";
-      const raw = primitive ? {value:option,label:String(option),disabled:false} : option as TagData;
+      const raw = primitive ? {value:option,label:String(option),disabled:false} : option as InputTagData;
       const value = primitive ? option : raw[fields.value ?? "value"];
       if (typeof value !== "number" && typeof value !== "string") continue;
       const label = String(raw[fields.label ?? "label"] ?? value);
@@ -32,7 +32,7 @@ export function tagCandidates(options: readonly InputTagOption[], fields: InputT
       sourceIndices.set(value,index);
       if (query && !label.toLowerCase().includes(query)) continue;
       const candidate: PositionedCandidate = {raw,value,label,key:"option:"+JSON.stringify([typeof value,value]),
-        index,position:candidates.length,tagProps:raw[fields.tagProps ?? "tagProps"] as TagData["tagProps"],
+        index,position:candidates.length,tagProps:raw[fields.tagProps ?? "tagProps"] as InputTagData["tagProps"],
         render:typeof raw.render === "function" ? raw.render as () => ReactNode : undefined,
         disabled:Boolean(raw[fields.disabled ?? "disabled"]),origin:"options"};
       candidates.push(candidate);

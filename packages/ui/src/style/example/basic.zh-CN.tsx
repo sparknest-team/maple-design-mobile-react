@@ -15,7 +15,7 @@ export default function ElevationExample() {
               width: 88,
               height: 88,
               borderRadius: 4,
-              background: "var(--mp-paper-background)",
+              background: "var(--mp-paper-background-color)",
             }}
           >
             {level}

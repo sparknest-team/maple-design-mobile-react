@@ -9,7 +9,7 @@ import { FieldEditor, type EditorOptions, type FieldEditorHandle } from "../_com
 import { FormFieldContext, mergeDescription, useFieldEmptyValues } from "../form/context";
 import { InputGroupContext, useInputGroup } from "../input/context";
 import { TagField, type TagFieldProps } from "./TagField";
-import { indexCandidates, selectedTags, tagItems, type TagData, type TagValue, type InputTagFieldNames, type InputTagItem,
+import { indexCandidates, selectedTags, tagItems, type InputTagData, type TagValue, type InputTagFieldNames, type InputTagItem,
   type InputTagOption, type InputTagValue } from "./SelectedTags";
 
 export interface InputTagInstance {
@@ -26,7 +26,7 @@ export interface InputTagProps extends Omit<TagFieldProps,"ref"|"inlineCandidate
 }
 
 function matchingLabels(items: readonly InputTagItem[], options: readonly InputTagOption[] | undefined, fieldNames: InputTagFieldNames | undefined) {
-  const records = new Map<TagValue,TagData>();
+  const records = new Map<TagValue,InputTagData>();
   if (!options) return records;
   const indexed = indexCandidates(options,fieldNames?.value ?? "value",fieldNames?.label ?? "label");
   for (const item of items) {
@@ -59,7 +59,7 @@ const InputTagComponent = forwardRef<InputTagInstance, InputTagProps>(function I
     focus() {if (input.current) input.current.focus(); else editor.current?.requestOpen();},
     blur() {input.current?.blur();},
   }),[]);
-  const [labels,setLabels] = useState(()=>new Map<TagValue,TagData>());
+  const [labels,setLabels] = useState(()=>new Map<TagValue,InputTagData>());
   const configuredEmpty = props.emptyValues ?? form.emptyValues;
   const items = useMemo(()=>(configuredEmpty ?? [null,undefined,""]).includes(raw) ? [] : tagItems(raw,multiple),
     [configuredEmpty,raw,multiple]);

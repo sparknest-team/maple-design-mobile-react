@@ -1,17 +1,17 @@
 import type { ReactNode } from "react";
 
-export interface TimeSuffixIconScope {
+export interface TimeSuffixIconSlotProps {
   focus: boolean;
   popupOpen: boolean;
 }
 
-interface TimeOpenTriggerProps extends TimeSuffixIconScope {
+interface TimeOpenTriggerProps extends TimeSuffixIconSlotProps {
   label: string;
   className: string;
   panelId: string;
   disabled: boolean;
   onToggle(): void;
-  renderIcon?: (scope: TimeSuffixIconScope) => ReactNode;
+  renderIcon?: (scope: TimeSuffixIconSlotProps) => ReactNode;
 }
 
 export function TimeOpenTrigger({focus, popupOpen, label, className, panelId, disabled, onToggle, renderIcon}: TimeOpenTriggerProps) {

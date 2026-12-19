@@ -57,7 +57,7 @@ export function LoadingOverlay({host, loading = false, fullscreen = false, backg
     return () => { releaseBusy(); releaseClass(); };
   }, [host, loading, fullscreen]);
   if (!host || !loading) return null;
-  const style = background ? { "--mp-loading-overlay-background": background } as CSSProperties : undefined;
+  const style = background ? { "--mp-loading-overlay-background-color": background } as CSSProperties : undefined;
   return createPortal(<div {...themeScope} className={"mp-loading-directive" + (fullscreen ? " mp-loading-directive--fullscreen" : "")}
     style={{...themeScope?.style, ...style}} onClickCapture={event => {
       if (!event.nativeEvent.composedPath().includes(event.currentTarget)) return;

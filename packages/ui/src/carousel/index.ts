@@ -1,5 +1,5 @@
 export { Carousel as default, Carousel, CarouselItem } from './Carousel'
-export type { CarouselInstance, CarouselItemInstance, CarouselSlotScope, CarouselProps, CarouselItemProps } from './Carousel'
+export type { CarouselInstance, CarouselItemInstance, CarouselSlotProps, CarouselProps, CarouselItemProps } from './Carousel'
 export type { CarouselToOptions } from './useCarouselNavigation'
 export type { CarouselAutoPlayConfig } from './useCarouselAutoplay'
 export { carouselProps, carouselItemProps } from './props'

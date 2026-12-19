@@ -13,7 +13,7 @@ In a single-select popup with immediate commit, clearing saves the empty value w
 | `multiple` | `boolean` | `false` | Enables array-based multiple selection and turns on `filterable` by default. |
 | `editMode` | `'popup' \| 'direct'` | `'popup'` | Defaults to the mobile `'popup'` editor; pass `'direct'` for an anchored dropdown menu. |
 | `needConfirm` | `boolean` | Single `false`, multiple `true` | Controls whether popup editing stages a draft until confirmation; adding options after clearing checks `limit` against the latest draft. |
-| `beforeCommit` | `BeforeFieldCommit<SelectValue>` | - | Commit guard receiving `({ value, previousValue }, done, { signal, event })` where `event` is the originating option activation, clear or confirm event; return a boolean or Promise, or call `done`. Rejection preserves the previously committed value. |
+| `beforeCommit` | `FormBeforeFieldCommit<SelectValue>` | - | Commit guard receiving `({ value, previousValue }, done, { signal, event })` where `event` is the originating option activation, clear or confirm event; return a boolean or Promise, or call `done`. Rejection preserves the previously committed value. |
 | `open` | `boolean` | `undefined` | Controlled visibility of the menu or popup editor; dismissing in direct mode immediately stops activation of old options, while keeping a controlled menu open allows subsequent selections normally. |
 | `defaultOpen` | `boolean` | `false` | Initial visibility in uncontrolled mode. |
 | `openTriggerTarget` | `'field' \| 'icon'` | `'field'` | Pointer opening region: the whole field or only the trailing icon button. |

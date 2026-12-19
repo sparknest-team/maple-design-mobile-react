@@ -13,5 +13,5 @@ The `beforeClose({ reason }, done, { signal, event })` guard can return a boolea
 The service promise resolves with the first selected action or `"close"` on dismissal. Selection and closing settle separately. A selection can resolve the promise while the close guard keeps the sheet present. Call `showActionSheet.close()` to request closing the active sheet through the guard. Opening another service sheet replaces the current sheet. Set or reset options with `showActionSheet.setDefaultOptions()` and `showActionSheet.resetDefaultOptions()`.
 
 ```ts
-import { ActionSheet, showActionSheet, type ActionSheetProps, type ActionSheetOptions, type ActionItem } from "@maple-design/ui-react/action-sheet";
+import { ActionSheet, showActionSheet, type ActionSheetProps, type ActionSheetOptions, type ActionSheetItem } from "@maple-design/ui-react/action-sheet";
 ```

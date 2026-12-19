@@ -145,4 +145,4 @@ export default function TrackingNumber() {
 
 `await form.validate()` 的结果类型是 `FormValidateErrors`。校验通过时返回 `undefined`，失败时可按字段名读取校验错误。`onSubmitFailed` 回调中的每项错误使用 `FormSubmitError`，也涵盖字段仍在编辑而无法提交的情况。
 
-表单编辑模式使用 `FieldEditMode`，可复用的草稿提交守卫使用 `BeforeFieldCommit`。守卫接收草稿值、原值和取消信号，触发事件为可选项。`FormEmits` 描述提交和重置回调。`FormSlots` 和 `FormItemSlots` 描述 React 内容属性，包括 `children` 及表单项的 `label`、`help`、`extra`。
+表单编辑模式使用 `FormFieldEditMode`，可复用的草稿提交守卫使用 `FormBeforeFieldCommit`。守卫接收草稿值、原值和取消信号，触发事件为可选项。`FormEmits` 描述提交和重置回调。`FormSlots` 和 `FormItemSlots` 描述 React 内容属性，包括 `children` 及表单项的 `label`、`help`、`extra`。

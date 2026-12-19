@@ -57,7 +57,7 @@
 | `defaultOpen` | `boolean` | `false` | 弹层编辑模式下的非受控初始打开状态。 |
 | `openTriggerTarget` | `'field' \| 'icon'` | `'field'` | 延迟编辑入口触发点击区域。 |
 | `popupContainer` | `string \| HTMLElement \| false` | - | 预览或延迟编辑弹层的挂载容器。 |
-| `beforeCommit` | `BeforeFieldCommit<UploadFileItem[] \| null>` | - | 延迟编辑确认提交前的守卫。 |
+| `beforeCommit` | `FormBeforeFieldCommit<UploadFileItem[] \| null>` | - | 延迟编辑确认提交前的守卫。 |
 | `clearable` | `boolean` | `false` | 延迟编辑弹层是否允许一键清空队列。 |
 | `emptyValue` | `UploadFileItem[] \| null \| (() => UploadFileItem[] \| null)` | `undefined` | 清空时写入的模型值或工厂函数。 |
 | `emptyValues` | `readonly unknown[]` | - | 自定义判为空值的列表。 |

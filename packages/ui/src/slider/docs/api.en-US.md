@@ -35,7 +35,7 @@ Range thumbs never cross each other. When `disabled`, `readOnly`, `status` or `r
 | `open` | `boolean` | `undefined` | Controlled visibility of the deferred popup editor. |
 | `defaultOpen` | `boolean` | `false` | Initial visibility of the deferred popup editor. |
 | `popupContainer` | `string \| HTMLElement \| false` | - | Mount target for the deferred popup editor. |
-| `beforeCommit` | `BeforeFieldCommit` | - | Guard run before confirming a deferred edit; return a boolean or Promise, or call `done`, and observe `context.signal` for cancellation. |
+| `beforeCommit` | `FormBeforeFieldCommit` | - | Guard run before confirming a deferred edit; return a boolean or Promise, or call `done`, and observe `context.signal` for cancellation. |
 | `clearable` | `boolean` | `false` | Enables the clear action in popup editing. |
 | `emptyValue` | `SliderModelValue \| (() => SliderModelValue)` | `undefined` | Value or factory published when cleared. |
 | `emptyValues` | `readonly unknown[]` | - | Custom values treated as empty. |

@@ -18,7 +18,7 @@ import type { ComponentSize } from "../utils/constants";
 import { createFocusRequest } from "./focus";
 import { createNameRegistry } from "./item-names";
 import { createNavMenuTree } from "./tree";
-import type { NavMenuContent, NavMenuExposed, NavMenuFieldNames, NavMenuKey, NavMenuMode, NavMenuNode,
+import type { NavMenuContent, NavMenuExpose, NavMenuFieldNames, NavMenuKey, NavMenuMode, NavMenuNode,
   NavMenuOption, NavMenuPopupLayout, NavMenuRenderContext } from "./types";
 
 const base="mp-nav-menu";
@@ -29,26 +29,26 @@ const emptyOptions:NavMenuOption[]=[];
 type Key=NavMenuKey | null;
 type Surface=Pick<OverlayProps,"popupContainer"|"lockScroll"|"overlayClosable"|"escToClose"|"zIndex">;
 export interface NavMenuProps extends HTMLAttributes<HTMLDivElement>,Surface {
-  ref?:Ref<NavMenuExposed>; activeItem?:Key; defaultActiveItem?:Key; onActiveItemChange?:(key:Key)=>void;
+  ref?:Ref<NavMenuExpose>; activeItem?:Key; defaultActiveItem?:Key; onActiveItemChange?:(key:Key)=>void;
   mode?:NavMenuMode; size?:ComponentSize; disabled?:boolean; overlay?:boolean; popupClass?:string;
 }
-export interface NavMenuItemSlotContext {
+export interface NavMenuItemSlotProps {
   value:Key; selectedOption?:NavMenuOption; active:boolean; open:boolean;
   select:(value:Key,event?:Event)=>void; close:()=>void;
 }
-export interface NavMenuItemExposed { close():void; select(key:Key,event?:Event):void; setOpen(open:boolean):void }
+export interface NavMenuItemExpose { close():void; select(key:Key,event?:Event):void; setOpen(open:boolean):void }
 export interface NavMenuItemProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>,"name"|"value"|"defaultValue"|"onSelect"|"onChange"|"children"> {
-  ref?:Ref<NavMenuItemExposed>; name?:NavMenuKey; value?:Key; defaultValue?:Key; label?:NavMenuContent;
+  ref?:Ref<NavMenuItemExpose>; name?:NavMenuKey; value?:Key; defaultValue?:Key; label?:NavMenuContent;
   options?:NavMenuOption[]; fieldNames?:NavMenuFieldNames; highlight?:boolean; open?:boolean; defaultOpen?:boolean;
   hideOnSelect?:boolean; unmountOnClose?:boolean; popupContainer?:OverlayProps["popupContainer"];
   popupClass?:string; popupStyle?:CSSProperties; popupLayout?:NavMenuPopupLayout; optionsMode?:"vertical"|"horizontal";
   onValueChange?:(value:Key)=>void; onChange?:(value:Key)=>void; onSelect?:(value:Key,option?:NavMenuOption,event?:Event)=>void; onOpenChange?:(open:boolean)=>void;
-  children?:ReactNode | ((scope:NavMenuItemSlotContext)=>ReactNode);
-  renderIcon?:(scope:NavMenuItemSlotContext)=>ReactNode;
+  children?:ReactNode | ((scope:NavMenuItemSlotProps)=>ReactNode);
+  renderIcon?:(scope:NavMenuItemSlotProps)=>ReactNode;
   renderOptionLabel?:(scope:NavMenuRenderContext)=>ReactNode;
   renderOptionIcon?:(scope:NavMenuRenderContext)=>ReactNode;
   renderOptionExtra?:(scope:NavMenuRenderContext)=>ReactNode;
-  renderLabel?:(scope:NavMenuItemSlotContext)=>ReactNode; renderContent?:(scope:NavMenuItemSlotContext)=>ReactNode;
+  renderLabel?:(scope:NavMenuItemSlotProps)=>ReactNode; renderContent?:(scope:NavMenuItemSlotProps)=>ReactNode;
 }
 type PanelState = { shown: boolean; container: OverlayProps["popupContainer"] };
 interface Host {
@@ -56,7 +56,7 @@ interface Host {
   registerName:ReturnType<typeof createNameRegistry>;
   serverName?:ReturnType<typeof createNameRegistry>;
   initialOpen:(id:string, hydrating:boolean)=>boolean;
-  register:(id:string,fn:NavMenuItemExposed)=>()=>void; activate:(id:string)=>boolean;
+  register:(id:string,fn:NavMenuItemExpose)=>()=>void; activate:(id:string)=>boolean;
   reportPanel:(id:string, panel:PanelState | null)=>void; surface:ReturnType<typeof createNavMenuSurfaceStore>;
 }
 const Context=createContext<Host|null>(null);
@@ -89,7 +89,7 @@ function useCommittedCommands<T>(commands: T) {
   useLayoutEffect(() => () => { current.current = null; }, []);
   return current;
 }
-const Root=forwardRef<NavMenuExposed,NavMenuProps>(function Root(props,ref) {
+const Root=forwardRef<NavMenuExpose,NavMenuProps>(function Root(props,ref) {
   const {activeItem,defaultActiveItem=null,onActiveItemChange,mode,size,disabled,overlay,popupClass,popupContainer,lockScroll,
     escToClose,overlayClosable,zIndex,className,children,...attrs}=props;
   const [local,setLocal]=useState<Key>(defaultActiveItem),[anchor,setAnchor]=useState<HTMLDivElement|null>(null);
@@ -119,9 +119,9 @@ const Root=forwardRef<NavMenuExposed,NavMenuProps>(function Root(props,ref) {
   const level=zIndex ?? allocatedLevel;
   const [surface]=useState(createNavMenuSurfaceStore);
   useLayoutEffect(()=>surface.publish({outlet,bounds,level}),[surface,outlet,bounds,level]);
-  const entries=useRef(new Map<string,NavMenuItemExposed>());
+  const entries=useRef(new Map<string,NavMenuItemExpose>());
   const generation=useRef(0);
-  const [register]=useState(()=> (id:string,item:NavMenuItemExposed)=>{entries.current.set(id,item);return ()=>{entries.current.delete(id);};});
+  const [register]=useState(()=> (id:string,item:NavMenuItemExpose)=>{entries.current.set(id,item);return ()=>{entries.current.delete(id);};});
   const [reserve]=useState(createReservation);
   const [registerName]=useState(createNameRegistry);
   const hydrating=useSyncExternalStore(noSubscription,clientSnapshot,serverSnapshot);
@@ -143,7 +143,7 @@ const Root=forwardRef<NavMenuExposed,NavMenuProps>(function Root(props,ref) {
     }
     return generation.current===request;
   },[]);
-  const committed = useCommittedCommands<NavMenuExposed>({
+  const committed = useCommittedCommands<NavMenuExpose>({
     close: () => { coordinate(); },
     resize: () => bump(n => n + 1),
     setActiveItem: select,
@@ -174,7 +174,7 @@ const Root=forwardRef<NavMenuExposed,NavMenuProps>(function Root(props,ref) {
   </Context.Provider>;
 });
 function content(value:NavMenuContent,scope:NavMenuRenderContext) {return typeof value==="function" ? value(scope) : value;}
-const ItemControl=forwardRef<NavMenuItemExposed,NavMenuItemProps>(function NavMenuItem({name,value,defaultValue=null,label,options=emptyOptions,fieldNames,highlight,open,defaultOpen=false,
+const ItemControl=forwardRef<NavMenuItemExpose,NavMenuItemProps>(function NavMenuItem({name,value,defaultValue=null,label,options=emptyOptions,fieldNames,highlight,open,defaultOpen=false,
   hideOnSelect=true,unmountOnClose=false,popupContainer,popupClass,popupStyle,popupLayout="full-width",optionsMode="vertical",
   onValueChange,onChange,onSelect,onOpenChange,children,renderContent,renderLabel,renderIcon,renderOptionLabel,renderOptionIcon,renderOptionExtra,disabled,className,onClick,onKeyDown,id,...attrs},ref) {
   const inheritedAncestry=useContext(CardAncestors),inheritedPopup=useContext(PopupParent);
@@ -255,8 +255,8 @@ const ItemControl=forwardRef<NavMenuItemExposed,NavMenuItemProps>(function NavMe
     onSelect?.(key,node?.option,event);
     if(hideOnSelect)api.close();
   }
-  const committed = useCommittedCommands<NavMenuItemExposed>({select,close,setOpen});
-  const [api] = useState<NavMenuItemExposed>(() => ({
+  const committed = useCommittedCommands<NavMenuItemExpose>({select,close,setOpen});
+  const [api] = useState<NavMenuItemExpose>(() => ({
     select: (key, event) => committed.current?.select(key, event),
     close: () => committed.current?.close(),
     setOpen: next => committed.current?.setOpen(next),
@@ -344,5 +344,5 @@ const ItemControl=forwardRef<NavMenuItemExposed,NavMenuItemProps>(function NavMe
     {surface}
   </div>;
 });
-export const NavMenuItem=withPropsDefaults<NavMenuItemProps,NavMenuItemExposed>(ItemControl,navMenuItemProps);
-export const NavMenu=Object.assign(withPropsDefaults<NavMenuProps,NavMenuExposed>(Root,navMenuProps),{Item:NavMenuItem});
+export const NavMenuItem=withPropsDefaults<NavMenuItemProps,NavMenuItemExpose>(ItemControl,navMenuItemProps);
+export const NavMenu=Object.assign(withPropsDefaults<NavMenuProps,NavMenuExpose>(Root,navMenuProps),{Item:NavMenuItem});

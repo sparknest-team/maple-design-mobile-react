@@ -39,7 +39,7 @@ Import `Menu`, `MenuOption`, `MenuProps` and `MenuInstance` from `@maple-design/
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | Single child element used as the menu trigger. |
-| `renderReference` | `(scope: TriggerReferenceScope) => ReactNode` | Custom reference renderer; spread the bindings from `scope.bindReference()` onto the rendered trigger element. |
+| `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | Custom reference renderer; spread the bindings from `scope.bindReference()` onto the rendered trigger element. |
 | `optionLabel` | `(context: MenuRenderContext) => ReactNode` | Customizes option labels from `{ option, active, level }`. |
 | `optionIcon` | `(context: MenuRenderContext) => ReactNode` | Customizes leading option icons from `{ option, active, level }`. |
 | `optionExtra` | `(context: MenuRenderContext) => ReactNode` | Customizes trailing option extras from `{ option, active, level }`. |
@@ -70,7 +70,7 @@ Import `Menu`, `MenuOption`, `MenuProps` and `MenuInstance` from `@maple-design/
 | `close` | `() => void` | Closes the menu. |
 | `resize` | `() => void` | Recomputes the popup position and layout. |
 | `focusReference` | `() => void` | Returns focus to the reference element. |
-| `setReference` | `(reference?: Reference) => void` | Dynamically updates the external reference element. |
+| `setReference` | `(reference?: TriggerReference) => void` | Dynamically updates the external reference element. |
 
 ### MenuOption Props
 

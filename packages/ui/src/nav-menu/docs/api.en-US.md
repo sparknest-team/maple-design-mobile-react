@@ -69,10 +69,10 @@ The first open entry supplies the mount target for the group. Backdrop clicks an
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
 | `label` | `ReactNode \| ((context: NavMenuRenderContext) => ReactNode)` | Entry button label content. |
-| `children` | `ReactNode \| ((scope: NavMenuItemSlotContext) => ReactNode)` | Custom trigger content or render function receiving `{ value, selectedOption, active, open, select, close }`. |
-| `renderLabel` | `(scope: NavMenuItemSlotContext) => ReactNode` | Customizes the entry button label from the item slot context. |
-| `renderIcon` | `(scope: NavMenuItemSlotContext) => ReactNode` | Customizes the trailing indicator icon from the item slot context. |
-| `renderContent` | `(scope: NavMenuItemSlotContext) => ReactNode` | Renders custom panel content; use `scope.select` and `scope.close` to commit and dismiss. |
+| `children` | `ReactNode \| ((scope: NavMenuItemSlotProps) => ReactNode)` | Custom trigger content or render function receiving `{ value, selectedOption, active, open, select, close }`. |
+| `renderLabel` | `(scope: NavMenuItemSlotProps) => ReactNode` | Customizes the entry button label from the item slot context. |
+| `renderIcon` | `(scope: NavMenuItemSlotProps) => ReactNode` | Customizes the trailing indicator icon from the item slot context. |
+| `renderContent` | `(scope: NavMenuItemSlotProps) => ReactNode` | Renders custom panel content; use `scope.select` and `scope.close` to commit and dismiss. |
 | `renderOptionLabel` | `(scope: NavMenuRenderContext) => ReactNode` | Customizes option labels from `{ option, active, expanded, level }`. |
 | `renderOptionIcon` | `(scope: NavMenuRenderContext) => ReactNode` | Customizes leading option icons from `{ option, active, expanded, level }`. |
 | `renderOptionExtra` | `(scope: NavMenuRenderContext) => ReactNode` | Customizes trailing option extras from `{ option, active, expanded, level }`. |

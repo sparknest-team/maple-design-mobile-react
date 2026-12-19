@@ -41,7 +41,7 @@ import {VirtualViewport,type VirtualViewportOptions} from "./features/virtual/Vi
 import {createVirtualRowPlan,type VirtualRowPositions} from "./features/virtual/row-plan";
 import {SortTitle} from "./desktop/SortTitle";
 import {useTablePage} from "./features/pagination/state";
-import type {TableComponents, TableDraggable, TableBorder, TableChangeExtra, TableColumnData, TableData, TableDataWithRaw, TablePaginationConfig, TablePaginationScope, TableRowKey, TableOperationColumn} from "./types";
+import type {TableComponents, TableDraggable, TableBorder, TableChangeExtra, TableColumnData, TableData, TableDataWithRaw, TablePaginationConfig, TablePaginationSlotProps, TableRowKey, TableOperationColumn} from "./types";
 
 export interface TableInstance extends HTMLDivElement {
   expand(keys:TableRowKey | TableRowKey[], expanded?:boolean):void;
@@ -95,7 +95,7 @@ export interface TableProps extends Omit<HTMLAttributes<HTMLDivElement>, "dir" |
   stickyPagination?: boolean | number;
   paginationLeft?: ReactNode;
   paginationRight?: ReactNode;
-  renderPagination?: (scope: TablePaginationScope) => ReactNode;
+  renderPagination?: (scope: TablePaginationSlotProps) => ReactNode;
   onPageChange?: (page:number) => void;
   onPageSizeChange?: (size:number) => void;
   renderCell?: (scope:CellScope) => ReactNode;

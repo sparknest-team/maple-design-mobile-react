@@ -1,6 +1,6 @@
 ## Trigger API
 
-Import `Trigger` and types `TriggerProps`, `TriggerInstance`, `TriggerReferenceScope`, `TriggerEvent`, `TriggerPlacement`, `TriggerStrategy`, `TriggerPopupTranslate`, `Reference` from `@maple-design/ui-react/trigger`, and load its stylesheet from `@maple-design/ui-react/trigger/style`.
+Import `Trigger` and types `TriggerProps`, `TriggerInstance`, `TriggerReferenceSlotProps`, `TriggerEvent`, `TriggerPlacement`, `TriggerStrategy`, `TriggerPopupTranslate`, `TriggerReference` from `@maple-design/ui-react/trigger`, and load its stylesheet from `@maple-design/ui-react/trigger/style`.
 
 ### Props
 
@@ -57,7 +57,7 @@ The reference element and popup can live in separate containers; positioning acr
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | Single child element used as the reference anchor. |
-| `renderReference` | `(scope: TriggerReferenceScope) => ReactNode` | Custom reference renderer using `scope.open` and `scope.bindReference()`. |
+| `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | Custom reference renderer using `scope.open` and `scope.bindReference()`. |
 | `content` | `ReactNode` | Popup body content. |
 
 ### Event Callbacks
@@ -82,7 +82,7 @@ The reference element and popup can live in separate containers; positioning acr
 | `close` | `() => void` | Closes the popup. |
 | `resize` | `() => void` | Remeasures and repositions the open popup. |
 | `focusReference` | `() => void` | Returns focus to the reference element. |
-| `setReference` | `(target?: Reference) => void` | Dynamically updates the external reference element. |
+| `setReference` | `(target?: TriggerReference) => void` | Dynamically updates the external reference element. |
 | `getReference` | `() => HTMLElement \| SVGElement \| undefined` | Returns the currently resolved reference element. |
 | `isTopLayer` | `(event?: Event) => boolean` | Checks whether this popup is the top layer or owns the given event. |
 | `allowClose` | `() => void` | Releases focus hold so blur dismissal can proceed. |

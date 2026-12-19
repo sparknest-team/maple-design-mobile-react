@@ -42,4 +42,4 @@ Breakpoint minimum widths in pixels
 
 Both the package root and the component entry export `Col`, `_ColComponent` and `colProps`. Use `Col.setPropsDefaults` to configure defaults. The ref points to the rendered div.
 
-Exported types include `ColProps`, `ColBreakpoint`, `ColSizeDescriptor`, `FlexType`, `ColInstance`.
+Exported types include `ColProps`, `ColBreakpoint`, `ColSizeDescriptor`, `ColFlex`, `ColInstance`.

@@ -1,6 +1,6 @@
 ## Table API
 
-从 `@maple-design/ui-react/table` 导入 `Table`、`TableColumn`、`defineTableConfig`、结构组件 `Thead`、`Tbody`、`Tr`、`Th`、`Td` 及类型 `TableProps`、`TableInstance`、`TableColumnData`、`TablePaginationConfig`、`TablePaginationScope`，从 `@maple-design/ui-react/table/style` 导入样式。
+从 `@maple-design/ui-react/table` 导入 `Table`、`TableColumn`、`defineTableConfig`、结构组件 `Thead`、`Tbody`、`Tr`、`Th`、`Td` 及类型 `TableProps`、`TableInstance`、`TableColumnData`、`TablePaginationConfig`、`TablePaginationSlotProps`，从 `@maple-design/ui-react/table/style` 导入样式。
 
 ### Table 属性
 
@@ -62,7 +62,7 @@ React `Activity` 隐藏表格时，尚未完成的子行异步加载失效；恢
 | `footer` | `ReactNode` | 表格底部页脚内容。 |
 | `paginationLeft` | `ReactNode` | 分页控件左侧附加内容。 |
 | `paginationRight` | `ReactNode` | 分页控件右侧附加内容。 |
-| `renderPagination` | `(scope: TablePaginationScope) => ReactNode` | 仅替换表格管理的分页器主体，接收 `{ page, pageSize, total, onChange, onPageSizeChange }`。 |
+| `renderPagination` | `(scope: TablePaginationSlotProps) => ReactNode` | 仅替换表格管理的分页器主体，接收 `{ page, pageSize, total, onChange, onPageSizeChange }`。 |
 | `renderExpandRow` | `(record: TableData) => ReactNode` | 自定义展开行详情内容。 |
 | `renderExpandIcon` | `(expanded: boolean, record: TableData) => ReactNode` | 自定义行展开/收起按钮图标。 |
 | `renderDragHandleIcon` | `() => ReactNode` | 自定义拖拽手柄列图标。 |

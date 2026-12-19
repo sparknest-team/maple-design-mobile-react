@@ -29,9 +29,9 @@ const subscribeToHydration = () => () => {};
 const clientSnapshot = () => false;
 const serverSnapshot = () => true;
 
-export type Reference = HTMLElement | SVGElement | string;
+export type TriggerReference = HTMLElement | SVGElement | string;
 
-export interface TriggerReferenceScope {
+export interface TriggerReferenceSlotProps {
   open: boolean;
   bindReference(): HTMLAttributes<Element>;
   bindReference<P extends object>(attributes: P & HTMLAttributes<Element>): P & HTMLAttributes<Element>;
@@ -40,8 +40,8 @@ export interface TriggerReferenceScope {
 export type PopupContainer = string | HTMLElement | false;
 
 export interface AnchoredPopupProps {
-  renderReference?: (scope: TriggerReferenceScope) => ReactNode;
-  reference?: Reference;
+  renderReference?: (scope: TriggerReferenceSlotProps) => ReactNode;
+  reference?: TriggerReference;
   children?: ReactElement<HTMLAttributes<HTMLElement>>;
   open?: boolean;
   defaultOpen?: boolean;
@@ -98,7 +98,7 @@ export interface PopupInstance {
   close(): void;
   resize(): void;
   focusReference(): void;
-  setReference(target?: Reference): void;
+  setReference(target?: TriggerReference): void;
   getReference(): HTMLElement | SVGElement | undefined;
   isTopLayer(event?: Event): boolean;
   allowClose(): void;
@@ -196,9 +196,9 @@ export const AnchoredPopup = forwardRef<PopupInstance, PopupViewProps>(function 
   const [fallbackWrap, setFallbackWrap] = useState(false);
   const hydrating = useSyncExternalStore(subscribeToHydration, clientSnapshot, serverSnapshot);
   const [host, setHost] = useState<HTMLDivElement | null>(null);
-  const [override, setOverride] = useState<Reference>();
-  const requestedOverride = useRef<Reference | undefined>(undefined);
-  const setReference = useCallback((target?: Reference) => {
+  const [override, setOverride] = useState<TriggerReference>();
+  const requestedOverride = useRef<TriggerReference | undefined>(undefined);
+  const setReference = useCallback((target?: TriggerReference) => {
     requestedOverride.current = target;
     setOverride(target);
   }, []);
@@ -222,7 +222,7 @@ export const AnchoredPopup = forwardRef<PopupInstance, PopupViewProps>(function 
     setBoundAnchor(element);
   }, []);
   const [anchor, setAnchor] = useState<HTMLElement | SVGElement | null>(null);
-  const resolveAnchor = useCallback((reference?: Reference) => {
+  const resolveAnchor = useCallback((reference?: TriggerReference) => {
     const ownerDoc = directAnchorRef.current?.ownerDocument
       ?? boundAnchorRef.current?.ownerDocument
       ?? wrapper?.ownerDocument

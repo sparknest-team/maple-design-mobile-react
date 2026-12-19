@@ -37,14 +37,14 @@
 
 ### Carousel 渲染属性
 
-`CarouselSlotScope` 包含实例导航方法（`next`、`prev`、`to`、`resize`）以及当前状态 `{ slideNumber, length, hovering }`。
+`CarouselSlotProps` 包含实例导航方法（`next`、`prev`、`to`、`resize`）以及当前状态 `{ slideNumber, length, hovering }`。
 
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
 | `children` | `ReactNode` | 轮播列表内容，由一组 `Carousel.Item` 组成。 |
-| `renderPrev` | `(scope: CarouselSlotScope) => ReactNode` | 自定义“上一页”切换控件。 |
-| `renderNext` | `(scope: CarouselSlotScope) => ReactNode` | 自定义“下一页”切换控件。 |
-| `renderIndicator` | `(scope: CarouselSlotScope) => ReactNode` | 自定义分页指示器区域内容。 |
+| `renderPrev` | `(scope: CarouselSlotProps) => ReactNode` | 自定义“上一页”切换控件。 |
+| `renderNext` | `(scope: CarouselSlotProps) => ReactNode` | 自定义“下一页”切换控件。 |
+| `renderIndicator` | `(scope: CarouselSlotProps) => ReactNode` | 自定义分页指示器区域内容。 |
 
 ### Carousel 事件回调
 

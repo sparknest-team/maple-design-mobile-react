@@ -51,10 +51,10 @@ Reduced-motion system preferences (`prefers-reduced-motion`) disable marquee ani
 | `--mp-notice-bar-close-margin` | Trailing close or action spacing in LTR reading direction. |
 | `--mp-notice-bar-close-margin-rtl` | Trailing close or action spacing in RTL reading direction. |
 | `--mp-notice-bar-info-color` | Text color for `info` notices. |
-| `--mp-notice-bar-info-background` | Background color for `info` notices. |
+| `--mp-notice-bar-info-background-color` | Background color for `info` notices. |
 | `--mp-notice-bar-success-color` | Text color for `success` notices. |
-| `--mp-notice-bar-success-background` | Background color for `success` notices. |
+| `--mp-notice-bar-success-background-color` | Background color for `success` notices. |
 | `--mp-notice-bar-warning-color` | Text color for `warning` notices. |
-| `--mp-notice-bar-warning-background` | Background color for `warning` notices. |
+| `--mp-notice-bar-warning-background-color` | Background color for `warning` notices. |
 | `--mp-notice-bar-danger-color` | Text color for `danger` notices. |
-| `--mp-notice-bar-danger-background` | Background color for `danger` notices. |
+| `--mp-notice-bar-danger-background-color` | Background color for `danger` notices. |

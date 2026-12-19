@@ -351,7 +351,7 @@ export type TablePaginationConfig = Omit<import('../pagination').PaginationProps
   align?: 'start' | 'end'
 }
 
-export interface TablePaginationScope {
+export interface TablePaginationSlotProps {
   page: number
   pageSize: number
   total: number

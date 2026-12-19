@@ -57,7 +57,7 @@ Supplying the `value` prop opts the field into controlled mode even when its val
 | `suffix` | `ReactNode` | Trailing field content. |
 | `renderSeparator` | `() => ReactNode` | Customizes the separator node between start and end inputs. |
 | `renderSelected` | `() => ReactNode` | Customizes the selected range display inside the field. |
-| `renderSuffixIcon` | `(scope: TimeSuffixIconScope) => ReactNode` | Customizes the trailing trigger icon. |
+| `renderSuffixIcon` | `(scope: TimeSuffixIconSlotProps) => ReactNode` | Customizes the trailing trigger icon. |
 | `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Customizes the clear button icon. |
 | `renderRead` | `(scope: { value: TimeRangeModelValue; text: string }) => ReactNode` | Customizes formatted `readPretty` content. |
 | `renderExtra` | `() => ReactNode` | Customizes supplementary footer content inside the range panel. |
