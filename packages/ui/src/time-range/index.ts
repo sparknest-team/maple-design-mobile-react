@@ -9,8 +9,8 @@ export type { TimeInstance as TimeRangeInstance } from "../time/Time";
 export { timeRangeProps, timeRangePickerProps } from "./props";
 
 export type TimeRangePickerInstance = HTMLDivElement;
-export type TimeRangeReadScope = Parameters<NonNullable<TimeRangeProps["renderRead"]>>[0];
-export type TimeRangeActionsScope = Parameters<NonNullable<TimeRangeProps["renderActions"]>>[0];
+export type TimeRangeReadSlotProps = Parameters<NonNullable<TimeRangeProps["renderRead"]>>[0];
+export type TimeRangeActionsSlotProps = Parameters<NonNullable<TimeRangeProps["renderActions"]>>[0];
 export type { TimeInstance as TimeRangeExpose } from "../time/Time";
 export type TimeRangeEditMode = NonNullable<TimeRangeProps["editMode"]>;
 export type TimeRangePickerPresentation = NonNullable<import("./TimeRangePicker").TimeRangePickerProps["presentation"]>;

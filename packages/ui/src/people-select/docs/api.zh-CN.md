@@ -30,7 +30,7 @@
 | `chat` | `(person: PeopleSelectOption) => void \| Promise<unknown>` | - | 点击聊天按钮时调用的业务实现函数。 |
 | `editMode` | `'popup' \| 'direct'` | `'popup'` | 编辑交互模式：移动端弹层或直接下拉菜单。 |
 | `needConfirm` | `boolean` | - | 弹层编辑模式下是否需要点击确认才提交选择。 |
-| `beforeCommit` | `BeforeFieldCommit` | - | 延迟编辑提交前的异步守卫，接收 `({ value, previousValue }, done, context)`，可返回布尔值、Promise 或调用 `done`，并通过 `context.signal` 监听取消。 |
+| `beforeCommit` | `FormBeforeFieldCommit` | - | 延迟编辑提交前的异步守卫，接收 `({ value, previousValue }, done, context)`，可返回布尔值、Promise 或调用 `done`，并通过 `context.signal` 监听取消。 |
 | `open` | `boolean` | `undefined` | 受控控制下拉或编辑弹层的打开状态。 |
 | `defaultOpen` | `boolean` | `false` | 非受控初始打开状态。 |
 | `popupContainer` | `string \| HTMLElement \| false` | - | 下拉或弹层挂载目标容器。 |
@@ -51,7 +51,7 @@
 | `renderOption` | `(person: PeopleSelectOption) => ReactNode` | 自定义候选人员行内容。 |
 | `renderLabel` | `(person: PeopleSelectOption) => ReactNode` | 自定义已选人员标签内容。 |
 | `renderActions` | `(scope: { person: PeopleSelectOption; disabled: boolean }) => ReactNode` | 自定义人员名片右侧联系操作区内容。 |
-| `renderRead` | `(scope: PeopleSelectReadScope) => ReactNode` | 自定义阅读态或 `isLabel` 展示内容，接收 `{ value, person, people, text }`。 |
+| `renderRead` | `(scope: PeopleSelectReadSlotProps) => ReactNode` | 自定义阅读态或 `isLabel` 展示内容，接收 `{ value, person, people, text }`。 |
 
 ### 事件回调
 

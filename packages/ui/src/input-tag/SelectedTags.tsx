@@ -4,14 +4,14 @@ import { Tag, type TagProps } from "../tag";
 import { useI18n } from "../locale-provider/LocaleProvider";
 
 export type TagValue = string | number;
-export interface TagData {
+export interface InputTagData {
   value?: TagValue;
   label?: string;
   closable?: boolean;
   tagProps?: TagProps;
   [field: string]: unknown;
 }
-export type InputTagItem = TagValue | TagData;
+export type InputTagItem = TagValue | InputTagData;
 export type InputTagValue = InputTagItem | InputTagItem[] | null;
 export interface InputTagOptionGroup { isGroup: true; label: string; options: InputTagOption[] }
 export type InputTagOption = InputTagItem | InputTagOptionGroup;
@@ -19,17 +19,17 @@ export interface InputTagFieldNames { value?: string; label?: string; closable?:
 
 export interface TagLabels {
   options?: readonly InputTagOption[];
-  cachedOptions?: ReadonlyMap<TagValue,TagData>;
+  cachedOptions?: ReadonlyMap<TagValue,InputTagData>;
   fieldNames?: InputTagFieldNames;
-  fallbackOption?: (value: TagValue) => TagData | null | undefined;
-  formatLabel?: (data: TagData) => string;
+  fallbackOption?: (value: TagValue) => InputTagData | null | undefined;
+  formatLabel?: (data: InputTagData) => string;
 }
 export function tagItems(value: InputTagValue, multiple: boolean): InputTagItem[] {
   if (value === null) return [];
   return Array.isArray(value) ? (multiple ? value : value.slice(0,1)) : [value];
 }
 export function indexCandidates(options: readonly InputTagOption[], valueField: string, labelField: string) {
-  const map = new Map<TagValue,TagData>();
+  const map = new Map<TagValue,InputTagData>();
   function visit(items: readonly InputTagOption[]) {
     for (const option of items) {
       if (typeof option === "number" || typeof option === "string") {
@@ -37,7 +37,7 @@ export function indexCandidates(options: readonly InputTagOption[], valueField: 
       } else if (option.isGroup === true && Array.isArray(option.options)) {
         visit(option.options);
       } else {
-        const data = option as TagData, key = data[valueField];
+        const data = option as InputTagData, key = data[valueField];
         if ((typeof key === "number" || typeof key === "string") && !map.has(key)) map.set(key,data);
       }
     }
@@ -47,7 +47,7 @@ export function indexCandidates(options: readonly InputTagOption[], valueField: 
 }
 export interface SelectedTag {
   item: InputTagItem;
-  data: TagData;
+  data: InputTagData;
   value: TagValue | undefined;
   label: string;
   closable: boolean;
@@ -102,7 +102,7 @@ interface SelectedTagsProps {
   blocked?: boolean;
   maxTagCount?: number;
   tagNowrap?: boolean;
-  renderLabel?: (data:TagData) => ReactNode;
+  renderLabel?: (data:InputTagData) => ReactNode;
   onRemove: (index:number, event:Event) => void;
 }
 export function SelectedTags({tags,blocked,maxTagCount = 0,tagNowrap,renderLabel,onRemove}: SelectedTagsProps) {

@@ -57,7 +57,7 @@
 | `suffix` | `ReactNode` | 字段后置内容节点。 |
 | `renderSeparator` | `() => ReactNode` | 自定义起止输入端之间的分隔节点。 |
 | `renderSelected` | `() => ReactNode` | 自定义字段内已选时间范围的展示内容。 |
-| `renderSuffixIcon` | `(scope: TimeSuffixIconScope) => ReactNode` | 自定义尾部时间触发图标。 |
+| `renderSuffixIcon` | `(scope: TimeSuffixIconSlotProps) => ReactNode` | 自定义尾部时间触发图标。 |
 | `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空按钮图标。 |
 | `renderRead` | `(scope: { value: TimeRangeModelValue; text: string }) => ReactNode` | 自定义 `readPretty` 纯阅读态展示内容。 |
 | `renderExtra` | `() => ReactNode` | 自定义面板底部附加说明区。 |

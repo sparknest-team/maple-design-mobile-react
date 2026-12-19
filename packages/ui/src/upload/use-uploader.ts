@@ -12,7 +12,7 @@ import {isAcceptedFile} from "./utils/accept";
 import {createUploadUid} from "./utils/uid";
 import {resolveThumbnailUrl} from "./utils/thumbnail";
 
-export interface UseUploaderOptions extends UploadTransportProps {
+export interface UploadUseUploaderOptions extends UploadTransportProps {
   value?:UploadFileItem[]|null;
   defaultValue?:UploadFileItem[];
   multiple?:boolean;
@@ -33,7 +33,7 @@ export interface UseUploaderOptions extends UploadTransportProps {
   onValueChange?:(files:UploadFileItem[])=>void;
 }
 
-export function useUploader(options:UseUploaderOptions) {
+export function useUploader(options:UploadUseUploaderOptions) {
   return useUploadControl(options,true);
 }
 
@@ -42,7 +42,7 @@ function matchesFile(item: FileIdentity, target: FileIdentity) {
   return item.uid === target.uid && item.file === target.file && item.url === target.url;
 }
 
-export function useUploadControl(options:UseUploaderOptions & {canInteract?: () => boolean},active:boolean,keepUrl?:(url:string)=>boolean) {
+export function useUploadControl(options:UploadUseUploaderOptions & {canInteract?: () => boolean},active:boolean,keepUrl?:(url:string)=>boolean) {
   const queue=useUploadQueue(options);
   useVideoDurations(queue,active);
   const guards=usePendingFeedback();
@@ -138,7 +138,7 @@ export function useUploadControl(options:UseUploaderOptions & {canInteract?: () 
   function sameTarget(previous:FileIdentity) {
     return latest.current.queue.getFiles().some(item=>matchesFile(item,previous));
   }
-  function fileLimit(file: File, existing: UploadFileItem[], config: UseUploaderOptions): UploadRejectedFile["reason"] | undefined {
+  function fileLimit(file: File, existing: UploadFileItem[], config: UploadUseUploaderOptions): UploadRejectedFile["reason"] | undefined {
     if (!isAcceptedFile(file, config.accept)) return "accept";
     if (config.maxFileSize !== undefined && file.size > config.maxFileSize) return "max-file-size";
     const total = existing.reduce((sum, item) => sum + (item.size ?? 0), 0);

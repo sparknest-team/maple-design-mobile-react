@@ -3,7 +3,7 @@ export type { SelectProps } from "./Select";
 export type { SelectInstance, SelectInstance as SelectExpose, SelectTriggerOptions } from "./DirectSelect";
 export type { SelectOptionsLoader } from "./useSelectSource";
 export type { SelectEmptyValue, SelectOption, SelectOptionData, SelectOptionTagProps,
-  SelectOptionGroup, SelectFieldNames, FilterOption, OptionSearchField } from "./options";
+  SelectOptionGroup, SelectFieldNames, SelectFilterOption, OptionSearchField } from "./options";
 export type SelectEditMode = "direct" | "popup";
 export { Option, Option as _OptionComponent, Optgroup, Optgroup as _OptgroupComponent, optionProps, optgroupProps } from "./declarative";
 export type { OptionProps, OptgroupProps } from "./declarative";

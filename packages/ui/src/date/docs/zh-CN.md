@@ -44,7 +44,7 @@
 
 日期浮层使用 `--mp-date-picker-popover-max-height` 限制高度。内容超出时可滚动日期区域，底部操作仍可点击。独立日期面板的首选宽度可通过 `--mp-date-picker-panel-preferred-width` 设置。
 
-在分页日历中依次选择范围的起止值时，选定起点后，可用鼠标移到另一个日期、月份或年份预览区间。移出网格会清除预览，点击终点才会完成选择。可用 `--mp-date-picker-range-preview-background` 与 `--mp-date-picker-range-preview-outline` 分别设置预览底色和端点轮廓。
+在分页日历中依次选择范围的起止值时，选定起点后，可用鼠标移到另一个日期、月份或年份预览区间。移出网格会清除预览，点击终点才会完成选择。可用 `--mp-date-picker-range-preview-background-color` 与 `--mp-date-picker-range-preview-outline` 分别设置预览底色和端点轮廓。
 
 自定义操作区可使用 `.mp-date__toolbar` 和 `.mp-date__title`。通过 `--mp-date-toolbar-height`、`--mp-date-toolbar-padding`、`--mp-date-title-text-color` 和 `--mp-date-title-font-size` 控制其尺寸和文字样式。
 

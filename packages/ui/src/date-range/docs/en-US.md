@@ -52,7 +52,7 @@ In popup mode, calling `focus()` opens the editor and moves focus into the panel
 
 When a range has a value, either date can open its popup. Press Enter, Space, or Arrow Down to open it. Escape returns focus to the same endpoint. Endpoint grouping starts with the start date. Select the end date inside the panel to edit it. Read-only dates remain focusable, and disabled dates are skipped. Clear the range inside the popup and confirm to apply the change.
 
-In endpoint grouping, set `--mp-date-range-picker-summary-touch-height` to adjust the minimum height of the start and end summary buttons. Use `--mp-date-range-picker-summary-active-background` for the active endpoint’s background.
+In endpoint grouping, set `--mp-date-range-picker-summary-touch-height` to adjust the minimum height of the start and end summary buttons. Use `--mp-date-range-picker-summary-active-background-color` for the active endpoint’s background.
 
 When editing a date and time by endpoint, set `--mp-date-range-picker-quick-time-width` to size the half-hour column beside the calendar. Customize wheel headings with `--mp-date-range-picker-column-label-height`, `--mp-date-range-picker-column-label-font-size`, and `--mp-date-range-picker-column-label-color`.
 

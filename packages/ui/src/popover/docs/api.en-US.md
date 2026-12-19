@@ -28,7 +28,7 @@ Import `Popover`, `PopoverProps` and `PopoverInstance` from `@maple-design/ui-re
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | Single child element used as the reference trigger. |
-| `renderReference` | `(scope: TriggerReferenceScope) => ReactNode` | Custom reference renderer; apply `scope.bindReference()` attributes to the rendered trigger element. |
+| `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | Custom reference renderer; apply `scope.bindReference()` attributes to the rendered trigger element. |
 | `title` | `ReactNode` | Popover heading; also names the popup dialog region when supplied. |
 | `content` | `ReactNode` | Main body content of the popover. |
 
@@ -54,7 +54,7 @@ Import `Popover`, `PopoverProps` and `PopoverInstance` from `@maple-design/ui-re
 | `close` | `() => void` | Closes the popover. |
 | `resize` | `() => void` | Remeasures and repositions the open popover. |
 | `focusReference` | `() => void` | Moves focus back to the reference element. |
-| `setReference` | `(target?: Reference) => void` | Dynamically updates the external reference element. |
+| `setReference` | `(target?: TriggerReference) => void` | Dynamically updates the external reference element. |
 | `getReference` | `() => HTMLElement \| SVGElement \| undefined` | Returns the currently resolved reference element. |
 | `isTopLayer` | `(event?: Event) => boolean` | Checks whether this popover is the top layer or owns the given event. |
 | `allowClose` | `() => void` | Releases focus hold so blur dismissal can proceed. |

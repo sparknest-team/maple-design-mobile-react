@@ -19,7 +19,7 @@ import { useI18n } from "../locale-provider/LocaleProvider";
 import { getTimeCommitValue } from "../time/time-commit";
 import { formatTimeValue, parseTimeValue } from "../time/time-value";
 import type { InputProps } from "../input/props";
-import type { TimeSuffixIconScope } from "../time/TimeOpenTrigger";
+import type { TimeSuffixIconSlotProps } from "../time/TimeOpenTrigger";
 import type { TimeInstance } from "../time/Time";
 import { HostedTimePanel } from "../time/TimePicker";
 import { TimeRangePicker, type TimeRangePickerProps } from "./TimeRangePicker";
@@ -52,7 +52,7 @@ export interface TimeRangeProps extends Omit<TimeRangePickerProps,"onValueChange
   popupContainer?: string | HTMLElement | false;
   renderSelected?: () => ReactNode;
   renderSeparator?: () => ReactNode;
-  renderSuffixIcon?: (scope: TimeSuffixIconScope) => ReactNode;
+  renderSuffixIcon?: (scope: TimeSuffixIconSlotProps) => ReactNode;
   renderRead?: (scope: {value: TimeRangeModelValue; text: string}) => ReactNode;
 }
 const TimeRangeField = forwardRef<TimeInstance, TimeRangeProps>(function TimeRangeField(props, ref) {

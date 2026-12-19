@@ -51,12 +51,12 @@ export type RadioValue = string | number | boolean;
 type Model = RadioValue | null;
 export const radioVariants = ["default", "capsule", "enclosed", "outline"] as const;
 export type RadioVariant = (typeof radioVariants)[number];
-export interface RadioMethods {
+export interface RadioExpose {
   select(): void;
   focus(options?: FocusOptions): void;
   blur(): void;
 }
-export type RadioInstance = RadioMethods;
+export type RadioInstance = RadioExpose;
 export type RadioGroupInstance = HTMLDivElement;
 type VisualState = { checked: boolean; disabled: boolean };
 export interface RadioSlots {

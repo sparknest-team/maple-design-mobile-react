@@ -17,7 +17,7 @@
 | --- | --- | --- |
 | `separator` | `ReactNode` | 各项之间的全局自定义分隔符，默认为 `"/"`。 |
 | `itemRender` | `(scope: { route: BreadcrumbRoute; routes: BreadcrumbRoute[]; paths: string[] }) => ReactNode` | 使用 `routes` 模式时自定义每一项的节点或路由链接渲染。 |
-| `moreIcon` | `(scope: BreadcrumbMoreIconSlotData) => ReactNode` | 自定义中间折叠省略项图标，回调接收 `{ omittedItems, count, start, end }`。 |
+| `moreIcon` | `(scope: BreadcrumbMoreIconSlotProps) => ReactNode` | 自定义中间折叠省略项图标，回调接收 `{ omittedItems, count, start, end }`。 |
 | `children` | `ReactNode` | 未传入 `routes` 时声明式放置的 `Breadcrumb.Item` 子节点。 |
 
 ### Breadcrumb 事件回调

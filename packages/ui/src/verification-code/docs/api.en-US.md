@@ -30,7 +30,7 @@ Always use strings to preserve leading zeros. Every native cell input declares `
 | `open` | `boolean` | `undefined` | Controlled visibility of the deferred popup editor. |
 | `defaultOpen` | `boolean` | `false` | Initial visibility of the deferred popup editor. |
 | `popupContainer` | `string \| HTMLElement \| false` | - | Mount container for the deferred popup editor. |
-| `beforeCommit` | `BeforeFieldCommit<string \| null>` | - | Commit guard receiving `({ value, previousValue }, done, { signal })`; return a boolean or Promise, or call `done`. |
+| `beforeCommit` | `FormBeforeFieldCommit<string \| null>` | - | Commit guard receiving `({ value, previousValue }, done, { signal })`; return a boolean or Promise, or call `done`. |
 | `clearable` | `boolean` | `false` | Enables the clear action inside popup editing. |
 | `emptyValue` | `string \| null \| (() => string \| null)` | `undefined` | Value or factory written when cleared in popup editing. |
 | `emptyValues` | `readonly unknown[]` | - | Values treated as empty for read presentation and forms. |

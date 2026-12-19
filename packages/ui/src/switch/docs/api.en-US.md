@@ -29,7 +29,7 @@ Calling `event.preventDefault()` inside `onClick` cancels the state change for p
 | `open` | `boolean` | `undefined` | Controlled visibility of the deferred popup editor. |
 | `defaultOpen` | `boolean` | `false` | Initial visibility of the deferred popup editor. |
 | `popupContainer` | `string \| HTMLElement \| false` | - | Mount target for the deferred popup editor. |
-| `beforeCommit` | `BeforeFieldCommit` | - | Validation guard run before confirming a deferred edit. |
+| `beforeCommit` | `FormBeforeFieldCommit` | - | Validation guard run before confirming a deferred edit. |
 | `clearable` | `boolean` | `false` | Allows clearing the value in field / popup presentation. |
 | `emptyValue` | `SwitchValue \| null \| (() => SwitchValue \| null)` | `undefined` | Value published when cleared. |
 | `emptyValues` | `readonly unknown[]` | - | Custom values treated as empty. |

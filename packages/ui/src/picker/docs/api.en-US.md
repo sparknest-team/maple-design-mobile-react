@@ -84,7 +84,7 @@ Both `Picker.Component` and `showPicker.Component` expose the declarative compon
 
 | Variable | Description |
 | --- | --- |
-| `--mp-picker-background` | Picker surface background. |
+| `--mp-picker-background-color` | Picker surface background. |
 | `--mp-picker-mask-background-image` | Top and bottom wheel gradient mask image. |
 | `--mp-picker-toolbar-height` | Toolbar height. |
 | `--mp-picker-toolbar-padding` | Toolbar padding. |

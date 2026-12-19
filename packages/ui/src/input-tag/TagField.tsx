@@ -14,7 +14,7 @@ import { FieldClearButton } from "../_components/FieldClearButton";
 import { useI18n } from "../locale-provider/LocaleProvider";
 import type { InputProps } from "../input/props";
 import { Trigger } from "../trigger";
-import { SelectedTags, selectedTags, tagItems, type TagData, type TagLabels, type InputTagOption, type InputTagValue, type TagValue } from "./SelectedTags";
+import { SelectedTags, selectedTags, tagItems, type InputTagData, type TagLabels, type InputTagOption, type InputTagValue, type TagValue } from "./SelectedTags";
 
 import { tagCandidates, useTagSearch, type PositionedCandidate, type TagCandidate, type TagOptionsLoader } from "./tag-search";
 
@@ -47,7 +47,7 @@ export interface TagFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement
   uniqueValue?: boolean;
   maxTagCount?: number;
   tagNowrap?: boolean;
-  renderLabel?: (data:TagData) => ReactNode;
+  renderLabel?: (data:InputTagData) => ReactNode;
   onChange?: (value:InputTagValue,event:Event) => void;
   onInputValueChange?: (text:string,event:Event) => void;
   onPressEnter?: (text:string,event:KeyboardEvent) => void;
@@ -143,7 +143,7 @@ export const TagField = forwardRef<HTMLInputElement, TagFieldProps & { canIntera
     requestedHighlight.current = next;
     setHighlight(next);
   }
-  const [selected,setSelected] = useState(new Map<TagValue,TagData>());
+  const [selected,setSelected] = useState(new Map<TagValue,InputTagData>());
   const listId = useId();
   const threshold = Math.max(1,minSearchLength);
   useLayoutEffect(() => {

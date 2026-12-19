@@ -31,7 +31,7 @@ export async function firstValidationError<Value, Api>(
   }
 }
 export type FormRules = Record<string, FormRule | FormRule[]>;
-export interface ValidatedError {
+export interface FormValidatedError {
   field: string;
   label: string;
   value: unknown;
@@ -50,7 +50,7 @@ export interface FieldValidation {
   rules?: FormRule | FormRule[];
 }
 
-export async function validateItem({model, candidate, field, label, required, requiredMessage = "#{field}不能为空", emptyValues, rules}: FieldValidation): Promise<ValidatedError | undefined> {
+export async function validateItem({model, candidate, field, label, required, requiredMessage = "#{field}不能为空", emptyValues, rules}: FieldValidation): Promise<FormValidatedError | undefined> {
   const value = candidate ? candidate.value : fieldValue(model, field);
   if (candidate) model = withFieldValue(model ?? {}, field, value);
   const list = rules ? [...(Array.isArray(rules) ? rules : [rules])] : [];

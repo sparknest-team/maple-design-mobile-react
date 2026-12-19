@@ -30,7 +30,7 @@
 | `open` | `boolean` | `undefined` | 弹层编辑模式下的受控打开状态。 |
 | `defaultOpen` | `boolean` | `false` | 弹层编辑模式下的非受控初始打开状态。 |
 | `popupContainer` | `string \| HTMLElement \| false` | - | 弹层编辑器的挂载容器。 |
-| `beforeCommit` | `BeforeFieldCommit<string \| null>` | - | 延迟编辑提交守卫，接收 `({ value, previousValue }, done, { signal })`，可同步返回、返回 Promise 或调用 `done`。 |
+| `beforeCommit` | `FormBeforeFieldCommit<string \| null>` | - | 延迟编辑提交守卫，接收 `({ value, previousValue }, done, { signal })`，可同步返回、返回 Promise 或调用 `done`。 |
 | `clearable` | `boolean` | `false` | 弹层编辑内是否显示清空动作。 |
 | `emptyValue` | `string \| null \| (() => string \| null)` | `undefined` | 弹层清空时写入的模型值或工厂函数。 |
 | `emptyValues` | `readonly unknown[]` | - | 为阅读态和表单校验配置的判空值集合。 |

@@ -43,17 +43,17 @@ export type CheckboxValue = string | number | boolean;
 export const checkboxVariants = ["default", "capsule", "enclosed", "outline"] as const;
 export type CheckboxVariant = (typeof checkboxVariants)[number];
 type Model = boolean | CheckboxValue[] | null;
-export interface CheckboxMethods {
+export interface CheckboxExpose {
   toggle(checked?: boolean): void;
   focus(options?: FocusOptions): void;
   blur(): void;
 }
-export type CheckboxInstance = CheckboxMethods;
-export interface CheckboxGroupMethods {
+export type CheckboxInstance = CheckboxExpose;
+export interface CheckboxGroupExpose {
   checkAll(): CheckboxValue[];
   inverseAll(): CheckboxValue[];
 }
-export type CheckboxGroupInstance = CheckboxGroupMethods;
+export type CheckboxGroupInstance = CheckboxGroupExpose;
 interface ControlState {
   checked: boolean;
   disabled: boolean;

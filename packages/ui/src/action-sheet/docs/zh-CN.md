@@ -13,5 +13,5 @@
 服务 Promise 返回第一个选中的操作，或在关闭时返回 `"close"`。选择和关闭各自结算。选择已返回时，关闭守卫仍可让面板保持打开。调用 `showActionSheet.close()` 可通过守卫请求关闭当前服务。新服务会替换当前面板。使用 `showActionSheet.setDefaultOptions()` 和 `showActionSheet.resetDefaultOptions()` 设置或重置默认配置。
 
 ```ts
-import { ActionSheet, showActionSheet, type ActionSheetProps, type ActionSheetOptions, type ActionItem } from "@maple-design/ui-react/action-sheet";
+import { ActionSheet, showActionSheet, type ActionSheetProps, type ActionSheetOptions, type ActionSheetItem } from "@maple-design/ui-react/action-sheet";
 ```

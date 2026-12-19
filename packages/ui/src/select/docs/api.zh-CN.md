@@ -13,7 +13,7 @@
 | `multiple` | `boolean` | `false` | 是否启用多选模式（多选使用数组值且默认开启搜索过滤）。 |
 | `editMode` | `'popup' \| 'direct'` | `'popup'` | 编辑交互方式：默认使用移动端 `'popup'` 选择弹层，设为 `'direct'` 打开锚定下拉列表。 |
 | `needConfirm` | `boolean` | 单选 `false`，多选 `true` | 弹层延迟编辑模式下是否需点击确认才提交；清空后新增选项时根据最新草稿检查选择上限。 |
-| `beforeCommit` | `BeforeFieldCommit<SelectValue>` | - | 提交前异步守卫，接收 `({ value, previousValue }, done, { signal, event })`（`event` 为发起提交的选项激活、清空或确认事件）；可返回布尔值、Promise 或调用 `done`，未通过时保留已提交的值。 |
+| `beforeCommit` | `FormBeforeFieldCommit<SelectValue>` | - | 提交前异步守卫，接收 `({ value, previousValue }, done, { signal, event })`（`event` 为发起提交的选项激活、清空或确认事件）；可返回布尔值、Promise 或调用 `done`，未通过时保留已提交的值。 |
 | `open` | `boolean` | `undefined` | 受控控制下拉列表或弹层编辑器显隐；直接编辑时关闭请求会立即停止旧候选响应，若父组件保持受控列表打开则后续仍可正常选择。 |
 | `defaultOpen` | `boolean` | `false` | 非受控初始展开状态。 |
 | `openTriggerTarget` | `'field' \| 'icon'` | `'field'` | 指针点击展开区域：整个字段或仅右侧图标按钮。 |

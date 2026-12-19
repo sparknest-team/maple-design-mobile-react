@@ -27,7 +27,7 @@ On native form reset, uncontrolled items restore their initial value while contr
 | `open` | `boolean` | `undefined` | Controlled visibility of the deferred popup editor. |
 | `defaultOpen` | `boolean` | `false` | Initial popup editor visibility in uncontrolled mode. |
 | `popupContainer` | `string \| HTMLElement \| false` | - | Mount target for the deferred popup editor. |
-| `beforeCommit` | `BeforeFieldCommit` | - | Validation guard run before committing a deferred edit. |
+| `beforeCommit` | `FormBeforeFieldCommit` | - | Validation guard run before committing a deferred edit. |
 | `clearable` | `boolean` | `false` | Enables clearing the selection in field / popup presentation. |
 | `emptyValue` | `RadioValue \| null \| (() => RadioValue \| null)` | `undefined` | Value published when cleared. |
 | `emptyValues` | `readonly unknown[]` | - | Custom values treated as empty by field validation. |
@@ -88,7 +88,7 @@ Arrow keys, Home and End navigate within the group, with Left and Right followin
 | `open` | `boolean` | `undefined` | Controlled visibility of the deferred popup editor. |
 | `defaultOpen` | `boolean` | `false` | Initial visibility of the deferred popup editor. |
 | `popupContainer` | `string \| HTMLElement \| false` | - | Mount target for the deferred popup editor. |
-| `beforeCommit` | `BeforeFieldCommit` | - | Validation guard run before committing a deferred popup edit. |
+| `beforeCommit` | `FormBeforeFieldCommit` | - | Validation guard run before committing a deferred popup edit. |
 | `clearable` | `boolean` | `false` | Allows clearing the group selection. |
 | `emptyValue` | `RadioValue \| null \| (() => RadioValue \| null)` | `undefined` | Value published when cleared. |
 | `emptyValues` | `readonly unknown[]` | - | Custom values treated as empty. |

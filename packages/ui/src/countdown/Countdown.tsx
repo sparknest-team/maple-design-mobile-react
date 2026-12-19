@@ -2,20 +2,20 @@
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { forwardRef, useImperativeHandle, useState, type HTMLAttributes, type ReactNode } from "react";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
-import { createClock, duration, parseFormat, splitTime, type TimeData } from "./clock";
+import { createClock, duration, parseFormat, splitTime, type CountdownTimeData } from "./clock";
 
-export type { TimeData } from "./clock";
-export interface CountdownSlots { children?: (time: TimeData) => ReactNode }
+export type { CountdownTimeData } from "./clock";
+export interface CountdownSlots { children?: (time: CountdownTimeData) => ReactNode }
 export interface CountdownProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "children">, CountdownSlots {
   time?: number | string;
   format?: string;
   autoStart?: boolean;
-  onChange?: (time: TimeData) => void;
+  onChange?: (time: CountdownTimeData) => void;
   onEnd?: () => void;
 }
 export interface CountdownExpose { start: () => void; pause: () => void; reset: () => void }
 export type CountdownInstance = CountdownExpose;
-export type CountdownEvents = {change:[time:TimeData]; end:[]};
+export type CountdownEmits = {change:[time:CountdownTimeData]; end:[]};
 export const countdownProps = {
   time: {type:[String,Number],default:0},
   format: {type:String,default:"HH:mm:ss"},

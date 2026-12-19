@@ -90,7 +90,7 @@ export default function IconCatalog() {
                       justifyContent: "center",
                       lineHeight: 1.5,
                       color: "var(--mp-color-text-1)",
-                      background: "var(--mp-paper-background)",
+                      background: "var(--mp-paper-background-color)",
                       display: "flex",
                       flexDirection: "column",
                       alignItems: "center",

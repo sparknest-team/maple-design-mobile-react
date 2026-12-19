@@ -22,9 +22,9 @@ Disabling an ancestor native `fieldset` cancels queued and in-flight candidate s
 | `searchDelay` | `number` | `250` | Debounce delay in milliseconds for candidate searches. |
 | `autoCommitSingle` | `boolean` | `false` | Automatically commits when search yields a single enabled candidate. |
 | `fieldNames` | `InputTagFieldNames` | - | Maps custom keys on candidate option objects. |
-| `cachedOptions` | `ReadonlyMap<TagValue, TagData> \| readonly [TagValue, TagData][]` | - | Cached option metadata used to resolve labels for values absent from `options`. |
-| `fallbackOption` | `(value: TagValue) => TagData` | - | Fallback option builder for values missing from `options` and `cachedOptions`. |
-| `formatLabel` | `(data: TagData) => string` | - | Formats plain-text labels from resolved `TagData`. |
+| `cachedOptions` | `ReadonlyMap<TagValue, InputTagData> \| readonly [TagValue, InputTagData][]` | - | Cached option metadata used to resolve labels for values absent from `options`. |
+| `fallbackOption` | `(value: TagValue) => InputTagData` | - | Fallback option builder for values missing from `options` and `cachedOptions`. |
+| `formatLabel` | `(data: InputTagData) => string` | - | Formats plain-text labels from resolved `InputTagData`. |
 | `clearable` | `boolean` | `false` | Enables the clear button. |
 | `emptyValue` | `InputTagValue \| (() => InputTagValue)` | - | Value written when clearing (accepts a factory function). |
 | `emptyValues` | `readonly unknown[]` | `[null, undefined, ""]` | Values treated as empty. |
@@ -47,7 +47,7 @@ Disabling an ancestor native `fieldset` cancels queued and in-flight candidate s
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
-| `renderLabel` | `(data: TagData) => ReactNode` | Custom renderer for each selected tag pill. |
+| `renderLabel` | `(data: InputTagData) => ReactNode` | Custom renderer for each selected tag pill. |
 | `renderRead` | `(scope: { value: InputTagValue; text: string }) => ReactNode` | Custom renderer for `readPretty` presentation. |
 | `prefix` | `ReactNode` | Leading adornment inside the field. |
 | `suffix` | `ReactNode` | Trailing adornment inside the field. |

@@ -56,7 +56,7 @@
 | `validateField` | `(field: string \| string[], callback?: (errors: FormValidateErrors) => void) => Promise<FormValidateErrors>` | 校验单个或指定的一组字段路径；通过解析为 `undefined`，失败解析为错误对象。 |
 | `clearValidate` | `(field?: string \| string[]) => void` | 清理指定字段（省略时为全部字段）的校验反馈，并作废这些字段正在进行中的异步校验结果。 |
 | `resetFields` | `(field?: string \| string[]) => void` | 将指定字段（省略时为全部字段）恢复到各自首次注册记录的初始基线值，并取消打开中的编辑草稿（同一 `Form.Item` 动态切换 `field` 时按各路径独立记录初值）。 |
-| `setFields` | `(data: Record<string, FieldData>) => void` | 通过 `FieldData`（`{ value?, status?, message? }`）批量写入指定字段的模型值、反馈状态或服务端校验提示。 |
+| `setFields` | `(data: Record<string, FormFieldData>) => void` | 通过 `FormFieldData`（`{ value?, status?, message? }`）批量写入指定字段的模型值、反馈状态或服务端校验提示。 |
 | `scrollToField` | `(field: string) => void` | 在目标已注册字段所属的滚动容器中将其滚动至可见区域。 |
 
 ### Form.Item 属性
@@ -75,7 +75,7 @@
 | `required` | `boolean` | `false` | 开启内置必填校验并显示必填星号标记。 |
 | `hideAsterisk` | `boolean` | `false` | 必填时是否隐藏视觉星号标记。 |
 | `asteriskPosition` | `"start" \| "end"` | `"start"` | 必填星号相对于标签文本的位置。 |
-| `validateTrigger` | `ValidateTrigger \| readonly ValidateTrigger[]` | `"change"` | 自动触发校验的事件时机，支持 `"change"`、`"input"`、`"focus"`、`"blur"`、`"clear"` 或其数组；传空数组 `[]` 表示仅在手动校验和表单提交时触发。 |
+| `validateTrigger` | `FormValidateTrigger \| readonly FormValidateTrigger[]` | `"change"` | 自动触发校验的事件时机，支持 `"change"`、`"input"`、`"focus"`、`"blur"`、`"clear"` 或其数组；传空数组 `[]` 表示仅在手动校验和表单提交时触发。 |
 | `validateStatus` | `"success" \| "warning" \| "danger" \| "validating"` | - | 显式覆盖当前表单项展示的校验状态。 |
 | `feedback` | `boolean` | `false` | 是否在支持的字段控件上启用校验状态反馈样式。 |
 | `noStyle` | `boolean` | `false` | 仅注册字段上下文而不渲染外层表单项行结构，常用于在外层 `Form.Item` 内嵌套注册多个子字段。 |
@@ -105,7 +105,7 @@
 
 | 方法 | 参数 / 返回值 | 说明 |
 | --- | --- | --- |
-| `validate` | `() => Promise<ValidatedError \| undefined>` | 单独触发当前表单项校验。 |
+| `validate` | `() => Promise<FormValidatedError \| undefined>` | 单独触发当前表单项校验。 |
 | `clearValidate` | `() => void` | 清除当前表单项的校验提示与状态。 |
 | `resetValidation` | `() => void` | 重置当前表单项的内部校验状态。 |
 | `resetField` | `() => void` | 将当前字段值恢复为记录的初始基线值并清理校验反馈。 |

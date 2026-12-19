@@ -1,6 +1,6 @@
 import { isColBreakpoint, isColCount, isColFlex, isColOrder } from './validation'
 
-export type FlexType = number | string | 'initial' | 'auto' | 'none'
+export type ColFlex = number | string | 'initial' | 'auto' | 'none'
 
 export type ColSizeDescriptor = {
   span?: number

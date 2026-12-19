@@ -8,8 +8,8 @@ import { bottomReached } from "./geometry";
 import { resolveTarget } from "../utils/scroll-target";
 
 export type InfiniteScrollStatus = "idle" | "loading" | "error" | "finished";
-export interface InfiniteScrollMethods { check(): void; retry(): void }
-export type InfiniteScrollInstance = InfiniteScrollMethods;
+export interface InfiniteScrollExpose { check(): void; retry(): void }
+export type InfiniteScrollInstance = InfiniteScrollExpose;
 export interface InfiniteScrollProps extends Omit<HTMLAttributes<HTMLDivElement>, "onLoad" | "target"> {
   status?: InfiniteScrollStatus;
   bottomOffset?: number | string;

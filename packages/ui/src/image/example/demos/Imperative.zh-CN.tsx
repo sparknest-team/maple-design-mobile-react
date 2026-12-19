@@ -1,14 +1,14 @@
 import { useRef } from "react";
 import {
   previewImage,
-  type ImagePreviewHandle,
+  type ImagePreviewExpose,
 } from "@maple-design/ui-react/image";
 const images = [
   "https://maple.show/vue/cat.jpg",
   "https://maple.show/vue/cat2.jpg",
 ];
 export default function Imperative() {
-  const handle = useRef<ImagePreviewHandle | undefined>(undefined);
+  const handle = useRef<ImagePreviewExpose | undefined>(undefined);
   return (
     <MpSpace size={12} wrap>
       <MpButton

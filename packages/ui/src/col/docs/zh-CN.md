@@ -42,4 +42,4 @@ export default function DeliveryDetails() {
 
 包根和组件子路径均导出 `Col`、`_ColComponent` 和 `colProps`。使用 `Col.setPropsDefaults` 设置默认属性，ref 指向实际渲染的 div。
 
-公开类型包括 `ColProps`, `ColBreakpoint`, `ColSizeDescriptor`, `FlexType`, `ColInstance`。
+公开类型包括 `ColProps`, `ColBreakpoint`, `ColSizeDescriptor`, `ColFlex`, `ColInstance`。

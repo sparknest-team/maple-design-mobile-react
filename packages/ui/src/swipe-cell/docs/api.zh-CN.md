@@ -48,5 +48,5 @@
 
 | 变量 | 说明 |
 | --- | --- |
-| `--mp-swipe-cell-background` | 滑动单元格主体背景颜色。 |
+| `--mp-swipe-cell-background-color` | 滑动单元格主体背景颜色。 |
 | `--mp-swipe-cell-transition` | 滑动展开与收起的过渡曲线与时长。 |

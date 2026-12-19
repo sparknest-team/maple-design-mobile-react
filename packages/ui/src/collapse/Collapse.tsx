@@ -7,16 +7,16 @@ import { createContext, forwardRef, useCallback, useContext, useId, useImperativ
 
 export type CollapseName = string | number;
 export type CollapseActiveNames = CollapseName[];
-export type ExpandIconPosition = "left" | "right";
+export type CollapseExpandIconPosition = "left" | "right";
 export interface CollapseToggleAllOptions { expand: boolean | "inverse"; skipDisabled?: boolean }
 export interface CollapseInstance { toggleAll(options: CollapseToggleAllOptions): void }
 export type CollapseItemInstance = HTMLDivElement;
-export interface CollapseExpandIconSlotProps { expanded: boolean; disabled: boolean; position: ExpandIconPosition }
+export interface CollapseExpandIconSlotProps { expanded: boolean; disabled: boolean; position: CollapseExpandIconPosition }
 export interface CollapseSlots { children?: ReactNode; expandIcon?: (state: CollapseExpandIconSlotProps) => ReactNode }
 export interface CollapseItemSlots extends CollapseSlots { title?: ReactNode; extra?: ReactNode }
 export interface CollapseProps extends Omit<HTMLAttributes<HTMLDivElement>, "defaultValue" | "onChange">, CollapseSlots {
   value?: CollapseActiveNames; defaultValue?: CollapseActiveNames; accordion?: boolean;
-  showExpandIcon?: boolean; expandIconPosition?: ExpandIconPosition;
+  showExpandIcon?: boolean; expandIconPosition?: CollapseExpandIconPosition;
   bordered?: boolean; divider?: boolean; offset?: boolean; destroyOnHide?: boolean;
   onValueChange?: (names: CollapseActiveNames) => void;
   onChange?: (names: CollapseActiveNames, event: Event) => void;
@@ -36,7 +36,7 @@ export const collapseItemProps = {name: {type: [String, Number], required: true}
   region: {type: Boolean, default: true}, disabled: Boolean, showExpandIcon: {type: Boolean, default: true}, destroyOnHide: Boolean} as const;
 const base = "mp-collapse", item = base + "-item";
 interface Group extends Pick<CollapseProps, "showExpandIcon" | "destroyOnHide" | "expandIcon"> {
-  names: CollapseActiveNames; position: ExpandIconPosition;
+  names: CollapseActiveNames; position: CollapseExpandIconPosition;
   toggle(name: CollapseName, event: Event): void;
   register(name: CollapseName, disabled: () => boolean): () => void;
 }

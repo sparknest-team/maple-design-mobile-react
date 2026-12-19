@@ -84,7 +84,7 @@
 
 | 变量 | 说明 |
 | --- | --- |
-| `--mp-picker-background` | 选择器面板背景色。 |
+| `--mp-picker-background-color` | 选择器面板背景色。 |
 | `--mp-picker-mask-background-image` | 滚轮上下渐变遮罩背景图。 |
 | `--mp-picker-toolbar-height` | 顶部工具栏高度。 |
 | `--mp-picker-toolbar-padding` | 顶部工具栏内边距。 |

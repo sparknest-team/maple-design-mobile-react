@@ -65,7 +65,7 @@ export default function ButtonVariants() {
         className="button-variant-card"
         data-background={background}
         elevation={false}
-        style={{ ["--mp-card-background" as string]: color, backgroundColor: color }}
+        style={{ ["--mp-card-background-color" as string]: color, backgroundColor: color }}
       >
         <MpSpace wrap>
           {statuses.map((status) => (

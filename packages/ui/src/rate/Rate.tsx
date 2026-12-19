@@ -46,7 +46,7 @@ export interface RateCharacterSlotProps {
   value: number;
   active: boolean;
 }
-export interface RateReadScope {
+export interface RateReadSlotProps {
   value: number | null | undefined;
   text: string;
 }

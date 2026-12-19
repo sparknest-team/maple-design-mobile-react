@@ -7,7 +7,7 @@ const anchorStyle: CSSProperties = {
   display: "flex",
   alignItems: "center",
   padding: "0 12px",
-  background: "var(--mp-tag-status-primary-bg-color)",
+  background: "var(--mp-tag-status-primary-background-color)",
   color: "var(--mp-tag-status-primary-text-color)",
   transition: "all 0.25s",
 };

@@ -1,10 +1,10 @@
-export interface TimeData { days:number; hours:number; minutes:number; seconds:number; milliseconds:number }
+export interface CountdownTimeData { days:number; hours:number; minutes:number; seconds:number; milliseconds:number }
 const SECOND = 1000
 const MINUTE = 60 * SECOND
 const HOUR = 60 * MINUTE
 const DAY = 24 * HOUR
 
-export function parseFormat(format: string, time: TimeData): string {
+export function parseFormat(format: string, time: CountdownTimeData): string {
   const scannedTimes = Object.values(time)
   const scannedFormats = ['DD', 'HH', 'mm', 'ss']
   const padValues = [24, 60, 60, 1000]
@@ -26,7 +26,7 @@ export function parseFormat(format: string, time: TimeData): string {
   return format
 }
 
-export function splitTime(durationTime: number): TimeData {
+export function splitTime(durationTime: number): CountdownTimeData {
   return {
     days: Math.floor(durationTime / DAY),
     hours: Math.floor((durationTime % DAY) / HOUR),
@@ -39,14 +39,14 @@ export function splitTime(durationTime: number): TimeData {
 interface Options {
   time: number | string;
   autoStart: boolean;
-  onChange?: (value:TimeData) => void;
+  onChange?: (value:CountdownTimeData) => void;
   onEnd?: () => void;
 }
 export function duration(time:number | string) {
   const ms = Number(time);
   return Number.isFinite(ms) ? Math.max(0,ms) : 0;
 }
-export function createClock(update:(value:TimeData) => void) {
+export function createClock(update:(value:CountdownTimeData) => void) {
   let options: Options = {time:0,autoStart:true};
   let active = false, running = false, ended = false, resume = false, prepare = true;
   let remaining = 0, deadline = 0, generation = 0;

@@ -7,7 +7,7 @@ import { placePopupHost } from "../../trigger/popup-host";
 import { Pagination } from "../../pagination";
 import { PaginationParentContext } from "../../pagination/use-pagination";
 import { useThemeScope } from "../../theme-provider/ThemeProvider";
-import type { TablePaginationConfig, TablePaginationScope } from "../types";
+import type { TablePaginationConfig, TablePaginationSlotProps } from "../types";
 
 const subscribe = () => () => {};
 const clientSnapshot = () => false;
@@ -24,7 +24,7 @@ interface TablePaginationProps {
   dir?: "ltr" | "rtl";
   onPageChange: (page: number) => void;
   onPageSizeChange: (size: number) => void;
-  renderPagination?: (scope: TablePaginationScope) => ReactNode;
+  renderPagination?: (scope: TablePaginationSlotProps) => ReactNode;
   left?: ReactNode;
   right?: ReactNode;
   scrollbar?: ReactNode;
@@ -114,7 +114,7 @@ export function TablePagination({
     };
   }, [container, visible]);
   if (!visible) return null;
-  const scope: TablePaginationScope = {
+  const scope: TablePaginationSlotProps = {
     page,
     pageSize,
     total,

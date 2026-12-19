@@ -183,7 +183,7 @@ export function CalendarPage(
     <section className="mp-calendar-viewport" data-mode="page" data-level={level}
       style={{
         touchAction: props.touchable === false ? undefined : "pan-y pinch-zoom",
-        "--mp-date-calendar-selected-background": props.color,
+        "--mp-date-calendar-selected-background-color": props.color,
       } as CSSProperties}
       onTouchStart={event => {
         const contact = event.touches[0];

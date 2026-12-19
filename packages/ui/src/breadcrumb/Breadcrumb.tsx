@@ -9,14 +9,14 @@ import { Menu, type MenuProps } from "../menu";
 import { useI18n } from "../locale-provider/LocaleProvider";
 
 export interface BreadcrumbRoute { label: string; path: string; children?: BreadcrumbRoute[] }
-export interface BreadcrumbMoreIconSlotData { omittedItems: BreadcrumbRoute[]; count: number; start: number; end: number }
+export interface BreadcrumbMoreIconSlotProps { omittedItems: BreadcrumbRoute[]; count: number; start: number; end: number }
 type SelectRoute = (route: BreadcrumbRoute, event: MouseEvent<HTMLElement>) => void;
 export interface BreadcrumbProps extends Omit<HTMLAttributes<HTMLDivElement>,"onSelect"> {
   maxCount?: number;
   routes?: BreadcrumbRoute[];
   separator?: ReactNode;
   itemRender?: (scope:{route:BreadcrumbRoute; routes:BreadcrumbRoute[]; paths:string[]}) => ReactNode;
-  moreIcon?: (scope:BreadcrumbMoreIconSlotData) => ReactNode;
+  moreIcon?: (scope:BreadcrumbMoreIconSlotProps) => ReactNode;
   onSelect?: SelectRoute;
 }
 export interface BreadcrumbItemProps extends Omit<AnchorHTMLAttributes<HTMLElement>,"onSelect"> {

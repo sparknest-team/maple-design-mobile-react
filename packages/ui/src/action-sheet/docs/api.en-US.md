@@ -8,7 +8,7 @@ Import the named `ActionSheet` component and callable `showActionSheet` service 
 | --- | --- | --- | --- |
 | `open` | `boolean` | - | Controlled visibility of the action sheet. |
 | `defaultOpen` | `boolean` | `false` | Initial visibility in uncontrolled mode. |
-| `actions` | `readonly ActionItem[]` | `[]` | Readonly list of action items. Action clicks during the exit animation are ignored. |
+| `actions` | `readonly ActionSheetItem[]` | `[]` | Readonly list of action items. Action clicks during the exit animation are ignored. |
 | `closeOnClickAction` | `boolean` | `true` | Requests closure after `onSelect` if the same opening remains active. If the callback closes and reopens the sheet, the new opening stays active. |
 | `beforeClose` | `PopupBeforeClose` | - | Synchronous or asynchronous close guard returning a boolean or Promise, or invoking `done`. |
 | `swipeToClose` | `boolean` | `false` | Allows closing the sheet with a downward swipe from the title area. |
@@ -34,7 +34,7 @@ Import the named `ActionSheet` component and callable `showActionSheet` service 
 | Callback | Parameters | Description |
 | --- | --- | --- |
 | `onOpenChange` | `(open: boolean) => void` | Fired when the sheet requests a visibility change. |
-| `onSelect` | `(action: ActionItem) => void` | Fired with the original enabled `ActionItem` when an action is activated. |
+| `onSelect` | `(action: ActionSheetItem) => void` | Fired with the original enabled `ActionSheetItem` when an action is activated. |
 | `onCloseError` | `(error: unknown, reason: PopupCloseReason) => void` | Fired when `beforeClose` throws or rejects. |
 | `onOpen` | `() => void` | Fired when the opening transition starts. |
 | `onOpened` | `() => void` | Fired when the opening transition finishes. |
@@ -53,7 +53,7 @@ Import the named `ActionSheet` component and callable `showActionSheet` service 
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `showActionSheet` | `(options?: ActionSheetOptions) => Promise<ActionSheetActions \| void>` | Opens a service-managed sheet in `document.body`. Resolves with the chosen `ActionItem` or `"close"`, or without a value in non-DOM environments. |
+| `showActionSheet` | `(options?: ActionSheetOptions) => Promise<ActionSheetActions \| void>` | Opens a service-managed sheet in `document.body`. Resolves with the chosen `ActionSheetItem` or `"close"`, or without a value in non-DOM environments. |
 | `ActionSheet.open` | `(options?: ActionSheetOptions) => Promise<ActionSheetActions \| void>` | Alias of `showActionSheet(options)`. |
 | `showActionSheet.close` | `() => void` | Requests closure of the currently active service sheet. |
 | `ActionSheet.close` | `() => void` | Alias of `showActionSheet.close()`. |
@@ -63,7 +63,7 @@ Import the named `ActionSheet` component and callable `showActionSheet` service 
 | `ActionSheet.resetDefaultOptions` | `() => void` | Alias of `showActionSheet.resetDefaultOptions()`. |
 | `ActionSheet.Component` | `typeof ActionSheetComponent` | Declarative component entry exposed by the service (same as `showActionSheet.Component`). |
 
-### ActionItem Fields
+### ActionSheetItem Fields
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -81,14 +81,14 @@ Import the named `ActionSheet` component and callable `showActionSheet` service 
 | --- | --- |
 | `ActionSheetProps` | Props interface for `ActionSheet`. |
 | `ActionSheetOptions` | Options accepted by imperative service calls. |
-| `ActionSheetActions` | Resolution union for service calls (`ActionItem \| "close"`). |
+| `ActionSheetActions` | Resolution union for service calls (`ActionSheetItem \| "close"`). |
 | `ActionSheetInstance` | Root native `HTMLDivElement` ref type. |
 
 ### CSS Variables
 
 | Variable | Description |
 | --- | --- |
-| `--mp-action-sheet-background` | Sheet background color. |
+| `--mp-action-sheet-background-color` | Sheet background color. |
 | `--mp-action-sheet-border-radius` | Sheet corner radius. |
 | `--mp-action-sheet-border-top` | Sheet top border. |
 | `--mp-action-sheet-title-color` | Title text color. |
