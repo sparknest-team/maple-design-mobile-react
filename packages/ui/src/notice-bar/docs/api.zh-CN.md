@@ -51,10 +51,10 @@
 | `--mp-notice-bar-close-margin` | LTR 阅读方向下关闭按钮或操作区间距。 |
 | `--mp-notice-bar-close-margin-rtl` | RTL 阅读方向下关闭按钮或操作区间距。 |
 | `--mp-notice-bar-info-color` | `info` 状态的文字颜色。 |
-| `--mp-notice-bar-info-background` | `info` 状态的背景颜色。 |
+| `--mp-notice-bar-info-background-color` | `info` 状态的背景颜色。 |
 | `--mp-notice-bar-success-color` | `success` 状态的文字颜色。 |
-| `--mp-notice-bar-success-background` | `success` 状态的背景颜色。 |
+| `--mp-notice-bar-success-background-color` | `success` 状态的背景颜色。 |
 | `--mp-notice-bar-warning-color` | `warning` 状态的文字颜色。 |
-| `--mp-notice-bar-warning-background` | `warning` 状态的背景颜色。 |
+| `--mp-notice-bar-warning-background-color` | `warning` 状态的背景颜色。 |
 | `--mp-notice-bar-danger-color` | `danger` 状态的文字颜色。 |
-| `--mp-notice-bar-danger-background` | `danger` 状态的背景颜色。 |
+| `--mp-notice-bar-danger-background-color` | `danger` 状态的背景颜色。 |

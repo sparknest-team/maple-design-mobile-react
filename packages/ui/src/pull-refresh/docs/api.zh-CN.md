@@ -45,6 +45,6 @@
 | --- | --- |
 | `--mp-pull-refresh-size` | 下拉刷新圆形指示器尺寸。 |
 | `--mp-pull-refresh-icon-size` | 指示器内部图标尺寸。 |
-| `--mp-pull-refresh-background` | 指示器默认背景色。 |
+| `--mp-pull-refresh-background-color` | 指示器默认背景色。 |
 | `--mp-pull-refresh-color` | 普通下拉与加载态前景颜色。 |
 | `--mp-pull-refresh-success-color` | 刷新成功态前景颜色。 |

@@ -44,7 +44,7 @@ Use `--mp-date-picker-title-height` and `--mp-date-picker-title-padding` to adju
 
 Use `--mp-date-picker-popover-max-height` to limit a floating calendar’s height. The calendar content scrolls while its footer actions remain available. Set `--mp-date-picker-panel-preferred-width` to size a standalone date panel.
 
-When choosing a range in the paged calendar, select the first day, month, or year and move the mouse over another cell to preview the interval. Leaving the grid clears the preview. Click the second endpoint to complete the selection. Customize the preview fill and endpoint outline with `--mp-date-picker-range-preview-background` and `--mp-date-picker-range-preview-outline`.
+When choosing a range in the paged calendar, select the first day, month, or year and move the mouse over another cell to preview the interval. Leaving the grid clears the preview. Click the second endpoint to complete the selection. Customize the preview fill and endpoint outline with `--mp-date-picker-range-preview-background-color` and `--mp-date-picker-range-preview-outline`.
 
 For a custom action bar, use `.mp-date__toolbar` and `.mp-date__title`. Set `--mp-date-toolbar-height`, `--mp-date-toolbar-padding`, `--mp-date-title-text-color`, and `--mp-date-title-font-size` to size the bar and style its title.
 

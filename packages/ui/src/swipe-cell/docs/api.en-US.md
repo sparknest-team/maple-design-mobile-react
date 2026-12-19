@@ -48,5 +48,5 @@ The touch contact that initiates a swipe owns its completion; ending or cancelli
 
 | Variable | Description |
 | --- | --- |
-| `--mp-swipe-cell-background` | Cell surface background color. |
+| `--mp-swipe-cell-background-color` | Cell surface background color. |
 | `--mp-swipe-cell-transition` | Slide transition timing and duration. |

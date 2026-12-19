@@ -45,6 +45,6 @@ A triggered pull invokes `onValueChange(true)` and `onChange(true)` in order bef
 | --- | --- |
 | `--mp-pull-refresh-size` | Circular indicator size. |
 | `--mp-pull-refresh-icon-size` | Inner icon size. |
-| `--mp-pull-refresh-background` | Default indicator background color. |
+| `--mp-pull-refresh-background-color` | Default indicator background color. |
 | `--mp-pull-refresh-color` | Normal and loading indicator foreground color. |
 | `--mp-pull-refresh-success-color` | Success indicator foreground color. |

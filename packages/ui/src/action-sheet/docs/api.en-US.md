@@ -88,7 +88,7 @@ Import the named `ActionSheet` component and callable `showActionSheet` service 
 
 | Variable | Description |
 | --- | --- |
-| `--mp-action-sheet-background` | Sheet background color. |
+| `--mp-action-sheet-background-color` | Sheet background color. |
 | `--mp-action-sheet-border-radius` | Sheet corner radius. |
 | `--mp-action-sheet-border-top` | Sheet top border. |
 | `--mp-action-sheet-title-color` | Title text color. |

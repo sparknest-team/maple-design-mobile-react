@@ -88,7 +88,7 @@
 
 | 变量 | 说明 |
 | --- | --- |
-| `--mp-action-sheet-background` | 面板背景色。 |
+| `--mp-action-sheet-background-color` | 面板背景色。 |
 | `--mp-action-sheet-border-radius` | 面板圆角。 |
 | `--mp-action-sheet-border-top` | 面板顶部边框。 |
 | `--mp-action-sheet-title-color` | 标题文字颜色。 |
