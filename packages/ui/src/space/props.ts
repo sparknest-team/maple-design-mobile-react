@@ -7,7 +7,6 @@ const justifies = ['flex-start', 'flex-end', 'center', 'space-around', 'space-be
 export type SpaceAlign = typeof aligns[number]
 export type SpaceJustify = typeof justifies[number]
 export type SpaceDirection = 'row' | 'column'
-export type SpaceInternalSize = ComponentSize
 type Length = string | number
 export type SpaceSize = Length | [Length, Length]
 export type SpaceInstance = HTMLDivElement
