@@ -1,5 +1,13 @@
 # @maple-design/ui-react
 
+## 0.4.0
+
+### Minor Changes
+
+- [#12](https://github.com/sparknest-team/maple-design-mobile-react/pull/12) [`b8c8ef2`](https://github.com/sparknest-team/maple-design-mobile-react/commit/b8c8ef2d419adffb39a0cc8bd93771bb8fc92b3e) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Upgrade CSS tokens to W3C DTCG 2025.10 with OKLCH `Themes.fromSeed()`, retire bare RGB channel tokens, and refactor multi-axis components (`Button`, `Alert`, `NoticeBar`, `Tag`, `Badge`, `Message`, `Switch`, `Section`, `Progress`, `ProgressGroup`, `InputFeedback`) to explicit prefixed BEM modifiers and orthogonal internal custom property registers.
+
+- [#14](https://github.com/sparknest-team/maple-design-mobile-react/pull/14) [`fee75fd`](https://github.com/sparknest-team/maple-design-mobile-react/commit/fee75fde21cc69263fde9f6b495e352341c1efab) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Enforce strict zero-abbreviation CSS variable naming across all component tokens and internal registers (`-background-color`, `-border-radius`, `-padding-horizontal`/`-padding-vertical`, property-suffix ordering, full-word internal registers) and bump `@sparknest/*` tooling dependencies to `^1.1.0`.
+
 ## 0.3.1
 
 ### Patch Changes
