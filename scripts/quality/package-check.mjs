@@ -231,12 +231,12 @@ for (const stylesheet of [css, alertCss]) {
 const toolbarTokens = ["toolbar-height", "toolbar-padding", "title-text-color", "title-font-size"];
 const dateThemes = {
   date: [...toolbarTokens, "picker-body-height", "picker-body-padding", "picker-font-size", "picker-min-width",
-    "picker-header-arrow-filter", "picker-header-padding", "picker-main-color", "picker-wheel-font-size", "input-trigger-padding", "picker-panel-border", "picker-panel-radius", "picker-panel-preferred-width",
-    "picker-popover-max-height", "picker-actions-padding", "picker-range-preview-background",
-    "picker-range-preview-outline", "picker-range-disabled-background", ...["height", "padding", "hint-font-size", "year-margin-bottom", "year-min-height",
+    "picker-header-arrow-filter", "picker-header-padding", "picker-main-color", "picker-wheel-font-size", "input-trigger-padding", "picker-panel-border", "picker-panel-border-radius", "picker-panel-preferred-width",
+    "picker-popover-max-height", "picker-actions-padding", "picker-range-preview-background-color",
+    "picker-range-preview-outline", "picker-range-disabled-background-color", ...["height", "padding", "hint-font-size", "year-margin-bottom", "year-min-height",
     "year-font-size", "year-font-weight", "date-height", "date-font-size", "date-range-font-size", "date-font-weight",
     "date-justify-content"].map(suffix => "picker-title-" + suffix)],
-  "date-range": [...toolbarTokens, ...["background", "border-radius", "summary-background", "summary-active-background",
+  "date-range": [...toolbarTokens, ...["background-color", "border-radius", "summary-background-color", "summary-active-background-color",
     "summary-touch-height", "value-date-font-size", "values-font-weight", "column-label-height",
     "column-label-color", "column-label-font-size", "quick-time-width"].map(suffix => "picker-" + suffix)],
 };
