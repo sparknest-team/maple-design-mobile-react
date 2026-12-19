@@ -1,20 +1,48 @@
 ## 基础示例
 
-### 基础用法
+### 日期范围
 
 <demo src="../example/demos/DateRangeBasicUsage.zh-CN.tsx"></demo>
 
-### 日期时间范围分组
+### 日期时间范围
 
-<demo src="../example/demos/DateRangeExample.zh-CN.tsx"></demo>
+<demo src="../example/demos/DateRangeDateTimeField.zh-CN.tsx"></demo>
+
+### 使用格式化的值
+
+`format` 决定字段的显示格式，`valueFormat` 决定保存的字符串。月日滚轮可以隐藏年份，使用 `YYYY-MM-DD` 仍能保留原年份。`MM-DD` 模型按当前年份解析，适合同一年内的范围。跨年或指定某年的 2 月 29 日时，保留 `YYYY-MM-DD`。
+
+<demo src="../example/demos/DateRangeStringModels.zh-CN.tsx"></demo>
+
+### 月份范围
+
+<demo src="../example/demos/DateRangeMonth.zh-CN.tsx"></demo>
+
+### 年份范围
+
+<demo src="../example/demos/DateRangeYear.zh-CN.tsx"></demo>
 
 ### 季度范围
 
 <demo src="../example/demos/QuarterRange.zh-CN.tsx"></demo>
 
+### 周范围
+
+<demo src="../example/demos/DateRangeWeek.zh-CN.tsx"></demo>
+
+## 范围分组与规则
+
+### 日期时间范围分组
+
+<demo src="../example/demos/DateRangeExample.zh-CN.tsx"></demo>
+
 ### 范围分组
 
 <demo src="../example/demos/DateRangeGrouping.zh-CN.tsx"></demo>
+
+### 日期范围限制
+
+<demo src="../example/demos/DateRangeLimits.zh-CN.tsx"></demo>
 
 ## 外观与日期展示
 
@@ -26,27 +54,15 @@
 
 <demo src="../example/demos/DateRangeSeparator.zh-CN.tsx"></demo>
 
-## 时间与范围规则
+### 选择类型总览
 
-### 日期范围限制
-
-<demo src="../example/demos/DateRangeLimits.zh-CN.tsx"></demo>
+<demo src="../example/demos/DateRangeTypes.zh-CN.tsx"></demo>
 
 ## 值模型与输入
-
-### 字符串模型与隐藏年份
-
-`format` 决定字段的显示格式，`valueFormat` 决定保存的字符串。月日滚轮可以隐藏年份，使用 `YYYY-MM-DD` 仍能保留原年份。`MM-DD` 模型按当前年份解析，适合同一年内的范围。跨年或指定某年的 2 月 29 日时，保留 `YYYY-MM-DD`。
-
-<demo src="../example/demos/DateRangeStringModels.zh-CN.tsx"></demo>
 
 ### 手输与面板选择
 
 <demo src="../example/demos/DateRangeTextEntry.zh-CN.tsx"></demo>
-
-### 日期时间
-
-<demo src="../example/demos/DateRangeDateTimeField.zh-CN.tsx"></demo>
 
 ## 内容与展示
 
@@ -57,10 +73,6 @@
 ### 日历模式
 
 <demo src="../example/demos/DateRangeCalendarMode.zh-CN.tsx"></demo>
-
-### 选择类型
-
-<demo src="../example/demos/DateRangeTypes.zh-CN.tsx"></demo>
 
 ### 搭配 FormItem
 

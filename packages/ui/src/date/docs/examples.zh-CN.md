@@ -1,8 +1,32 @@
 ## 基础示例
 
-### 基本使用
+### 日期
 
 <demo src="../example/demos/DateExample.zh-CN.tsx"></demo>
+
+### 日期时间
+
+<demo src="../example/demos/DateTimeField.zh-CN.tsx"></demo>
+
+### 使用格式化的值
+
+<demo src="../example/demos/DateModelFormats.zh-CN.tsx"></demo>
+
+### 月份
+
+<demo src="../example/demos/DateMonth.zh-CN.tsx"></demo>
+
+### 年份
+
+<demo src="../example/demos/DateYear.zh-CN.tsx"></demo>
+
+### 季度
+
+<demo src="../example/demos/DateQuarter.zh-CN.tsx"></demo>
+
+### 周
+
+<demo src="../example/demos/DateWeek.zh-CN.tsx"></demo>
 
 ## 外观与日期展示
 
@@ -14,7 +38,7 @@
 
 <demo src="../../field-decorator/example/demos/ControlSizes.zh-CN.tsx"></demo>
 
-### 选择类型
+### 选择类型总览
 
 <demo src="../example/demos/DateTypes.zh-CN.tsx"></demo>
 
@@ -32,15 +56,7 @@
 
 <demo src="../example/demos/DateMultiple.zh-CN.tsx"></demo>
 
-### 日期时间
-
-<demo src="../example/demos/DateTimeField.zh-CN.tsx"></demo>
-
 ## 值模型与输入
-
-### 模型格式与显示格式
-
-<demo src="../example/demos/DateModelFormats.zh-CN.tsx"></demo>
 
 ### 字符串模型：年月日、年月与月日范围
 
