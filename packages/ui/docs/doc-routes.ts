@@ -44,6 +44,7 @@ export function styleGuideSection(hash: string) {
 }
 
 const localizedDocsPath = /\/(zh-CN|en-US)\/((?:components\/[^/]+|guide\/[\w-]+(?:\/[\w-]+)?|practices(?:\/[\w-]+)?|themes))(\/(?:index\.html)?)?$/;
+const localizedDocsRoot = /\/(zh-CN|en-US)(\/(?:index\.html)?)?$/;
 
 function isPublishedPage(page: string) {
   if (page.startsWith("components/")) return localizedComponentPages.includes(page.slice("components/".length));
@@ -66,21 +67,36 @@ export function docsHref(
 }
 
 export function docsAssetHref(filename: string, pathname = window.location.pathname) {
-  const current = localizedPage(pathname);
+  const current = localizedPage(pathname) ?? localizedDocsRoot.exec(pathname);
   const base = current ? pathname.slice(0, current.index) : pathname.replace(/(?:\/index\.html|\/)$/, "");
   return base + "/" + filename;
 }
 
-export function localizeDocsPath(pathname: string, language: (typeof docLanguages)[number]) {
+export function localizeDocsPath(
+  pathname: string,
+  language: (typeof docLanguages)[number],
+  route?: string,
+) {
   if (localizedPage(pathname)) {
     return pathname.replace(localizedDocsPath, `/${language}/$2$3`);
   }
+  if (localizedDocsRoot.test(pathname)) {
+    return pathname.replace(localizedDocsRoot, `/${language}$2`);
+  }
+  if (route && isPublishedPage(route)) {
+    return docsHref(route, language, pathname);
+  }
+  return docsAssetHref(language + "/", pathname);
 }
 
 export function readDocsLocation({ pathname, hash }: Pick<Location, "pathname" | "hash">) {
   const route = hash.slice(1);
   const localized = localizedPage(pathname);
-  if (!localized) return { hash: route };
+  if (!localized) {
+    const root = localizedDocsRoot.exec(pathname);
+    if (root) return { hash: route, language: root[1] as (typeof docLanguages)[number] };
+    return { hash: route };
+  }
   const [, language, path] = localized;
   const page = path === themesRoute ? "components/themes" : path;
 
