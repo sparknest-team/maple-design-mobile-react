@@ -1,5 +1,11 @@
 # @maple-design/ui-react
 
+## 0.4.1
+
+### Patch Changes
+
+- [#20](https://github.com/sparknest-team/maple-design-mobile-react/pull/20) [`6f2822a`](https://github.com/sparknest-team/maple-design-mobile-react/commit/6f2822a681143d4b35b7c1e3fa9af5d41ab00983) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Pre-reserve root scrollbar padding before applying overflow hidden to prevent scroll position jumps.
+
 ## 0.4.0
 
 ### Minor Changes
