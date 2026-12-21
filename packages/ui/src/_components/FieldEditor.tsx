@@ -46,6 +46,7 @@ export interface FieldEditorHandle {
   blur(): void;
 }
 interface FieldEditorProps<V> {
+  intent?: "input" | "select";
   panelTitle?: string;
   referenceRef?: (element: HTMLButtonElement | null) => void;
   renderReference?: (state: {
@@ -123,7 +124,7 @@ function EditorControl<V>({ renderField, draft, update, pending, confirm, error,
 }
 
 type EditorValue = string | number | boolean | null | undefined | object;
-export function FieldEditor<V extends EditorValue>({ panelTitle, renderReference, referenceRef, referenceEvents, editorRef, focusTarget, onClosed, options, value: suppliedValue, text, blocked: blockedByProps, locked = false,
+export function FieldEditor<V extends EditorValue>({ intent = "select", panelTitle, renderReference, referenceRef, referenceEvents, editorRef, focusTarget, onClosed, options, value: suppliedValue, text, blocked: blockedByProps, locked = false,
   id, publish, publishSelection, publishCandidate, confirmOnlyWhenChanged, confirmOncePerSelection, publishShortcut, renderField, normalize, initializeDraft, copyValue, clear, onStageClear, clearDisabled, allowInvalidImmediateClear, focusFieldAfterClear, showReferenceClear, referenceFeedback, referenceLoading, equal = sameEditorValue, valid, showAuxiliaryActions, showAuxiliaryFeedback, resetControlOnClose, guardControlEvents }: FieldEditorProps<V>) {
   const [value,setValue] = useState(suppliedValue);
   if (!equal(value,suppliedValue)) setValue(suppliedValue);
@@ -142,6 +143,7 @@ export function FieldEditor<V extends EditorValue>({ panelTitle, renderReference
   const [auxiliaryFeedback, setAuxiliaryFeedback] = useState<HTMLDivElement | null>(null);
   const themeScope = useThemeScope();
   const panel = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLDivElement>(null);
   const { field, size: formSize, registerOpenEditor, validateDraft, clearDraftError, validationMessage, descriptionId, descriptionText } = useContext(FormFieldContext);
   const panelId = useId();
   const [draft, setDraft] = useState(() => open && initializeDraft ? initializeDraft(value) : value);
@@ -225,10 +227,15 @@ export function FieldEditor<V extends EditorValue>({ panelTitle, renderReference
   function focusPanel() {
     const root = panel.current;
     if (!root) return;
-    const inputs = root.querySelectorAll<HTMLElement>('input, textarea, [role="switch"], [role="slider"][tabindex="0"]');
-    const control = preferredFocus.current?.(root) ?? Array.from(inputs).find(isTabStop) ?? Array.from(
-      root.querySelectorAll<HTMLElement>('button, select, a[href], [tabindex], [contenteditable]'),
-    ).find(isTabStop);
+    const content = body.current ?? root;
+    const inputSelector = 'input, textarea, [role="switch"], [role="slider"][tabindex="0"]';
+    const controlSelector = 'button, select, a[href], [tabindex], [contenteditable]';
+    const control =
+      preferredFocus.current?.(root) ??
+      Array.from(content.querySelectorAll<HTMLElement>(inputSelector)).find(isTabStop) ??
+      Array.from(content.querySelectorAll<HTMLElement>(controlSelector)).find(isTabStop) ??
+      Array.from(root.querySelectorAll<HTMLElement>(inputSelector)).find(isTabStop) ??
+      Array.from(root.querySelectorAll<HTMLElement>(controlSelector)).find(isTabStop);
     (control ?? root).focus({ preventScroll: true });
   }
   const [focusRequest, setFocusRequest] = useState(0);
@@ -399,6 +406,9 @@ export function FieldEditor<V extends EditorValue>({ panelTitle, renderReference
     : undefined;
   const panelDescription = localDescription ? replaceFormDescription(description, localDescription) : description;
   const editorError = error || validationMessage;
+  const resolvedTitle = panelTitle ?? t(intent === "input" ? "fieldPresentation.input" : "pickerTitle");
+  const showConfirm = !publishSelection && (!confirmOnlyWhenChanged || !equal(draft,value));
+  const hasFooter = Boolean(clear) || Boolean(showAuxiliaryActions) || showConfirm;
   const actions = <>
     {clear && <Button component="button" htmlType="button" variant="text" className="mp-field-presentation__clear"
       aria-label={t("common.clear")} title={t("common.clear")}
@@ -415,8 +425,7 @@ export function FieldEditor<V extends EditorValue>({ panelTitle, renderReference
       else if (focusFieldAfterClear) focusPanel();
     }} />}
     {showAuxiliaryActions && <div className="mp-field-presentation__auxiliary" ref={setAuxiliaryActions} {...(pending ? inertAttribute : {})}/>}
-    {panelTitle === undefined && <button type="button" disabled={locked || pending} onClick={cancel}>{t("pickerCancelButtonText")}</button>}
-    {!publishSelection && (!confirmOnlyWhenChanged || !equal(draft,value)) && (
+    {showConfirm && (
       <Button component="button" htmlType="button" status="primary" variant="default" loading={pending}
         disabled={locked || (valid && !valid(draft))} onMouseDown={event => event.preventDefault()} onClick={confirm}>
         {t("pickerConfirmButtonText")}
@@ -480,17 +489,15 @@ export function FieldEditor<V extends EditorValue>({ panelTitle, renderReference
             cancel();
           }
         }}>
-        {panelTitle !== undefined && (
-          <header className="mp-field-presentation__toolbar">
-            <span role="heading" aria-level={2}>{panelTitle}</span>
-            <button type="button" className="mp-field-presentation__close" aria-label={t("fieldPresentation.close")}
-              disabled={locked || pending} onClick={cancel}>×</button>
-          </header>
-        )}
+        <header className="mp-field-presentation__toolbar">
+          <span role="heading" aria-level={2}>{resolvedTitle}</span>
+          <button type="button" className="mp-field-presentation__close" aria-label={t("fieldPresentation.close")}
+            disabled={locked || pending} onClick={cancel}>×</button>
+        </header>
         {localDescription && <span id={localDescription.localId} hidden>{descriptionText}</span>}
         <FieldEditorOutlets.Provider value={showAuxiliaryFeedback ? {actions:auxiliaryActions, feedback:editorError ? null : auxiliaryFeedback} : undefined}>
         <EditorDescriptionContext.Provider value={localDescription}>
-          <div className="mp-field-presentation__body" {...(pending ? inertAttribute : {})} {...controlEvents}>
+          <div ref={body} className="mp-field-presentation__body" {...(pending ? inertAttribute : {})} {...controlEvents}>
             <EditorControl key={fieldRevision} renderField={renderField} draft={draft} readDraft={readDraft} canInteract={canInteract} pending={pending} confirm={confirm} error={editorError ?? ""} auxiliaryActions={auxiliaryActions} select={(candidate,event)=>{
               if (publishCandidate) void commit(next => publishCandidate(next, event), candidate, event);
             }} update={(next, event) => {
@@ -505,9 +512,9 @@ export function FieldEditor<V extends EditorValue>({ panelTitle, renderReference
         </FieldEditorOutlets.Provider>
         {editorError && <div role="alert" className="mp-field-presentation__error">{editorError}</div>}
         {showAuxiliaryFeedback && <div className="mp-field-presentation__error" ref={setAuxiliaryFeedback}/>}
-        {showAuxiliaryActions || panelTitle !== undefined ? <footer className="mp-field-presentation__footer">
+        {hasFooter && <footer className="mp-field-presentation__footer">
           {actions}
-        </footer> : actions}
+        </footer>}
         </div>
       </div>
     </div>
@@ -548,7 +555,7 @@ export function FieldEditor<V extends EditorValue>({ panelTitle, renderReference
     }}) : iconOnly ? <span className={referenceClass + " mp-field-presentation__reference--icon"} aria-busy={referenceBusy}>{feedback}<span>{text || options.placeholder || "—"}</span>{reference}</span> : reference}
     
     {!renderReference && clearReference && <button
-      type="button" aria-label={t("common.clear")} onClick={clearReference}>{t("common.clear")}</button>}
+      type="button" className="mp-field-presentation__edit" aria-label={t("common.clear")} onClick={clearReference}>{t("common.clear")}</button>}
     {editor && (target === false || !container ? editor : createPortal(editor, container))}
   </>;
 }

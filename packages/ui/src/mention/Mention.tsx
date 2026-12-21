@@ -100,8 +100,8 @@ const MentionComponent = forwardRef<MentionInstance, MentionProps>(function Ment
   if (pretty) {
     const empty=props.emptyValues ?? settings.emptyValues ?? ["",null,undefined];
     const readingText=empty.includes(value) ? props.emptyText ?? settings.emptyText ?? "-" : text;
-    return <div className={props.className} style={props.style} id={controlId} aria-label={props["aria-label"]}
-      aria-labelledby={shared["aria-labelledby"]} aria-describedby={shared["aria-describedby"]}>
+    return <div className={["mp-field-presentation__read", props.className].filter(Boolean).join(" ")} style={props.style} id={controlId} aria-label={props["aria-label"]}
+      aria-labelledby={shared["aria-labelledby"]} aria-describedby={shared["aria-describedby"]} aria-busy={shared.loading || undefined}>
       {props.renderRead ? props.renderRead({value,text:readingText}) : readingText}</div>;
   }
   if (mode==="direct") return <FormFieldContext.Provider value={fieldSettings}>
@@ -111,7 +111,7 @@ const MentionComponent = forwardRef<MentionInstance, MentionProps>(function Ment
       onClear={e=>{props.onClear?.(e);settings.notify?.("clear");}}/>
   </FormFieldContext.Provider>;
   return <div ref={setFieldReference} className={props.className} style={props.style}>
-    <FieldEditor id={controlId} editorRef={editor} options={{...shared,editMode:mode,open,onOpenChange}} value={value} text={text}
+    <FieldEditor intent="input" id={controlId} editorRef={editor} options={{...shared,editMode:mode,open,onOpenChange}} value={value} text={text}
       blocked={disabled || readOnly}
       publish={next=>publish(next,draftLabels.current)}
       renderField={(draft,update,pending,_confirm,_error,_select,_actions,_readDraft,canInteract)=><FormFieldContext.Provider value={{...fieldSettings,status:undefined,feedbackStatus:undefined}}>

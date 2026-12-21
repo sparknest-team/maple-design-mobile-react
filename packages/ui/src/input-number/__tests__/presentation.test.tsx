@@ -402,7 +402,7 @@ it("retires a held step when the owner ignores the cancellation request", async 
     Object.defineProperty(pointer, "isPrimary", { value: true });
     fireEvent(button, pointer);
     expect(first.value).toBe("6");
-    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "取消" })); });
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "关闭" })); });
     await act(async () => { await vi.advanceTimersByTimeAsync(1400); });
     const next = screen.getByRole<HTMLInputElement>("spinbutton");
     expect(next.value).toBe("6");

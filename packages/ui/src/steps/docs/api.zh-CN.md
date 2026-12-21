@@ -12,7 +12,7 @@
 | `defaultValue` | `number` | `1` | 非受控初始步骤序号（从 `1` 开始）。 |
 | `type` | `'default' \| 'arrow' \| 'dot' \| 'navigation'` | `'default'` | 步骤条视觉形态；`'arrow'` 与 `'navigation'` 始终保持横向布局。 |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | 步骤排列方向（`'default'` 与 `'dot'` 支持纵向）。 |
-| `contentPlacement` | `'right' \| 'bottom'` | `'right'` | 步骤标题与描述相对于图标节点的摆放方位。 |
+| `contentPlacement` | `'right' \| 'bottom'` | `'bottom'` | 步骤标题与描述相对于图标节点的摆放方位（纵向、箭头及导航模式固定为 `'right'`）。 |
 | `size` | `'sm' \| 'md'` | `'md'` | 步骤条紧凑或常规尺寸。 |
 | `status` | `'wait' \| 'process' \| 'finish' \| 'error'` | `'process'` | 当前激活步骤的状态（前后步骤自动推导为 `'finish'` 与 `'wait'`，也可在子项单独覆盖）。 |
 | `showLine` | `boolean` | `true` | 是否显示相邻步骤之间的连接线。 |

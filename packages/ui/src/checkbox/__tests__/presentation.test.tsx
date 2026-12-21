@@ -321,7 +321,7 @@ it.each(["checkbox","checkbox-group","radio","switch","rate"] as const)(
     keyed.mockClear();
 
     await act(async () => {
-      fireEvent.click(dialog.getByRole("button",{name:/取消|cancel/i}));
+      fireEvent.click(dialog.getByRole("button",{name:/^(关闭|close)$/i}));
       fireEvent.keyDown(old,{key:"End"});
       fireEvent.click(old);
       if (kind === "rate") fireEvent.mouseMove(dialog.getByTestId("rating-5"));

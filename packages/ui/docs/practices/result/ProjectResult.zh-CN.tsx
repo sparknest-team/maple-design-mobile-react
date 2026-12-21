@@ -1,106 +1,102 @@
 import { useState } from "react";
+import { Message, type ResultStatus } from "@maple-design/ui-react";
 
-const projectsKey = "maple-react-projects-zh-CN";
-const options = {
-  success: "操作成功",
-  "500": "服务异常",
-  "403": "无权访问",
-  "404": "项目不存在",
-  empty: "无项目",
-} as const;
-type Status = keyof typeof options;
-const optionOrder: Status[] = ["success", "500", "403", "404", "empty"];
-type Project = { id: string; name: string };
-const samples: Project[] = [
-  { id: "sample-1", name: "站点运维" },
-  { id: "sample-2", name: "出库流程" },
-  { id: "sample-3", name: "运输台账" },
-];
-type Links = { dashboardHref?: string; listHref?: string; formHref?: string; detailHref?: (id: string) => string };
-const actions = { display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" } as const;
+type Mode = "success" | "warning" | "403" | "500";
 
-function isStatus(value: string | null): value is Status {
-  return value !== null && Object.hasOwn(options, value);
-}
+const configs: Record<Mode, { status: ResultStatus; title: string; subtitle: string; code: string; cta: string }> = {
+  success: {
+    status: "success",
+    title: "现场巡检工单已归档",
+    subtitle: "虹桥换电站 12 项电气安全指标与红外测温记录已同步至云端台账。",
+    code: "RECEIPT-2026-8841",
+    cta: "核对云端归档回执",
+  },
+  warning: {
+    status: "warning",
+    title: "离线暂存待弱网补传",
+    subtitle: "地下车库信号较弱，3 张现场铭牌照片已加密暂存本地，恢复联网后自动续传。",
+    code: "OFFLINE-CACHE-03",
+    cta: "立即重试上传队列",
+  },
+  "403": {
+    status: "403",
+    title: "暂无高压配电柜远程分闸权限",
+    subtitle: "当前账号为「驻站巡检员」，执行高压远程分合闸需申请「区域值班长」临时授权。",
+    code: "AUTH-HV-LOCK",
+    cta: "一键发起临时授权",
+  },
+  "500": {
+    status: "500",
+    title: "边缘网关遥测握手超时",
+    subtitle: "场站本地网关正在重启主控进程，请稍后重试连接或上报诊断编号。",
+    code: "TRACE-9920-503",
+    cta: "重新连接场站网关",
+  },
+};
 
-function isProject(value: unknown): value is Project {
-  return typeof value === "object" && value !== null &&
-    "id" in value && typeof value.id === "string" && "name" in value && typeof value.name === "string";
-}
+export default function ProjectResult({
+  listHref,
+}: {
+  detailHref?: (id: string) => string;
+  listHref?: string;
+  formHref?: string;
+  dashboardHref?: string;
+} = {}) {
+  const [mode, setMode] = useState<Mode>("success");
+  const current = configs[mode];
 
-function readProjects(): Project[] {
-  try {
-    const saved: unknown = JSON.parse(sessionStorage.getItem(projectsKey) ?? "[]");
-    return Array.isArray(saved) ? saved.filter(isProject) : [];
-  } catch {
-    return [];
+  function handlePrimary() {
+    if (mode === "500" || mode === "warning") {
+      setMode("success");
+      Message.success("重试成功，数据已完整同步至云端");
+    } else {
+      Message.success(`已执行：${current.cta}`);
+    }
   }
-}
-
-const messages = {
-  "500": ["保存失败", "此处模拟临时服务异常。重试后继续操作。"],
-  "403": ["访问受限", "此处模拟访问受限，请返回团队工作台。"],
-  "404": ["项目不存在", "请从项目列表选择项目并打开当前详情。"],
-  empty: ["暂无项目", "新建申请以创建项目和交付清单。"],
-} as const;
-
-export default function ProjectResult({ dashboardHref, listHref, formHref, detailHref }: Links = {}) {
-  const [projects] = useState(readProjects);
-  const [query] = useState(() => new URLSearchParams(typeof window === "undefined" ? "" : window.location.search));
-  const projectId = query.get("project");
-  const project = projectId
-    ? projects.find(item => item.id === projectId) ?? samples.find(item => item.id === projectId)
-    : projects.filter(item => !samples.some(sample => sample.id === item.id)).at(-1);
-  const [state, setState] = useState<Status>(() => {
-    const requested = query.get("state");
-    if (isStatus(requested) && requested !== "success") return requested;
-    return projectId && !project ? "404" : "success";
-  });
-  const [retries, setRetries] = useState(0);
-  const [expanded, setExpanded] = useState(false);
-  const [title, description] = state === "success"
-    ? [options.success, project ? project.name : "返回项目列表或发起新申请。"]
-    : messages[state];
 
   return (
-    <section aria-label="项目结果" style={{ display: "grid", gap: 16 }}>
+    <MpSpace direction="column" block size="md">
       <MpCard>
-        <label>
-          选择预览结果{" "}
-          <select value={state} onChange={event => {
-            const next = event.target.value;
-            if (isStatus(next)) setState(next);
-            setExpanded(false);
-            setRetries(0);
-          }}>
-            {optionOrder.map(value => <option key={value} value={value}>{options[value]}</option>)}
-          </select>
-        </label>
+        <MpPageHeader title="移动结果与异常恢复">
+          覆盖提交回执、弱网离线暂存、403 临时授权与 500 故障重连
+        </MpPageHeader>
       </MpCard>
+
+      <MpTabs
+        variant="capsule"
+        value={mode}
+        hideContent
+        onValueChange={(val) => setMode(val as Mode)}
+      >
+        <MpTabs.TabPane name="success" title="提交成功" />
+        <MpTabs.TabPane name="warning" title="弱网暂存" />
+        <MpTabs.TabPane name="403" title="403 无权限" />
+        <MpTabs.TabPane name="500" title="500 故障" />
+      </MpTabs>
+
       <MpCard>
-        <MpResult status={state} title={title} subtitle={description} extra={
-          <div style={actions}>
-            {state === "500" && <MpButton status="primary" onClick={() => {
-              setRetries(count => count + 1);
-              setState(projectId && !project ? "404" : "success");
-            }}>重试</MpButton>}
-            {state === "success" && project && (detailHref
-              ? <a data-docs-link href={detailHref(project.id)}>打开项目</a>
-              : <MpButton aria-expanded={expanded} onClick={() => setExpanded(current => !current)}>打开项目</MpButton>)}
-            {state === "403" && dashboardHref && <a data-docs-link href={dashboardHref}>返回团队工作台</a>}
-            {state !== "500" && listHref && <a data-docs-link href={listHref}>返回项目列表</a>}
-            {(state === "empty" || state === "success") && formHref &&
-              <a data-docs-link href={formHref}>新建项目申请</a>}
-          </div>
-        } />
-        {state === "success" && expanded && project && (
-          <dl>
-            <dt>项目编号</dt><dd>{project.id}</dd>
-            <dt>项目名称</dt><dd>{project.name}</dd>
-          </dl>
-        )}
+        <MpResult
+          status={current.status}
+          title={current.title}
+          subtitle={current.subtitle}
+          extra={
+            <MpSpace direction="column" block size="xs">
+              <MpButton status="primary" variant="default" block onClick={handlePrimary}>
+                {current.cta}
+              </MpButton>
+              {listHref && (
+                <a className="ds-md-link" data-docs-link href={listHref} style={{ textAlign: "center", paddingTop: 4 }}>
+                  返回场站列表
+                </a>
+              )}
+            </MpSpace>
+          }
+        >
+          <MpCell title="回执/追踪单号" border>{current.code}</MpCell>
+          <MpCell title="触发时间" border>2026-12-21 17:45</MpCell>
+          <MpCell title="值班响应组">华东现场机动排障组</MpCell>
+        </MpResult>
       </MpCard>
-      <p role="status">{retries > 0 && (state === "404" ? "重试已完成，但没有找到该项目。" : `第 ${retries} 次重试成功。`)}</p>
-    </section>
+    </MpSpace>
   );
 }

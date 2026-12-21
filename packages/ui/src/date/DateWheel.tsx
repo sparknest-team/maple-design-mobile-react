@@ -137,15 +137,20 @@ export function DateWheel(props: DateWheelProps) {
     return props.onSelect(outputDateValue(date.toDate(), props));
   }
   const labels = visible.map(field => t("datePickerColumn" + field[0]!.toUpperCase() + field.slice(1)));
+  const optionHeight = props.pickerProps?.optionHeight;
+  const optionCount = props.pickerProps?.optionCount;
+  const rowHeight = typeof optionHeight === "number" ? optionHeight + "px" : optionHeight || "44px";
+  const count = Number(optionCount) > 0 && Number.isFinite(Number(optionCount)) ? Number(optionCount) : 6;
+  const pickedOffset = "calc(" + rowHeight + " * " + (count - 1) / 2 + ")";
   return (
     <div
-      className={["mp-date-wheel", props.pickerProps?.className]
+      className={["mp-date-wheel", "mp-picker", "mp-date-picker__datetime-picker", props.pickerProps?.className]
         .filter(Boolean)
         .join(" ")}
       style={props.pickerProps?.style}
     >
       {props.showTime && !props.timeOnly && !props.dateOnly && (
-        <div className="mp-date-wheel__views">
+        <div className="mp-date-wheel__views mp-range-endpoint-switch">
           <button
             type="button"
             disabled={props.blocked}
@@ -164,10 +169,10 @@ export function DateWheel(props: DateWheelProps) {
           </button>
         </div>
       )}
-      <div className="mp-date-wheel__labels" aria-hidden="true">
-        {visible.map((field, index) => <span key={field}>{labels[index]}</span>)}
+      <div className="mp-date-wheel__labels mp-date-picker__column-labels" aria-hidden="true">
+        {visible.map((field, index) => <span key={field} className="mp-date-picker__column-label">{labels[index]}</span>)}
       </div>
-      <div className={"mp-date-wheel__columns" + (props.timeOnly ? " mp-date-wheel__columns--time" : "")} style={{ display: "flex" }}>
+      <div className={"mp-date-wheel__columns mp-picker__columns" + (props.timeOnly ? " mp-date-wheel__columns--time" : "")} style={{ display: "flex" }}>
         {visible.map((field, index) => (
           <WheelColumn
             key={field}
@@ -175,11 +180,13 @@ export function DateWheel(props: DateWheelProps) {
             values={props.fixedTime ? [pad(parts[field])] : choices(field)}
             value={pad(parts[field])}
             disabled={props.blocked}
-            optionHeight={props.pickerProps?.optionHeight}
-            optionCount={props.pickerProps?.optionCount}
+            optionHeight={optionHeight}
+            optionCount={optionCount}
             onChoose={(n) => choose(field, n)}
           />
         ))}
+        <div className="mp-picker__picked" aria-hidden="true" style={{ top: pickedOffset, height: rowHeight }} />
+        <div className="mp-picker__mask" aria-hidden="true" style={{ backgroundSize: "100% " + pickedOffset }} />
       </div>
     </div>
   );

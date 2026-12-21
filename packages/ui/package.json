@@ -2452,7 +2452,7 @@
     "@maple-design/icons-react": "workspace:*",
     "@maple-design/shared-react": "workspace:*",
     "@maple-design/use-react": "workspace:*",
-    "@sparknest/ui-doc-preview-react": "^1.1.0",
+    "@sparknest/ui-doc-preview-react": "^1.1.2",
     "shiki": "4.6.0"
   },
   "dependencies": {

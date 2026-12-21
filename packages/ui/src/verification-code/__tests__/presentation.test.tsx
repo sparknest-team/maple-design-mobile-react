@@ -30,7 +30,7 @@ it("publishes a finished draft only after confirmation and guard acceptance", as
   fireEvent.click(trigger);
   await paste();
   expect(events).toEqual([]);
-  fireEvent.click(view.getByRole("button", { name: "取消" }));
+  fireEvent.click(view.getByRole("button", { name: "关闭" }));
   expect(events).toEqual([]);
   fireEvent.click(trigger);
   await paste();
@@ -71,7 +71,7 @@ it("opens on imperative focus, selects the requested cell, and resets only the d
   expect(
     (view.getAllByRole("textbox") as HTMLInputElement[]).map((el) => el.value),
   ).toEqual(["", "", "", ""]);
-  fireEvent.click(view.getByRole("button", { name: "取消" }));
+  fireEvent.click(view.getByRole("button", { name: "关闭" }));
   expect(changed).toEqual([]);
   await act(async () => ref.current?.reset());
   expect(
@@ -79,7 +79,7 @@ it("opens on imperative focus, selects the requested cell, and resets only the d
       (el) => !el.value,
     ),
   ).toBe(true);
-  fireEvent.click(view.getByRole("button", { name: "取消" }));
+  fireEvent.click(view.getByRole("button", { name: "关闭" }));
   await act(async () => ref.current?.focus());
   expect(
     (view.getAllByRole("textbox") as HTMLInputElement[])

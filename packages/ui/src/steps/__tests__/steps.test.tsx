@@ -159,3 +159,12 @@ it("keeps portalled step content independent of tab stops and step selection", (
     container.remove();
   }
 });
+
+it("defaults horizontal contentPlacement to bottom on mobile while keeping vertical and arrow horizontal-labelled", () => {
+  const view = render(<Steps><Step title="A" /><Step title="B" /></Steps>);
+  expect(view.getByRole("list").classList.contains("mp-steps-label-vertical")).toBe(true);
+  view.rerender(<Steps orientation="vertical"><Step title="A" /><Step title="B" /></Steps>);
+  expect(view.getByRole("list").classList.contains("mp-steps-label-horizontal")).toBe(true);
+  view.rerender(<Steps type="arrow"><Step title="A" /><Step title="B" /></Steps>);
+  expect(view.getByRole("list").classList.contains("mp-steps-label-horizontal")).toBe(true);
+});

@@ -15,11 +15,10 @@ export default function StepsBasic() {
         value={status}
         onValueChange={(value) => setStatus(value as StepStatus)}
       />
-      <MpSteps aria-label="Order steps" modelValue={1} status={status} contentPlacement="bottom">
-        <MpSteps.Step title="Step 1" />
-        <MpSteps.Step title="Step 2" />
-        <MpSteps.Step title="Step 3" />
-        <MpSteps.Step title="Step 4" />
+      <MpSteps aria-label="Release steps" modelValue={2} status={status}>
+        <MpSteps.Step title="Submit" />
+        <MpSteps.Step title="Review" />
+        <MpSteps.Step title="Publish" />
       </MpSteps>
     </>
   );

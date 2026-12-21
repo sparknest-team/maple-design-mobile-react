@@ -43,7 +43,7 @@ function textEditorClear(options: Pick<InputProps, "clearable" | "loading" | "em
 }
 
 export function InputEditor({ editorRef, options, value, text, blocked, id, publish, field: Field, inputRef }: EditorProps) {
-  return <FieldEditor editorRef={editorRef} options={options} value={value} text={text} blocked={blocked} id={id} publish={publish}
+  return <FieldEditor intent="input" editorRef={editorRef} options={options} value={value} text={text} blocked={blocked} id={id} publish={publish}
     referenceLoading={options.loading} referenceFeedback={<InputPendingFeedback/>}
     focusFieldAfterClear
     clear={textEditorClear(options)}

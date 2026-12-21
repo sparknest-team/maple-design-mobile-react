@@ -103,7 +103,7 @@ const TimeRangeField = forwardRef<TimeInstance, TimeRangeProps>(function TimeRan
   }
   if (pretty) {
     const text=summary || (emptyText ?? settings.emptyText ?? "-");
-    return <div {...attrs} id={controlId} style={style} className={className} aria-label={name} aria-labelledby={labelId} aria-describedby={description}>
+    return <div {...attrs} id={controlId} style={style} className={["mp-field-presentation__read", className].filter(Boolean).join(" ")} aria-label={name} aria-labelledby={labelId} aria-describedby={description} aria-busy={loading || undefined}>
       {renderRead ? renderRead({value,text}) : text}</div>;
   }
   const sides=[t("timeRangeStart"),t("timeRangeEnd")];

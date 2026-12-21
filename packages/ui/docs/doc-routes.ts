@@ -12,19 +12,29 @@ export const toolsRoute = "guide/ai";
 export const referenceGuideRoute = "guide/llms";
 export const mcpGuideRoute = "guide/mcp";
 export const practicesRoute = "practices";
-export const formPracticeRoute = "practices/form";
-export const listPracticeRoute = "practices/list";
-export const detailPracticeRoute = "practices/detail";
-export const cardPracticeRoute = "practices/card";
-export const resultPracticeRoute = "practices/result";
 export const dashboardPracticeRoute = "practices/dashboard";
+export const listPracticeRoute = "practices/list";
+export const cardPracticeRoute = "practices/card";
+export const detailPracticeRoute = "practices/detail";
+export const formPracticeRoute = "practices/form";
+export const resultPracticeRoute = "practices/result";
+export const alarmPracticeRoute = "practices/alarm";
+export const approvalPracticeRoute = "practices/approval";
+export const warehousePracticeRoute = "practices/warehouse";
+export const strategyPracticeRoute = "practices/strategy";
+export const schedulePracticeRoute = "practices/schedule";
 export const practicePages = [
   { id: "dashboard", route: dashboardPracticeRoute, demo: "ProjectDashboard" },
-  { id: "form", route: formPracticeRoute, demo: "ProjectApplication" },
   { id: "list", route: listPracticeRoute, demo: "ProjectList" },
-  { id: "detail", route: detailPracticeRoute, demo: "ProjectDetail" },
   { id: "card", route: cardPracticeRoute, demo: "ProjectCards" },
+  { id: "detail", route: detailPracticeRoute, demo: "ProjectDetail" },
+  { id: "form", route: formPracticeRoute, demo: "ProjectApplication" },
   { id: "result", route: resultPracticeRoute, demo: "ProjectResult" },
+  { id: "alarm", route: alarmPracticeRoute, demo: "ProjectAlarm" },
+  { id: "approval", route: approvalPracticeRoute, demo: "ProjectApproval" },
+  { id: "warehouse", route: warehousePracticeRoute, demo: "ProjectWarehouse" },
+  { id: "strategy", route: strategyPracticeRoute, demo: "ProjectStrategy" },
+  { id: "schedule", route: schedulePracticeRoute, demo: "ProjectSchedule" },
 ] as const;
 
 export function isPracticeRoute(route: string) {

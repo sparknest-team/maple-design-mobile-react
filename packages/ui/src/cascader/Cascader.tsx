@@ -266,7 +266,8 @@ const CascaderField = forwardRef<CascaderExpose,CascaderProps>((props,ref) => {
   }
   if (props.readPretty ?? settings.readPretty) {
     const readText = text || (props.emptyText ?? settings.emptyText ?? "-");
-    return <div role="group" id={controlId} {...names}>{props.renderRead ? props.renderRead({value, text: readText}) : readText}</div>;
+    return <div role="group" id={controlId} className="mp-field-presentation__read"
+      aria-busy={busy || undefined} {...names}>{props.renderRead ? props.renderRead({value, text: readText}) : readText}</div>;
   }
   if (mode === "direct") return <DirectCascader referenceRef={attachReference}
     onActivateOption={origin => activateOption.current?.(origin) ?? false}

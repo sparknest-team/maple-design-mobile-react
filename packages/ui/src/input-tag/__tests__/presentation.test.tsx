@@ -136,7 +136,7 @@ it.each([false, true])("ignores queued native tag input after cancellation (cont
   const old = dialog.getByRole<HTMLInputElement>("textbox");
 
   await act(async () => {
-    fireEvent.click(dialog.getByRole("button", {name:/cancel|取消/i}));
+    fireEvent.click(dialog.getByRole("button", {name:/^(close|关闭)$/i}));
     fireEvent.paste(old, {clipboardData:{getData:()=>"Stale"}});
     fireEvent.input(old, {target:{value:"Stale"}});
     fireEvent.compositionStart(old);

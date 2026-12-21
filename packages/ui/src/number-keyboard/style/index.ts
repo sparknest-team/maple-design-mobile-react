@@ -1,5 +1,6 @@
 import '../../style/index.less'
 import '../../icon/style'
 import '../../popup/style'
+import '../../hover/style'
 import '../../ripple/style'
 import './index.less'

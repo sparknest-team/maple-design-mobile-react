@@ -1,6 +1,6 @@
 {
   "sourceRepository": "loca-spirit/maple-design-mobile",
-  "sourceCommit": "e4989e8514a049cf86ff945191229272d5da58f9",
+  "sourceCommit": "6d733d8d29319bc4ac535c6da4d017976f91af31",
   "note": "1:1 mirror of packages/ui/src/**/*.{less,css} from maple-design-mobile. Build and check:styles read this React repository exclusively; sync via pnpm sync:styles.",
   "files": [
     {
@@ -1041,11 +1041,11 @@
     },
     {
       "path": "steps/style/dot.less",
-      "sha256": "1a192b6ffca90c8ef32bb4a77e3a8c0d3a93db4a311885d50205dd17cc0fd0f1"
+      "sha256": "d9910f4ecb721c715f9c6548850c8109ab62b9854ad63a140ef938fc8b06ff88"
     },
     {
       "path": "steps/style/index.less",
-      "sha256": "1c38ab18d6bc326876faadd9b652ce8a532a2a78f33289cfa31d7fc0153e57c9"
+      "sha256": "f55b9ff295780d2b4bdb1db56f7d6e99c3666139ac5fd0bd947086b096ab4fb4"
     },
     {
       "path": "steps/style/navigation.less",
@@ -1053,7 +1053,7 @@
     },
     {
       "path": "steps/style/token.less",
-      "sha256": "68cc68bfa4f993e2f2e5f409325ac2589eca389e4dd7a5713e23ee1066a3e214"
+      "sha256": "20580ac24bb684fcc334cb644c8db35b95be84582642108593d1c309ebb62e0c"
     },
     {
       "path": "style/color/colors.less",

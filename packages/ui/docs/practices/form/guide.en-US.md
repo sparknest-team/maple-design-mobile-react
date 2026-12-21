@@ -1,9 +1,17 @@
-# Multi-step form
+# Mobile Step Form
 
-Submit the empty form to see required-field validation. Enter a project name and owner, then enter a delivery plan and a positive budget. Save a draft, clear the current form, and restore it from the same browser session.
+Combines a 3-step horizontal `MpSteps` bar (using Maple's default bottom-centered labels without truncating business copy), a horizontal `itemDivider` cell form, draft recovery, and weak-network retry.
 
-On the review screen, simulate a failed submission. Your entries stay in place. Retry the submission and open the project details. Drafts and submitted projects are stored for the current browser session. Find the new project in the search list for the same language.
+## Recommended Component Combination
 
-Form handles field validation, Steps shows progress, and Result presents the outcome. In an application, connect submission to your project interface and clear the saved draft after it succeeds.
+| Responsibility | Components | Notes |
+| --- | --- | --- |
+| Stacked header & drafts | `MpPageHeader` + `MpButton` | Preserves the full page title while placing draft actions cleanly in `footer` |
+| 3-step horizontal bar | `MpSteps` | Maple defaults `contentPlacement="bottom"` with equal-width columns—ideal for 3 steps |
+| Mobile cell form | `MpForm` (`layout="horizontal" itemDivider`) | Pairs `variant="standard"` inputs with `MpPeopleSelect` for cohesive row alignment |
+| Review & roadmap sheet | `MpCell` + `MpAlert` + `MpPopup` | Summarizes inputs in `MpCell` rows and offers an optional vertical roadmap sheet |
 
-Use the planning step to set an optional start and due date. The dashboard and project details show the saved due date.
+## Layout & Interaction Best Practices
+
+1. **Cap horizontal mobile wizards at 3 steps**: Keep horizontal steps to 2–3 concise stages; provide a vertical `MpPopup` roadmap when detailed stage notes are needed.
+2. **Consistent cell-form styling**: Combine `layout="horizontal" itemDivider` with `variant="standard"` inputs so text fields match picker rows seamlessly.
