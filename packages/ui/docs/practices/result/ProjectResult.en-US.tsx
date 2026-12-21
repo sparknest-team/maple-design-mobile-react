@@ -1,106 +1,102 @@
 import { useState } from "react";
+import { Message, type ResultStatus } from "@maple-design/ui-react";
 
-const projectsKey = "maple-react-projects-en-US";
-const options = {
-  success: "Success",
-  "500": "Service error",
-  "403": "Access denied",
-  "404": "Project not found",
-  empty: "No projects",
-} as const;
-type Status = keyof typeof options;
-const optionOrder: Status[] = ["success", "500", "403", "404", "empty"];
-type Project = { id: string; name: string };
-const samples: Project[] = [
-  { id: "sample-1", name: "Site maintenance" },
-  { id: "sample-2", name: "Dispatch workflow" },
-  { id: "sample-3", name: "Transport register" },
-];
-type Links = { dashboardHref?: string; listHref?: string; formHref?: string; detailHref?: (id: string) => string };
-const actions = { display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" } as const;
+type Mode = "success" | "warning" | "403" | "500";
 
-function isStatus(value: string | null): value is Status {
-  return value !== null && Object.hasOwn(options, value);
-}
+const configs: Record<Mode, { status: ResultStatus; title: string; subtitle: string; code: string; cta: string }> = {
+  success: {
+    status: "success",
+    title: "Field Inspection Archived",
+    subtitle: "All 12 electrical checks and thermal measurements for Hongqiao Hub are synced.",
+    code: "RECEIPT-2026-8841",
+    cta: "Verify Cloud Receipt",
+  },
+  warning: {
+    status: "warning",
+    title: "Cached Offline for Weak-Network Sync",
+    subtitle: "3 nameplate photos are encrypted locally in underground parking and queued for auto-upload.",
+    code: "OFFLINE-CACHE-03",
+    cta: "Retry Upload Queue",
+  },
+  "403": {
+    status: "403",
+    title: "High-Voltage Breaker Role Required",
+    subtitle: "Your Field Inspector role cannot trip HV breakers remotely. Request Shift Lead elevation.",
+    code: "AUTH-HV-LOCK",
+    cta: "Request Temporary Elevation",
+  },
+  "500": {
+    status: "500",
+    title: "Edge Gateway Handshake Timeout",
+    subtitle: "Station controller is restarting its telemetry daemon. Retry shortly or report trace ID.",
+    code: "TRACE-9920-503",
+    cta: "Reconnect Gateway",
+  },
+};
 
-function isProject(value: unknown): value is Project {
-  return typeof value === "object" && value !== null &&
-    "id" in value && typeof value.id === "string" && "name" in value && typeof value.name === "string";
-}
+export default function ProjectResult({
+  listHref,
+}: {
+  detailHref?: (id: string) => string;
+  listHref?: string;
+  formHref?: string;
+  dashboardHref?: string;
+} = {}) {
+  const [mode, setMode] = useState<Mode>("success");
+  const current = configs[mode];
 
-function readProjects(): Project[] {
-  try {
-    const saved: unknown = JSON.parse(sessionStorage.getItem(projectsKey) ?? "[]");
-    return Array.isArray(saved) ? saved.filter(isProject) : [];
-  } catch {
-    return [];
+  function handlePrimary() {
+    if (mode === "500" || mode === "warning") {
+      setMode("success");
+      Message.success("Retry succeeded — all cached records synced");
+    } else {
+      Message.success(`Executed: ${current.cta}`);
+    }
   }
-}
-
-const messages = {
-  "500": ["Could not save", "This example simulates a temporary failure. Retry to continue."],
-  "403": ["Access restricted", "This example simulates restricted access. Return to the team dashboard."],
-  "404": ["Project not found", "Choose a project from the list to open its current details."],
-  empty: ["No projects yet", "Create a request to start a project with a delivery checklist."],
-} as const;
-
-export default function ProjectResult({ dashboardHref, listHref, formHref, detailHref }: Links = {}) {
-  const [projects] = useState(readProjects);
-  const [query] = useState(() => new URLSearchParams(typeof window === "undefined" ? "" : window.location.search));
-  const projectId = query.get("project");
-  const project = projectId
-    ? projects.find(item => item.id === projectId) ?? samples.find(item => item.id === projectId)
-    : projects.filter(item => !samples.some(sample => sample.id === item.id)).at(-1);
-  const [state, setState] = useState<Status>(() => {
-    const requested = query.get("state");
-    if (isStatus(requested) && requested !== "success") return requested;
-    return projectId && !project ? "404" : "success";
-  });
-  const [retries, setRetries] = useState(0);
-  const [expanded, setExpanded] = useState(false);
-  const [title, description] = state === "success"
-    ? [options.success, project ? project.name : "Return to the project list or start a new request."]
-    : messages[state];
 
   return (
-    <section aria-label="Project result" style={{ display: "grid", gap: 16 }}>
+    <MpSpace direction="column" block size="md">
       <MpCard>
-        <label>
-          Result to preview{" "}
-          <select value={state} onChange={event => {
-            const next = event.target.value;
-            if (isStatus(next)) setState(next);
-            setExpanded(false);
-            setRetries(0);
-          }}>
-            {optionOrder.map(value => <option key={value} value={value}>{options[value]}</option>)}
-          </select>
-        </label>
+        <MpPageHeader title="Mobile Results & Recovery">
+          Receipts, offline queue warnings, 403 elevation requests, and 500 reconnects
+        </MpPageHeader>
       </MpCard>
+
+      <MpTabs
+        variant="capsule"
+        value={mode}
+        hideContent
+        onValueChange={(val) => setMode(val as Mode)}
+      >
+        <MpTabs.TabPane name="success" title="Success" />
+        <MpTabs.TabPane name="warning" title="Offline Queue" />
+        <MpTabs.TabPane name="403" title="403 Access" />
+        <MpTabs.TabPane name="500" title="500 Timeout" />
+      </MpTabs>
+
       <MpCard>
-        <MpResult status={state} title={title} subtitle={description} extra={
-          <div style={actions}>
-            {state === "500" && <MpButton status="primary" onClick={() => {
-              setRetries(count => count + 1);
-              setState(projectId && !project ? "404" : "success");
-            }}>Retry</MpButton>}
-            {state === "success" && project && (detailHref
-              ? <a data-docs-link href={detailHref(project.id)}>Open project</a>
-              : <MpButton aria-expanded={expanded} onClick={() => setExpanded(current => !current)}>Open project</MpButton>)}
-            {state === "403" && dashboardHref && <a data-docs-link href={dashboardHref}>Back to dashboard</a>}
-            {state !== "500" && listHref && <a data-docs-link href={listHref}>Back to project list</a>}
-            {(state === "empty" || state === "success") && formHref &&
-              <a data-docs-link href={formHref}>New project request</a>}
-          </div>
-        } />
-        {state === "success" && expanded && project && (
-          <dl>
-            <dt>Project ID</dt><dd>{project.id}</dd>
-            <dt>Project name</dt><dd>{project.name}</dd>
-          </dl>
-        )}
+        <MpResult
+          status={current.status}
+          title={current.title}
+          subtitle={current.subtitle}
+          extra={
+            <MpSpace direction="column" block size="xs">
+              <MpButton status="primary" variant="default" block onClick={handlePrimary}>
+                {current.cta}
+              </MpButton>
+              {listHref && (
+                <a className="ds-md-link" data-docs-link href={listHref} style={{ textAlign: "center", paddingTop: 4 }}>
+                  Back to Station List
+                </a>
+              )}
+            </MpSpace>
+          }
+        >
+          <MpCell title="Reference / Trace ID" border>{current.code}</MpCell>
+          <MpCell title="Timestamp" border>2026-12-21 17:45</MpCell>
+          <MpCell title="Response Team">East Grid Mobile Response Unit</MpCell>
+        </MpResult>
       </MpCard>
-      <p role="status">{retries > 0 && (state === "404" ? "The retry completed, but the requested project could not be found." : `Retry ${retries} succeeded.`)}</p>
-    </section>
+    </MpSpace>
   );
 }

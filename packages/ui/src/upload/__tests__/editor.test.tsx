@@ -41,7 +41,7 @@ it("releases canceled previews but keeps confirmed object URLs until the committ
     await act(async()=>{fireEvent.change(view.getByRole("dialog").querySelector("input")!,{target:{files:[new File(["x"],name)]}});});
   }
   await add("discard.pdf");
-  fireEvent.click(within(view.getByRole("dialog")).getByRole("button",{name:"取消"}));
+  fireEvent.click(within(view.getByRole("dialog")).getByRole("button",{name:"关闭"}));
   expect(revoke).toHaveBeenCalledExactlyOnceWith("blob:1");
   expect(onChange).not.toHaveBeenCalled();
   fireEvent.click(view.getByRole("button",{name:"Receipts"}));
@@ -76,7 +76,7 @@ it("discards a canceled batch that finishes in a later editing session",async()=
     onChange={change} resolveType="file" autoUpload={false}/>);
   const panel=view.getByRole("dialog");
   await act(async()=>{fireEvent.change(panel.querySelector("input")!,{target:{files:[new File(["x"],"old.txt")]}});});
-  fireEvent.click(within(panel).getByRole("button",{name:"取消"}));
+  fireEvent.click(within(panel).getByRole("button",{name:"关闭"}));
   fireEvent.click(view.getByRole("button",{name:"Files"}));
   await act(async()=>resolve(true));
   expect(view.queryByText("old.txt")).toBeNull();
@@ -165,12 +165,14 @@ it("focuses and wraps to a visible action when the native file field is hidden",
     const view = render(<Upload editMode="popup" defaultOpen />);
     const panel = view.getByRole("dialog");
     const choose = within(panel).getByRole("button", {name: "上传"});
+    const close = within(panel).getByRole("button", {name: "关闭"});
     const confirm = within(panel).getByRole("button", {name: "确认"});
     expect(document.activeElement).toBe(choose);
-    fireEvent.keyDown(choose, {key: "Tab", shiftKey: true});
+    close.focus();
+    fireEvent.keyDown(close, {key: "Tab", shiftKey: true});
     expect(document.activeElement).toBe(confirm);
     fireEvent.keyDown(confirm, {key: "Tab"});
-    expect(document.activeElement).toBe(choose);
+    expect(document.activeElement).toBe(close);
   } finally {
     css.remove();
   }

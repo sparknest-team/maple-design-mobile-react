@@ -82,7 +82,7 @@ it("preserves the range on cancel or guard rejection", async () => {
   const beforeCommit = vi.fn(() => false), onValueChange = vi.fn();
   render(field({ emptyValue: null, beforeCommit, onValueChange }));
   clearReference();
-  fireEvent.click(editorButton("取消"));
+  fireEvent.click(editorButton("关闭"));
   expect(beforeCommit).not.toHaveBeenCalled();
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(screen.getByText("2026-10-19")).toBeTruthy();

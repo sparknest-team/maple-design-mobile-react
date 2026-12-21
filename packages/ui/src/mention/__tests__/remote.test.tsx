@@ -204,7 +204,7 @@ it.each(["direct", "popup"] as const)("refreshes the last typed query after clos
   fireEvent.change(field, {target:{value:"@al"}});
   expect(jobs.map(job=>job.query)).toEqual(["al"]);
   if (editMode === "popup") {
-    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", {name:/取消|cancel/i}));
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", {name:/^(关闭|close)$/i}));
   } else {
     act(() => ref.current!.blur());
   }

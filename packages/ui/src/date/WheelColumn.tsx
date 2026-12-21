@@ -151,8 +151,11 @@ export function WheelColumn({
       tabIndex={disabled || !values.length ? -1 : 0}
       className="mp-date-wheel__column"
       style={{
+        position: "relative",
+        zIndex: 1,
         height: "calc(" + height + " * " + count + ")",
         overflowY: disabled ? "hidden" : "auto",
+        scrollbarWidth: "none",
         scrollSnapType: "y mandatory",
         overscrollBehavior: "contain",
         flex: "1 1 0",
@@ -175,7 +178,7 @@ export function WheelColumn({
           id={id + "-" + i}
           role="option"
           aria-selected={i === index}
-          className="mp-date-wheel__option"
+          className="mp-date-wheel__option mp-picker__option"
           style={{
             height,
             display: "grid",
@@ -184,7 +187,7 @@ export function WheelColumn({
           }}
           onClick={() => choose(i, true)}
         >
-          {v}
+          <span className="mp-picker__text">{v}</span>
         </div>
       ))}
       <div aria-hidden="true" style={{ height: spacer }} />

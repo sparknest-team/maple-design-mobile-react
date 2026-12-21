@@ -35,7 +35,7 @@ it("keeps the custom separator and committed form range when a cleared draft fai
   expect(view.getByRole("dialog")).toBeTruthy();
   expect(view.getByRole("dialog").textContent).toContain("Select a complete delivery window.");
   expect(reference.textContent).toContain("09:00 to 18:00");
-  await act(async () => { fireEvent.click(view.getByRole("button", { name: "取消" })); });
+  await act(async () => { fireEvent.click(view.getByRole("button", { name: "关闭" })); });
   expect(view.queryByRole("dialog")).toBeNull();
   await act(async () => { fireEvent.click(view.getByRole("button", { name: "Save window" })); });
   expect(view.getByRole("status").textContent).toBe("09:00 to 18:00");
@@ -277,7 +277,7 @@ it("evaluates the time range empty factory per clear and copies its result befor
     fireEvent.click(view.getByRole("button", {name: "清空"}));
   }
   openAndClear();
-  await act(async () => { fireEvent.click(view.getByRole("button", {name: "取消"})); });
+  await act(async () => { fireEvent.click(view.getByRole("button", {name: "关闭"})); });
   expect(changed).not.toHaveBeenCalled();
   openAndClear();
   sentinel[1] = "08:00";
@@ -383,7 +383,7 @@ it("retains the requested end wheel until the controlled popup actually closes",
   expect(requested.mock.calls).toEqual([[true]]);
   view.rerender(draw(true));
   expect(document.activeElement?.getAttribute("aria-label")).toMatch(/结束时间/);
-  fireEvent.click(view.getByRole("button", {name:"取消"}));
+  fireEvent.click(view.getByRole("button", {name:"关闭"}));
   expect(requested.mock.calls).toEqual([[true], [false]]);
   expect(view.getByRole("button", {name:"结束时间此刻"})).toBeTruthy();
   view.rerender(draw(false));

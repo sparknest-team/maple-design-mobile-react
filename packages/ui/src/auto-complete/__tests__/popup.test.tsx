@@ -54,18 +54,18 @@ it("keeps a swipe inside the list and commits a tap once with the original recor
   expect(change.mock.calls.map(([v])=>v)).toEqual(["12"]);
 });
 
-it.each(["Escape", "Cancel"] as const)("does not report queued option activation after %s", async action => {
+it.each(["Escape", "Close"] as const)("does not report queued option activation after %s", async action => {
   const selected = vi.fn(), changed = vi.fn();
   render(<AutoComplete aria-label="Destination" editMode="popup" defaultOpen options={["Harbor"]}
     shouldOpen={() => true} onSelect={selected} onValueChange={changed}/>);
   const dialog = screen.getByRole("dialog");
   const input = within(dialog).getByRole("combobox");
   const row = within(dialog).getByRole("option", {name:"Harbor"});
-  const cancel = within(dialog).getByRole("button", {name:/cancel|取消/i});
+  const close = within(dialog).getByRole("button", {name:/^(close|关闭)$/i});
 
   act(() => {
     if (action === "Escape") fireEvent.keyDown(input, {key:"Escape"});
-    else fireEvent.click(cancel);
+    else fireEvent.click(close);
     fireEvent.keyDown(input, {key:"Enter"});
     fireEvent.click(row);
   });
@@ -144,4 +144,22 @@ it("stops clear and search when an editor callback disables the owning fieldset"
     expect(onSearch).not.toHaveBeenCalled();
   });
   expect(onValueChange).not.toHaveBeenCalled();
+});
+
+it("renders the mobile selection editor shell, header toolbar, Empty state, and conditional footer", () => {
+  render(<AutoComplete aria-label="Email" placeholder="请输入邮箱" editMode="popup" defaultOpen options={["a@qq.com"]} />);
+  const dialog = screen.getByRole("dialog");
+  expect(within(dialog).getByRole("heading", { level: 2 }).textContent).toBe("请输入");
+  expect(dialog.querySelector(".mp-field-presentation__toolbar .mp-field-presentation__close")).toBeTruthy();
+  expect(within(dialog).queryByRole("button", { name: /^(cancel|取消)$/i })).toBeNull();
+  expect(dialog.querySelector(".mp-field-presentation__footer")).toBeNull();
+  const surface = dialog.querySelector(".mp-selection-editor.mp-selection-editor--auto-complete.mp-selection-editor--mobile");
+  expect(surface).toBeTruthy();
+  expect(surface?.querySelector(".mp-auto-complete > .mp-input")).toBeTruthy();
+  expect(surface?.querySelector(".mp-auto-complete > .mp-auto-complete__dropdown .mp-select-dropdown-empty .mp-empty")).toBeTruthy();
+
+  fireEvent.change(within(dialog).getByRole("combobox"), { target: { value: "user" } });
+  const footer = dialog.querySelector(".mp-field-presentation__footer");
+  expect(footer).toBeTruthy();
+  expect(footer?.contains(confirm()!)).toBe(true);
 });

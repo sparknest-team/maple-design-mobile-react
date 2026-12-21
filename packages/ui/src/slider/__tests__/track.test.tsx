@@ -324,7 +324,7 @@ it.each([false,true])("retires the draft gesture and queued input on cancel (con
   expect(thumb.getAttribute("aria-valuenow")).toBe("40");
 
   await act(async () => {
-    fireEvent.click(screen.getByRole("button",{name:/取消|cancel/i}));
+    fireEvent.click(screen.getByRole("button",{name:/^(关闭|close)$/i}));
     pointer(document,"pointermove",80);
     pointer(document,"pointerup",85);
     fireEvent.keyDown(thumb,{key:"End"});

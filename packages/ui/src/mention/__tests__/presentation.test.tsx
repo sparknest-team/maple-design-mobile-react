@@ -89,7 +89,7 @@ it.each([false, true])("restores the initial remote query after reopening (exter
   await act(async () => requests[0].complete(["Initial"]));
   fireEvent.change(screen.getByRole("combobox"),{target:{value:"@bo"}});
   expect(requests.map(request=>request.query)).toEqual(["","bo"]);
-  if (!externalClose) fireEvent.click(within(screen.getByRole("dialog")).getByRole("button",{name:/cancel|取消/i}));
+  if (!externalClose) fireEvent.click(within(screen.getByRole("dialog")).getByRole("button",{name:/^(close|关闭)$/i}));
   view.rerender(draw(false));
   expect(requests[1].signal.aborted).toBe(true);
   view.rerender(draw(true));
@@ -130,7 +130,7 @@ it.each([["Escape", false], ["Cancel", false], ["Escape", true]] as const)(
     const input = within(dialog).getByRole<HTMLInputElement>("combobox");
     fireEvent.change(input, {target:{value:"@al"}});
     const option = await screen.findByRole("option", {name:"alice"});
-    const cancel = within(dialog).getByRole("button", {name:/cancel|取消/i});
+    const cancel = within(dialog).getByRole("button", {name:/^(close|关闭)$/i});
 
     await act(async () => {
       if (action === "Escape") fireEvent.keyDown(dialog, {key:"Escape"});
@@ -166,7 +166,7 @@ it.each(["input","textarea"] as const)("ignores native edits after the controlle
   let nativeEditAllowed = true;
 
   await act(async () => {
-    fireEvent.click(dialog.getByRole("button", {name:/cancel|取消/i}));
+    fireEvent.click(dialog.getByRole("button", {name:/^(close|关闭)$/i}));
     field.setSelectionRange(0, previous.length);
     nativeEditAllowed = fireEvent(field, new InputEvent("beforeinput", {
       bubbles:true, cancelable:true, inputType:"insertText", data:"@bo",

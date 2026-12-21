@@ -302,7 +302,7 @@ it("prevents the popup editor from committing a partial range and discards it on
     (dialog.getByRole("button", { name: "确认" }) as HTMLButtonElement)
       .disabled,
   ).toBe(true);
-  fireEvent.click(dialog.getByRole("button", { name: "取消" }));
+  fireEvent.click(dialog.getByRole("button", { name: "关闭" }));
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(change).not.toHaveBeenCalled();
   expect(update).not.toHaveBeenCalled();
@@ -416,7 +416,7 @@ it("uses range field defaults for shortcut preview and viewport without saving a
     fireEvent.click(screen.getByRole("button", {name:"快捷选择"}));
     fireEvent.click(screen.getByRole("button", {name:"Delivery window"}));
     expect(selected).toHaveBeenCalledExactlyOnceWith(shortcut);
-    fireEvent.click(screen.getByRole("button", {name:"取消"}));
+    fireEvent.click(screen.getByRole("button", {name:"关闭"}));
     expect(change).not.toHaveBeenCalled();
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(view.container.textContent).toContain("2026-03-01");
@@ -600,7 +600,7 @@ it.each(["click", "keydown"] as const)("opens at either popup endpoint via %s an
     else fireEvent.keyDown(trigger, {key:"ArrowDown"});
     const panel = screen.getByRole("dialog");
     expect(panel.querySelector(".mp-date-range-picker__summary[aria-pressed=true]")?.textContent).toContain(date);
-    fireEvent.click(within(panel).getByRole("button", {name:"取消"}));
+    fireEvent.click(within(panel).getByRole("button", {name:"关闭"}));
     expect(document.activeElement).toBe(trigger);
   }
   expect(change).not.toHaveBeenCalled();
@@ -788,7 +788,7 @@ it("lets a custom DateRange popup clear button stage an empty value and cancel w
   fireEvent.click(screen.getByRole("button", {name:"Erase travel dates"}));
   expect(onClear).toHaveBeenCalledTimes(1);
   expect(change).not.toHaveBeenCalled();
-  fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", {name:"取消"}));
+  fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", {name:"关闭"}));
   expect(screen.getByText("2026-12-10")).toBeTruthy();
   expect(change).not.toHaveBeenCalled();
 
@@ -836,7 +836,7 @@ it("opens a Maple popup from custom selected content and restores focus to the c
   expect(screen.queryByRole("dialog")).toBeNull();
   const trigger = screen.getByRole("button", {name:"Delivery dates"});
   fireEvent.click(screen.getByText("Delivery window"));
-  fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", {name:"取消"}));
+  fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", {name:"关闭"}));
   expect(document.activeElement).toBe(trigger);
   expect(change).not.toHaveBeenCalled();
 });
@@ -860,7 +860,7 @@ it("uses the requested popup endpoint and keeps its opener when the controlled p
   const panel = screen.getByRole("dialog");
   expect(panel.querySelector(".mp-date-range-picker__summary[aria-pressed=true]")?.textContent).toContain("2026-11-20");
   expect(panel.contains(document.activeElement)).toBe(true);
-  fireEvent.click(within(panel).getByRole("button", {name:"取消"}));
+  fireEvent.click(within(panel).getByRole("button", {name:"关闭"}));
   expect(onOpenChange.mock.calls).toEqual([[true], [false]]);
   view.rerender(draw(false));
   expect(document.activeElement).toBe(end);
@@ -890,7 +890,7 @@ it.each([false, true])("ignores a queued date selection after cancellation (cont
       onPickerValueChange={onPickerValueChange} />,
   );
   const dialog = within(screen.getByRole("dialog"));
-  const cancel = dialog.getByRole("button", { name: "取消" });
+  const cancel = dialog.getByRole("button", { name: "关闭" });
   const staleDay = dialog.getByRole("button", { name: "2026-04-04" });
   const nextMonth = dialog.getByRole("button", { name: "下一月" });
   await act(async () => {
@@ -922,7 +922,7 @@ it("does not evaluate or report a queued shortcut after cancelling date editing"
   const shortcut = dialog.getByRole("button", { name: "Next delivery" });
   value.mockClear();
   await act(async () => {
-    fireEvent.click(dialog.getByRole("button", { name: "取消" }));
+    fireEvent.click(dialog.getByRole("button", { name: "关闭" }));
     fireEvent.click(shortcut);
   });
   expect(value).not.toHaveBeenCalled();

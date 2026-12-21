@@ -12,7 +12,7 @@ Step indices are 1-based. When `changeable` is enabled, arrow keys move focus am
 | `defaultValue` | `number` | `1` | Initial active step index in uncontrolled mode (1-based). |
 | `type` | `'default' \| 'arrow' \| 'dot' \| 'navigation'` | `'default'` | Visual step style; `'arrow'` and `'navigation'` remain horizontal. |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout axis (`'default'` and `'dot'` support `'vertical'`). |
-| `contentPlacement` | `'right' \| 'bottom'` | `'right'` | Placement of step text relative to the step indicator. |
+| `contentPlacement` | `'right' \| 'bottom'` | `'bottom'` | Placement of step text relative to the step indicator (`'vertical'`, `'arrow'`, and `'navigation'` remain `'right'`). |
 | `size` | `'sm' \| 'md'` | `'md'` | Step density scale. |
 | `status` | `'wait' \| 'process' \| 'finish' \| 'error'` | `'process'` | Status of the current step (preceding steps default to `'finish'` and following steps to `'wait'`). |
 | `showLine` | `boolean` | `true` | Shows connector lines between steps. |

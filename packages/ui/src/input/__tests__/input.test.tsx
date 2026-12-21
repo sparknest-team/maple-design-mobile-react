@@ -815,10 +815,14 @@ describe("Input deferred editing", () => {
     const dialog = screen.getByRole("dialog");
     expect(dialog.getAttribute("aria-modal")).toBe("true");
     const field = screen.getByRole("textbox");
-    fireEvent.keyDown(field, { key: "Tab", shiftKey: true });
-    expect(document.activeElement).toBe(screen.getByRole("button", { name: "确认" }));
-    fireEvent.keyDown(document.activeElement!, { key: "Tab" });
+    const close = screen.getByRole("button", { name: "关闭" });
+    const confirm = screen.getByRole("button", { name: "确认" });
     expect(document.activeElement).toBe(field);
+    close.focus();
+    fireEvent.keyDown(close, { key: "Tab", shiftKey: true });
+    expect(document.activeElement).toBe(confirm);
+    fireEvent.keyDown(confirm, { key: "Tab" });
+    expect(document.activeElement).toBe(close);
     fireEvent.change(field, { target: { value: "discard" } });
     fireEvent.mouseDown(dialog.parentElement!);
     expect(change).not.toHaveBeenCalled();
@@ -843,13 +847,15 @@ describe("Input deferred editing", () => {
       fireEvent.click(reference);
       const dialog = within(portal ? overlayContainer : mount).getByRole("dialog");
       const field = within(dialog).getByRole("textbox");
+      const close = within(dialog).getByRole("button", { name: "关闭" });
       const confirm = within(dialog).getByRole("button", { name: "确认" });
       expect(shadow.activeElement).toBe(field);
 
-      expect(fireEvent.keyDown(field, { key: "Tab", shiftKey: true })).toBe(false);
+      close.focus();
+      expect(fireEvent.keyDown(close, { key: "Tab", shiftKey: true })).toBe(false);
       expect(shadow.activeElement).toBe(confirm);
       expect(fireEvent.keyDown(confirm, { key: "Tab" })).toBe(false);
-      expect(shadow.activeElement).toBe(field);
+      expect(shadow.activeElement).toBe(close);
 
       fireEvent.keyDown(field, { key: "Escape" });
       expect(shadow.activeElement).toBe(reference);
@@ -879,7 +885,7 @@ describe("Input deferred editing", () => {
     const trigger = screen.getByRole("button", { name: "Name" });
     fireEvent.click(trigger);
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "discard" } });
-    fireEvent.click(screen.getByRole("button", { name: "取消" }));
+    fireEvent.click(screen.getByRole("button", { name: "关闭" }));
     expect(changed).not.toHaveBeenCalled();
     expect(document.activeElement).toBe(trigger);
     fireEvent.click(trigger);
@@ -1349,7 +1355,7 @@ it("discards an active composition when the owner keeps the cancelled editor ope
   fireEvent.compositionStart(old);
   fireEvent.input(old, { target: { value: "未" }, isComposing: true });
   expect(old.value).toBe("未");
-  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "取消" })); });
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "关闭" })); });
   expect(requested).toHaveBeenCalledExactlyOnceWith(false);
   const next = screen.getByRole<HTMLInputElement>("textbox");
   expect(next).not.toBe(old);

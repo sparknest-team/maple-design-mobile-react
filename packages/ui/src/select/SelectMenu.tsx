@@ -4,7 +4,8 @@ import { useCallback, useRef, type KeyboardEvent, type KeyboardEventHandler, typ
 import { VirtualList, type ListVirtualListProps, type ListExpose } from "../list/VirtualList";
 import { Scrollbar, type ListScrollbarProps, type ScrollbarInstance } from "../_components/selection-scrollbar/Scrollbar";
 import type { OptionEntry } from "./options";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { Empty } from "../empty";
+import { Loading } from "../loading";
 import { useOptionRows, type OptionListProps } from "./OptionList";
 
 export interface SelectMenuProps {
@@ -31,7 +32,6 @@ interface MenuProps extends OptionListProps {
 }
 
 export function SelectMenu({presentation, active = true, busy, viewportRef, onInteract, tabIndex, onKeyDown, scrollActive, ...list}: MenuProps) {
-  const {t} = useI18n();
   const empty = !list.entries.length;
   const virtual = presentation.virtualListProps;
   const controller = useRef<ListExpose>(null);
@@ -77,7 +77,7 @@ export function SelectMenu({presentation, active = true, busy, viewportRef, onIn
   return <>
     {presentation.header != null && (!empty || presentation.showHeaderOnEmpty) &&
       <div className="mp-select-dropdown-header">{presentation.header}</div>}
-    {busy ? <div className="mp-select-dropdown-loading" role="status">{t("loading")}</div> : <>
+    {busy ? <Loading className="mp-select-dropdown-loading" /> : <>
       {virtual && !empty ? <div ref={viewportRef} id={list.id} role="listbox" aria-multiselectable={list.multiple}
         {...interactions}>
         <VirtualList ref={controller} data={list.entries} options={{...virtual,itemKey:virtual.itemKey ?? itemKey}} contentRole="presentation"
@@ -89,7 +89,7 @@ export function SelectMenu({presentation, active = true, busy, viewportRef, onIn
             if (target.isConnected && bottom <= 0) presentation.onDropdownReachBottom?.(event);
           }}/>
       </div> : ordinaryList()}
-      {empty && <div className="mp-select-dropdown-empty">{presentation.renderEmpty ? presentation.renderEmpty() : t("emptyDescription")}</div>}
+      {empty && <div className="mp-select-dropdown-empty">{presentation.renderEmpty ? presentation.renderEmpty() : <Empty />}</div>}
     </>}
     {presentation.footer != null && (!empty || presentation.showFooterOnEmpty) &&
       <div className="mp-select-dropdown-footer">{presentation.footer}</div>}

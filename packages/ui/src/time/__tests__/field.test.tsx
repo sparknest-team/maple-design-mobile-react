@@ -275,7 +275,7 @@ it.each([
   function minutes() {
     return within(within(view.getByRole("dialog")).getAllByRole("listbox")[1]);
   }
-  const cancel = within(view.getByRole("dialog")).getByRole("button", { name: "取消" });
+  const cancel = within(view.getByRole("dialog")).getByRole("button", { name: "关闭" });
   const staleOption = minutes().getByRole("option", { name: "31" });
   if (started) fireEvent.click(staleOption);
   await act(async () => {

@@ -304,7 +304,7 @@ export const Textarea = forwardRef<TextareaInstance, TextareaProps>(
       const name = ariaLabel ?? native["aria-label"];
       const labelledBy = native["aria-labelledby"] ?? (name ? undefined : settings.labelId);
       return <div className={["mp-textarea", className].filter(Boolean).join(" ")} style={style}>
-        <FieldEditor key={editMode} editorRef={editor} referenceEvents={{ onClick: domClickHandler(onClick), onClickCapture: domClickHandler(onClickCapture) }}
+        <FieldEditor intent="input" key={editMode} editorRef={editor} referenceEvents={{ onClick: domClickHandler(onClick), onClickCapture: domClickHandler(onClickCapture) }}
           options={{ ...props, editMode, open, defaultOpen, beforeCommit, onOpenChange, popupContainer,
             "aria-label": name, "aria-labelledby": labelledBy }}
           value={raw} text={display} blocked={blocked} id={id}

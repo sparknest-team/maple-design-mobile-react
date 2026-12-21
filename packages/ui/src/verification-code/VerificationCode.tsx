@@ -190,7 +190,7 @@ const VerificationCodeComponent = forwardRef<
       <div
         id={id}
         role="group"
-        className={props.className}
+        className={["mp-field-presentation__read", props.className].filter(Boolean).join(" ")}
         style={props.style}
         aria-label={props.ariaLabel ?? props["aria-label"]}
         aria-labelledby={props["aria-labelledby"] ?? form.labelId}
@@ -201,6 +201,7 @@ const VerificationCodeComponent = forwardRef<
     );
   return (
     <FieldEditor
+      intent="input"
       options={{
         editMode: mode,
         open: visible,

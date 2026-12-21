@@ -1,218 +1,259 @@
 import { useState } from "react";
-import type { FormRule } from "@maple-design/ui-react/form";
+import { Message } from "@maple-design/ui-react";
 
-const storageKey = "maple-react-project-draft-zh-CN";
-const projectsKey = "maple-react-projects-zh-CN";
-const categories = { engineering: "研发", design: "设计", operations: "运营", uncategorized: "未分类" };
-type Category = keyof typeof categories;
-function isCategory(value: unknown): value is Category {
-  return typeof value === "string" && Object.hasOwn(categories, value);
-}
-const emptyDraft = { category: "uncategorized" as Category, name: "", owner: "", plan: "", budget: "", startDate: "", dueDate: "" };
-type Draft = typeof emptyDraft;
-const steps = ["基础资料", "计划预算", "核对提交", "办理完成"];
-const fields = {
-  name: "项目名称",
-  owner: "负责人",
-  plan: "执行计划",
-  budget: "预算金额",
-};
-const required: FormRule = value =>
-  (typeof value === "string" && !!value.trim()) || "此项不能为空。";
-const positiveBudget: FormRule = value =>
-  (typeof value === "string" && /^\d+(?:\.\d{1,2})?$/.test(value.trim()) &&
-    Number.isFinite(Number(value)) && Number(value) > 0) || "请输入大于零的金额，最多保留两位小数。";
-const actions = { display: "flex", gap: 8, flexWrap: "wrap" } as const;
+const DRAFT_KEY = "maple-react-practice-step-form-zh";
 
-function readDraft(): Draft | undefined {
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(storageKey) ?? "null") as Partial<Draft> | null;
-    if (saved && typeof saved.name === "string" && typeof saved.owner === "string" &&
-      typeof saved.plan === "string" && typeof saved.budget === "string") {
-      return { category: isCategory(saved.category) ? saved.category : emptyDraft.category, name: saved.name, owner: saved.owner, plan: saved.plan, budget: saved.budget,
-        startDate: typeof saved.startDate === "string" ? saved.startDate : "",
-        dueDate: typeof saved.dueDate === "string" ? saved.dueDate : "",
-      };
-    }
-  } catch {
-    // 没有可读取的草稿时，从空表单开始。
-  }
-}
+const peopleOptions = [
+  { label: "孟帅（平台架构组）", value: "孟帅" },
+  { label: "林悦（场站运营组）", value: "林悦" },
+  { label: "周凯（现场排障组）", value: "周凯" },
+];
 
 export default function ProjectApplication({ resultHref }: { resultHref?: (id: string) => string } = {}) {
-  const [stage, setStage] = useState(0);
+  const [step, setStep] = useState(1);
+  const [roadmapOpen, setRoadmapOpen] = useState(false);
+  const [simulateFail, setSimulateFail] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [createdId, setCreatedId] = useState("");
-  const [scheduleError, setScheduleError] = useState("");
-  const [draft, setDraft] = useState(emptyDraft);
-  const [saved, setSaved] = useState(readDraft);
-  const [notice, setNotice] = useState("");
-  const [failNext, setFailNext] = useState(false);
-  const [submissionError, setSubmissionError] = useState("");
-  const [detail, setDetail] = useState(false);
-
-  function update(field: keyof typeof fields, value: string | null | undefined) {
-    setDraft(current => ({ ...current, [field]: value ?? "" }));
-  }
+  const [form, setForm] = useState({
+    name: "虹桥站冬季液冷超充扩容专项",
+    owner: "孟帅",
+    category: "现场运营专项",
+    budget: 180,
+    cycle: "2026-12-22 至 2027-01-15",
+  });
 
   function saveDraft() {
     try {
-      sessionStorage.setItem(storageKey, JSON.stringify(draft));
-      setSaved(draft);
-      setNotice("草稿已保存，可在当前浏览会话恢复。");
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({ step, form }));
+      Message.success("草稿已保存，离开后可随时恢复");
     } catch {
-      setNotice("未能保存草稿，请保留当前页面。");
+      Message.warning("当前环境暂不支持本地存储");
     }
-  }
-
-  function reset() {
-    setDraft(emptyDraft);
-    setStage(0);
-    setCreatedId("");
-    setScheduleError("");
-    setFailNext(false);
-    setSubmissionError("");
-    setDetail(false);
-    setNotice("已清空当前表单。");
   }
 
   function restoreDraft() {
-    if (!saved) return;
-    reset();
-    setDraft(saved);
-    setNotice("已恢复上次保存的草稿。");
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) {
+        Message.info("暂无已保存的草稿");
+        return;
+      }
+      const parsed = JSON.parse(raw) as { step?: number; form?: typeof form };
+      if (parsed.form) setForm(parsed.form);
+      if (parsed.step) setStep(parsed.step);
+      Message.success("已恢复上次保存的草稿");
+    } catch {
+      Message.warning("草稿读取失败");
+    }
   }
 
-  function submit() {
-    if (failNext) {
-      setFailNext(false);
-      setSubmissionError("模拟提交失败，资料已保留，请重试。");
+  function nextStep() {
+    if (step === 1 && (!form.name.trim() || !form.owner)) {
+      setErrorMsg("请填写完整的项目名称并选择负责人");
       return;
     }
-    try {
-      const previous: unknown = JSON.parse(sessionStorage.getItem(projectsKey) ?? "[]");
-      const projects = Array.isArray(previous) ? previous : [];
-      const record = {
-        id: crypto.randomUUID(),
-        name: draft.name.trim(),
-        owner: draft.owner.trim(),
-        plan: draft.plan.trim(),
-        budget: draft.budget.trim(),
-        status: "active",
-        archived: false,
-        category: draft.category,
-        startDate: draft.startDate,
-        dueDate: draft.dueDate,
-        activity: [{ action: "created", at: Date.now() }],
-      };
-      sessionStorage.setItem(projectsKey, JSON.stringify([...projects, record]));
-      setCreatedId(record.id);
-    } catch {
-      setSubmissionError("项目暂未保存，请检查浏览器存储后重试。");
-      return;
-    }
-    setSubmissionError("");
-    try {
-      sessionStorage.removeItem(storageKey);
-    } catch {
-      // 浏览器拒绝访问存储时，仍可查看提交结果。
-    }
-    setSaved(undefined);
-    setStage(3);
-    setNotice("");
+    setErrorMsg("");
+    setStep((s) => Math.min(3, s + 1));
   }
 
-  const formFields = stage === 0 ? (["name", "owner"] as const) : (["plan", "budget"] as const);
-  const summary = (
-    <dl>
-      <div><dt>项目类型</dt><dd>{categories[draft.category]}</dd></div>
-      {draft.startDate && <div><dt>开始日期</dt><dd><time dateTime={draft.startDate}>{draft.startDate}</time></dd></div>}
-      {draft.dueDate && <div><dt>到期日</dt><dd><time dateTime={draft.dueDate}>{draft.dueDate}</time></dd></div>}
-      {(Object.keys(fields) as (keyof typeof fields)[]).map(field => (
-        <div key={field}><dt>{fields[field]}</dt><dd>{draft[field].trim()}</dd></div>
-      ))}
-    </dl>
-  );
+  function submitForm() {
+    if (simulateFail) {
+      setErrorMsg("户外弱网请求超时，您的录入内容已保留，请关闭模拟开关后直接重试");
+      return;
+    }
+    setErrorMsg("");
+    setCreatedId("APPLY-2026-309");
+  }
+
+  if (createdId) {
+    return (
+      <MpCard>
+        <MpResult
+          status="success"
+          title="移动立项申请已提交"
+          subtitle={`立项单号 ${createdId} 已生成并送达区域主管审批`}
+          extra={
+            <MpSpace direction="column" block size="xs">
+              <MpButton
+                status="primary"
+                variant="default"
+                block
+                onClick={() => {
+                  setCreatedId("");
+                  setStep(1);
+                }}
+              >
+                继续发起新立项
+              </MpButton>
+              {resultHref && (
+                <a className="ds-md-link" data-docs-link href={resultHref(createdId)}>
+                  查看办理回执页
+                </a>
+              )}
+            </MpSpace>
+          }
+        />
+      </MpCard>
+    );
+  }
 
   return (
-    <section style={{ display: "grid", gap: 16 }} aria-label={"创建项目申请"}>
-      <MpSteps modelValue={stage + 1} orientation="vertical" aria-label={"申请步骤"}>
-        {steps.map(step => <MpSteps.Step key={step} title={step} />)}
-      </MpSteps>
-      {stage < 3 && (
-        <div style={actions}>
-          <MpButton onClick={saveDraft}>{"保存草稿"}</MpButton>
-          <MpButton onClick={restoreDraft} disabled={!saved}>{"恢复草稿"}</MpButton>
-          <MpButton onClick={reset}>{"清空当前表单"}</MpButton>
-        </div>
+    <MpSpace direction="column" block size="md">
+      <MpCard>
+        <MpPageHeader
+          title="移动立项分步申请"
+          footer={
+            <MpSpace wrap size="xs">
+              <MpButton size="sm" variant="outline" onClick={saveDraft}>
+                保存草稿
+              </MpButton>
+              <MpButton size="sm" variant="outline" onClick={restoreDraft}>
+                恢复草稿
+              </MpButton>
+              <MpButton size="sm" variant="text" onClick={() => setRoadmapOpen(true)}>
+                流程说明
+              </MpButton>
+            </MpSpace>
+          }
+        >
+          分步引导录入、草稿恢复与户外弱网失败原地重试
+        </MpPageHeader>
+      </MpCard>
+
+      <MpCard>
+        <MpSteps modelValue={step} status={errorMsg ? "error" : "process"}>
+          <MpSteps.Step title="填写资料" />
+          <MpSteps.Step title="周期预算" />
+          <MpSteps.Step title="核对提交" />
+        </MpSteps>
+      </MpCard>
+
+      {errorMsg && <MpAlert status="danger" title={errorMsg} />}
+
+      {step === 1 && (
+        <MpCard
+          title="第一步：填写立项基础资料"
+          footer={
+            <MpButton status="primary" variant="default" block onClick={nextStep}>
+              下一步：配置周期与预算
+            </MpButton>
+          }
+        >
+          <MpForm layout="horizontal" labelColFlex="5rem" itemDivider>
+            <MpFormItem label="项目名称" required>
+              <MpInput
+                aria-label="项目名称"
+                variant="standard"
+                value={form.name}
+                placeholder="例如：虹桥站冬季勘察专项"
+                clearable
+                onValueChange={(val) => setForm({ ...form, name: val ?? "" })}
+              />
+            </MpFormItem>
+            <MpFormItem label="负责人" required>
+              <MpPeopleSelect
+                aria-label="负责人"
+                value={form.owner}
+                options={peopleOptions}
+                onValueChange={(val) => setForm({ ...form, owner: String(val ?? "") })}
+              />
+            </MpFormItem>
+            <MpFormItem label="业务类型">
+              <MpRadioGroup
+                aria-label="业务类型"
+                editMode="direct"
+                variant="enclosed"
+                size="sm"
+                value={form.category}
+                options={["现场运营专项", "工程技改扩容"]}
+                onValueChange={(val) => setForm({ ...form, category: String(val) })}
+              />
+            </MpFormItem>
+          </MpForm>
+        </MpCard>
       )}
-      {notice && <p role="status">{notice}</p>}
-      {stage < 2 && (
-        <MpForm key={stage} model={draft} layout="vertical" editMode="direct"
-          onSubmitSuccess={() => {
-            if (stage === 1 && draft.startDate && draft.dueDate && draft.dueDate < draft.startDate) {
-              setScheduleError("到期日必须等于或晚于开始日期。");
-              return;
-            }
-            setScheduleError("");
-            setStage(stage + 1);
-            setNotice("");
-          }}>
-          {stage === 0 && <label>项目类型{" "}
-            <select value={draft.category} onChange={event => {
-              const category = event.target.value;
-              if (isCategory(category)) setDraft(current => ({ ...current, category }));
-            }}>
-              {Object.entries(categories).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-            </select>
-          </label>}
-          {formFields.map(field => (
-            <MpForm.Item key={field} field={field} label={fields[field]}
-              rules={field === "budget" ? positiveBudget : required}>
-              <MpInput aria-required value={draft[field]} inputMode={field === "budget" ? "decimal" : undefined}
-                onValueChange={value => update(field, value)} />
-            </MpForm.Item>
-          ))}
-          {stage === 1 && (["startDate", "dueDate"] as const).map(field => (
-            <label key={field}>{field === "startDate" ? "开始日期" : "到期日"}{" "}
-              <input type="date" value={draft[field]} onChange={event => {
-                const value = event.target.value;
-                setDraft(current => ({ ...current, [field]: value }));
-                setScheduleError("");
-              }} />
-            </label>
-          ))}
-          {stage === 1 && scheduleError && <p role="alert">{scheduleError}</p>}
-          <div style={actions}>
-            {stage === 1 && <MpButton onClick={() => setStage(0)}>{"上一步"}</MpButton>}
-            <MpButton htmlType="submit" status="primary">{stage === 0 ? "下一步：计划预算" : "下一步：核对提交"}</MpButton>
-          </div>
-        </MpForm>
+
+      {step === 2 && (
+        <MpCard
+          title="第二步：配置预算与执行周期"
+          footer={
+            <MpSpace direction="column" block size="xs">
+              <MpButton status="primary" variant="default" block onClick={nextStep}>
+                下一步：提交前信息核对
+              </MpButton>
+              <MpButton variant="outline" block onClick={() => setStep(1)}>
+                返回上一步
+              </MpButton>
+            </MpSpace>
+          }
+        >
+          <MpForm layout="horizontal" labelColFlex="5.5rem" itemDivider>
+            <MpFormItem label="预算(万元)" required>
+              <MpInputNumber
+                aria-label="预算额度"
+                variant="standard"
+                value={form.budget}
+                min={10}
+                max={5000}
+                onValueChange={(val) => setForm({ ...form, budget: Number(val ?? 0) })}
+              />
+            </MpFormItem>
+            <MpFormItem label="执行周期" required>
+              <MpInput
+                aria-label="执行周期"
+                variant="standard"
+                value={form.cycle}
+                onValueChange={(val) => setForm({ ...form, cycle: val ?? "" })}
+              />
+            </MpFormItem>
+          </MpForm>
+        </MpCard>
       )}
-      {stage === 2 && (
-        <section aria-label={"核对提交"}>
-          {summary}
-          {submissionError && <p role="alert">{submissionError}</p>}
-          <div style={actions}>
-            <label><input type="checkbox" checked={failNext} onChange={event => setFailNext(event.target.checked)} /> {"模拟下一次提交失败"}</label>
-            <MpButton onClick={() => { setStage(1); setSubmissionError(""); }}>{"上一步"}</MpButton>
-            <MpButton status="primary" onClick={submit}>{submissionError ? "重试提交" : "提交申请"}</MpButton>
-          </div>
-        </section>
+
+      {step === 3 && (
+        <MpCard
+          title="第三步：提交前汇总信息核对"
+          footer={
+            <MpSpace direction="column" block size="xs">
+              <MpButton status="primary" variant="default" block onClick={submitForm}>
+                确认无误并提交申请
+              </MpButton>
+              <MpButton variant="outline" block onClick={() => setStep(2)}>
+                返回修改预算与周期
+              </MpButton>
+            </MpSpace>
+          }
+        >
+          <MpSpace direction="column" block size="sm">
+            <MpCell title="项目名称" border>{form.name}</MpCell>
+            <MpCell title="项目负责人" border>{form.owner}</MpCell>
+            <MpCell title="业务类型" border>{form.category}</MpCell>
+            <MpCell title="预算额度" border>{form.budget} 万元</MpCell>
+            <MpCell title="执行周期" border>{form.cycle}</MpCell>
+            <MpCheckbox checked={simulateFail} onValueChange={(val) => setSimulateFail(Boolean(val))}>
+              模拟户外弱网请求超时（验证保留现场原地重试）
+            </MpCheckbox>
+          </MpSpace>
+        </MpCard>
       )}
-      {stage === 3 && !detail && (
-        <MpResult status="success" title={"项目已创建"} subtitle={draft.name.trim()}
-          extra={<div style={actions}>
-            <MpButton status="primary" onClick={() => setDetail(true)}>{"查看项目详情"}</MpButton>
-            {resultHref && createdId && <a data-docs-link href={resultHref(createdId)}>打开提交结果</a>}
-          </div>} />
-      )}
-      {stage === 3 && detail && (
-        <section aria-label={"项目详情"}>
-          <h2>{"项目详情"}</h2>
-          {summary}
-          <MpButton onClick={reset}>{"创建另一份申请"}</MpButton>
-        </section>
-      )}
-    </section>
+
+      <MpPopup open={roadmapOpen} placement="bottom" onOpenChange={setRoadmapOpen}>
+        <MpCard
+          title="立项申请完整流程说明"
+          footer={
+            <MpButton variant="outline" block onClick={() => setRoadmapOpen(false)}>
+              我知道了
+            </MpButton>
+          }
+        >
+          <MpSteps orientation="vertical" modelValue={step}>
+            <MpSteps.Step title="填写立项基础资料" description="录入专项全称、业务分类与现场负责人" />
+            <MpSteps.Step title="配置预算与执行周期" description="设定专项预算总额与计划施工窗口" />
+            <MpSteps.Step title="提交前汇总信息核对" description="只读复核关键字段，弱网失败支持原位重试" />
+          </MpSteps>
+        </MpCard>
+      </MpPopup>
+    </MpSpace>
   );
 }
