@@ -1,6 +1,6 @@
 {
   "sourceRepository": "loca-spirit/maple-design-mobile",
-  "sourceCommit": "c14027a905e31324dca2290cd8c1f4b223bd28ea",
+  "sourceCommit": "6d733d8d29319bc4ac535c6da4d017976f91af31",
   "note": "1:1 mirror of packages/ui/src/**/*.{less,css} from maple-design-mobile. Build and check:styles read this React repository exclusively; sync via pnpm sync:styles.",
   "files": [
     {

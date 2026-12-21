@@ -87,7 +87,7 @@ it("cancels a range edit, then commits a cleared draft exactly once", async () =
   fireEvent.click(screen.getByRole("button",{expanded:false}));
   dialog = await screen.findByRole("dialog");
   expect(within(dialog).getByRole("slider",{name:"Low"}).getAttribute("aria-valuenow")).toBe("10");
-  const buttons = within(dialog).getAllByRole("button");
+  const buttons = within(dialog.querySelector("footer")!).getAllByRole("button");
   fireEvent.click(buttons[0]!);
   expect(change).not.toHaveBeenCalled();
   expect(update).not.toHaveBeenCalled();
@@ -99,7 +99,8 @@ it("cancels a range edit, then commits a cleared draft exactly once", async () =
 it("commits an empty array when a range has no explicit clear value", async () => {
   const change = vi.fn();
   render(<Slider range editMode="popup" defaultOpen defaultValue={[10,20]} clearable onChange={change}/>);
-  const buttons = within(await screen.findByRole("dialog")).getAllByRole("button");
+  const dialog = await screen.findByRole("dialog");
+  const buttons = within(dialog.querySelector("footer")!).getAllByRole("button");
   fireEvent.click(buttons[0]!);
   fireEvent.click(buttons.at(-1)!);
   expect(change.mock.calls).toEqual([[[]]]);
