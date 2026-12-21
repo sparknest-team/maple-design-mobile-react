@@ -1,6 +1,6 @@
 {
   "name": "@maple-design/resolver-react",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "JSX auto-import resolver for Maple React",
   "license": "MIT",
   "repository": {
@@ -18,7 +18,7 @@
     "./icons": { "types": "./icons.d.ts" },
     "./globals": { "types": "./globals.d.ts" }
   },
-  "peerDependencies": { "@maple-design/ui-react": "^0.4.0", "@maple-design/icons-react": "^0.4.0" },
+  "peerDependencies": { "@maple-design/ui-react": "^0.4.1", "@maple-design/icons-react": "^0.4.1" },
   "peerDependenciesMeta": { "@maple-design/icons-react": { "optional": true } },
   "devDependencies": { "@maple-design/ui-react": "workspace:*", "@maple-design/icons-react": "workspace:*" },
   "files": ["README.en-US.md", "index.cjs", "index.d.cts", "registry.json", "globals.d.ts", "icons.d.ts"],
