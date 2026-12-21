@@ -321,7 +321,7 @@ it("keeps a rejected Switch draft inside its editor and clears the error on canc
   fireEvent.click(screen.getByRole("switch"));
   fireEvent.click(screen.getByRole("button",{name:"确认"}));
   expect((await within(screen.getByRole("dialog")).findByRole("alert")).textContent).toBe("Keep enabled");
-  fireEvent.click(screen.getByRole("button",{name:"取消"}));
+  fireEvent.click(screen.getByRole("button",{name:"关闭"}));
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(screen.queryByText("Keep enabled")).toBeNull();
   expect(change).not.toHaveBeenCalled();

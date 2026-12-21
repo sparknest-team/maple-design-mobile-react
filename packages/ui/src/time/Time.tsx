@@ -149,7 +149,7 @@ const TimeField = forwardRef<TimeInstance, TimeProps>(function TimeField(props, 
   const description = mergeDescription(ariaDescribedBy, settings.descriptionId);
   if (pretty) {
     const summary = text || (emptyText ?? settings.emptyText ?? "-");
-    return <div {...attrs} className={className} style={style} id={controlId} aria-label={name} aria-labelledby={labelId} aria-describedby={description}>
+    return <div {...attrs} className={["mp-field-presentation__read", className].filter(Boolean).join(" ")} style={style} id={controlId} aria-label={name} aria-labelledby={labelId} aria-describedby={description} aria-busy={loading || undefined}>
       {renderRead ? renderRead({value,text:summary}) : summary}</div>;
   }
   const placeholderText = placeholder ?? t("timePickerHint");

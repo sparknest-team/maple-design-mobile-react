@@ -77,7 +77,7 @@ const InputNumberComponent = forwardRef<HTMLInputElement, InputNumberProps>(func
     settings.notify?.("change");
   }
   return <div ref={setOrigin} className={props.className} style={props.style}>
-    <FieldEditor<NumberModel> editorRef={editor} id={controlId} options={{editMode:mode, size, open, defaultOpen, onOpenChange, popupContainer,
+    <FieldEditor<NumberModel> intent="input" editorRef={editor} id={controlId} options={{editMode:mode, size, open, defaultOpen, onOpenChange, popupContainer,
       placeholder:props.placeholder, beforeCommit:props.beforeCommit, "aria-label":label,
       "aria-labelledby":labelledBy, "aria-describedby":describedBy}}
       referenceLoading={props.loading} referenceFeedback={<InputPendingFeedback/>}

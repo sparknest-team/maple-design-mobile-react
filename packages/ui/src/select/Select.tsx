@@ -164,8 +164,9 @@ const PopupSelect = forwardRef<SelectInstance, SelectProps & {controlId:string; 
   useImperativeHandle(ref,() => ({focus:()=>{if (open) editor.current?.focus();else editor.current?.focusReference?.();},blur:()=>editor.current?.blur(),refresh:source.refresh}));
   if (props.readPretty) {
     const readText = text || (props.emptyText ?? "-");
-    return <div role="group" id={props.controlId} aria-label={props["aria-label"]} aria-labelledby={props["aria-labelledby"]}
-      aria-describedby={props["aria-describedby"]}>{props.renderRead ? props.renderRead({value,text:readText}) : readText}</div>;
+    return <div role="group" id={props.controlId} className={["mp-field-presentation__read", props.className].filter(Boolean).join(" ")}
+      style={props.style} aria-label={props["aria-label"]} aria-labelledby={props["aria-labelledby"]}
+      aria-describedby={props["aria-describedby"]} aria-busy={Boolean(props.loading || source.loading) || undefined}>{props.renderRead ? props.renderRead({value,text:readText}) : readText}</div>;
   }
   function publish(next:SelectValue,event:Event) {
     if (draftOptions.current) setSubmittedOptions(draftOptions.current);

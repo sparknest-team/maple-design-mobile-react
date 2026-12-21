@@ -84,7 +84,7 @@ export const stepsProps = {
   },
   contentPlacement: {
     type: String,
-    default: "right",
+    default: "bottom",
     validator: (v: string) => ["right", "bottom"].includes(v),
   },
   modelValue: { type: Number, validator: validIndex },
@@ -263,7 +263,7 @@ const StepsRoot = forwardRef<StepsInstance, StepsProps>(function Steps(
     defaultValue = 1,
     type = "default",
     orientation = "horizontal",
-    contentPlacement = "right",
+    contentPlacement = "bottom",
     size = "md",
     status = "process",
     showLine = true,
@@ -286,10 +286,11 @@ const StepsRoot = forwardRef<StepsInstance, StepsProps>(function Steps(
   const current = normalizeIndex(modelValue ?? local);
   const vertical =
     orientation === "vertical" && type !== "arrow" && type !== "navigation";
-  const bottom =
-    type === "dot"
-      ? !vertical
-      : type !== "navigation" && contentPlacement === "bottom";
+  const bottom = vertical
+    ? false
+    : type === "dot"
+      ? true
+      : type !== "navigation" && type !== "arrow" && contentPlacement === "bottom";
   const nodes = flatten(children),
     items = nodes.map((n) => n.child).filter(isItem);
   const enabled = items.flatMap((node, i) =>

@@ -692,7 +692,7 @@ it("discards an active composition when the owner keeps the cancelled editor ope
   fireEvent.compositionStart(old);
   fireEvent.input(old, { target: { value: "未" }, isComposing: true });
   expect(old.value).toBe("未");
-  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "取消" })); });
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "关闭" })); });
   expect(requested).toHaveBeenCalledExactlyOnceWith(false);
   const next = screen.getByRole<HTMLTextAreaElement>("textbox");
   expect(next).not.toBe(old);

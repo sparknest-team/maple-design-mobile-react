@@ -154,7 +154,7 @@ const AutoCompleteControl = forwardRef<AutoCompleteInstance, ControlProps>(funct
       onInteract={nav.cancelInitialScroll} viewportRef={setViewport} presentation={{virtualListProps, footer, renderEmpty, onDropdownScroll, onDropdownReachBottom}}
       renderOptionInfo={renderOption && (item => renderOption(getAutoCompleteSelection(item,{}).option))}/>
   </div>;
-  const control = <div ref={bindAnchor} className={["mp-auto-complete",className].filter(Boolean).join(" ")} style={style}>
+  const inputField = (
       <InputInteractionContext.Provider value={{
         resolveNativeResetValue: node => {
           if (inEditor || node !== input.current || !restoreOnReset) return;
@@ -172,7 +172,8 @@ const AutoCompleteControl = forwardRef<AutoCompleteInstance, ControlProps>(funct
         },
       }}>
         <TextEditorContext.Provider value={textEditor}>
-          <Input {...inputProps} editMode="direct" ref={input} loading={busy} autoComplete="off" value={value} renderRead={renderRead && (raw => {
+          <Input {...inputProps} variant={inEditor ? "outline" : inputProps.variant} hint={inEditor ? false : inputProps.hint}
+            editMode="direct" ref={input} loading={busy} autoComplete="off" value={value} renderRead={renderRead && (raw => {
             const empty = inputProps.emptyValues ?? field.emptyValues ?? [null,""];
             return renderRead({value:raw,text:empty.includes(raw) ? inputProps.emptyText ?? field.emptyText ?? "-" : raw ?? ""});
           })} role="combobox" aria-autocomplete="list"
@@ -200,8 +201,20 @@ const AutoCompleteControl = forwardRef<AutoCompleteInstance, ControlProps>(funct
             onKeyDown={handleInputKeyDown}/>
         </TextEditorContext.Provider>
       </InputInteractionContext.Provider>
+  );
+  if (inEditor) {
+    return (
+      <div className="mp-selection-editor mp-selection-editor--auto-complete mp-selection-editor--mobile">
+        <div ref={bindAnchor} className={["mp-auto-complete",className].filter(Boolean).join(" ")} style={style}>
+          {inputField}
+          {menu}
+        </div>
+      </div>
+    );
+  }
+  const control = <div ref={bindAnchor} className={["mp-auto-complete",className].filter(Boolean).join(" ")} style={style}>
+      {inputField}
   </div>;
-  if (inEditor) return <>{control}{menu}</>;
   return <Trigger popupOffset={4} updateAtScroll autoFitPosition={false} autoFitTransformOrigin
     trigger="focus" closeOnClickReference={false} preventFocus {...triggerProps}
     disabled={disabled || readOnly || disabledByFieldset} open={open} defaultOpen={undefined}
@@ -232,7 +245,7 @@ const DeferredAutoComplete = forwardRef<AutoCompleteInstance, DeferredProps>(fun
     field.notify?.("change");
   }
   return <div ref={props.fieldRef} className={["mp-auto-complete",props.className].filter(Boolean).join(" ")} style={props.style}>
-    <FieldEditor editorRef={editor} id={props.id} text={value} value={value} blocked={!!(props.disabled || props.readOnly)}
+    <FieldEditor intent="input" editorRef={editor} id={props.id} text={value} value={value} blocked={!!(props.disabled || props.readOnly)}
       options={props} valid={() => !props.loading && !props.source.loading} confirmOnlyWhenChanged={!props.needConfirm}
       publish={(next,e) => publish(next,e.nativeEvent)} publishCandidate={publish}
       renderField={(draft,update,pending,_confirm,_error,select,_actions,_readDraft,canInteract) =>

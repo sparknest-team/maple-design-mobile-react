@@ -1,7 +1,16 @@
-# Results and recovery
+# Mobile Results & Recovery
 
-Choose a result to preview how a project page handles success, a service error, restricted access, a missing project, or an empty list. Retry a service failure to return to success.
+Uses horizontally scrollable `MpTabs` (`variant="capsule"`) for 4+ status presets alongside full-width (`block`) recovery buttons and `MpCell` receipt metadata.
 
-Submit a project on the multi-step form, open its result and follow the link to its details. In the empty state, start a new project request. The pages share project records within this tab.
+## Recommended Component Combination
 
-Copy the TSX into a React project with the UI package installed. The example includes the result picker and simulated retry. Supply your own list, form and detail URLs to connect it to other pages. Without URLs, a saved project can be expanded inline.
+| Responsibility | Components | Notes |
+| --- | --- | --- |
+| Scrollable status pills | `MpTabs` (`variant="capsule"`) | Handles 4+ full-length labels smoothly on narrow screens without wrapping |
+| Outcome illustration | `MpResult` | Communicates `success`, `warning`, `403`, and `500` outcomes clearly |
+| Receipt & block CTAs | `MpCell` + `MpButton` (`block`) | Stacks primary solid CTA above secondary outline navigation for thumb reach |
+
+## Layout & Interaction Best Practices
+
+1. **Prefer capsule Tabs for 4+ long labels**: Avoid squeezing 4+ multi-word options into a single-row segmented control on 375px screens.
+2. **Full-width stacked CTAs**: Use `block` buttons with `status="primary" variant="default"` on the primary recovery action.

@@ -94,7 +94,7 @@ const InputTagComponent = forwardRef<InputTagInstance, InputTagProps>(function I
       aria-busy={props.loading || props["aria-busy"]}>{renderRead ? renderRead({value:raw,text:display}) : display}</div>;
   }
   const commit = (next:InputTagValue,event:Event)=>{publish(next,event);form.notify?.("change");};
-  return <FieldEditor editorRef={editor} id={id} value={raw} copyValue={cloneEditorValue} text={text} blocked={group.disabled || group.readOnly}
+  return <FieldEditor intent="input" editorRef={editor} id={id} value={raw} copyValue={cloneEditorValue} text={text} blocked={group.disabled || group.readOnly}
     options={{editMode:mode,open,defaultOpen,onOpenChange,popupContainer,beforeCommit,placeholder:props.placeholder,
       "aria-label":props["aria-label"],"aria-labelledby":props["aria-labelledby"],"aria-describedby":description}}
     publish={(next,event)=>commit(next,event.nativeEvent)} publishShortcut={commit}

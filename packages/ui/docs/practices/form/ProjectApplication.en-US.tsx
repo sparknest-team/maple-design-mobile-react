@@ -1,218 +1,259 @@
 import { useState } from "react";
-import type { FormRule } from "@maple-design/ui-react/form";
+import { Message } from "@maple-design/ui-react";
 
-const storageKey = "maple-react-project-draft-en-US";
-const projectsKey = "maple-react-projects-en-US";
-const categories = { engineering: "Engineering", design: "Design", operations: "Operations", uncategorized: "Uncategorized" };
-type Category = keyof typeof categories;
-function isCategory(value: unknown): value is Category {
-  return typeof value === "string" && Object.hasOwn(categories, value);
-}
-const emptyDraft = { category: "uncategorized" as Category, name: "", owner: "", plan: "", budget: "", startDate: "", dueDate: "" };
-type Draft = typeof emptyDraft;
-const steps = ["Project basics", "Plan and budget", "Review and submit", "Completed"];
-const fields = {
-  name: "Project name",
-  owner: "Owner",
-  plan: "Delivery plan",
-  budget: "Budget",
-};
-const required: FormRule = value =>
-  (typeof value === "string" && !!value.trim()) || "This field is required.";
-const positiveBudget: FormRule = value =>
-  (typeof value === "string" && /^\d+(?:\.\d{1,2})?$/.test(value.trim()) &&
-    Number.isFinite(Number(value)) && Number(value) > 0) || "Enter an amount greater than zero with up to two decimal places.";
-const actions = { display: "flex", gap: 8, flexWrap: "wrap" } as const;
+const DRAFT_KEY = "maple-react-practice-step-form-en";
 
-function readDraft(): Draft | undefined {
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(storageKey) ?? "null") as Partial<Draft> | null;
-    if (saved && typeof saved.name === "string" && typeof saved.owner === "string" &&
-      typeof saved.plan === "string" && typeof saved.budget === "string") {
-      return { category: isCategory(saved.category) ? saved.category : emptyDraft.category, name: saved.name, owner: saved.owner, plan: saved.plan, budget: saved.budget,
-        startDate: typeof saved.startDate === "string" ? saved.startDate : "",
-        dueDate: typeof saved.dueDate === "string" ? saved.dueDate : "",
-      };
-    }
-  } catch {
-    // Start with an empty form when no draft can be read.
-  }
-}
+const peopleOptions = [
+  { label: "Liam (Platform Architecture)", value: "Liam" },
+  { label: "Maya (Station Operations)", value: "Maya" },
+  { label: "Noah (Field Response)", value: "Noah" },
+];
 
 export default function ProjectApplication({ resultHref }: { resultHref?: (id: string) => string } = {}) {
-  const [stage, setStage] = useState(0);
+  const [step, setStep] = useState(1);
+  const [roadmapOpen, setRoadmapOpen] = useState(false);
+  const [simulateFail, setSimulateFail] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [createdId, setCreatedId] = useState("");
-  const [scheduleError, setScheduleError] = useState("");
-  const [draft, setDraft] = useState(emptyDraft);
-  const [saved, setSaved] = useState(readDraft);
-  const [notice, setNotice] = useState("");
-  const [failNext, setFailNext] = useState(false);
-  const [submissionError, setSubmissionError] = useState("");
-  const [detail, setDetail] = useState(false);
-
-  function update(field: keyof typeof fields, value: string | null | undefined) {
-    setDraft(current => ({ ...current, [field]: value ?? "" }));
-  }
+  const [form, setForm] = useState({
+    name: "Hongqiao Winter Supercharge Expansion",
+    owner: "Liam",
+    category: "Field Operations",
+    budget: 180,
+    cycle: "2026-12-22 to 2027-01-15",
+  });
 
   function saveDraft() {
     try {
-      sessionStorage.setItem(storageKey, JSON.stringify(draft));
-      setSaved(draft);
-      setNotice("Draft saved for this browser session.");
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({ step, form }));
+      Message.success("Draft saved locally");
     } catch {
-      setNotice("The draft could not be saved. Keep this page open.");
+      Message.warning("Local storage is unavailable in this environment");
     }
-  }
-
-  function reset() {
-    setDraft(emptyDraft);
-    setStage(0);
-    setCreatedId("");
-    setScheduleError("");
-    setFailNext(false);
-    setSubmissionError("");
-    setDetail(false);
-    setNotice("The current form was cleared.");
   }
 
   function restoreDraft() {
-    if (!saved) return;
-    reset();
-    setDraft(saved);
-    setNotice("The saved draft was restored.");
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) {
+        Message.info("No saved draft found");
+        return;
+      }
+      const parsed = JSON.parse(raw) as { step?: number; form?: typeof form };
+      if (parsed.form) setForm(parsed.form);
+      if (parsed.step) setStep(parsed.step);
+      Message.success("Saved draft restored");
+    } catch {
+      Message.warning("Unable to read saved draft");
+    }
   }
 
-  function submit() {
-    if (failNext) {
-      setFailNext(false);
-      setSubmissionError("Simulated submission failure. Your details are still here.");
+  function nextStep() {
+    if (step === 1 && (!form.name.trim() || !form.owner)) {
+      setErrorMsg("Please fill in Project Title and select a Lead Owner");
       return;
     }
-    try {
-      const previous: unknown = JSON.parse(sessionStorage.getItem(projectsKey) ?? "[]");
-      const projects = Array.isArray(previous) ? previous : [];
-      const record = {
-        id: crypto.randomUUID(),
-        name: draft.name.trim(),
-        owner: draft.owner.trim(),
-        plan: draft.plan.trim(),
-        budget: draft.budget.trim(),
-        status: "active",
-        archived: false,
-        category: draft.category,
-        startDate: draft.startDate,
-        dueDate: draft.dueDate,
-        activity: [{ action: "created", at: Date.now() }],
-      };
-      sessionStorage.setItem(projectsKey, JSON.stringify([...projects, record]));
-      setCreatedId(record.id);
-    } catch {
-      setSubmissionError("The project was not saved. Check browser storage and retry.");
-      return;
-    }
-    setSubmissionError("");
-    try {
-      sessionStorage.removeItem(storageKey);
-    } catch {
-      // The result remains available if the browser denies storage access.
-    }
-    setSaved(undefined);
-    setStage(3);
-    setNotice("");
+    setErrorMsg("");
+    setStep((s) => Math.min(3, s + 1));
   }
 
-  const formFields = stage === 0 ? (["name", "owner"] as const) : (["plan", "budget"] as const);
-  const summary = (
-    <dl>
-      <div><dt>Category</dt><dd>{categories[draft.category]}</dd></div>
-      {draft.startDate && <div><dt>Start date</dt><dd><time dateTime={draft.startDate}>{draft.startDate}</time></dd></div>}
-      {draft.dueDate && <div><dt>Due date</dt><dd><time dateTime={draft.dueDate}>{draft.dueDate}</time></dd></div>}
-      {(Object.keys(fields) as (keyof typeof fields)[]).map(field => (
-        <div key={field}><dt>{fields[field]}</dt><dd>{draft[field].trim()}</dd></div>
-      ))}
-    </dl>
-  );
+  function submitForm() {
+    if (simulateFail) {
+      setErrorMsg("Weak-network request timed out. Your entries are preserved—disable failure simulation and retry.");
+      return;
+    }
+    setErrorMsg("");
+    setCreatedId("APPLY-2026-309");
+  }
+
+  if (createdId) {
+    return (
+      <MpCard>
+        <MpResult
+          status="success"
+          title="Mobile Proposal Submitted"
+          subtitle={`Reference ${createdId} created and routed to Regional Lead`}
+          extra={
+            <MpSpace direction="column" block size="xs">
+              <MpButton
+                status="primary"
+                variant="default"
+                block
+                onClick={() => {
+                  setCreatedId("");
+                  setStep(1);
+                }}
+              >
+                Start New Proposal
+              </MpButton>
+              {resultHref && (
+                <a className="ds-md-link" data-docs-link href={resultHref(createdId)}>
+                  View Receipt Page
+                </a>
+              )}
+            </MpSpace>
+          }
+        />
+      </MpCard>
+    );
+  }
 
   return (
-    <section style={{ display: "grid", gap: 16 }} aria-label={"Create a project application"}>
-      <MpSteps modelValue={stage + 1} orientation="vertical" aria-label={"Application steps"}>
-        {steps.map(step => <MpSteps.Step key={step} title={step} />)}
-      </MpSteps>
-      {stage < 3 && (
-        <div style={actions}>
-          <MpButton onClick={saveDraft}>{"Save draft"}</MpButton>
-          <MpButton onClick={restoreDraft} disabled={!saved}>{"Restore draft"}</MpButton>
-          <MpButton onClick={reset}>{"Clear current form"}</MpButton>
-        </div>
+    <MpSpace direction="column" block size="md">
+      <MpCard>
+        <MpPageHeader
+          title="Mobile Step Proposal"
+          footer={
+            <MpSpace wrap size="xs">
+              <MpButton size="sm" variant="outline" onClick={saveDraft}>
+                Save Draft
+              </MpButton>
+              <MpButton size="sm" variant="outline" onClick={restoreDraft}>
+                Restore Draft
+              </MpButton>
+              <MpButton size="sm" variant="text" onClick={() => setRoadmapOpen(true)}>
+                Full Roadmap
+              </MpButton>
+            </MpSpace>
+          }
+        >
+          3-step mobile wizard with draft recovery and weak-network retry
+        </MpPageHeader>
+      </MpCard>
+
+      <MpCard>
+        <MpSteps modelValue={step} status={errorMsg ? "error" : "process"}>
+          <MpSteps.Step title="Base Info" />
+          <MpSteps.Step title="Budget" />
+          <MpSteps.Step title="Review" />
+        </MpSteps>
+      </MpCard>
+
+      {errorMsg && <MpAlert status="danger" title={errorMsg} />}
+
+      {step === 1 && (
+        <MpCard
+          title="Step 1: Project Base Info"
+          footer={
+            <MpButton status="primary" variant="default" block onClick={nextStep}>
+              Next: Budget & Schedule
+            </MpButton>
+          }
+        >
+          <MpForm layout="horizontal" labelColFlex="5.5rem" itemDivider>
+            <MpFormItem label="Project Title" required>
+              <MpInput
+                aria-label="Project Title"
+                variant="standard"
+                value={form.name}
+                placeholder="e.g. Hongqiao Winter Expansion"
+                clearable
+                onValueChange={(val) => setForm({ ...form, name: val ?? "" })}
+              />
+            </MpFormItem>
+            <MpFormItem label="Lead Owner" required>
+              <MpPeopleSelect
+                aria-label="Lead Owner"
+                value={form.owner}
+                options={peopleOptions}
+                onValueChange={(val) => setForm({ ...form, owner: String(val ?? "") })}
+              />
+            </MpFormItem>
+            <MpFormItem label="Category">
+              <MpRadioGroup
+                aria-label="Category"
+                editMode="direct"
+                variant="enclosed"
+                size="sm"
+                value={form.category}
+                options={["Field Operations", "Grid Upgrade"]}
+                onValueChange={(val) => setForm({ ...form, category: String(val) })}
+              />
+            </MpFormItem>
+          </MpForm>
+        </MpCard>
       )}
-      {notice && <p role="status">{notice}</p>}
-      {stage < 2 && (
-        <MpForm key={stage} model={draft} layout="vertical" editMode="direct"
-          onSubmitSuccess={() => {
-            if (stage === 1 && draft.startDate && draft.dueDate && draft.dueDate < draft.startDate) {
-              setScheduleError("The due date must be on or after the start date.");
-              return;
-            }
-            setScheduleError("");
-            setStage(stage + 1);
-            setNotice("");
-          }}>
-          {stage === 0 && <label>Category{" "}
-            <select value={draft.category} onChange={event => {
-              const category = event.target.value;
-              if (isCategory(category)) setDraft(current => ({ ...current, category }));
-            }}>
-              {Object.entries(categories).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-            </select>
-          </label>}
-          {formFields.map(field => (
-            <MpForm.Item key={field} field={field} label={fields[field]}
-              rules={field === "budget" ? positiveBudget : required}>
-              <MpInput aria-required value={draft[field]} inputMode={field === "budget" ? "decimal" : undefined}
-                onValueChange={value => update(field, value)} />
-            </MpForm.Item>
-          ))}
-          {stage === 1 && (["startDate", "dueDate"] as const).map(field => (
-            <label key={field}>{field === "startDate" ? "Start date" : "Due date"}{" "}
-              <input type="date" value={draft[field]} onChange={event => {
-                const value = event.target.value;
-                setDraft(current => ({ ...current, [field]: value }));
-                setScheduleError("");
-              }} />
-            </label>
-          ))}
-          {stage === 1 && scheduleError && <p role="alert">{scheduleError}</p>}
-          <div style={actions}>
-            {stage === 1 && <MpButton onClick={() => setStage(0)}>{"Back"}</MpButton>}
-            <MpButton htmlType="submit" status="primary">{stage === 0 ? "Next: plan and budget" : "Next: review and submit"}</MpButton>
-          </div>
-        </MpForm>
+
+      {step === 2 && (
+        <MpCard
+          title="Step 2: Budget & Schedule"
+          footer={
+            <MpSpace direction="column" block size="xs">
+              <MpButton status="primary" variant="default" block onClick={nextStep}>
+                Next: Review Summary
+              </MpButton>
+              <MpButton variant="outline" block onClick={() => setStep(1)}>
+                Back
+              </MpButton>
+            </MpSpace>
+          }
+        >
+          <MpForm layout="horizontal" labelColFlex="5.5rem" itemDivider>
+            <MpFormItem label="Budget ($k)" required>
+              <MpInputNumber
+                aria-label="Estimated Budget"
+                variant="standard"
+                value={form.budget}
+                min={10}
+                max={5000}
+                onValueChange={(val) => setForm({ ...form, budget: Number(val ?? 0) })}
+              />
+            </MpFormItem>
+            <MpFormItem label="Window" required>
+              <MpInput
+                aria-label="Schedule Window"
+                variant="standard"
+                value={form.cycle}
+                onValueChange={(val) => setForm({ ...form, cycle: val ?? "" })}
+              />
+            </MpFormItem>
+          </MpForm>
+        </MpCard>
       )}
-      {stage === 2 && (
-        <section aria-label={"Review and submit"}>
-          {summary}
-          {submissionError && <p role="alert">{submissionError}</p>}
-          <div style={actions}>
-            <label><input type="checkbox" checked={failNext} onChange={event => setFailNext(event.target.checked)} /> {"Simulate a failed submission"}</label>
-            <MpButton onClick={() => { setStage(1); setSubmissionError(""); }}>{"Back"}</MpButton>
-            <MpButton status="primary" onClick={submit}>{submissionError ? "Retry submission" : "Submit application"}</MpButton>
-          </div>
-        </section>
+
+      {step === 3 && (
+        <MpCard
+          title="Step 3: Pre-Submit Review"
+          footer={
+            <MpSpace direction="column" block size="xs">
+              <MpButton status="primary" variant="default" block onClick={submitForm}>
+                Confirm & Submit Proposal
+              </MpButton>
+              <MpButton variant="outline" block onClick={() => setStep(2)}>
+                Back to Budget
+              </MpButton>
+            </MpSpace>
+          }
+        >
+          <MpSpace direction="column" block size="sm">
+            <MpCell title="Project Title" border>{form.name}</MpCell>
+            <MpCell title="Lead Owner" border>{form.owner}</MpCell>
+            <MpCell title="Category" border>{form.category}</MpCell>
+            <MpCell title="Budget" border>${form.budget}k</MpCell>
+            <MpCell title="Window" border>{form.cycle}</MpCell>
+            <MpCheckbox checked={simulateFail} onValueChange={(val) => setSimulateFail(Boolean(val))}>
+              Simulate weak-network timeout (verify in-place retry)
+            </MpCheckbox>
+          </MpSpace>
+        </MpCard>
       )}
-      {stage === 3 && !detail && (
-        <MpResult status="success" title={"Project created"} subtitle={draft.name.trim()}
-          extra={<div style={actions}>
-            <MpButton status="primary" onClick={() => setDetail(true)}>{"View project details"}</MpButton>
-            {resultHref && createdId && <a data-docs-link href={resultHref(createdId)}>Open submission result</a>}
-          </div>} />
-      )}
-      {stage === 3 && detail && (
-        <section aria-label={"Project details"}>
-          <h2>{"Project details"}</h2>
-          {summary}
-          <MpButton onClick={reset}>{"Start another application"}</MpButton>
-        </section>
-      )}
-    </section>
+
+      <MpPopup open={roadmapOpen} placement="bottom" onOpenChange={setRoadmapOpen}>
+        <MpCard
+          title="Proposal Workflow Guide"
+          footer={
+            <MpButton variant="outline" block onClick={() => setRoadmapOpen(false)}>
+              Got It
+            </MpButton>
+          }
+        >
+          <MpSteps orientation="vertical" modelValue={step}>
+            <MpSteps.Step title="Project Base Info" description="Enter full project title, category, and field owner" />
+            <MpSteps.Step title="Budget & Schedule" description="Configure CapEx budget and target execution window" />
+            <MpSteps.Step title="Pre-Submit Review" description="Verify summary cells with non-destructive retry protection" />
+          </MpSteps>
+        </MpCard>
+      </MpPopup>
+    </MpSpace>
   );
 }
