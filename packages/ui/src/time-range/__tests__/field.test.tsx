@@ -262,8 +262,8 @@ it("uses a single popup reference and omits missing endpoints from its summary",
   view.rerender(<TimeRange placeholder="Choose hours" />);
   expect(view.getByRole("button", {name: "Choose hours"}).textContent).toBe("Choose hours");
   view.rerender(<TimeRange readOnly value={[undefined, "10:00"]} format="HH:mm" />);
-  const button = view.getByRole("button", {name: "10:00"}) as HTMLButtonElement;
-  expect(button.disabled).toBe(true);
+  const button = view.getByRole("button", {name: "10:00"});
+  expect(button.getAttribute("aria-disabled")).toBe("true");
   fireEvent.click(button);
   expect(view.queryByRole("dialog")).toBeNull();
 });
