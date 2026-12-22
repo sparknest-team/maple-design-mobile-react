@@ -20,21 +20,21 @@ export default function SearchLength() {
   return (
     <MpSpace direction="column" style={{ width: "100%" }} size={8}>
       <p style={{ margin: 0 }}>输入 Ada，再点击较短的长度以加载候选，输入框会保持聚焦。</p>
-      <MpSpace role="group" aria-label="最短搜索长度" size={8}>
-        {[2, 3, 4].map(length => (
-          <MpButton
-            key={length}
-            size="sm"
-            variant={length === minimum ? "default" : "outline"}
-            status={length === minimum ? "primary" : "default"}
-            aria-pressed={length === minimum}
-            onMouseDown={event => event.preventDefault()}
-            onClick={() => setMinimum(length)}
-          >
-            {length}
-          </MpButton>
-        ))}
-      </MpSpace>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="最短搜索长度"
+        value={minimum}
+        options={[
+          { label: "2", value: 2 },
+          { label: "3", value: 3 },
+          { label: "4", value: 4 },
+        ]}
+        onMouseDown={event => event.preventDefault()}
+        onValueChange={next => {
+          if (typeof next === "number") setMinimum(next);
+        }}
+      />
       <MpInputTag
         editMode="direct"
         aria-label="成员目录"

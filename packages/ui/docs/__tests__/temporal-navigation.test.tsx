@@ -26,6 +26,7 @@ vi.mock("../ComponentExamples", () => ({
 }));
 vi.mock("../ComponentApi", () => ({
   ComponentApi: () => null,
+  ComponentApiOutline: () => null,
   hasComponentApi: () => false,
 }));
 vi.mock("../InputPage", () => ({ default: () => null }));
@@ -222,6 +223,8 @@ it.each([
   ["/preview/zh-CN/guide/style/elevation/", "阴影层级", "开始使用"],
   ["/en-US/guide/style/atomic-css/", "Atomic CSS", "Getting started"],
   ["/preview/zh-CN/guide/style/atomic-usage/", "常用原子样式", "开始使用"],
+  ["/zh-CN/guide/style/alignment/", "容器与表单对齐", "开始使用"],
+  ["/en-US/guide/style/alignment/", "Container and form alignment", "Getting started"],
 ])("opens a style topic from %s under Getting started", (url, heading, navigation) => {
   const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   try {
@@ -355,31 +358,76 @@ it.each([
   }
 });
 
-it("links the AI guide to the current version's localized source index", () => {
+it("links the AI guide across MCP setup, skills, tools reference, and localized LLM documentation", () => {
   const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   try {
     window.history.replaceState(null, "", "/preview/en-US/guide/ai/");
     render(<Docs />);
-    fireEvent.click(screen.getByRole("link", { name: "Connect a local MCP client" }));
+    expect(screen.getByRole("heading", { level: 1, name: "AI quick start" })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("link", { name: "Connect to Maple React MCP" }));
     expect(window.location.pathname).toBe("/preview/en-US/guide/mcp/");
     const config = JSON.parse(screen.getByRole("main").querySelector("pre code")!.textContent!);
-    expect(config.mcpServers["maple-react"].args).toEqual([
-      "/path/to/design-ui-react/packages/docs-mcp/src/server.mjs",
-      "/path/to/maple-design-mobile-react/packages/ui/dist",
-    ]);
-    fireEvent.click(screen.getByRole("link", { name: "LLM documentation index" }));
+    expect(config.mcpServers["maple-react"]).toEqual({
+      url: "https://maple.show/react/mcp",
+    });
+
+    fireEvent.click(screen.getByRole("link", { name: "Skills and team rules" }));
+    expect(window.location.pathname).toBe("/preview/en-US/guide/skills/");
+    expect(screen.getByRole("heading", { level: 1, name: "Skills and team rules" })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("link", { name: "Tools and content reference" }));
+    expect(window.location.pathname).toBe("/preview/en-US/guide/tools/");
+    expect(screen.getByRole("heading", { level: 1, name: "Tools and content reference" })).toBeTruthy();
+
+    const sidebar = screen.getByRole("navigation", { name: "AI and tools navigation" });
+    fireEvent.click(sidebar.querySelector('a[href="/preview/en-US/guide/llms/"]')!);
     expect(window.location.pathname).toBe("/preview/en-US/guide/llms/");
-    expect(screen.getByRole("heading", { name: "LLM documentation index" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "LLM documentation" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "https://maple.show/react/llms.txt" }).getAttribute("href"))
+      .toBe("https://maple.show/react/llms.txt");
     expect(screen.getByRole("link", { name: "Open the text index" }).getAttribute("href"))
       .toBe("/preview/llms.en-US.txt");
+    expect(screen.getByRole("link", { name: "Open full documentation" }).getAttribute("href"))
+      .toBe("/preview/llms-full.en-US.txt");
     expect(screen.getByRole("link", { name: "Open the index for this version" }).getAttribute("href"))
       .toMatch(/^\/preview\/reference\/[^/]+\/en-US\/index\.md$/);
 
     fireEvent.click(screen.getByLabelText("Language"));
     fireEvent.click(screen.getByRole("button", { name: "中文" }));
     expect(window.location.pathname).toBe("/preview/zh-CN/guide/llms/");
+    expect(screen.getByRole("heading", { level: 1, name: "LLM 文档" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "打开文本索引" }).getAttribute("href"))
       .toBe("/preview/llms.zh-CN.txt");
+    expect(screen.getByRole("link", { name: "打开完整文档" }).getAttribute("href"))
+      .toBe("/preview/llms-full.zh-CN.txt");
+  } finally {
+    top.mockRestore();
+  }
+});
+
+it("renders the Getting started left sidebar across quickstart, style topics, themes, and practices", () => {
+  const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  try {
+    window.history.replaceState(null, "", "/preview/zh-CN/guide/quickstart/");
+    render(<Docs />);
+    const sidebar = screen.getByRole("navigation", { name: "开始使用导航" });
+    expect(sidebar.querySelector('a[aria-current="page"]')?.textContent).toBe("安装与快速开始");
+
+    fireEvent.click(sidebar.querySelector('a[href="/preview/zh-CN/guide/style/alignment/"]')!);
+    expect(window.location.pathname).toBe("/preview/zh-CN/guide/style/alignment/");
+    expect(screen.getByRole("navigation", { name: "开始使用导航" }).querySelector('a[aria-current="page"]')?.textContent)
+      .toBe("容器与表单对齐");
+
+    fireEvent.click(screen.getByRole("navigation", { name: "开始使用导航" }).querySelector('a[href="/preview/zh-CN/themes/"]')!);
+    expect(window.location.pathname).toBe("/preview/zh-CN/themes/");
+    expect(screen.getByRole("navigation", { name: "开始使用导航" }).querySelector('a[aria-current="page"]')?.textContent)
+      .toBe("主题定制");
+
+    fireEvent.click(screen.getByRole("navigation", { name: "开始使用导航" }).querySelector('a[href="/preview/zh-CN/practices/dashboard/"]')!);
+    expect(window.location.pathname).toBe("/preview/zh-CN/practices/dashboard/");
+    expect(screen.getByRole("navigation", { name: "开始使用导航" }).querySelector('a[aria-current="page"]')?.textContent)
+      .toBe("移动工作台看板");
   } finally {
     top.mockRestore();
   }

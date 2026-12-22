@@ -22,21 +22,26 @@ export default function ExternalPager() {
 
   return (
     <MpLocaleProvider locale="zh-CN" messages={{"zh-CN": zhCN}}>
-      <label>{"分页挂载位置"}{" "}
-        <select value={target} onChange={event => {
-          const value = event.currentTarget.value;
-          if (value === "inline" || value === "element" || value === "selector") setTarget(value);
-        }}>
-          <option value="inline">{"表格内部"}</option>
-          <option value="element">{"外部 DOM 元素"}</option>
-          <option value="selector">{"外部选择器"}</option>
-        </select>
-      </label>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="分页挂载位置"
+        style={{ marginBottom: 8 }}
+        value={target}
+        options={[
+          { label: "表格内部", value: "inline" },
+          { label: "外部 DOM 元素", value: "element" },
+          { label: "外部选择器", value: "selector" },
+        ]}
+        onValueChange={next => {
+          if (next === "inline" || next === "element" || next === "selector") setTarget(next);
+        }}
+      />
       <div tabIndex={0} role="region" aria-label={"可滚动的发货记录"}
         style={{ width: 440, maxWidth: "100%", maxHeight: 320, overflow: "auto" }}>
         <MpTable rowKey="id" data={records} columns={columns} stickyHeader={0} stickyPagination={0}
           pagination={{ defaultPageSize: 6, container }}
-          paginationLeft={<label>{"分页备注"}{" "}<input style={{ width: 86 }} placeholder={"填写备注"} /></label>} />
+          paginationLeft={<MpInput editMode="direct" size="xs" aria-label="分页备注" style={{ width: 108 }} placeholder={"填写备注"} />} />
         <div ref={setElement} data-pagination-host="element" style={{ display: "contents" }} />
         <div id={id} data-pagination-host="selector" style={{ display: "contents" }} />
       </div>

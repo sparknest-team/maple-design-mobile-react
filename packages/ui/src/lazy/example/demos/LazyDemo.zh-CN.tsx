@@ -9,9 +9,9 @@ export default function FabricSwatches() {
   const src = swatch(blue ? "#416983" : "#97714b");
   return (
     <section>
-      <button type="button" onClick={() => setBlue(value => !value)}>
+      <MpButton size="sm" onClick={() => setBlue(value => !value)}>
         切换色样
-      </button>
+      </MpButton>
       <MpLazy src={src}>
         {(ref) => <img ref={ref} alt="面料色样" width={100} height={60} />}
       </MpLazy>

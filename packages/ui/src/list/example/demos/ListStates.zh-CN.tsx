@@ -5,10 +5,9 @@ export default function ListStates() {
 
   return (
     <div>
-      <label>
-        <input type="checkbox" checked={loading} onChange={event => setLoading(event.target.checked)} />
+      <MpCheckbox checked={loading} onValueChange={next => setLoading(next === true)}>
         正在加载联系人
-      </label>
+      </MpCheckbox>
       <MpList data={[]} loading={loading} empty={<p>暂无联系人</p>} />
     </div>
   );

@@ -28,11 +28,13 @@ export default function SelectFocusAndRefresh() {
 
   return (
     <section aria-label="选择框聚焦和刷新">
-      <label><input type="checkbox" checked={popup} onChange={event => setPopup(event.target.checked)} /> 弹层编辑</label>{" "}
-      <button type="button" onClick={() => field.current?.focus()}>聚焦字段</button>{" "}
-      <button type="button" onClick={() => field.current?.blur()}>移出字段焦点</button>{" "}
-      <button type="button" onClick={() => {fail.current = true; void refresh();}}>模拟刷新失败</button>{" "}
-      <button type="button" onClick={() => void refresh()}>重新加载选项</button>
+      <MpSpace wrap align="center">
+        <MpCheckbox checked={popup} onValueChange={next => setPopup(next === true)}>弹层编辑</MpCheckbox>
+        <MpButton size="sm" onClick={() => field.current?.focus()}>聚焦字段</MpButton>
+        <MpButton size="sm" onClick={() => field.current?.blur()}>移出字段焦点</MpButton>
+        <MpButton size="sm" onClick={() => {fail.current = true; void refresh();}}>模拟刷新失败</MpButton>
+        <MpButton size="sm" onClick={() => void refresh()}>重新加载选项</MpButton>
+      </MpSpace>
       <p role="status">打开次数 {opens} · 已提交 {String(value ?? "")} {status}</p>
       <MpSelect ref={field} aria-label="运输站点" editMode={popup ? "popup" : "direct"} value={value} options={load}
         onValueChange={next => setValue(typeof next === "string" ? next : "")} onOpenChange={open => {if (open) setOpens(count => count + 1);}}

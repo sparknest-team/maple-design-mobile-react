@@ -1,22 +1,22 @@
-## SwipeCell API
+## API
 
 Import `SwipeCell` along with `SwipeCellProps`, `SwipeCellSide`, `SwipeCellPosition`, `SwipeCellBeforeCloseArgs` and `SwipeCellInstance` from `@maple-design/ui-react/swipe-cell`. Load `@maple-design/ui-react/swipe-cell/style` for on-demand styles.
 
-### Props
+### SwipeCell Props
 
 The touch contact that initiates a swipe owns its completion; ending or cancelling any other contact leaves the active swipe uninterrupted.
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `name` | `string \| number` | `''` | Cell identifier passed to `onOpen`, `onClose` and `beforeClose`. |
-| `leftWidth` | `number \| string` | `'auto'` | Physical left action area width in pixels (number or numeric string), or `'auto'` to measure content. |
-| `rightWidth` | `number \| string` | `'auto'` | Physical right action area width in pixels (number or numeric string), or `'auto'` to measure content. |
-| `loading` | `boolean` | `false` | Suspends opening and closing while `true`. |
-| `disabled` | `boolean` | `false` | Inhibits horizontal swipe gestures. |
-| `stopPropagation` | `boolean` | `false` | Stops bubbling of handled horizontal touchmove events. |
-| `beforeClose` | `(args: SwipeCellBeforeCloseArgs) => boolean \| void \| Promise<boolean \| void>` | - | Close guard receiving `{ name, position, event }`; return `false` or a Promise resolving to `false` to prevent closing. |
+| `name` | Cell identifier passed to `onOpen`, `onClose` and `beforeClose`. | `string \| number` | `''` |
+| `leftWidth` | Physical left action area width in pixels (number or numeric string), or `'auto'` to measure content. | `number \| string` | `'auto'` |
+| `rightWidth` | Physical right action area width in pixels (number or numeric string), or `'auto'` to measure content. | `number \| string` | `'auto'` |
+| `loading` | Suspends opening and closing while `true`. | `boolean` | `false` |
+| `disabled` | Inhibits horizontal swipe gestures. | `boolean` | `false` |
+| `stopPropagation` | Stops bubbling of handled horizontal touchmove events. | `boolean` | `false` |
+| `beforeClose` | Close guard receiving `{ name, position, event }`; return `false` or a Promise resolving to `false` to prevent closing. | `(args: SwipeCellBeforeCloseArgs) => boolean \| void \| Promise<boolean \| void>` | - |
 
-### Render Props
+### SwipeCell Slots
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ The touch contact that initiates a swipe owns its completion; ending or cancelli
 | `left` | `ReactNode` | Action area content revealed on the physical left side. |
 | `right` | `ReactNode` | Action area content revealed on the physical right side. |
 
-### Event Callbacks
+### SwipeCell Events
 
 `SwipeCellSide` is `'left' | 'right'`; `SwipeCellPosition` is `'left' | 'right' | 'cell' | 'outside'`.
 
@@ -35,7 +35,7 @@ The touch contact that initiates a swipe owns its completion; ending or cancelli
 | `onClose` | `(args: { name: string \| number; position: SwipeCellPosition }) => void` | Fired after closing is permitted and completed, with the cell `name` and closing `position`. |
 | `onGuardError` | `(error: unknown, position: SwipeCellPosition) => void` | Fired when `beforeClose` throws or rejects, reporting the error and close `position`. |
 
-### Instance Methods
+### SwipeCell Methods
 
 `ref` exposes `SwipeCellInstance`.
 
@@ -44,9 +44,47 @@ The touch contact that initiates a swipe owns its completion; ending or cancelli
 | `open` | `(side: 'left' \| 'right') => void` | Programmatically opens the physical left or right action area. |
 | `close` | `() => Promise<void>` | Requests closure through `beforeClose`. |
 
-### CSS Variables
+## Types
 
-| Variable | Description |
-| --- | --- |
-| `--mp-swipe-cell-background-color` | Cell surface background color. |
-| `--mp-swipe-cell-transition` | Slide transition timing and duration. |
+```ts
+import {
+  SwipeCell,
+  type SwipeCellBeforeCloseArgs,
+  type SwipeCellInstance,
+  type SwipeCellPosition,
+  type SwipeCellProps,
+  type SwipeCellSide,
+} from '@maple-design/ui-react'
+```
+
+```ts
+export type SwipeCellSide = "left" | "right"
+export type SwipeCellPosition = SwipeCellSide | "cell" | "outside"
+```
+
+## CSS Variables
+
+<!-- component-css-variables:start -->
+
+Use these variables to customize the component. Defaults may vary by the selector condition shown. Each variable applies to the corresponding size, variant and interaction states.
+
+<div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
+
+| Variable | Default / condition | Affected styles |
+| --- | --- | --- |
+| `--mp-swipe-cell-background-color` | `transparent` | `background` |
+| `--mp-swipe-cell-transition` | `transform 0.2s ease` | `transition` |
+
+</div>
+
+Apply overrides to the rendered component root or the actual popup ancestor. For example, add the following class to that element and replace the value as needed:
+
+```css
+.component-theme {
+  --mp-swipe-cell-background-color: transparent;
+}
+```
+
+Explicit inline styles and props that write the same CSS property take precedence over stylesheet defaults. When rendered through a Portal, ordinary CSS variables inherit from the actual DOM mount location. When using ThemeProvider, follow its local-theme and popup configuration rules. Override the component variable directly for local styling; root-level aliases are not recalculated merely because a descendant system variable changes. Internal variables are not public APIs.
+
+<!-- component-css-variables:end -->

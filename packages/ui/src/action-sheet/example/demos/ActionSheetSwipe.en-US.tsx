@@ -28,7 +28,7 @@ export default function GuardedDeliveryActions() {
     if (result && result !== "close") setStatus(result.name);
   }
   return <div>
-    <button type="button" onClick={open}>Open delivery actions</button>
+    <MpButton onClick={open}>Open delivery actions</MpButton>
     <output>{status}</output>
     {source && <p>Close reason <code>{source}</code></p>}
   </div>;

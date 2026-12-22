@@ -1,6 +1,5 @@
 "use client";
 import type { ReactNode } from "react";
-import { IconThunderbolt } from "@maple-design/icons-react/icon-thunderbolt";
 import { Button } from "../button";
 import { useI18n } from "../locale-provider/LocaleProvider";
 export interface DateActionScope {
@@ -17,40 +16,92 @@ interface ActionProps {
   onConfirm: () => void;
   onSelectNow: () => void;
   children?: (scope: DateActionScope) => ReactNode;
+}
+export function DatePanelModeSwitch({
+  showQuick,
+  quickOpen,
+  quickDisabled,
+  customDisabled,
+  endpointMode,
+  activeEndpoint,
+  locked,
+  onSelectQuick,
+  onSelectCustom,
+  onSelectEndpoint,
+}: {
   showQuick?: boolean;
   quickOpen?: boolean;
   quickDisabled?: boolean;
-  onToggleQuick?: () => void;
-}
-export function DateQuickButton({open, disabled, onClick}: {
-  open?: boolean;
-  disabled?: boolean;
-  onClick?: () => void;
+  customDisabled?: boolean;
+  endpointMode?: boolean;
+  activeEndpoint?: 0 | 1;
+  locked?: readonly boolean[];
+  onSelectQuick?: () => void;
+  onSelectCustom?: () => void;
+  onSelectEndpoint?: (index: 0 | 1) => void;
 }) {
   const { t } = useI18n();
+  const quickLabel = t("dateQuick.tab") || "快捷";
+  const customLabel = t("dateQuick.custom") || "自定义";
+  const startLabel = t("fieldPresentation.rangeStart") || "开始";
+  const endLabel = t("fieldPresentation.rangeEnd") || "结束";
   return (
-    <Button
-      variant="text"
-      status="primary"
-      className="mp-date-panel-actions__quick"
-      aria-label={t(open ? "dateQuick.back" : "dateQuick.open")}
-      aria-pressed={Boolean(open)}
-      disabled={disabled}
-      onClick={onClick}
-    >
-      <IconThunderbolt size={20} aria-hidden="true" />
-    </Button>
+    <div className="mp-date-panel__mode-switch" role="group">
+      {showQuick && (
+        <button
+          type="button"
+          className="mp-date-panel__mode-button mp-date-panel__mode-button--quick"
+          data-mode="quick"
+          aria-pressed={Boolean(quickOpen)}
+          disabled={quickDisabled}
+          onClick={onSelectQuick}
+        >
+          {quickLabel}
+        </button>
+      )}
+      {endpointMode ? (
+        <>
+          <button
+            type="button"
+            className="mp-date-panel__mode-button mp-date-panel__endpoint-tab"
+            data-mode="start"
+            data-range-endpoint="0"
+            aria-pressed={!quickOpen && activeEndpoint === 0}
+            disabled={Boolean(locked?.[0])}
+            onClick={() => onSelectEndpoint?.(0)}
+          >
+            {startLabel}
+          </button>
+          <button
+            type="button"
+            className="mp-date-panel__mode-button mp-date-panel__endpoint-tab"
+            data-mode="end"
+            data-range-endpoint="1"
+            aria-pressed={!quickOpen && activeEndpoint === 1}
+            disabled={Boolean(locked?.[1])}
+            onClick={() => onSelectEndpoint?.(1)}
+          >
+            {endLabel}
+          </button>
+        </>
+      ) : (
+        <button
+          type="button"
+          className="mp-date-panel__mode-button mp-date-panel__mode-button--custom"
+          data-mode="custom"
+          aria-pressed={!quickOpen}
+          disabled={customDisabled}
+          onClick={onSelectCustom}
+        >
+          {customLabel}
+        </button>
+      )}
+    </div>
   );
 }
 export function DatePanelActions(props: ActionProps) {
   const { t } = useI18n();
-  if (
-    !props.showNow &&
-    !props.showConfirm &&
-    !props.children &&
-    !props.showQuick
-  )
-    return null;
+  if (!props.showNow && !props.showConfirm && !props.children) return null;
   return (
     <div className="mp-date-panel-actions">
       {props.children ? (
@@ -62,9 +113,6 @@ export function DatePanelActions(props: ActionProps) {
         })
       ) : (
         <>
-          {props.showQuick && (
-            <DateQuickButton open={props.quickOpen} disabled={props.quickDisabled} onClick={props.onToggleQuick} />
-          )}
           {props.showNow && (
             <Button
               variant="text"

@@ -6,13 +6,19 @@
 
 ## 外观与展示
 
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+<demo src="../example/demos/Appearance.zh-CN.tsx"></demo>
+
 ### 表单控件尺寸对照
 
 <demo src="../../field-decorator/example/demos/ControlSizes.zh-CN.tsx"></demo>
 
 ### 字段外壳与配置边界
 
-切换浮动提示、错误状态和边框，查看时间字段的外观变化。
+切换浮动提示和错误状态，查看时间字段的外观变化。
 
 <demo src="../example/demos/FieldAppearance.zh-CN.tsx"></demo>
 
@@ -100,7 +106,7 @@ Date 对象和毫秒时间戳按本地时间显示。编辑后按 Enter，查看
 
 <demo src="../example/demos/PickerReadonly.zh-CN.tsx"></demo>
 
-### 24 小时格式
+### 24小时格式
 
 使用 `format="HH:mm"` 选择时和分。
 
@@ -121,33 +127,3 @@ Date 对象和毫秒时间戳按本地时间显示。编辑后按 Enter，查看
 ### 操作栏
 
 <demo src="../example/demos/PickerActions.zh-CN.tsx"></demo>
-
-## 更多示例
-
-### 延迟编辑入口的尺寸与加载
-
-<demo src="../example/demos/EditorTriggerAppearance.zh-CN.tsx"></demo>
-
-### 直接编辑下的滚轮列切换
-
-<demo src="../example/demos/VisibleTimeWheels.zh-CN.tsx"></demo>
-
-### 必填时间与自定义空值
-
-<demo src="../example/demos/RequiredTime.zh-CN.tsx"></demo>
-
-### 受控关闭被拒绝
-
-<demo src="../example/demos/RejectedClose.zh-CN.tsx"></demo>
-
-### 取件时间
-
-<demo src="../example/demos/TimeDemo.zh-CN.tsx"></demo>
-
-### 显式保存守卫
-
-<demo src="../example/demos/SaveGuard.zh-CN.tsx"></demo>
-
-### 面板配置速览
-
-<demo src="../example/demos/TimePickerOptions.zh-CN.tsx"></demo>

@@ -11,21 +11,29 @@ export default function PauseDispatchNotice() {
   const [speed, setSpeed] = useState("120 px/s");
   const [cycles, setCycles] = useState(0);
   return <>
-    <label>Scroll speed
-      <select value={speed} onChange={event => setSpeed(event.target.value)}>
-        <option value="120 px/s">120 px/s</option>
-        <option value="240 px/s">240 px/s</option>
-      </select>
-    </label>
-    <label>
-      <input type="checkbox" checked={long} onChange={event => setLong(event.target.checked)} />
-      Show detailed message
-    </label>
+    <MpSpace wrap align="center" style={{ marginBottom: 8 }}>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="Scroll speed"
+        value={speed}
+        options={[
+          { label: "120 px/s", value: "120 px/s" },
+          { label: "240 px/s", value: "240 px/s" },
+        ]}
+        onValueChange={next => {
+          if (typeof next === "string") setSpeed(next);
+        }}
+      />
+      <MpCheckbox checked={long} onValueChange={next => setLong(next === true)}>
+        Show detailed message
+      </MpCheckbox>
+    </MpSpace>
     <MpNoticeBar text={messages[long ? 1 : 0]} scrollable paused={paused} speed={speed} delay="-0.25s"
       onReplay={() => setCycles(count => count + 1)}
-      action={<button type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>
-        Pause scrolling
-      </button>} />
+      action={<MpButton size="xs" variant="text" onClick={() => setPaused(value => !value)}>
+        {paused ? "Resume scrolling" : "Pause scrolling"}
+      </MpButton>} />
     <output>Completed cycles {cycles}</output>
   </>;
 }

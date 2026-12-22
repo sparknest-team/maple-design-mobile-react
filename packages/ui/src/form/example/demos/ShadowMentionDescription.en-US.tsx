@@ -9,7 +9,7 @@ export default function ShadowMentionDescription() {
     if (host) setShadow(host.shadowRoot ?? host.attachShadow({ mode: "open" }));
   }, []);
   return <section>
-    <button type="button" onClick={() => setOpen(true)}>Open reviewer editor</button>
+    <MpButton size="sm" onClick={() => setOpen(true)}>Open reviewer editor</MpButton>
     <p id={hint}>Search by name.</p>
     <div ref={attachShadow} />
     {shadow && createPortal(

@@ -24,8 +24,8 @@ export default function DirectNumberApproval() {
           if (value != null) setSaved(value);
         }} />
       <p>
-        <button type="button" disabled={proposed === null} onClick={() => decide.current?.(false)}>拒绝数量</button>{" "}
-        <button type="button" disabled={proposed === null} onClick={() => decide.current?.(true)}>允许保存数量</button>
+        <MpButton size="sm" disabled={proposed === null} onClick={() => decide.current?.(false)}>拒绝数量</MpButton>{" "}
+        <MpButton size="sm" disabled={proposed === null} onClick={() => decide.current?.(true)}>允许保存数量</MpButton>
       </p>
       <output>{proposed === null ? "可以编辑" : "等待审批 " + proposed}{" · 已保存 "}{saved}</output>
     </div>

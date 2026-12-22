@@ -6,14 +6,12 @@ export default function MenuSelectionGuard() {
   const [selected, setSelected] = useState<MenuValue>();
 
   return <div style={{ display: "grid", gap: 8, maxWidth: 360 }}>
-    <label>
-      <input type="checkbox" checked={allowed} onChange={event => setAllowed(event.currentTarget.checked)} /> {"Allow archiving"}
-    </label>
+    <MpCheckbox checked={allowed} onValueChange={next => setAllowed(next === true)}>{"Allow archiving"}</MpCheckbox>
     <MpMenu modelValue={selected} onModelValueChange={setSelected}
       content={<MpMenuOption value="archive" onClick={event => {
         if (!allowed) event.preventDefault();
       }}>{"Archive the report"}</MpMenuOption>}>
-      <button type="button">{"Report actions"}</button>
+      <MpButton size="sm">{"Report actions"}</MpButton>
     </MpMenu>
     <output>{"Selection"} {selected === "archive" ? "Archive the report" : "None"}</output>
   </div>;

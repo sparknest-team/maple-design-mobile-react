@@ -235,10 +235,10 @@ it("routes Escape to the overlay above a floating Card and preserves the shared 
   expect(closeOverlay.mock.calls).toEqual([[false]]);
   expect(closeCard).not.toHaveBeenCalled();
   await waitFor(() => expect(screen.queryByText("child layer")).toBeNull());
-  expect(document.body.style.overflow).toBe("hidden");
+  expect(document.documentElement.style.overflow).toBe("hidden");
   fireEvent.keyDown(document, { key: "Escape" });
   expect(closeCard.mock.calls).toEqual([[false]]);
-  expect(document.body.style.overflow).toBe("");
+  expect(document.documentElement.style.overflow).toBe("");
 });
 it("transfers Escape ownership across documents, including inline layers inside a moved portal", async () => {
   const frame = document.createElement("iframe");
@@ -265,8 +265,8 @@ it("transfers Escape ownership across documents, including inline layers inside 
     expect(change).not.toHaveBeenCalled();
     fireEvent.keyDown(other, { key: "Escape" });
     expect(change.mock.calls).toEqual([[false]]);
-    expect(document.body.style.overflow).toBe("");
-    expect(other.body.style.overflow).toBe("hidden");
+    expect(document.documentElement.style.overflow).toBe("");
+    expect(other.documentElement.style.overflow).toBe("hidden");
   } finally {
     cleanup();
     frame.remove();
@@ -294,7 +294,7 @@ it("abandons superseded leave callbacks and finishes a close when the owner wind
   try {
     const { rerender } = render(view(true));
     rerender(view(false));
-    expect(document.body.style.overflow).toBe("hidden");
+    expect(document.documentElement.style.overflow).toBe("hidden");
     rerender(view(true));
     await act(async () => {
       vi.advanceTimersByTime(200);
@@ -306,7 +306,7 @@ it("abandons superseded leave callbacks and finishes a close when the owner wind
       vi.advanceTimersByTime(200);
     });
     expect(closed).toHaveBeenCalledOnce();
-    expect(document.body.style.overflow).toBe("");
+    expect(document.documentElement.style.overflow).toBe("");
   } finally {
     css.remove();
     vi.useRealTimers();
@@ -337,10 +337,10 @@ it("hydrates a server-rendered inline overlay without replacing an edited, focus
     expect(input.value).toBe("Edited before hydration");
     expect(document.activeElement).toBe(input);
     expect([input.selectionStart, input.selectionEnd, input.selectionDirection]).toEqual([3, 9, "backward"]);
-    expect(document.body.style.overflow).toBe("hidden");
+    expect(document.documentElement.style.overflow).toBe("hidden");
   } finally {
     await act(async () => root?.unmount());
     host.remove();
   }
-  expect(document.body.style.overflow).toBe("");
+  expect(document.documentElement.style.overflow).toBe("");
 });

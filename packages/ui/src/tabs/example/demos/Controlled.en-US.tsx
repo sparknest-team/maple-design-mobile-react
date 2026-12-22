@@ -6,9 +6,9 @@ export default function Controlled() {
   const [allowChange, setAllowChange] = useState(true);
   return (
     <section>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-        <button type="button" onClick={() => setValue("tracking")}>Open tracking</button>
-        <label><input type="checkbox" checked={allowChange} onChange={event => setAllowChange(event.currentTarget.checked)} /> Accept tab selection requests</label>
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
+        <MpButton size="sm" onClick={() => setValue("tracking")}>Open tracking</MpButton>
+        <MpCheckbox checked={allowChange} onValueChange={next => setAllowChange(next === true)}>Accept tab selection requests</MpCheckbox>
       </div>
       <MpTabs tabListAriaLabel="Delivery progress" value={value} onChange={name => { if (allowChange) setValue(name); }}>
         <MpTabs.TabPane name="overview" title="Overview">The order is confirmed.</MpTabs.TabPane>

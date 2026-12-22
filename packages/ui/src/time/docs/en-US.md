@@ -2,13 +2,13 @@
 
 [Time text entry](../example/demos/TimeTextEntry.en-US.tsx)
 
-`emptyValues` controls which model values count as empty. `emptyValue` sets the value submitted on clear. A field's empty-value list overrides Form.Item and Form settings and also applies to required validation. [Required time with a custom empty value](../example/demos/RequiredTime.en-US.tsx)
+`emptyValues` controls which model values count as empty. `emptyValue` sets the value submitted on clear. A field's empty-value list overrides Form.Item and Form settings and also applies to required validation.
 
 [Time bounds](../example/demos/TimeBounds.en-US.tsx)
 
 [Selection and commit events](../example/demos/SelectionEvents.en-US.tsx)
 
-If a controlled popup stays open after confirmation, the same draft submits once. Selecting a new time allows another confirmation. [See the example](../example/demos/RejectedClose.en-US.tsx).
+If a controlled popup stays open after confirmation, the same draft submits once. Selecting a new time allows another confirmation.
 
 When the panel becomes editable again, Now immediately reflects the current local time and disabled-time rules. Confirm the selection to commit it.
 
@@ -53,8 +53,6 @@ export default function PickupTime() {
 Use `TimeEmits` for field events such as opening or clearing, and `TimeSlots` for custom field content. For a standalone panel, use `TimePickerEmits` and `TimePickerSlots`.
 
 ## TimePicker
-
-[Panel options and interaction example](../example/demos/TimePickerOptions.en-US.tsx)
 
 Try selecting a draft, replacing it externally, and switching to immediate submission. [Complete confirmation example](../example/demos/TimePanelDemo.en-US.tsx)
 

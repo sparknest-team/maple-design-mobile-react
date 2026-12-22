@@ -5,10 +5,12 @@ export default function EmptyVisibility() {
   return (
     <MpSpace direction="column" size={16}>
       <MpSpace wrap>
-        <MpButton onClick={() => setShowIcon(!showIcon)}>Toggle icon</MpButton>
-        <MpButton onClick={() => setShowDescription(!showDescription)}>
-          Toggle description
-        </MpButton>
+        <MpCheckbox checked={showIcon} onValueChange={next => setShowIcon(next === true)}>
+          Show icon
+        </MpCheckbox>
+        <MpCheckbox checked={showDescription} onValueChange={next => setShowDescription(next === true)}>
+          Show description
+        </MpCheckbox>
       </MpSpace>
       <MpEmpty
         data-demo-empty

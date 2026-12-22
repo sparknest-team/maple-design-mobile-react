@@ -12,9 +12,9 @@ export default function RestoreDeliveryPicker() {
 
   return (
     <section>
-      <button type="button" onClick={() => setVisible(current => !current)}>
+      <MpButton size="sm" onClick={() => setVisible(current => !current)}>
         {visible ? "Hide delivery picker" : "Show delivery picker"}
-      </button>
+      </MpButton>
       <p>Saved service <output>{options.find(option => option.value === value[0])?.text}</output></p>
       <p>Selection requests <output>{requests}</output></p>
       <Activity mode={visible ? "visible" : "hidden"}>

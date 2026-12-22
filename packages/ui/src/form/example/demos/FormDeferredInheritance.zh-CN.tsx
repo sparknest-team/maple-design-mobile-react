@@ -6,7 +6,7 @@ export default function FormDeferredInheritance() {
   return (
     <MpLocaleProvider locale="zh-CN" messages={{"zh-CN": zhCN}}>
       <>
-        <label><input type="checkbox" checked={deferred} onChange={event => setDeferred(event.currentTarget.checked)} /> {"弹层确认后保存"}</label>
+        <MpCheckbox checked={deferred} onValueChange={next => setDeferred(next === true)}>{"弹层确认后保存"}</MpCheckbox>
         <MpForm model={model} layout="vertical" editMode={deferred ? "popup" : "direct"}>
           <MpForm.Item label={"承运商"} field="carrier">
             <MpInput value={model.carrier} onValueChange={carrier => setModel(previous => ({ ...previous, carrier: carrier ?? "" }))} />

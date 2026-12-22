@@ -1,50 +1,50 @@
-## InputNumber API
+## API
 
 Import `InputNumber`, `InputNumberProps`, `InputNumberHandle`, and `InputNumberInstance` from `@maple-design/ui-react/input-number`. The stylesheet is `@maple-design/ui-react/input-number/style`.
 
-### Props
+### InputNumber Props
 
 Intermediate text may remain while typing; committed values are normalized against `min`, `max`, and `precision`. Step buttons use the value and bounds active after focusing the field, and hold-to-repeat tracks the initiating pointer (disabling an enclosing native `fieldset` ends the active hold immediately; press again once re-enabled). Confirming immediately after consecutive steps in `"popup"` mode commits the latest draft.
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `value` | `number \| null` | - | Controlled numeric value (`InputNumberValue` accepts `number`, `null`, or `undefined`). |
-| `defaultValue` | `number` | - | Initial numeric value in uncontrolled mode. |
-| `min` | `number` | - | Minimum allowed committed value. |
-| `max` | `number` | - | Maximum allowed committed value. |
-| `step` | `number` | `1` | Step increment/decrement interval. |
-| `precision` | `number` | - | Decimal precision applied on normalization and display. |
-| `formatter` | `(text: string) => string` | - | Formats numeric text for display; an in-progress edit is discarded if this callback synchronously replaces the value, locks the field, or unmounts it. |
-| `parser` | `(text: string) => string` | - | Parses entered display text back into numeric text; an in-progress edit is discarded if this callback synchronously replaces the value, locks the field, or unmounts it. |
-| `mode` | `"embed" \| "button" \| "input"` | `"embed"` | Layout mode: `"embed"` inline steppers, `"button"` flanking steppers, or `"input"` plain text field. |
-| `incrementButton` | `boolean` | `true` | Shows or hides the increment stepper button. |
-| `decrementButton` | `boolean` | `true` | Shows or hides the decrement stepper button. |
-| `press` | `boolean` | `true` | Enables press-and-hold continuous stepping. |
-| `disableInput` | `boolean` | `false` | Disables direct keyboard typing while keeping stepper controls active. |
-| `disableIncrement` | `boolean` | `false` | Disables the increment button individually. |
-| `disableDecrement` | `boolean` | `false` | Disables the decrement button individually. |
-| `disabled` | `boolean` | - | Disables the entire field. |
-| `readOnly` | `boolean` | - | Makes the field read-only. |
-| `clearable` | `boolean` | `false` | Enables the clear button. |
-| `emptyValue` | `NumberModel \| (() => NumberModel)` | - | Value written when clearing (accepts a factory function; direct clearing is cancelled if the factory synchronously replaces the value, locks the field, or unmounts it). |
-| `emptyValues` | `readonly unknown[]` | `[null, undefined]` | Values treated as empty. |
-| `modelEvent` | `"change" \| "input"` | `"change"` | Event timing at which model updates publish (`"change"` or `"input"`). |
-| `editMode` | `"direct" \| "popup"` | `"direct"` | `"direct"` edits in place; `"popup"` edits a draft in a modal sheet and publishes on confirmation. |
-| `open` | `boolean` | - | Controlled visibility of the popup editor. |
-| `defaultOpen` | `boolean` | `false` | Initial visibility of the popup editor in uncontrolled mode. |
-| `popupContainer` | `string \| HTMLElement \| false` | - | Portal mount target for the popup editor. |
-| `beforeCommit` | `(payload: { value: NumberModel; previousValue: NumberModel }, done: BeforeHookDone, context: { signal: AbortSignal }) => BeforeHookResult` | - | Commit guard returning a boolean or Promise, or calling `done`; denied commits can be retried. |
-| `readPretty` | `boolean` | - | Renders read-pretty presentation. |
-| `emptyText` | `string` | `"-"` | Fallback text displayed in `readPretty` mode when empty. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Field size. |
-| `variant` | `"filled" \| "outline" \| "standard"` | `"standard"` | Visual field variant. |
-| `hint` | `boolean` | `false` | Enables floating hint presentation. |
-| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
-| `loading` | `boolean` | `false` | Displays loading feedback. |
-| `loadingMode` | `"default" \| "line"` | `"default"` | Loading indicator style. |
-| `instanceRef` | `Ref<InputNumberHandle>` | - | Imperative `InputNumberHandle` reference. |
+| `value` | Controlled numeric value (`InputNumberValue` accepts `number`, `null`, or `undefined`). | `number \| null` | - |
+| `defaultValue` | Initial numeric value in uncontrolled mode. | `number` | - |
+| `min` | Minimum allowed committed value. | `number` | - |
+| `max` | Maximum allowed committed value. | `number` | - |
+| `step` | Step increment/decrement interval. | `number` | `1` |
+| `precision` | Decimal precision applied on normalization and display. | `number` | - |
+| `formatter` | Formats numeric text for display; an in-progress edit is discarded if this callback synchronously replaces the value, locks the field, or unmounts it. | `(text: string) => string` | - |
+| `parser` | Parses entered display text back into numeric text; an in-progress edit is discarded if this callback synchronously replaces the value, locks the field, or unmounts it. | `(text: string) => string` | - |
+| `mode` | Layout mode: `"embed"` inline steppers, `"button"` flanking steppers, or `"input"` plain text field. | `"embed" \| "button" \| "input"` | `"embed"` |
+| `incrementButton` | Shows or hides the increment stepper button. | `boolean` | `true` |
+| `decrementButton` | Shows or hides the decrement stepper button. | `boolean` | `true` |
+| `press` | Enables press-and-hold continuous stepping. | `boolean` | `true` |
+| `disableInput` | Disables direct keyboard typing while keeping stepper controls active. | `boolean` | `false` |
+| `disableIncrement` | Disables the increment button individually. | `boolean` | `false` |
+| `disableDecrement` | Disables the decrement button individually. | `boolean` | `false` |
+| `disabled` | Disables the entire field. | `boolean` | - |
+| `readOnly` | Makes the field read-only. | `boolean` | - |
+| `clearable` | Enables the clear button. | `boolean` | `false` |
+| `emptyValue` | Value written when clearing (accepts a factory function; direct clearing is cancelled if the factory synchronously replaces the value, locks the field, or unmounts it). | `NumberModel \| (() => NumberModel)` | - |
+| `emptyValues` | Values treated as empty. | `readonly unknown[]` | `[null, undefined]` |
+| `modelEvent` | Event timing at which model updates publish (`"change"` or `"input"`). | `"change" \| "input"` | `"change"` |
+| `editMode` | `"direct"` edits in place; `"popup"` edits a draft in a modal sheet and publishes on confirmation. | `"direct" \| "popup"` | `"direct"` |
+| `open` | Controlled visibility of the popup editor. | `boolean` | - |
+| `defaultOpen` | Initial visibility of the popup editor in uncontrolled mode. | `boolean` | `false` |
+| `popupContainer` | Portal mount target for the popup editor. | `string \| HTMLElement \| false` | - |
+| `beforeCommit` | Commit guard returning a boolean or Promise, or calling `done`; denied commits can be retried. | `(payload: { value: NumberModel; previousValue: NumberModel }, done: BeforeHookDone, context: { signal: AbortSignal }) => BeforeHookResult` | - |
+| `readPretty` | Renders read-pretty presentation. | `boolean` | - |
+| `emptyText` | Fallback text displayed in `readPretty` mode when empty. | `string` | `"-"` |
+| `size` | Field size. | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` |
+| `variant` | Visual field variant. | `"filled" \| "outline" \| "standard"` | `"standard"` |
+| `hint` | Enables floating hint presentation. | `boolean` | `false` |
+| `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `undefined` |
+| `loading` | Displays loading feedback. | `boolean` | `false` |
+| `loadingMode` | Loading indicator style. | `"default" \| "line"` | `"default"` |
+| `instanceRef` | Imperative `InputNumberHandle` reference. | `Ref<InputNumberHandle>` | - |
 
-### Render Props
+### InputNumber Slots
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ Intermediate text may remain while typing; committed values are normalized again
 | `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom clear button renderer; forward `scope.buttonProps`. |
 | `renderRead` | `(value: NumberModel, text: string) => ReactNode` | Custom renderer for `readPretty` presentation. |
 
-### Event Callbacks
+### InputNumber Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ Intermediate text may remain while typing; committed values are normalized again
 | `onFocus` | `(event: FocusEvent<HTMLInputElement>) => void` | Fired when the input receives focus. |
 | `onBlur` | `(event: FocusEvent<HTMLInputElement>) => void` | Fired when the input loses focus. |
 
-### Instance Methods
+### InputNumber Methods
 
 `ref` (`InputNumberInstance`) forwards to the native `HTMLInputElement`. Pass `instanceRef` to access `InputNumberHandle`:
 
@@ -82,3 +82,83 @@ Intermediate text may remain while typing; committed values are normalized again
 | `blur` | `() => void` | Blurs the active input. |
 | `select` | `() => void` | Selects the input text. |
 | `inputRef` | `readonly HTMLInputElement \| null` | Read-only getter returning the mounted native `<input>` element. |
+
+## Types
+
+```ts
+import {
+  InputNumber,
+  inputNumberModelEvents,
+  type InputNumberEmits,
+  type InputNumberExpose,
+  type InputNumberFormatter,
+  type InputNumberHandle,
+  type InputNumberInstance,
+  type InputNumberMode,
+  type InputNumberModelEvent,
+  type InputNumberParser,
+  type InputNumberProps,
+  type InputNumberSize,
+  type InputNumberSlots,
+  type InputNumberValue,
+  type InputNumberVariant,
+} from '@maple-design/ui-react'
+```
+
+```ts
+export type InputNumberHandle = InputHandle
+export type InputNumberInstance = HTMLInputElement
+export type InputNumberMode = NonNullable<InputNumberProps["mode"]>
+export type InputNumberModelEvent = NonNullable<InputNumberProps["modelEvent"]>
+export type InputNumberSize = NonNullable<InputNumberProps["size"]>
+export type InputNumberVariant = NonNullable<InputNumberProps["variant"]>
+export type InputNumberFormatter = NonNullable<InputNumberProps["formatter"]>
+export type InputNumberParser = NonNullable<InputNumberProps["parser"]>
+```
+
+## CSS Variables
+
+Shared field appearance still uses FieldDecorator `--mp-field-*` tokens.
+
+<!-- component-css-variables:start -->
+
+Use these variables to customize the component. Defaults may vary by the selector condition shown. Each variable applies to the corresponding size, variant and interaction states.
+
+<div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
+
+| Variable | Default / condition | Affected styles |
+| --- | --- | --- |
+| `--mp-input-number-addon-background-color` | `var(--mp-sys-color-surface-muted)` | `background` |
+| `--mp-input-number-addon-border-color` | `var(--mp-sys-color-border-default)` | `border` |
+| `--mp-input-number-addon-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-input-number-border-radius` | `var(--mp-field-border-radius)` | `border-end-end-radius`, `border-end-start-radius`, `border-start-end-radius`, `border-start-start-radius` |
+| `--mp-input-number-border-width` | `1px` | `border`, `border-bottom`, `border-end-end-radius`, `border-end-start-radius`, `border-inline-end`, `border-inline-start`, `border-start-end-radius`, `border-start-start-radius`, `border-top`, `margin-inline-start` |
+| `--mp-input-number-caret-color` | `var(--mp-field-caret-color)` | `caret-color` |
+| `--mp-input-number-size-lg-step-button-width` | `var(--mp-sys-control-height-lg)` | `width` |
+| `--mp-input-number-size-md-step-button-width` | `var(--mp-sys-control-height-md)` | `width` |
+| `--mp-input-number-size-sm-step-button-width` | `var(--mp-sys-control-height-sm)` | `width` |
+| `--mp-input-number-size-xl-step-button-width` | `var(--mp-sys-control-height-xl)` | `width` |
+| `--mp-input-number-size-xs-step-button-width` | `var(--mp-sys-control-height-xs)` | `width` |
+| `--mp-input-number-step-button-active-background-color` | `var(--mp-sys-color-state-selected)` | `background` |
+| `--mp-input-number-step-button-background-color` | `var(--mp-sys-color-surface-muted)` | `background` |
+| `--mp-input-number-step-button-border-color` | `var(--mp-sys-color-border-subtle)` | `border-inline-end`, `border-inline-start`, `border-top` |
+| `--mp-input-number-step-button-color` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-input-number-step-button-disabled-color` | `var(--mp-sys-color-content-disabled)` | `color` |
+| `--mp-input-number-step-button-hover-background-color` | `var(--mp-sys-color-state-hover)` | `background` |
+| `--mp-input-number-step-button-icon-size` | `14px` | `font-size` |
+| `--mp-input-number-step-button-transition-duration` | `0.2s` | `transition` |
+| `--mp-input-number-step-button-width` | `var(--mp-sys-control-height-md)` | `width` |
+
+</div>
+
+Apply overrides to the rendered component root or the actual popup ancestor. For example, add the following class to that element and replace the value as needed:
+
+```css
+.component-theme {
+  --mp-input-number-addon-background-color: var(--mp-sys-color-surface-muted);
+}
+```
+
+Explicit inline styles and props that write the same CSS property take precedence over stylesheet defaults. When rendered through a Portal, ordinary CSS variables inherit from the actual DOM mount location. When using ThemeProvider, follow its local-theme and popup configuration rules. Override the component variable directly for local styling; root-level aliases are not recalculated merely because a descendant system variable changes. Internal variables are not public APIs.
+
+<!-- component-css-variables:end -->

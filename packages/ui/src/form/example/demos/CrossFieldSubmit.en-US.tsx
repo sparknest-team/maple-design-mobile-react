@@ -19,7 +19,7 @@ export default function CrossFieldSubmit() {
         <MpInput value={values.confirmation} onValueChange={confirmation => setValues(previous => ({ ...previous, confirmation: confirmation ?? "" }))} />
       </MpForm.Item>
     </MpForm>
-    <button type="submit" form={id}>Submit pickup code</button>
+    <MpButton htmlType="submit" form={id}>Submit pickup code</MpButton>
     <output aria-label="Submitted code">{saved || "—"}</output>
   </div>;
 }

@@ -8,29 +8,45 @@ export default function DateEntryBoundary() {
   const [fieldValue, setFieldValue] = useState<CalendarSelection>("2025-02-12");
   const [panelValue, setPanelValue] = useState<CalendarSelection>("2025-02-12");
   const [week, setWeek] = useState<0 | 1 | 6>(1);
-  const [presentation, setPresentation] = useState<"picker" | "calendar">("calendar");
+  const [interactiveMode, setInteractiveMode] = useState<"scroll" | "page" | "line" | "picker">("scroll");
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <p>仅允许选择 2025 年 2 月；移除限制不会改变已有选中值。</p>
-      <MpButton onClick={() => setLimited(prev => !prev)}>
-        {limited ? "移除日期限制" : "恢复日期限制"}
-      </MpButton>
-      <p>根 presentation / panelType 选择展示模式；datePickerProps 只配置面板细节，不传嵌套 presentation。</p>
-      <MpSpace>
-        <MpButton variant={presentation === "picker" ? "tonal" : "outline"} onClick={() => setPresentation("picker")}>
-          滚轮
-        </MpButton>
-        <MpButton variant={presentation === "calendar" ? "tonal" : "outline"} onClick={() => setPresentation("calendar")}>
-          日历
-        </MpButton>
-      </MpSpace>
+      <MpCheckbox editMode="direct" checked={limited} onValueChange={next => setLimited(next === true)}>
+        限制在 2025 年 2 月
+      </MpCheckbox>
+      <p>根 interactiveMode 选择交互模式；datePickerProps 只配置面板细节，不传嵌套 interactiveMode。</p>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="交互模式"
+        value={interactiveMode}
+        options={[
+          { label: "滚动月历", value: "scroll" },
+          { label: "翻页月历", value: "page" },
+          { label: "单周行", value: "line" },
+          { label: "滚轮列", value: "picker" },
+        ]}
+        onValueChange={next => {
+          if (next === "scroll" || next === "page" || next === "line" || next === "picker") setInteractiveMode(next);
+        }}
+      />
       <p>切换周起始日时，表头与日期列一起更新，不改变选中值。</p>
-      <MpSpace wrap>
-        <MpButton variant={week === 0 ? "tonal" : "outline"} onClick={() => setWeek(0)}>周日起始</MpButton>
-        <MpButton variant={week === 1 ? "tonal" : "outline"} onClick={() => setWeek(1)}>周一起始</MpButton>
-        <MpButton variant={week === 6 ? "tonal" : "outline"} onClick={() => setWeek(6)}>周六起始</MpButton>
-      </MpSpace>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="周起始日"
+        value={week}
+        options={[
+          { label: "周日起始", value: 0 },
+          { label: "周一起始", value: 1 },
+          { label: "周六起始", value: 6 },
+        ]}
+        onValueChange={next => {
+          if (next === 0 || next === 1 || next === 6) setWeek(next);
+        }}
+      />
       <div>
         <p>字段：管理输入与浮层；面板参数放在 datePickerProps。</p>
         <MpDate
@@ -40,7 +56,7 @@ export default function DateEntryBoundary() {
           onValueChange={setFieldValue}
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
-          panelType={presentation}
+          interactiveMode={interactiveMode}
           datePickerProps={{ dayStartOfWeek: week }}
           placeholder="选择日期"
         />
@@ -52,7 +68,7 @@ export default function DateEntryBoundary() {
           onValueChange={setPanelValue}
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
-          presentation={presentation}
+          interactiveMode={interactiveMode}
           dayStartOfWeek={week}
           disableConfirm={false}
         />

@@ -1,10 +1,11 @@
 import { useState } from "react";
+import type { DateInteractiveMode } from "@maple-design/ui-react/date";
 
 type CalendarDay = string | number | Date | null | undefined;
 type CalendarSelection = CalendarDay | CalendarDay[];
 
 export default function DateRangeCalendarMode() {
-  const [mode, setMode] = useState<"calendar" | "picker">("calendar");
+  const [mode, setMode] = useState<DateInteractiveMode>("scroll");
   const [showTime, setShowTime] = useState(false);
   const [hideYear, setHideYear] = useState(false);
   const [dateRange, setDateRange] = useState<CalendarSelection>([]);
@@ -13,18 +14,20 @@ export default function DateRangeCalendarMode() {
 
   return (
     <MpSpace direction="column" align="stretch" size="lg">
-      <MpFormItem layout="vertical" size="sm" label="Selection mode">
+      <MpFormItem layout="vertical" size="sm" label="Interactive mode (interactiveMode)">
         <MpRadioGroup
-          aria-label="Selection mode"
+          aria-label="Interactive mode"
           variant="enclosed"
           size="sm"
           options={[
-            { label: "Calendar selection", value: "calendar" },
-            { label: "Column selection", value: "picker" },
+            { label: "Scroll months (scroll)", value: "scroll" },
+            { label: "Paged month (page)", value: "page" },
+            { label: "Week line (line)", value: "line" },
+            { label: "Column wheel (picker)", value: "picker" },
           ]}
           value={mode}
           onValueChange={next => {
-            if (next === "calendar" || next === "picker") setMode(next);
+            if (next === "scroll" || next === "page" || next === "line" || next === "picker") setMode(next);
           }}
         />
       </MpFormItem>
@@ -38,7 +41,7 @@ export default function DateRangeCalendarMode() {
           <MpSwitch editMode="direct" aria-label="Hide year column" value={hideYear} onValueChange={next => setHideYear(next === true)} />
         </MpSpace>
       )}
-      <p>Switch between calendar and wheels; enable time to compare date-time ranges. Selections are kept when switching modes.</p>
+      <p>Use interactiveMode to switch among the three calendar views and column wheels; enable time to compare date-time ranges while preserving selections.</p>
       <MpDateRange
         editMode="popup"
         aria-label="Date range"
@@ -49,7 +52,7 @@ export default function DateRangeCalendarMode() {
         timeFields={["hour", "minute"]}
         format={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
         valueFormat={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
-        panelType={mode}
+        interactiveMode={mode}
         showTime={showTime}
         disableConfirm={false}
       />

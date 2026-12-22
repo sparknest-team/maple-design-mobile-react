@@ -15,16 +15,23 @@ export default function ShadowCascaderDescription() {
   }, []);
 
   return <section>
-    <label>编辑方式{" "}
-      <select value={popup ? "popup" : "direct"} onChange={event => {
-        setOpen(false);
-        setPopup(event.currentTarget.value === "popup");
-      }}>
-        <option value="direct">直接编辑</option>
-        <option value="popup">弹层编辑</option>
-      </select>
-    </label>
-    <button type="button" onClick={() => setOpen(true)}>打开区域选择</button>
+    <MpSpace wrap align="center">
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="编辑方式"
+        value={popup ? "popup" : "direct"}
+        options={[
+          { label: "直接编辑", value: "direct" },
+          { label: "弹层编辑", value: "popup" },
+        ]}
+        onValueChange={next => {
+          setOpen(false);
+          setPopup(next === "popup");
+        }}
+      />
+      <MpButton size="sm" onClick={() => setOpen(true)}>打开区域选择</MpButton>
+    </MpSpace>
     <div ref={attachShadow} />
     {shadow && createPortal(
       <MpForm layout="vertical">

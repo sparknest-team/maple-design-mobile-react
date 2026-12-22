@@ -16,10 +16,17 @@ const titles: Record<ResultStatus, string> = {
 export default function ResultPreview() {
   const [status, setStatus] = useState<ResultStatus>("success");
   return <section>
-    <label>结果状态 <select value={status} onChange={event => setStatus(event.target.value as ResultStatus)}>
-      {resultStatuses.map(value => <option value={value} key={value}>{titles[value]}</option>)}
-    </select></label>
+    <MpSelect
+      editMode="direct"
+      clearable={false}
+      aria-label="结果状态"
+      value={status}
+      options={resultStatuses.map(value => ({ value, label: titles[value] }))}
+      onValueChange={next => {
+        if (typeof next === "string") setStatus(next as ResultStatus);
+      }}
+    />
     <MpResult status={status} title={titles[status]} imageSize={88}
-      extra={<button type="button" onClick={() => setStatus("success")}>显示保存成功</button>}/>
+      extra={<MpButton onClick={() => setStatus("success")}>显示保存成功</MpButton>}/>
   </section>;
 }

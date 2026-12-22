@@ -9,11 +9,10 @@ export default function SwitchSearchPresentation() {
   const [history, setHistory] = useState(["工程 A", "设备 B"]);
   return (
     <div style={{ display: "grid", gap: 8 }}>
-      <label>
-        <input type="checkbox" checked={alternate} onChange={event => setAlternate(event.target.checked)} />
+      <MpCheckbox checked={alternate} onValueChange={next => setAlternate(next === true)}>
         使用弹层编辑
-      </label>
-      <button type="button" onClick={() => searchRef.current?.focus()}>聚焦资源搜索</button>
+      </MpCheckbox>
+      <MpButton size="sm" onClick={() => searchRef.current?.focus()}>聚焦资源搜索</MpButton>
       <MpSearch ref={searchRef} value={keyword} onValueChange={setKeyword} recentSearches={history}
         editMode={alternate ? "popup" : "direct"}
         renderLabel={() => <strong>资源</strong>} showAction actionText="取消"

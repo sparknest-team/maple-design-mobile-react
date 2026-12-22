@@ -15,14 +15,14 @@ export default function ImagePreviewRetainedHandle() {
   const [open, setOpen] = useState(false);
   return (
     <section>
-      <button type="button" disabled={!mounted || open} onClick={() => {
+      <MpButton size="sm" disabled={!mounted || open} onClick={() => {
         previous.current = preview.current;
         setSaved(true);
         setMounted(false);
-      }}>保存句柄并卸载</button>{" "}
-      <button type="button" disabled={!saved} onClick={() => previous.current?.open()}>用旧句柄打开</button>{" "}
-      <button type="button" disabled={mounted} onClick={() => setMounted(true)}>挂载预览</button>{" "}
-      <button type="button" disabled={!mounted} onClick={() => preview.current?.open()}>打开当前预览</button>
+      }}>保存句柄并卸载</MpButton>{" "}
+      <MpButton size="sm" disabled={!saved} onClick={() => previous.current?.open()}>用旧句柄打开</MpButton>{" "}
+      <MpButton size="sm" disabled={mounted} onClick={() => setMounted(true)}>挂载预览</MpButton>{" "}
+      <MpButton size="sm" disabled={!mounted} onClick={() => preview.current?.open()}>打开当前预览</MpButton>
       <p><output>打开或关闭请求 {requests}</output></p>
       {mounted && <MpImagePreview ref={preview} open={open} onOpenChange={value => {
         setRequests(count => count + 1);

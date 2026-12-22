@@ -27,13 +27,15 @@ export default function FieldEmptyPolicy() {
         <MpForm.Item field="query" label="搜索词" required validateTrigger={[]}>
           <MpSearch value={query} onValueChange={setQuery} emptyValues={emptyTextValues} emptyValue="unassigned" clearable />
         </MpForm.Item>
-        <button type="button" onClick={() => {
-          setLocation("north"); setNote("抵达后联系"); setAmount(2); setQuery("北区");
-        }}>填写默认信息</button>
-        <button type="button" onClick={() => {
-          setLocation("unassigned"); setNote("unassigned"); setAmount(0); setQuery("unassigned"); setSaved("");
-        }}>写入空值</button>
-        <button type="submit">保存取件信息</button>
+        <MpSpace wrap>
+          <MpButton size="sm" onClick={() => {
+            setLocation("north"); setNote("抵达后联系"); setAmount(2); setQuery("北区");
+          }}>填写默认信息</MpButton>
+          <MpButton size="sm" onClick={() => {
+            setLocation("unassigned"); setNote("unassigned"); setAmount(0); setQuery("unassigned"); setSaved("");
+          }}>写入空值</MpButton>
+          <MpButton size="sm" htmlType="submit">保存取件信息</MpButton>
+        </MpSpace>
       </MpForm>
       <p>已保存取件信息 <output>{saved}</output></p>
     </section>

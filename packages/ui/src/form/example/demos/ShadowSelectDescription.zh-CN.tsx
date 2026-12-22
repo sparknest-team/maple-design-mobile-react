@@ -15,7 +15,7 @@ export default function ShadowSelectDescription() {
 
   return (
     <section>
-      <button type="button" onClick={() => setOpen(true)}>打开取件路线</button>
+      <MpButton size="sm" onClick={() => setOpen(true)}>打开取件路线</MpButton>
       <div ref={attachRoot} />
       {root && createPortal(
         <MpForm layout="vertical">

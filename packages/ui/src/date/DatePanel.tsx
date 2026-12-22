@@ -2,9 +2,20 @@
 import { cloneEditorValue } from "../_components/clone-editor-value";
 import type { CalendarSummaryRenderers } from "./calendar-summary";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
-import { useContext, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type HTMLAttributes,
+  type ReactNode,
+  type Ref,
+} from "react";
 import { createPortal } from "react-dom";
 import { FieldEditorOutlets } from "../_components/field-editor-outlets";
+import { Message, type MessageReturn } from "../message";
 import { elevationClass } from "../utils/constants";
 import { useI18n } from "../locale-provider/LocaleProvider";
 import { scopeDateOptions } from "./date-locale";
@@ -14,14 +25,28 @@ import {
   type DateShortcut,
   type DateShortcutsPosition,
 } from "./use-date-panel-tools";
-import { currentRangeShortcuts } from "./range-shortcuts";
+import {
+  currentRangeShortcuts,
+  formatShortcutSummary,
+  isShortcutSelected,
+} from "./range-shortcuts";
 import { DateShortcuts } from "./DateShortcuts";
 import type { DateWheelProps } from "./DateWheel";
-import { DatePanelActions, DateQuickButton, type DateActionScope } from "./DatePanelActions";
+import {
+  DatePanelActions,
+  DatePanelModeSwitch,
+  type DateActionScope,
+} from "./DatePanelActions";
 import type { DateRangeCalendarOptions } from "./calendar-appearance";
 import { currentDateValue } from "./date-current";
 import { dateWheelDraft } from "./wheel-draft";
-import { dateEventPayload, outputDateValue, parseDateValue, type DateValue } from "./date-value";
+import {
+  dateEventPayload,
+  outputDateValue,
+  parseDateValue,
+  resolveDateClock,
+  type DateValue,
+} from "./date-value";
 import {
   resolveDateEmptyValue,
   type DateEmptyValue,
@@ -36,10 +61,11 @@ export type DateChangeArgs = [
   texts: DateEventPayload["texts"],
 ];
 type WheelEvent = (...args: DateChangeArgs) => void;
-export interface DatePanelOptions extends Omit<
-  DateWheelProps,
-  "dateOnly" | "blocked" | "side" | "onSelect" | "value"
->, DateRangeCalendarOptions, CalendarSummaryRenderers {
+export interface DatePanelOptions
+  extends
+    Omit<DateWheelProps, "dateOnly" | "blocked" | "side" | "onSelect" | "value">,
+    DateRangeCalendarOptions,
+    CalendarSummaryRenderers {
   abbreviation?: boolean;
   elevation?: boolean | number;
   value?: DateSelection;
@@ -47,8 +73,7 @@ export interface DatePanelOptions extends Omit<
   emptyValue?: DateEmptyValue;
   range?: boolean;
   multiple?: boolean;
-  presentation?: "calendarPicker" | "calendar" | "picker";
-  interactiveMode?: "page" | "line" | "scroll";
+  interactiveMode?: "scroll" | "page" | "line" | "picker";
   useVirtualScroll?: boolean;
 
   dayStartOfWeek?: number;
@@ -81,6 +106,7 @@ export function DatePanel(
     rangeGrouping?: "endpoint" | "part";
     exchangeTime?: boolean;
     hosted?: boolean;
+    popupContainer?: string | HTMLElement | false;
     canInteract?: () => boolean;
     initialEndpoint?: 0 | 1;
   },
@@ -90,19 +116,31 @@ export function DatePanel(
   const host = props.hosted ? outlets : undefined;
   const options = scopeDateOptions(props, language, props.dayStartOfWeek ?? 0);
   const period = options.type === "week" || options.type === "quarter";
+  const isPeriodPicker =
+    !options.showTime &&
+    (options.type === "year" ||
+      options.type === "month" ||
+      options.type === "quarter");
   const quickEnabled = !!(
-    options.shortcuts?.length || !period && props.rangePanel &&
-    props.initialEndpoint === undefined &&
-    options.showTime
+    options.shortcuts?.length ||
+    (!period &&
+      props.rangePanel &&
+      props.initialEndpoint === undefined &&
+      options.showTime)
   );
   const [quickOpen, setQuickOpen] = useState(false);
+  const quickOpenRef = useRef(false);
   const quickVisible = quickEnabled && quickOpen;
   const quickItems = () =>
     options.shortcuts?.length
       ? options.shortcuts
       : currentRangeShortcuts(options, t);
-  const wheel = !period && options.presentation === "picker" && !options.multiple &&
-    (!options.range || (props.rangePanel && props.rangeGrouping === "endpoint"));
+  const wheel =
+    !options.multiple &&
+    (isPeriodPicker ||
+      (!period &&
+        options.interactiveMode === "picker" &&
+        (!options.range || (props.rangePanel && props.rangeGrouping === "endpoint"))));
   const [local, setLocal] = useState<DateSelection>(() => options.defaultValue);
   const controlled = Object.hasOwn(options, "value"),
     value = controlled ? options.value : local;
@@ -130,10 +168,15 @@ export function DatePanel(
     multiple: options.multiple,
     blocked,
     disabledParts: locks,
-    emptyValue: () => resolveDateEmptyValue(options.emptyValue, !!(options.range || options.multiple)),
+    emptyValue: () =>
+      resolveDateEmptyValue(
+        options.emptyValue,
+        !!(options.range || options.multiple),
+      ),
     allowReversedDraft: !!options.range,
     onReset: () => requireConfirmation(false),
-    canCommitImmediately: () => options.disableConfirm !== false && !confirmationPending.current,
+    canCommitImmediately: () =>
+      options.disableConfirm !== false && !confirmationPending.current,
     onSelect: (v) => emit(options.onSelect, v),
     onCommit: (v) => {
       if (!controlled) setLocal(v);
@@ -186,22 +229,44 @@ export function DatePanel(
   });
   useLayoutEffect(() => {
     if (quickOpen && !quickEnabled) {
+      quickOpenRef.current = false;
       setQuickOpen(false);
       tools.endPreview();
     }
   }, [quickEnabled, quickOpen, tools]);
   const draft = tools.displayValue;
   const [active, setActive] = useState<0 | 1>(props.initialEndpoint ?? 0);
-  const [timeView, setTimeView] = useState(false);
-  if (timeView && !options.showTime) setTimeView(false);
+  const [endpointActivation, setEndpointActivation] = useState(0);
   useLayoutEffect(() => {
     if (props.initialEndpoint !== undefined) setActive(props.initialEndpoint);
   }, [props.initialEndpoint]);
-  const sequential = props.rangePanel && props.rangeGrouping === "part" && !period && !timeView;
+  const sequential = props.rangePanel && props.rangeGrouping === "part";
   const selected = selection.draft;
-  const awaitingEnd = Array.isArray(selected) &&
-    !!parseDateValue(selected[0], options) && !parseDateValue(selected[1], options);
-  const endpoint = sequential ? (awaitingEnd ? 1 : 0) : active;
+  const awaitingEnd =
+    Array.isArray(selected) &&
+    !!parseDateValue(selected[0], options) &&
+    !parseDateValue(selected[1], options);
+  const [prevSequentialState, setPrevSequentialState] = useState<{
+    sequential: boolean;
+    awaitingEnd: boolean;
+  } | null>(null);
+  const currentSequential = Boolean(sequential);
+  let resolvedActive = active;
+  if (
+    prevSequentialState === null ||
+    prevSequentialState.sequential !== currentSequential ||
+    prevSequentialState.awaitingEnd !== awaitingEnd
+  ) {
+    setPrevSequentialState({ sequential: currentSequential, awaitingEnd });
+    if (currentSequential) {
+      const nextActive: 0 | 1 = awaitingEnd ? 1 : 0;
+      resolvedActive = nextActive;
+      if (active !== nextActive) {
+        setActive(nextActive);
+      }
+    }
+  }
+  const endpoint = resolvedActive;
   const side =
     locks?.[endpoint] && !locks?.[endpoint === 0 ? 1 : 0]
       ? endpoint === 0
@@ -221,11 +286,46 @@ export function DatePanel(
     const end = parseDateValue(candidate[1], options);
     return !!start && !!end && start.valueOf() > end.valueOf();
   }
+
+  const orderMessageId = `mp-date-order-${useId()}`;
+  const orderMessageRef = useRef<MessageReturn | null>(null);
+  const orderErrorText = t(
+    options.showTime ? "dateTimeRangeOrderError" : "dateRangeOrderError",
+  );
+  const showOrderMessage = useCallback(
+    (text: string) => {
+      orderMessageRef.current = Message.warning({
+        id: orderMessageId,
+        content: text,
+        resetOnUpdate: true,
+        popupContainer: props.popupContainer,
+      });
+    },
+    [orderMessageId, props.popupContainer],
+  );
+  const closeOrderMessage = useCallback(() => {
+    orderMessageRef.current?.close();
+    orderMessageRef.current = null;
+  }, []);
+  const isDraftReversed = reversed(selection.draft);
+  useEffect(() => {
+    if (isDraftReversed) {
+      showOrderMessage(orderErrorText);
+    } else {
+      closeOrderMessage();
+    }
+  }, [closeOrderMessage, isDraftReversed, orderErrorText, showOrderMessage]);
+  useEffect(() => () => closeOrderMessage(), [closeOrderMessage]);
+
   function selectDraft(next: DateSelection) {
     tools.endPreview();
-    const accepted = reversed(next)
+    const isRev = reversed(next);
+    const accepted = isRev
       ? selectForConfirmation(next)
       : selection.select(next, true);
+    if (accepted && isRev) {
+      showOrderMessage(orderErrorText);
+    }
     if (accepted && sameDateInput(selection.currentDraft(), next)) {
       partialRange.current =
         wheel && options.range && Array.isArray(next) && next.length === 1
@@ -236,94 +336,212 @@ export function DatePanel(
   }
   function nowCandidate() {
     const current = currentDateValue({ ...options, format: undefined });
-    return current === undefined ? undefined : edit(current, side, selection.currentDraft());
+    if (!options.range) return current;
+    if (!options.showTime || current === undefined) return undefined;
+    const nowPoint = parseDateValue(current, options);
+    if (!nowPoint) return undefined;
+    const currentDraft = selection.currentDraft();
+    const existing = Array.isArray(currentDraft)
+      ? currentDraft[side]
+      : undefined;
+    const existingPoint = parseDateValue(existing, options);
+    if (existingPoint) {
+      const merged = resolveDateClock(
+        existingPoint,
+        nowPoint.format("HH:mm:ss"),
+        options,
+      );
+      if (!merged) return undefined;
+      return edit(outputDateValue(merged.toDate(), options), side, currentDraft);
+    }
+    return edit(current, side, currentDraft);
   }
-  const nowDisabled = blocked || !!locks?.[side] || !selection.editable(nowCandidate());
+  const showNow =
+    !options.multiple &&
+    (!options.range || Boolean(options.showTime)) &&
+    options.showNowButton !== false;
+  const nowDisabled =
+    !showNow || blocked || !!locks?.[side] || !selection.editable(nowCandidate());
   function selectNow() {
     const candidate = nowCandidate();
-    if (options.multiple || options.showNowButton === false || nowDisabled || !selectForConfirmation(candidate)) return;
+    if (
+      !showNow ||
+      nowDisabled ||
+      !selectForConfirmation(candidate)
+    )
+      return;
+    quickOpenRef.current = false;
     setQuickOpen(false);
+    if (reversed(candidate)) {
+      showOrderMessage(orderErrorText);
+    }
     if (!confirmationPending.current) return;
     const current = Array.isArray(candidate) ? candidate[side] : candidate;
     const date = parseDateValue(current, options);
     if (!date) return;
-    const unit = options.type === "year" || options.type === "month" || options.type === "quarter" ? "year" : "month";
+    const unit =
+      options.type === "year" ||
+      options.type === "month" ||
+      options.type === "quarter"
+        ? "year"
+        : "month";
     const start = date.startOf(unit);
-    tools.reveal(options.range ? [
-      outputDateValue(start.toDate(), options),
-      outputDateValue(start.add(1, unit).toDate(), options),
-    ] : current);
+    tools.reveal(
+      options.range
+        ? [
+            outputDateValue(start.toDate(), options),
+            outputDateValue(
+              start.add(options.type === "year" ? 10 : 1, unit).toDate(),
+              options,
+            ),
+          ]
+        : current,
+    );
   }
-  const rangeContent = props.rangePanel && !period;
-  const rangeFooter = rangeContent && options.showTime;
   function closeQuick() {
-    if (!quickVisible) return;
+    if (!quickOpenRef.current) return false;
     tools.endPreview();
+    quickOpenRef.current = false;
     setQuickOpen(false);
+    return true;
   }
-  function toggleQuick() {
-    if (blocked || props.canInteract?.() === false) return;
+  function openQuick() {
+    if (blocked || !quickEnabled || props.canInteract?.() === false) return;
     tools.endPreview();
-    setQuickOpen(open => !open);
+    quickOpenRef.current = true;
+    setQuickOpen(true);
   }
-  const shortcuts = quickVisible && (
-    <DateShortcuts shortcuts={quickItems()} disabled={item => tools.candidate(item) === undefined}
-      onPreview={tools.preview} onChoose={index => {
-        const item = quickItems()[index];
-        if (item && tools.choose(item)) {
-          setQuickOpen(false);
-          setTimeView(false);
-        }
-      }} />
+  const isEndpointMode = Boolean(props.rangePanel && props.rangeGrouping === "endpoint");
+  const showModeSwitch = isEndpointMode || quickEnabled;
+  const endpointLocks = locks
+    ? [Boolean(locks[0]), Boolean(locks[1])]
+    : [false, false];
+
+  function navigateToEndpoint(index: 0 | 1, fromQuick = false) {
+    const targetType = options.type ?? "date";
+    const point = parseDateValue(
+      Array.isArray(selection.draft) ? selection.draft[index] : selection.draft,
+      options,
+    );
+    if (wheel || !point) return;
+    const unit =
+      !options.showTime &&
+      (targetType === "month" ||
+        targetType === "year" ||
+        targetType === "quarter")
+        ? "year"
+        : "month";
+    const step = !options.showTime && targetType === "year" ? 10 : 1;
+    const start = point.startOf(unit);
+    const viewport = [start, start.add(step, unit)].map((v) =>
+      outputDateValue(v.toDate(), options),
+    );
+    if (fromQuick) {
+      tools.reveal(viewport);
+    } else {
+      tools.navigate(viewport);
+    }
+  }
+  function selectEndpoint(index: 0 | 1) {
+    if (props.canInteract?.() === false || endpointLocks[index]) return;
+    const wasQuick = closeQuick();
+    setActive(index);
+    setEndpointActivation((rev) => rev + 1);
+    navigateToEndpoint(index, wasQuick);
+  }
+  const modeSwitch = showModeSwitch ? (
+    <DatePanelModeSwitch
+      showQuick={quickEnabled}
+      quickOpen={quickVisible}
+      quickDisabled={blocked}
+      endpointMode={isEndpointMode}
+      activeEndpoint={side}
+      locked={endpointLocks}
+      onSelectQuick={openQuick}
+      onSelectCustom={closeQuick}
+      onSelectEndpoint={selectEndpoint}
+    />
+  ) : null;
+
+  const inlineWheelNow = Boolean(
+    props.rangePanel && options.showTime && !props.renderActions,
   );
-  const orderError = reversed(selection.draft) && (
-    <p role="alert" className="mp-date-panel__order-error">
-      {t(options.showTime ? "dateTimeRangeOrderError" : "dateRangeOrderError")}
-    </p>
+  const actions = (
+    <DatePanelActions
+      showNow={showNow && !inlineWheelNow}
+      nowDisabled={nowDisabled}
+      canConfirm={selection.canConfirm}
+      showConfirm={
+        !props.hosted &&
+        (options.disableConfirm === false || pendingConfirm || quickVisible)
+      }
+      onSelectNow={selectNow}
+      onConfirm={() => {
+        if (!props.hosted) selection.commit();
+      }}
+    >
+      {props.renderActions}
+    </DatePanelActions>
   );
-  const orderInRangeFooter = rangeFooter && !host;
-  const actions = <DatePanelActions
-    showNow={!options.multiple && options.showNowButton !== false}
-    nowDisabled={nowDisabled}
-    canConfirm={selection.canConfirm}
-    showConfirm={!props.hosted && (options.disableConfirm === false || pendingConfirm || quickVisible)}
-    showQuick={quickEnabled && !rangeFooter}
-    quickOpen={quickVisible}
-    quickDisabled={blocked}
-    onToggleQuick={toggleQuick}
-    onSelectNow={selectNow}
-    onConfirm={() => { if (!props.hosted) selection.commit(); }}
-  >{props.renderActions}</DatePanelActions>;
   return (
     <div
       {...props.rootAttrs}
       ref={props.panelRef}
       className={[
-        "mp-date-panel__layout", props.hosted ? "mp-date-panel__layout--embedded" : "mp-date-panel__layout--standalone",
+        "mp-date-panel__layout",
+        props.hosted
+          ? "mp-date-panel__layout--embedded"
+          : "mp-date-panel__layout--standalone",
         props.rangePanel && "mp-date-range-picker",
-        options.showTime && !period && !options.multiple && "mp-date-panel__layout--time",
+        props.rangePanel &&
+          props.rangeGrouping === "part" &&
+          "mp-date-range-picker--by-part",
+        props.rangePanel && options.showTime && "mp-date-range-picker--with-time",
+        options.showTime && !options.multiple && "mp-date-panel__layout--time",
+        options.type === "week" && "mp-date-panel__layout--week",
         props.rootAttrs?.className,
       ]
         .filter(Boolean)
         .join(" ")}
     >
-      <div className={["mp-date-panel__main", elevationClass(options.elevation ?? false)].filter(Boolean).join(" ")}>
+      <div
+        className={[
+          "mp-date-panel__main",
+          elevationClass(options.elevation ?? false),
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
+        {host
+          ? host.header && modeSwitch && createPortal(modeSwitch, host.header)
+          : modeSwitch && <div className="mp-date-panel__header">{modeSwitch}</div>}
         <div className="mp-date-panel__body">
-          {quickVisible && !rangeContent ? shortcuts : (
+          {quickVisible ? (
+            <div className="mp-date-panel__quick-body">
+              <DateShortcuts
+                shortcuts={quickItems()}
+                describe={(item) => {
+                  const candidate = tools.candidate(item);
+                  return {
+                    disabled: candidate === undefined,
+                    selected: isShortcutSelected(candidate, selection.draft, options),
+                    summary: formatShortcutSummary(candidate, options),
+                  };
+                }}
+                onPreview={tools.preview}
+                onChoose={(index) => {
+                  const item = quickItems()[index];
+                  if (item) {
+                    tools.choose(item);
+                  }
+                }}
+              />
+            </div>
+          ) : (
             <CalendarPanelContent
               {...options}
-              timeView={timeView}
               canInteract={props.canInteract}
-              onTimeViewChange={showTime => {
-                if (showTime) setActive(side);
-                setTimeView(showTime);
-              }}
-              shortcutPanel={shortcuts}
-              onCloseQuick={closeQuick}
-              footerTools={rangeFooter && <>
-                {quickEnabled && <DateQuickButton open={quickVisible} disabled={blocked} onClick={toggleQuick} />}
-                {orderInRangeFooter && orderError}
-              </>}
+              endpointActivation={endpointActivation}
               draftValue={selection.draft}
               value={draft}
               readValue={() => {
@@ -339,19 +557,26 @@ export function DatePanel(
               activeEndpoint={side}
               onActiveEndpoint={setActive}
               blocked={blocked}
+              wheelNow={
+                inlineWheelNow && showNow
+                  ? { disabled: nowDisabled, onSelect: selectNow }
+                  : undefined
+              }
               pickerValue={tools.pickerValue}
               readPickerValue={tools.readPickerValue}
-              onNavigate={quickVisible ? tools.reveal : tools.navigate}
-              onSelect={(v) => {
-                return selectDraft(v);
-              }}
+              onNavigate={tools.navigate}
+              onSelect={(v) => selectDraft(v)}
             />
           )}
         </div>
-        {props.renderExtra && (props.type === "quarter"
-          ? <div className="mp-date-panel__quarter-extra">{props.renderExtra()}</div>
-          : props.renderExtra())}
-        {!orderInRangeFooter && orderError && (host ? host.feedback && createPortal(orderError, host.feedback) : orderError)}
+        {props.renderExtra &&
+          (props.type === "quarter" ? (
+            <div className="mp-date-panel__quarter-extra">
+              {props.renderExtra()}
+            </div>
+          ) : (
+            props.renderExtra()
+          ))}
         {host ? host.actions && createPortal(actions, host.actions) : actions}
       </div>
     </div>

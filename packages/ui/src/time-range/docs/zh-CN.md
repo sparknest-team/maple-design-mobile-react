@@ -2,13 +2,13 @@
 
 [时间文本输入](../../time/example/demos/TimeTextEntry.zh-CN.tsx)
 
-在 `Form.Item` 中直接编辑时间范围时，条目标签会标注包含起止时间的分组。打开面板和自定义后缀按钮保留各自的操作。[自动标签与必填校验示例](../example/demos/TimeRangeForm.zh-CN.tsx)
+在 `Form.Item` 中直接编辑时间范围时，条目标签会标注包含起止时间的分组。打开面板和自定义后缀按钮保留各自的操作。
 
 [时间上下限](../example/demos/TimeBounds.zh-CN.tsx)
 
 [选择与提交事件](../example/demos/SelectionEvents.zh-CN.tsx)
 
-受控弹层在确认后保持打开时，同一份草稿只提交一次。重新选择时间后可以再次确认。[查看示例](../example/demos/RejectedClose.zh-CN.tsx)。
+受控弹层在确认后保持打开时，同一份草稿只提交一次。重新选择时间后可以再次确认。
 
 从只读切回编辑时，“此刻”会立即按当前本地时间和禁用规则更新。选择后需要确认才会提交。
 
@@ -70,8 +70,6 @@ export default function ServiceWindow() {
 
 ## TimeRangePicker
 
-[面板配置与交互示例](../example/demos/TimeRangePickerOptions.zh-CN.tsx)
-
 [精确到秒的独立面板示例](../example/demos/TimeRangeSeconds.zh-CN.tsx)
 
 直接编辑时，关闭面板后通过字段图标重新打开，默认编辑开始时间。从某个端点输入框打开时，会编辑对应端点。
@@ -80,4 +78,4 @@ export default function ServiceWindow() {
 
 ## 聚焦起止时间
 
-弹层中调用 `focus(1)` 聚焦结束时间轮，`focus(0)` 聚焦开始时间轮。确认才提交草稿，关闭后从普通字段重新打开会回到开始时间。[完整示例](../example/demos/TimeRangeEndpointFocus.zh-CN.tsx)
+弹层中调用 `focus(1)` 聚焦结束时间轮，`focus(0)` 聚焦开始时间轮。确认才提交草稿，关闭后从普通字段重新打开会回到开始时间。

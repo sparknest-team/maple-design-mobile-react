@@ -1,10 +1,10 @@
-## Locale API
+## API
 
 从 `@maple-design/ui-react/locale` 导入 `Locale`、各内置语言包及词典管理方法。
 
 组件库内置导出 `zhCN`、`enUS`、`zhTW`、`zhHK`、`jaJP` 和 `faIR` 六套语言包；初始默认已注册并选中简体中文（`"zh-CN"`）。如需仅为局部子树切换组件文案与阅读方向，请使用 `LocaleProvider`。
 
-### 语言包管理与查找方法
+### Locale Methods
 
 以下方法与只读属性既可直接具名导入，也可通过默认导出的 `Locale` 对象访问：
 
@@ -17,3 +17,35 @@
 | `messages` | `Record<string, Partial<Message>>` | 读取当前已注册的全部全局词典映射。 |
 | `currentMessage` | `Partial<Message>` | 读取当前选中的全局活动词典对象。 |
 | `useLocale` | `<T extends object = Message>() => LocaleStore<T>` | 为调用组件创建独立的局部词典仓库并自动订阅其状态更新。 |
+
+## Types
+
+```ts
+import {
+  zhCN,
+  enUS,
+  zhTW,
+  zhHK,
+  jaJP,
+  faIR,
+  messages,
+  currentMessage,
+  useCurrentMessage,
+  useLocale,
+  Locale,
+} from '@maple-design/ui-react'
+
+import {
+  type Message,
+} from '@maple-design/ui-react/locale'
+```
+
+## CSS Variables
+
+<!-- component-css-variables:start -->
+
+本组件未声明独立的公共 CSS 变量。请使用本页公开的配置与布局入口。
+
+内部自定义属性与测量中间值属于实现细节，不作为业务定制 API。
+
+<!-- component-css-variables:end -->

@@ -24,12 +24,12 @@ function Content() {
   const [status, setStatus] = useState("");
 
   return <section aria-label="Preview fullscreen and download">
-    <button type="button" aria-expanded={open} onClick={() => { setStatus(""); setOpen(true); }}>
+    <MpButton size="sm" aria-expanded={open} onClick={() => { setStatus(""); setOpen(true); }}>
       Open a single route map
-    </button>{" "}
-    <button type="button" aria-expanded={groupOpen} onClick={() => setGroupOpen(true)}>
+    </MpButton>{" "}
+    <MpButton size="sm" aria-expanded={groupOpen} onClick={() => setGroupOpen(true)}>
       Open route maps for download
-    </button>
+    </MpButton>
     <p role="status">{status}</p>
     <MpImagePreview ref={preview} src={maps[0]} open={open} onOpenChange={setOpen}
       previewedImgProps={{ alt: "Park route map for download" }}

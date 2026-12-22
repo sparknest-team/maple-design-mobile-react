@@ -11,21 +11,29 @@ export default function PauseDispatchNotice() {
   const [speed, setSpeed] = useState("120 px/s");
   const [cycles, setCycles] = useState(0);
   return <>
-    <label>滚动速度
-      <select value={speed} onChange={event => setSpeed(event.target.value)}>
-        <option value="120 px/s">120 px/s</option>
-        <option value="240 px/s">240 px/s</option>
-      </select>
-    </label>
-    <label>
-      <input type="checkbox" checked={long} onChange={event => setLong(event.target.checked)} />
-      显示详细消息
-    </label>
+    <MpSpace wrap align="center" style={{ marginBottom: 8 }}>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="滚动速度"
+        value={speed}
+        options={[
+          { label: "120 px/s", value: "120 px/s" },
+          { label: "240 px/s", value: "240 px/s" },
+        ]}
+        onValueChange={next => {
+          if (typeof next === "string") setSpeed(next);
+        }}
+      />
+      <MpCheckbox checked={long} onValueChange={next => setLong(next === true)}>
+        显示详细消息
+      </MpCheckbox>
+    </MpSpace>
     <MpNoticeBar text={messages[long ? 1 : 0]} scrollable paused={paused} speed={speed} delay="-0.25s"
       onReplay={() => setCycles(count => count + 1)}
-      action={<button type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>
-        暂停滚动
-      </button>} />
+      action={<MpButton size="xs" variant="text" onClick={() => setPaused(value => !value)}>
+        {paused ? "继续滚动" : "暂停滚动"}
+      </MpButton>} />
     <output>已滚动轮数 {cycles}</output>
   </>;
 }

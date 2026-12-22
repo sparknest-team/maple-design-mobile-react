@@ -7,9 +7,9 @@ export default function DispatchNotice() {
   return <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
     <MpNoticeBar key={version} text="The new pickup point is open." status="success"
       closable onClose={() => setDismissed(true)} />
-    {dismissed && <button ref={node => { node?.focus(); }} type="button" onClick={() => {
+    {dismissed && <MpButton size="sm" ref={node => { node?.focus(); }} onClick={() => {
       setVersion(current => current + 1);
       setDismissed(false);
-    }}>Show the notice again</button>}
+    }}>Show the notice again</MpButton>}
   </MpLocaleProvider>;
 }

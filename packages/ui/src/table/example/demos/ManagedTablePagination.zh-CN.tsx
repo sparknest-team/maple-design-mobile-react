@@ -24,17 +24,22 @@ export default function ManagedPager() {
             return (
               <div role="group" aria-label={"发货记录分页"}
                 style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-                <button type="button" disabled={page <= 1} onClick={() => onChange(page - 1)}>{"上一页"}</button>
+                <MpButton size="xs" disabled={page <= 1} onClick={() => onChange(page - 1)}>{"上一页"}</MpButton>
                 <output aria-live="polite">{page} / {pages}</output>
-                <button type="button" disabled={page >= pages} onClick={() => onChange(page + 1)}>{"下一页"}</button>
-                <label>{"每页行数"}{" "}
-                  <select value={pageSize} onChange={event => {
-                    onPageSizeChange(Number(event.currentTarget.value));
-                    onChange(1);
-                  }}>
-                    {[4, 6, 12].map(size => <option key={size} value={size}>{size}</option>)}
-                  </select>
-                </label>
+                <MpButton size="xs" disabled={page >= pages} onClick={() => onChange(page + 1)}>{"下一页"}</MpButton>
+                <MpRadio.Group
+                  variant="enclosed"
+                  size="xs"
+                  aria-label="每页行数"
+                  value={pageSize}
+                  options={[4, 6, 12].map(size => ({ label: `${size} 行`, value: size }))}
+                  onValueChange={next => {
+                    if (typeof next === "number") {
+                      onPageSizeChange(next);
+                      onChange(1);
+                    }
+                  }}
+                />
               </div>
             );
           }} />

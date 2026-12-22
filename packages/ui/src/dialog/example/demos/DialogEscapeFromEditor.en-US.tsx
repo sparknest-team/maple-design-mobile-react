@@ -12,26 +12,24 @@ export default function DialogEscapeFromEditor() {
 
   return (
     <section>
-      <button type="button" onClick={() => {
+      <MpButton onClick={() => {
         setEditorOwnsEscape(true);
         setRequests(0);
         setOpen(true);
-      }}>Open delivery notes</button>
+      }}>Open delivery notes</MpButton>
       <output>Close requests {requests}</output>
       <MpDialog open={open} onOpenChange={setOpen} title="Delivery notes" beforeClose={beforeClose}
         closeButtonAriaLabel="Close delivery notes">
         <label>
           Notes editor
-          <input onKeyDown={event => {
+          <MpInput editMode="direct" onKeyDown={event => {
             if (event.key === "Escape" && editorOwnsEscape) event.preventDefault();
           }} />
         </label>
         <p>
-          <label>
-            <input type="checkbox" checked={editorOwnsEscape}
-              onChange={event => setEditorOwnsEscape(event.target.checked)} />
+          <MpCheckbox checked={editorOwnsEscape} onValueChange={next => setEditorOwnsEscape(next === true)}>
             Handle Escape in the editor
-          </label>
+          </MpCheckbox>
         </p>
       </MpDialog>
     </section>

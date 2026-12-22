@@ -46,9 +46,9 @@ export default function Borders() {
             width: "100%",
           }}
         >
-          <MpButton onClick={() => setDivider(!divider)}>
-            {divider ? "隐藏分隔线" : "显示分隔线"}
-          </MpButton>
+          <MpCheckbox checked={divider} onValueChange={next => setDivider(next === true)}>
+            显示分隔线
+          </MpCheckbox>
           <MpCollapse defaultValue={[]} divider={divider}>
             <MpCollapse.Item
               title="北京今日头条科技有限公司"

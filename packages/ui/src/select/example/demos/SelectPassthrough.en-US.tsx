@@ -24,10 +24,10 @@ export default function SelectPassthrough() {
         <MpSelect editMode="direct" aria-label="Select with popup configuration" options={depots} open={open} onOpenChange={setOpen}
           popupContainer={inline ? false : undefined} autoFitPopupWidth triggerProps={triggerProps}
           style={{ maxWidth: 210 }} />
-        <label>
-          <input type="checkbox" checked={inline} onChange={event => setInline(event.currentTarget.checked)} /> {"Mount next to the field"}
-        </label>
-        <button type="button" onClick={() => setOpen(previous => !previous)}>{open ? "Close the menu" : "Open the menu"}</button>
+        <MpCheckbox checked={inline} onValueChange={next => setInline(next === true)}>
+          {"Mount next to the field"}
+        </MpCheckbox>
+        <MpButton size="sm" onClick={() => setOpen(previous => !previous)}>{open ? "Close the menu" : "Open the menu"}</MpButton>
         <output>{open ? "Menu open" : "Menu closed"}</output>
       </div>
     </MpLocaleProvider>

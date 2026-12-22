@@ -555,6 +555,7 @@ const RadioItemControl = forwardRef<RadioInstance, RadioProps>(function Radio(pr
     );
   return (
     <ChoicePresentation
+      hostClass="mp-radio"
       editorRef={editor}
       id={id}
       presentation={presentation}
@@ -748,6 +749,7 @@ const RadioGroupControl = forwardRef<RadioGroupInstance, RadioGroupProps>(
       );
     return (
       <ChoicePresentation
+        hostClass="mp-radio-group"
         id={id}
         presentation={presentation}
         value={current}

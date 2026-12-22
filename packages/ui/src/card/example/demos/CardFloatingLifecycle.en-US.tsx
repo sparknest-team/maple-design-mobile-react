@@ -10,21 +10,21 @@ export default function CardFloatingLifecycle() {
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <section>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          <button type="button" onClick={() => setFloating(value => !value)}>Toggle floating</button>
-          <button type="button" onClick={() => setActive(value => !value)}>{active ? "Suspend card" : "Resume card"}</button>
-          <button type="button" onClick={() => setMounted(value => !value)}>{mounted ? "Unmount card" : "Mount card"}</button>
-          <label><input type="checkbox" checked={ripple} onChange={event => setRipple(event.target.checked)} /> Wait for ripple</label>
-          <label><input type="checkbox" checked={animate} onChange={event => setAnimate(event.target.checked)} /> Animate</label>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+          <MpButton size="sm" onClick={() => setFloating(value => !value)}>Toggle floating</MpButton>
+          <MpButton size="sm" onClick={() => setActive(value => !value)}>{active ? "Suspend card" : "Resume card"}</MpButton>
+          <MpButton size="sm" onClick={() => setMounted(value => !value)}>{mounted ? "Unmount card" : "Mount card"}</MpButton>
+          <MpCheckbox checked={ripple} onValueChange={next => setRipple(next === true)}>Wait for ripple</MpCheckbox>
+          <MpCheckbox checked={animate} onValueChange={next => setAnimate(next === true)}>Animate</MpCheckbox>
         </div>
         <div hidden={!active}>
           {mounted && <MpCard title="Floating lifecycle" floating={active && floating} onFloatingChange={setFloating}
             ripple={ripple} floatingDuration={animate ? 250 : 0}
             floatingContent={
               <div>
-                <label>Draft note <input defaultValue="Awaiting review" /></label>{" "}
-                <button type="button" onClick={() => setActive(false)}>Suspend card</button>{" "}
-                <button type="button" onClick={() => setMounted(false)}>Unmount card</button>
+                <label>Draft note <MpInput editMode="direct" defaultValue="Awaiting review" /></label>{" "}
+                <MpButton size="sm" onClick={() => setActive(false)}>Suspend card</MpButton>{" "}
+                <MpButton size="sm" onClick={() => setMounted(false)}>Unmount card</MpButton>
               </div>
             }>
             Expand the card to inspect the draft and its focus.

@@ -16,18 +16,20 @@ export default function CollapseActivity() {
 
   return (
     <section>
-      <button type="button" disabled={!expanded || hidden || hiding} onClick={() => {
-        setExpanded(false);
-        setHiding(true);
-      }}>收起时隐藏容器</button>
-      <button type="button" disabled={!hidden} onClick={() => setHidden(false)}>恢复容器</button>
+      <MpSpace wrap>
+        <MpButton size="sm" disabled={!expanded || hidden || hiding} onClick={() => {
+          setExpanded(false);
+          setHiding(true);
+        }}>收起时隐藏容器</MpButton>
+        <MpButton size="sm" disabled={!hidden} onClick={() => setHidden(false)}>恢复容器</MpButton>
+      </MpSpace>
       <p role="status">{hidden ? "容器已隐藏" : expanded ? "草稿面板已展开" : "草稿面板已收起"}</p>
       <Activity mode={hidden ? "hidden" : "visible"}>
         <MpCollapse value={expanded ? ["draft"] : []} destroyOnHide
           onChange={names => setExpanded(names.includes("draft"))}
           style={{ "--mp-collapse-motion-duration": "360ms" } as CSSProperties}>
           <MpCollapse.Item name="draft" title="草稿">
-            <label>交接备注 <input defaultValue="第一版交接备注" /></label>
+            <label>交接备注 <MpInput editMode="direct" defaultValue="第一版交接备注" /></label>
           </MpCollapse.Item>
         </MpCollapse>
       </Activity>

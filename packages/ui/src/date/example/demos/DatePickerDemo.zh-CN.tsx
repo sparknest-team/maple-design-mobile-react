@@ -42,17 +42,17 @@ export default function DeliveryDates() {
       />
       <section aria-label="已预约的配送日期">
         <h3>已预约的配送日期</h3>
-        <label><input type="checkbox" checked={reservationReadOnly} onChange={event => setReservationReadOnly(event.target.checked)} /> 只读预约</label>
+        <MpCheckbox checked={reservationReadOnly} onValueChange={next => setReservationReadOnly(next === true)}>只读预约</MpCheckbox>
         <MpDateRange editMode="popup" readOnly={reservationReadOnly} rangeGrouping="endpoint" aria-label="已预约的配送日期" valueFormat="YYYY-MM-DD"
           renderExtra={() => <p>通过底部确认按钮保存更改。</p>}
-          renderActions={({selectNow, nowDisabled}) => <button type="button" disabled={nowDisabled} onClick={selectNow}>将当前端点设为今天</button>}
+          renderActions={({selectNow, nowDisabled}) => <MpButton size="sm" disabled={nowDisabled} onClick={selectNow}>将当前端点设为今天</MpButton>}
           defaultValue={["2026-12-02", "2026-12-09"]} emptyValue={() => null} emptyText="暂无预约" />
       </section>
       <h3>配送月份</h3>
       <MpDate
         aria-label="配送月份"
         type="month"
-        panelType="picker"
+        interactiveMode="picker"
         dateFields={["year", "month"]}
         defaultValue="2026-12"
         datePickerProps={deliveryMonthOptions}
@@ -75,14 +75,12 @@ export default function DeliveryDates() {
       />
       <output>{pickup}</output>
       <h3>配送时段</h3>
-      <label>
-        <input type="checkbox" checked={byEndpoint} onChange={event => setByEndpoint(event.target.checked)} />
+      <MpCheckbox checked={byEndpoint} onValueChange={next => setByEndpoint(next === true)}>
         分别编辑起止日期
-      </label>
-      <label>
-        <input type="checkbox" checked={swipePages} onChange={event => setSwipePages(event.target.checked)} />
+      </MpCheckbox>
+      <MpCheckbox checked={swipePages} onValueChange={next => setSwipePages(next === true)}>
         滑动切换月份
-      </label>
+      </MpCheckbox>
       <MpDateRangePicker
         datePickerProps={{
           touchable: swipePages,
@@ -103,26 +101,24 @@ export default function DeliveryDates() {
       <MpDateRangePicker type="quarter" defaultPickerValue={["2026-01", "2027-01"]}
         rangeGrouping="part" disableConfirm={false}
         renderExtra={() => <p>选择预算的起止季度。</p>}
-        renderActions={({confirm, disabled}) => <button type="button" disabled={disabled} onClick={confirm}>保存预算季度</button>}
+        renderActions={({confirm, disabled}) => <MpButton size="sm" disabled={disabled} onClick={confirm}>保存预算季度</MpButton>}
         onChange={value => {
           if (Array.isArray(value)) setQuarters(value.join(" – "));
         }}
       />
       <output>{quarters || "请选择起止季度"}</output>
       <h3>预约时段</h3>
-      <label>
-        <input type="checkbox" checked={exchangeTime} onChange={event => setExchangeTime(event.target.checked)} />
+      <MpCheckbox checked={exchangeTime} onValueChange={next => setExchangeTime(next === true)}>
         反向选择时，时刻跟随日期交换
-      </label>
-      <label>
-        <input type="checkbox" checked={appointmentByEndpoint} onChange={event => setAppointmentByEndpoint(event.target.checked)} />
+      </MpCheckbox>
+      <MpCheckbox checked={appointmentByEndpoint} onValueChange={next => setAppointmentByEndpoint(next === true)}>
         分别编辑预约起止时间，按半小时快选
-      </label>
+      </MpCheckbox>
       <MpDateRangePicker
         rangeGrouping={appointmentByEndpoint ? "endpoint" : "part"}
         exchangeTime={exchangeTime}
         value={appointment}
-        presentation="picker"
+        interactiveMode="picker"
         dateFields={["month", "day"]}
         timeFields={["hour", "minute"]}
         showTime

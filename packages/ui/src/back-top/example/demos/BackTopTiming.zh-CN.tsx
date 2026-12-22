@@ -14,9 +14,11 @@ export default function BackTopTiming() {
 
   return (
     <section>
-      <button type="button" onClick={() => { if (target.current) target.current.scrollTop = 280; }}>滚动更新列表</button>
-      <button type="button" onClick={useImmediateReturn}>切换到立即回顶</button>
-      <button type="button" disabled={duration !== 0} onClick={() => retained.current?.()}>调用保存的回顶方法</button>
+      <MpSpace wrap>
+        <MpButton size="sm" onClick={() => { if (target.current) target.current.scrollTop = 280; }}>滚动更新列表</MpButton>
+        <MpButton size="sm" onClick={useImmediateReturn}>切换到立即回顶</MpButton>
+        <MpButton size="sm" disabled={duration !== 0} onClick={() => retained.current?.()}>调用保存的回顶方法</MpButton>
+      </MpSpace>
       <div style={{ position: "relative", marginBlockStart: 8 }}>
         <div ref={target} role="region" aria-label="更新列表" tabIndex={0} style={{ height: 144, overflow: "auto" }}>
           {Array.from({ length: 12 }, (_, index) => (

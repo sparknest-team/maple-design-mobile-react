@@ -8,9 +8,11 @@ export default function RowLayout() {
   const [alignEnd, setAlignEnd] = useState(false);
   return (
     <section>
-      <label><input type="checkbox" checked={wrap} onChange={event => setWrap(event.target.checked)} /> 允许换行</label>
-      <label><input type="checkbox" checked={gutter} onChange={event => setGutter(event.target.checked)} /> 使用间距</label>
-      <label><input type="checkbox" checked={alignEnd} onChange={event => setAlignEnd(event.target.checked)} /> 底边对齐</label>
+      <MpSpace wrap>
+        <MpCheckbox checked={wrap} onValueChange={next => setWrap(next === true)}>允许换行</MpCheckbox>
+        <MpCheckbox checked={gutter} onValueChange={next => setGutter(next === true)}>使用间距</MpCheckbox>
+        <MpCheckbox checked={alignEnd} onValueChange={next => setAlignEnd(next === true)}>底边对齐</MpCheckbox>
+      </MpSpace>
       <div style={{ overflowX: "auto", padding: 12 }}>
         <MpRow wrap={wrap} gutter={gutter ? [20, 12] : 0} align={alignEnd ? "end" : "start"}
           role="group" aria-label="布局对照" style={{ minHeight: 124 }}>

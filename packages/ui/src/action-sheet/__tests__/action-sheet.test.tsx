@@ -212,7 +212,7 @@ it("keeps a reopened sheet visible when onSelect closes and reopens the same ins
 it("preserves the replacement sheet opened by a selection callback", async () => {
   const firstAction = {name: "Email"}, secondAction = {name: "Send"};
   const before = new Set(document.body.children);
-  const previousOverflow = document.body.style.overflow;
+  const previousOverflow = document.documentElement.style.overflow;
   let first!: ReturnType<typeof service>, next!: ReturnType<typeof service>;
   const replace = vi.fn(() => {
     next = service({title: "Recipients", actions: [secondAction]});
@@ -230,7 +230,7 @@ it("preserves the replacement sheet opened by a selection callback", async () =>
   expect(await next).toBe(secondAction);
   await waitFor(() => {
     expect([...document.body.children].filter(node => !before.has(node))).toEqual([]);
-    expect(document.body.style.overflow).toBe(previousOverflow);
+    expect(document.documentElement.style.overflow).toBe(previousOverflow);
   });
 });
 

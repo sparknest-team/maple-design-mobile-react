@@ -16,14 +16,19 @@ export default function QuarterRange() {
 
   return (
     <section>
-      <MpSpace role="group" aria-label="分组方式">
-        <MpButton size="sm" variant={grouping === "endpoint" ? "tonal" : "text"} aria-pressed={grouping === "endpoint"} onClick={() => setGrouping("endpoint")}>
-          按起止
-        </MpButton>
-        <MpButton size="sm" variant={grouping === "part" ? "tonal" : "text"} aria-pressed={grouping === "part"} onClick={() => setGrouping("part")}>
-          共用季度面板
-        </MpButton>
-      </MpSpace>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="分组方式"
+        value={grouping}
+        options={[
+          { label: "按起止", value: "endpoint" },
+          { label: "并排滚轮", value: "part" },
+        ]}
+        onValueChange={next => {
+          if (next === "endpoint" || next === "part") setGrouping(next);
+        }}
+      />
       <section aria-label="季度范围字段">
         <MpDateRange {...range} editMode="popup" aria-label="季度范围" placeholder={["开始季度", "结束季度"]} />
       </section>

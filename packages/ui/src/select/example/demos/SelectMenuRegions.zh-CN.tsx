@@ -9,9 +9,9 @@ export default function SelectMenuRegions() {
   return (
     <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}>
       <div style={{ display: "grid", gap: 8, maxWidth: 380 }}>
-        <label>
-          <input type="checkbox" checked={showOnEmpty} onChange={event => setShowOnEmpty(event.currentTarget.checked)} /> {"无匹配项时保留下拉菜单头尾"}
-        </label>
+        <MpCheckbox checked={showOnEmpty} onValueChange={next => setShowOnEmpty(next === true)}>
+          {"无匹配项时保留下拉菜单头尾"}
+        </MpCheckbox>
         <MpSelect editMode="direct" aria-label="带菜单头尾的配送站搜索" placeholder="搜索配送站点" filterable={{ retainInputValue: true }}
           options={depots} inputValue={query} onInputValueChange={setQuery}
           header={<p style={{ margin: 0, padding: "6px 10px" }}>{"已安排的配送站点"}</p>}

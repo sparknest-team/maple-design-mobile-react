@@ -9,18 +9,24 @@ export default function FormLayoutState() {
   return (
     <MpLocaleProvider locale="zh-CN" messages={{"zh-CN": zhCN}}>
       <>
-        <label>{"表单布局"}{" "}
-          <select value={layout} onChange={event => {
-            const value = event.currentTarget.value;
-            if (value === "horizontal" || value === "vertical" || value === "inline") setLayout(value);
-          }}>
-            <option value="horizontal">{"横向"}</option>
-            <option value="vertical">{"纵向"}</option>
-            <option value="inline">{"行内"}</option>
-          </select>
-        </label>{" "}
-        <label><input type="checkbox" checked={locked} onChange={event => setLocked(event.currentTarget.checked)} /> {"锁定表单"}</label>{" "}
-        <label><input type="checkbox" checked={readPretty} onChange={event => setReadPretty(event.currentTarget.checked)} /> {"阅读模式"}</label>
+        <MpSpace wrap align="center" style={{ marginBottom: 12 }}>
+          <MpRadio.Group
+            variant="enclosed"
+            size="sm"
+            aria-label="表单布局"
+            value={layout}
+            options={[
+              { label: "横向", value: "horizontal" },
+              { label: "纵向", value: "vertical" },
+              { label: "行内", value: "inline" },
+            ]}
+            onValueChange={next => {
+              if (next === "horizontal" || next === "vertical" || next === "inline") setLayout(next);
+            }}
+          />
+          <MpCheckbox checked={locked} onValueChange={next => setLocked(next === true)}>{"锁定表单"}</MpCheckbox>
+          <MpCheckbox checked={readPretty} onValueChange={next => setReadPretty(next === true)}>{"阅读模式"}</MpCheckbox>
+        </MpSpace>
         <MpForm model={model} layout={layout} disabled={locked} readPretty={readPretty}>
           <MpForm.Item label={"负责人"} field="owner">
             <MpInput value={model.owner} onValueChange={owner => setModel(previous => ({ ...previous, owner: owner ?? "" }))} />

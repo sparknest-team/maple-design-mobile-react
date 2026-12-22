@@ -1,71 +1,71 @@
-## Upload API
+## API
 
 从 `@maple-design/ui-react/upload` 导入 `Upload`、`useUploader` 及类型 `UploadProps`、`UploadInstance`、`UploadFileItem`、`UploadRequestOptions`、`UploadRejectedFile`。样式入口为 `@maple-design/ui-react/upload/style`。
 
-### 属性
+### Upload Props
 
 每个 `UploadFileItem` 包含稳定的 `uid`、`status` 和 `percent`，并可携带 `File`、`url`、`thumbnailUrl`、`duration`、`response` 与 `error`。已接受的文件或仍打开的预览引用本地对象地址（`object-url`）时，该地址始终保持可用。所选文件的 `onRead` 通知全部发出后才开始自动提交；上传过程中切换为 `disabled` 或 `readOnly` 时，已开始的请求仍会更新内部队列，但在锁定期间抑制 `onProgress`、`onSuccess` 和 `onError` 通知。`disabled` 时阻止激活下载链接，`readOnly` 时仍可正常下载文件。受控队列在 `beforeRemove` 等待期间为同一 `uid` 换入新的 `File` 或 `url` 后，新附件可发起独立删除确认，旧确认结果不会改动当前列表；仅有 `url` 的条目更换 `url` 时会取消旧请求并忽略迟到回调；在 `onValueChange` 中同步重试同一文件时，旧请求尚未发出的完成通知会停止；若 `abort()` 同步替换受控队列中的文件，旧文件的取消或删除不会影响替换后的新条目。取消弹层延迟编辑后，同批到达的选文件、接收文件、移除和上传操作不会执行；父组件保持受控编辑器打开时后续仍可正常操作。
 
-| 属性 | 类型 | 默认值 | 说明 |
+| 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `value` | `UploadFileItem[] \| null` | `undefined` | 受控文件队列数组。 |
-| `defaultValue` | `UploadFileItem[]` | `[]` | 非受控初始文件队列数组。 |
-| `accept` | `string` | - | 允许接收的文件 MIME 类型或扩展名列表。 |
-| `multiple` | `boolean` | `false` | 是否支持一次选择多个文件。 |
-| `directory` | `boolean` | `false` | 是否开启文件夹目录选择。 |
-| `capture` | `boolean \| 'user' \| 'environment'` | - | 移动端设备媒体直接捕获模式。 |
-| `draggable` | `boolean` | `false` | 是否允许拖拽文件到触发区（指针在同一拖放区子元素间移动时保留 `dragOver`，不可用时清除；嵌套拖放区由指针下最近的可用区域接收）。 |
-| `reupload` | `boolean` | `false` | 是否允许替换已有上传项。 |
-| `maxFiles` | `number` | - | 最大允许上传的文件总数。 |
-| `maxFileSize` | `number` | - | 单个文件最大字节数限制。 |
-| `maxTotalSize` | `number` | - | 队列所有文件合计最大字节数限制。 |
-| `autoUpload` | `boolean` | `true` | 文件读取完成后是否自动发起上传请求。 |
-| `action` | `string` | - | 默认上传请求目标 URL。 |
-| `method` | `string` | `'post'` | 默认上传 HTTP 请求方法。 |
-| `name` | `string \| ((file: UploadFileItem) => string)` | `'file'` | 上传表单字段名或按文件返回字段名的函数。 |
-| `headers` | `UploadHeaders` | - | 请求头对象或按文件返回请求头（支持 Promise）的函数。 |
-| `data` | `UploadData` | - | 附加表单字段对象或按文件返回附加字段（支持 Promise）的函数。 |
-| `withCredentials` | `boolean` | `false` | 跨域上传请求是否携带凭据（Cookie）。 |
-| `isSuccessResponse` | `(xhr: XMLHttpRequest, file: UploadFileItem) => boolean` | - | 自定义判断默认 XHR 响应是否成功的断言函数。 |
-| `customRequest` | `UploadCustomRequest` | - | 自定义上传传输实现，可返回带 `abort()` 的句柄并通过参数回调报告进度、成功或失败。 |
-| `resolveType` | `'file' \| 'data-url' \| 'object-url'` | `'object-url'` | 本地文件读取与预览 URL 解析方式。 |
-| `createThumbnailUrl` | `UploadCreateThumbnailUrl` | - | 自定义生成缩略图 URL 的同步或异步函数。 |
-| `listType` | `'text' \| 'picture' \| 'picture-card'` | `'text'` | 文件列表展示样式。 |
-| `imageFit` | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | `'cover'` | 缩略图填充裁剪方式。 |
-| `triggerPosition` | `'before' \| 'after'` | `'after'` | 文件选择触发器相对于列表的排列位置。 |
-| `initialTriggerInteractive` | `boolean` | `false` | 初始挂载阶段触发区交互标志。 |
-| `requestChoose` | `(chooseFile: () => Promise<void>, event: Event) => void \| Promise<void>` | - | 拦截用户点击触发选择文件动作，按需手动调用 `chooseFile()`。 |
-| `preview` | `boolean` | `true` | 是否开启内置图片/视频预览弹层。 |
-| `showFileList` | `boolean` | `true` | 是否展示已选文件列表。 |
-| `showUploadButton` | `boolean` | `true` | 是否展示文件选择触发按钮。 |
-| `showPreviewButton` | `boolean` | `true` | 列表项是否展示预览操作按钮。 |
-| `showRemoveButton` | `boolean` | `true` | 列表项是否展示移除按钮。 |
-| `showRetryButton` | `boolean` | `true` | 上传失败项是否展示重试按钮。 |
-| `showCancelButton` | `boolean` | `true` | 上传进行中是否展示取消按钮。 |
-| `showDownloadButton` | `boolean` | `false` | 已完成项是否展示下载按钮。 |
-| `beforeAdd` | `(files: File[]) => File[] \| Promise<File[]>` | - | 批量加入队列前调整或过滤文件列表。 |
-| `beforeRead` | `(file: File) => boolean \| File \| Promise<boolean \| File>` | - | 读取单个文件前校验或替换待处理 `File`。 |
-| `beforeUpload` | `(file: UploadFileItem) => boolean \| File \| Blob \| Promise<boolean \| File \| Blob>` | - | 发送上传请求前拦截或替换待上传文件。 |
-| `beforeRemove` | `(file: UploadFileItem, fileList: UploadFileItem[]) => boolean \| Promise<boolean>` | - | 移除文件前的确认守卫。 |
-| `elevation` | `boolean \| number` | `false` | 卡片表面阴影层级。 |
-| `ripple` | `boolean` | `true` | 是否开启点击水波纹反馈。 |
-| `disabled` | `boolean` | `undefined` | 禁用上传与下载交互。 |
-| `status` | `SemanticStatus` | `undefined` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
-| `readOnly` | `boolean` | `undefined` | 只读模式（禁止增删改文件，保留预览与下载）。 |
-| `editMode` | `'direct' \| 'popup'` | `'direct'` | 直接编辑或移动端弹层草稿编辑模式。 |
-| `open` | `boolean` | `undefined` | 弹层编辑模式下的受控打开状态。 |
-| `defaultOpen` | `boolean` | `false` | 弹层编辑模式下的非受控初始打开状态。 |
-| `openTriggerTarget` | `'field' \| 'icon'` | `'field'` | 延迟编辑入口触发点击区域。 |
-| `popupContainer` | `string \| HTMLElement \| false` | - | 预览或延迟编辑弹层的挂载容器。 |
-| `beforeCommit` | `FormBeforeFieldCommit<UploadFileItem[] \| null>` | - | 延迟编辑确认提交前的守卫。 |
-| `clearable` | `boolean` | `false` | 延迟编辑弹层是否允许一键清空队列。 |
-| `emptyValue` | `UploadFileItem[] \| null \| (() => UploadFileItem[] \| null)` | `undefined` | 清空时写入的模型值或工厂函数。 |
-| `emptyValues` | `readonly unknown[]` | - | 自定义判为空值的列表。 |
-| `placeholder` | `string` | - | 延迟编辑触发器为空时的占位文本。 |
-| `readPretty` | `boolean` | `undefined` | 是否启用纯阅读摘要展示态。 |
-| `emptyText` | `string` | `'-'` | 纯阅读态为空时的占位文本。 |
+| `value` | 受控文件队列数组。 | `UploadFileItem[] \| null` | `undefined` |
+| `defaultValue` | 非受控初始文件队列数组。 | `UploadFileItem[]` | `[]` |
+| `accept` | 允许接收的文件 MIME 类型或扩展名列表。 | `string` | - |
+| `multiple` | 是否支持一次选择多个文件。 | `boolean` | `false` |
+| `directory` | 是否开启文件夹目录选择。 | `boolean` | `false` |
+| `capture` | 移动端设备媒体直接捕获模式。 | `boolean \| 'user' \| 'environment'` | - |
+| `draggable` | 是否允许拖拽文件到触发区（指针在同一拖放区子元素间移动时保留 `dragOver`，不可用时清除；嵌套拖放区由指针下最近的可用区域接收）。 | `boolean` | `false` |
+| `reupload` | 是否允许替换已有上传项。 | `boolean` | `false` |
+| `maxFiles` | 最大允许上传的文件总数。 | `number` | - |
+| `maxFileSize` | 单个文件最大字节数限制。 | `number` | - |
+| `maxTotalSize` | 队列所有文件合计最大字节数限制。 | `number` | - |
+| `autoUpload` | 文件读取完成后是否自动发起上传请求。 | `boolean` | `true` |
+| `action` | 默认上传请求目标 URL。 | `string` | - |
+| `method` | 默认上传 HTTP 请求方法。 | `string` | `'post'` |
+| `name` | 上传表单字段名或按文件返回字段名的函数。 | `string \| ((file: UploadFileItem) => string)` | `'file'` |
+| `headers` | 请求头对象或按文件返回请求头（支持 Promise）的函数。 | `UploadHeaders` | - |
+| `data` | 附加表单字段对象或按文件返回附加字段（支持 Promise）的函数。 | `UploadData` | - |
+| `withCredentials` | 跨域上传请求是否携带凭据（Cookie）。 | `boolean` | `false` |
+| `isSuccessResponse` | 自定义判断默认 XHR 响应是否成功的断言函数。 | `(xhr: XMLHttpRequest, file: UploadFileItem) => boolean` | - |
+| `customRequest` | 自定义上传传输实现，可返回带 `abort()` 的句柄并通过参数回调报告进度、成功或失败。 | `UploadCustomRequest` | - |
+| `resolveType` | 本地文件读取与预览 URL 解析方式。 | `'file' \| 'data-url' \| 'object-url'` | `'object-url'` |
+| `createThumbnailUrl` | 自定义生成缩略图 URL 的同步或异步函数。 | `UploadCreateThumbnailUrl` | - |
+| `listType` | 文件列表展示样式。 | `'text' \| 'picture' \| 'picture-card'` | `'text'` |
+| `imageFit` | 缩略图填充裁剪方式。 | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | `'cover'` |
+| `triggerPosition` | 文件选择触发器相对于列表的排列位置。 | `'before' \| 'after'` | `'after'` |
+| `initialTriggerInteractive` | 初始挂载阶段触发区交互标志。 | `boolean` | `false` |
+| `requestChoose` | 拦截用户点击触发选择文件动作，按需手动调用 `chooseFile()`。 | `(chooseFile: () => Promise<void>, event: Event) => void \| Promise<void>` | - |
+| `preview` | 是否开启内置图片/视频预览弹层。 | `boolean` | `true` |
+| `showFileList` | 是否展示已选文件列表。 | `boolean` | `true` |
+| `showUploadButton` | 是否展示文件选择触发按钮。 | `boolean` | `true` |
+| `showPreviewButton` | 列表项是否展示预览操作按钮。 | `boolean` | `true` |
+| `showRemoveButton` | 列表项是否展示移除按钮。 | `boolean` | `true` |
+| `showRetryButton` | 上传失败项是否展示重试按钮。 | `boolean` | `true` |
+| `showCancelButton` | 上传进行中是否展示取消按钮。 | `boolean` | `true` |
+| `showDownloadButton` | 已完成项是否展示下载按钮。 | `boolean` | `false` |
+| `beforeAdd` | 批量加入队列前调整或过滤文件列表。 | `(files: File[]) => File[] \| Promise<File[]>` | - |
+| `beforeRead` | 读取单个文件前校验或替换待处理 `File`。 | `(file: File) => boolean \| File \| Promise<boolean \| File>` | - |
+| `beforeUpload` | 发送上传请求前拦截或替换待上传文件。 | `(file: UploadFileItem) => boolean \| File \| Blob \| Promise<boolean \| File \| Blob>` | - |
+| `beforeRemove` | 移除文件前的确认守卫。 | `(file: UploadFileItem, fileList: UploadFileItem[]) => boolean \| Promise<boolean>` | - |
+| `elevation` | 卡片表面阴影层级。 | `boolean \| number` | `false` |
+| `ripple` | 是否开启点击水波纹反馈。 | `boolean` | `true` |
+| `disabled` | 禁用上传与下载交互。 | `boolean` | `undefined` |
+| `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `undefined` |
+| `readOnly` | 只读模式（禁止增删改文件，保留预览与下载）。 | `boolean` | `undefined` |
+| `editMode` | 直接编辑或移动端弹层草稿编辑模式。 | `'direct' \| 'popup'` | `'direct'` |
+| `open` | 弹层编辑模式下的受控打开状态。 | `boolean` | `undefined` |
+| `defaultOpen` | 弹层编辑模式下的非受控初始打开状态。 | `boolean` | `false` |
+| `openTriggerTarget` | 延迟编辑入口触发点击区域。 | `'field' \| 'icon'` | `'field'` |
+| `popupContainer` | 预览或延迟编辑弹层的挂载容器。 | `string \| HTMLElement \| false` | - |
+| `beforeCommit` | 延迟编辑确认提交前的守卫。 | `FormBeforeFieldCommit<UploadFileItem[] \| null>` | - |
+| `clearable` | 延迟编辑弹层是否允许一键清空队列。 | `boolean` | `false` |
+| `emptyValue` | 清空时写入的模型值或工厂函数。 | `UploadFileItem[] \| null \| (() => UploadFileItem[] \| null)` | `undefined` |
+| `emptyValues` | 自定义判为空值的列表。 | `readonly unknown[]` | - |
+| `placeholder` | 延迟编辑触发器为空时的占位文本。 | `string` | - |
+| `readPretty` | 是否启用纯阅读摘要展示态。 | `boolean` | `undefined` |
+| `emptyText` | 纯阅读态为空时的占位文本。 | `string` | `'-'` |
 
-### 渲染属性
+### Upload Slots
 
 默认文件选择器仅由 DOM 触发区内部的点击启动；渲染在 `Portal` 中的自定义控件请显式调用 `scope.chooseFile()`。
 
@@ -76,7 +76,7 @@
 | `renderRemoveButton` | `(scope: UploadItemSlotProps) => ReactNode` | 自定义文件项的移除按钮控件。 |
 | `renderRead` | `(scope: { value: UploadFileItem[] \| null; text: string }) => ReactNode` | 自定义 `readPretty` 阅读态文件摘要内容。 |
 
-### 事件回调
+### Upload Events
 
 进度与完成回调均携带当前队列项的最新文件名、URL 等元数据。
 
@@ -95,7 +95,7 @@
 | `onPreview` | `(file: UploadFileItem, event: UploadPreviewEvent) => void` | 点击预览文件时触发；调用 `event.preventDefault()` 可接管内置预览弹层。 |
 | `onOpenChange` | `(open: boolean) => void` | 延迟编辑弹层显隐请求变化时触发。 |
 
-### 实例方法
+### Upload Methods
 
 通过 `ref` 获取 `UploadInstance`。不传参数调用 `abort()` 会取消正在上传的请求并阻止队列中尚未发出的自动上传，尚未开始上传的文件保留原状态以便后续手动 `submit()`。
 
@@ -113,3 +113,102 @@
 | `getFiles` | `(status?: UploadStatus) => UploadFileItem[]` | 获取全部或按指定 `UploadStatus` 筛选的文件条目副本列表。 |
 | `preview` | `(file: UploadFileItem) => void` | 打开内置预览查看指定文件（也可传入列表外的独立图片条目）。 |
 | `closePreview` | `() => void` | 关闭当前打开的内置预览弹层。 |
+
+## Types
+
+```ts
+import {
+  Upload,
+  useUploader,
+  type UploadBeforeRead,
+  type UploadBeforeRemove,
+  type UploadBeforeUpload,
+  type UploadCapture,
+  type UploadCreateThumbnailUrl,
+  type UploadCustomRequest,
+  type UploadData,
+  type UploadEmits,
+  type UploadExpose,
+  type UploadFileItem,
+  type UploadHeaders,
+  type UploadImageFit,
+  type UploadInstance,
+  type UploadIsSuccessResponse,
+  type UploadItemSlotProps,
+  type UploadListType,
+  type UploadPreviewEvent,
+  type UploadProgressEvent,
+  type UploadProps,
+  type UploadRejectedFile,
+  type UploadRejectedReason,
+  type UploadRenderFile,
+  type UploadRequest,
+  type UploadRequestChoose,
+  type UploadRequestOptions,
+  type UploadResolveType,
+  type UploadSlots,
+  type UploadStatus,
+  type UploadStyleProps,
+  type UploadThumbnailOptions,
+  type UploadTriggerPosition,
+  type UploadTriggerSlotProps,
+  type UploadUseUploaderOptions,
+} from '@maple-design/ui-react'
+```
+
+## CSS Variables
+
+<!-- component-css-variables:start -->
+
+通过以下变量定制组件外观。默认值随表中注明的主题或选择器条件变化；变量仅在对应的尺寸、变体和交互状态下生效。
+
+<div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
+
+| 变量 | 默认值／条件 | 影响的样式 |
+| --- | --- | --- |
+| `--mp-upload-action-size` | `var(--mp-sys-control-touch-target)` | `height`, `width` |
+| `--mp-upload-active-color` | `var(--mp-sys-color-action-primary)` | `accent-color`, `border-color` |
+| `--mp-upload-background-color` | `var(--mp-sys-color-surface-default)` | `background` |
+| `--mp-upload-border-color` | `var(--mp-sys-color-border-default)` | `border` |
+| `--mp-upload-border-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
+| `--mp-upload-card-size` | `calc(var(--mp-sys-control-height-md) * 2)` | `height`, `min-height`, `width` |
+| `--mp-upload-disabled-opacity` | `0.56` | `opacity` |
+| `--mp-upload-duration-background-color` | `var(--mp-sys-color-surface-tooltip)` | `background` |
+| `--mp-upload-duration-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-upload-duration-font-size` | `var(--mp-sys-font-size-sm)` | `font-size` |
+| `--mp-upload-duration-padding` | `var(--mp-sys-space-1) var(--mp-sys-space-2)` | `padding` |
+| `--mp-upload-duration-border-radius` | `var(--mp-sys-radius-sm)` | `border-radius` |
+| `--mp-upload-error-color` | `var(--mp-sys-color-content-danger)` | `border-color`, `color` |
+| `--mp-upload-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
+| `--mp-upload-gap` | `var(--mp-sys-space-4)` | `gap` |
+| `--mp-upload-hover-background-color` | `var(--mp-sys-color-state-hover)` | `background` |
+| `--mp-upload-item-min-height` | `var(--mp-sys-control-height-md)` | `min-height` |
+| `--mp-upload-item-padding` | `var(--mp-sys-space-4)` | `padding` |
+| `--mp-upload-progress-height` | `var(--mp-sys-space-2)` | `height` |
+| `--mp-upload-secondary-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-upload-status-danger-color` | `var(--mp-sys-color-status-danger)` | `background`, `border-color` |
+| `--mp-upload-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `border-color` |
+| `--mp-upload-status-primary-color` | `var(--mp-sys-color-action-primary)` | `background`, `border-color` |
+| `--mp-upload-status-secondary-color` | `var(--mp-sys-color-content-secondary)` | `background`, `border-color` |
+| `--mp-upload-status-success-color` | `var(--mp-sys-color-status-success)` | `background`, `border-color` |
+| `--mp-upload-status-tertiary-color` | `var(--mp-sys-color-content-tertiary)` | `background`, `border-color` |
+| `--mp-upload-status-warning-color` | `var(--mp-sys-color-status-warning)` | `background`, `border-color` |
+| `--mp-upload-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-upload-thumb-size` | `var(--mp-sys-control-height-lg)` | `height`, `width` |
+| `--mp-upload-trigger-draggable-min-height` | `calc(var(--mp-sys-control-height-md) * 2)` | `min-height` |
+| `--mp-upload-trigger-min-height` | `var(--mp-sys-control-height-md)` | `min-height` |
+| `--mp-upload-trigger-padding-horizontal` | `var(--mp-sys-space-6)` | `padding-inline` |
+
+</div>
+
+将覆盖设置在组件实际根节点或弹层真实挂载祖先上。例如给该元素添加下列 class，再按需替换变量值：
+
+```css
+.component-theme {
+  --mp-upload-action-size: var(--mp-sys-control-touch-target);
+}
+```
+
+显式行内样式及直接写入同一 CSS 属性的 Props 优先于样式表默认值。通过 Portal 挂载到外部容器后，普通 CSS 变量按实际 DOM 挂载位置继承；使用 ThemeProvider 时，请遵循其局部主题与弹层配置规则。局部定制请直接覆盖组件变量；仅修改后代的 system 变量不会重新计算从根继承的组件别名。内部变量不属于公共 API。
+
+<!-- component-css-variables:end -->

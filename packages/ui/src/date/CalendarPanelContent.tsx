@@ -1,22 +1,29 @@
 "use client";
 import type { CalendarSummaryRenderers } from "./calendar-summary";
-import { RangeTimeCaptions } from "../_components/picker-field/RangeTimeCaptions";
-import { TemporalCurrent } from "./TemporalCurrent";
-import { RangeEndpointSwitch } from "../_components/picker-field/RangeEndpointSwitch";
-import { useEffect, useRef, useState, type ReactNode, type SyntheticEvent } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "../button";
+import type { Month, Week } from "../locale/types";
 import { useI18n } from "../locale-provider/LocaleProvider";
-import { WheelColumn } from "./WheelColumn";
 import { normalizeDateRange } from "./normalize-date-range";
-import { PeriodPicker } from "./PeriodPicker";
 import { calendarAppearance, type DateRangeCalendarOptions } from "./calendar-appearance";
-import { CalendarPage } from "./CalendarPage";
+import { CalendarGrid } from "./CalendarGrid";
 import { CalendarWeek } from "./CalendarWeek";
 import { CalendarMonths } from "./CalendarMonths";
-import { DateWheel, type DateWheelProps } from "./DateWheel";
+import {
+  DateWheel,
+  PeriodMultipleWheel,
+  type DateWheelProps,
+} from "./DateWheel";
 import type { DateSelection } from "./use-date-selection";
-import { parseDateValue, outputDateValue, resolveDateClock, resolveDateDay, type DateSide, type DateValue } from "./date-value";
+import {
+  parseDateValue,
+  outputDateValue,
+  resolveDateDay,
+  type DateSide,
+  type DateValue,
+} from "./date-value";
 import type { DatePoint } from "./time-zone";
-import { isCalendarDateDisabled, isDateDisabled } from "./date-rules";
+import { isCalendarDateDisabled } from "./date-rules";
 import { dateLocaleName, scopeDateOptions } from "./date-locale";
 import { navigateTimeColumns } from "../time/panel-tools";
 
@@ -25,13 +32,23 @@ function scheduleMidnight(midnight: number, refresh: () => void) {
   return () => clearTimeout(timer);
 }
 
-interface Props extends Omit<DateWheelProps, "onSelect" | "value">, DateRangeCalendarOptions, CalendarSummaryRenderers {
+function normalizeDayInput(text: string): string {
+  if (text.length === 4) return `${text}-01-01`;
+  if (text.length === 7) return `${text}-01`;
+  return text.slice(0, 10);
+}
+
+interface Props
+  extends
+    Omit<DateWheelProps, "onSelect" | "value">,
+    DateRangeCalendarOptions,
+    CalendarSummaryRenderers {
   abbreviation?: boolean;
   value: DateSelection;
   pickerValue: DateSelection;
   draftValue: DateSelection;
   readValue(): DateSelection;
-  interactiveMode?: "page" | "line" | "scroll";
+  interactiveMode?: "scroll" | "page" | "line" | "picker";
   useVirtualScroll?: boolean;
 
   dayStartOfWeek?: number;
@@ -43,113 +60,173 @@ interface Props extends Omit<DateWheelProps, "onSelect" | "value">, DateRangeCal
   endpointEditor?: boolean;
   rangeGrouping?: "endpoint" | "part";
   exchangeTime?: boolean;
-  timeView: boolean;
   canInteract?: () => boolean;
-  onTimeViewChange: (time: boolean) => void;
-  shortcutPanel?: ReactNode;
-  footerTools?: ReactNode;
-  onCloseQuick: () => void;
+  endpointActivation?: number;
   activeEndpoint: 0 | 1;
   readPickerValue: () => DateSelection;
   onActiveEndpoint: (index: 0 | 1) => void;
   locks?: readonly boolean[];
+  wheelNow?: { disabled: boolean; onSelect: () => void };
   onSelect: (value: DateSelection) => boolean;
   onNavigate: (value: DateSelection) => boolean;
 }
 export function CalendarPanelContent(panel: Props) {
-  const { language, t } = useI18n();
+  const { language, t, message } = useI18n();
+  const monthsDict = message("datePickerMonthDict");
+  const weekdaysDict = message("datePickerWeekDict");
   // React JSX props do not always retain the symbol used for the date locale.
   const props = scopeDateOptions(panel, language, panel.dayStartOfWeek ?? 0);
-  const byPart = props.rangeGrouping === "part" ||
-    (props.rangeGrouping === undefined && (props.type === "quarter" || props.type === "week") && !!props.range);
-  const singleTime = props.showTime && !props.range && !props.multiple;
-  const rangeTime = !!(props.rangePanel && props.showTime);
+  const targetType = props.type ?? "date";
+  const weekStartsOn = props.dayStartOfWeek ?? 0;
+  const isPeriodPicker =
+    !props.showTime &&
+    (targetType === "year" ||
+      targetType === "month" ||
+      targetType === "quarter");
+  const byPart =
+    props.rangeGrouping === "part" ||
+    (props.rangeGrouping === undefined &&
+      (isPeriodPicker || targetType === "week") &&
+      !!props.range);
+  const isPureWheel = Boolean(props.dateWheel && !byPart);
+  const singleTime = props.showTime && !props.range && !props.multiple && !isPureWheel;
+  const rangeTime = !!(props.rangePanel && props.showTime && !isPureWheel);
   const individualEndpoints =
-    rangeTime || (!byPart && (props.rangeGrouping === "endpoint" || props.endpointEditor || (props.dateWheel && props.rangePanel)));
+    !byPart &&
+    (Boolean(props.rangePanel && props.showTime) ||
+      props.rangeGrouping === "endpoint" ||
+      props.endpointEditor ||
+      (props.dateWheel && props.rangePanel));
   const [now, setNow] = useState(() => new Date());
   const currentDay = parseDateValue(now, props);
   const tomorrow = currentDay?.add(1, "day").format("YYYY-MM-DD");
   const timeZone = props.timeZone;
   useEffect(() => {
-    const midnight = parseDateValue(tomorrow, { timeZone, valueFormat: "YYYY-MM-DD" });
-    if (midnight) return scheduleMidnight(midnight.valueOf(), () => setNow(new Date()));
+    const midnight = parseDateValue(tomorrow, {
+      timeZone,
+      valueFormat: "YYYY-MM-DD",
+    });
+    if (midnight)
+      return scheduleMidnight(midnight.valueOf(), () => setNow(new Date()));
   }, [tomorrow, timeZone]);
-  const time = props.timeView;
   const pendingEnd = useRef<DateValue | null | undefined>(undefined);
   const values = Array.isArray(props.value) ? props.value : [props.value];
+
+  const serializePoint = (point: DatePoint | undefined) => {
+    if (!point) return undefined;
+    if (targetType === "year") return point.format("YYYY");
+    if (targetType === "month") return point.format("YYYY-MM");
+    if (targetType === "quarter") return point.startOf("quarter").format("YYYY-MM");
+    if (targetType === "week") {
+      return point
+        .subtract((point.day() - weekStartsOn + 7) % 7, "day")
+        .format("YYYY-MM-DD");
+    }
+    return point.format("YYYY-MM-DD");
+  };
+
   const display = (v: (typeof values)[number]) =>
-    parseDateValue(v, props)?.format("YYYY-MM-DD");
-  const present = values.map(display).filter((v): v is string => !!v);
+    serializePoint(parseDateValue(v, props));
   const inferred =
     props.range &&
-    (props.locks?.[0] || (!props.locks?.[1] && !!display(values[0]) && !display(values[1])))
+    (props.locks?.[0] ||
+      (!props.locks?.[1] && !!display(values[0]) && !display(values[1])))
       ? 1
       : 0;
   const activeIndex =
-    individualEndpoints || (props.rangePanel && byPart) ? props.activeEndpoint : inferred;
+    individualEndpoints || (props.rangePanel && byPart)
+      ? props.activeEndpoint
+      : inferred;
   const side: DateSide = activeIndex === 0 ? "start" : "end";
-  function selectEndpoints(next: typeof values, index: 0 | 1, part: "date" | "time") {
-    if ((!byPart && props.exchangeTime === undefined) || props.locks?.some(Boolean)) {
+
+  function selectEndpoints(
+    next: typeof values,
+    index: 0 | 1,
+    part: "date" | "time",
+  ) {
+    if (
+      ((!byPart || isPeriodPicker) && props.exchangeTime === undefined) ||
+      props.locks?.some(Boolean)
+    ) {
       return props.onSelect(next);
     }
     const start = parseDateValue(next[0], props);
     const end = parseDateValue(next[1], props);
-    if (!start || !end || start.valueOf() <= end.valueOf()) return props.onSelect(next);
-    const sorted = normalizeDateRange(next, { ...props, exchangeTime: props.exchangeTime ?? part === "time" });
+    if (!start || !end || start.valueOf() <= end.valueOf())
+      return props.onSelect(next);
+    const sorted = normalizeDateRange(next, {
+      ...props,
+      exchangeTime: props.exchangeTime ?? part === "time",
+    });
     const accepted = props.onSelect(sorted);
     if (accepted && byPart && Array.isArray(sorted)) {
       const first = parseDateValue(sorted[0], props);
       const last = parseDateValue(sorted[1], props);
-      if (first && last && first.valueOf() <= last.valueOf()) props.onActiveEndpoint(index === 0 ? 1 : 0);
+      if (first && last && first.valueOf() <= last.valueOf())
+        props.onActiveEndpoint(index === 0 ? 1 : 0);
     }
     return accepted;
   }
-  function editEndpoint(index: 0 | 1, value: (typeof values)[number], part: "date" | "time") {
+
+  function editEndpoint(
+    index: 0 | 1,
+    value: (typeof values)[number],
+    part: "date" | "time",
+  ) {
     if (!props.range) return props.onSelect(value);
     const current = props.readValue();
     const next = Array.isArray(current) ? [...current] : [current];
     next[index] = value;
     return selectEndpoints(next, index, part);
   }
-  function navigateToEndpoint(index: 0 | 1) {
-    const draft = props.draftValue;
-    const point = parseDateValue(Array.isArray(draft) ? draft[index] : draft, props);
-    if ((props.dateWheel && !byPart) || !point) return;
-    const unit = !props.showTime && (props.type === "month" || props.type === "year") ? "year" : "month";
-    const start = point.startOf(unit);
-    props.onNavigate(
-      [start, start.add(1, unit)].map((v) =>
-        outputDateValue(v.toDate(), props),
-      ),
-    );
-  }
+
   function canChangeView() {
     return props.canInteract?.() !== false;
   }
-  function selectEndpoint(index: 0 | 1) {
-    if (!canChangeView()) return;
-    props.onCloseQuick();
-    props.onActiveEndpoint(index);
-    if (!time) navigateToEndpoint(index);
-  }
+
   const selected = parseDateValue(values[activeIndex], props);
   function convert(text: string, withTime: boolean, current?: DatePoint) {
-    const date = resolveDateDay(text, withTime ? props : { ...props, showTime: false }, current);
+    const normalized = normalizeDayInput(text);
+    const date = resolveDateDay(
+      normalized,
+      withTime ? props : { ...props, showTime: false },
+      current,
+    );
     return date && outputDateValue(date.toDate(), props);
   }
-  const displayViewport = (value: DateSelection) => Array.isArray(value)
-    ? value.map(display).filter((v): v is string => !!v)
-    : display(value);
-  const calendarSelection = props.range && props.rangeGrouping === "endpoint"
-    ? display(values[activeIndex])
-    : (props.range || props.multiple ? present : present[0]);
-  const sequentialDates = props.rangePanel && byPart && !time && !props.locks?.some(Boolean);
+
+  const displayViewport = (value: DateSelection) => {
+    const fmt = (v: DateValue | null | undefined) =>
+      parseDateValue(v, props)?.format("YYYY-MM-DD");
+    return Array.isArray(value)
+      ? value.map(fmt).filter((v): v is string => !!v)
+      : fmt(value);
+  };
+
+  const resolveSelection = (source: DateSelection) => {
+    const items = Array.isArray(source) ? source : [source];
+    const formatted = items.map(display).filter((v): v is string => !!v);
+    return props.range && !byPart && individualEndpoints
+      ? display(items[activeIndex])
+      : props.range || props.multiple
+        ? formatted
+        : formatted[0];
+  };
+  const calendarSelection = resolveSelection(props.value);
+
+  const sequentialDates =
+    props.rangePanel && byPart && !props.locks?.some(Boolean);
+
   function chooseRangeDate(text: string) {
     const current = props.readValue();
     const [start, end] = Array.isArray(current) ? current : [current];
     const choosingEnd = !!display(start) && !display(end);
     if (choosingEnd) {
-      const nextEnd = convert(text, true, parseDateValue(pendingEnd.current, props));
+      const nextEnd = convert(
+        text,
+        true,
+        parseDateValue(pendingEnd.current, props),
+      );
       if (nextEnd !== undefined) selectEndpoints([start, nextEnd], 1, "date");
     } else {
       const nextStart = convert(text, true, parseDateValue(start, props));
@@ -158,27 +235,48 @@ export function CalendarPanelContent(panel: Props) {
       selectEndpoints([nextStart], 0, "date");
     }
   }
+
+  const expectedPrecision =
+    targetType === "year"
+      ? 4
+      : targetType === "month" || targetType === "quarter"
+        ? 7
+        : 10;
+
+  const formattedPickerValue = displayViewport(props.pickerValue);
+  const formattedMin = parseDateValue(props.min, props)?.format("YYYY-MM-DD");
+  const formattedMax = parseDateValue(props.max, props)?.format("YYYY-MM-DD");
+  const formattedToday = currentDay?.format("YYYY-MM-DD");
+  const isCellReadonly = props.blocked || Boolean(props.locks?.[activeIndex]);
+  const isCellDisabledText = (text: string) => {
+    if (text.length !== expectedPrecision) return false;
+    return isCalendarDateDisabled(convert(text, false), props, side);
+  };
+  const navigateCell = (text: string | string[]) =>
+    props.onNavigate(
+      Array.isArray(text)
+        ? text.map((v) => convert(v, false))
+        : convert(text, false),
+    );
+
   const cellProps = {
     locale: dateLocaleName(props),
     modelValue: calendarSelection,
-    pickerValue: displayViewport(props.pickerValue),
+    readModelValue: () => resolveSelection(props.readValue()),
+    pickerValue: formattedPickerValue,
     readPickerValue: () => displayViewport(props.readPickerValue()),
-    min: display(props.min),
-    max: display(props.max),
+    min: formattedMin,
+    max: formattedMax,
     dayStartOfWeek: props.dayStartOfWeek,
-    readonly: props.blocked,
+    readonly: isCellReadonly,
     multiple: props.multiple,
     range: props.range,
-    today: currentDay?.format("YYYY-MM-DD"),
+    highlightRange: individualEndpoints ? false : byPart,
+    today: formattedToday,
     showCurrent: props.showCurrent,
-    disabledDate: (text: string) =>
-      isCalendarDateDisabled(convert(text, false), props, side),
-    onNavigate: (text: string | string[]) =>
-      props.onNavigate(
-        Array.isArray(text)
-          ? text.map((v) => convert(v, false))
-          : convert(text, false),
-      ),
+    color: props.color,
+    disabledDate: isCellDisabledText,
+    onNavigate: navigateCell,
     onSelectDate: sequentialDates ? chooseRangeDate : undefined,
     onSelect: (text: string | string[]) => {
       const source = Array.isArray(text) ? text : [text];
@@ -188,7 +286,7 @@ export function CalendarPanelContent(panel: Props) {
         const day = source[source.length - 1]!;
         const point = parseDateValue(next[activeIndex], props);
         // Re-selecting the civil date keeps the original instant, including a repeated hour.
-        if (point?.format("YYYY-MM-DD") !== day) {
+        if (serializePoint(point) !== day) {
           const nextValue = convert(day, true, point);
           if (nextValue === undefined) return;
           next[activeIndex] = nextValue;
@@ -196,9 +294,12 @@ export function CalendarPanelContent(panel: Props) {
         selectEndpoints(next, activeIndex, "date");
         return;
       }
+      const currentRaw = props.readValue();
+      const latestValues = Array.isArray(currentRaw) ? currentRaw : [currentRaw];
+      const latestSelected = parseDateValue(latestValues[activeIndex], props) ?? selected;
       const model = source.map((part) => {
-        const i = values.findIndex((v) => display(v) === part);
-        return i >= 0 ? values[i] : convert(part, true, selected);
+        const i = latestValues.findIndex((v) => display(v) === part);
+        return i >= 0 ? latestValues[i] : convert(part, true, latestSelected);
       });
       if (model.includes(undefined)) return;
       props.onSelect(props.multiple || props.range ? model : model[0]);
@@ -208,88 +309,93 @@ export function CalendarPanelContent(panel: Props) {
         ? (activeIndex as 0 | 1)
         : undefined,
   };
-  const level =
-    props.type === "year" ? "year" : props.type === "month" ? "month" : "day";
-  const useViewport =
-    (!props.type || props.type === "date") && (!props.range || props.rangePanel);
+
+  const mode = props.interactiveMode ?? "scroll";
+  const usesViewport = targetType === "date" || targetType === "week";
+
   const endpoints = [0, 1] as const;
   const endpointName = (i: 0 | 1) =>
     t(
-      rangeTime
+      props.rangePanel && props.showTime
         ? i === 0
           ? "timeRangeStart"
           : "timeRangeEnd"
-        : i === 0
-          ? "dateRangeStart"
-          : "dateRangeEnd",
-    );
-  const dateFormat = !rangeTime && props.type === "year" ? "YYYY"
-    : !rangeTime && props.type === "month" ? "YYYY-MM" : "YYYY-MM-DD";
-  const timeFormat = (props.timeFields?.includes("second") ?? true) ? "HH:mm:ss" : "HH:mm";
-  const switchValues = rangeTime
-    ? endpoints.map(index => parseDateValue(values[index], props)?.format(time ? dateFormat : timeFormat))
-    : [];
-  const switchValue = !byPart
-    ? switchValues[activeIndex]
-    : switchValues.some(Boolean) ? switchValues.map(value => value || "—").join(" – ") : undefined;
-  const endpointDate = (i: 0 | 1) => parseDateValue(values[i], props)?.format(dateFormat) ??
-    t(i === 0 ? "rangeStartPlaceholder" : "rangeEndPlaceholder");
-  function quickClock() {
-    const point = selected ?? parseDateValue(now, props);
-    if (!point) return null;
-    const options: string[] = [];
-    let nearest = point.format("HH:mm"),
-      distance = Infinity;
-    for (let minutes = 0; minutes < 1440; minutes += 30) {
-      const h = Math.floor(minutes / 60),
-        m = minutes % 60;
-      const label =
-        String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
-      const candidate = resolveDateClock(point, label + ":00", props);
-      if (!candidate || isDateDisabled(candidate.toDate(), props, side)) continue;
-      options.push(label);
-      const delta = Math.abs(minutes - point.hour() * 60 - point.minute());
-      if (delta < distance) {
-        distance = delta;
-        nearest = label;
-      }
-    }
-    return (
-      <div className={["mp-date-panel__quick-time", props.pickerProps?.className].filter(Boolean).join(" ")} style={props.pickerProps?.style}>
-        <WheelColumn
-          key={side}
-          label={t("timePickerHint")}
-          value={nearest}
-          allowReselect={point.format("HH:mm:ss") !== nearest + ":00"}
-          values={options.length ? options : [nearest]}
-          disabled={props.blocked || props.locks?.[activeIndex] || !options.length}
-          optionCount={props.pickerProps?.optionCount ?? 7}
-          optionHeight={props.pickerProps?.optionHeight}
-          onChoose={(label) => {
-            const wall = resolveDateClock(point, label + ":00", props);
-            return (
-              !!wall &&
-              editEndpoint(activeIndex, outputDateValue(wall.toDate(), props), "time")
-            );
-          }}
-        />
-      </div>
-    );
-  }
+        : targetType === "quarter"
+          ? i === 0
+            ? "quarterRangeStart"
+            : "quarterRangeEnd"
+          : i === 0
+            ? "dateRangeStart"
+            : "dateRangeEnd",
+    ) || t(i === 0 ? "dateRangeStart" : "dateRangeEnd");
+
+  const [rawTimeExpanded, setRawTimeExpanded] = useState(false);
+  const timeExpanded = Boolean(props.showTime && rawTimeExpanded);
+  const floatingPickerProps = {
+    ...props.pickerProps,
+    optionCount: timeExpanded ? (props.pickerProps?.optionCount ?? 6) : 1,
+  };
+  const timeToggleHeader = (
+    <div className="mp-date-panel__time-header">
+      <button
+        type="button"
+        className="mp-date-panel__time-toggle"
+        aria-expanded={timeExpanded}
+        aria-label={t("timePickerHint")}
+        onClick={() => setRawTimeExpanded(!timeExpanded)}
+      >
+        <svg viewBox="0 0 26 8" fill="none" aria-hidden="true">
+          <path
+            d="M2 6L13 2L24 6"
+            stroke="currentColor"
+            strokeWidth="2.25"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+  );
+
+  const wheelNowButton = panel.wheelNow ? (
+    <Button
+      className="mp-temporal-wheel-now__button"
+      variant="text"
+      status="primary"
+      size="sm"
+      disabled={panel.wheelNow.disabled}
+      onClick={panel.wheelNow.onSelect}
+    >
+      {t("datePickerNowButtonText")}
+    </Button>
+  ) : null;
+
   function clockEditor(index: 0 | 1) {
     const locked = props.locks?.[index];
-    function activate(event: SyntheticEvent<HTMLDivElement>) {
-      const wheel = (event.target as Element).closest('[role="listbox"]');
-      if (!props.blocked && !locked && canChangeView() && wheel && event.currentTarget.contains(wheel)) {
+    function activate() {
+      if (!props.blocked && !locked && canChangeView()) {
         props.onActiveEndpoint(index);
       }
     }
     return (
-      <div key={index} role="group" aria-label={endpointName(index)}
-        onFocus={activate} onPointerDownCapture={activate} onTouchStartCapture={activate}>
+      <div
+        key={index}
+        className="mp-date-range-picker__time-group"
+        role="group"
+        aria-label={endpointName(index)}
+        data-active-endpoint={byPart && index === activeIndex ? "" : undefined}
+        style={byPart ? { flex: "1 1 0", minWidth: 0 } : undefined}
+        onFocus={activate}
+        onPointerDownCapture={activate}
+        onTouchStartCapture={activate}
+        onWheelCapture={activate}
+        onClickCapture={activate}
+      >
         <DateWheel
           {...props}
+          pickerProps={floatingPickerProps}
           timeOnly
+          trailingAction={!byPart ? wheelNowButton : null}
           side={index === 0 ? "start" : "end"}
           blocked={props.blocked || locked}
           fixedTime={byPart && locked}
@@ -303,77 +409,352 @@ export function CalendarPanelContent(panel: Props) {
       </div>
     );
   }
-  if (props.type === "week" || props.type === "quarter") {
-    return <PeriodPicker {...props} period={props.type} byPart={!!byPart}
-      onSelect={(next, index) => props.range && Array.isArray(next)
-        ? selectEndpoints(next, index, "date") : props.onSelect(next)} />;
+
+  function periodEndpointEditor(index: 0 | 1) {
+    const locked = props.locks?.[index];
+    const fallbackPickerVal = Array.isArray(props.pickerValue)
+      ? (props.pickerValue[index] ?? props.pickerValue[0])
+      : props.pickerValue;
+    function activate() {
+      if (!props.blocked && !locked && canChangeView()) {
+        props.onActiveEndpoint(index);
+      }
+    }
+    return (
+      <div
+        key={index}
+        className="mp-date-range-picker__time-group"
+        role="group"
+        aria-label={endpointName(index)}
+        data-active-endpoint={index === activeIndex ? "" : undefined}
+        style={{ flex: "1 1 0", minWidth: 0 }}
+        onFocus={activate}
+        onPointerDownCapture={activate}
+        onTouchStartCapture={activate}
+        onWheelCapture={activate}
+        onClickCapture={activate}
+      >
+        <DateWheel
+          {...props}
+          dateOnly
+          side={index === 0 ? "start" : "end"}
+          blocked={props.blocked || locked}
+          fixedDate={Boolean(locked)}
+          value={values[index]}
+          pickerFallback={fallbackPickerVal}
+          onSelect={(value) => {
+            if (!canChangeView()) return false;
+            props.onActiveEndpoint(index);
+            return editEndpoint(index, value, "date");
+          }}
+        />
+      </div>
+    );
   }
-  return (
-    <>
-      {individualEndpoints && !byPart && (
-        <RangeEndpointSwitch className="mp-date-range-picker__summaries"
-          buttonClassName="mp-date-range-picker__summary"
-          labels={endpoints.map(endpointName)} active={activeIndex}
-          locked={props.locks} onActivate={selectEndpoint}>
-          {index => <span className="mp-date-range-picker__summary-date">{endpointDate(index)}</span>}
-        </RangeEndpointSwitch>
-      )}
-      {!props.shortcutPanel && time && rangeTime && byPart && <RangeTimeCaptions labels={endpoints.map(endpointName)} active={activeIndex}
-        values={endpoints.map(index => parseDateValue(values[index], props)?.format(timeFormat) ?? "")} />}
-      {props.shortcutPanel || <div className="mp-date-panel__editors"
-        onKeyDown={time && rangeTime && byPart ? event => navigateTimeColumns(event,
-          ':scope > [role="group"] > .mp-date-wheel > .mp-date-wheel__columns > [role=listbox]') : undefined}>
-        {time && rangeTime ? (
-          byPart ? (
-            endpoints.map(clockEditor)
-          ) : (
-            clockEditor(activeIndex)
+
+  const showWheelSummary =
+    !props.rangePanel &&
+    !props.showTime &&
+    (Boolean(props.multiple && isPeriodPicker) ||
+      Boolean(
+        isPeriodPicker &&
+          (props.renderDate ||
+            props.renderMonth ||
+            props.renderYear ||
+            props.renderRange ||
+            props.renderMultiple),
+      ));
+
+  const wheelSummaryHeader = showWheelSummary
+    ? (() => {
+        const formattedSelected = values
+          .map(display)
+          .filter((v): v is string => Boolean(v));
+        const single = !props.range && !props.multiple;
+        const summaryPoint =
+          (single && parseDateValue(values[0], props)) ||
+          currentDay ||
+          parseDateValue(now, props)!;
+        const yearText = single
+          ? summaryPoint.format("YYYY")
+          : (parseDateValue(
+              Array.isArray(props.pickerValue)
+                ? props.pickerValue[0]
+                : props.pickerValue,
+              props,
+            ) ?? summaryPoint).format("YYYY");
+        const mm = summaryPoint.format("MM") as Month;
+        const monthName = monthsDict?.[mm]?.name ?? "";
+        const summaryContent = props.range
+          ? props.renderRange
+            ? props.renderRange({ choose: formattedSelected.slice(0, 2).sort() })
+            : formattedSelected.length
+              ? `${formattedSelected[0]} ~ ${formattedSelected[1] ?? "—"}`
+              : ""
+          : props.multiple
+            ? props.renderMultiple
+              ? props.renderMultiple({ choose: [...new Set(formattedSelected)] })
+              : `${new Set(formattedSelected).size}${t("datePickerSelected")}`
+            : targetType === "year"
+              ? props.renderYear
+                ? props.renderYear({ year: yearText })
+                : yearText
+              : targetType === "month"
+                ? props.renderMonth
+                  ? props.renderMonth({ year: yearText, month: mm })
+                  : monthName
+                : targetType === "quarter"
+                  ? `${yearText}-Q${Math.floor(summaryPoint.month() / 3) + 1}`
+                  : props.renderDate
+                    ? props.renderDate({
+                        week: String(summaryPoint.day()) as Week,
+                        year: yearText,
+                        month: mm,
+                        date: summaryPoint.format("DD"),
+                      })
+                    : `${mm}-${summaryPoint.format("DD")} ${(weekdaysDict?.[String(summaryPoint.day()) as Week]?.name ?? "").slice(0, 3)}`;
+
+        return (
+          <div
+            className="mp-date-picker__title"
+            style={{ background: props.titleColor || props.color }}
+          >
+            <div className="mp-date-picker__title-select">
+              <span className="mp-date-picker__title-hint">
+                {props.hint ?? t("datePickerHint")}
+              </span>
+              {targetType !== "year" && (
+                <button
+                  type="button"
+                  disabled={props.blocked}
+                  className="mp-date-picker__title-year"
+                >
+                  {props.renderYear
+                    ? props.renderYear({ year: yearText })
+                    : yearText}
+                </button>
+              )}
+            </div>
+            <button
+              type="button"
+              disabled={props.blocked}
+              className={[
+                "mp-date-picker__title-date",
+                "mp-date-picker__title-date--active",
+                props.range && "mp-date-picker__title-date--range",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+            >
+              {summaryContent}
+            </button>
+          </div>
+        );
+      })()
+    : null;
+
+  const activePickerFallback = Array.isArray(props.pickerValue)
+    ? (props.pickerValue[activeIndex] ?? props.pickerValue[0])
+    : props.pickerValue;
+
+  const calendarNode =
+    isPeriodPicker && props.multiple && !props.range ? (
+      <>
+        {wheelSummaryHeader}
+        <PeriodMultipleWheel
+          type={targetType as "year" | "month" | "quarter"}
+          selectedKeys={
+            Array.isArray(calendarSelection)
+              ? calendarSelection
+              : calendarSelection
+                ? [calendarSelection]
+                : []
+          }
+          pickerValue={
+            Array.isArray(formattedPickerValue)
+              ? formattedPickerValue[0]
+              : formattedPickerValue
+          }
+          today={formattedToday}
+          min={formattedMin}
+          max={formattedMax}
+          abbreviation={props.abbreviation}
+          blocked={isCellReadonly}
+          pickerProps={props.pickerProps}
+          isDisabled={isCellDisabledText}
+          onNavigate={navigateCell}
+          onToggle={(periodKey) => {
+            const currentRaw = props.readValue();
+            const latestItems = (
+              Array.isArray(currentRaw) ? currentRaw : [currentRaw]
+            ).filter(
+              (item): item is DateValue =>
+                item !== undefined && item !== null && item !== "",
+            );
+            const exists = latestItems.some((item) => display(item) === periodKey);
+            const nextList = exists
+              ? latestItems.filter((item) => display(item) !== periodKey)
+              : [
+                  ...latestItems,
+                  convert(
+                    periodKey,
+                    true,
+                    parseDateValue(latestItems[0], props) ?? selected,
+                  ),
+                ];
+            if (nextList.includes(undefined)) return false;
+            return props.onSelect(nextList as DateValue[]);
+          }}
+        />
+      </>
+    ) : isPeriodPicker && props.range && byPart ? (
+      <>
+        {wheelSummaryHeader}
+        <div
+          className="mp-date-range-picker__paired-row"
+          onKeyDown={(event) =>
+            navigateTimeColumns(
+              event,
+              ':scope [role="group"] > .mp-date-wheel > .mp-date-wheel__columns > [role=listbox]',
+            )
+          }
+        >
+          <div className="mp-date-range-picker__paired-wheels">
+            {endpoints.map(periodEndpointEditor)}
+          </div>
+        </div>
+      </>
+    ) : isPureWheel ? (
+      <>
+        {wheelSummaryHeader}
+        <DateWheel
+          key={activeIndex}
+          {...props}
+          trailingAction={props.showTime ? wheelNowButton : null}
+          side={side}
+          value={values[activeIndex]}
+          pickerFallback={activePickerFallback}
+          blocked={props.blocked || props.locks?.[activeIndex]}
+          onSelect={(value) =>
+            editEndpoint(activeIndex, value, props.showTime ? "time" : "date")
+          }
+        />
+      </>
+    ) : usesViewport && mode === "line" && targetType === "date" ? (
+      <CalendarWeek {...cellProps} />
+    ) : usesViewport && mode !== "page" ? (
+      <CalendarMonths
+        {...cellProps}
+        type={targetType === "week" ? "week" : "date"}
+        useVirtualScroll={props.useVirtualScroll}
+      />
+    ) : (
+      <CalendarGrid
+        key={props.endpointActivation}
+        {...cellProps}
+        type={targetType}
+        renderers={props.rangePanel || props.showTime ? undefined : props}
+        abbreviation={props.abbreviation}
+        {...calendarAppearance(props)}
+        showTitle={
+          !!props.multiple ||
+          !!(
+            props.range &&
+            !(
+              props.rangeGrouping === "endpoint" ||
+              (props.endpointEditor && !byPart)
+            )
           )
-        ) : time && props.showTime ? (
+        }
+      />
+    );
+
+  if (props.rangePanel) {
+    return (
+      <div
+        className={
+          "mp-date-range-picker__date-content" +
+          (rangeTime ? " mp-date-range-picker__date-content--with-time" : "") +
+          (rangeTime && timeExpanded
+            ? " mp-date-range-picker__date-content--time-expanded"
+            : "")
+        }
+      >
+        <div className="mp-date-range-picker__date-main">
+          {calendarNode}
+        </div>
+        {rangeTime && (
+          <div
+            className={
+              "mp-date-range-picker__floating-time" +
+              (timeExpanded ? " mp-date-range-picker__floating-time--expanded" : "")
+            }
+            onKeyDown={
+              byPart
+                ? (event) =>
+                    navigateTimeColumns(
+                      event,
+                      ':scope [role="group"] > .mp-date-wheel > .mp-date-wheel__columns > [role=listbox]',
+                    )
+                : undefined
+            }
+          >
+            {timeToggleHeader}
+            {byPart ? (
+              <div
+                className={
+                  "mp-date-range-picker__paired-row" +
+                  (wheelNowButton ? " mp-temporal-wheel-with-now" : "")
+                }
+              >
+                <div className="mp-date-range-picker__paired-wheels">
+                  {endpoints.map(clockEditor)}
+                </div>
+                {wheelNowButton ? (
+                  <div className="mp-temporal-wheel-now mp-temporal-wheel-now--paired">
+                    {wheelNowButton}
+                  </div>
+                ) : null}
+              </div>
+            ) : (
+              clockEditor(activeIndex)
+            )}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={
+        "mp-date-picker__editor" +
+        (singleTime ? " mp-date-picker__editor--with-time" : "") +
+        (singleTime && timeExpanded ? " mp-date-picker__editor--time-expanded" : "")
+      }
+    >
+      <div className="mp-date-picker__editor-main">
+        {calendarNode}
+      </div>
+      {singleTime && (
+        <div
+          className={
+            "mp-date-picker__floating-time" +
+            (timeExpanded ? " mp-date-picker__floating-time--expanded" : "")
+          }
+          role="group"
+          aria-label={t("timePickerHint")}
+        >
+          {timeToggleHeader}
           <DateWheel
             {...props}
+            pickerProps={floatingPickerProps}
             timeOnly
             value={values[0]}
             onSelect={props.onSelect}
           />
-        ) : props.dateWheel && !byPart ? (
-          <DateWheel
-            key={activeIndex}
-            {...props}
-            dateOnly
-            side={side}
-            value={values[activeIndex]}
-            blocked={props.blocked || props.locks?.[activeIndex]}
-            onSelect={(value) => editEndpoint(activeIndex, value, "date")}
-          />
-        ) : useViewport && props.interactiveMode === "line" ? (
-          <CalendarWeek {...cellProps} />
-        ) : useViewport && props.interactiveMode === "scroll" ? (
-          <CalendarMonths
-            {...cellProps}
-            useVirtualScroll={props.useVirtualScroll}
-          />
-        ) : (
-          <CalendarPage renderers={props.rangePanel || props.showTime ? undefined : props} abbreviation={props.abbreviation} key={level} {...cellProps} precision={level} {...calendarAppearance(props)} showTitle={!!props.multiple || !!(props.range && !(props.rangeGrouping === "endpoint" || (props.endpointEditor && !byPart)))} />
-        )}
-        {!time && singleTime && (props.timeFields === undefined ? quickClock() :
-          <div className="mp-date-panel__quick-time mp-date-panel__quick-time--fields" role="group" aria-label={t("timePickerHint")}>
-            <DateWheel {...props} timeOnly value={values[0]} onSelect={props.onSelect}
-              pickerProps={{ ...props.pickerProps, optionCount: props.pickerProps?.optionCount ?? 7 }} />
-          </div>)}
-        {!time && rangeTime && !byPart && quickClock()}
-      </div>}
-      {(singleTime || rangeTime) && (
-        <TemporalCurrent range={props.rangePanel} toggleOnly={rangeTime}
-          switchValue={switchValue}
-          date={selected?.format("YYYY-MM-DD") ?? t("datePickerHint")}
-          clock={selected?.format(timeFormat)} timeView={time} onToggle={() => {
-            if (!canChangeView()) return;
-            props.onCloseQuick();
-            props.onTimeViewChange(!time);
-            if (time && props.rangePanel) navigateToEndpoint(activeIndex);
-          }}>{props.footerTools}</TemporalCurrent>
+        </div>
       )}
-    </>
+    </div>
   );
 }

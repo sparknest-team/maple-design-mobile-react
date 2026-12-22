@@ -8,7 +8,7 @@
 
 字段按显示语言呈现月份名称。模型值保留指定格式，`valueFormat` 中的月份名称使用英文。[显示语言与日期模型](../example/demos/DateLocaleIsolation.zh-CN.tsx)
 
-[日期选择边界](../example/demos/DateSelectionLimits.zh-CN.tsx)
+[字段与嵌入式面板](../example/demos/DateEntryBoundary.zh-CN.tsx)
 
 [受控关闭被拒绝](../example/demos/RejectedClose.zh-CN.tsx)
 
@@ -30,7 +30,7 @@
 
 页脚显示当前草稿。使用页脚按钮可在日期和时间编辑之间切换，切换视图不会确认选值。时间字段不含秒时，页脚只显示小时和分钟。
 
-使用 `<DatePicker range presentation="picker" />` 时，用户在日历中依次选择起止日期。空范围需要选齐两个端点才能确认。若要用滚轮单独编辑起点或终点，请使用 `DateRangePicker` 的 `rangeGrouping="endpoint"` 和 `presentation="picker"`。
+使用 `<DatePicker range interactiveMode="picker" />` 时，用户在日历中依次选择起止日期。空范围需要选齐两个端点才能确认。若要用滚轮单独编辑起点或终点，请使用 `DateRangePicker` 的 `rangeGrouping="endpoint"` 和 `interactiveMode="picker"`。
 
 按默认分组编辑周范围或季度范围时，第一次选择会开始一段新草稿。`onSelect` 值的第二项为 `undefined`，直到选定另一端。设置 `disableConfirm={false}` 后，选齐两端并确认才会提交。
 
@@ -58,16 +58,14 @@
 
 分页日历的月份标题和星期缩写使用当前 LocaleProvider 的词典。设置 `dayStartOfWeek={1}` 时，星期一排在第一列。切换语言会更新标题与表头，并保留当前月份和选值。
 
-[面板配置与交互示例](../example/demos/DatePickerOptions.zh-CN.tsx)
-
 [单日期与范围面板快捷选项](../example/demos/DatePanelTools.zh-CN.tsx)
 
 [独立面板示例](../example/demos/DatePickerExample.zh-CN.tsx)
 
 ## 自定义字段按钮
 
-直接编辑时，`renderSuffixIcon` 接收 `focus` 和 `popupOpen`，返回原生打开按钮中的内容。`renderClearIcon` 提供 `buttonProps`，也可调用 `clear(event)`。[自定义打开与清空按钮](../example/demos/DateFieldIcons.zh-CN.tsx)
+直接编辑时，`renderSuffixIcon` 接收 `focus` 和 `popupOpen`，返回原生打开按钮中的内容。`renderClearIcon` 提供 `buttonProps`，也可调用 `clear(event)`。
 
 ## 自定义已选内容
 
-`renderSelected` 可在直接编辑时替换字段默认输入框。实例的 `focus()` 会聚焦已有名称的日历按钮。按 Enter 打开面板。[自定义已选内容](../example/demos/DateSelectedSummary.zh-CN.tsx)
+`renderSelected` 可在直接编辑时替换字段默认输入框。实例的 `focus()` 会聚焦已有名称的日历按钮。按 Enter 打开面板。

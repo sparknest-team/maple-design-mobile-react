@@ -16,14 +16,19 @@ export default function QuarterRange() {
 
   return (
     <section>
-      <MpSpace role="group" aria-label="Grouping">
-        <MpButton size="sm" variant={grouping === "endpoint" ? "tonal" : "text"} aria-pressed={grouping === "endpoint"} onClick={() => setGrouping("endpoint")}>
-          By endpoint
-        </MpButton>
-        <MpButton size="sm" variant={grouping === "part" ? "tonal" : "text"} aria-pressed={grouping === "part"} onClick={() => setGrouping("part")}>
-          Shared quarters
-        </MpButton>
-      </MpSpace>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="Grouping"
+        value={grouping}
+        options={[
+          { label: "By endpoint", value: "endpoint" },
+          { label: "Paired wheels", value: "part" },
+        ]}
+        onValueChange={next => {
+          if (next === "endpoint" || next === "part") setGrouping(next);
+        }}
+      />
       <section aria-label="Quarter range field">
         <MpDateRange {...range} editMode="popup" aria-label="Quarter range" placeholder={["Start quarter", "End quarter"]} />
       </section>

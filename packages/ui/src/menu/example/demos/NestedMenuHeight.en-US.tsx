@@ -12,8 +12,7 @@ export default function NestedMenuHeight() {
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-        <label><input type="checkbox" checked={limit} onChange={event => setLimit(event.target.checked)} />
-          Limit to 144 pixels</label>
+        <MpCheckbox checked={limit} onValueChange={next => setLimit(next === true)}>Limit to 144 pixels</MpCheckbox>
         <MpMenu options={options} popupMaxHeight={limit ? 144 : false} submenuTrigger="click">
           <MpButton>Choose a month</MpButton>
         </MpMenu>

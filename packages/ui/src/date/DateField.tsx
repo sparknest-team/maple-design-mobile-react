@@ -2,6 +2,7 @@
 import { IconCalendar } from "@maple-design/icons-react";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { useDirectPickerOpen } from "../_components/picker-field/use-direct-picker-open";
+import { fieldReadClass } from "../_components/field-edit-mode";
 import { isFieldBodyClick } from "../_components/picker-field/open-trigger";
 import type { CalendarSummaryRenderers } from "./calendar-summary";
 import { fieldsetDisablesControl } from "../_utils/use-fieldset-disabled";
@@ -89,7 +90,6 @@ export interface DateProps
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
-  panelType?: DatePickerProps["presentation"];
   popupProps?: DatePopupOptions;
   popupContainer?: DatePopupOptions["popupContainer"];
   readOnly?: boolean;
@@ -143,7 +143,6 @@ function Field({
     defaultOpen,
     onOpenChange,
     onValueChange,
-    panelType,
     popupProps,
     popupContainer,
     inputEditable = true,
@@ -383,9 +382,12 @@ function Field({
     } : {}),
     pickerProps: { ...panelOptions?.pickerProps, ...panelProps.pickerProps },
   };
+  const formattedText = empty
+    ? ""
+    : texts.filter(Boolean).join(separator ?? (range ? " ~ " : ", "));
   const summary = empty
     ? (emptyText ?? settings.emptyText ?? "-")
-    : texts.filter(Boolean).join(separator ?? (range ? " ~ " : ", "));
+    : formattedText;
   const label = attrs["aria-label"];
   const labelledBy = attrs["aria-labelledby"] ?? settings.labelId;
   const description = mergeDescription(
@@ -400,17 +402,16 @@ function Field({
         aria-label={label}
         aria-labelledby={labelledBy}
         aria-describedby={description}
-        className={["mp-field-presentation__read", className]
-          .filter(Boolean)
-          .join(" ")}
+        className={fieldReadClass(resolvedSize, settings.size, className)}
       >
         {renderRead ? renderRead({ value, text: summary }) : summary}
       </div>
     );
   const showHint = !(settings.hasOuterLabel ?? settings.labelId) && Boolean(hint ?? group?.hint);
-  if (mode !== "direct")
+  if (mode !== "direct") {
+    const dateBase = range ? "mp-date-range-picker" : "mp-date-picker";
     return (
-      <div className={className} style={style}>
+      <div className={[dateBase, `${dateBase}--${mode}`, "mp-field-presentation-host", className].filter(Boolean).join(" ")} style={style}>
         <FieldEditor<DateSelection>
           editorRef={editor}
           showAuxiliaryActions
@@ -419,14 +420,14 @@ function Field({
           referenceLoading={loading} referenceFeedback={<InputPendingFeedback/>}
           options={{
             editMode: mode,
-            size,
+            size: resolvedSize,
             openTriggerTarget,
             open: controlledOpen,
             defaultOpen,
             onOpenChange,
             popupContainer,
             beforeCommit,
-            placeholder: range ? (typeof placeholder === "string" ? placeholder || t("dateRangePlaceholder") : undefined) : placeholders[0],
+            placeholder: range ? (typeof placeholder === "string" ? placeholder || t("dateRangePlaceholder") : undefined) : (typeof placeholder === "string" ? placeholder : t("datePickerHint")),
             "aria-label": label,
             "aria-labelledby": labelledBy,
             "aria-describedby": description,
@@ -434,7 +435,7 @@ function Field({
           value={value}
           copyValue={cloneEditorValue}
           equal={sameDateInput}
-          text={!range && renderRead ? renderRead({ value, text: summary }) : summary}
+          text={formattedText}
           renderReference={range ? ({open, pending, disabledByFieldset, panelId, mountRef, activate, clearReference}) => {
             const single = !open && !texts.some(Boolean) && !Array.isArray(placeholder);
             const indexes = single ? [locks[0] && !locks[1] ? 1 : 0] : [0, 1];
@@ -464,7 +465,7 @@ function Field({
                 }
               }}>
               <FieldDecorator decorativeHint className="mp-picker-field mp-picker-field--text-reference mp-date-range" id={controlId}
-              size={resolvedSize} variant={resolvedVariant} status={fieldStatus} hint={showHint} placeholder={prompt}
+              size={resolvedSize} variant="outline" status={fieldStatus} hint={showHint} placeholder={prompt}
               prefix={prefix} suffix={<>
                 {clearReference && <FieldClearButton label={t("common.clear")} renderIcon={renderClearIcon} onClear={event => {
                   clearReference(event);
@@ -526,14 +527,12 @@ function Field({
           publishShortcut={(next) => change(next)}
           renderField={(draft, update, pending, _confirm, _error, _select, _actions, _readDraft, canInteract) => (
             <FieldPanel hosted canInteract={canInteract}
+              popupContainer={popupContainer}
               rangeField={range}
               initialEndpoint={active}
               rangeGrouping={rangeGrouping}
               exchangeTime={exchangeTime ?? dateRangePickerProps?.exchangeTime}
               {...editorPanelProps}
-              presentation={
-                panelType ?? "calendar"
-              }
               value={isEmpty(draft) ? undefined : draft}
               disabled={pending || disabled}
               readonly={readonly}
@@ -548,6 +547,7 @@ function Field({
         />
       </div>
     );
+  }
   const popupOptions = datePopupPresentationOptions(popupProps);
   const popup = (
     <div
@@ -559,14 +559,12 @@ function Field({
       {open && (
         <FieldPanel
           canInteract={canInteractDirect}
+          popupContainer={popupContainer ?? popupOptions.popupContainer}
           rangeField={range}
           initialEndpoint={active}
           rangeGrouping={rangeGrouping}
           exchangeTime={exchangeTime ?? dateRangePickerProps?.exchangeTime}
           {...editorPanelProps}
-          presentation={
-            panelType ?? "calendar"
-          }
           value={empty ? undefined : value}
           disabled={disabled}
           readonly={readonly}

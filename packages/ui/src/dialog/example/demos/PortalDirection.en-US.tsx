@@ -12,11 +12,11 @@ export default function DialogPortalDirection() {
 
   return <section>
     <div ref={source} dir="rtl">
-      <button type="button" onClick={() => setOpen(true)}>Edit delivery note</button>
+      <MpButton onClick={() => setOpen(true)}>Edit delivery note</MpButton>
       {target && <MpDialog open={open} onOpenChange={setOpen} popupContainer={target} title="Delivery note"
         confirmButtonText="Save" cancelButtonText="Cancel" closeButtonAriaLabel="Close dialog">
-        <label>Note <input defaultValue="Leave at reception" /></label>
-        <button type="button" onClick={toggleDirection}>Switch reading direction</button>
+        <label>Note <MpInput editMode="direct" defaultValue="Leave at reception" /></label>
+        <MpButton size="sm" onClick={toggleDirection}>Switch reading direction</MpButton>
       </MpDialog>}
     </div>
     <div ref={setTarget} dir="ltr" />

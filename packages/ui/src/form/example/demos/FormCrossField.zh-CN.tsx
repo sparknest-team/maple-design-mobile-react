@@ -138,10 +138,10 @@ export default function FormCrossField() {
       <p role="status">
         结果：{result}；提交次数：{submissions}
       </p>
-      <MpSpace wrap>
-        <MpButton htmlType="button" aria-pressed={paused} onClick={() => setPaused((prev) => !prev)}>
+      <MpSpace wrap align="center">
+        <MpCheckbox checked={paused} onValueChange={(next) => setPaused(next === true)}>
           暂停跨字段校验
-        </MpButton>
+        </MpCheckbox>
         <MpButton htmlType="button" disabled={!pendingCount} onClick={complete}>
           返回跨字段结果
         </MpButton>

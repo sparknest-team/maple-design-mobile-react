@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { CalendarMonths } from "../CalendarMonths";
@@ -30,6 +31,64 @@ it("windows a century, preserves a fractional scroll position on parent echo and
   fireEvent.scroll(scroll);
   expect(props.onNavigate).toHaveBeenLastCalledWith("2000-01-10");
   expect(props.onSelect).not.toHaveBeenCalled();
+});
+it("does not runaway-prepend or snap fractional scroll during fast upward scrolling and scrollbar dragging", () => {
+  let latestPicker = "2026-11-01";
+  const onNavigate = vi.fn();
+  const onSelect = vi.fn();
+  function Harness() {
+    const [picker, setPicker] = useState("2026-11-01");
+    latestPicker = picker;
+    return (
+      <CalendarMonths
+        pickerValue={picker}
+        onNavigate={(next) => {
+          onNavigate(next);
+          setPicker(Array.isArray(next) ? next[0]! : next);
+        }}
+        onSelect={onSelect}
+      />
+    );
+  }
+  const { container } = render(<Harness />);
+  const scroll = container.querySelector<HTMLElement>(
+    ".mp-calendar-viewport__scroll",
+  )!;
+  expect(scroll.parentElement?.dataset.totalMonths).toBe("25");
+
+  // Upward scroll by 1 month (near bottom of 2026-10) must not expand bounds or snap to top of month.
+  scroll.scrollTop = 11 * 320 + 280;
+  fireEvent.scroll(scroll);
+  expect(latestPicker).toBe("2026-10-01");
+  expect(scroll.parentElement?.dataset.totalMonths).toBe("25");
+  expect(scroll.scrollTop).toBe(11 * 320 + 280);
+
+  // Fast upward scroll into top threshold (index 1 = 2025-12) prepends once without runaway loop.
+  scroll.scrollTop = 1 * 320 + 24;
+  fireEvent.scroll(scroll);
+  expect(latestPicker).toBe("2025-12-01");
+  expect(scroll.parentElement?.dataset.totalMonths).toBe("49");
+  expect(scroll.scrollTop).toBe(25 * 320 + 24);
+
+  // Follow-up native scroll event emitted by programmatic scrollTop adjustment must be a no-op.
+  const callsAfterPrepend = onNavigate.mock.calls.length;
+  fireEvent.scroll(scroll);
+  expect(onNavigate).toHaveBeenCalledTimes(callsAfterPrepend);
+  expect(scroll.parentElement?.dataset.totalMonths).toBe("49");
+  expect(scroll.scrollTop).toBe(25 * 320 + 24);
+
+  // Dragging scrollbar thumb directly to top holds bounds steady until mouseup, then extends once.
+  fireEvent.mouseDown(scroll, { button: 0 });
+  for (let i = 0; i < 5; i++) {
+    scroll.scrollTop = 0;
+    fireEvent.scroll(scroll);
+  }
+  expect(scroll.parentElement?.dataset.totalMonths).toBe("49");
+  act(() => {
+    fireEvent.mouseUp(window);
+  });
+  expect(scroll.parentElement?.dataset.totalMonths).toBe("73");
+  expect(scroll.scrollTop).toBe(24 * 320);
 });
 it("renders all requested months without virtualization and selects leap days within the bounds", () => {
   const props = {

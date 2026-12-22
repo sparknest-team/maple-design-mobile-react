@@ -40,7 +40,7 @@
 
 <demo src="../example/demos/DateRangeGrouping.zh-CN.tsx"></demo>
 
-### 日期范围限制
+### 边界和端点禁用
 
 <demo src="../example/demos/DateRangeLimits.zh-CN.tsx"></demo>
 
@@ -50,13 +50,9 @@
 
 <demo src="../example/demos/DateRangeAppearanceComparison.zh-CN.tsx"></demo>
 
-### 自定义日期范围分隔符
+### 自定义分隔符
 
 <demo src="../example/demos/DateRangeSeparator.zh-CN.tsx"></demo>
-
-### 选择类型总览
-
-<demo src="../example/demos/DateRangeTypes.zh-CN.tsx"></demo>
 
 ## 值模型与输入
 
@@ -70,9 +66,13 @@
 
 <demo src="../example/demos/DateRangeZonedField.zh-CN.tsx"></demo>
 
-### 日历模式
+### 交互模式
 
 <demo src="../example/demos/DateRangeCalendarMode.zh-CN.tsx"></demo>
+
+### 选择类型
+
+<demo src="../example/demos/DateRangeTypes.zh-CN.tsx"></demo>
 
 ### 搭配 FormItem
 
@@ -88,7 +88,7 @@
 
 <demo src="../example/demos/RejectedClose.zh-CN.tsx"></demo>
 
-### 快捷选项与受控日历视口
+### 字段视口与快捷项事件
 
 <demo src="../example/demos/DateRangeFieldTools.zh-CN.tsx"></demo>
 
@@ -96,21 +96,21 @@
 
 <demo src="../example/demos/DateRangeEntryBoundary.zh-CN.tsx"></demo>
 
-### 受控弹层位置
+### 透传配置边界与优先级
 
 <demo src="../example/demos/PopupPlacement.zh-CN.tsx"></demo>
 
-### 面板打开区域
+### 复制与编辑
 
 <demo src="../example/demos/OpenTriggerTarget.zh-CN.tsx"></demo>
 
-### 清空日期范围
+### 编辑草稿中的清空
 
 <demo src="../example/demos/DateRangeReferenceClear.zh-CN.tsx"></demo>
 
 ## DateRangePicker {#date-range-picker}
 
-### 独立面板
+### 基本使用
 
 <demo src="../example/demos/DateRangePickerBasic.zh-CN.tsx"></demo>
 
@@ -118,7 +118,7 @@
 
 <demo src="../example/demos/DateRangePickerEndpointLock.zh-CN.tsx"></demo>
 
-### 响应式日期面板
+### 独立面板窄屏与组合布局
 
 <demo src="../../date/example/demos/ResponsiveDatePanels.zh-CN.tsx"></demo>
 
@@ -126,7 +126,7 @@
 
 <demo src="../example/demos/DateRangePickerReadOnly.zh-CN.tsx"></demo>
 
-### 日历模式
+### 交互模式
 
 <demo src="../example/demos/DateRangePickerCalendar.zh-CN.tsx"></demo>
 
@@ -137,61 +137,3 @@
 ### 年 / 月范围
 
 <demo src="../example/demos/DateRangePickerType.zh-CN.tsx"></demo>
-
-## 更多示例
-
-### 自定义已选日期
-
-<demo src="../example/demos/DateRangeSelectedSummary.zh-CN.tsx"></demo>
-
-### 自定义打开与清空按钮
-
-<demo src="../example/demos/DateRangeFieldIcons.zh-CN.tsx"></demo>
-
-### 锁定范围端点
-
-<demo src="../example/demos/DateRangeEndpointLocks.zh-CN.tsx"></demo>
-
-### 打开起始或结束日期
-
-<demo src="../example/demos/DateRangeEndpointEntry.zh-CN.tsx"></demo>
-
-### 日期文本输入
-
-<demo src="../../date/example/demos/DateTextEntry.zh-CN.tsx"></demo>
-
-### 日期时间范围面板示例
-
-<demo src="../example/demos/DateRangePickerExample.zh-CN.tsx"></demo>
-
-### 面板配置
-
-<demo src="../example/demos/DateRangePickerOptions.zh-CN.tsx"></demo>
-
-### 今日标记与范围选择
-
-<demo src="../../date/example/demos/DateCurrentRange.zh-CN.tsx"></demo>
-
-### 半小时快捷时间
-
-<demo src="../example/demos/QuickTimeChoices.zh-CN.tsx"></demo>
-
-### 单日期与范围面板快捷选项
-
-<demo src="../../date/example/demos/DatePanelTools.zh-CN.tsx"></demo>
-
-### 范围顺序与快捷选择
-
-先选中结束端，试选早于开始日期的一天。弹层编辑的提示显示在底部操作区上方，直接编辑与独立面板的提示显示在日期和时间切换按钮旁。改成有效日期或选择快捷范围后，再确认保存。
-
-<demo src="../example/demos/DateRangeOrderReview.zh-CN.tsx"></demo>
-
-### 跨夏令时的日期范围
-
-<demo src="../example/demos/DateRangeTimeZones.zh-CN.tsx"></demo>
-
-### 编辑回拨后第二次出现的时间
-
-重新选择开始日期可保留精确时间戳。编辑时间时，最小值排除了第一次出现的 01:30。
-
-<demo src="../example/demos/DateRangeRepeatedHour.zh-CN.tsx"></demo>

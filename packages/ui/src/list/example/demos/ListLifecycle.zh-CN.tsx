@@ -20,15 +20,15 @@ export default function ListLifecycle() {
   return (
     <div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-        <button type="button" onClick={() => { setNextParcel(null); setVisible(value => !value); }}>
+        <MpButton size="sm" onClick={() => { setNextParcel(null); setVisible(value => !value); }}>
           {visible ? "隐藏列表" : "恢复列表位置"}
-        </button>
-        <button type="button" disabled={!visible} onClick={() => list.current?.scrollIntoView({ key: 50 })}>
+        </MpButton>
+        <MpButton size="sm" disabled={!visible} onClick={() => list.current?.scrollIntoView({ key: 50 })}>
           定位包裹 50
-        </button>
-        <button type="button" disabled={visible} onClick={() => { setNextParcel(80); setVisible(true); }}>
+        </MpButton>
+        <MpButton size="sm" disabled={visible} onClick={() => { setNextParcel(80); setVisible(true); }}>
           恢复并定位包裹 80
-        </button>
+        </MpButton>
       </div>
       <Activity mode={visible ? "visible" : "hidden"}>
         <MpList ref={list} data={rows}

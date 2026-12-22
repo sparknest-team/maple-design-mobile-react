@@ -4,9 +4,9 @@
 - [今日标记与范围选择](../../date/example/demos/DateCurrentRange.zh-CN.tsx)
 - [响应式日期面板](../../date/example/demos/ResponsiveDatePanels.zh-CN.tsx)
 
-[半小时快捷时间](../example/demos/QuickTimeChoices.zh-CN.tsx)
-
 [季度范围](../example/demos/QuarterRange.zh-CN.tsx)
+
+年、月、季度范围默认使用并排滚轮同时选择起止端；设置 `rangeGrouping="endpoint"` 可切换为单组滚轮按起止端编辑。
 
 [日期范围限制](../example/demos/DateRangeLimits.zh-CN.tsx)
 
@@ -26,7 +26,7 @@
 
 按端点编辑时，受控值可以用 `[null, null]` 表示两个空日期。开启确认后，只选一端会保留草稿，选齐并确认后才会触发 `onChange`。
 
-`DateRangePicker` 默认按日期和时间分组（`rangeGrouping="part"`）。即使设置了 `presentation="picker"`，日期页也会保留日历。空范围从第一次选择开始建立草稿，选齐起止日期后才能确认。
+`DateRangePicker` 默认按日期和时间分组（`rangeGrouping="part"`）。即使设置了 `interactiveMode="picker"`，日期页也会保留日历。空范围从第一次选择开始建立草稿，选齐起止日期后才能确认。
 
 「此刻」默认显示。点击它会更新正在编辑的开始或结束日期，并保留另一端的草稿。点击「确认」后才会提交整个范围。传入 `showNowButton={false}` 可隐藏「此刻」。
 
@@ -36,7 +36,7 @@
 
 滚轮字段按传入顺序显示。请传入非空列表，每个字段名只写一次。例如，`timeFields={["minute", "hour"]}` 会将分钟列排在小时列前面。模型格式包含秒时，编辑这两列会保留当前选值中的秒。 日期滚轮的年、月、日顺序可通过 `dateFields` 设置。
 
-若要通过滚轮分别编辑两个端点，请同时设置 `rangeGrouping="endpoint"`、`presentation="picker"`。启用 `showTime` 时，日期旁的半小时快选只调整当前端点，详细时间页按 `timeFields` 显示时间列。
+若要通过滚轮分别编辑两个端点，请同时设置 `rangeGrouping="endpoint"`、`interactiveMode="picker"`。启用 `showTime` 时，日期旁的半小时快选只调整当前端点，详细时间页按 `timeFields` 显示时间列。
 
 在日历中分别编辑起止日期时，只高亮当前端点。切换端点会移动高亮，并保留已编辑的草稿。
 
@@ -64,11 +64,9 @@
 
 ## DateRangePicker
 
-[面板配置与交互示例](../example/demos/DateRangePickerOptions.zh-CN.tsx)
-
 [单日期与范围面板快捷选项](../../date/example/demos/DatePanelTools.zh-CN.tsx)
 
-[独立面板示例](../example/demos/DateRangePickerExample.zh-CN.tsx)
+[独立面板示例](../example/demos/DateRangePickerBasic.zh-CN.tsx)
 
 日期范围快捷项须保留所有锁定端点。在面板配置示例中锁定开始日期并打开快捷选择，仍可延长结束日期。点击确认后才提交新范围。
 
@@ -80,16 +78,16 @@
 
 [尺寸与外观对照](../example/demos/DateRangeAppearanceComparison.zh-CN.tsx)
 
-[端点锁定与面板关闭示例](../example/demos/DateRangeEndpointLocks.zh-CN.tsx)
+[端点锁定示例](../example/demos/DateRangePickerEndpointLock.zh-CN.tsx)
 
 ## 自定义字段按钮
 
-直接编辑时，`renderSuffixIcon` 接收 `focus` 和 `popupOpen`，返回原生打开按钮中的内容。`renderClearIcon` 提供 `buttonProps`，也可调用 `clear(event)`。[自定义打开与清空按钮](../example/demos/DateRangeFieldIcons.zh-CN.tsx) 弹层的字段清空按钮也支持自定义，确认后才保存空范围。
+直接编辑时，`renderSuffixIcon` 接收 `focus` 和 `popupOpen`，返回原生打开按钮中的内容。`renderClearIcon` 提供 `buttonProps`，也可调用 `clear(event)`。弹层的字段清空按钮也支持自定义，确认后才保存空范围。
 
 ## 自定义已选内容
 
-`renderSelected` 可在直接编辑时替换字段默认输入框。实例的 `focus()` 会聚焦已有名称的日历按钮。按 Enter 打开面板。[自定义已选内容](../example/demos/DateRangeSelectedSummary.zh-CN.tsx) 弹层字段也支持自定义已选内容。
+`renderSelected` 可在直接编辑时替换字段默认输入框。实例的 `focus()` 会聚焦已有名称的日历按钮。按 Enter 打开面板。弹层字段也支持自定义已选内容。
 
 ## 从指定端点打开
 
-弹层会从触发的开始或结束日期进入编辑。也可以调用 `focus(1)` 直接进入结束端；结束端禁用时进入可编辑的开始端。[完整示例](../example/demos/DateRangeEndpointEntry.zh-CN.tsx)
+弹层会从触发的开始或结束日期进入编辑。也可以调用 `focus(1)` 直接进入结束端；结束端禁用时进入可编辑的开始端。

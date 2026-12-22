@@ -11,24 +11,19 @@ export default function DateRangeGrouping() {
 
   return (
     <div style={{ display: "grid", justifyItems: "start", gap: 12, maxWidth: "100%" }}>
-      <MpSpace role="group" aria-label="Range grouping">
-        <MpButton
-          size="sm"
-          variant={grouping === "endpoint" ? "tonal" : "text"}
-          aria-pressed={grouping === "endpoint"}
-          onClick={() => setGrouping("endpoint")}
-        >
-          By endpoint
-        </MpButton>
-        <MpButton
-          size="sm"
-          variant={grouping === "part" ? "tonal" : "text"}
-          aria-pressed={grouping === "part"}
-          onClick={() => setGrouping("part")}
-        >
-          Shared calendar
-        </MpButton>
-      </MpSpace>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="Range grouping"
+        value={grouping}
+        options={[
+          { label: "By endpoint", value: "endpoint" },
+          { label: "Shared calendar", value: "part" },
+        ]}
+        onValueChange={next => {
+          if (next === "endpoint" || next === "part") setGrouping(next);
+        }}
+      />
       <MpCheckbox editMode="direct" checked={withTime} onValueChange={next => setWithTime(next === true)}>
         Include time
       </MpCheckbox>

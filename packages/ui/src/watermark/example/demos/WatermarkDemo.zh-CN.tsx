@@ -11,22 +11,20 @@ export default function ShipmentManifest() {
   const [rotated, setRotated] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={repeat} onChange={event => setRepeat(event.target.checked)} />
-        重复水印
-      </label>
-      <label>
-        <input type="checkbox" checked={image} onChange={event => setImage(event.target.checked)} />
-        使用验货章
-      </label>
-      <label>
-        <input type="checkbox" checked={grayscale} onChange={event => setGrayscale(event.target.checked)} />
-        灰度
-      </label>
-      <label>
-        <input type="checkbox" checked={rotated} onChange={event => setRotated(event.target.checked)} />
-        旋转水印
-      </label>
+      <MpSpace wrap>
+        <MpCheckbox checked={repeat} onValueChange={next => setRepeat(next === true)}>
+          重复水印
+        </MpCheckbox>
+        <MpCheckbox checked={image} onValueChange={next => setImage(next === true)}>
+          使用验货章
+        </MpCheckbox>
+        <MpCheckbox checked={grayscale} onValueChange={next => setGrayscale(next === true)}>
+          灰度
+        </MpCheckbox>
+        <MpCheckbox checked={rotated} onValueChange={next => setRotated(next === true)}>
+          旋转水印
+        </MpCheckbox>
+      </MpSpace>
       <MpWatermark image={image ? seal : undefined} grayscale={grayscale} rotate={rotated ? -22 : 0} content="内部预览" repeat={repeat} style={{minHeight: 180}}>
         <h3>发货清单</h3>
       </MpWatermark>

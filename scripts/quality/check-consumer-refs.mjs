@@ -24,7 +24,7 @@ try {
   assert.equal(document.activeElement.getAttribute('role'), 'combobox')
   await act(async () => root.render(createElement(Select, { ...selectProps, editMode: 'popup' })))
   assert.equal(selectRef.current, selectHandle)
-  const selectReference = document.querySelector('button[aria-label="Recorded route"]')
+  const selectReference = document.querySelector('[role="button"][aria-label="Recorded route"]')
   await act(async () => selectHandle.focus())
   assert.equal(document.activeElement, selectReference)
   assert.equal(document.querySelector('[role="dialog"]'), null)
@@ -300,7 +300,7 @@ try {
   await act(async () => document.querySelector('button[name="reset-edit"]').click())
   assert.equal(nativeField.current.value, 'A01')
 
-  const reference = document.querySelector('button[aria-label="Customer"]')
+  const reference = document.querySelector('[role="button"][aria-label="Customer"]')
   await act(async () => customerEditor.current.select())
   let draft = customerRef.current
   assert.equal(document.activeElement, draft)
@@ -538,7 +538,7 @@ try {
   await act(async () => customRangeRef.current.focus(1))
   assert.equal(document.activeElement, customRangeTrigger)
   await act(async () => customRangeTrigger.click())
-  assert.match(document.querySelector('.mp-date-range-picker__summary[aria-pressed=true]')?.textContent ?? '', /2026-11-20/)
+  assert.equal(document.querySelector('.mp-date-panel__endpoint-tab[aria-pressed=true]')?.dataset.rangeEndpoint, '1')
   await act(async () => customRangeRef.current.blur())
   assert.equal(customRangeTrigger.getAttribute('aria-expanded'), 'false')
 
@@ -554,7 +554,7 @@ try {
   await act(async () => dates[1].dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true })))
   const rangeEditor = document.getElementById(dates[1].getAttribute('aria-controls'))
   assert.equal(rangeEditor?.getAttribute('role'), 'dialog')
-  assert.match(rangeEditor.querySelector('.mp-date-range-picker__summary[aria-pressed=true]')?.textContent ?? '', /2026-11-20/)
+  assert.equal(rangeEditor.querySelector('.mp-date-panel__endpoint-tab[aria-pressed=true]')?.dataset.rangeEndpoint, '1')
   await act(async () => rangeEditor.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
   assert.equal(document.activeElement, dates[1])
 

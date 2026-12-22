@@ -17,7 +17,7 @@ export default function DateTimePresentation() {
         valueFormat="YYYY-MM-DD HH:mm"
       />
       <MpDatePicker
-        presentation="picker"
+        interactiveMode="picker"
         pickerProps={{ optionHeight: 36, optionCount: 4 }}
       />
     </MpSpace>

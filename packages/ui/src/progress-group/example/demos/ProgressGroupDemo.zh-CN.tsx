@@ -13,10 +13,22 @@ export default function ProgressGroupDemo() {
   const items = visible ? initialItems : [];
   return (
     <MpSpace direction="column" size="24px" data-demo-capacity>
-      <MpSpace wrap>
-        <MpButton onClick={() => setMax(value => value === 100 ? 200 : 100)}>容量：{max}</MpButton>
-        <MpButton onClick={() => setVisible(value => !value)}>{visible ? "清空数据" : "恢复数据"}</MpButton>
-        <MpButton onClick={() => setTooltip(value => !value)}>提示：{tooltip ? "开" : "关"}</MpButton>
+      <MpSpace wrap align="center">
+        <MpRadio.Group
+          variant="enclosed"
+          size="sm"
+          aria-label="容量上限"
+          value={max}
+          options={[
+            { label: "容量 100", value: 100 },
+            { label: "容量 200", value: 200 },
+          ]}
+          onValueChange={next => {
+            if (next === 100 || next === 200) setMax(next);
+          }}
+        />
+        <MpCheckbox checked={visible} onValueChange={next => setVisible(next === true)}>显示数据</MpCheckbox>
+        <MpCheckbox checked={tooltip} onValueChange={next => setTooltip(next === true)}>显示提示</MpCheckbox>
       </MpSpace>
       <MpProgressGroup items={items} max={max} tooltip={tooltip} showText aria-label="线形容量" />
       <MpProgressGroup mode="circle" items={items} max={max} tooltip={tooltip} showText aria-label="环形容量" />

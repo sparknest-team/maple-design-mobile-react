@@ -5,7 +5,7 @@ export default function NoticeBarPausable() {
   return (
     <MpNoticeBar scrollable paused={paused} text="This notice can be paused so you can continue reading."
       action={
-        <MpButton htmlType="button" variant="text" aria-pressed={paused} onClick={() => setPaused(value => !value)}>
+        <MpButton htmlType="button" size="xs" variant="text" onClick={() => setPaused(value => !value)}>
           {paused ? "Resume scrolling" : "Pause scrolling"}
         </MpButton>
       }

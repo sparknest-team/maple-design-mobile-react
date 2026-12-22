@@ -31,25 +31,29 @@ export default function SelectAsyncReplacement() {
 
   return <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
     <div style={{ display: "grid", gap: 8, maxWidth: 420 }}>
-      <label>{"Option source"}
-        <select value={source} onChange={event => {
-          const next = event.currentTarget.value;
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="Option source"
+        value={source}
+        options={[
+          { label: "North catalog", value: "north" },
+          { label: "South catalog", value: "south" },
+          { label: "Empty array", value: "empty" },
+        ]}
+        onValueChange={next => {
           if (next === "north" || next === "south" || next === "empty") setSource(next);
-        }}>
-          <option value="north">{"North catalog"}</option>
-          <option value="south">{"South catalog"}</option>
-          <option value="empty">{"Empty array"}</option>
-        </select>
-      </label>
+        }}
+      />
       <MpSelect editMode="direct" aria-label="Replace option source" placeholder="Choose a relay"
         options={source === "north" ? north : source === "south" ? south : empty} />
       <div>
         {requests.map(request => <p key={request.name}>
           {request.name} · <RequestStatus signal={request.signal} />{" "}
-          <button type="button" onClick={() => {
+          <MpButton size="xs" onClick={() => {
             request.complete();
             setRequests(current => current.filter(item => item !== request));
-          }}>{"Resolve" + " " + request.name}</button>
+          }}>{"Resolve" + " " + request.name}</MpButton>
         </p>)}
       </div>
     </div>

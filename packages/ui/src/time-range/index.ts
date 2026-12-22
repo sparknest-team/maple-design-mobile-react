@@ -13,7 +13,6 @@ export type TimeRangeReadSlotProps = Parameters<NonNullable<TimeRangeProps["rend
 export type TimeRangeActionsSlotProps = Parameters<NonNullable<TimeRangeProps["renderActions"]>>[0];
 export type { TimeInstance as TimeRangeExpose } from "../time/Time";
 export type TimeRangeEditMode = NonNullable<TimeRangeProps["editMode"]>;
-export type TimeRangePickerPresentation = NonNullable<import("./TimeRangePicker").TimeRangePickerProps["presentation"]>;
 export type { TimePickerField } from "../_components/picker-field/fields";
 
 export type TimeRangeEmits = Pick<TimeRangeProps,

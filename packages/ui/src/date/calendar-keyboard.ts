@@ -5,7 +5,8 @@ export function moveCalendarFocus(e: KeyboardEvent<HTMLDivElement>, columns: num
   if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.nativeEvent.isComposing || e.keyCode === 229) return;
   const target = e.target as HTMLElement;
   const cell = target.closest("button");
-  const items = Array.from(e.currentTarget.children);
+  const nested = e.currentTarget.querySelectorAll("button[data-temporal-cell]");
+  const items = nested.length ? Array.from(nested) : Array.from(e.currentTarget.children);
   const index = cell ? items.indexOf(cell) : -1;
   if (!cell || index < 0 || (target !== cell && target.closest("input,textarea,select,[contenteditable]"))) return;
   const rtl = anchorDirection(cell) === "rtl";

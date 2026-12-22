@@ -4,10 +4,9 @@ export default function DecorativeDateHint() {
   const [hint, setHint] = useState(true);
   return (
     <section>
-      <label>
-        <input type="checkbox" checked={hint} onChange={event => setHint(event.target.checked)} />
+      <MpCheckbox checked={hint} onValueChange={next => setHint(next === true)}>
         Float the date hint
-      </label>
+      </MpCheckbox>
       <MpDate editMode="direct" hint={hint} placeholder="Pick a date" aria-label="Arrival date" />
     </section>
   );

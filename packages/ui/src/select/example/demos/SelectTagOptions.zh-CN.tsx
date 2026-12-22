@@ -13,7 +13,7 @@ export default function SelectTagOptions() {
   return (
     <MpLocaleProvider locale="zh-CN" messages={{"zh-CN": zhCN}}>
       <div style={{ maxWidth: 400 }}>
-        <label><input type="checkbox" checked={fold} onChange={event => setFold(event.currentTarget.checked)} /> 折叠多余标签</label>
+        <MpCheckbox checked={fold} onValueChange={next => setFold(next === true)}>折叠多余标签</MpCheckbox>
         <MpSelect aria-label="订单标签" editMode="direct" multiple value={value} options={options}
           maxTagCount={fold ? 1 : 0} tagNowrap onValueChange={next => setValue(Array.isArray(next) ? next.filter(item => typeof item === "string") : [])} />
         <output>{JSON.stringify(value)}</output>

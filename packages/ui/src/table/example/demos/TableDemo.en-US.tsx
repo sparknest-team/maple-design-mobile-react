@@ -24,19 +24,19 @@ export default function DispatchManifest() {
     <MpTable stickyHeader columnResizable {...config}
     data={southOnly ? shipments.filter(row => row.id === "B01") : shipments}
     renderActions={({dataIndex}) => dataIndex === "warehouse.name" && (
-      <button type="button" aria-pressed={southOnly} onClick={() => setSouthOnly(!southOnly)}>South only</button>
+      <MpCheckbox size="sm" checked={southOnly} onValueChange={next => setSouthOnly(next === true)}>South only</MpCheckbox>
     )}
     summary summaryText="Page total"
     extraColumn={{width: 72}}
     renderExtraHeader={() => "Actions"}
     renderExtraCell={({record}) => (
-      <button type="button" aria-label={`Select ${record.id}`} onClick={() => setSelected(record.id)}>Select</button>
+      <MpButton size="xs" aria-label={`Select ${record.id}`} onClick={() => setSelected(record.id)}>Select</MpButton>
     )}
     pagination={{ defaultPageSize: 1 }}
     renderPagination={({ page, pageSize, total, onChange }) => <>
-      <button type="button" disabled={page === 1} onClick={() => onChange(page - 1)}>Previous page</button>
+      <MpButton size="xs" disabled={page === 1} onClick={() => onChange(page - 1)}>Previous page</MpButton>
       <span>{page} / {Math.ceil(total / pageSize)}</span>
-      <button type="button" disabled={page * pageSize >= total} onClick={() => onChange(page + 1)}>Next page</button>
+      <MpButton size="xs" disabled={page * pageSize >= total} onClick={() => onChange(page + 1)}>Next page</MpButton>
     </>} />
     <output aria-live="polite">{selected && `Selected shipment ${selected}`}</output>
   </>;

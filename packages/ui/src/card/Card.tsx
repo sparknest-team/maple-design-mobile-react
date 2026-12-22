@@ -28,7 +28,7 @@ export type CardInstance = HTMLDivElement;
 export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   variant?: CardVariant; size?: CardSize; direction?: CardDirection; hoverable?: boolean; footerAlign?: CardFooterAlign;
   titleStyle?: CSSProperties; title?: ReactNode; headingLevel?: CardHeadingLevel; subtitle?: ReactNode; description?: ReactNode;
-  topDivider?: boolean; bottomDivider?: boolean; imageSrc?: string; imageFit?: CardFit;
+  topDivider?: boolean; bottomDivider?: boolean; flush?: boolean; imageSrc?: string; imageFit?: CardFit;
   imageHeight?: string | number; imageWidth?: string | number; imageAlt?: string; elevation?: boolean | number;
   ripple?: boolean; floating?: boolean; floatingDuration?: number; ariaLabel?: string; ariaLabelledby?: string;
   closeButtonAriaLabel?: string; onFloatingChange?: (value: boolean) => void;
@@ -68,6 +68,7 @@ export const cardProps = {
   description: String,
   topDivider: Boolean,
   bottomDivider: Boolean,
+  flush: Boolean,
   imageSrc: String,
   imageFit: { type: String, default: 'cover' },
   imageHeight: [String, Number],
@@ -90,7 +91,7 @@ function length(value?: number | string) {
 }
 const CardControl = forwardRef<CardInstance, CardProps>(function Card({
   variant = "outline", size, direction = "column", hoverable, footerAlign = "end", titleStyle, title, headingLevel, subtitle,
-  description, topDivider, bottomDivider, imageSrc, imageFit = "cover", imageHeight, imageWidth, imageAlt, elevation = 0,
+  description, topDivider, bottomDivider, flush, imageSrc, imageFit = "cover", imageHeight, imageWidth, imageAlt, elevation = 0,
   ripple, floating = false, floatingDuration = 250, ariaLabel, ariaLabelledby, closeButtonAriaLabel, onFloatingChange, onClick,
   cover, header, titleAction, footer, floatingContent, closeButton, children, className, ...attrs
 },ref) {
@@ -118,7 +119,7 @@ const CardControl = forwardRef<CardInstance, CardProps>(function Card({
   const ancestry = useFloatingCard(panel, holder, content, open, duration, close, opening.opener, requested);
   const label = attrs["aria-label"] ?? ariaLabel, labelledBy = attrs["aria-labelledby"] ?? ariaLabelledby;
   const classes = ["mp-card","mp-card--size-" + density,"mp-card--variant-" + variant, row && "mp-card--direction-row",
-    direction === "row-reverse" && "mp-card--direction-row-reverse", hoverable && "mp-card--hoverable",
+    direction === "row-reverse" && "mp-card--direction-row-reverse", hoverable && "mp-card--hoverable", flush && "mp-card--flush",
     variant === "default" && elevationClass(elevation === true ? 1 : elevation),className];
   const titleNode = hasContent(title) && createElement(headingLevel ? "h" + headingLevel : "span",{className:name("title-text")},title);
   return <CardAncestors.Provider value={ancestry}><div {...attrs} ref={attachCard} className={classes.filter(Boolean).join(" ")}

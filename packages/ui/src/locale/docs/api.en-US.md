@@ -1,10 +1,10 @@
-## Locale API
+## API
 
 Import `Locale`, built-in language packs, and dictionary helpers from `@maple-design/ui-react/locale`.
 
 Maple exports `zhCN`, `enUS`, `zhTW`, `zhHK`, `jaJP`, and `faIR`. Simplified Chinese (`"zh-CN"`) is registered and selected initially. For scoped subtree translations and reading direction, use `LocaleProvider`.
 
-### Dictionary Store and Lookup API
+### Locale Methods
 
 Each member below is available both as a named export and as a property on `Locale`:
 
@@ -17,3 +17,35 @@ Each member below is available both as a named export and as a property on `Loca
 | `messages` | `Record<string, Partial<Message>>` | Exposes all dictionaries registered in the global store. |
 | `currentMessage` | `Partial<Message>` | Exposes the currently active global dictionary object. |
 | `useLocale` | `<T extends object = Message>() => LocaleStore<T>` | Creates an isolated dictionary store for the calling component and subscribes to its updates. |
+
+## Types
+
+```ts
+import {
+  zhCN,
+  enUS,
+  zhTW,
+  zhHK,
+  jaJP,
+  faIR,
+  messages,
+  currentMessage,
+  useCurrentMessage,
+  useLocale,
+  Locale,
+} from '@maple-design/ui-react'
+
+import {
+  type Message,
+} from '@maple-design/ui-react/locale'
+```
+
+## CSS Variables
+
+<!-- component-css-variables:start -->
+
+This component declares no independent public CSS variables. Use the configuration and layout APIs documented on this page.
+
+Internal custom properties and measurement values are implementation details and are not customization APIs.
+
+<!-- component-css-variables:end -->

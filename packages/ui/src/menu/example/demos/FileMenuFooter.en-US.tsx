@@ -15,8 +15,8 @@ export default function FileMenuFooter() {
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <div>
-        <button type="button" onClick={() => { saved.current = menu.current; }}>Save menu instance</button>
-        <button type="button" onClick={readStatus}>Read menu status</button>
+        <MpButton size="sm" onClick={() => { saved.current = menu.current; }}>Save menu instance</MpButton>
+        <MpButton size="sm" onClick={readStatus}>Read menu status</MpButton>
         <MpMenu ref={menu} options={actions} footer={
           <div style={{ padding: 8 }}>
             <MpButton size="xs" onClick={() => { menu.current?.close(); menu.current?.focusReference(); }}>

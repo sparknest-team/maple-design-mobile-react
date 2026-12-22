@@ -14,9 +14,15 @@
 
 ## 外观与展示
 
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+<demo src="../example/demos/Appearance.zh-CN.tsx"></demo>
+
 ### 字段外壳与配置边界
 
-切换浮动提示、错误状态和边框，查看时间范围字段的外观变化。
+切换浮动提示和错误状态，查看时间范围字段的外观变化。
 
 <demo src="../example/demos/FieldAppearance.zh-CN.tsx"></demo>
 
@@ -94,10 +100,6 @@
 
 ## TimeRangePicker {#time-range-picker}
 
-### 基本使用
-
-<demo src="../example/demos/PickerBasic.zh-CN.tsx"></demo>
-
 ### 纯面板确认与禁用选项
 
 <demo src="../example/demos/TimeRangePanelDemo.zh-CN.tsx"></demo>
@@ -105,6 +107,14 @@
 ### 列滚轮含秒
 
 <demo src="../example/demos/TimeRangeSeconds.zh-CN.tsx"></demo>
+
+### 基本使用
+
+<demo src="../example/demos/PickerBasic.zh-CN.tsx"></demo>
+
+### 24小时格式与秒
+
+<demo src="../example/demos/Picker24HourSeconds.zh-CN.tsx"></demo>
 
 ### 只读
 
@@ -117,29 +127,3 @@
 ### 操作栏
 
 <demo src="../example/demos/PickerActions.zh-CN.tsx"></demo>
-
-## 更多示例
-
-### 受控关闭被拒绝
-
-<demo src="../example/demos/RejectedClose.zh-CN.tsx"></demo>
-
-### 时间范围自动标签
-
-<demo src="../example/demos/TimeRangeForm.zh-CN.tsx"></demo>
-
-### 聚焦起止时间
-
-<demo src="../example/demos/TimeRangeEndpointFocus.zh-CN.tsx"></demo>
-
-### 表单与自定义分隔符
-
-<demo src="../example/demos/DeliveryWindowForm.zh-CN.tsx"></demo>
-
-### 跨日服务时段
-
-<demo src="../example/demos/TimeRangeDemo.zh-CN.tsx"></demo>
-
-### 面板配置速览
-
-<demo src="../example/demos/TimeRangePickerOptions.zh-CN.tsx"></demo>

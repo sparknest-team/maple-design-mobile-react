@@ -18,10 +18,23 @@ export default function FormReadingPlaceholders() {
   return (
     <MpSpace direction="column" align="stretch">
       <p style={{ margin: 0 }}>初始阅读模式：姓名显示“-”，编号和昵称使用各自覆盖；数量 0 仍显示 0。</p>
-      <MpSpace wrap>
-        <MpButton onClick={() => setReading((prev) => !prev)}>切换阅读/编辑</MpButton>
-        <MpButton onClick={() => setEmptyText("暂无")}>使用“暂无”</MpButton>
-        <MpButton onClick={() => setEmptyText("-")}>使用默认“-”</MpButton>
+      <MpSpace wrap align="center">
+        <MpCheckbox checked={reading} onValueChange={next => setReading(next === true)}>
+          阅读模式
+        </MpCheckbox>
+        <MpRadio.Group
+          variant="enclosed"
+          size="sm"
+          aria-label="空值占位文案"
+          value={emptyText}
+          options={[
+            { label: '默认 "-"', value: "-" },
+            { label: '使用“暂无”', value: "暂无" },
+          ]}
+          onValueChange={next => {
+            if (typeof next === "string") setEmptyText(next);
+          }}
+        />
       </MpSpace>
       <MpForm model={model} layout="vertical" readPretty={reading} emptyText={emptyText}>
         <MpFormItem field="name" label="姓名：继承 Form">

@@ -4,9 +4,9 @@
 - [Current date and range selection](../../date/example/demos/DateCurrentRange.en-US.tsx)
 - [Responsive date panels](../../date/example/demos/ResponsiveDatePanels.en-US.tsx)
 
-[Half-hour quick times](../example/demos/QuickTimeChoices.en-US.tsx)
-
 [Quarter range](../example/demos/QuarterRange.en-US.tsx)
+
+Year, month, and quarter ranges default to paired wheels for start and end; set `rangeGrouping="endpoint"` to edit one endpoint at a time with a single wheel.
 
 [Date range limits](../example/demos/DateRangeLimits.en-US.tsx)
 
@@ -26,7 +26,7 @@ Use `onValueChange(value)` to update a controlled field or standalone picker. Us
 
 With endpoint grouping, a controlled value of `[null, null]` represents two empty dates. With confirmation enabled, choosing one endpoint leaves a draft. Choosing both and confirming calls `onChange`.
 
-By default, `DateRangePicker` groups the controls by date and time (`rangeGrouping="part"`). The date view displays a calendar even with `presentation="picker"`. For an empty range, the first selection starts a draft. Choose both endpoints to enable confirmation.
+By default, `DateRangePicker` groups the controls by date and time (`rangeGrouping="part"`). The date view displays a calendar even with `interactiveMode="picker"`. For an empty range, the first selection starts a draft. Choose both endpoints to enable confirmation.
 
 Now is visible by default. It updates the start or end date you are editing and preserves the draft for the other endpoint. Press Confirm to apply the range. Set `showNowButton={false}` to hide Now.
 
@@ -36,7 +36,7 @@ In direct editing mode, set `openTriggerTarget="icon"` to open the panel by clic
 
 Use a nonempty list of distinct field names in the order the wheels should appear. For example, `timeFields={["minute", "hour"]}` places minutes first. When the model format includes seconds, editing these columns preserves the selected seconds. Set `dateFields` to order the year, month and day columns.
 
-To edit the endpoints separately with wheels, set both `rangeGrouping="endpoint"` and `presentation="picker"`. With `showTime`, half-hour choices beside the date update the active endpoint. The detailed time view displays the columns specified in `timeFields`.
+To edit the endpoints separately with wheels, set both `rangeGrouping="endpoint"` and `interactiveMode="picker"`. With `showTime`, half-hour choices beside the date update the active endpoint. The detailed time view displays the columns specified in `timeFields`.
 
 When editing endpoints separately in the calendar, only the active date is highlighted. Switching endpoints moves the highlight and keeps the draft intact.
 
@@ -64,11 +64,9 @@ Use `separator` for the text separator, including in the read view. When both en
 
 ## DateRangePicker
 
-[Panel options and interaction example](../example/demos/DateRangePickerOptions.en-US.tsx)
-
 [Shortcuts for date and range panels](../../date/example/demos/DatePanelTools.en-US.tsx)
 
-[Standalone panel example](../example/demos/DateRangePickerExample.en-US.tsx)
+[Standalone panel example](../example/demos/DateRangePickerBasic.en-US.tsx)
 
 A range shortcut must preserve each locked endpoint. In the panel options example, lock the start date and open Quick selection. Extending the end date remains available and Confirm applies the new range.
 
@@ -80,16 +78,16 @@ In popup mode, Clear opens an empty draft. Cancel preserves the original range. 
 
 [Compare sizes and variants](../example/demos/DateRangeAppearanceComparison.en-US.tsx)
 
-[Endpoint locks and panel closure](../example/demos/DateRangeEndpointLocks.en-US.tsx)
+[Endpoint locks](../example/demos/DateRangePickerEndpointLock.en-US.tsx)
 
 ## Customize field buttons
 
-In direct edit mode, `renderSuffixIcon` receives `focus` and `popupOpen` and renders inside the native button. `renderClearIcon` provides `buttonProps` and `clear(event)`. [Customize the open and clear buttons](../example/demos/DateRangeFieldIcons.en-US.tsx) The popup reference also supports a custom clear button. Confirm the empty draft to save it.
+In direct edit mode, `renderSuffixIcon` receives `focus` and `popupOpen` and renders inside the native button. `renderClearIcon` provides `buttonProps` and `clear(event)`. The popup reference also supports a custom clear button. Confirm the empty draft to save it.
 
 ## Customize selected content
 
-`renderSelected` replaces the default input in direct edit mode. The instance’s `focus()` method focuses the named calendar button. Press Enter to open the panel. [Custom selected content](../example/demos/DateRangeSelectedSummary.en-US.tsx) Popup fields support custom selected content as well.
+`renderSelected` replaces the default input in direct edit mode. The instance’s `focus()` method focuses the named calendar button. Press Enter to open the panel. Popup fields support custom selected content as well.
 
 ## Open a specific endpoint
 
-The popup opens at the start or end date that triggered it. Call `focus(1)` to open the end date. If the end date is locked, the editable start date opens instead. [Complete example](../example/demos/DateRangeEndpointEntry.en-US.tsx)
+The popup opens at the start or end date that triggered it. Call `focus(1)` to open the end date. If the end date is locked, the editable start date opens instead.

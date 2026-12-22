@@ -92,3 +92,12 @@ jobs:
           fi
           git push origin --tags
           GH_TOKEN="${{ github.token }}" node scripts/github-releases.mjs "${new_tags[@]}"
+          for release_tag in "${new_tags[@]}"; do
+            if [[ "$release_tag" == @maple-design/ui-react@* ]]; then
+              ui_version="${release_tag#@maple-design/ui-react@}"
+              snapshot_file=$(find ./release -name "${ui_version}.json.gz" -print -quit)
+              if [[ -n "$snapshot_file" ]]; then
+                GH_TOKEN="${{ github.token }}" gh release upload "$release_tag" "$snapshot_file" --clobber
+              fi
+            fi
+          done

@@ -22,3 +22,10 @@ it('does not manufacture locked endpoints or accept prohibited defaults', () => 
   expect(dateWheelDraft([], { disabledDate: () => true }, true, now)).toEqual([])
   expect(dateWheelDraft([], { min: 'invalid' }, true, now)).toEqual([])
 })
+it('prefers pickerValue or defaultPickerValue when seeding an empty wheel draft', () => {
+  expect(dateWheelDraft(undefined, { type: 'month', pickerValue: '2025-03' }, false, now)).toBe('2025-03')
+  expect(dateWheelDraft([], { type: 'quarter', defaultPickerValue: ['2025-04', '2026-07'] }, true, now)).toEqual([
+    '2025-04',
+    '2026-07',
+  ])
+})

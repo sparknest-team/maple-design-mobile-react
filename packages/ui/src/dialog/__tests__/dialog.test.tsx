@@ -315,6 +315,51 @@ it("waits for an opacity-only custom dialog transition", async () => {
   expect(opened).toHaveBeenCalledOnce();
 });
 
+it("animates the backdrop independently without flashing while a longer panel leave finishes", async () => {
+  const closed = vi.fn();
+  const style = document.createElement("style");
+  style.textContent =
+    ".scrim-motion-leave-active { transition-property: opacity; transition-duration: 60ms; }" +
+    ".panel-motion-leave-active { transition-property: opacity; transition-duration: 500ms; }";
+  document.head.append(style);
+  const tree = (open: boolean) => (
+    <DialogComponent
+      open={open}
+      title="Review"
+      overlayAnimationName="scrim-motion"
+      dialogAnimationName="panel-motion"
+      onClosed={closed}
+    />
+  );
+  const view = render(tree(true));
+  try {
+    const panel = screen.getByRole("dialog", { name: "Review" });
+    const surface = panel.closest<HTMLElement>(".mp-dialog__popup")!;
+    const backdrop = surface.querySelector<HTMLElement>(".mp-popup__overlay")!;
+    view.rerender(tree(false));
+    await waitFor(() => expect(panel.classList.contains("panel-motion-leave-to")).toBe(true));
+    expect(surface.classList.contains("scrim-motion-leave-active")).toBe(false);
+    expect(backdrop.classList.contains("scrim-motion-leave-active")).toBe(true);
+
+    const end = (target: Element) => {
+      const event = new Event("transitionend", { bubbles: true });
+      Object.defineProperty(event, "propertyName", { value: "opacity" });
+      fireEvent(target, event);
+    };
+    end(backdrop);
+    expect(backdrop.style.display).toBe("none");
+    expect(surface.style.display).toBe("");
+    expect(closed).not.toHaveBeenCalled();
+
+    end(panel);
+    await waitFor(() => expect(surface.style.display).toBe("none"));
+    expect(closed).toHaveBeenCalledOnce();
+  } finally {
+    view.unmount();
+    style.remove();
+  }
+});
+
 it("allows confirmation after hiding and restoring a dialog with a pending guard", async () => {
   const guard = vi.fn<DialogBeforeClose>(() => {});
   const confirm = vi.fn();
@@ -435,4 +480,12 @@ it("retires the current drag when the dialog moves to another document", async (
     view.unmount();
     frame.remove();
   }
+});
+
+it("toggles mp-dialog--flush modifier when flush is enabled", () => {
+  const view = render(<DialogComponent open popupContainer={false} title="Settings">Rows</DialogComponent>);
+  const panel = screen.getByRole("dialog");
+  expect(panel.classList.contains("mp-dialog--flush")).toBe(false);
+  view.rerender(<DialogComponent open popupContainer={false} title="Settings" flush>Rows</DialogComponent>);
+  expect(panel.classList.contains("mp-dialog--flush")).toBe(true);
 });

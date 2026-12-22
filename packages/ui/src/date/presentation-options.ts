@@ -15,6 +15,7 @@ const fieldOwned = [
   'mode',
   'presentation',
   'panelType',
+  'interactiveMode',
   'editMode',
   'format',
   'valueFormat',

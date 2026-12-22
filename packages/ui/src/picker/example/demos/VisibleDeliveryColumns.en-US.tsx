@@ -15,16 +15,25 @@ export default function VisibleDeliveryColumns() {
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <div>
-        <label>
-          Visible columns
-          <select value={count} onChange={event => setCount(Number(event.target.value))}>
-            <option value={1}>1</option><option value={2}>2</option><option value={3}>3</option>
-          </select>
-        </label>
-        <label>
-          <input type="checkbox" checked={compact} onChange={event => setCompact(event.target.checked)} />
-          Compact rows
-        </label>
+        <MpSpace wrap align="center">
+          <MpRadio.Group
+            variant="enclosed"
+            size="sm"
+            aria-label="Visible columns"
+            value={count}
+            options={[
+              { label: "1", value: 1 },
+              { label: "2", value: 2 },
+              { label: "3", value: 3 },
+            ]}
+            onValueChange={next => {
+              if (typeof next === "number") setCount(next);
+            }}
+          />
+          <MpCheckbox checked={compact} onValueChange={next => setCompact(next === true)}>
+            Compact rows
+          </MpCheckbox>
+        </MpSpace>
         <MpPicker columns={columns} value={initial} columnsCount={count} optionHeight={compact ? 32 : 44}
           optionCount={compact ? 4 : 6} title="Schedule delivery"
           columnLabels={["Weekday", "Time slot", "Method"]}

@@ -334,7 +334,7 @@ function renderGuideBlocks(markdown: string) {
     const trimmed = block.trim();
     if (trimmed.startsWith("## ")) {
       return (
-        <h2 key={index} className="ds-md-heading ds-md-h2">
+        <h2 key={index} id={`practice-section-${index}`} className="ds-md-heading ds-md-h2">
           {trimmed.slice(3)}
         </h2>
       );
@@ -353,24 +353,26 @@ function renderGuideBlocks(markdown: string) {
       const [head, ...body] = rows;
       if (!head) return null;
       return (
-        <table key={index} className="ds-md-table">
-          <thead>
-            <tr>
-              {head.map((cell, cellIndex) => (
-                <th key={cellIndex}>{renderInline(cell)}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {body.map((row, rowIndex) => (
-              <tr key={rowIndex}>
-                {row.map((cell, cellIndex) => (
-                  <td key={cellIndex}>{renderInline(cell)}</td>
+        <div key={index} className="component-api-table">
+          <table className="ds-md-table">
+            <thead>
+              <tr>
+                {head.map((cell, cellIndex) => (
+                  <th key={cellIndex}>{renderInline(cell)}</th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {body.map((row, rowIndex) => (
+                <tr key={rowIndex}>
+                  {row.map((cell, cellIndex) => (
+                    <td key={cellIndex}>{renderInline(cell)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       );
     }
     if (/^\d+\.\s/.test(trimmed)) {
@@ -397,6 +399,39 @@ function renderGuideBlocks(markdown: string) {
   });
 }
 
+export function PracticesOutline({
+  english,
+  route,
+  activeId,
+}: {
+  english: boolean;
+  route: string;
+  activeId?: string;
+}) {
+  const language = english ? "en-US" : "zh-CN";
+  const example = Object.hasOwn(examples, route) ? examples[route][language] : undefined;
+  if (!example) return null;
+  const headings = example.guide
+    .trim()
+    .split(/\n\n+/)
+    .slice(1)
+    .flatMap((block, index) => {
+      const trimmed = block.trim();
+      return trimmed.startsWith("## ") ? [{ id: `practice-section-${index}`, title: trimmed.slice(3) }] : [];
+    });
+  if (!headings.length) return null;
+  return (
+    <>
+      <p className="toc-title">{english ? "On this page" : "本页目录"}</p>
+      {headings.map(heading => (
+        <a key={heading.id} href={"#" + heading.id} className={activeId === heading.id ? "active" : undefined}>
+          {heading.title}
+        </a>
+      ))}
+    </>
+  );
+}
+
 export function PracticesPage({ english, route }: { english: boolean; route: string }) {
   const language = english ? "en-US" : "zh-CN";
   const [filter, setFilter] = useState<"all" | PracticeCategory>("all");
@@ -406,7 +441,7 @@ export function PracticesPage({ english, route }: { english: boolean; route: str
   if (!example || !path) {
     const entries = Object.entries(examples).filter(([, item]) => filter === "all" || item.category === filter);
     return (
-      <main className="guide-page ds-md-doc" lang={language}>
+      <main className="ds-md-doc" lang={language}>
         <h1 className="ds-md-heading ds-md-h1">{english ? "Mobile Business Scenarios & Best Practices" : "移动端业务场景与最佳实践"}</h1>
         <p>
           {english
@@ -514,7 +549,7 @@ export function PracticesPage({ english, route }: { english: boolean; route: str
   }
 
   return (
-    <main className="guide-page ds-md-doc" lang={language}>
+    <main className="ds-md-doc" lang={language}>
       <h1 className="ds-md-heading ds-md-h1">{example.title}</h1>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 16 }}>
         <a className="ds-md-link" data-docs-link href={docsHref(practicesRoute, language)}>

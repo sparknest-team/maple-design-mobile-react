@@ -21,7 +21,7 @@ it("applies resisted overflow and snaps on release while honoring a rejected con
     onValueChange={value} onChange={change} onHeightChange={height} header="Move" />);
   const panel = getByText("Move");
   fireEvent.touchStart(panel,{touches:touches(300)});
-  expect(document.body.classList.contains("mp--lock")).toBe(true);
+  expect(document.documentElement.classList.contains("mp--lock")).toBe(true);
   fireEvent.touchMove(panel,{touches:touches(50)});
   expect(panel.style.transform).toContain("310px");
   fireEvent.touchEnd(panel,{touches:[]});
@@ -31,7 +31,7 @@ it("applies resisted overflow and snaps on release while honoring a rejected con
   expect(height.mock.calls).toEqual([[300]]);
   expect(value.mock.invocationCallOrder[0]).toBeLessThan(change.mock.invocationCallOrder[0]);
   expect(change.mock.invocationCallOrder[0]).toBeLessThan(height.mock.invocationCallOrder[0]);
-  expect(document.body.classList.contains("mp--lock")).toBe(false);
+  expect(document.documentElement.classList.contains("mp--lock")).toBe(false);
 });
 
 it.each([false, true])("handles consecutive gestures in one batch (controlled=%s)", controlled => {
@@ -55,7 +55,7 @@ it.each([false, true])("handles consecutive gestures in one batch (controlled=%s
   const collapse: [string, number][] = [["value",100],["change",100],["height",100]];
   expect(events).toEqual(controlled ? expansion : [...expansion,...collapse]);
   expect(header.parentElement?.style.transform).toContain("100px");
-  expect(document.body.classList.contains("mp--lock")).toBe(false);
+  expect(document.documentElement.classList.contains("mp--lock")).toBe(false);
 });
 
 it("cancels an active draft on anchor change and ignores content starts when locked to the header", () => {
@@ -65,7 +65,7 @@ it("cancels an active draft on anchor change and ignores content starts when loc
   const {getByText,rerender} = render(view(300));
   const body = getByText("Notes"), header = getByText("Grab"), panel = header.parentElement!;
   fireEvent.touchStart(body,{touches:touches(300)});
-  expect(document.body.classList.contains("mp--lock")).toBe(false);
+  expect(document.documentElement.classList.contains("mp--lock")).toBe(false);
   fireEvent.touchStart(header,{touches:touches(300)});
   fireEvent.touchMove(header,{touches:touches(90)});
   rerender(view(240));
@@ -94,7 +94,7 @@ it.each([0, -12])("scrolls when expanded, consumes bottom overflow, and collapse
   body.scrollTop = scrollTop;
   fireEvent.touchStart(body, {touches:touches(50)});
   fireEvent.touchCancel(body, {touches:touches(50),changedTouches:[{identifier:2,clientY:0}]});
-  expect(document.body.classList.contains("mp--lock")).toBe(true);
+  expect(document.documentElement.classList.contains("mp--lock")).toBe(true);
   expect(fireEvent.touchMove(body, {touches:touches(220),cancelable:true})).toBe(false);
   fireEvent.touchEnd(body, {touches:[]});
   expect(height).toHaveBeenCalledWith(100);
@@ -112,19 +112,19 @@ it("releases the former document, preserves the live panel and locks only its ne
     fireEvent.change(input,{target:{value:"Receipt"}});
     fireEvent.touchStart(header,{touches:touches(200)});
     fireEvent.touchMove(header,{touches:touches(80)});
-    expect(document.body.classList.contains("mp--lock")).toBe(true);
+    expect(document.documentElement.classList.contains("mp--lock")).toBe(true);
     rerender(view(other.body));
     expect(other.querySelector("input")).toBe(input);
     expect(input.value).toBe("Receipt");
-    expect(document.body.classList.contains("mp--lock")).toBe(false);
-    expect(other.body.classList.contains("mp--lock")).toBe(false);
+    expect(document.documentElement.classList.contains("mp--lock")).toBe(false);
+    expect(other.documentElement.classList.contains("mp--lock")).toBe(false);
     fireEvent.touchEnd(header,{touches:[]});
     expect(header.parentElement?.style.transform).toContain("100px");
     fireEvent.touchStart(header,{touches:touches(200)});
-    expect(other.body.classList.contains("mp--lock")).toBe(true);
-    expect(document.body.classList.contains("mp--lock")).toBe(false);
+    expect(other.documentElement.classList.contains("mp--lock")).toBe(true);
+    expect(document.documentElement.classList.contains("mp--lock")).toBe(false);
     unmount();
-    expect(other.body.classList.contains("mp--lock")).toBe(false);
+    expect(other.documentElement.classList.contains("mp--lock")).toBe(false);
     expect(other.documentElement.style.overflow).toBe("");
   } finally { frame.remove(); }
 });
@@ -144,10 +144,10 @@ it.each([false, undefined] as const)("retains panel content and drops the old to
   fireEvent.touchStart(header, { touches: touches(300) });
   fireEvent.touchMove(header, { touches: touches(120) });
   expect(panel.style.transform).toContain("280px");
-  expect(document.body.classList.contains("mp--lock")).toBe(true);
+  expect(document.documentElement.classList.contains("mp--lock")).toBe(true);
 
   view.rerender(tree("hidden"));
-  expect(document.body.classList.contains("mp--lock")).toBe(false);
+  expect(document.documentElement.classList.contains("mp--lock")).toBe(false);
   view.rerender(tree("visible"));
   expect(view.getByRole("button", { name: "Move" })).toBe(header);
   expect(view.getByRole("textbox", { name: "Draft" })).toBe(input);
@@ -188,10 +188,10 @@ it("follows the source direction through a portal without replacing the panel or
     expect(host.querySelector(".mp-floating-panel")).toBe(panel);
     expect(input.value).toBe("Parcel");
     expect(panel.style.transform).toContain("250px");
-    expect(document.body.classList.contains("mp--lock")).toBe(true);
+    expect(document.documentElement.classList.contains("mp--lock")).toBe(true);
     fireEvent.touchEnd(handle, {touches:[]});
     expect(change).toHaveBeenCalledExactlyOnceWith(300);
-    expect(document.body.classList.contains("mp--lock")).toBe(false);
+    expect(document.documentElement.classList.contains("mp--lock")).toBe(false);
 
     view.rerender(draw("rtl", "ltr"));
     expect(panel.dir).toBe("ltr");

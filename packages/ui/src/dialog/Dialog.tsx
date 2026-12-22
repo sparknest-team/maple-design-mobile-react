@@ -68,6 +68,7 @@ export interface DialogProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title
   bodyStyle?: CSSProperties
   topDivider?: boolean
   bottomDivider?: boolean
+  flush?: boolean
   hideTitle?: boolean
   draggable?: boolean
   fullscreen?: boolean
@@ -97,7 +98,7 @@ const DialogControl = forwardRef<DialogInstance, DialogProps>(function Dialog({ 
   cancelButtonProps, confirmButtonLoading, cancelButtonLoading, confirmButtonDisabled, cancelButtonDisabled,
   closable = true, closeButtonAriaLabel = 'Close dialog', overlay = true, overlayClosable = true, overlayClass,
   overlayStyle, escToClose = true, lockScroll = true, closeOnRouteChange, popupContainer, dialogClass, dialogStyle,
-  bodyClass, bodyStyle, topDivider, bottomDivider, hideTitle, draggable = false, fullscreen = false, unmountOnClose, zIndex,
+  bodyClass, bodyStyle, topDivider, bottomDivider, flush, hideTitle, draggable = false, fullscreen = false, unmountOnClose, zIndex,
   overlayAnimationName = 'mp-fade', dialogAnimationName = 'mp-pop-center', beforeClose, onGuardError, onConfirm, onCancel,
   onOpenChange, onOpen, onOpened, onClose, onClosed, onClickOverlay, onKeyEscape, dir, className, style, ...attrs }, ref) {
   const actions = useDialogActions({ open, defaultOpen, beforeClose, onGuardError, onConfirm, onCancel,
@@ -108,13 +109,16 @@ const DialogControl = forwardRef<DialogInstance, DialogProps>(function Dialog({ 
   const api = { close: actions.close, confirm: (e?: Event) => { void request('confirm',e) },
     cancel: (e?: Event) => { void request('cancel',e) } }
   useImperativeHandle(ref, () => api)
-  const layer = useLayerSurface(shown,lockScroll,popupContainer,zIndex,overlayAnimationName,{},true)
-  const readingDirection = usePortalDirection(layer.anchor, dir)
   const [panel,setPanel] = useState<HTMLDivElement | null>(null)
+  const [backdrop,setBackdrop] = useState<HTMLDivElement | null>(null)
   const drag = useDialogDrag(shown && draggable, fullscreen, popupContainer)
   const focusAfterEnter = useRef<(() => void) | null>(null)
   const { phase } = useOverlayPhase(shown,panel,{onOpen,onOpened() { focusAfterEnter.current?.(); onOpened?.() },onClose,onClosed: () => { drag.reset(); onClosed?.() }},dialogAnimationName,'*')
-  const visible = shown || phase === 'closing'
+  const { phase: backdropPhase } = useOverlayPhase(shown && overlay,backdrop,{},overlayAnimationName)
+  const closing = phase === 'closing' || backdropPhase === 'closing'
+  const layer = useLayerSurface(shown,lockScroll,popupContainer,zIndex,'',{},true,closing)
+  const readingDirection = usePortalDirection(layer.anchor, dir)
+  const visible = shown || closing
   const branches = useModalFocus(panel,visible,{open:shown,lockScroll,isTop:layer.isTop,isTopForScroll:layer.isTopModal},focusAfterEnter)
   const pressed = useRef(false)
   const { owner, isTop } = layer
@@ -155,15 +159,15 @@ const DialogControl = forwardRef<DialogInstance, DialogProps>(function Dialog({ 
     dir={readingDirection}
     className={classes('mp--box mp-popup mp-dialog__popup',!overlay && 'mp-popup--pointer-events-none')}
     style={{...layer.theme?.style,zIndex:layer.level,display:visible ? undefined : 'none'}}>
-    {overlay && <div role="presentation" className={classes('mp-popup__overlay',overlayClass)} style={{zIndex:layer.level-1,...overlayStyle}}
+    {overlay && <div ref={setBackdrop} role="presentation" className={classes('mp-popup__overlay',overlayClass)} style={{zIndex:layer.level-1,...overlayStyle,display:shown || backdropPhase === 'closing' ? overlayStyle?.display : 'none'}}
       onPointerDown={e => { pressed.current = e.target === e.currentTarget }} onPointerCancel={() => { pressed.current=false }}
       onClick={e => { const valid=pressed.current && e.target===e.currentTarget; pressed.current=false
         if (valid && isOpen() && isTop(e.nativeEvent)) { onClickOverlay?.(e.nativeEvent); if (overlayClosable) void request('close',e.nativeEvent) } }}/>}
     <div role="dialog" aria-modal="true" tabIndex={-1} data-modal-focus-root="" ref={setPanel} aria-busy={!!pending || undefined}
       aria-label={typeof title === 'string' ? title : undefined} aria-labelledby={typeof title !== 'string' && title != null && !hideTitle && !attrs['aria-label'] ? titleId : undefined}
-      {...attrs} className={classes('mp--box mp-dialog',status && 'mp-dialog--status-'+status,simple && 'mp-dialog--simple',
+      {...attrs} className={classes('mp--box mp-dialog',status && 'mp-dialog--status-'+status,simple && 'mp-dialog--simple',flush && 'mp-dialog--flush',
         alignCenter && 'mp-dialog--align-center',draggable && !fullscreen && 'mp-dialog--draggable',fullscreen && 'mp-dialog--fullscreen',dialogClass,className)}
-      style={{width:fullscreen ? undefined : size(width),top:alignCenter || fullscreen ? undefined : size(top),transform:drag.transform,zIndex:layer.level,...dialogStyle,...style}}>
+      style={{width:fullscreen ? undefined : size(width),top:alignCenter || fullscreen ? undefined : size(top),transform:drag.transform,zIndex:layer.level,...dialogStyle,...style,display:shown || phase === 'closing' ? style?.display ?? dialogStyle?.display : 'none'}}>
       {!hideTitle && (title != null || closable) && <div onPointerDown={drag.pointerDown} className={classes('mp-dialog__title','mp-dialog__title--'+titleAlign,topDivider && 'mp-dialog__title--divider')}>
         {title != null && <div id={titleId} className="mp-dialog__title-content">{status && <Icon className="mp-dialog__title-icon" size={20}><MessageIcon name={status}/></Icon>}{title}</div>}
         {closable && <button type="button" aria-label={closeButtonAriaLabel} className="mp-dialog__close-button" onClick={e=>void request('close',e.nativeEvent)}><MessageIcon name="close"/></button>}

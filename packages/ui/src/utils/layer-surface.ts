@@ -38,6 +38,7 @@ export function useLayerSurface(
   animationName: string,
   events: Parameters<typeof useOverlayPhase>[2],
   modal = false,
+  activeClosing = false,
 ) {
   const [anchor, setAnchor] = useState<HTMLSpanElement | null>(null),
     [host, setHost] = useState<HTMLDivElement | null>(null),
@@ -48,7 +49,7 @@ export function useLayerSurface(
     parentScope = parent?.scope ?? null;
   const layer = usePopupZIndex(shown, 3),
     level = zIndex ?? layer;
-  const { phase, ever } = useOverlayPhase(shown, node, events, animationName);
+  const { phase, ever } = useOverlayPhase(shown, animationName ? node : null, events, animationName);
 
   const hydrating = useSyncExternalStore(noSubscription, client, server);
   const portal = useRef<HTMLDivElement | null>(null);
@@ -60,7 +61,7 @@ export function useLayerSurface(
   useLayoutEffect(() => {
     interactive.current = shown;
   });
-  const visible = shown || phase === "closing";
+  const visible = shown || phase === "closing" || activeClosing;
   useLayoutEffect(() => {
     if (!visible || !node || !owner) return;
     return registerVisualSurface(owner, id, {
@@ -130,7 +131,7 @@ export function useLayerSurface(
       return () => setOwner(null);
     });
   }, [node]);
-  const locked = lockScroll && (shown || phase === "closing");
+  const locked = lockScroll && visible;
   useLayoutEffect(() => {
     if (!node || !owner || !locked) return;
     const target = popupContainer === false ? owner.body : host?.parentElement;

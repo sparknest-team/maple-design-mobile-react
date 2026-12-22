@@ -574,3 +574,28 @@ it("discards an in-progress swipe if its fieldset becomes disabled", () => {
   end();
   expect(change).toHaveBeenCalledExactlyOnceWith("B");
 });
+
+it("propagates flush from Tabs to TabPane and allows per-pane boolean overrides without leaking DOM attributes", () => {
+  const draw = (tabsFlush: boolean) => (
+    <Tabs flush={tabsFlush}>
+      <TabPane name="a" title="Inherited">A</TabPane>
+      <TabPane name="b" title="OptOut" flush={false}>B</TabPane>
+      <TabPane name="c" title="OptIn" flush={true}>C</TabPane>
+    </Tabs>
+  );
+  const view = render(draw(true));
+  const root = view.container.querySelector(".mp-tabs")!;
+  expect(root.classList.contains("mp-tabs--flush")).toBe(true);
+  expect(root.hasAttribute("flush")).toBe(false);
+  let panes = view.container.querySelectorAll(".mp-tabs__pane");
+  expect(panes[0]!.classList.contains("mp-tabs__pane--flush")).toBe(true);
+  expect(panes[1]!.classList.contains("mp-tabs__pane--flush")).toBe(false);
+  expect(panes[2]!.classList.contains("mp-tabs__pane--flush")).toBe(true);
+
+  view.rerender(draw(false));
+  expect(root.classList.contains("mp-tabs--flush")).toBe(false);
+  panes = view.container.querySelectorAll(".mp-tabs__pane");
+  expect(panes[0]!.classList.contains("mp-tabs__pane--flush")).toBe(false);
+  expect(panes[1]!.classList.contains("mp-tabs__pane--flush")).toBe(false);
+  expect(panes[2]!.classList.contains("mp-tabs__pane--flush")).toBe(true);
+});

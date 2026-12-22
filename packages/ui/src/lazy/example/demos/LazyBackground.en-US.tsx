@@ -10,9 +10,9 @@ export default function LazyBackground() {
   const background = useLazyRef<HTMLDivElement>(image, "background-image");
   return (
     <section>
-      <button type="button" aria-expanded={visible} onClick={() => setVisible(value => !value)}>
+      <MpButton size="sm" aria-expanded={visible} onClick={() => setVisible(value => !value)}>
         {visible ? "Hide background" : "Show background"}
-      </button>
+      </MpButton>
       <div hidden={!visible}>
         <div
           ref={background}

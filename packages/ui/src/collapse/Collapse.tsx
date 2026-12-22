@@ -17,13 +17,13 @@ export interface CollapseItemSlots extends CollapseSlots { title?: ReactNode; ex
 export interface CollapseProps extends Omit<HTMLAttributes<HTMLDivElement>, "defaultValue" | "onChange">, CollapseSlots {
   value?: CollapseActiveNames; defaultValue?: CollapseActiveNames; accordion?: boolean;
   showExpandIcon?: boolean; expandIconPosition?: CollapseExpandIconPosition;
-  bordered?: boolean; divider?: boolean; offset?: boolean; destroyOnHide?: boolean;
+  bordered?: boolean; divider?: boolean; offset?: boolean; destroyOnHide?: boolean; flush?: boolean;
   onValueChange?: (names: CollapseActiveNames) => void;
   onChange?: (names: CollapseActiveNames, event: Event) => void;
 }
 export interface CollapseItemProps extends Omit<HTMLAttributes<HTMLDivElement>, "title">, CollapseItemSlots {
   name: CollapseName; headingLevel?: 1|2|3|4|5|6; region?: boolean;
-  disabled?: boolean; showExpandIcon?: boolean; destroyOnHide?: boolean;
+  disabled?: boolean; showExpandIcon?: boolean; destroyOnHide?: boolean; flush?: boolean;
 }
 function isHeadingLevel(value: unknown): value is NonNullable<CollapseItemProps["headingLevel"]> {
   return typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 6;
@@ -31,11 +31,11 @@ function isHeadingLevel(value: unknown): value is NonNullable<CollapseItemProps[
 
 export const collapseProps = {value: Array, defaultValue: {type: Array, default: () => []}, accordion: Boolean,
   showExpandIcon: {type: Boolean, default: undefined}, expandIconPosition: {type: String, default: "left", validator: (value: unknown) => value === "left" || value === "right"},
-  bordered: {type: Boolean, default: true}, divider: {type: Boolean, default: true}, offset: Boolean, destroyOnHide: Boolean} as const;
+  bordered: {type: Boolean, default: true}, divider: {type: Boolean, default: true}, offset: Boolean, destroyOnHide: Boolean, flush: Boolean} as const;
 export const collapseItemProps = {name: {type: [String, Number], required: true}, title: String, headingLevel: {type: Number, validator: isHeadingLevel},
-  region: {type: Boolean, default: true}, disabled: Boolean, showExpandIcon: {type: Boolean, default: true}, destroyOnHide: Boolean} as const;
+  region: {type: Boolean, default: true}, disabled: Boolean, showExpandIcon: {type: Boolean, default: true}, destroyOnHide: Boolean, flush: {type: Boolean, default: undefined}} as const;
 const base = "mp-collapse", item = base + "-item";
-interface Group extends Pick<CollapseProps, "showExpandIcon" | "destroyOnHide" | "expandIcon"> {
+interface Group extends Pick<CollapseProps, "showExpandIcon" | "destroyOnHide" | "expandIcon" | "flush"> {
   names: CollapseActiveNames; position: CollapseExpandIconPosition;
   toggle(name: CollapseName, event: Event): void;
   register(name: CollapseName, disabled: () => boolean): () => void;
@@ -43,7 +43,7 @@ interface Group extends Pick<CollapseProps, "showExpandIcon" | "destroyOnHide" |
 const Context = createContext<Group | null>(null);
 const Root = forwardRef<CollapseInstance, CollapseProps>(function Collapse({
   value, defaultValue = [], accordion, showExpandIcon, expandIconPosition = "left", bordered = true, divider = true,
-  offset, destroyOnHide, expandIcon, onValueChange, onChange, className, children, ...attrs
+  offset, destroyOnHide, flush, expandIcon, onValueChange, onChange, className, children, ...attrs
 }, ref) {
   const [internal, setInternal] = useState(() => [...defaultValue]);
   const controlled = value != null;
@@ -91,8 +91,8 @@ const Root = forwardRef<CollapseInstance, CollapseProps>(function Collapse({
     if (state.accordion) change(expanded ? [] : [name], event);
     else change(expanded ? state.names.filter(n => n !== name) : [...state.names, name], event);
   }, [change]);
-  return <Context.Provider value={{names, toggle, register, position: expandIconPosition, expandIcon, showExpandIcon, destroyOnHide}}>
-    <div {...attrs} className={[base,!bordered && base+"--borderless",!divider && base+"--no-divider",offset && base+"--offset",className].filter(Boolean).join(" ")}>{children}</div>
+  return <Context.Provider value={{names, toggle, register, position: expandIconPosition, expandIcon, showExpandIcon, destroyOnHide, flush}}>
+    <div {...attrs} className={[base,!bordered && base+"--borderless",!divider && base+"--no-divider",offset && base+"--offset",flush && base+"--flush",className].filter(Boolean).join(" ")}>{children}</div>
   </Context.Provider>;
 });
 
@@ -139,7 +139,7 @@ function Panel({expanded, destroy, children, ...attrs}: HTMLAttributes<HTMLDivEl
   </div>;
 }
 const CollapseItemControl = forwardRef<CollapseItemInstance, CollapseItemProps>(function CollapseItem({
-  name, headingLevel, title, extra, region = true, disabled = false, showExpandIcon = true, destroyOnHide = false,
+  name, headingLevel, title, extra, region = true, disabled = false, showExpandIcon = true, destroyOnHide = false, flush,
   expandIcon, className, children, ...attrs
 }, ref) {
   const group = useContext(Context), currentDisabled = useRef(disabled);
@@ -153,7 +153,8 @@ const CollapseItemControl = forwardRef<CollapseItemInstance, CollapseItemProps>(
   const icon = (group?.showExpandIcon ?? showExpandIcon) && <div className={item+"__expand-icon-wrap"}>
     {renderIcon ? renderIcon({expanded, position, disabled}) : <Icon className={item+"__expand-icon"} aria-hidden="true"><IconChevronDown /></Icon>}
   </div>;
-  return <div {...attrs} ref={ref} className={[item,expanded && item+"--active",disabled && item+"--disabled",className].filter(Boolean).join(" ")}>
+  const mergedFlush = flush ?? group?.flush ?? false;
+  return <div {...attrs} ref={ref} className={[item,expanded && item+"--active",disabled && item+"--disabled",mergedFlush && item+"--flush",className].filter(Boolean).join(" ")}>
     <div className={item+"__header "+item+"__header--icon-"+position} onClick={e => {
       if (!disabled && e.nativeEvent.composedPath().includes(e.currentTarget)) group?.toggle(name,e.nativeEvent);
     }}>

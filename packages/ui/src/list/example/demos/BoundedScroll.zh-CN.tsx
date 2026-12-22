@@ -8,10 +8,9 @@ export default function BoundedScroll() {
 
   return (
     <div>
-      <label>
-        <input type="checkbox" checked={native} onChange={event => { setNative(event.target.checked); setTop(0); }} />
+      <MpCheckbox checked={native} onValueChange={next => { setNative(next === true); setTop(0); }}>
         使用原生滚动条
-      </label>
+      </MpCheckbox>
       <MpList
         data={rows}
         maxHeight="8rem"

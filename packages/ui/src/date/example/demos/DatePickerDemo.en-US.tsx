@@ -42,17 +42,17 @@ export default function DeliveryDates() {
       />
       <section aria-label="Reserved delivery dates">
         <h3>Reserved delivery dates</h3>
-        <label><input type="checkbox" checked={reservationReadOnly} onChange={event => setReservationReadOnly(event.target.checked)} /> Read-only reservation</label>
+        <MpCheckbox checked={reservationReadOnly} onValueChange={next => setReservationReadOnly(next === true)}>Read-only reservation</MpCheckbox>
         <MpDateRange editMode="popup" readOnly={reservationReadOnly} rangeGrouping="endpoint" aria-label="Reserved delivery dates" valueFormat="YYYY-MM-DD"
           renderExtra={() => <p>Use the confirmation button to save your changes.</p>}
-          renderActions={({selectNow, nowDisabled}) => <button type="button" disabled={nowDisabled} onClick={selectNow}>Use today for this endpoint</button>}
+          renderActions={({selectNow, nowDisabled}) => <MpButton size="sm" disabled={nowDisabled} onClick={selectNow}>Use today for this endpoint</MpButton>}
           defaultValue={["2026-12-02", "2026-12-09"]} emptyValue={() => null} emptyText="No reservation" />
       </section>
       <h3>Delivery month</h3>
       <MpDate
         aria-label="Delivery month"
         type="month"
-        panelType="picker"
+        interactiveMode="picker"
         dateFields={["year", "month"]}
         defaultValue="2026-12"
         datePickerProps={deliveryMonthOptions}
@@ -75,14 +75,12 @@ export default function DeliveryDates() {
       />
       <output>{pickup}</output>
       <h3>Delivery window</h3>
-      <label>
-        <input type="checkbox" checked={byEndpoint} onChange={event => setByEndpoint(event.target.checked)} />
+      <MpCheckbox checked={byEndpoint} onValueChange={next => setByEndpoint(next === true)}>
         Edit start and end separately
-      </label>
-      <label>
-        <input type="checkbox" checked={swipePages} onChange={event => setSwipePages(event.target.checked)} />
+      </MpCheckbox>
+      <MpCheckbox checked={swipePages} onValueChange={next => setSwipePages(next === true)}>
         Swipe to change months
-      </label>
+      </MpCheckbox>
       <MpDateRangePicker
         datePickerProps={{
           touchable: swipePages,
@@ -103,26 +101,24 @@ export default function DeliveryDates() {
       <MpDateRangePicker type="quarter" defaultPickerValue={["2026-01", "2027-01"]}
         rangeGrouping="part" disableConfirm={false}
         renderExtra={() => <p>Choose the first and last budget quarters.</p>}
-        renderActions={({confirm, disabled}) => <button type="button" disabled={disabled} onClick={confirm}>Save budget quarters</button>}
+        renderActions={({confirm, disabled}) => <MpButton size="sm" disabled={disabled} onClick={confirm}>Save budget quarters</MpButton>}
         onChange={value => {
           if (Array.isArray(value)) setQuarters(value.join(" – "));
         }}
       />
       <output>{quarters || "Choose a start and end quarter"}</output>
       <h3>Appointment time</h3>
-      <label>
-        <input type="checkbox" checked={exchangeTime} onChange={event => setExchangeTime(event.target.checked)} />
+      <MpCheckbox checked={exchangeTime} onValueChange={next => setExchangeTime(next === true)}>
         Move times with dates when reversing the range
-      </label>
-      <label>
-        <input type="checkbox" checked={appointmentByEndpoint} onChange={event => setAppointmentByEndpoint(event.target.checked)} />
+      </MpCheckbox>
+      <MpCheckbox checked={appointmentByEndpoint} onValueChange={next => setAppointmentByEndpoint(next === true)}>
         Edit appointment endpoints separately with half-hour choices
-      </label>
+      </MpCheckbox>
       <MpDateRangePicker
         rangeGrouping={appointmentByEndpoint ? "endpoint" : "part"}
         exchangeTime={exchangeTime}
         value={appointment}
-        presentation="picker"
+        interactiveMode="picker"
         dateFields={["month", "day"]}
         timeFields={["hour", "minute"]}
         showTime

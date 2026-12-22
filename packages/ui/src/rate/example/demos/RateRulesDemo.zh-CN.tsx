@@ -7,8 +7,10 @@ export default function RatingRules() {
   const [disabled, setDisabled] = useState(false);
   return <section>
     <h3>十分制评分</h3>
-    <label><input type="checkbox" checked={readOnly} onChange={e => setReadOnly(e.target.checked)} />只读</label>
-    <label><input type="checkbox" checked={disabled} onChange={e => setDisabled(e.target.checked)} />禁用</label>
+    <MpSpace wrap>
+      <MpCheckbox checked={readOnly} onValueChange={next => setReadOnly(next === true)}>只读</MpCheckbox>
+      <MpCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>禁用</MpCheckbox>
+    </MpSpace>
     <p>方向键每次调整半分，再次点击当前分值即可清除。</p>
     <MpRate aria-label="十分制评分" count={10} clearable allowHalf emptyValue={null}
       value={score} onValueChange={setScore} onHoverChange={setPreview} readOnly={readOnly} disabled={disabled} />

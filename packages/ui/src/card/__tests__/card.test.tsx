@@ -249,3 +249,11 @@ it("reports clicks in the Card DOM without including clicks from a portal outsid
     portal.remove();
   }
 });
+
+it("toggles mp-card--flush modifier when flush is enabled", () => {
+  const view = render(<Card title="Security">Body</Card>);
+  const root = view.container.querySelector(".mp-card");
+  expect(root?.classList.contains("mp-card--flush")).toBe(false);
+  view.rerender(<Card title="Security" flush>Body</Card>);
+  expect(root?.classList.contains("mp-card--flush")).toBe(true);
+});

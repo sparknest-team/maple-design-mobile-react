@@ -42,9 +42,9 @@ export default function Borders() {
             width: "100%",
           }}
         >
-          <MpButton onClick={() => setDivider(!divider)}>
-            {divider ? "Hide divider" : "Show divider"}
-          </MpButton>
+          <MpCheckbox checked={divider} onValueChange={next => setDivider(next === true)}>
+            Show divider
+          </MpCheckbox>
           <MpCollapse defaultValue={[]} divider={divider}>
             <MpCollapse.Item
               title="Beijing Toutiao Technology Co., Ltd."

@@ -22,8 +22,8 @@ export default function SelectSearchCancellation() {
       <p>输入 B23 后，在 1.8 秒内关闭候选，再重试上次请求。请求记录会显示实际发送的搜索词。</p>
       <MpSelect ref={select} aria-label="搜索运输站点" value={value} onValueChange={next => setValue(typeof next === "string" ? next : "")} editMode="direct" options={load} filterable searchDelay={1800} showExtraOptions={false}
         open={open} onOpenChange={setOpen} />
-      <button type="button" onClick={() => setOpen(false)}>关闭候选</button>{" "}
-      <button type="button" onClick={() => void select.current?.refresh()}>重试上次请求</button>
+      <MpButton size="sm" onClick={() => setOpen(false)}>关闭候选</MpButton>{" "}
+      <MpButton size="sm" onClick={() => void select.current?.refresh()}>重试上次请求</MpButton>
       <p role="status">已发请求： {requests.map(query => query || "初始列表").join(" → ")}</p>
     </section>
   );

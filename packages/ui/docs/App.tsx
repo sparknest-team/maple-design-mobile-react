@@ -5,18 +5,18 @@ import "@sparknest/ui-doc-preview-react/style.css";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { useDocsLocale } from "./i18n/use-docs-locale";
 import navigation from "./component-navigation.json";
-import { dedicatedComponentPages, docsHref, i18nGuideRoute, isPracticeRoute, localizeDocsPath, mcpGuideRoute, practicePages, practicesRoute, quickstartRoute, readDocsLocation, referenceGuideRoute, styleGuideRoute, styleGuideSection, styleTopics, toolsRoute } from "./doc-routes";
+import { alarmPracticeRoute, approvalPracticeRoute, cardPracticeRoute, dashboardPracticeRoute, dedicatedComponentPages, detailPracticeRoute, docsHref, formPracticeRoute, i18nGuideRoute, isPracticeRoute, isToolsGuideRoute, listPracticeRoute, localizeDocsPath, mcpGuideRoute, practicePages, practicesRoute, quickstartRoute, readDocsLocation, referenceGuideRoute, resultPracticeRoute, schedulePracticeRoute, skillsGuideRoute, strategyPracticeRoute, styleGuideRoute, styleGuideSection, styleTopics, styleUtilitiesRoute, toolsReferenceGuideRoute, toolsRoute, warehousePracticeRoute } from "./doc-routes";
 import brandLogo from "./brand-logo.png";
 import { Themes } from "../src/themes";
 import LayoutPage from "./LayoutPage";
 import InputPage from "./InputPage";
-import { ComponentApi, hasComponentApi } from "./ComponentApi";
+import { ComponentApi, ComponentApiOutline } from "./ComponentApi";
 import { HeaderSelect } from "./HeaderSelect";
-import I18nGuidePage from "./I18nGuidePage";
-import { AiGuidePage, McpGuidePage, ReferenceGuidePage } from "./ToolsGuidePages";
-import { PracticesPage } from "./PracticesPage";
-import QuickstartPage from "./QuickstartPage";
-import StyleGuide from "./StyleGuide";
+import I18nGuidePage, { I18nGuideOutline } from "./I18nGuidePage";
+import { ToolsGuideOutline, ToolsGuideView, toolsNavItems, type ToolsPageId } from "./ToolsGuidePages";
+import { PracticesOutline, PracticesPage } from "./PracticesPage";
+import QuickstartPage, { QuickstartOutline } from "./QuickstartPage";
+import StyleGuide, { StyleGuideOutline } from "./StyleGuide";
 import { temporalPageFor, temporalPageIds, temporalPages, temporalRoute, TemporalPage } from "./TemporalPage";
 
 const themes = [
@@ -28,6 +28,66 @@ const themes = [
 
 const componentHome = "components/button";
 const dedicatedPages = new Set(dedicatedComponentPages);
+
+const startNavGroups: ReadonlyArray<{
+  id: string;
+  zh: string;
+  en: string;
+  items: ReadonlyArray<{ route: string; zh: string; en: string }>;
+}> = [
+  {
+    id: "start",
+    zh: "开始使用",
+    en: "Getting started",
+    items: [
+      { route: quickstartRoute, zh: "安装与快速开始", en: "Installation and quick start" },
+    ],
+  },
+  {
+    id: "conventions",
+    zh: "配置与约定",
+    en: "Configuration and conventions",
+    items: [
+      { route: i18nGuideRoute, zh: "国际化", en: "Internationalization" },
+    ],
+  },
+  {
+    id: "style",
+    zh: "样式",
+    en: "Styles",
+    items: [
+      { route: styleGuideRoute, zh: "样式与主题", en: "Styles and themes" },
+      { route: "components/themes", zh: "主题定制", en: "Themes" },
+      { route: `${styleGuideRoute}/palette`, zh: "色板 Palette", en: "Palette" },
+      { route: `${styleGuideRoute}/color`, zh: "颜色 Color", en: "Color" },
+      { route: styleUtilitiesRoute, zh: "总览 Utilities", en: "Utilities" },
+      { route: `${styleGuideRoute}/elevation`, zh: "海拔 Elevation", en: "Elevation" },
+      { route: `${styleGuideRoute}/typography`, zh: "字体排版 Typography", en: "Typography" },
+      { route: `${styleGuideRoute}/atomic-css`, zh: "原子化 CSS", en: "Atomic CSS" },
+      { route: `${styleGuideRoute}/atomic-usage`, zh: "常用写法", en: "Common patterns" },
+      { route: `${styleGuideRoute}/alignment`, zh: "容器与表单对齐", en: "Container and form alignment" },
+    ],
+  },
+  {
+    id: "practices",
+    zh: "业务场景",
+    en: "Business scenarios",
+    items: [
+      { route: practicesRoute, zh: "页面总览", en: "Page templates" },
+      { route: dashboardPracticeRoute, zh: "移动工作台看板", en: "Operations dashboard" },
+      { route: listPracticeRoute, zh: "移动查询列表页", en: "Query list" },
+      { route: cardPracticeRoute, zh: "移动资源卡片页", en: "Resource cards" },
+      { route: detailPracticeRoute, zh: "移动业务详情页", en: "Business detail" },
+      { route: formPracticeRoute, zh: "移动分步表单页", en: "Step form" },
+      { route: resultPracticeRoute, zh: "结果与异常页", en: "Results and recovery" },
+      { route: alarmPracticeRoute, zh: "移动告警与现场排障", en: "Alarms and tickets" },
+      { route: approvalPracticeRoute, zh: "移动审批与流程流转", en: "Approvals and workflows" },
+      { route: warehousePracticeRoute, zh: "移动仓配与扫码流转", en: "Warehouse and asset flow" },
+      { route: strategyPracticeRoute, zh: "移动分类与策略微调", en: "Category tree and policy config" },
+      { route: schedulePracticeRoute, zh: "现场巡检排班与签字", en: "Inspection scheduling" },
+    ],
+  },
+];
 
 function componentRoute(route: string) {
   return dedicatedPages.has(route) ? "components/" + route : route;
@@ -88,7 +148,7 @@ if (additionalLinks.length) groupedNavigation.push({
 function currentPage(hash: string, fallback = "button") {
   if (hash === quickstartRoute) return "start";
   if (hash === toolsRoute) return "tools";
-  if (hash === referenceGuideRoute || hash === mcpGuideRoute) return hash;
+  if (hash === referenceGuideRoute || hash === mcpGuideRoute || hash === skillsGuideRoute || hash === toolsReferenceGuideRoute) return hash;
   if (isPracticeRoute(hash)) return hash;
   if (hash === i18nGuideRoute) return i18nGuideRoute;
   if (styleGuideSection(hash)) return styleGuideRoute;
@@ -126,7 +186,17 @@ export default function Docs() {
   const examplesPage = page.startsWith("components/");
   const exampleComponent = examplesPage ? page.slice("components/".length) : "";
   const practice = isPracticeRoute(page);
-  const section = page === "start" || page === styleGuideRoute || page === i18nGuideRoute || practice || page === "components/themes" ? "start" : page === "tools" || page === referenceGuideRoute || page === mcpGuideRoute ? "tools" : "components";
+  const toolsPage = page === "tools" || isToolsGuideRoute(page) ? (page as ToolsPageId) : undefined;
+  const section = page === "start" || page === styleGuideRoute || page === i18nGuideRoute || practice || page === "components/themes" ? "start" : toolsPage ? "tools" : "components";
+  const activeStyleSection = page === styleGuideRoute ? (styleGuideSection(hash) ?? "style") : undefined;
+  const activeStartRoute =
+    page === "start"
+      ? quickstartRoute
+      : page === styleGuideRoute
+        ? activeStyleSection === "style"
+          ? styleGuideRoute
+          : `${styleGuideRoute}/${activeStyleSection}`
+        : page;
 
   const updateRoute = useCallback(() => {
     const {hash: nextHash, language} = readDocsLocation(window.location);
@@ -175,16 +245,17 @@ export default function Docs() {
     if (styleSection === "utilities") {
       document.getElementById("utilities")?.scrollIntoView();
     } else if (examplesPage && hash.startsWith(page + "/")) {
+      const targetId = hash.slice(page.length + 1);
       const frame = requestAnimationFrame(() =>
-        document.getElementById(hash.slice(page.length + 1))?.scrollIntoView(),
+        (document.getElementById(targetId) ?? document.getElementById(exampleComponent + "-" + targetId))?.scrollIntoView(),
       );
       return () => cancelAnimationFrame(frame);
     } else if (hash === page || hash === "components/" + page || hash === quickstartRoute || hash === toolsRoute || styleSection) {
       window.scrollTo(0, 0);
     } else if (hash.startsWith("components/" + page + "/") || temporalPage === page || /^(button-|input-)/.test(anchor)) {
-      document.getElementById(anchor)?.scrollIntoView();
+      (document.getElementById(anchor) ?? document.getElementById(page + "-" + anchor))?.scrollIntoView();
     }
-  }, [anchor, examplesPage, hash, page, temporalPage]);
+  }, [anchor, exampleComponent, examplesPage, hash, page, temporalPage]);
   const tocRef = useRef<HTMLElement>(null);
   const [activeOutlineId, setActiveOutlineId] = useState("");
   useEffect(() => {
@@ -296,6 +367,7 @@ export default function Docs() {
       elevation: temporalEnglish ? "Elevation" : "阴影层级",
       "atomic-css": temporalEnglish ? "Atomic CSS" : "原子样式",
       "atomic-usage": temporalEnglish ? "Common utility recipes" : "常用原子样式",
+      alignment: temporalEnglish ? "Container and form alignment" : "容器与表单对齐",
     } as const;
     const hasThemesInNav = groupedNavigation.some((group) => group.links.some((link) => link.route === "components/themes"));
     return [
@@ -318,9 +390,12 @@ export default function Docs() {
         ? [{ path: "components/themes", title: temporalEnglish ? "Themes" : "内置主题", category: guideCategory, lang: language }]
         : []),
       { path: i18nGuideRoute, title: temporalEnglish ? "Internationalization" : "国际化", category: guideCategory, lang: language },
-      { path: toolsRoute, title: temporalEnglish ? "AI and tools" : "AI 与工具", category: temporalEnglish ? "Tools" : "工具", lang: language },
-      { path: referenceGuideRoute, title: temporalEnglish ? "Reference" : "参考手册", category: temporalEnglish ? "Tools" : "工具", lang: language },
-      { path: mcpGuideRoute, title: "MCP", category: temporalEnglish ? "Tools" : "工具", lang: language },
+      ...toolsNavItems.map((item) => ({
+        path: item.route,
+        title: temporalEnglish ? item.en : item.zh,
+        category: temporalEnglish ? "AI and tools" : "AI 与工具",
+        lang: language,
+      })),
       ...groupedNavigation.flatMap((group) =>
         group.links.map((link) => ({
           path: componentRoute(link.route),
@@ -369,35 +444,35 @@ export default function Docs() {
               </div>
             ) : section === "start" ? (
               <div className="drawer-sidebar-list">
-                <p className="nav-label">{temporalEnglish ? "Guide" : "指南"}</p>
-                <a data-docs-link href={href(quickstartRoute)} className={page === "start" ? "active" : undefined}>
-                  {temporalEnglish ? "Getting started" : "快速上手"}
-                </a>
-                <a data-docs-link href={href(styleGuideRoute)} className={page === styleGuideRoute ? "active" : undefined}>
-                  {temporalEnglish ? "Styles and themes" : "样式与主题"}
-                </a>
-                <a data-docs-link href={href(i18nGuideRoute)} className={page === i18nGuideRoute ? "active" : undefined}>
-                  {temporalEnglish ? "Internationalization" : "国际化"}
-                </a>
-                <a data-docs-link href={href(practicesRoute)} className={practice ? "active" : undefined}>
-                  {temporalEnglish ? "Business scenarios" : "业务场景"}
-                </a>
-                <a data-docs-link href={href("components/themes")} className={page === "components/themes" ? "active" : undefined}>
-                  {temporalEnglish ? "Themes" : "内置主题"}
-                </a>
+                {startNavGroups.map(group => (
+                  <Fragment key={group.id}>
+                    <p className="nav-label">{temporalEnglish ? group.en : group.zh}</p>
+                    {group.items.map(item => (
+                      <a
+                        key={item.route}
+                        data-docs-link
+                        href={href(item.route)}
+                        className={activeStartRoute === item.route ? "active" : undefined}
+                      >
+                        {temporalEnglish ? item.en : item.zh}
+                      </a>
+                    ))}
+                  </Fragment>
+                ))}
               </div>
             ) : (
               <div className="drawer-sidebar-list">
-                <p className="nav-label">{temporalEnglish ? "Tools" : "工具"}</p>
-                <a data-docs-link href={href(toolsRoute)} className={page === "tools" ? "active" : undefined}>
-                  {temporalEnglish ? "AI and tools" : "AI 与工具"}
-                </a>
-                <a data-docs-link href={href(referenceGuideRoute)} className={page === referenceGuideRoute ? "active" : undefined}>
-                  {temporalEnglish ? "Reference" : "参考手册"}
-                </a>
-                <a data-docs-link href={href(mcpGuideRoute)} className={page === mcpGuideRoute ? "active" : undefined}>
-                  MCP
-                </a>
+                <p className="nav-label">{temporalEnglish ? "AI and tools" : "AI 与工具"}</p>
+                {toolsNavItems.map(item => (
+                  <a
+                    key={item.route}
+                    data-docs-link
+                    href={href(item.route)}
+                    className={page === item.pageId ? "active" : undefined}
+                  >
+                    {temporalEnglish ? item.en : item.zh}
+                  </a>
+                ))}
               </div>
             )
           }
@@ -474,7 +549,7 @@ export default function Docs() {
             onChange={value => {
               const language = value === "en-US" ? "en-US" : "zh-CN";
               const { pathname, search, hash } = window.location;
-              const canonicalRoute = page === "start" ? quickstartRoute : page === "tools" ? toolsRoute : componentRoute(page);
+              const canonicalRoute = section === "start" ? activeStartRoute : page === "tools" ? toolsRoute : componentRoute(page);
               const localized = localizeDocsPath(pathname, language, canonicalRoute);
               if (localized && localized !== pathname) {
                 window.history.replaceState(window.history.state, "", localized + search + hash);
@@ -490,18 +565,119 @@ export default function Docs() {
         </div>
       </header>
       <div id="main-content" tabIndex={-1} style={{ display: "contents" }}>
-      {page === styleGuideRoute ? <StyleGuide english={temporalEnglish} section={styleGuideSection(hash)} /> : page === i18nGuideRoute ? (
-        <I18nGuidePage english={temporalEnglish} />
-      ) : page === "start" ? (
-        <QuickstartPage english={temporalEnglish} componentHome={componentHome} />
-      ) : page === "tools" ? (
-        <AiGuidePage english={temporalEnglish} />
-      ) : page === referenceGuideRoute ? (
-        <ReferenceGuidePage english={temporalEnglish} />
-      ) : page === mcpGuideRoute ? (
-        <McpGuidePage english={temporalEnglish} />
-      ) : practice ? (
-        <PracticesPage english={temporalEnglish} route={page} />
+      {section === "start" ? (
+        <div className="layout">
+          <div className="mobile-components">
+            <label>
+              {temporalEnglish ? "Getting started" : "开始使用"}
+              <select
+                className="mobile-components-select"
+                value={href(activeStartRoute)}
+                onChange={event => navigate(event.target.value)}
+              >
+                {startNavGroups.map(group => (
+                  <optgroup key={group.id} label={temporalEnglish ? group.en : group.zh}>
+                    {group.items.map(item => (
+                      <option key={item.route} value={href(item.route)}>
+                        {temporalEnglish ? item.en : item.zh}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+            </label>
+          </div>
+          <nav className="component-sidebar" aria-label={temporalEnglish ? "Getting started navigation" : "开始使用导航"}>
+            {startNavGroups.map(group => (
+              <Fragment key={group.id}>
+                <p className="nav-label">{temporalEnglish ? group.en : group.zh}</p>
+                {group.items.map(item => (
+                  <a
+                    key={item.route}
+                    data-docs-link
+                    href={href(item.route)}
+                    className={activeStartRoute === item.route ? "active" : undefined}
+                    aria-current={activeStartRoute === item.route ? "page" : undefined}
+                  >
+                    {temporalEnglish ? item.en : item.zh}
+                  </a>
+                ))}
+              </Fragment>
+            ))}
+          </nav>
+          {page === styleGuideRoute ? (
+            <StyleGuide english={temporalEnglish} section={styleGuideSection(hash)} />
+          ) : page === i18nGuideRoute ? (
+            <I18nGuidePage english={temporalEnglish} />
+          ) : page === "components/themes" ? (
+            <ComponentExamples route={page} english={temporalEnglish} />
+          ) : practice ? (
+            <PracticesPage english={temporalEnglish} route={page} />
+          ) : (
+            <QuickstartPage english={temporalEnglish} componentHome={componentHome} />
+          )}
+          {page === "components/themes" || practice ? (
+            <MobilePreview src={window.location.href} locale={language} preferenceKey="maple-react-docs-panel">
+              <nav ref={tocRef} className="toc" onClick={repeatOutlineJump} aria-label={temporalEnglish ? "On this page" : "本页目录"}>
+                {page === "components/themes" ? (
+                  <>
+                    <ExampleOutline id="themes" english={temporalEnglish} route={page} activeId={activeOutlineId} />
+                    <ComponentApiOutline page="themes" english={temporalEnglish} route={page} activeId={activeOutlineId} />
+                  </>
+                ) : (
+                  <PracticesOutline english={temporalEnglish} route={page} activeId={activeOutlineId} />
+                )}
+              </nav>
+            </MobilePreview>
+          ) : (
+            <nav ref={tocRef} className="toc" onClick={repeatOutlineJump} aria-label={temporalEnglish ? "On this page" : "本页目录"}>
+              {page === styleGuideRoute ? (
+                <StyleGuideOutline english={temporalEnglish} section={styleGuideSection(hash)} activeId={activeOutlineId} />
+              ) : page === i18nGuideRoute ? (
+                <I18nGuideOutline english={temporalEnglish} activeId={activeOutlineId} />
+              ) : (
+                <QuickstartOutline english={temporalEnglish} activeId={activeOutlineId} />
+              )}
+            </nav>
+          )}
+        </div>
+      ) : toolsPage ? (
+        <div className="layout">
+          <div className="mobile-components">
+            <label>
+              {temporalEnglish ? "AI and tools" : "AI 与工具"}
+              <select
+                className="mobile-components-select"
+                value={href(toolsPage === "tools" ? toolsRoute : toolsPage)}
+                onChange={event => navigate(event.target.value)}
+              >
+                {toolsNavItems.map(item => (
+                  <option key={item.route} value={href(item.route)}>
+                    {temporalEnglish ? item.en : item.zh}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <nav className="component-sidebar" aria-label={temporalEnglish ? "AI and tools navigation" : "AI 与工具导航"}>
+            <p className="nav-label">{temporalEnglish ? "AI and tools" : "AI 与工具"}</p>
+            {toolsNavItems.map(item => (
+              <a
+                key={item.route}
+                data-docs-link
+                href={href(item.route)}
+                className={toolsPage === item.pageId ? "active" : undefined}
+                aria-current={toolsPage === item.pageId ? "page" : undefined}
+              >
+                {temporalEnglish ? item.en : item.zh}
+              </a>
+            ))}
+          </nav>
+          <ToolsGuideView page={toolsPage} english={temporalEnglish} />
+          <nav ref={tocRef} className="toc" onClick={repeatOutlineJump} aria-label={temporalEnglish ? "On this page" : "本页目录"}>
+            <ToolsGuideOutline page={toolsPage} english={temporalEnglish} activeId={activeOutlineId} />
+          </nav>
+        </div>
       ) : <div className="layout">
         <div className="mobile-components">
           <label>
@@ -543,13 +719,12 @@ export default function Docs() {
             {examplesPage ? (
               <>
                 <ExampleOutline id={exampleComponent} english={temporalEnglish} route={page} activeId={activeOutlineId} />
-                {hasComponentApi(exampleComponent, temporalEnglish) &&
-                  <a href={"#" + page + "/" + exampleComponent + "-api"} className={activeOutlineId === exampleComponent + "-api" ? "active" : undefined}>API</a>}
+                <ComponentApiOutline page={exampleComponent} english={temporalEnglish} route={page} activeId={activeOutlineId} />
               </>
             ) : temporalPage || page === "button" || page === "input" ? (
               <>
                 <ExampleOutline id={page} english={temporalEnglish} route={temporalPage ? undefined : "components/" + page} activeId={activeOutlineId} />
-                <a href={temporalPage ? "#" + temporalPage + "-api" : "#" + componentRoute(page) + "/" + page + "-api"} className={activeOutlineId === (temporalPage ? temporalPage + "-api" : page + "-api") ? "active" : undefined}>API</a>
+                <ComponentApiOutline page={page} english={temporalEnglish} route={temporalPage ? undefined : componentRoute(page)} activeId={activeOutlineId} />
               </>
             ) : null}
           </nav>

@@ -26,17 +26,21 @@ export default function FormFieldIdentity() {
   return (
     <section>
       <p>The same FormItem retains a separate initial value for each bound field when switching A / B.</p>
-      <MpSpace wrap style={{ marginBottom: 12 }}>
-        <MpButton disabled={field === "a"} onClick={() => setField("a")}>
-          Bind A
-        </MpButton>
-        <MpButton disabled={field === "b"} onClick={() => setField("b")}>
-          Bind B
-        </MpButton>
-        <MpButton disabled={!field} onClick={() => setField("")}>
-          Unbind
-        </MpButton>
-      </MpSpace>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="Bound field"
+        style={{ marginBottom: 12 }}
+        value={field}
+        options={[
+          { label: "Bind A", value: "a" },
+          { label: "Bind B", value: "b" },
+          { label: "Unbind", value: "" },
+        ]}
+        onValueChange={next => {
+          if (next === "a" || next === "b" || next === "") setField(next);
+        }}
+      />
       <MpForm
         ref={formRef}
         model={model}

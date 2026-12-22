@@ -48,17 +48,17 @@ export interface FieldEditorHandle {
 interface FieldEditorProps<V> {
   intent?: "input" | "select";
   panelTitle?: string;
-  referenceRef?: (element: HTMLButtonElement | null) => void;
+  referenceRef?: (element: HTMLElement | null) => void;
   renderReference?: (state: {
     open: boolean;
     pending: boolean;
     disabledByFieldset: boolean;
     panelId: string;
-    mountRef: (node: HTMLButtonElement | null) => void;
+    mountRef: (node: HTMLElement | null) => void;
     activate: (opener: HTMLElement) => void;
     clearReference?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   }) => ReactNode;
-  referenceEvents?: Pick<React.DOMAttributes<HTMLButtonElement>, "onFocus" | "onBlur" | "onKeyDown" | "onClick" | "onClickCapture">;
+  referenceEvents?: Pick<React.DOMAttributes<HTMLElement>, "onFocus" | "onBlur" | "onKeyDown" | "onClick" | "onClickCapture">;
   editorRef?: Ref<FieldEditorHandle>;
   focusTarget?: (panel: HTMLDivElement) => HTMLElement | undefined;
   onClosed?: () => void;
@@ -130,8 +130,8 @@ export function FieldEditor<V extends EditorValue>({ intent = "select", panelTit
   if (!equal(value,suppliedValue)) setValue(suppliedValue);
   const { t } = useI18n();
   const [localOpen, setLocalOpen] = useState(options.defaultOpen ?? false);
-  const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null);
-  const bindTrigger = useCallback((element: HTMLButtonElement | null) => {
+  const [trigger, setTrigger] = useState<HTMLElement | null>(null);
+  const bindTrigger = useCallback((element: HTMLElement | null) => {
     setTrigger(element);
     referenceRef?.(element);
   }, [referenceRef]);
@@ -139,6 +139,7 @@ export function FieldEditor<V extends EditorValue>({ intent = "select", panelTit
   const blocked = blockedByProps || disabledByFieldset;
   const open = !blocked && (options.open ?? localOpen);
   const [opener, setOpener] = useState<HTMLElement>();
+  const [headerOutlet, setHeaderOutlet] = useState<HTMLDivElement | null>(null);
   const [auxiliaryActions, setAuxiliaryActions] = useState<HTMLDivElement | null>(null);
   const [auxiliaryFeedback, setAuxiliaryFeedback] = useState<HTMLDivElement | null>(null);
   const themeScope = useThemeScope();
@@ -491,11 +492,12 @@ export function FieldEditor<V extends EditorValue>({ intent = "select", panelTit
         }}>
         <header className="mp-field-presentation__toolbar">
           <span role="heading" aria-level={2}>{resolvedTitle}</span>
+          {showAuxiliaryFeedback && <div className="mp-field-presentation__toolbar-center" ref={setHeaderOutlet} {...(pending ? inertAttribute : {})} />}
           <button type="button" className="mp-field-presentation__close" aria-label={t("fieldPresentation.close")}
             disabled={locked || pending} onClick={cancel}>×</button>
         </header>
         {localDescription && <span id={localDescription.localId} hidden>{descriptionText}</span>}
-        <FieldEditorOutlets.Provider value={showAuxiliaryFeedback ? {actions:auxiliaryActions, feedback:editorError ? null : auxiliaryFeedback} : undefined}>
+        <FieldEditorOutlets.Provider value={showAuxiliaryFeedback ? {header: headerOutlet, actions:auxiliaryActions, feedback:editorError ? null : auxiliaryFeedback} : undefined}>
         <EditorDescriptionContext.Provider value={localDescription}>
           <div ref={body} className="mp-field-presentation__body" {...(pending ? inertAttribute : {})} {...controlEvents}>
             <EditorControl key={fieldRevision} renderField={renderField} draft={draft} readDraft={readDraft} canInteract={canInteract} pending={pending} confirm={confirm} error={editorError ?? ""} auxiliaryActions={auxiliaryActions} select={(candidate,event)=>{
@@ -531,28 +533,44 @@ export function FieldEditor<V extends EditorValue>({ intent = "select", panelTit
         request(true);
       }
     : undefined;
+  const referenceDisabled = blocked || pending;
   const referenceClass = "mp-field-presentation__reference mp-field-presentation__reference--size-" + referenceSize;
-  const reference = <button type="button" ref={bindTrigger} id={open ? undefined : id} disabled={blocked || pending}
-      className={iconOnly ? "mp-field-presentation__open-trigger" : referenceClass} aria-label={label || (iconOnly ? t("pickerTitle") : undefined)}
+  const iconButton = <button type="button" ref={bindTrigger} id={open ? undefined : id} disabled={referenceDisabled}
+      className="mp-field-presentation__open-trigger" aria-label={label || t("pickerTitle")}
       aria-labelledby={labelledBy} aria-describedby={description} aria-haspopup="dialog"
-      aria-busy={iconOnly ? undefined : referenceBusy} aria-expanded={open} aria-controls={open ? panelId : undefined}
+      aria-expanded={open} aria-controls={open ? panelId : undefined}
       onFocus={referenceEvents?.onFocus} onBlur={referenceEvents?.onBlur}
       onClickCapture={referenceEvents?.onClickCapture}
-      onClick={event => { referenceEvents?.onClick?.(event); if (!open) request(true); }}
+      onClick={event => { referenceEvents?.onClick?.(event); if (!referenceDisabled && !open) request(true); }}
       onKeyDown={event => {
         referenceEvents?.onKeyDown?.(event);
-        if (!event.defaultPrevented && (event.key === "Enter" || event.key === "F2")) {
+        if (!referenceDisabled && !event.defaultPrevented && (event.key === "Enter" || event.key === "F2")) {
           event.preventDefault();
           if (!open) request(true);
         }
-      }}>{!iconOnly && <>{feedback}<span>{text || options.placeholder || "—"}</span></>}<IconRight /></button>;
+      }}><IconRight /></button>;
+  const reference = <div ref={bindTrigger} id={open ? undefined : id} role="button"
+      tabIndex={referenceDisabled ? undefined : 0} aria-disabled={referenceDisabled ? true : undefined}
+      data-field-reference="popup" className={referenceClass} aria-label={label}
+      aria-labelledby={labelledBy} aria-describedby={description} aria-haspopup="dialog"
+      aria-busy={referenceBusy} aria-expanded={open} aria-controls={open ? panelId : undefined}
+      onFocus={referenceEvents?.onFocus} onBlur={referenceEvents?.onBlur}
+      onClickCapture={referenceEvents?.onClickCapture}
+      onClick={event => { referenceEvents?.onClick?.(event); if (!referenceDisabled && !open) request(true); }}
+      onKeyDown={event => {
+        referenceEvents?.onKeyDown?.(event);
+        if (!referenceDisabled && !event.defaultPrevented && (event.key === "Enter" || event.key === " " || event.key === "F2")) {
+          event.preventDefault();
+          if (!open) request(true);
+        }
+      }}>{feedback}<span className={!text ? "mp-field-presentation__reference-placeholder" : undefined}>{text || options.placeholder || "—"}</span><IconRight /></div>;
   return <>
     {renderReference ? renderReference({open, pending, disabledByFieldset, panelId, mountRef: bindTrigger, clearReference, activate(node) {
       if (open || blocked || locked || pending || fieldsetDisablesControl(trigger)) return;
       setOpener(node);
       setLocalOpen(true);
       options.onOpenChange?.(true);
-    }}) : iconOnly ? <span className={referenceClass + " mp-field-presentation__reference--icon"} aria-busy={referenceBusy}>{feedback}<span>{text || options.placeholder || "—"}</span>{reference}</span> : reference}
+    }}) : iconOnly ? <div className={referenceClass + " mp-field-presentation__reference--icon"} aria-busy={referenceBusy}>{feedback}<span className={!text ? "mp-field-presentation__reference-placeholder" : undefined}>{text || options.placeholder || "—"}</span>{iconButton}</div> : reference}
     
     {!renderReference && clearReference && <button
       type="button" className="mp-field-presentation__edit" aria-label={t("common.clear")} onClick={clearReference}>{t("common.clear")}</button>}

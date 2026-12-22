@@ -20,7 +20,7 @@ export default function SelectSharedDevices() {
 
   return <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}>
     <div style={{ display: "grid", gap: 8, maxWidth: 400 }}>
-      <button type="button" onClick={() => setRevision(current => current + 1)}>{"重新加载两个字段"}</button>
+      <MpButton size="sm" onClick={() => setRevision(current => current + 1)}>{"重新加载两个字段"}</MpButton>
       <MpSelect editMode="direct" aria-label="主要中继站" filterable defaultValue="north" options={options} loading={loading} />
       <MpSelect editMode="direct" aria-label="备用中继站" filterable defaultValue="south" options={options} loading={loading} />
       <output>{loading ? "正在加载共享目录" : "目录版本" + " " + (loadedRevision + 1)}</output>

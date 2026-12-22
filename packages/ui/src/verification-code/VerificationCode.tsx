@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import { FieldEditor, type EditorOptions } from "../_components/FieldEditor";
+import { fieldReadClass } from "../_components/field-edit-mode";
 import { FormFieldContext, mergeDescription, useFieldEmptyValues } from "../form/context";
 import {
   DirectCode,
@@ -190,7 +191,7 @@ const VerificationCodeComponent = forwardRef<
       <div
         id={id}
         role="group"
-        className={["mp-field-presentation__read", props.className].filter(Boolean).join(" ")}
+        className={fieldReadClass(props.size, form.size, props.className)}
         style={props.style}
         aria-label={props.ariaLabel ?? props["aria-label"]}
         aria-labelledby={props["aria-labelledby"] ?? form.labelId}
@@ -200,6 +201,7 @@ const VerificationCodeComponent = forwardRef<
       </div>
     );
   return (
+    <div className={["mp-verification-code", `mp-verification-code--${mode}`, "mp-field-presentation-host", props.className].filter(Boolean).join(" ")} style={props.style}>
     <FieldEditor
       intent="input"
       options={{
@@ -265,6 +267,7 @@ const VerificationCodeComponent = forwardRef<
         </FormFieldContext.Provider>
       )}
     />
+    </div>
   );
 });
 
