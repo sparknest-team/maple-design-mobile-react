@@ -8,9 +8,9 @@ export default function NotificationSettings() {
   const [saved, setSaved] = useState(false);
   return (
     <section>
-      <button type="button" onClick={() => setLocked(previous => !previous)}>
-        {locked ? "Enable editing" : "Lock form"}
-      </button>
+      <MpCheckbox checked={locked} onValueChange={next => setLocked(next === true)}>
+        Lock form
+      </MpCheckbox>
       <MpForm layout="horizontal" autoLabelWidth itemDivider labelAlign="start" disabled={locked} scrollToError="start" scrollToErrorOffsetY="12px" model={{ delivery, urgent }}
         onModelChange={next => { setDelivery(next.delivery === true); setUrgent(next.urgent === true); }}
         onReset={() => setSaved(false)} onSubmitSuccess={() => setSaved(true)}>
@@ -20,15 +20,17 @@ export default function NotificationSettings() {
         <MpForm.Item label="Urgent updates" field="urgent" disabled={false} rules={(value: unknown) => value === true || "Enable urgent updates to save."}>
           <MpSwitch value={urgent} onChange={value => { setUrgent(value === true); setSaved(false); }} />
         </MpForm.Item>
-        <button type="submit">Save settings</button>
-        <button type="reset">Reset settings</button>
+        <MpSpace wrap>
+          <MpButton htmlType="submit">Save settings</MpButton>
+          <MpButton htmlType="reset">Reset settings</MpButton>
+        </MpSpace>
         {saved && <p role="status">Settings saved.</p>}
       </MpForm>
       <section aria-label="Delivery contact">
-        <label><input type="checkbox" checked={includePhone} onChange={event => setIncludePhone(event.target.checked)}/> Add a phone number</label>
+        <MpCheckbox checked={includePhone} onValueChange={next => setIncludePhone(next === true)}>Add a phone number</MpCheckbox>
         <MpForm.Item label="Delivery contact">
-          <input type="email" aria-label={includePhone ? "Email address" : undefined}/>
-          {includePhone && <input type="tel" aria-label="Phone number"/>}
+          <MpInput editMode="direct" type="email" aria-label={includePhone ? "Email address" : undefined}/>
+          {includePhone && <MpInput editMode="direct" type="tel" aria-label="Phone number"/>}
         </MpForm.Item>
       </section>
     </section>

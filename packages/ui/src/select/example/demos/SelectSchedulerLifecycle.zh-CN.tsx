@@ -11,11 +11,11 @@ export default function SelectSchedulerLifecycle() {
     <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}>
       <div style={{ display: "grid", gap: 8, maxWidth: 380 }}>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          <button type="button" disabled={!mounted} onClick={() => setOpen(previous => !previous)}>{open ? "关闭列表" : "打开列表"}</button>
-          <button type="button" onClick={() => {
+          <MpButton size="sm" disabled={!mounted} onClick={() => setOpen(previous => !previous)}>{open ? "关闭列表" : "打开列表"}</MpButton>
+          <MpButton size="sm" onClick={() => {
             setOpen(false);
             setMounted(previous => !previous);
-          }}>{mounted ? "停用字段" : "启用字段"}</button>
+          }}>{mounted ? "停用字段" : "启用字段"}</MpButton>
         </div>
         {mounted && <MpSelect editMode="direct" aria-label="配送站点交互生命周期" open={open} onOpenChange={setOpen}
           options={locations} value={value} onValueChange={next => setValue(typeof next === "number" || typeof next === "string" ? next : "")}

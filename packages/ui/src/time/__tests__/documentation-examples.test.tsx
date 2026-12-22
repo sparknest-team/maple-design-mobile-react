@@ -26,11 +26,11 @@ it.each([
   ["zh-CN", ChineseWheels, zhCN, "显示的滚轮列", "取件时间", "已保存时间"],
 ] as const)("keeps hidden wheel units in the %s example", (locale, Demo, messages, order, field, output) => {
   renderLocale(locale, <Demo />);
-  const settings = screen.getByRole("combobox", {name:order});
+  const settings = within(screen.getByRole("radiogroup", {name:order})).getAllByRole("radio");
   const columns = () => within(screen.getByRole("dialog")).getAllByRole("listbox")
     .map(column => column.getAttribute("aria-label"));
 
-  fireEvent.change(settings, {target:{value:"minutes-first"}});
+  fireEvent.click(settings[1]);
   open(field);
   expect(columns()).toEqual([messages.datePickerColumnMinute, messages.datePickerColumnHour]);
 
@@ -40,7 +40,7 @@ it.each([
   fireEvent.click(panel.getByRole("button", {name:messages.pickerConfirmButtonText}));
   expect(saved(output)).toBe("09:31:17");
 
-  fireEvent.change(settings, {target:{value:"seconds"}});
+  fireEvent.click(settings[2]);
   open(field);
   expect(columns()).toEqual([messages.datePickerColumnSecond]);
   const secondsPanel = within(screen.getByRole("dialog"));

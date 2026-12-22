@@ -15,9 +15,9 @@ const renderHeaderCellElement: TableHeaderCellElementRenderer = ({ column, props
 export default function CustomInventoryHeader() {
   const [customHead, setCustomHead] = useState(true);
   return <section>
-    <label><input type="checkbox" checked={customHead} onChange={event => setCustomHead(event.target.checked)} />
+    <MpCheckbox checked={customHead} onValueChange={next => setCustomHead(next === true)}>
       自定义表头区域
-    </label>
+    </MpCheckbox>
     <MpTable columns={columns} data={data} pagination={false} columnResizable stickyHeader
       virtualListProps={{ height: 130, estimatedSize: 32, buffer: 0 }}
       renderHead={customHead ? renderHead : undefined} renderHeaderCellElement={renderHeaderCellElement} />

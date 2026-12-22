@@ -5,10 +5,10 @@ export default function LazyTabDrafts() {
       <MpTabs tabListAriaLabel="Lazy panels and drafts" lazyLoad activationMode="manual">
         <MpTabPane name="overview" title="Overview">Choose a draft panel.</MpTabPane>
         <MpTabPane name="draft" title="Saved draft">
-          <label>Dispatch note <input defaultValue="" /></label>
+          <label>Dispatch note <MpInput editMode="direct" defaultValue="" /></label>
         </MpTabPane>
         <MpTabPane name="estimate" title="Temporary estimate" destroyOnHide>
-          <label>Estimate note <input defaultValue="" /></label>
+          <label>Estimate note <MpInput editMode="direct" defaultValue="" /></label>
         </MpTabPane>
       </MpTabs>
     </section>

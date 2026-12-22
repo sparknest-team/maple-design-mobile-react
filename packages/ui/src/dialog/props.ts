@@ -1,7 +1,7 @@
 import { popupContainerProp } from "../_utils/popup-container-prop";
 const dialogStatuses = ['info', 'success', 'warning', 'danger'] as const;
 export const dialogProps = {
-  topDivider: Boolean, bottomDivider: Boolean, dir: String,
+  topDivider: Boolean, bottomDivider: Boolean, flush: Boolean, dir: String,
   open: { type: Boolean, default: undefined }, defaultOpen: Boolean, title: String, message: String,
   status: { type: String, validator: (value: string) => dialogStatuses.includes(value as typeof dialogStatuses[number]) }, simple: Boolean, width: [Number,String], top: [Number,String],
   titleAlign: { type: String, default: 'center' }, messageAlign: { type: String, default: 'left' },

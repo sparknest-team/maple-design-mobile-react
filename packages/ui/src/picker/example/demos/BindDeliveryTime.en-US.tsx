@@ -13,14 +13,16 @@ export default function BindDeliveryTime() {
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <div>
-        <label>
-          Form slot
-          <select value={value[0]} onChange={event => setValue([event.target.value])}>
-            {slots.filter(slot => !slot.disabled).map(slot => (
-              <option key={slot.value} value={slot.value}>{slot.text}</option>
-            ))}
-          </select>
-        </label>
+        <MpRadio.Group
+          variant="enclosed"
+          size="sm"
+          aria-label="Form slot"
+          value={value[0]}
+          options={slots.filter(slot => !slot.disabled).map(slot => ({ label: slot.text, value: slot.value }))}
+          onValueChange={next => {
+            if (typeof next === "string" || typeof next === "number") setValue([next]);
+          }}
+        />
         <MpPicker columns={slots} value={value} onValueChange={setValue}
           title="Delivery slot" columnLabels={["Delivery slot"]} />
       </div>

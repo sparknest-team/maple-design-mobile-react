@@ -99,6 +99,8 @@ export type Message = {
   dateTimeRangeOrderError: string
   timeRangeOrderError: string
   'dateQuick.open'?: string
+  'dateQuick.tab'?: string
+  'dateQuick.custom'?: string
   'dateQuick.back'?: string
   'dateQuick.today'?: string
   'dateQuick.last24Hours'?: string
@@ -117,6 +119,7 @@ export type Message = {
   dateRangeByPart?: string
   datePickerHint: string
   datePickerColumnYear: string
+  datePickerColumnQuarter?: string
   datePickerColumnMonth: string
   datePickerColumnDay: string
   datePickerColumnHour: string

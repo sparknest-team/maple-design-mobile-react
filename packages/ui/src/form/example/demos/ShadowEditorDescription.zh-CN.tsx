@@ -2,18 +2,34 @@ import { useCallback, useState } from "react";
 import { createPortal } from "react-dom";
 
 type Editor = "slider" | "note" | "code" | "upload" | "rating" | "alerts";
+type Preset = "slider-help" | "slider-error" | "note" | "code" | "upload" | "rating" | "alerts";
+
+const presetOptions: { label: string; value: Preset }[] = [
+  { label: "滑块（提示）", value: "slider-help" },
+  { label: "滑块（错误）", value: "slider-error" },
+  { label: "配送备注", value: "note" },
+  { label: "取件验证码", value: "code" },
+  { label: "凭证上传", value: "upload" },
+  { label: "配送评分", value: "rating" },
+  { label: "配送通知", value: "alerts" },
+];
 
 export default function ShadowEditorDescription() {
   const [shadow, setShadow] = useState<ShadowRoot | null>(null);
+  const [preset, setPreset] = useState<Preset>("slider-help");
   const [editor, setEditor] = useState<Editor>();
   const [error, setError] = useState(false);
   const attachShadow = useCallback((host: HTMLDivElement | null) => {
     if (host) setShadow(host.shadowRoot ?? host.attachShadow({ mode: "open" }));
   }, []);
 
-  function openSlider(showError: boolean) {
-    setError(showError);
-    setEditor("slider");
+  function openPreset(target: Preset) {
+    if (target === "slider-help" || target === "slider-error") {
+      setError(target === "slider-error");
+      setEditor("slider");
+      return;
+    }
+    setEditor(target);
   }
 
   function changeOpen(target: Editor, next: boolean) {
@@ -22,13 +38,25 @@ export default function ShadowEditorDescription() {
 
   return (
     <section>
-      <button type="button" onClick={() => openSlider(false)}>带提示打开滑块</button>
-      <button type="button" onClick={() => openSlider(true)}>带错误打开滑块</button>
-      <button type="button" onClick={() => setEditor("note")}>带错误打开配送备注</button>
-      <button type="button" onClick={() => setEditor("code")}>带错误打开取件验证码</button>
-      <button type="button" onClick={() => setEditor("upload")}>带错误打开凭证上传</button>
-      <button type="button" onClick={() => setEditor("rating")}>带错误打开配送评分</button>
-      <button type="button" onClick={() => setEditor("alerts")}>带错误打开配送通知</button>
+      <MpSpace wrap align="center">
+        <MpRadio.Group
+          variant="enclosed"
+          size="sm"
+          aria-label="目标编辑器"
+          value={preset}
+          options={presetOptions}
+          onValueChange={next => {
+            if (typeof next !== "string") return;
+            const selected = next as Preset;
+            setPreset(selected);
+            setEditor(undefined);
+            if (selected === "slider-help" || selected === "slider-error") {
+              setError(selected === "slider-error");
+            }
+          }}
+        />
+        <MpButton size="sm" onClick={() => openPreset(preset)}>打开所选编辑器</MpButton>
+      </MpSpace>
       <div ref={attachShadow} />
       {shadow && createPortal(
         <MpForm layout="vertical">

@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@sparknest/ui-build-react": "^1.1.2"
+    "@sparknest/ui-build-react": "^1.1.4"
   }
 }

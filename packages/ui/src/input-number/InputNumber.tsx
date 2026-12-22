@@ -7,6 +7,7 @@ import { InputPendingFeedback } from "../input/InputEditor";
 import { forwardRef, useRef, useState, type ReactNode, type Ref } from "react";
 import { TextEditorContext } from "../_components/text-editor-events";
 import { FieldEditor, type EditorOptions } from "../_components/FieldEditor";
+import { fieldReadClass } from "../_components/field-edit-mode";
 import { mergeDescription, useFieldEmptyValues, useFormField } from "../form/context";
 import { useInputGroup } from "../input/context";
 import { NumberField, type NumberFieldProps } from "./NumberField";
@@ -59,7 +60,7 @@ const InputNumberComponent = forwardRef<HTMLInputElement, InputNumberProps>(func
     onChange?.(next,event);
   }
   if (pretty) return <div id={controlId}
-    className={["mp-field-presentation__read",props.className].filter(Boolean).join(" ")} style={props.style}
+    className={fieldReadClass(size, settings.size, props.className)} style={props.style}
     aria-label={label} aria-labelledby={labelledBy} aria-describedby={describedBy} aria-busy={props.loading || undefined}>
     {renderRead ? renderRead(current,text) : empty ? emptyText ?? settings.emptyText ?? "-" : text}
     {props.loading && <InputPendingFeedback/>}
@@ -76,7 +77,7 @@ const InputNumberComponent = forwardRef<HTMLInputElement, InputNumberProps>(func
     props.onCommit?.(next,event);
     settings.notify?.("change");
   }
-  return <div ref={setOrigin} className={props.className} style={props.style}>
+  return <div ref={setOrigin} className={["mp-input-number", `mp-input-number--${mode}`, "mp-field-presentation-host", props.className].filter(Boolean).join(" ")} style={props.style}>
     <FieldEditor<NumberModel> intent="input" editorRef={editor} id={controlId} options={{editMode:mode, size, open, defaultOpen, onOpenChange, popupContainer,
       placeholder:props.placeholder, beforeCommit:props.beforeCommit, "aria-label":label,
       "aria-labelledby":labelledBy, "aria-describedby":describedBy}}

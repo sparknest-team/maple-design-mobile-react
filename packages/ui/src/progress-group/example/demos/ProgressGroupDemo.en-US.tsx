@@ -13,10 +13,22 @@ export default function ProgressGroupDemo() {
   const items = visible ? initialItems : [];
   return (
     <MpSpace direction="column" size="24px" data-demo-capacity>
-      <MpSpace wrap>
-        <MpButton onClick={() => setMax(value => value === 100 ? 200 : 100)}>Capacity: {max}</MpButton>
-        <MpButton onClick={() => setVisible(value => !value)}>{visible ? "Clear data" : "Restore data"}</MpButton>
-        <MpButton onClick={() => setTooltip(value => !value)}>Tooltips: {tooltip ? "on" : "off"}</MpButton>
+      <MpSpace wrap align="center">
+        <MpRadio.Group
+          variant="enclosed"
+          size="sm"
+          aria-label="Capacity"
+          value={max}
+          options={[
+            { label: "Capacity 100", value: 100 },
+            { label: "Capacity 200", value: 200 },
+          ]}
+          onValueChange={next => {
+            if (next === 100 || next === 200) setMax(next);
+          }}
+        />
+        <MpCheckbox checked={visible} onValueChange={next => setVisible(next === true)}>Show data</MpCheckbox>
+        <MpCheckbox checked={tooltip} onValueChange={next => setTooltip(next === true)}>Show tooltips</MpCheckbox>
       </MpSpace>
       <MpProgressGroup items={items} max={max} tooltip={tooltip} showText aria-label="Capacity line" />
       <MpProgressGroup mode="circle" items={items} max={max} tooltip={tooltip} showText aria-label="Capacity circle" />

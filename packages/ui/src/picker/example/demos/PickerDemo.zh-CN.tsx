@@ -13,6 +13,6 @@ export default function DeliveryTime() {
   return <section>
     <MpPicker title="配送时段" toolbar={false} columns={columns} value={values} onValueChange={setValues} />
     <output>{columns[0].find(option => option.value === values[0])?.text}</output>
-    <button type="button" onClick={choose}>在弹层中选择</button>
+    <MpButton size="sm" onClick={choose}>在弹层中选择</MpButton>
   </section>;
 }

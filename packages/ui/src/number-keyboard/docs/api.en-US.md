@@ -1,36 +1,36 @@
-## NumberKeyboard API
+## API
 
 Import `NumberKeyboard`, `NumberKeyboardProps`, `NumberKeyboardInstance` and `numberKeyboardProps` from `@maple-design/ui-react/number-keyboard`, and load `@maple-design/ui-react/number-keyboard/style` for component styles.
 
-### Props
+### NumberKeyboard Props
 
 Changing `defaultValue` or `defaultOpen` after initialization preserves the current draft and visibility; use `value` and `open` for subsequent external updates. Deleting an empty draft emits no edit events, and extra keys are accepted as a whole only when their full text fits within `maxLength`. Once closing begins, the keyboard ignores further input and repeated close requests until reopened.
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `value` | `string` | `undefined` | Controlled input text. |
-| `defaultValue` | `string` | `''` | Initial uncontrolled input text, read on initialization only. |
-| `open` | `boolean` | `undefined` | Controlled visibility of the bottom keyboard popup. |
-| `defaultOpen` | `boolean` | `false` | Initial uncontrolled visibility, read on initialization only. |
-| `title` | `string` | - | Top bar title, also used to name the dialog surface. |
-| `theme` | `'default' \| 'custom'` | `'default'` | Keyboard layout preset; `'custom'` adds a sidebar Done key. |
-| `extraKey` | `string \| readonly string[]` | `''` | Extra key label or array of extra key labels. |
-| `maxLength` | `number \| string` | `Infinity` | Maximum character count; an extra key is inserted only if its full string fits. |
-| `randomKeyOrder` | `boolean` | `false` | Shuffles the `0–9` digit keys when rendered. |
-| `showDeleteKey` | `boolean` | `true` | Shows or hides the delete key. |
-| `deleteButtonText` | `string` | - | Text label shown on the delete key instead of the default backspace icon. |
-| `closeButtonText` | `string` | - | Text label for the Done / close button. |
-| `hideOnClickOutside` | `boolean` | `true` | Dismisses the keyboard when clicking outside its surface. |
-| `overlay` | `boolean` | - | Renders a backdrop behind the bottom popup. |
-| `overlayClass` | `string` | - | Custom class name for the backdrop. |
-| `overlayStyle` | `CSSProperties` | - | Custom inline style for the backdrop. |
-| `overlayClosable` | `boolean` | `true` | Closes the keyboard when clicking the backdrop. |
-| `lockScroll` | `boolean` | `true` | Locks background scroll while the keyboard is open. |
-| `escToClose` | `boolean` | `true` | Closes the keyboard when pressing Escape. |
-| `popupContainer` | `string \| HTMLElement \| false` | - | Mount target for the bottom popup; pass `false` to render inline. |
-| `safeArea` | `boolean` | `true` | Applies bottom safe-area inset padding. |
+| `value` | Controlled input text. | `string` | `undefined` |
+| `defaultValue` | Initial uncontrolled input text, read on initialization only. | `string` | `''` |
+| `open` | Controlled visibility of the bottom keyboard popup. | `boolean` | `undefined` |
+| `defaultOpen` | Initial uncontrolled visibility, read on initialization only. | `boolean` | `false` |
+| `title` | Top bar title, also used to name the dialog surface. | `string` | - |
+| `theme` | Keyboard layout preset; `'custom'` adds a sidebar Done key. | `'default' \| 'custom'` | `'default'` |
+| `extraKey` | Extra key label or array of extra key labels. | `string \| readonly string[]` | `''` |
+| `maxLength` | Maximum character count; an extra key is inserted only if its full string fits. | `number \| string` | `Infinity` |
+| `randomKeyOrder` | Shuffles the `0–9` digit keys when rendered. | `boolean` | `false` |
+| `showDeleteKey` | Shows or hides the delete key. | `boolean` | `true` |
+| `deleteButtonText` | Text label shown on the delete key instead of the default backspace icon. | `string` | - |
+| `closeButtonText` | Text label for the Done / close button. | `string` | - |
+| `hideOnClickOutside` | Dismisses the keyboard when clicking outside its surface. | `boolean` | `true` |
+| `overlay` | Renders a backdrop behind the bottom popup. | `boolean` | - |
+| `overlayClass` | Custom class name for the backdrop. | `string` | - |
+| `overlayStyle` | Custom inline style for the backdrop. | `CSSProperties` | - |
+| `overlayClosable` | Closes the keyboard when clicking the backdrop. | `boolean` | `true` |
+| `lockScroll` | Locks background scroll while the keyboard is open. | `boolean` | `true` |
+| `escToClose` | Closes the keyboard when pressing Escape. | `boolean` | `true` |
+| `popupContainer` | Mount target for the bottom popup; pass `false` to render inline. | `string \| HTMLElement \| false` | - |
+| `safeArea` | Applies bottom safe-area inset padding. | `boolean` | `true` |
 
-### Event Callbacks
+### NumberKeyboard Events
 
 An accepted key press invokes `onChange` first, followed by `onInput` or `onDelete`, and finally `onValueChange`. Closing invokes `onClose` followed by `onBlur`.
 
@@ -48,6 +48,65 @@ An accepted key press invokes `onChange` first, followed by `onInput` or `onDele
 | `onClosed` | `() => void` | Fired when the exit transition finishes. |
 | `onKeyEscape` | `(event: KeyboardEvent) => void` | Fired when an unconsumed Escape key reaches the top layer. |
 
-### Ref
+### NumberKeyboard Methods
 
 `ref` (typed as `NumberKeyboardInstance`) points to the keyboard root `HTMLDivElement`.
+
+## Types
+
+```ts
+import {
+  NumberKeyboard,
+  type NumberKeyboardInstance,
+  type NumberKeyboardProps,
+  type NumberKeyboardTheme,
+} from '@maple-design/ui-react'
+```
+
+```ts
+export type NumberKeyboardTheme = "default" | "custom"
+export type NumberKeyboardInstance = HTMLDivElement
+```
+
+## CSS Variables
+
+<!-- component-css-variables:start -->
+
+Use these variables to customize the component. Defaults may vary by the selector condition shown. Each variable applies to the corresponding size, variant and interaction states.
+
+<div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
+
+| Variable | Default / condition | Affected styles |
+| --- | --- | --- |
+| `--mp-number-keyboard-background-color` | `var(--mp-color-bg-1)` | `background` |
+| `--mp-number-keyboard-close-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-number-keyboard-close-font-size` | `var(--mp-font-size-lg, 16px)` | `font-size` |
+| `--mp-number-keyboard-delete-icon-size` | `22px` | `font-size` |
+| `--mp-number-keyboard-header-color` | `var(--mp-color-text-3)` | `color` |
+| `--mp-number-keyboard-header-font-size` | `var(--mp-font-size-md, 14px)` | `font-size` |
+| `--mp-number-keyboard-header-height` | `34px` | `height` |
+| `--mp-number-keyboard-key-active-color` | `var(--mp-color-text-1)` | `color` |
+| `--mp-number-keyboard-key-background-color` | `var(--mp-color-fill-3)` | `background` |
+| `--mp-number-keyboard-key-border-color` | `transparent` | `border` |
+| `--mp-number-keyboard-key-border-radius` | `var(--mp-sys-radius-sm)` | `border-radius` |
+| `--mp-number-keyboard-key-border-width` | `var(--mp-sys-border-width)` | `border` |
+| `--mp-number-keyboard-key-color` | `var(--mp-color-text-1)` | `color` |
+| `--mp-number-keyboard-key-font-size` | `22px` | `font-size` |
+| `--mp-number-keyboard-key-gap` | `6px` | `gap` |
+| `--mp-number-keyboard-key-height` | `48px` | `height`, `min-height` |
+| `--mp-number-keyboard-padding` | `6px` | `padding` |
+| `--mp-number-keyboard-sidebar-width` | `25%` | `width` |
+
+</div>
+
+Apply overrides to the rendered component root or the actual popup ancestor. For example, add the following class to that element and replace the value as needed:
+
+```css
+.component-theme {
+  --mp-number-keyboard-background-color: var(--mp-color-bg-1);
+}
+```
+
+Explicit inline styles and props that write the same CSS property take precedence over stylesheet defaults. When rendered through a Portal, ordinary CSS variables inherit from the actual DOM mount location. When using ThemeProvider, follow its local-theme and popup configuration rules. Override the component variable directly for local styling; root-level aliases are not recalculated merely because a descendant system variable changes. Internal variables are not public APIs.
+
+<!-- component-css-variables:end -->

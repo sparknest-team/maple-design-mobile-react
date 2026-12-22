@@ -1,39 +1,39 @@
-## Image API
+## API
 
 从 `@maple-design/ui-react/image` 导入 `Image`、`ImagePreview`（或 `Image.Preview`）、`ImagePreviewGroup`（或 `Image.PreviewGroup`）、`previewImage`（或 `Image.preview`）及相关类型。样式入口为 `@maple-design/ui-react/image/style`。
 
-### Image 属性
+### Image Props
 
-| 属性 | 类型 | 默认值 | 说明 |
+| 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `src` | `string` | - | 缩略图图片地址。 |
-| `previewSrc` | `string` | - | 打开大图预览时使用的高清图片地址；未传时回退使用 `src`。 |
-| `fallbackSrc` | `string` | - | 缩略图加载失败时的替代回退图片地址。 |
-| `alt` | `string` | - | 图片无障碍替代文本。 |
-| `width` | `string \| number` | - | 图片容器宽度。 |
-| `height` | `string \| number` | - | 图片容器高度。 |
-| `objectFit` | `"fill" \| "contain" \| "cover" \| "none" \| "scale-down"` | `"fill"` | 图片填充裁剪方式。 |
-| `objectPosition` | `string` | `"50% 50%"` | 图片在图片盒内的对齐位置（同 CSS `object-position`）。 |
-| `radius` | `string \| number` | `0` | 图片圆角半径。 |
-| `lazy` | `boolean` | `false` | 是否开启图片懒加载。 |
-| `title` | `string` | - | 底部信息栏标题文本。 |
-| `description` | `string` | - | 底部信息栏说明文字。 |
-| `loadDescription` | `string` | - | 图片加载过程中展示的说明文案。 |
-| `hideFooter` | `boolean \| "never"` | `false` | 是否隐藏底部说明信息栏。 |
-| `footerPosition` | `"inner" \| "outer"` | `"inner"` | 底部说明区位于图片内部（`"inner"`）或外部下方（`"outer"`）。 |
-| `footerClass` | `string` | - | 底部说明区自定义类名。 |
-| `showLoader` | `boolean` | `false` | 加载过程中是否展示内置加载动画。 |
-| `ripple` | `boolean` | `false` | 点击缩略图时是否显示水波纹反馈。 |
-| `block` | `boolean` | `true` | 是否以块级容器展示。 |
-| `imgProps` | `ImgHTMLAttributes<HTMLImageElement>` | - | 透传给缩略图原生 `<img>` 元素的属性。 |
-| `previewDisabled` | `boolean` | `false` | 是否禁用点击缩略图打开大图预览。 |
-| `open` | `boolean` | - | 受控控制内嵌单图预览的显隐状态。 |
-| `defaultOpen` | `boolean` | `false` | 非受控内嵌单图预览的初始显隐状态。 |
-| `popupContainer` | `string \| HTMLElement \| false` | `"body"` | 预览弹层的挂载目标容器。 |
-| `previewedImgProps` | `ImgHTMLAttributes<HTMLImageElement>` | - | 透传给预览大图原生 `<img>` 元素的属性。 |
-| `previewProps` | `Partial<ImagePreviewProps>` | - | 透传给内部 `ImagePreview` 的额外查看器配置项。 |
+| `src` | 缩略图图片地址。 | `string` | - |
+| `previewSrc` | 打开大图预览时使用的高清图片地址；未传时回退使用 `src`。 | `string` | - |
+| `fallbackSrc` | 缩略图加载失败时的替代回退图片地址。 | `string` | - |
+| `alt` | 图片无障碍替代文本。 | `string` | - |
+| `width` | 图片容器宽度。 | `string \| number` | - |
+| `height` | 图片容器高度。 | `string \| number` | - |
+| `objectFit` | 图片填充裁剪方式。 | `"fill" \| "contain" \| "cover" \| "none" \| "scale-down"` | `"fill"` |
+| `objectPosition` | 图片在图片盒内的对齐位置（同 CSS `object-position`）。 | `string` | `"50% 50%"` |
+| `radius` | 图片圆角半径。 | `string \| number` | `0` |
+| `lazy` | 是否开启图片懒加载。 | `boolean` | `false` |
+| `title` | 底部信息栏标题文本。 | `string` | - |
+| `description` | 底部信息栏说明文字。 | `string` | - |
+| `loadDescription` | 图片加载过程中展示的说明文案。 | `string` | - |
+| `hideFooter` | 是否隐藏底部说明信息栏。 | `boolean \| "never"` | `false` |
+| `footerPosition` | 底部说明区位于图片内部（`"inner"`）或外部下方（`"outer"`）。 | `"inner" \| "outer"` | `"inner"` |
+| `footerClass` | 底部说明区自定义类名。 | `string` | - |
+| `showLoader` | 加载过程中是否展示内置加载动画。 | `boolean` | `false` |
+| `ripple` | 点击缩略图时是否显示水波纹反馈。 | `boolean` | `false` |
+| `block` | 是否以块级容器展示。 | `boolean` | `true` |
+| `imgProps` | 透传给缩略图原生 `<img>` 元素的属性。 | `ImgHTMLAttributes<HTMLImageElement>` | - |
+| `previewDisabled` | 是否禁用点击缩略图打开大图预览。 | `boolean` | `false` |
+| `open` | 受控控制内嵌单图预览的显隐状态。 | `boolean` | - |
+| `defaultOpen` | 非受控内嵌单图预览的初始显隐状态。 | `boolean` | `false` |
+| `popupContainer` | 预览弹层的挂载目标容器。 | `string \| HTMLElement \| false` | `"body"` |
+| `previewedImgProps` | 透传给预览大图原生 `<img>` 元素的属性。 | `ImgHTMLAttributes<HTMLImageElement>` | - |
+| `previewProps` | 透传给内部 `ImagePreview` 的额外查看器配置项。 | `Partial<ImagePreviewProps>` | - |
 
-### Image 渲染属性
+### Image Slots
 
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
@@ -44,7 +44,7 @@
 | `extra` | `ReactNode` | 缩略图底部信息栏右侧附加内容。 |
 | `previewActions` | `ReactNode` | 单图预览工具栏的自定义操作项内容。 |
 
-### Image 事件回调
+### Image Events
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
@@ -52,7 +52,7 @@
 | `onLoad` | `(event: SyntheticEvent<HTMLImageElement>) => void` | 缩略图加载成功时触发。 |
 | `onError` | `(event: SyntheticEvent<HTMLImageElement>) => void` | 缩略图加载失败时触发。 |
 
-### Image 实例方法
+### Image Methods
 
 通过 `ref` 获取 `ImageInstance` 实例：
 
@@ -60,33 +60,33 @@
 | --- | --- | --- |
 | `showPreview` | `() => void` | 程序化请求打开当前图片的大图预览。 |
 
-### ImagePreview 属性
+### ImagePreview Props
 
-| 属性 | 类型 | 默认值 | 说明 |
+| 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `src` | `string` | - | 预览图片地址。 |
-| `open` | `boolean` | - | 受控控制预览层显隐。 |
-| `defaultOpen` | `boolean` | `false` | 非受控初始显隐状态。 |
-| `popupContainer` | `string \| HTMLElement \| false` | `"body"` | 预览弹层挂载目标容器。 |
-| `interaction` | `"auto" \| "touch" \| "desktop"` | `"auto"` | 手势与桌面交互模式选择。 |
-| `showToolbar` | `boolean` | `true` | 是否显示底部缩放/旋转操作工具栏。 |
-| `actionsLayout` | `ImagePreviewActionName[]` | - | 自定义工具栏内置按钮的排列与筛选项。 |
-| `defaultScale` | `number` | `1` | 初始缩放倍率。 |
-| `minScale` | `number` | `0.5` | 允许缩小的最小倍率。 |
-| `maxScale` | `number` | `8` | 允许放大的最大倍率。 |
-| `scaleStep` | `number` | `0.5` | 每次点击放大/缩小的步进增量。 |
-| `wheelZoom` | `boolean` | - | 是否启用鼠标滚轮缩放。 |
-| `keyboard` | `boolean` | - | 是否启用键盘快捷键操作。 |
-| `draggable` | `boolean` | `true` | 是否允许拖拽平移放大后的图片。 |
-| `keepDragOffset` | `boolean` | `false` | 缩放或交互后是否保留当前拖拽偏移。 |
-| `imagePreventDefault` | `boolean` | `false` | 是否阻止预览图像上的浏览器默认拖拽行为。 |
-| `closable` | `boolean` | `true` | 是否显示关闭按钮。 |
-| `overlayClosable` | `boolean` | `true` | 点击遮罩背景是否关闭预览。 |
-| `escToClose` | `boolean` | `true` | 按 `Escape` 键是否关闭预览。 |
-| `lockScroll` | `boolean` | `true` | 打开期间是否锁定背景滚动。 |
-| `previewedImgProps` | `ImgHTMLAttributes<HTMLImageElement>` | - | 透传给预览图原生 `<img>` 的属性。 |
+| `src` | 预览图片地址。 | `string` | - |
+| `open` | 受控控制预览层显隐。 | `boolean` | - |
+| `defaultOpen` | 非受控初始显隐状态。 | `boolean` | `false` |
+| `popupContainer` | 预览弹层挂载目标容器。 | `string \| HTMLElement \| false` | `"body"` |
+| `interaction` | 手势与桌面交互模式选择。 | `"auto" \| "touch" \| "desktop"` | `"auto"` |
+| `showToolbar` | 是否显示底部缩放/旋转操作工具栏。 | `boolean` | `true` |
+| `actionsLayout` | 自定义工具栏内置按钮的排列与筛选项。 | `ImagePreviewActionName[]` | - |
+| `defaultScale` | 初始缩放倍率。 | `number` | `1` |
+| `minScale` | 允许缩小的最小倍率。 | `number` | `0.5` |
+| `maxScale` | 允许放大的最大倍率。 | `number` | `8` |
+| `scaleStep` | 每次点击放大/缩小的步进增量。 | `number` | `0.5` |
+| `wheelZoom` | 是否启用鼠标滚轮缩放。 | `boolean` | - |
+| `keyboard` | 是否启用键盘快捷键操作。 | `boolean` | - |
+| `draggable` | 是否允许拖拽平移放大后的图片。 | `boolean` | `true` |
+| `keepDragOffset` | 缩放或交互后是否保留当前拖拽偏移。 | `boolean` | `false` |
+| `imagePreventDefault` | 是否阻止预览图像上的浏览器默认拖拽行为。 | `boolean` | `false` |
+| `closable` | 是否显示关闭按钮。 | `boolean` | `true` |
+| `overlayClosable` | 点击遮罩背景是否关闭预览。 | `boolean` | `true` |
+| `escToClose` | 按 `Escape` 键是否关闭预览。 | `boolean` | `true` |
+| `lockScroll` | 打开期间是否锁定背景滚动。 | `boolean` | `true` |
+| `previewedImgProps` | 透传给预览图原生 `<img>` 的属性。 | `ImgHTMLAttributes<HTMLImageElement>` | - |
 
-### ImagePreview 渲染属性
+### ImagePreview Slots
 
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
@@ -96,7 +96,7 @@
 | `overlay` | `ReactNode` | 自定义背景遮罩层内容。 |
 | `extra` | `ReactNode` | 预览层自定义附加浮层内容。 |
 
-### ImagePreview 事件回调
+### ImagePreview Events
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
@@ -108,7 +108,7 @@
 | `onKeyEscape` | `(event: KeyboardEvent) => void` | 按下 `Escape` 键时触发。 |
 | `onLongPress` | `() => void` | 移动端长按预览图片时触发。 |
 
-### ImagePreview 实例方法
+### ImagePreview Methods
 
 通过 `ref` 获取 `ImagePreviewInstance` 实例（可见状态变更请求基于当前已提交的配置生效）：
 
@@ -124,18 +124,18 @@
 | `rotateRight` | `() => void` | 顺时针旋转 90 度。 |
 | `toggleFullscreen` | `() => Promise<void> \| undefined` | 切换全屏预览模式。 |
 
-### ImagePreviewGroup 属性
+### ImagePreviewGroup Props
 
 `ImagePreviewGroup` 继承 `ImagePreview` 的缩放、工具栏与弹层交互属性，图片序号从 `1` 开始编号。当 `images` 图源列表更新导致受控 `value` 越界时，预览会自动就近展示最接近的可用图片，并请求将序号更新至该位置。
 
-| 属性 | 类型 | 默认值 | 说明 |
+| 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `images` | `readonly string[]` | - | 显式传入的多图地址列表；省略时按组内挂载的 `Image` 缩略图自动收集注册。 |
-| `value` | `number` | - | 受控当前预览图序号（从 `1` 开始）。 |
-| `defaultValue` | `number` | `1` | 非受控初始预览图序号（从 `1` 开始）。 |
-| `loop` | `boolean` | `false` | 首尾切图是否循环衔接。 |
+| `images` | 显式传入的多图地址列表；省略时按组内挂载的 `Image` 缩略图自动收集注册。 | `readonly string[]` | - |
+| `value` | 受控当前预览图序号（从 `1` 开始）。 | `number` | - |
+| `defaultValue` | 非受控初始预览图序号（从 `1` 开始）。 | `number` | `1` |
+| `loop` | 首尾切图是否循环衔接。 | `boolean` | `false` |
 
-### ImagePreviewGroup 渲染属性
+### ImagePreviewGroup Slots
 
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
@@ -144,7 +144,7 @@
 | `actions` | `(info: { url: string \| undefined }) => ReactNode` | 自定义工具栏操作内容，接收当前图片 `url`。 |
 | `extra` | `(info: { url: string \| undefined }) => ReactNode` | 自定义附加内容，接收当前图片 `url`。 |
 
-### ImagePreviewGroup 事件回调
+### ImagePreviewGroup Events
 
 切图请求触发时先调用 `onValueChange(next)`，再调用 `onChange(next, previous)`；在受控 `value` 尚未被父组件更新的连续切图请求中，`previous` 跟踪上一次请求的序号。
 
@@ -155,7 +155,7 @@
 | `onOpenChange` | `(open: boolean) => void` | 预览组弹层开关请求变化时触发。 |
 | `onLongPress` | `(imageNumber: number) => void` | 长按某张预览图时触发，接收当前 1 基图号。 |
 
-### ImagePreviewGroup 实例方法
+### ImagePreviewGroup Methods
 
 `ImagePreviewGroupInstance` 除包含 `ImagePreviewInstance` 的全部控制方法外，还支持以下多图导航方法：
 
@@ -166,9 +166,85 @@
 | `next` | `() => void` | 切换到下一张图片。 |
 | `to` | `(imageNumber: number) => void` | 跳转到指定 1 基图号。 |
 
-### 命令式预览调用
+### Image Service
 
 | 方法 | 参数 / 返回值 | 说明 |
 | --- | --- | --- |
 | `previewImage` | `(options?: ImagePreviewOptions \| string \| readonly string[]) => ImagePreviewExpose \| undefined` | 在浏览器中命令式打开单图或多图预览（支持传图片地址、地址数组或含 `src` / `images` 及切图回调的配置对象），返回 `ImagePreviewGroupInstance` 句柄以编程控制当前预览。 |
 | `Image.preview` | `(options?: ImagePreviewOptions \| string \| readonly string[]) => ImagePreviewExpose \| undefined` | 同 `previewImage(options)`。 |
+
+## Types
+
+```ts
+import {
+  ImagePreview,
+  imagePreview,
+  ImagePreviewFn,
+  previewImage,
+  ImagePreviewGroup,
+  ImagePreviewAction,
+  Image,
+  type ImageFit,
+  type ImageInstance,
+  type ImageInteraction,
+  type ImagePreviewActionInstance,
+  type ImagePreviewActionName,
+  type ImagePreviewActionProps,
+  type ImagePreviewActionSlots,
+  type ImagePreviewExpose,
+  type ImagePreviewGroupInstance,
+  type ImagePreviewGroupProps,
+  type ImagePreviewGroupSlots,
+  type ImagePreviewImageSlotProps,
+  type ImagePreviewInstance,
+  type ImagePreviewOptions,
+  type ImagePreviewProps,
+  type ImagePreviewSlots,
+  type ImagePreviewUserOptions,
+  type ImageProps,
+  type ImageSlots,
+} from '@maple-design/ui-react'
+```
+
+```ts
+export type ImageInteraction = "auto" | "touch" | "desktop"
+export type ImagePreviewActionName = | "prev" | "next" | "fullScreen" | "rotateLeft" | "rotateRight" | "originalSize" | "zoomOut" | "zoomIn" | "download" | "close"
+export type ImagePreviewActionInstance = HTMLButtonElement
+export type ImageFit = "fill" | "contain" | "cover" | "none" | "scale-down"
+export type ImagePreviewUserOptions = ImagePreviewOptions | string | readonly string[]
+```
+
+## CSS Variables
+
+以下为组件使用的 css 变量，可以使用 [ThemeProvider 组件](/zh-CN/components/theme-provider/) 进行样式定制。
+
+<!-- component-css-variables:start -->
+
+通过以下变量定制组件外观。默认值随表中注明的主题或选择器条件变化；变量仅在对应的尺寸、变体和交互状态下生效。
+
+<div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
+
+| 变量 | 默认值／条件 | 影响的样式 |
+| --- | --- | --- |
+| `--mp-image-preview-arrow-background-color` | `rgba(38, 38, 38, 0.92)` | `background-color` |
+| `--mp-image-preview-arrow-background-color-hover` | `rgba(56, 56, 56, 0.96)` | `background-color` |
+| `--mp-image-preview-arrow-color` | `#fff` | `color` |
+| `--mp-image-preview-close-icon-right` | `14px` | `inset-inline-end` |
+| `--mp-image-preview-close-icon-top` | `14px` | `top` |
+| `--mp-image-preview-swipe-indicators-padding` | `16px 0` | `padding` |
+| `--mp-image-preview-swipe-indicators-text-color` | `#ddd` | `color` |
+| `--mp-image-preview-zoom-container-background-color` | `#000` | `background`, `background-color` |
+
+</div>
+
+将覆盖设置在组件实际根节点或弹层真实挂载祖先上。例如给该元素添加下列 class，再按需替换变量值：
+
+```css
+.component-theme {
+  --mp-image-preview-arrow-background-color: rgba(38, 38, 38, 0.92);
+}
+```
+
+显式行内样式及直接写入同一 CSS 属性的 Props 优先于样式表默认值。通过 Portal 挂载到外部容器后，普通 CSS 变量按实际 DOM 挂载位置继承；使用 ThemeProvider 时，请遵循其局部主题与弹层配置规则。局部定制请直接覆盖组件变量；仅修改后代的 system 变量不会重新计算从根继承的组件别名。内部变量不属于公共 API。
+
+<!-- component-css-variables:end -->

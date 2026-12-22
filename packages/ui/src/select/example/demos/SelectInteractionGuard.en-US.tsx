@@ -10,16 +10,20 @@ export default function SelectInteractionGuard() {
   return (
     <MpLocaleProvider locale="en-US" messages={{"en-US": enUS}}>
       <div style={{ display: "grid", gap: 8, maxWidth: 380 }}>
-        <label>{"Field state"}{" "}
-          <select value={state} onChange={event => {
-            const next = event.currentTarget.value;
+        <MpRadio.Group
+          variant="enclosed"
+          size="sm"
+          aria-label="Field state"
+          value={state}
+          options={[
+            { label: "Editable", value: "editable" },
+            { label: "Disabled", value: "disabled" },
+            { label: "Read only", value: "readonly" },
+          ]}
+          onValueChange={next => {
             if (next === "editable" || next === "disabled" || next === "readonly") setState(next);
-          }}>
-            <option value="editable">Editable</option>
-            <option value="disabled">Disabled</option>
-            <option value="readonly">Read only</option>
-          </select>
-        </label>
+          }}
+        />
         <MpSelect aria-label="Fallback delivery depot" editMode="direct" options={sites} value={value} onValueChange={next => setValue(typeof next === "string" ? next : "")}
           disabled={state === "disabled"} readOnly={state === "readonly"} onOpenChange={setLast} />
         <output aria-live="polite">{last ? "Menu open" : "Menu closed"}</output>

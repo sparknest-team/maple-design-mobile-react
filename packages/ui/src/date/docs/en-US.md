@@ -8,7 +8,7 @@ Use `valueFormat="timestamp"` for millisecond values or `valueFormat="Date"` for
 
 Month names in the field follow the display language. Model values keep their configured format, with English month names when `valueFormat` includes them. [Display language and date models](../example/demos/DateLocaleIsolation.en-US.tsx)
 
-[Date selection limits](../example/demos/DateSelectionLimits.en-US.tsx)
+[Field and embedded panel](../example/demos/DateEntryBoundary.en-US.tsx)
 
 [Rejected controlled close](../example/demos/RejectedClose.en-US.tsx)
 
@@ -30,7 +30,7 @@ Use a nonempty list of distinct field names in the order the wheels should appea
 
 The footer shows the current draft. Its button switches between date and time editing without confirming the value. When the time fields omit seconds, the footer displays hours and minutes.
 
-With `<DatePicker range presentation="picker" />`, select the start and end dates on the calendar. An empty range requires both selections before confirmation. To edit each endpoint with a wheel, use `DateRangePicker` with `rangeGrouping="endpoint"` and `presentation="picker"`.
+With `<DatePicker range interactiveMode="picker" />`, select the start and end dates on the calendar. An empty range requires both selections before confirmation. To edit each endpoint with a wheel, use `DateRangePicker` with `rangeGrouping="endpoint"` and `interactiveMode="picker"`.
 
 In the default grouping for week and quarter ranges, choosing the first period starts a new draft. The second position in the `onSelect` value stays `undefined` until you pick the other endpoint. With `disableConfirm={false}`, confirm the completed range to publish it.
 
@@ -58,16 +58,14 @@ When you control a scrolling calendar with `pickerValue`, update it in `onPicker
 
 The paged calendar reads its month title and weekday abbreviations from the active LocaleProvider. Set `dayStartOfWeek={1}` to start the week on Monday. Changing the language updates these labels and preserves the displayed month and selection.
 
-[Panel options and interaction example](../example/demos/DatePickerOptions.en-US.tsx)
-
 [Shortcuts for date and range panels](../example/demos/DatePanelTools.en-US.tsx)
 
 [Standalone panel example](../example/demos/DatePickerExample.en-US.tsx)
 
 ## Customize field buttons
 
-In direct edit mode, `renderSuffixIcon` receives `focus` and `popupOpen` and renders inside the native button. `renderClearIcon` provides `buttonProps` and `clear(event)`. [Customize the open and clear buttons](../example/demos/DateFieldIcons.en-US.tsx)
+In direct edit mode, `renderSuffixIcon` receives `focus` and `popupOpen` and renders inside the native button. `renderClearIcon` provides `buttonProps` and `clear(event)`.
 
 ## Customize selected content
 
-`renderSelected` replaces the default input in direct edit mode. The instance’s `focus()` method focuses the named calendar button. Press Enter to open the panel. [Custom selected content](../example/demos/DateSelectedSummary.en-US.tsx)
+`renderSelected` replaces the default input in direct edit mode. The instance’s `focus()` method focuses the named calendar button. Press Enter to open the panel.

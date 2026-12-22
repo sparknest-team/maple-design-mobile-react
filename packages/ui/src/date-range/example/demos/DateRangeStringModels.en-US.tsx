@@ -19,11 +19,11 @@ export default function DateRangeStringModels() {
         <MpDate aria-label="Month string" editMode="direct" type="month" defaultValue="2026-09"
           format="YYYY-MM" valueFormat="YYYY-MM" onValueChange={value => setMonth(JSON.stringify(value))} />
         <output aria-label="Saved month">{month}</output>
-        <MpDate aria-label="Full date with year hidden" editMode="popup" panelType="picker" dateFields={monthDayFields}
+        <MpDate aria-label="Full date with year hidden" editMode="popup" interactiveMode="picker" dateFields={monthDayFields}
           defaultValue="2024-02-28" format="MM-DD" valueFormat="YYYY-MM-DD"
           onValueChange={value => setFullDate(JSON.stringify(value))} />
         <output aria-label="Saved full date">{fullDate}</output>
-        <MpDateRange aria-label="Full range with years hidden" editMode="popup" panelType="picker" rangeGrouping="endpoint"
+        <MpDateRange aria-label="Full range with years hidden" editMode="popup" interactiveMode="picker" rangeGrouping="endpoint"
           dateFields={monthDayFields} defaultValue={["2024-02-28", "2024-03-01"]} format="MM-DD" valueFormat="YYYY-MM-DD"
           onValueChange={value => setFullRange(JSON.stringify(value))} />
         <output aria-label="Saved full range">{fullRange}</output>

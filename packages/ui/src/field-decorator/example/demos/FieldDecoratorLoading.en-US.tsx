@@ -9,12 +9,19 @@ export default function SharedFieldLoading() {
   const [text, setText] = useState("Keep this dispatch draft");
   const loading = {loading: busy, loadingMode: mode};
   return <div>
-    <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-      <label><input type="checkbox" checked={busy} onChange={event => setBusy(event.target.checked)} /> Loading</label>
-      <label>Loading style <select value={mode} onChange={event => setMode(event.target.value === "default" ? "default" : "line")}>
-        <option value="line">Progress line</option>
-        <option value="default">Indicator</option>
-      </select></label>
+    <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+      <MpCheckbox checked={busy} onValueChange={next => setBusy(next === true)}>Loading</MpCheckbox>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="Loading style"
+        value={mode}
+        options={[
+          { label: "Progress line", value: "line" },
+          { label: "Indicator", value: "default" },
+        ]}
+        onValueChange={next => setMode(next === "default" ? "default" : "line")}
+      />
     </div>
     <div style={{ display: "grid", maxWidth: 460, gap: 12, marginBlockStart: 12 }}>
       <MpInput {...loading} hint clearable placeholder="Dispatch draft"

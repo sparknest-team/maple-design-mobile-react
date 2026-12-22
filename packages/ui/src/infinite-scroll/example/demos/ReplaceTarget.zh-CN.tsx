@@ -18,10 +18,20 @@ export default function ReplaceTarget() {
   }
   return (
     <section>
-      <label>监听目标 <select value={alternate ? "b" : "a"} onChange={event => setAlternate(event.target.value === "b")}>
-        <option value="a">配送列表 A</option><option value="b">配送列表 B</option>
-      </select></label>
-      <label><input type="checkbox" checked={active} onChange={event => setActive(event.target.checked)} /> 挂载监听器</label>
+      <MpSpace wrap align="center" style={{ marginBottom: 8 }}>
+        <MpRadio.Group
+          variant="enclosed"
+          size="sm"
+          aria-label="监听目标"
+          value={alternate ? "b" : "a"}
+          options={[
+            { label: "配送列表 A", value: "a" },
+            { label: "配送列表 B", value: "b" },
+          ]}
+          onValueChange={next => setAlternate(next === "b")}
+        />
+        <MpCheckbox checked={active} onValueChange={next => setActive(next === true)}>挂载监听器</MpCheckbox>
+      </MpSpace>
       <MpButton onClick={() => setStatus("idle")}>开启新一轮检查</MpButton>
       <MpButton disabled={!active} onClick={() => {
         setVersions(previous => ({...previous, [selected]: previous[selected] + 1}));

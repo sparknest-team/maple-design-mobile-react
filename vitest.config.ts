@@ -13,6 +13,12 @@ export default defineConfig({
       "@maple-design/shared-react": fileURLToPath(
         new URL("./packages/shared/src/index.ts", import.meta.url),
       ),
+      "@maple-design/touch-emulator-react/core": fileURLToPath(
+        new URL("./packages/touch-emulator/core.js", import.meta.url),
+      ),
+      "@maple-design/touch-emulator-react": fileURLToPath(
+        new URL("./packages/touch-emulator/index.js", import.meta.url),
+      ),
       "@maple-design/use-react": fileURLToPath(
         new URL("./packages/use/src/index.ts", import.meta.url),
       ),

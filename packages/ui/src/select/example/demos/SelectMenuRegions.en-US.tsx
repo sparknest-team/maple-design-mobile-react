@@ -9,9 +9,9 @@ export default function SelectMenuRegions() {
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <div style={{ display: "grid", gap: 8, maxWidth: 380 }}>
-        <label>
-          <input type="checkbox" checked={showOnEmpty} onChange={event => setShowOnEmpty(event.currentTarget.checked)} /> {"Keep the header and footer when no results match"}
-        </label>
+        <MpCheckbox checked={showOnEmpty} onValueChange={next => setShowOnEmpty(next === true)}>
+          {"Keep the header and footer when no results match"}
+        </MpCheckbox>
         <MpSelect editMode="direct" aria-label="Depot search with menu regions" placeholder="Search delivery depots" filterable={{ retainInputValue: true }}
           options={depots} inputValue={query} onInputValueChange={setQuery}
           header={<p style={{ margin: 0, padding: "6px 10px" }}>{"Scheduled delivery depots"}</p>}

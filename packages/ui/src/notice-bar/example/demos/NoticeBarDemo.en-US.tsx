@@ -8,9 +8,9 @@ export default function DeliveryNotice() {
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <MpNoticeBar aria-label="Delivery notice" text="Weather conditions may delay deliveries by one hour today." scrollable paused={paused}
         closable onClose={() => setClosed(true)} />
-      {!closed && <button type="button" onClick={() => setPaused(!paused)}>
+      {!closed && <MpButton size="sm" onClick={() => setPaused(!paused)}>
         {paused ? "Resume scrolling" : "Pause scrolling"}
-      </button>}
+      </MpButton>}
     </MpLocaleProvider>
   );
 }

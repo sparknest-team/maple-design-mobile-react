@@ -23,7 +23,7 @@ export default function DeliveryHistory() {
   }
 
   return <section>
-    <button type="button" disabled={loading} aria-busy={loading} onClick={refresh}>Refresh records</button>
+    <MpButton size="sm" disabled={loading} aria-busy={loading} onClick={refresh}>Refresh records</MpButton>
     <p role="status">{message}</p>
     <output aria-label="Completed refreshes">{count}</output>
     <div style={{ height: 210, overflowY: "auto", overscrollBehavior: "contain" }}>

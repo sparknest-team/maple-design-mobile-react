@@ -11,7 +11,7 @@ export default function TrackingNumber() {
       aria-describedby={errorMessage ? id + "-error" : undefined}
       onChange={event => setNumber(event.target.value)}
       onBlur={() => void validateWithTrigger(["blur"], "blur", rule, number)} />
-    <button type="button" onClick={resetValidation}>清除校验结果</button>
+    <MpButton size="sm" onClick={resetValidation}>清除校验结果</MpButton>
     <p role="status" id={id + "-error"}>{errorMessage}</p>
   </section>;
 }

@@ -19,7 +19,6 @@ export default function DependentRangeChoices() {
         value={value}
         onValueChange={setValue}
         format="HH:mm:ss"
-        panelType="picker"
         min="10:30:38"
         max="11:30:02"
         disabledHours={() => (locked ? allHours : [])}

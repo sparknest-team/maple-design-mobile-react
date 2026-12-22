@@ -1,24 +1,24 @@
 import { useState } from "react";
 
-function recentDate(months: number) {
-  const end = new Date();
-  const start = new Date(end);
+function pastDate(months: number) {
+  const target = new Date();
   if (months === 0) {
-    start.setDate(start.getDate() - 2);
+    target.setDate(target.getDate() - 3);
   } else {
-    start.setDate(1);
-    start.setMonth(start.getMonth() - months);
-    const lastDay = new Date(start.getFullYear(), start.getMonth() + 1, 0).getDate();
-    start.setDate(Math.min(end.getDate(), lastDay));
+    const day = target.getDate();
+    target.setDate(1);
+    target.setMonth(target.getMonth() - months);
+    const lastDay = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+    target.setDate(Math.min(day, lastDay));
   }
-  return start;
+  return target;
 }
 
 const shortcuts = [
-  { label: "Last 3 days", value: () => recentDate(0) },
-  { label: "Last month", value: () => recentDate(1) },
-  { label: "Last 6 months", value: () => recentDate(6) },
-  { label: "Last year", value: () => recentDate(12) },
+  { label: "3 days ago", value: () => pastDate(0) },
+  { label: "1 month ago", value: () => pastDate(1) },
+  { label: "6 months ago", value: () => pastDate(6) },
+  { label: "1 year ago", value: () => pastDate(12) },
 ];
 
 export default function DateFieldTools() {
@@ -27,7 +27,7 @@ export default function DateFieldTools() {
   const [notice, setNotice] = useState("");
   const [shortcut, setShortcut] = useState("");
   return <section>
-    <MpDate editMode="popup" aria-label="Shortcut date and time" panelType="calendar" showTime inputEditable={false} disableConfirm={false}
+    <MpDate editMode="popup" aria-label="Shortcut date and time" showTime inputEditable={false} disableConfirm={false}
       format="DD/MM/YYYY HH:mm:ss" valueFormat="YYYY-MM-DD HH:mm:ss"
       value={selected} onValueChange={value => setSelected(String(value ?? ""))}
       datePickerProps={{ pickerValue: viewport, shortcuts }}

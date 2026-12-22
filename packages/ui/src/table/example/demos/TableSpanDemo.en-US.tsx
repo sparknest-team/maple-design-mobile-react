@@ -23,10 +23,9 @@ export default function DeliveryRoutes() {
   });
   return (
     <>
-      <label>
-        <input type="checkbox" checked={merge} onChange={event => setMerge(event.target.checked)} />
+      <MpCheckbox checked={merge} onValueChange={next => setMerge(next === true)}>
         Merge adjacent rows on the same route
-      </label>
+      </MpCheckbox>
       <MpTable {...config} />
     </>
   );

@@ -9,11 +9,11 @@ export default function CardClickBoundary() {
   return (
     <section>
       <MpCard title="Delivery details" headingLevel={3} onClick={() => setCardClicks(count => count + 1)}>
-        <button type="button">Click inside the card</button>
+        <MpButton size="sm">Click inside the card</MpButton>
         {externalHost && createPortal(
-          <button type="button" onClick={() => setOutsideClicks(count => count + 1)}>
+          <MpButton size="sm" onClick={() => setOutsideClicks(count => count + 1)}>
             Click outside the card
-          </button>,
+          </MpButton>,
           externalHost,
         )}
       </MpCard>

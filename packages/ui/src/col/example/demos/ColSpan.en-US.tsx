@@ -12,7 +12,7 @@ export default function ColSpan() {
         options={[4, 8, 12]} onValueChange={value => setSpan(Number(value))} /></div>
       <div>Offset <MpRadio.Group aria-label="Offset" editMode="direct" value={offset}
         options={[0, 4, 8]} onValueChange={value => setOffset(Number(value))} /></div>
-      <label><input type="checkbox" checked={rtl} onChange={event => setRtl(event.target.checked)} /> Right to left</label>
+      <MpCheckbox checked={rtl} onValueChange={next => setRtl(next === true)}>Right to left</MpCheckbox>
       <MpRow gutter={12} dir={rtl ? "rtl" : "ltr"} role="group" aria-label="Column offset preview">
         <MpCol span={span} offset={offset}><div style={tile}>{span} / +{offset}</div></MpCol>
         <MpCol span={4}><div style={tile}>4</div></MpCol>

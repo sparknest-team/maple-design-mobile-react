@@ -14,9 +14,15 @@ Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by
 
 ## Appearance and presentation
 
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+<demo src="../example/demos/Appearance.en-US.tsx"></demo>
+
 ### Field appearance and nested options
 
-Toggle the floating hint, error state, and border to see how they affect the time-range field.
+Toggle the floating hint and error state to see how they affect the time-range field.
 
 <demo src="../example/demos/FieldAppearance.en-US.tsx"></demo>
 
@@ -94,10 +100,6 @@ Toggle disabled, read-only and error states, then interact with the same instanc
 
 ## TimeRangePicker {#time-range-picker}
 
-### Basic usage
-
-<demo src="../example/demos/PickerBasic.en-US.tsx"></demo>
-
 ### Panel confirmation and disabled options
 
 <demo src="../example/demos/TimeRangePanelDemo.en-US.tsx"></demo>
@@ -105,6 +107,14 @@ Toggle disabled, read-only and error states, then interact with the same instanc
 ### Column wheels with seconds
 
 <demo src="../example/demos/TimeRangeSeconds.en-US.tsx"></demo>
+
+### Basic usage
+
+<demo src="../example/demos/PickerBasic.en-US.tsx"></demo>
+
+### 24-hour format and seconds
+
+<demo src="../example/demos/Picker24HourSeconds.en-US.tsx"></demo>
 
 ### Readonly
 
@@ -117,29 +127,3 @@ Toggle disabled, read-only and error states, then interact with the same instanc
 ### Actions
 
 <demo src="../example/demos/PickerActions.en-US.tsx"></demo>
-
-## Additional examples
-
-### Rejected controlled close
-
-<demo src="../example/demos/RejectedClose.en-US.tsx"></demo>
-
-### Automatically labelled time range
-
-<demo src="../example/demos/TimeRangeForm.en-US.tsx"></demo>
-
-### Focus a start or end time
-
-<demo src="../example/demos/TimeRangeEndpointFocus.en-US.tsx"></demo>
-
-### Form and custom separator
-
-<demo src="../example/demos/DeliveryWindowForm.en-US.tsx"></demo>
-
-### Overnight service window
-
-<demo src="../example/demos/TimeRangeDemo.en-US.tsx"></demo>
-
-### Panel options overview
-
-<demo src="../example/demos/TimeRangePickerOptions.en-US.tsx"></demo>

@@ -9,12 +9,19 @@ export default function SharedFieldLoading() {
   const [text, setText] = useState("保留派送草稿");
   const loading = {loading: busy, loadingMode: mode};
   return <div>
-    <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-      <label><input type="checkbox" checked={busy} onChange={event => setBusy(event.target.checked)} /> 正在加载</label>
-      <label>加载样式 <select value={mode} onChange={event => setMode(event.target.value === "default" ? "default" : "line")}>
-        <option value="line">进度线</option>
-        <option value="default">指示器</option>
-      </select></label>
+    <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+      <MpCheckbox checked={busy} onValueChange={next => setBusy(next === true)}>正在加载</MpCheckbox>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="加载样式"
+        value={mode}
+        options={[
+          { label: "进度线", value: "line" },
+          { label: "指示器", value: "default" },
+        ]}
+        onValueChange={next => setMode(next === "default" ? "default" : "line")}
+      />
     </div>
     <div style={{ display: "grid", maxWidth: 460, gap: 12, marginBlockStart: 12 }}>
       <MpInput {...loading} hint clearable placeholder="派送草稿"

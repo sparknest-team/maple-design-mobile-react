@@ -23,18 +23,18 @@ export default function HeadlessTableDemo() {
 
   return (
     <section aria-label="Filter and sort depots">
-      <button type="button" aria-pressed={northOnly}
-        onClick={() => setFilter("zone", northOnly ? [] : ["North"])}>
+      <MpCheckbox checked={northOnly}
+        onValueChange={next => setFilter("zone", next === true ? ["North"] : [])}>
         North only
-      </button>
+      </MpCheckbox>
       <table>
         <thead>
           <tr>
             <th scope="col">Depot</th>
             <th scope="col" aria-sort={sorter?.direction === "ascend" ? "ascending" : sorter ? "descending" : "none"}>
-              <button type="button" onClick={() => setSorter("units", sorter?.direction === "ascend" ? "descend" : "ascend")}>
+              <MpButton size="xs" variant="text" onClick={() => setSorter("units", sorter?.direction === "ascend" ? "descend" : "ascend")}>
                 Sort by units
-              </button>
+              </MpButton>
             </th>
           </tr>
         </thead>

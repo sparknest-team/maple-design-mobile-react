@@ -1,4 +1,5 @@
 "use client";
+import { IconCheck } from "@maple-design/icons-react/icon-check";
 import { anchorDirection } from "../trigger/anchor-direction";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import {
@@ -12,6 +13,8 @@ import { positiveLength } from "../utils/size-length";
 interface ColumnProps {
   label: string;
   values: readonly string[];
+  labels?: readonly string[];
+  selectedValues?: readonly string[];
   value: string;
   disabled?: boolean;
   optionHeight?: number | string;
@@ -22,6 +25,8 @@ interface ColumnProps {
 export function WheelColumn({
   label,
   values,
+  labels,
+  selectedValues,
   value,
   disabled,
   optionHeight,
@@ -172,24 +177,40 @@ export function WheelColumn({
       }}
     >
       <div aria-hidden="true" style={{ height: spacer }} />
-      {values.map((v, i) => (
-        <div
-          key={v}
-          id={id + "-" + i}
-          role="option"
-          aria-selected={i === index}
-          className="mp-date-wheel__option mp-picker__option"
-          style={{
-            height,
-            display: "grid",
-            placeItems: "center",
-            scrollSnapAlign: "center",
-          }}
-          onClick={() => choose(i, true)}
-        >
-          <span className="mp-picker__text">{v}</span>
-        </div>
-      ))}
+      {values.map((v, i) => {
+        const marked = Boolean(selectedValues?.includes(v));
+        return (
+          <div
+            key={v}
+            id={id + "-" + i}
+            role="option"
+            aria-selected={i === index}
+            className={[
+              "mp-date-wheel__option",
+              "mp-picker__option",
+              marked && "mp-picker__option--selected",
+            ]
+              .filter(Boolean)
+              .join(" ")}
+            style={{
+              height,
+              display: "grid",
+              placeItems: "center",
+              scrollSnapAlign: "center",
+            }}
+            onClick={() => choose(i, true)}
+          >
+            <span className="mp-picker__text">{labels?.[i] ?? v}</span>
+            {marked && !disabled && (
+              <IconCheck
+                className="mp-picker__option-check"
+                mp-picker-cover=""
+                aria-hidden="true"
+              />
+            )}
+          </div>
+        );
+      })}
       <div aria-hidden="true" style={{ height: spacer }} />
     </div>
   );

@@ -175,7 +175,7 @@ it.each(["part", "endpoint"] as const)("targets the chosen %s popup header and r
   } finally { vi.useRealTimers(); }
 });
 
-it.each(["part", "endpoint"] as const)("keeps %s popup range validation and Now beside the host confirmation", async rangeGrouping => {
+it.each(["part", "endpoint"] as const)("keeps %s popup range validation in footer and Now beside the wheel", async rangeGrouping => {
   vi.useFakeTimers({ toFake: ["Date"] });
   try {
     vi.setSystemTime(new Date(2026, 11, 2, 17, 24));
@@ -187,7 +187,8 @@ it.each(["part", "endpoint"] as const)("keeps %s popup range validation and Now 
     const confirm = within(dialog).getByRole<HTMLButtonElement>("button", { name: "确认" });
     const footer = confirm.closest("footer");
     expect(footer).not.toBeNull();
-    expect(startNow.closest("footer")).toBe(footer);
+    expect(startNow.closest(".mp-temporal-wheel-now")).not.toBeNull();
+    expect(startNow.closest("footer")).toBeNull();
 
     fireEvent.click(startNow);
     const error = within(dialog).getByRole("alert");
@@ -198,7 +199,9 @@ it.each(["part", "endpoint"] as const)("keeps %s popup range validation and Now 
 
     if (rangeGrouping === "endpoint") fireEvent.click(within(dialog).getByRole("button", { name: "10:00" }));
     else fireEvent.focus(within(dialog).getAllByRole("listbox")[2]);
-    fireEvent.click(within(footer!).getByRole("button", { name: "结束时间此刻" }));
+    const endNow = within(dialog).getByRole("button", { name: "结束时间此刻" });
+    expect(endNow.closest(".mp-temporal-wheel-now")).not.toBeNull();
+    fireEvent.click(endNow);
     expect(within(dialog).queryByRole("alert")).toBeNull();
     expect(confirm.disabled).toBe(false);
     expect(change).not.toHaveBeenCalled();
@@ -259,8 +262,8 @@ it("uses a single popup reference and omits missing endpoints from its summary",
   view.rerender(<TimeRange placeholder="Choose hours" />);
   expect(view.getByRole("button", {name: "Choose hours"}).textContent).toBe("Choose hours");
   view.rerender(<TimeRange readOnly value={[undefined, "10:00"]} format="HH:mm" />);
-  const button = view.getByRole("button", {name: "10:00"}) as HTMLButtonElement;
-  expect(button.disabled).toBe(true);
+  const button = view.getByRole("button", {name: "10:00"});
+  expect(button.getAttribute("aria-disabled")).toBe("true");
   fireEvent.click(button);
   expect(view.queryByRole("dialog")).toBeNull();
 });

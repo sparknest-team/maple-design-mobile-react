@@ -25,19 +25,16 @@ export default function AddressCell() {
         }}
         onClick={() => setOpen((value) => !value)}
         extra={
-          <MpButton
+          <MpCheckbox
             size="sm"
-            status={pinned ? "primary" : "default"}
-            variant={pinned ? "tonal" : "outline"}
-            aria-pressed={pinned}
+            variant="outline"
+            checked={pinned}
+            onValueChange={(next) => setPinned(next === true)}
             onKeyDown={(event) => event.stopPropagation()}
-            onClick={(event) => {
-              event.stopPropagation();
-              setPinned((value) => !value);
-            }}
+            onClick={(event) => event.stopPropagation()}
           >
             Pin address
-          </MpButton>
+          </MpCheckbox>
         }
       />
       <MpCell title="Scheduled delivery" description="Weekdays, 9:00–18:00" />

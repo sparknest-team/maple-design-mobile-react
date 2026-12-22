@@ -28,7 +28,6 @@ export default function DateRangePickerEndpointLock() {
         rangeGrouping="endpoint"
         value={value}
         onValueChange={setValue}
-        presentation="calendar"
         disableConfirm={false}
         disabled={[lockStart, lockEnd]}
         onSelect={() => setSelections(n => n + 1)}

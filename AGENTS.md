@@ -6,6 +6,7 @@ React + TypeScript + Less，pnpm monorepo。目录使用职责名，所有包名
 - 文档和示例沿用对应 Vue 库的位置，扩展名改为 tsx。通用 React 示例站在 UI 包的 docs/。
 - 公开 Demo 优先推断类型，需标注时直接描述选项、字段和状态的业务类型。避免导入组件 Props 或用 Props 属性索引为状态取型。
 - CSS 类和 token 保留 `mp-` 与 `--mp-`；`.less` / `.css` 样式以同级 Vue 仓库（`maple-design-mobile`）为唯一上游来源，通过 `pnpm sync:styles` 按相对路径 1:1 同步，禁止在 React 侧单独新增或修改 `.less`/`.css`。
+- 容器、列表、单元格与表单组件改动必须遵守跨端水平对齐与容器显式 `flush` 零耦合契约（表面容器 `16px` 基准线、带正文内边距容器统一支持 `flush` 清零正文内边距、流式容器 `0px` 对称边距、`editMode="popup"` 零水平内缩，严禁跨组件负外边距选择器，详见同级 `design-ui/standards/layout-alignment.md` 及 `packages/ui/docs/style-topics/alignment.zh-CN.md`）。
 - React API 独立维护；slot → ReactNode，事件 → onXxx，原生根节点通过 ref 暴露。不得机械复制 Vue 的 install、指令或 PropType。
 - shared 存放纯函数和契约；use 存放 React hooks；cli 存放构建工具。私有支持包会打进 UI 产物，禁止发布产物依赖本地兄弟仓库。
 - 新组件先补行为测试、示例与文档，再加入入口；检查键盘、禁用、加载、清理、SSR 与 StrictMode。

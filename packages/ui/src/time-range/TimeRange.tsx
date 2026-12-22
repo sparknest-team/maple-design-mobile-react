@@ -12,6 +12,7 @@ import type { TriggerProps } from "../trigger";
 import { InputPendingFeedback } from "../input/InputEditor";
 import { InputGroupContext } from "../input/context";
 import { FieldEditor, type CommitGuard, type FieldEditorHandle } from "../_components/FieldEditor";
+import { fieldReadClass } from "../_components/field-edit-mode";
 import { isTabStop } from "../utils/focusable";
 import { cloneEditorValue } from "../_components/clone-editor-value";
 import { mergeDescription, useFieldEmptyValues, useFormField } from "../form/context";
@@ -44,7 +45,6 @@ export interface TimeRangeProps extends Omit<TimeRangePickerProps,"onValueChange
   editMode?: "popup" | "direct";
   inputEditable?: boolean;
   onClear?: () => void;
-  panelType?: "picker";
   popupProps?: TimePopupPresentationProps<Partial<TriggerProps>>;
   timeRangePickerProps?: TimePanelPresentationProps<TimeRangePickerProps>;
   openTriggerTarget?: "field" | "icon";
@@ -59,10 +59,10 @@ const TimeRangeField = forwardRef<TimeInstance, TimeRangeProps>(function TimeRan
   const {value: supplied, defaultValue, id, open, defaultOpen, onOpenChange, openTriggerTarget,
     size,variant,status,hint,loading,loadingMode,prefix,suffix,renderClearIcon,
     beforeCommit, popupContainer, emptyValues, emptyValue, emptyText, clearable, readPretty, renderRead, renderSelected, renderSeparator, renderSuffixIcon,
-    separator=" ~ ", placeholder, editMode, inputEditable, onClear, popupProps, timeRangePickerProps, panelType: _panelType, format, use12Hours, timeFields, step, min, max, disabledHours, disabledMinutes,
+    separator=" ~ ", placeholder, editMode, inputEditable, onClear, popupProps, timeRangePickerProps, format, use12Hours, timeFields, step, min, max, disabledHours, disabledMinutes,
     disabledSeconds, rangeGrouping, showNextDay, disabled, readOnly, showNowButton, hideDisabledOptions, onSelect, onValueChange, onChange,
     renderActions, renderExtra, pickerProps, disableConfirm: _disableConfirm, onConfirm: _onConfirm,
-    presentation: _presentation, className, style, "aria-label": name, "aria-labelledby": labelledBy,
+    className, style, "aria-label": name, "aria-labelledby": labelledBy,
     "aria-describedby": describedBy, ...fieldAttrs} = props;
   const { input: formAttributes, rest: attrs } = splitInputFormAttributes(fieldAttrs);
   const rules={format,use12Hours,step,min,max,disabledHours,disabledMinutes,disabledSeconds,showNextDay};
@@ -103,7 +103,7 @@ const TimeRangeField = forwardRef<TimeInstance, TimeRangeProps>(function TimeRan
   }
   if (pretty) {
     const text=summary || (emptyText ?? settings.emptyText ?? "-");
-    return <div {...attrs} id={controlId} style={style} className={["mp-field-presentation__read", className].filter(Boolean).join(" ")} aria-label={name} aria-labelledby={labelId} aria-describedby={description} aria-busy={loading || undefined}>
+    return <div {...attrs} id={controlId} style={style} className={fieldReadClass(size ?? group?.size, settings.size, className)} aria-label={name} aria-labelledby={labelId} aria-describedby={description} aria-busy={loading || undefined}>
       {renderRead ? renderRead({value,text}) : text}</div>;
   }
   const sides=[t("timeRangeStart"),t("timeRangeEnd")];
@@ -117,7 +117,7 @@ const TimeRangeField = forwardRef<TimeInstance, TimeRangeProps>(function TimeRan
     openTriggerTarget={openTriggerTarget} popupContainer={popupContainer} popupProps={popupProps} separator={separator}
     renderSelected={renderSelected} renderSeparator={renderSeparator} renderSuffixIcon={renderSuffixIcon}
     clearable={clearable} onClear={onClear} emptyValue={emptyValue} disableConfirm={_disableConfirm} onConfirm={_onConfirm}/>;
-  return <div {...attrs} className={["mp-time-range",className].filter(Boolean).join(" ")} style={style}>
+  return <div {...attrs} className={["mp-time-range", `mp-time-range--${mode}`, "mp-field-presentation-host", className].filter(Boolean).join(" ")} style={style}>
     <FieldEditor<TimeRangeModelValue> editorRef={editor} id={controlId} value={value} text={summary}
       referenceLoading={loading} referenceFeedback={<InputPendingFeedback/>}
       options={{open,defaultOpen,onOpenChange,openTriggerTarget,size,popupContainer:popupContainer ?? popupProps?.popupContainer,beforeCommit,

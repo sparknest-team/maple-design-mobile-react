@@ -20,11 +20,11 @@ export default function SelectScrollLifecycle() {
   return <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}>
     <div style={{ display: "grid", gap: 8, maxWidth: 400 }}>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        <button type="button" disabled={!mounted} onClick={() => changeOpen(!open)}>{open ? "关闭列表" : "打开列表"}</button>
-        <button type="button" onClick={() => {
+        <MpButton size="sm" disabled={!mounted} onClick={() => changeOpen(!open)}>{open ? "关闭列表" : "打开列表"}</MpButton>
+        <MpButton size="sm" onClick={() => {
           changeOpen(false);
           setMounted(current => !current);
-        }}>{mounted ? "卸载字段" : "挂载字段"}</button>
+        }}>{mounted ? "卸载字段" : "挂载字段"}</MpButton>
       </div>
       <output>{"滚动位置"} {position}px · {"滚动事件数"} {reports} · {"触底次数"} {bottom}</output>
       {mounted && <MpSelect editMode="direct" aria-label="滚动条生命周期字段" options={options} defaultValue={1}

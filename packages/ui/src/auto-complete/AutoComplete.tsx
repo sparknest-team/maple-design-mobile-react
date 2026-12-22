@@ -244,7 +244,7 @@ const DeferredAutoComplete = forwardRef<AutoCompleteInstance, DeferredProps>(fun
     props.onCommit?.(next,event);
     field.notify?.("change");
   }
-  return <div ref={props.fieldRef} className={["mp-auto-complete",props.className].filter(Boolean).join(" ")} style={props.style}>
+  return <div ref={props.fieldRef} className={["mp-auto-complete", `mp-auto-complete--${props.editMode ?? "popup"}`, "mp-field-presentation-host", props.className].filter(Boolean).join(" ")} style={props.style}>
     <FieldEditor intent="input" editorRef={editor} id={props.id} text={value} value={value} blocked={!!(props.disabled || props.readOnly)}
       options={props} valid={() => !props.loading && !props.source.loading} confirmOnlyWhenChanged={!props.needConfirm}
       publish={(next,e) => publish(next,e.nativeEvent)} publishCandidate={publish}

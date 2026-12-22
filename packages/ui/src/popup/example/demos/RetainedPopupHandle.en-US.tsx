@@ -13,7 +13,7 @@ export default function RetainedPopupHandle() {
 
   return (
     <section>
-      <button type="button" onClick={() => {
+      <MpButton size="sm" onClick={() => {
         previous.current = null;
         setAccepted(null);
         setDetached(false);
@@ -21,10 +21,10 @@ export default function RetainedPopupHandle() {
         setLoading(false);
         setPending(null);
         setMounted(true);
-      }}>Mount the delivery sheet</button>{" "}
-      <button type="button" disabled={!detached} onClick={async () => {
+      }}>Mount the delivery sheet</MpButton>{" "}
+      <MpButton size="sm" disabled={!detached} onClick={async () => {
         if (previous.current) setAccepted(await previous.current.close());
-      }}>Call the previous close handle</button>
+      }}>Call the previous close handle</MpButton>
       <p>
         <output>{accepted === null ? "No call yet" : accepted ? "Close accepted" : "Close rejected"}</output>
         {" · Close notifications "}{notifications}
@@ -39,15 +39,15 @@ export default function RetainedPopupHandle() {
           }}>
           <div style={{ padding: 24 }}>
             <p>Unmount the sheet, then call the saved close handle.</p>
-            <button type="button" onClick={() => { previous.current = popup.current; }}>Save popup instance</button>
-            <button type="button" aria-pressed={loading} onClick={() => setLoading(value => !value)}>Toggle loading</button>
-            <button type="button" onClick={() => setPending(previous.current?.pending ?? null)}>Read saved instance status</button>
+            <MpButton size="sm" onClick={() => { previous.current = popup.current; }}>Save popup instance</MpButton>
+            <MpCheckbox checked={loading} onValueChange={next => setLoading(next === true)}>Loading</MpCheckbox>
+            <MpButton size="sm" onClick={() => setPending(previous.current?.pending ?? null)}>Read saved instance status</MpButton>
             <output aria-live="polite">{pending === null ? "Status unread" : pending ? "Pending" : "Idle"}</output>
-            <button type="button" onClick={() => {
+            <MpButton size="sm" onClick={() => {
               previous.current = popup.current;
               setDetached(true);
               setMounted(false);
-            }}>Unmount the delivery sheet</button>
+            }}>Unmount the delivery sheet</MpButton>
           </div>
         </MpPopup>
       )}

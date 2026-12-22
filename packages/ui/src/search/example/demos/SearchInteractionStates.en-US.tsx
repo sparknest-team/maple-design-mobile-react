@@ -7,15 +7,21 @@ export default function SearchInteractionStates() {
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <div>
-        <label>
-          Field state
-          <select value={state} onChange={event => setState(event.target.value)}>
-            <option value="normal">Editable</option>
-            <option value="disabled">Disabled</option>
-            <option value="readonly">Read-only</option>
-            <option value="reading">Reading</option>
-          </select>
-        </label>
+        <MpRadio.Group
+          variant="enclosed"
+          size="sm"
+          aria-label="Field state"
+          value={state}
+          options={[
+            { label: "Editable", value: "normal" },
+            { label: "Disabled", value: "disabled" },
+            { label: "Read-only", value: "readonly" },
+            { label: "Reading", value: "reading" },
+          ]}
+          onValueChange={next => {
+            if (typeof next === "string") setState(next);
+          }}
+        />
         <MpSearch ariaLabel="Resource keyword" readPretty={state === "reading"}
           disabled={state === "disabled"} readOnly={state === "readonly"} defaultValue="Device B"
           renderRead={({ text }) => <strong>Current keyword: {text || "—"}</strong>}

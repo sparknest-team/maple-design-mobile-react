@@ -40,14 +40,13 @@ export interface TimeRangePickerProps extends Omit<TimePickerProps,"value"|"defa
   onConfirm?: RangeEvent;
   rangeGrouping?: "endpoint" | "part";
   showNextDay?: boolean;
-  presentation?: "picker";
   renderActions?: (actions: TimeRangePickerActions) => ReactNode;
 }
 
 const PickerControl = forwardRef<HTMLDivElement, TimeRangePickerProps>(function TimeRangePicker(props, ref) {
   const {value,defaultValue,rangeGrouping="part",showNextDay,showNowButton=true,disableConfirm,disabled,readOnly,
   timeFields,format,use12Hours,step,min,max,disabledMinutes,disabledHours,disabledSeconds,hideDisabledOptions,
-  pickerProps,elevation=false,presentation: _presentation,renderExtra,renderActions, onValueChange, onChange,onSelect,onConfirm,onKeyDown,className,...attrs} = props;
+  pickerProps,elevation=false,renderExtra,renderActions, onValueChange, onChange,onSelect,onConfirm,onKeyDown,className,...attrs} = props;
   const {t} = useI18n();
   const rules = {format,use12Hours,step,min,max,disabledMinutes,disabledHours,disabledSeconds,timeFields,hideDisabledOptions,showNextDay};
   const blocked = Boolean(disabled || readOnly);
@@ -119,12 +118,20 @@ const PickerControl = forwardRef<HTMLDivElement, TimeRangePickerProps>(function 
     }, !now);
     return true;
   }
-  function activate(event: SyntheticEvent<HTMLDivElement>) {
-    if (single || blocked) return;
-    const wheel = (event.target as HTMLElement).closest('[role="listbox"]');
-    const index = Array.from(event.currentTarget.querySelectorAll('[role="listbox"]')).indexOf(wheel!);
-    if (index >= 0) setActive(index < split ? 0 : 1);
-  }
+    function activate(event: SyntheticEvent<HTMLDivElement>) {
+      if (single || blocked) return;
+      const wheel = (event.target as HTMLElement).closest('[role="listbox"]');
+      if (wheel) {
+        const index = Array.from(event.currentTarget.querySelectorAll('[role="listbox"]')).indexOf(wheel);
+        if (index >= 0) setActive(index < split ? 0 : 1);
+      } else if ("clientX" in event && typeof (event as unknown as MouseEvent).clientX === "number") {
+        const rect = event.currentTarget.getBoundingClientRect();
+        if (rect.width > 0) {
+          const rightHalf = (event as unknown as MouseEvent).clientX - rect.left > rect.width / 2;
+          setActive(getComputedStyle(event.currentTarget).direction === "rtl" ? (rightHalf ? 0 : 1) : rightHalf ? 1 : 0);
+        }
+      }
+    }
   const actions: TimeRangePickerActions = {
     canConfirm: !blocked && Array.isArray(getTimeCommitValue(draft,rules,true)),
     value: draft, confirm: () => confirmSelection(readDraft()),
@@ -138,54 +145,57 @@ const PickerControl = forwardRef<HTMLDivElement, TimeRangePickerProps>(function 
     },
   };
   const showConfirm = !popupOwnsConfirm && (!disableConfirm || confirmationRequired);
-  const nowAction = !renderActions && showNowButton && <Button variant="text" aria-label={sides[active] + t("datePickerNowButtonText")}
+  const nowAction = !renderActions && showNowButton && <Button className="mp-temporal-wheel-now__button" variant="text" status="primary" size="sm" aria-label={sides[active] + t("datePickerNowButtonText")}
     disabled={actions.nowDisabled} onClick={actions.selectNow}>{t("datePickerNowButtonText")}</Button>;
   const orderError = reversed && !showNextDay &&
     <p role="alert" className="mp-time-range-picker__order-error">{t("timeRangeOrderError")}</p>;
   const level = elevation === true || !Number.isFinite(elevation) ? 2 : Math.min(24,Math.max(0,Math.round(Number(elevation))));
   const panel = <div {...attrs} ref={ref} className={["mp-time-range-picker",elevation !== false && "mp-elevation--"+level,className].filter(Boolean).join(" ")}
-    onKeyDown={event => {onKeyDown?.(event); if (!blocked) navigateTimeColumns(event);}}>
+    onKeyDown={event => {onKeyDown?.(event); if (!blocked) navigateTimeColumns(event, ":scope > .mp-time-range-picker__wheel-area > .mp-picker > .mp-picker__columns > [role=listbox]");}}>
     {single ? <RangeEndpointSwitch buttonClassName="mp-time-range-picker__endpoint" labels={sides}
         active={active === 1 ? 1 : 0} disabled={blocked} onActivate={setActive}>
         {index => formatTimeValue(draft?.[index], rules) || "—"}
     </RangeEndpointSwitch> : <RangeTimeCaptions labels={sides} active={active}
       values={sides.map((_, index) => formatTimeValue(draft?.[index], rules) || "—")} />}
-    {!single && (
-      <div className="mp-time-range-picker__column-labels" data-temporal-split={split}>
-        {sides.map(side => <div key={side} role="group" aria-label={side} className="mp-time-range-picker__units">
-          {labels.map((label,i)=><span key={i} className="mp-time-range-picker__column-label">{label}</span>)}
-        </div>)}
-      </div>
-    )}
-    <Picker {...wheelPresentation(pickerProps)}
-      className={[single ? "mp-time-range-picker__single-wheel" : "mp-time-range-picker__wheel",pickerProps?.className].filter(Boolean).join(" ")} toolbar={false} role="group"
-      aria-label={visibleSides.join(" / ")} data-temporal-split={split} columnLabels={visibleSides.flatMap(side => labels.map(label => side+" "+label))}
-      columns={single ? wheels[active].columns : columns} value={single ? wheels[active].value : selected} disabled={blocked}
-      onFocus={event => { activate(event); pickerProps?.onFocus?.(event); }}
-      onPointerDownCapture={event => { activate(event); pickerProps?.onPointerDownCapture?.(event); }}
-      onTouchStartCapture={event => { activate(event); pickerProps?.onTouchStartCapture?.(event); }}
-      onChange={values => {
-        if (canInteract?.() === false) return;
-        const changes = single ? wheels.map((wheel,index)=>index === active ? values : wheel.value)
-          : [values.slice(0,split),values.slice(split)];
-        if (!single) {
-          const previous = lastWheelSelection.current;
-          lastWheelSelection.current = values;
-          if (changes[1].some((value, index) => value !== previous[split + index])) setActive(1);
-          else if (changes[0].some((value, index) => value !== previous[index])) setActive(0);
-        }
-        const current = readDraft();
-        const start = getTimePickerChange(changes[0],rules,current?.[0]);
-        const end = getTimePickerChange(changes[1],rules,current?.[1]);
-        if (start !== undefined && end !== undefined) select([start,end]);
-      }}/>
+    <div className={"mp-time-range-picker__wheel-area" + (nowAction ? " mp-temporal-wheel-with-now" : "")}>
+      {!single && (
+        <div className="mp-time-range-picker__column-labels" data-temporal-split={split}>
+          {sides.map(side => <div key={side} role="group" aria-label={side} className="mp-time-range-picker__units">
+            {labels.map((label,i)=><span key={i} className="mp-time-range-picker__column-label">{label}</span>)}
+          </div>)}
+        </div>
+      )}
+      <Picker {...wheelPresentation(pickerProps)}
+        className={[single ? "mp-time-range-picker__single-wheel" : "mp-time-range-picker__wheel",pickerProps?.className].filter(Boolean).join(" ")} toolbar={false} role="group"
+        aria-label={visibleSides.join(" / ")} data-temporal-split={split} data-active-endpoint={single ? undefined : active} columnLabels={visibleSides.flatMap(side => labels.map(label => side+" "+label))}
+        columns={single ? wheels[active].columns : columns} value={single ? wheels[active].value : selected} disabled={blocked}
+        onFocus={event => { activate(event); pickerProps?.onFocus?.(event); }}
+        onPointerDownCapture={event => { activate(event); pickerProps?.onPointerDownCapture?.(event); }}
+        onTouchStartCapture={event => { activate(event); pickerProps?.onTouchStartCapture?.(event); }}
+        onWheelCapture={event => { activate(event); pickerProps?.onWheelCapture?.(event); }}
+        onClickCapture={event => { activate(event); pickerProps?.onClickCapture?.(event); }}
+        onChange={values => {
+          if (canInteract?.() === false) return;
+          const changes = single ? wheels.map((wheel,index)=>index === active ? values : wheel.value)
+            : [values.slice(0,split),values.slice(split)];
+          if (!single) {
+            const previous = lastWheelSelection.current;
+            lastWheelSelection.current = values;
+            if (changes[1].some((value, index) => value !== previous[split + index])) setActive(1);
+            else if (changes[0].some((value, index) => value !== previous[index])) setActive(0);
+          }
+          const current = readDraft();
+          const start = getTimePickerChange(changes[0],rules,current?.[0]);
+          const end = getTimePickerChange(changes[1],rules,current?.[1]);
+          if (start !== undefined && end !== undefined) select([start,end]);
+        }}/>
+      {nowAction ? <div className="mp-temporal-wheel-now">{nowAction}</div> : null}
+    </div>
     {reversed && showNextDay && <div role="status" className="mp-time-range-picker__next-day">{t("timeRangeNextDay")}</div>}
     {orderError && (host ? host.feedback && createPortal(orderError, host.feedback) : orderError)}
     {renderExtra?.()}
-    {nowAction && host?.actions && createPortal(nowAction, host.actions)}
-    {(renderActions || !host && nowAction || showConfirm) && <div className="mp-time-range-picker__actions">
+    {(renderActions || showConfirm) && <div className="mp-time-range-picker__actions">
       {renderActions ? renderActions(actions) : <>
-        {!host && nowAction}
         {showConfirm && <Button status="primary" className="mp-time-range-picker__confirm"
           disabled={!actions.canConfirm} onClick={actions.confirm}>{t("pickerConfirmButtonText")}</Button>}
       </>}

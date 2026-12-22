@@ -11,11 +11,11 @@ export default function SelectSchedulerLifecycle() {
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <div style={{ display: "grid", gap: 8, maxWidth: 380 }}>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          <button type="button" disabled={!mounted} onClick={() => setOpen(previous => !previous)}>{open ? "Close the list" : "Open the list"}</button>
-          <button type="button" onClick={() => {
+          <MpButton size="sm" disabled={!mounted} onClick={() => setOpen(previous => !previous)}>{open ? "Close the list" : "Open the list"}</MpButton>
+          <MpButton size="sm" onClick={() => {
             setOpen(false);
             setMounted(previous => !previous);
-          }}>{mounted ? "Deactivate the field" : "Activate the field"}</button>
+          }}>{mounted ? "Deactivate the field" : "Activate the field"}</MpButton>
         </div>
         {mounted && <MpSelect editMode="direct" aria-label="Delivery stop lifecycle" open={open} onOpenChange={setOpen}
           options={locations} value={value} onValueChange={next => setValue(typeof next === "number" || typeof next === "string" ? next : "")}

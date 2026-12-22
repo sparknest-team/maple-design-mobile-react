@@ -1,5 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
+import { ComponentApi, ComponentApiOutline } from "../ComponentApi";
 import { ExampleOutline } from "../ComponentExamples";
 
 afterEach(cleanup);
@@ -13,4 +14,38 @@ it("renders chapter and example outline items with active state", () => {
   expect(sub.getAttribute("href")).toBe("#components/button/button-basic");
   expect(sub.className).toContain("toc-sub");
   expect(sub.className).toContain("active");
+});
+
+it("renders nested English API subheadings, Types, behavioral chapters, and CSS Variables in TOC", () => {
+  render(
+    <>
+      <nav aria-label="本页目录">
+        <ComponentApiOutline
+          page="cell"
+          english={false}
+          route="components/cell"
+          activeId="cell-slots"
+        />
+      </nav>
+      <ComponentApi page="cell" english={false} />
+    </>,
+  );
+
+  const tocLinks = screen.getByRole("navigation", { name: "本页目录" }).querySelectorAll("a");
+  const titles = Array.from(tocLinks, link => link.textContent);
+  expect(titles).toEqual([
+    "API",
+    "Cell Props",
+    "Cell Slots",
+    "Cell Events",
+    "Cell Methods",
+    "Types",
+    "CSS Variables",
+  ]);
+
+  expect(screen.getByRole("link", { name: "Cell Slots" }).className).toBe("toc-sub active");
+  expect(document.getElementById("cell-api")?.textContent).toBe("API");
+  expect(document.getElementById("cell-types")?.textContent).toBe("Types");
+  expect(document.getElementById("cell-css-variables")?.textContent).toBe("CSS Variables");
+  expect(screen.getAllByText("--mp-cell-border-color").length).toBeGreaterThanOrEqual(1);
 });

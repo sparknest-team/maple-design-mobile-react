@@ -9,15 +9,17 @@ export default function ActivityValidation() {
 
   return (
     <section>
-      <button type="button" onClick={() => setVisible(value => !value)}>{visible ? "隐藏专项预算" : "显示专项预算"}</button>
-      <button type="button" onClick={() => form.current?.setFields({
-        general: { message: "请填写常规预算。" },
-        project: { message: "专项预算缺少用途。" },
-      })}>设置初始错误</button>
-      <button type="button" onClick={() => form.current?.setFields({
-        project: { message: "专项预算超出额度。" },
-      })}>更新专项预算错误</button>
-      <button type="button" onClick={() => form.current?.clearValidate()}>清除校验</button>
+      <MpSpace wrap>
+        <MpButton size="sm" onClick={() => setVisible(value => !value)}>{visible ? "隐藏专项预算" : "显示专项预算"}</MpButton>
+        <MpButton size="sm" onClick={() => form.current?.setFields({
+          general: { message: "请填写常规预算。" },
+          project: { message: "专项预算缺少用途。" },
+        })}>设置初始错误</MpButton>
+        <MpButton size="sm" onClick={() => form.current?.setFields({
+          project: { message: "专项预算超出额度。" },
+        })}>更新专项预算错误</MpButton>
+        <MpButton size="sm" onClick={() => form.current?.clearValidate()}>清除校验</MpButton>
+      </MpSpace>
       <MpForm ref={form} model={budget} layout="vertical">
         <MpForm.Item label="经费审核">
           <MpForm.Item field="general" noStyle>

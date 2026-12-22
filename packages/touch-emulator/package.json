@@ -1,6 +1,7 @@
 {
   "name": "@maple-design/touch-emulator-react",
   "version": "0.4.1",
+  "description": "Desktop mouse-to-touch event emulator for Maple Design Mobile React",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -8,19 +9,30 @@
     "directory": "packages/touch-emulator"
   },
   "type": "module",
+  "main": "./index.js",
+  "module": "./index.js",
+  "types": "./index.d.ts",
   "publishConfig": {
     "access": "public"
   },
   "exports": {
-    ".": "./index.js",
-    "./auto": "./auto.js"
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./core": {
+      "types": "./core.d.ts",
+      "default": "./core.js"
+    },
+    "./package.json": "./package.json"
   },
   "files": [
+    "core.js",
+    "core.d.ts",
     "index.js",
-    "index.d.ts",
-    "auto.js"
+    "index.d.ts"
   ],
   "sideEffects": [
-    "./auto.js"
+    "./index.js"
   ]
 }

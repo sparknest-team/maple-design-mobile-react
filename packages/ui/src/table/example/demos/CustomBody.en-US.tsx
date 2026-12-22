@@ -12,9 +12,9 @@ const renderBody: TableBodyRenderer = props => <tbody {...props} data-inventory-
 export default function CustomTableBody() {
   const [custom, setCustom] = useState(true);
   return <section>
-    <label><input type="checkbox" checked={custom} onChange={event => setCustom(event.target.checked)} />
+    <MpCheckbox checked={custom} onValueChange={next => setCustom(next === true)}>
       Customize the row groups
-    </label>
+    </MpCheckbox>
     <MpTable columns={columns} data={data} pagination={false}
       virtualListProps={{ height: 180, estimatedSize: 36, buffer: 2 }}
       renderBody={custom ? renderBody : undefined} />

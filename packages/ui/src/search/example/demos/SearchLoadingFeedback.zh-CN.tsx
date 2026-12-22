@@ -5,10 +5,9 @@ export default function SearchLoadingFeedback() {
   const [loading, setLoading] = useState(false);
   return (
     <div>
-      <label>
-        <input type="checkbox" checked={loading} onChange={event => setLoading(event.target.checked)} />
+      <MpCheckbox checked={loading} onValueChange={next => setLoading(next === true)}>
         显示加载状态
-      </label>
+      </MpCheckbox>
       <MpSearch label="工单关键词" searchButton buttonText="查找" loading={loading}
         onSearch={result => setSubmitted(result.modelValue ?? "")} />
       <output aria-live="polite">{submitted || "—"}</output>

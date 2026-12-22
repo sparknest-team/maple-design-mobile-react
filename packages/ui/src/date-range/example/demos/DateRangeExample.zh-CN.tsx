@@ -9,10 +9,19 @@ export default function DateRangeExample() {
 
   return (
     <MpSpace direction="column">
-      <MpSpace role="group" aria-label="日期时间范围分组">
-        <MpButton aria-pressed={grouping === "endpoint"} onClick={() => setGrouping("endpoint")}>按起止</MpButton>
-        <MpButton aria-pressed={grouping === "part"} onClick={() => setGrouping("part")}>按日期和时间</MpButton>
-      </MpSpace>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="日期时间范围分组"
+        value={grouping}
+        options={[
+          { label: "按起止", value: "endpoint" },
+          { label: "按日期和时间", value: "part" },
+        ]}
+        onValueChange={next => {
+          if (next === "endpoint" || next === "part") setGrouping(next);
+        }}
+      />
       <MpDateRange editMode="popup" aria-label="日期时间范围" value={range} onValueChange={setRange} showTime rangeGrouping={grouping} />
     </MpSpace>
   );

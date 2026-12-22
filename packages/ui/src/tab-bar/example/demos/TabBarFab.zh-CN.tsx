@@ -11,10 +11,17 @@ export default function TabBarFab() {
   return (
     <>
       <p>悬浮按钮用于发布、拍摄或新建等主要操作。点击加号打开发布框，不切换当前导航。</p>
-      <MpSpace wrap role="group" aria-label="悬浮按钮位置演示">
-        <MpButton variant={even ? "default" : "outline"} aria-pressed={even} onClick={() => setEven(true)}>4 个导航项：按钮居中</MpButton>
-        <MpButton variant={!even ? "default" : "outline"} aria-pressed={!even} onClick={() => setEven(false)}>5 个导航项：按钮靠右</MpButton>
-      </MpSpace>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="悬浮按钮位置演示"
+        value={even ? 4 : 5}
+        options={[
+          { label: "4 个导航项：按钮居中", value: 4 },
+          { label: "5 个导航项：按钮靠右", value: 5 },
+        ]}
+        onValueChange={next => setEven(next === 4)}
+      />
       <MpTabBar value={active} onValueChange={setActive} style={{ marginTop: 40 }}
         fab={<MpIcon size={24}><MIconPlus /></MpIcon>} fabProps={{ "aria-label": "发布动态" }}
         onFabClick={() => setOpen(true)}>

@@ -28,8 +28,8 @@ export default function ExpandSourceBranches() {
 
   return (
     <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}>
-      <button type="button" disabled={!loaded} onClick={() => table.current?.expand("cached")}>展开已加载子网点</button>
-      <button type="button" onClick={() => table.current?.expandAll()}>展开数据中的网点</button>
+      <MpButton size="sm" disabled={!loaded} onClick={() => table.current?.expand("cached")}>展开已加载子网点</MpButton>{" "}
+      <MpButton size="sm" onClick={() => table.current?.expandAll()}>展开数据中的网点</MpButton>
       <p><output aria-live="polite">{expanded.map(key => labels[String(key)]).join(" / ") || "当前没有展开项"}</output></p>
       <MpTable ref={table} data={data} columns={columns} pagination={false} loadMore={loadMore}
         onExpandedKeysChange={setExpanded} />

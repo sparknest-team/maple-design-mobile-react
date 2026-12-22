@@ -11,24 +11,19 @@ export default function RangeGrouping() {
 
   return (
     <div style={{ display: "grid", justifyItems: "start", gap: 12, maxWidth: "100%" }}>
-      <MpSpace size={8}>
-        <MpButton
-          size="sm"
-          variant={grouping === "endpoint" ? "tonal" : "text"}
-          aria-pressed={grouping === "endpoint"}
-          onClick={() => setGrouping("endpoint")}
-        >
-          按起止
-        </MpButton>
-        <MpButton
-          size="sm"
-          variant={grouping === "part" ? "tonal" : "text"}
-          aria-pressed={grouping === "part"}
-          onClick={() => setGrouping("part")}
-        >
-          双组时间列
-        </MpButton>
-      </MpSpace>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="时间范围分组"
+        value={grouping}
+        options={[
+          { label: "按起止", value: "endpoint" },
+          { label: "双组时间列", value: "part" },
+        ]}
+        onValueChange={next => {
+          if (next === "endpoint" || next === "part") setGrouping(next);
+        }}
+      />
       <MpTimeRange value={times} onValueChange={handleChange} rangeGrouping={grouping} />
       <MpTimeRangePicker value={times} onValueChange={setTimes} rangeGrouping={grouping} />
     </div>

@@ -8,16 +8,16 @@ export default function DragBetweenContainers() {
 
   return <div>
     <div ref={setTarget} data-external-drag-container />
-    <button type="button" disabled={!target} onMouseDown={event => event.preventDefault()}
+    <MpButton size="sm" disabled={!target} onMouseDown={event => event.preventDefault()}
       onClick={() => setExternal(current => !current)}>
       {external ? "Move to local container" : "Move to external container"}
-    </button>
-    <button type="button" onClick={() => drag.current?.reset()}>Reset position</button>
+    </MpButton>
+    <MpButton size="sm" onClick={() => drag.current?.reset()}>Reset position</MpButton>
     <div style={{ position: "relative", height: 160, border: "1px solid currentColor" }}>
       <MpDrag ref={drag} popupContainer={external && target ? target : false}
         style={{ left: 16, bottom: 12, padding: 8, gap: 8, alignItems: "center", background: "#185c46", color: "white" }}>
         <span>Drag handle</span>
-        <label>Note <input size={9} defaultValue="Bay 2" /></label>
+        <label>Note <MpInput editMode="direct" size="xs" style={{ width: 96 }} defaultValue="Bay 2" /></label>
       </MpDrag>
     </div>
   </div>;

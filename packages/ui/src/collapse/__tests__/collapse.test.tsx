@@ -208,3 +208,27 @@ it("uses the Maple chevron inside the icon wrapper on both sides of the heading"
   fireEvent.keyDown(trigger, {key:"Enter"});
   expect(screen.getByRole("region", {name:"Details"}).id).toBe(trigger.getAttribute("aria-controls"));
 });
+
+it("propagates flush from Collapse to CollapseItem and allows per-item boolean overrides", () => {
+  const draw = (groupFlush: boolean) => (
+    <Collapse flush={groupFlush} defaultValue={["a", "b", "c"]}>
+      <Collapse.Item name="a" title="Inherited">A</Collapse.Item>
+      <Collapse.Item name="b" title="OptOut" flush={false}>B</Collapse.Item>
+      <Collapse.Item name="c" title="OptIn" flush={true}>C</Collapse.Item>
+    </Collapse>
+  );
+  const view = render(draw(true));
+  const root = view.container.querySelector(".mp-collapse")!;
+  expect(root.classList.contains("mp-collapse--flush")).toBe(true);
+  let items = view.container.querySelectorAll(".mp-collapse-item");
+  expect(items[0]!.classList.contains("mp-collapse-item--flush")).toBe(true);
+  expect(items[1]!.classList.contains("mp-collapse-item--flush")).toBe(false);
+  expect(items[2]!.classList.contains("mp-collapse-item--flush")).toBe(true);
+
+  view.rerender(draw(false));
+  expect(root.classList.contains("mp-collapse--flush")).toBe(false);
+  items = view.container.querySelectorAll(".mp-collapse-item");
+  expect(items[0]!.classList.contains("mp-collapse-item--flush")).toBe(false);
+  expect(items[1]!.classList.contains("mp-collapse-item--flush")).toBe(false);
+  expect(items[2]!.classList.contains("mp-collapse-item--flush")).toBe(true);
+});

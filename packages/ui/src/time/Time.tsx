@@ -14,6 +14,7 @@ import { InputGroupContext } from "../input/context";
 import { InputPendingFeedback } from "../input/InputEditor";
 import { InputFeedback } from "../input/InputFeedback";
 import { FieldEditor, type CommitGuard, type EditorOptions, type FieldEditorHandle } from "../_components/FieldEditor";
+import { fieldReadClass } from "../_components/field-edit-mode";
 import { cloneEditorValue } from "../_components/clone-editor-value";
 import { FieldDecorator } from "../_components/FieldDecorator";
 import { FieldClearButton } from "../_components/FieldClearButton";
@@ -149,7 +150,7 @@ const TimeField = forwardRef<TimeInstance, TimeProps>(function TimeField(props, 
   const description = mergeDescription(ariaDescribedBy, settings.descriptionId);
   if (pretty) {
     const summary = text || (emptyText ?? settings.emptyText ?? "-");
-    return <div {...attrs} className={["mp-field-presentation__read", className].filter(Boolean).join(" ")} style={style} id={controlId} aria-label={name} aria-labelledby={labelId} aria-describedby={description} aria-busy={loading || undefined}>
+    return <div {...attrs} className={fieldReadClass(size ?? group?.size, settings.size, className)} style={style} id={controlId} aria-label={name} aria-labelledby={labelId} aria-describedby={description} aria-busy={loading || undefined}>
       {renderRead ? renderRead({value,text:summary}) : summary}</div>;
   }
   const placeholderText = placeholder ?? t("timePickerHint");
@@ -159,7 +160,7 @@ const TimeField = forwardRef<TimeInstance, TimeProps>(function TimeField(props, 
     function submit(next: TimeModelValue) {
       publish(next, parseTimeValue(next, rules)?.toDate());
     }
-    return <div {...attrs} className={["mp-time",className].filter(Boolean).join(" ")} style={style}>
+    return <div {...attrs} className={["mp-time", "mp-time--popup", "mp-field-presentation-host", className].filter(Boolean).join(" ")} style={style}>
       <FieldEditor<TimeModelValue> editorRef={editor} id={controlId} blocked={blocked} value={value}
         referenceLoading={loading} referenceFeedback={<InputPendingFeedback/>}
         options={{open:suppliedOpen, defaultOpen, onOpenChange, beforeCommit, popupContainer:popupContainer ?? popupProps?.popupContainer, openTriggerTarget, size,

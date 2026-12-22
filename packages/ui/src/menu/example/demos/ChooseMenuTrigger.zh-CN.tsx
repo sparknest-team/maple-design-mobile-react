@@ -9,13 +9,20 @@ export default function ChooseMenuTrigger() {
   const [trigger, setTrigger] = useState<"click" | "hover" | "focus">("click");
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
-      <label>触发方式
-        <select value={trigger} onChange={event => setTrigger(event.target.value as typeof trigger)}>
-          <option value="click">点击</option>
-          <option value="hover">悬停</option>
-          <option value="focus">聚焦</option>
-        </select>
-      </label>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="触发方式"
+        value={trigger}
+        options={[
+          { label: "点击", value: "click" },
+          { label: "悬停", value: "hover" },
+          { label: "聚焦", value: "focus" },
+        ]}
+        onValueChange={next => {
+          if (next === "click" || next === "hover" || next === "focus") setTrigger(next);
+        }}
+      />
       <MpMenu key={trigger} trigger={trigger} options={actions}>
         <MpButton>文件操作</MpButton>
       </MpMenu>

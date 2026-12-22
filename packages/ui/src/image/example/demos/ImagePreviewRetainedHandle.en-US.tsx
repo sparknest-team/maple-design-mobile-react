@@ -15,14 +15,14 @@ export default function ImagePreviewRetainedHandle() {
   const [open, setOpen] = useState(false);
   return (
     <section>
-      <button type="button" disabled={!mounted || open} onClick={() => {
+      <MpButton size="sm" disabled={!mounted || open} onClick={() => {
         previous.current = preview.current;
         setSaved(true);
         setMounted(false);
-      }}>Save handle and unmount</button>{" "}
-      <button type="button" disabled={!saved} onClick={() => previous.current?.open()}>Open with saved handle</button>{" "}
-      <button type="button" disabled={mounted} onClick={() => setMounted(true)}>Mount preview</button>{" "}
-      <button type="button" disabled={!mounted} onClick={() => preview.current?.open()}>Open current preview</button>
+      }}>Save handle and unmount</MpButton>{" "}
+      <MpButton size="sm" disabled={!saved} onClick={() => previous.current?.open()}>Open with saved handle</MpButton>{" "}
+      <MpButton size="sm" disabled={mounted} onClick={() => setMounted(true)}>Mount preview</MpButton>{" "}
+      <MpButton size="sm" disabled={!mounted} onClick={() => preview.current?.open()}>Open current preview</MpButton>
       <p><output>Visibility requests {requests}</output></p>
       {mounted && <MpImagePreview ref={preview} open={open} onOpenChange={value => {
         setRequests(count => count + 1);

@@ -20,11 +20,11 @@ export default function SelectScrollLifecycle() {
   return <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
     <div style={{ display: "grid", gap: 8, maxWidth: 400 }}>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        <button type="button" disabled={!mounted} onClick={() => changeOpen(!open)}>{open ? "Close the list" : "Open the list"}</button>
-        <button type="button" onClick={() => {
+        <MpButton size="sm" disabled={!mounted} onClick={() => changeOpen(!open)}>{open ? "Close the list" : "Open the list"}</MpButton>
+        <MpButton size="sm" onClick={() => {
           changeOpen(false);
           setMounted(current => !current);
-        }}>{mounted ? "Unmount the field" : "Mount the field"}</button>
+        }}>{mounted ? "Unmount the field" : "Mount the field"}</MpButton>
       </div>
       <output>{"Scroll position"} {position}px · {"Scroll reports"} {reports} · {"Reached bottom"} {bottom}</output>
       {mounted && <MpSelect editMode="direct" aria-label="Scroll lifecycle field" options={options} defaultValue={1}

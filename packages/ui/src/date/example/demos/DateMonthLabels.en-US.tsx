@@ -13,13 +13,11 @@ export default function DateMonthLabels() {
         pickerValue="2025-01"
         abbreviation={abbreviation}
         disableConfirm={false}
-        presentation="calendar"
       />
       <MpDateRangePicker
         datePickerProps={{ hint: "Device reservation", touchable: false }}
         type="month"
         abbreviation={abbreviation}
-        presentation="calendar"
       />
     </MpSpace>
   );

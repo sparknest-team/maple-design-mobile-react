@@ -11,14 +11,16 @@ export default function BindDeliveryTime() {
   const [value, setValue] = useState<PickerValue[]>(["am"]);
   return (
     <div>
-      <label>
-        表单时段
-        <select value={value[0]} onChange={event => setValue([event.target.value])}>
-          {slots.filter(slot => !slot.disabled).map(slot => (
-            <option key={slot.value} value={slot.value}>{slot.text}</option>
-          ))}
-        </select>
-      </label>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="表单时段"
+        value={value[0]}
+        options={slots.filter(slot => !slot.disabled).map(slot => ({ label: slot.text, value: slot.value }))}
+        onValueChange={next => {
+          if (typeof next === "string" || typeof next === "number") setValue([next]);
+        }}
+      />
       <MpPicker columns={slots} value={value} onValueChange={setValue}
         title="配送时段" columnLabels={["配送时段"]} />
     </div>

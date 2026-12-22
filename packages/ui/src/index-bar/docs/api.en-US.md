@@ -6,31 +6,31 @@ When a cached `IndexBar` becomes visible again after being hidden by React `Acti
 
 ### IndexBar Props
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `sticky` | `boolean` | `true` | Pins section anchor headings while scrolling. |
-| `stickyCssMode` | `boolean` | `false` | Uses native CSS `position: sticky` for pinned headings. |
-| `stickyOffsetTop` | `number \| string` | `0` | Top offset for sticky headings and jump alignment (number in pixels or CSS length). |
-| `hideList` | `boolean` | `false` | Hides the side index button list while keeping anchors and `scrollTo` active. |
-| `zIndex` | `number \| string` | `1` | Base stack level (`z-index`) for sticky headings and the index bar. |
-| `highlightColor` | `string` | - | Highlight color applied to the active index item. |
-| `duration` | `number \| string` | `0` | Smooth jump duration in milliseconds (number or numeric string). |
+| `sticky` | Pins section anchor headings while scrolling. | `boolean` | `true` |
+| `stickyCssMode` | Uses native CSS `position: sticky` for pinned headings. | `boolean` | `false` |
+| `stickyOffsetTop` | Top offset for sticky headings and jump alignment (number in pixels or CSS length). | `number \| string` | `0` |
+| `hideList` | Hides the side index button list while keeping anchors and `scrollTo` active. | `boolean` | `false` |
+| `zIndex` | Base stack level (`z-index`) for sticky headings and the index bar. | `number \| string` | `1` |
+| `highlightColor` | Highlight color applied to the active index item. | `string` | - |
+| `duration` | Smooth jump duration in milliseconds (number or numeric string). | `number \| string` | `0` |
 
-### IndexBar Render Props
+### IndexBar Slots
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
 | `renderAnchorName` | `(index: string \| number) => ReactNode` | Custom renderer for side index button content (preserve a meaningful accessible label). |
 | `children` | `ReactNode` | Section list containing `IndexBar.Anchor` elements and items. |
 
-### IndexBar Event Callbacks
+### IndexBar Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
 | `onClick` | `(index: string \| number) => void` | Fired first when a user manually activates an index button. |
 | `onChange` | `(index: string \| number) => void` | Fired whenever manual activation or scrolling produces a new active index. |
 
-### IndexBar Instance Methods
+### IndexBar Methods
 
 Access `IndexBarInstance` via `ref`:
 
@@ -42,21 +42,33 @@ Access `IndexBarInstance` via `ref`:
 
 `IndexAnchor` and `IndexBar.Anchor` expose the same anchor heading component.
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `index` | `string \| number` | - | Unique anchor identifier. |
+| `index` | Unique anchor identifier. | `string \| number` | - |
 
-### IndexAnchor Render Props
+### IndexAnchor Slots
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
 | `children` | `ReactNode` | Custom heading content replacing the default `index` text. |
 
-### IndexAnchor Ref
+### IndexAnchor Methods
 
 `ref` (`IndexAnchorInstance`) forwards to the anchor heading's native `HTMLDivElement`.
 
-### Types
+## Types
+
+```ts
+import {
+  IndexAnchor,
+  IndexBar,
+  type IndexAnchorInstance,
+  type IndexAnchorProps,
+  type IndexBarInstance,
+  type IndexBarProps,
+  type IndexBarScrollToOptions,
+} from '@maple-design/ui-react'
+```
 
 | Type | Description |
 | --- | --- |
@@ -66,17 +78,39 @@ Access `IndexBarInstance` via `ref`:
 | `IndexBarInstance` | Instance handle exposed by `IndexBar`. |
 | `IndexAnchorInstance` | Native `HTMLDivElement` ref type for `IndexAnchor`. |
 
-### CSS Variables
+## CSS Variables
 
-| Variable | Description |
-| --- | --- |
-| `--mp-index-bar-list-top` | Top offset of the side index list. |
-| `--mp-index-bar-list-bottom` | Bottom offset of the side index list. |
-| `--mp-index-bar-list-left` | Left offset of the side index list (maps with reading direction). |
-| `--mp-index-bar-list-right` | Right offset of the side index list (maps with reading direction). |
-| `--mp-index-bar-list-transform` | Transform applied to the side index list. |
-| `--mp-index-bar-list-item-color` | Default text color of index items. |
-| `--mp-index-bar-list-item-active-color` | Active text color of index items. |
-| `--mp-index-bar-list-item-font-size` | Font size of index items. |
-| `--mp-index-bar-list-item-height` | Height of each index item. |
-| `--mp-index-bar-list-item-padding` | Padding of each index item. |
+The following CSS variables support customization with [ThemeProvider](/en-US/components/theme-provider/).
+
+<!-- component-css-variables:start -->
+
+Use these variables to customize the component. Defaults may vary by the selector condition shown. Each variable applies to the corresponding size, variant and interaction states.
+
+<div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
+
+| Variable | Default / condition | Affected styles |
+| --- | --- | --- |
+| `--mp-index-bar-list-bottom` | `auto` | `bottom` |
+| `--mp-index-bar-list-item-active-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-index-bar-list-item-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-index-bar-list-item-font-size` | `var(--mp-font-size-xs)` | `font-size` |
+| `--mp-index-bar-list-item-height` | `14px` | `height` |
+| `--mp-index-bar-list-item-padding` | `0 10px` | `padding` |
+| `--mp-index-bar-list-left` | `auto` | `inset-inline-start` |
+| `--mp-index-bar-list-right` | `0` | `inset-inline-end` |
+| `--mp-index-bar-list-top` | `50%` | `top` |
+| `--mp-index-bar-list-transform` | `translate(0, -50%)` | `transform` |
+
+</div>
+
+Apply overrides to the rendered component root or the actual popup ancestor. For example, add the following class to that element and replace the value as needed:
+
+```css
+.component-theme {
+  --mp-index-bar-list-item-active-color: var(--mp-sys-color-content-danger);
+}
+```
+
+Explicit inline styles and props that write the same CSS property take precedence over stylesheet defaults. When rendered through a Portal, ordinary CSS variables inherit from the actual DOM mount location. When using ThemeProvider, follow its local-theme and popup configuration rules. Override the component variable directly for local styling; root-level aliases are not recalculated merely because a descendant system variable changes. Internal variables are not public APIs.
+
+<!-- component-css-variables:end -->

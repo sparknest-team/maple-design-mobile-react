@@ -1226,7 +1226,7 @@ it("preserves group label IDs containing nonbreaking spaces when adding form hel
 });
 
 it("labels the popup reference and renders its decorative direction icon next to the value", () => {
-  render(<Input editMode="popup" defaultValue="Release notes" size="lg" aria-label="Topic" />);
+  const view = render(<Input editMode="popup" defaultValue="Release notes" size="lg" aria-label="Topic" />);
   const trigger = screen.getByRole("button", { name: "Topic" });
   expect(trigger.classList.contains("mp-field-presentation__reference--size-lg")).toBe(true);
   expect(trigger.textContent).toBe("Release notes");
@@ -1234,6 +1234,8 @@ it("labels the popup reference and renders its decorative direction icon next to
   expect(trigger.lastElementChild?.getAttribute("aria-hidden")).toBe("true");
   fireEvent.keyDown(trigger, { key: "F2" });
   expect(screen.getByRole("dialog")).toBeTruthy();
+  view.rerender(<Input readPretty defaultValue="Release notes" size="lg" aria-label="Topic" />);
+  expect(view.container.querySelector(".mp-field-presentation__read--size-lg")?.textContent).toBe("Release notes");
 });
 
 it("opens and cancels the editor without requesting a page scroll", () => {

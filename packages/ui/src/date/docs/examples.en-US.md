@@ -4,11 +4,11 @@
 
 <demo src="../example/demos/DateExample.en-US.tsx"></demo>
 
-### Date time
+### Date Time
 
 <demo src="../example/demos/DateTimeField.en-US.tsx"></demo>
 
-### Formatted value
+### Formatted Value
 
 <demo src="../example/demos/DateModelFormats.en-US.tsx"></demo>
 
@@ -28,7 +28,7 @@
 
 <demo src="../example/demos/DateWeek.en-US.tsx"></demo>
 
-## Appearance and date display
+## Appearance and date presentation
 
 ### Appearance combinations
 
@@ -38,17 +38,17 @@
 
 <demo src="../../field-decorator/example/demos/ControlSizes.en-US.tsx"></demo>
 
-### Type overview
+### Type Overview
 
 <demo src="../example/demos/DateTypes.en-US.tsx"></demo>
 
-### Display language and date models
+### Instance locale isolation
 
 <demo src="../example/demos/DateLocaleIsolation.en-US.tsx"></demo>
 
 ## Time and selection rules
 
-### Time zones, daylight saving, and calendar views
+### Time zones, DST and calendar views
 
 <demo src="../example/demos/DateTimeZoneViews.en-US.tsx"></demo>
 
@@ -56,19 +56,19 @@
 
 <demo src="../example/demos/DateMultiple.en-US.tsx"></demo>
 
-## Value models and input
+## Value model and text input
 
 ### String models: date, month and month/day ranges
 
 <demo src="../example/demos/DateStringValues.en-US.tsx"></demo>
 
-### Date text entry
+### Text entry and panel selection
 
 <demo src="../example/demos/DateTextEntry.en-US.tsx"></demo>
 
 ## Content and presentation
 
-### Calendar mode
+### Interactive Mode
 
 <demo src="../example/demos/DateCalendarMode.en-US.tsx"></demo>
 
@@ -86,7 +86,7 @@
 
 <demo src="../example/demos/RejectedClose.en-US.tsx"></demo>
 
-### Shortcuts and controlled calendar viewport
+### Field viewport and shortcut events
 
 <demo src="../example/demos/DateFieldTools.en-US.tsx"></demo>
 
@@ -98,17 +98,17 @@
 
 <demo src="../example/demos/DateEntryBoundary.en-US.tsx"></demo>
 
-### Controlled popup placement
+### Typed passthrough configuration
 
 <demo src="../example/demos/PopupPlacement.en-US.tsx"></demo>
 
-### Panel trigger
+### Copying and editing
 
 <demo src="../example/demos/OpenTriggerTarget.en-US.tsx"></demo>
 
 ## DatePicker {#date-picker}
 
-### Standalone panel
+### Basic Usage
 
 <demo src="../example/demos/DatePickerExample.en-US.tsx"></demo>
 
@@ -120,23 +120,23 @@
 
 <demo src="../example/demos/DateTimePresentation.en-US.tsx"></demo>
 
-### Responsive date panels
+### Responsive calendar panels
 
 <demo src="../example/demos/ResponsiveDatePanels.en-US.tsx"></demo>
 
-### Shortcuts for date and range panels
+### Shortcuts and calendar viewport
 
 <demo src="../example/demos/DatePanelTools.en-US.tsx"></demo>
 
-### Current date and range selection
+### Current highlighting and selection
 
 <demo src="../example/demos/DateCurrentRange.en-US.tsx"></demo>
 
-### Calendar mode
+### Interactive Mode
 
 <demo src="../example/demos/DatePickerCalendar.en-US.tsx"></demo>
 
-### Month picker
+### Month Picker
 
 <demo src="../example/demos/DatePickerMonth.en-US.tsx"></demo>
 
@@ -148,32 +148,10 @@
 
 <demo src="../example/demos/DatePickerRange.en-US.tsx"></demo>
 
-### Date limit
+### Date Limit
 
 <demo src="../example/demos/DatePickerLimit.en-US.tsx"></demo>
 
-### Date time
+### Date Time
 
 <demo src="../example/demos/DatePickerDateTime.en-US.tsx"></demo>
-
-## More examples
-
-### Custom selected dates
-
-<demo src="../example/demos/DateSelectedSummary.en-US.tsx"></demo>
-
-### Custom open and clear buttons
-
-<demo src="../example/demos/DateFieldIcons.en-US.tsx"></demo>
-
-### Date selection limits
-
-<demo src="../example/demos/DateSelectionLimits.en-US.tsx"></demo>
-
-### Panel options
-
-<demo src="../example/demos/DatePickerOptions.en-US.tsx"></demo>
-
-### Delivery dates and times
-
-<demo src="../example/demos/DatePickerDemo.en-US.tsx"></demo>

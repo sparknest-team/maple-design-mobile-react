@@ -87,6 +87,7 @@ export interface TabsProps
   itemWrapperStyle?: CSSProperties;
   tabClass?: string;
   tabStyle?: CSSProperties;
+  flush?: boolean;
 }
 type Native = Omit<HTMLAttributes<HTMLDivElement>, "title" | "prefix">;
 export interface TabNavProps extends Native, TabNavSlots {
@@ -100,11 +101,13 @@ export interface TabItemProps extends Native {
   name: TabsName;
   lazyLoad?: boolean;
   destroyOnHide?: boolean;
+  flush?: boolean;
   ref?: Ref<HTMLDivElement>;
 }
 export interface TabPaneProps extends TabNavProps {
   lazyLoad?: boolean;
   destroyOnHide?: boolean;
+  flush?: boolean;
 }
 export interface TabsNavsExpose {
   resize(): void;
@@ -136,6 +139,7 @@ const panel = {
   name: navigation.name,
   lazyLoad: { type: Boolean, default: undefined },
   destroyOnHide: { type: Boolean, default: undefined },
+  flush: { type: Boolean, default: undefined },
 };
 export const tabNavProps = navigation,
   tabItemProps = panel,
@@ -195,6 +199,7 @@ export const tabsProps = {
   },
   activationMode: choice("automatic", ["automatic", "manual"]),
   swipeable: Boolean,
+  flush: Boolean,
 };
 interface State {
   direction?: "rtl" | "ltr";
@@ -374,6 +379,7 @@ const TabItemControl = forwardRef<TabItemInstance, TabItemProps>(function TabIte
   name,
   lazyLoad,
   destroyOnHide,
+  flush,
   children,
   className,
   style,
@@ -381,7 +387,8 @@ const TabItemControl = forwardRef<TabItemInstance, TabItemProps>(function TabIte
 }, ref) {
   const ctx = useTabs(),
     o = ctx.options,
-    active = ctx.active === name;
+    active = ctx.active === name,
+    mergedFlush = flush ?? o.flush ?? false;
   const panelRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => panelRef.current!, []);
   const [visited, visit] = useState(active);
@@ -413,7 +420,7 @@ const TabItemControl = forwardRef<TabItemInstance, TabItemProps>(function TabIte
         style={{ ...o.itemWrapperStyle, ...style }}
       >
         {mounted && (
-          <div className={cls(n("__pane"), o.itemClass)} style={o.itemStyle}>
+          <div className={cls(n("__pane"), mergedFlush && n("__pane--flush"), o.itemClass)} style={o.itemStyle}>
             {children}
           </div>
         )}
@@ -837,6 +844,7 @@ const View = forwardRef<TabsInstance, TabsProps>(function View(props, ref) {
           orientation === "vertical" && n("--vertical"),
           justify && n("--justify"),
           indicatorPosition === "reverse" && n("--indicator-reverse"),
+          props.flush && n("--flush"),
           className,
         )}
       >

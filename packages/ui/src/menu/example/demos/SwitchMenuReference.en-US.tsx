@@ -7,16 +7,15 @@ const actions = [
 ];
 
 export default function SwitchMenuReference() {
-  const [first, setFirst] = useState<HTMLButtonElement | null>(null);
-  const [second, setSecond] = useState<HTMLButtonElement | null>(null);
+  const [first, setFirst] = useState<HTMLElement | null>(null);
+  const [second, setSecond] = useState<HTMLElement | null>(null);
   const [archived, setArchived] = useState(false);
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-        <button type="button" ref={setFirst}>Current report</button>
-        <button type="button" ref={setSecond}>Archived report</button>
-        <label><input type="checkbox" checked={archived} onChange={event => setArchived(event.target.checked)} />
-          Attach menu to archived report</label>
+        <MpButton size="sm" ref={setFirst}>Current report</MpButton>
+        <MpButton size="sm" ref={setSecond}>Archived report</MpButton>
+        <MpCheckbox checked={archived} onValueChange={next => setArchived(next === true)}>Attach menu to archived report</MpCheckbox>
         <MpMenu reference={(archived ? second : first) ?? undefined} options={actions} />
       </div>
     </MpLocaleProvider>

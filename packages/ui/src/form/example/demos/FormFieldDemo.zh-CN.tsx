@@ -21,14 +21,16 @@ export default function PickupCodeForm() {
   const [code, setCode] = useState("");
   const [locked, setLocked] = useState(false);
   return <section>
-    <label><input type="checkbox" checked={locked} onChange={event => setLocked(event.target.checked)} /> 锁定表单</label>
+    <MpCheckbox checked={locked} onValueChange={next => setLocked(next === true)}>锁定表单</MpCheckbox>
     <MpForm model={{ code }} onModelChange={next => setCode(String(next.code))} disabled={locked}>
       <MpForm.Item ref={item} field="code" label="取件码" htmlFor={id} validateTrigger="blur"
         rules={value => /^\d{4}$/.test(String(value)) || "取件码必须是四位数字。"}>
         <PickupField id={id} update={setCode} />
       </MpForm.Item>
-      <button disabled={locked} type="button" onClick={() => void item.current?.validate()}>校验取件码</button>
-      <button disabled={locked} type="button" onClick={() => item.current?.resetField()}>重置取件码</button>
+      <MpSpace wrap>
+        <MpButton size="sm" disabled={locked} onClick={() => void item.current?.validate()}>校验取件码</MpButton>
+        <MpButton size="sm" disabled={locked} onClick={() => item.current?.resetField()}>重置取件码</MpButton>
+      </MpSpace>
       <p id={id + "-hint"}>输入四位数字，离开输入框时校验。</p>
     </MpForm>
   </section>;

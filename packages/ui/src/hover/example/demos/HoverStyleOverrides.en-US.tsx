@@ -5,9 +5,9 @@ export default function HoverStyleOverrides() {
 
   return (
     <MpSpace direction="column" size={12}>
-      <MpButton size="sm" variant="outline" aria-pressed={wide} onClick={() => setWide(value => !value)}>
+      <MpCheckbox checked={wide} onValueChange={next => setWide(next === true)}>
         Use a wider base inset
-      </MpButton>
+      </MpCheckbox>
       <MpHover value={{ padding: "16px", paddingLeft: "28px" }}>
         {ref => (
           <div ref={ref} style={{ display: "inline-block", border: "1px solid currentColor", paddingTop: 4, paddingLeft: wide ? 20 : 12 }}>

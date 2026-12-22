@@ -22,11 +22,13 @@ export default function AsyncSubmission() {
     <MpForm.Item field="code" label="站点编号" rules={ruleSource.rules} validateTrigger={[]} feedback>
       <MpInput value={code} onValueChange={next => setCode(next ?? "")} />
     </MpForm.Item>
-    <button type="submit">提交编号</button>
-    <button type="button" disabled={allowCode} onClick={() => {
-      ruleSource.allow();
-      setAllowCode(true);
-    }}>允许使用 A-10</button>
+    <MpSpace wrap>
+      <MpButton htmlType="submit">提交编号</MpButton>
+      <MpButton disabled={allowCode} onClick={() => {
+        ruleSource.allow();
+        setAllowCode(true);
+      }}>允许使用 A-10</MpButton>
+    </MpSpace>
     <output aria-label="最后一次提交结果">{result || "—"}</output>
   </MpForm>;
 }

@@ -16,7 +16,6 @@ export default function DatePickerDateTime() {
         timeFields={["hour", "minute"]}
         format="YYYY-MM-DD HH:mm"
         valueFormat="YYYY-MM-DD HH:mm"
-        presentation="calendarPicker"
       />
       <MpDatePicker
         value={picker}
@@ -25,7 +24,7 @@ export default function DatePickerDateTime() {
         timeFields={["hour", "minute"]}
         format="YYYY-MM-DD HH:mm"
         valueFormat="YYYY-MM-DD HH:mm"
-        presentation="picker"
+        interactiveMode="picker"
       />
     </MpSpace>
   );

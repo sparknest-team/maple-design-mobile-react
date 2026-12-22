@@ -15,7 +15,7 @@ export default function WatermarkRedraw() {
 
   return (
     <div>
-      <button type="button" onClick={redraw}>字体就绪后重绘</button>
+      <MpButton size="sm" onClick={redraw}>字体就绪后重绘</MpButton>
       <output aria-live="polite" style={{ display: "block" }}>
         完成重绘次数: {redraws}
       </output>

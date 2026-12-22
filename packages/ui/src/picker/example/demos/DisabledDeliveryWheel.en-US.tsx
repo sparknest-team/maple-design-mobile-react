@@ -14,10 +14,9 @@ export default function DisabledDeliveryWheel() {
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <div>
-        <label>
-          <input type="checkbox" checked={locked} onChange={event => setLocked(event.target.checked)} />
+        <MpCheckbox checked={locked} onValueChange={next => setLocked(next === true)}>
           Lock the delivery slot
-        </label>
+        </MpCheckbox>
         <MpPicker columns={slots} disabled={locked} value={value} onValueChange={setValue}
           title="Delivery slot" columnLabels={["Delivery slot"]} />
       </div>

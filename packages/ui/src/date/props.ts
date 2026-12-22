@@ -13,7 +13,7 @@ const rules = {
   abbreviation: { type: Boolean, default: true },
   timeZone: String, showTime: Boolean, format: [String, Function], valueFormat: String,
   min: [String, Number, Date], max: [String, Number, Date], disabledDate: Function, disabledTime: Function,
-  interactiveMode: { type: String, default: "page" }, useVirtualScroll: { type: Boolean, default: true },
+  interactiveMode: { type: String, default: "scroll" }, useVirtualScroll: { type: Boolean, default: true },
   dayStartOfWeek: { type: Number, default: 0, validator: (v: number) => Number.isInteger(v) && v >= 0 && v <= 6 },
   dateFields: datePickerFieldsProp, timeFields: timePickerFieldsProp, pickerProps: Object,
   value: model, defaultValue: model, range: Boolean, multiple: Boolean,
@@ -23,7 +23,7 @@ const rules = {
 } as const;
 
 export const datePickerProps = {
-  ...rules, emptyValue: {type:[String,Number,Boolean,Object,Array,Function],default:undefined}, hint: String, titleColor: String, buttonElevation: { type: [Boolean, Number], default: true }, color: String, touchable: { type: Boolean, default: true }, presentation: { type: String, default: "calendarPicker" },
+  ...rules, emptyValue: {type:[String,Number,Boolean,Object,Array,Function],default:undefined}, hint: String, titleColor: String, buttonElevation: { type: [Boolean, Number], default: true }, color: String, touchable: { type: Boolean, default: true },
   pickerValue: model, defaultPickerValue: model, shortcuts: { type: Array, default: () => [] },
   elevation: { type: [Boolean, Number], default: false },
   shortcutsPosition: { type: String, default: "bottom" }, previewShortcut: { type: Boolean, default: true },
@@ -31,9 +31,9 @@ export const datePickerProps = {
   onSelect: Function, onValueChange: Function, onChange: Function, onConfirm: Function, onPickerValueUpdate: Function, onPickerValueChange: Function, onSelectShortcut: Function,
 } as const satisfies Partial<Record<keyof DatePickerProps, unknown>>;
 
-const { presentation: _presentation, onConfirm: _onConfirm, ...fieldPanelProps } = datePickerProps;
+const { onConfirm: _onConfirm, ...fieldPanelProps } = datePickerProps;
 export const dateProps = {
-  ...fieldPanelProps, shortcuts: { type: Array, default: undefined }, panelType: { type: String, default: "calendar" }, datePickerProps: Object,
+  ...fieldPanelProps, shortcuts: { type: Array, default: undefined }, datePickerProps: Object,
   open: inherited, defaultOpen: Boolean, onOpenChange: Function, popupProps: Object, popupContainer: popupContainerProp,
   inputEditable: { type: Boolean, default: true }, openTriggerTarget: openTriggerTargetProp,
   disabled: inherited, readOnly: inherited, clearable: { type: Boolean, default: true },

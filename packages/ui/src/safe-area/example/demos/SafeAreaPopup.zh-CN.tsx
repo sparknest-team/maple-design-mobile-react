@@ -6,11 +6,11 @@ export default function SafeAreaPopup() {
   const [reversed, setReversed] = useState(false);
   return (
     <MpSpace direction="column" size={12}>
-      <MpSpace wrap size={8}>
-        <MpButton variant="outline" aria-pressed={reversed} onClick={() => setReversed(value => !value)}>
+      <MpSpace wrap align="center" size={12}>
+        <MpCheckbox checked={reversed} onValueChange={next => setReversed(next === true)}>
           交换左右留白
-        </MpButton>
-        <MpButton onClick={() => setOpen(true)}>打开浮层</MpButton>
+        </MpCheckbox>
+        <MpButton size="sm" onClick={() => setOpen(true)}>打开浮层</MpButton>
       </MpSpace>
       <MpSafeArea ref={setHost} edges={[]} insets={{ left: reversed ? 12 : 44, right: reversed ? 44 : 12, bottom: 24 }}
         style={{ position: "relative", transform: "translateZ(0)", minHeight: 150, border: "1px solid currentColor" }}>

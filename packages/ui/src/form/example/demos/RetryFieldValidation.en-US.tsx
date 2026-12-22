@@ -15,31 +15,32 @@ export default function RetryFieldValidation() {
   }, [offline]);
 
   return <section aria-label="Retry field validation">
-    <label>
-      <input type="checkbox" checked={offline} onChange={event => setOffline(event.currentTarget.checked)} />
+    <MpCheckbox checked={offline} onValueChange={next => setOffline(next === true)}>
       Simulate service outage
-    </label>
+    </MpCheckbox>
     <MpForm ref={form} model={model}>
       <MpForm.Item field="code" label="Project code" feedback validateTrigger={[]}
         rules={check}>
         <MpInput value={model.code} readOnly />
       </MpForm.Item>
     </MpForm>
-    <button type="button" onClick={() => {
-      form.current?.setFields({ code: { message: "Project code already in use" } });
-      setStatus("");
-    }}>Set server error</button>
-    <button type="button" onClick={async () => {
-      const instance = form.current;
-      if (!instance) return;
-      setStatus("Checking");
-      try {
-        const errors = await instance.validateField("code");
-        setStatus(errors ? "Project code failed validation" : "Validation passed");
-      } catch {
-        setStatus("Validation service unavailable");
-      }
-    }}>Validate project code</button>
+    <MpSpace wrap>
+      <MpButton size="sm" onClick={() => {
+        form.current?.setFields({ code: { message: "Project code already in use" } });
+        setStatus("");
+      }}>Set server error</MpButton>
+      <MpButton size="sm" onClick={async () => {
+        const instance = form.current;
+        if (!instance) return;
+        setStatus("Checking");
+        try {
+          const errors = await instance.validateField("code");
+          setStatus(errors ? "Project code failed validation" : "Validation passed");
+        } catch {
+          setStatus("Validation service unavailable");
+        }
+      }}>Validate project code</MpButton>
+    </MpSpace>
     <p role="status">{status}</p>
   </section>;
 }

@@ -11,6 +11,19 @@ export const quickstartRoute = "guide/quickstart";
 export const toolsRoute = "guide/ai";
 export const referenceGuideRoute = "guide/llms";
 export const mcpGuideRoute = "guide/mcp";
+export const skillsGuideRoute = "guide/skills";
+export const toolsReferenceGuideRoute = "guide/tools";
+export const toolsGuideRoutes = [
+  toolsRoute,
+  mcpGuideRoute,
+  skillsGuideRoute,
+  toolsReferenceGuideRoute,
+  referenceGuideRoute,
+] as const;
+
+export function isToolsGuideRoute(route: string) {
+  return (toolsGuideRoutes as readonly string[]).includes(route);
+}
 export const practicesRoute = "practices";
 export const dashboardPracticeRoute = "practices/dashboard";
 export const listPracticeRoute = "practices/list";
@@ -43,9 +56,9 @@ export function isPracticeRoute(route: string) {
 const themesRoute = "themes";
 export const styleGuideRoute = "guide/style";
 export const styleUtilitiesRoute = styleGuideRoute + "/utilities";
-export const styleTopics = ["color", "palette", "typography", "elevation", "atomic-css", "atomic-usage"] as const;
+export const styleTopics = ["color", "palette", "typography", "elevation", "atomic-css", "atomic-usage", "alignment"] as const;
 export type StyleTopic = typeof styleTopics[number];
-export const localizedGuidePages = [quickstartRoute, i18nGuideRoute, toolsRoute, referenceGuideRoute, mcpGuideRoute, practicesRoute, ...practicePages.map(page => page.route), themesRoute, styleGuideRoute, styleUtilitiesRoute, ...styleTopics.map(topic => styleGuideRoute + "/" + topic)];
+export const localizedGuidePages = [quickstartRoute, i18nGuideRoute, ...toolsGuideRoutes, practicesRoute, ...practicePages.map(page => page.route), themesRoute, styleGuideRoute, styleUtilitiesRoute, ...styleTopics.map(topic => styleGuideRoute + "/" + topic)];
 
 export function styleGuideSection(hash: string) {
   if (hash === styleGuideRoute || hash === "components/style") return "style";

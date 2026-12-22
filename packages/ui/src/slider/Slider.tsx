@@ -98,7 +98,7 @@ const SliderComponent = forwardRef<SliderInstance, SliderProps>(function Slider(
       onFocus={event => { track.onFocus?.(event); if (event.nativeEvent.composedPath().includes(event.currentTarget)) settings.notify?.("focus"); }}
       onBlur={event => { track.onBlur?.(event); if (event.nativeEvent.composedPath().includes(event.currentTarget)) settings.notify?.("blur"); }}/>;
   }
-  return <ChoicePresentation editorRef={editor} presentation={{ ...presentation, renderRead: presentation.renderRead
+  return <ChoicePresentation hostClass="mp-slider" editorRef={editor} presentation={{ ...presentation, renderRead: presentation.renderRead
     ? (next => presentation.renderRead!(next, Array.isArray(next) ? next.join(", ") : String(next ?? ""))) : undefined }}
     value={current} publish={publish} clearFallback={Array.isArray(current) ? [] : defaultValue} id={controlId} blocked={Boolean(disabled || readOnly)}
     attrs={{...options, "aria-label": typeof track.ariaLabel === "string" ? track.ariaLabel : track["aria-label"]}}

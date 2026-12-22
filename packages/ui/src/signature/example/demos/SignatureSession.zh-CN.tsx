@@ -44,18 +44,29 @@ export default function SignatureSession() {
 
   return <section>
     <p>选择自动重置或暂停后开始书写，保持手指接触画布。</p>
-    <label>下一笔开始时 <select value={action} onChange={event => setAction(event.target.value as Action)}>
-      <option value="none">不自动处理</option>
-      <option value="reset">一秒后重置</option>
-      <option value="pause">一秒后暂停</option>
-    </select></label>
+    <MpRadio.Group
+      variant="enclosed"
+      size="sm"
+      aria-label="下一笔开始时"
+      value={action}
+      options={[
+        { label: "不自动处理", value: "none" },
+        { label: "一秒后重置", value: "reset" },
+        { label: "一秒后暂停", value: "pause" },
+      ]}
+      onValueChange={next => {
+        if (next === "none" || next === "reset" || next === "pause") setAction(next);
+      }}
+    />
     <Activity mode={visible ? "visible" : "hidden"}>
       <MpSignature ref={pad} role="img" aria-label="签名板" onStart={start}
         onSigning={() => setUpdates(value => value + 1)} onEnd={end} />
     </Activity>
-    <button type="button" disabled={visible} onClick={() => saved.current?.reset()}>清空暂停中的签名</button>
-    <button type="button" disabled={visible} onClick={() => setVisible(true)}>恢复签名板</button>
-    <button type="button" disabled={!visible} onClick={() => setPreview(pad.current?.confirm())}>预览当前笔迹</button>
+    <MpSpace wrap>
+      <MpButton size="sm" disabled={visible} onClick={() => saved.current?.reset()}>清空暂停中的签名</MpButton>
+      <MpButton size="sm" disabled={visible} onClick={() => setVisible(true)}>恢复签名板</MpButton>
+      <MpButton size="sm" disabled={!visible} onClick={() => setPreview(pad.current?.confirm())}>预览当前笔迹</MpButton>
+    </MpSpace>
     <p>
       <span aria-hidden="true">开始 </span><output aria-label="开始次数">{starts}</output>
       <span aria-hidden="true"> · 书写 </span><output aria-label="书写次数">{updates}</output>

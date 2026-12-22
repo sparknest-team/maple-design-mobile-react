@@ -26,7 +26,7 @@ export default function AssignmentFieldEmptyPolicy() {
           <MpVerificationCode aria-label="取件码" value={code} onValueChange={setCode}
             editMode="direct" emptyValues={emptyCodes} />
         </MpForm.Item>
-        <button type="submit">保存配送信息</button>
+        <MpButton htmlType="submit">保存配送信息</MpButton>
       </MpForm>
       <p>保存状态 <output>{saved ? "已保存" : "待填写"}</output></p>
     </section>

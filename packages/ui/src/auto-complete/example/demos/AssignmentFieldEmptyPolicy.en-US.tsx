@@ -26,7 +26,7 @@ export default function AssignmentFieldEmptyPolicy() {
           <MpVerificationCode aria-label="Pickup code" value={code} onValueChange={setCode}
             editMode="direct" emptyValues={emptyCodes} />
         </MpForm.Item>
-        <button type="submit">Save delivery details</button>
+        <MpButton htmlType="submit">Save delivery details</MpButton>
       </MpForm>
       <p>Save status <output>{saved ? "Saved" : "Pending"}</output></p>
     </section>

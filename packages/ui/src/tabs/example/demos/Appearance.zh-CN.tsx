@@ -7,14 +7,26 @@ export default function Appearance() {
   const [stretch, setStretch] = useState(false);
   return (
     <section>
-      <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-        <label>外观 <select value={variant} onChange={event => setVariant(event.currentTarget.value as TabsVariant)}>
-          <option value="line">线条</option><option value="card">卡片</option>
-          <option value="outline">描边</option><option value="plain">简洁</option>
-          <option value="capsule">胶囊</option><option value="enclosed">围合</option>
-        </select></label>
-        <label><input type="checkbox" checked={large} onChange={event => setLarge(event.currentTarget.checked)} /> 大尺寸</label>
-        <label><input type="checkbox" checked={stretch} onChange={event => setStretch(event.currentTarget.checked)} /> 填满容器高度</label>
+      <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", marginBottom: 8 }}>
+        <MpRadio.Group
+          variant="enclosed"
+          size="sm"
+          aria-label="外观"
+          value={variant}
+          options={[
+            { label: "线条", value: "line" },
+            { label: "卡片", value: "card" },
+            { label: "描边", value: "outline" },
+            { label: "简洁", value: "plain" },
+            { label: "胶囊", value: "capsule" },
+            { label: "围合", value: "enclosed" },
+          ]}
+          onValueChange={next => {
+            if (typeof next === "string") setVariant(next as TabsVariant);
+          }}
+        />
+        <MpCheckbox checked={large} onValueChange={next => setLarge(next === true)}>大尺寸</MpCheckbox>
+        <MpCheckbox checked={stretch} onValueChange={next => setStretch(next === true)}>填满容器高度</MpCheckbox>
       </div>
       <MpTabs tabListAriaLabel="配送进度" variant={variant} size={large ? "lg" : "sm"} justify={stretch} style={{ minHeight: 130 }}>
         <MpTabs.TabPane name="overview" title="概览">订单已确认。</MpTabs.TabPane>

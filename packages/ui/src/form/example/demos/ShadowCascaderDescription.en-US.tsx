@@ -15,16 +15,23 @@ export default function ShadowCascaderDescription() {
   }, []);
 
   return <section>
-    <label>Editing mode{" "}
-      <select value={popup ? "popup" : "direct"} onChange={event => {
-        setOpen(false);
-        setPopup(event.currentTarget.value === "popup");
-      }}>
-        <option value="direct">Direct editing</option>
-        <option value="popup">Popup editing</option>
-      </select>
-    </label>
-    <button type="button" onClick={() => setOpen(true)}>Open zone chooser</button>
+    <MpSpace wrap align="center">
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="Editing mode"
+        value={popup ? "popup" : "direct"}
+        options={[
+          { label: "Direct editing", value: "direct" },
+          { label: "Popup editing", value: "popup" },
+        ]}
+        onValueChange={next => {
+          setOpen(false);
+          setPopup(next === "popup");
+        }}
+      />
+      <MpButton size="sm" onClick={() => setOpen(true)}>Open zone chooser</MpButton>
+    </MpSpace>
     <div ref={attachShadow} />
     {shadow && createPortal(
       <MpForm layout="vertical">

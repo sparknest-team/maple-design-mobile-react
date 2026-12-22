@@ -12,13 +12,20 @@ export default function PlaceFileMenu() {
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
-        <label>Menu side
-          <select value={placement} onChange={event => setPlacement(event.target.value as MenuPlacement)}>
-            <option value="bottom-start">Bottom start</option>
-            <option value="top-start">Top start</option>
-            <option value="right-start">Right start</option>
-          </select>
-        </label>
+        <MpRadio.Group
+          variant="enclosed"
+          size="sm"
+          aria-label="Menu side"
+          value={placement}
+          options={[
+            { label: "Bottom start", value: "bottom-start" },
+            { label: "Top start", value: "top-start" },
+            { label: "Right start", value: "right-start" },
+          ]}
+          onValueChange={next => {
+            if (next === "bottom-start" || next === "top-start" || next === "right-start") setPlacement(next);
+          }}
+        />
         <MpMenu placement={placement} options={actions}>
           <MpButton>File actions</MpButton>
         </MpMenu>

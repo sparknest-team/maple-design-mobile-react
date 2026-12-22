@@ -28,16 +28,27 @@ export default function ShadowChoiceDescription() {
     </MpRadio.Group>,
   };
   return <section>
-    <label>Control <select value={kind} onChange={event => {
-      setOpen(false);
-      setKind(event.currentTarget.value as Choice);
-    }}>
-      <option value="checkbox">Checkbox</option>
-      <option value="checkbox-group">Checkbox group</option>
-      <option value="radio">Radio</option>
-      <option value="radio-group">Radio group</option>
-    </select></label>
-    <button type="button" onClick={() => setOpen(true)}>Open choice editor</button>
+    <MpSpace wrap align="center">
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="Control"
+        value={kind}
+        options={[
+          { label: "Checkbox", value: "checkbox" },
+          { label: "Checkbox group", value: "checkbox-group" },
+          { label: "Radio", value: "radio" },
+          { label: "Radio group", value: "radio-group" },
+        ]}
+        onValueChange={next => {
+          if (next === "checkbox" || next === "checkbox-group" || next === "radio" || next === "radio-group") {
+            setOpen(false);
+            setKind(next);
+          }
+        }}
+      />
+      <MpButton size="sm" onClick={() => setOpen(true)}>Open choice editor</MpButton>
+    </MpSpace>
     <p id={hint}>Text messages use your mobile number.</p>
     <div ref={attachShadow} />
     {shadow && createPortal(

@@ -5,8 +5,8 @@ export default function ReviewRefreshRequests() {
   const [loading, setLoading] = useState(false);
   const [requests, setRequests] = useState(0);
   return <section>
-    <label><input type="checkbox" checked={accept} onChange={event => setAccept(event.target.checked)} /> 接受下拉请求</label>
-    <button type="button" disabled={!loading} onClick={() => setLoading(false)}>结束加载</button>
+    <MpCheckbox checked={accept} onValueChange={next => setAccept(next === true)}>接受下拉请求</MpCheckbox>
+    <MpButton size="sm" disabled={!loading} onClick={() => setLoading(false)}>结束加载</MpButton>
     <output aria-label="收到的刷新请求">{requests}</output>
     <div style={{ height: 200, overflowY: "auto", overscrollBehavior: "contain" }}>
       <MpPullRefresh value={loading} onChange={next => { if (accept) setLoading(next); }}

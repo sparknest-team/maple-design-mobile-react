@@ -8,9 +8,17 @@ export default function GridFrameWidth() {
   const [mount, setMount] = useState<HTMLElement | null>(null);
   return (
     <section>
-      <MpButton size="sm" variant="outline" aria-pressed={wide} onClick={() => setWide(value => !value)}>
-        {wide ? "Narrow preview" : "Widen preview"}
-      </MpButton>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="Preview width"
+        value={wide ? 820 : 340}
+        options={[
+          { label: "340px", value: 340 },
+          { label: "820px", value: 820 },
+        ]}
+        onValueChange={next => setWide(next === 820)}
+      />
       <div style={{ overflowX: "auto", marginBlockStart: 8 }}>
         <iframe title="Delivery grid" onLoad={event => setMount(event.currentTarget.contentDocument?.body ?? null)}
           srcDoc='<!doctype html><html lang="en-US"><meta name="viewport" content="width=device-width, initial-scale=1"><body style="margin:0"></body></html>'

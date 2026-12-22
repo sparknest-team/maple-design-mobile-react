@@ -19,12 +19,12 @@ export default function ImageDisplayActions() {
   const [status, setStatus] = useState("");
 
   return <section aria-label="预览全屏与下载">
-    <button type="button" aria-expanded={open} onClick={() => { setStatus(""); setOpen(true); }}>
+    <MpButton size="sm" aria-expanded={open} onClick={() => { setStatus(""); setOpen(true); }}>
       打开单张路线图
-    </button>{" "}
-    <button type="button" aria-expanded={groupOpen} onClick={() => setGroupOpen(true)}>
+    </MpButton>{" "}
+    <MpButton size="sm" aria-expanded={groupOpen} onClick={() => setGroupOpen(true)}>
       打开路线图组
-    </button>
+    </MpButton>
     <p role="status">{status}</p>
     <MpImagePreview ref={preview} src={maps[0]} open={open} onOpenChange={setOpen}
       previewedImgProps={{ alt: "公园路线图" }}

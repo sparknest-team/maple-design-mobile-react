@@ -16,10 +16,17 @@ const titles: Record<ResultStatus, string> = {
 export default function ResultPreview() {
   const [status, setStatus] = useState<ResultStatus>("success");
   return <section>
-    <label>Result status <select value={status} onChange={event => setStatus(event.target.value as ResultStatus)}>
-      {resultStatuses.map(value => <option value={value} key={value}>{titles[value]}</option>)}
-    </select></label>
+    <MpSelect
+      editMode="direct"
+      clearable={false}
+      aria-label="Result status"
+      value={status}
+      options={resultStatuses.map(value => ({ value, label: titles[value] }))}
+      onValueChange={next => {
+        if (typeof next === "string") setStatus(next as ResultStatus);
+      }}
+    />
     <MpResult status={status} title={titles[status]} imageSize={88}
-      extra={<button type="button" onClick={() => setStatus("success")}>Show saved result</button>}/>
+      extra={<MpButton onClick={() => setStatus("success")}>Show saved result</MpButton>}/>
   </section>;
 }

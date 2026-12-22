@@ -11,10 +11,9 @@ export default function ControlledFileMenu() {
   const [escapeCount, setEscapeCount] = useState(0);
   return (
     <div style={{ display: "grid", gap: 8 }}>
-      <label>
-        <input type="checkbox" checked={keepOpen} onChange={event => setKeepOpen(event.target.checked)} />
+      <MpCheckbox checked={keepOpen} onValueChange={next => setKeepOpen(next === true)}>
         保持菜单打开
-      </label>
+      </MpCheckbox>
       <MpMenu open={open} onOpenChange={next => { if (next || !keepOpen) setOpen(next); }}
         onKeyEscape={() => setEscapeCount(count => count + 1)} options={actions}>
         <MpButton>文件操作</MpButton>

@@ -5,15 +5,23 @@ export default function IconPosition() {
   const [position, setPosition] = useState<"left" | "right">("left");
   return (
     <MpSpace direction="column" style={{ width: "100%" }}>
-      <MpSpace>
-        <MpButton
-          onClick={() => setPosition(position === "right" ? "left" : "right")}
-        >
-          {position === "right" ? "Icon left" : "Icon right"}
-        </MpButton>
-        <MpButton onClick={() => setHideIcon(!hideIcon)}>
-          {hideIcon ? "Show icon" : "Hide icon"}
-        </MpButton>
+      <MpSpace wrap align="center">
+        <MpRadio.Group
+          variant="enclosed"
+          size="sm"
+          aria-label="Icon position"
+          value={position}
+          options={[
+            { label: "Icon left", value: "left" },
+            { label: "Icon right", value: "right" },
+          ]}
+          onValueChange={next => {
+            if (next === "left" || next === "right") setPosition(next);
+          }}
+        />
+        <MpCheckbox checked={!hideIcon} onValueChange={next => setHideIcon(next !== true)}>
+          Show icon
+        </MpCheckbox>
       </MpSpace>
       <MpCollapse
         defaultValue={["1"]}

@@ -5,16 +5,16 @@ export default function Focus() {
   const [inner, setInner] = useState(false);
   return (
     <section>
-      <button type="button" onClick={() => setOuter(true)}>Open delivery settings</button>
+      <MpButton size="sm" onClick={() => setOuter(true)}>Open delivery settings</MpButton>
       <MpPopup open={outer} onOpenChange={setOuter} aria-label="Delivery settings">
         {({ close }) => (
           <section style={{ padding: 24 }}>
-            <label>Delivery note <input defaultValue="" /></label>
-            <button type="button" onClick={() => setInner(true)}>Open delivery instructions</button>
-            <button type="button" onClick={() => void close()}>Close popup</button>
+            <label>Delivery note <MpInput editMode="direct" defaultValue="" /></label>
+            <MpButton size="sm" onClick={() => setInner(true)}>Open delivery instructions</MpButton>
+            <MpButton size="sm" onClick={() => void close()}>Close popup</MpButton>
             <MpPopup open={inner} onOpenChange={setInner} aria-label="Delivery instructions" placement="bottom">
               {({ close: dismiss }) => <section style={{ padding: 24 }}>
-                <button type="button" onClick={() => void dismiss()}>Back to delivery settings</button>
+                <MpButton size="sm" onClick={() => void dismiss()}>Back to delivery settings</MpButton>
               </section>}
             </MpPopup>
           </section>

@@ -28,11 +28,13 @@ export default function SelectFocusAndRefresh() {
 
   return (
     <section aria-label="Select focus and refresh">
-      <label><input type="checkbox" checked={popup} onChange={event => setPopup(event.target.checked)} /> Popup editing</label>{" "}
-      <button type="button" onClick={() => field.current?.focus()}>Focus field</button>{" "}
-      <button type="button" onClick={() => field.current?.blur()}>Blur field</button>{" "}
-      <button type="button" onClick={() => {fail.current = true; void refresh();}}>Simulate refresh failure</button>{" "}
-      <button type="button" onClick={() => void refresh()}>Reload options</button>
+      <MpSpace wrap align="center">
+        <MpCheckbox checked={popup} onValueChange={next => setPopup(next === true)}>Popup editing</MpCheckbox>
+        <MpButton size="sm" onClick={() => field.current?.focus()}>Focus field</MpButton>
+        <MpButton size="sm" onClick={() => field.current?.blur()}>Blur field</MpButton>
+        <MpButton size="sm" onClick={() => {fail.current = true; void refresh();}}>Simulate refresh failure</MpButton>
+        <MpButton size="sm" onClick={() => void refresh()}>Reload options</MpButton>
+      </MpSpace>
       <p role="status">Times opened {opens} · Committed {String(value ?? "")} {status}</p>
       <MpSelect ref={field} aria-label="Shipping stop" editMode={popup ? "popup" : "direct"} value={value} options={load}
         onValueChange={next => setValue(typeof next === "string" ? next : "")} onOpenChange={open => {if (open) setOpens(count => count + 1);}}

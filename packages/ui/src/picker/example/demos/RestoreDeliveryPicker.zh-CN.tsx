@@ -12,9 +12,9 @@ export default function RestoreDeliveryPicker() {
 
   return (
     <section>
-      <button type="button" onClick={() => setVisible(current => !current)}>
+      <MpButton size="sm" onClick={() => setVisible(current => !current)}>
         {visible ? "隐藏配送选择器" : "显示配送选择器"}
-      </button>
+      </MpButton>
       <p>已保存服务 <output>{options.find(option => option.value === value[0])?.text}</output></p>
       <p>选值请求 <output>{requests}</output></p>
       <Activity mode={visible ? "visible" : "hidden"}>

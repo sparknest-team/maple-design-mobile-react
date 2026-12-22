@@ -1,52 +1,67 @@
 import { useState } from "react";
+import type { DateInteractiveMode } from "@maple-design/ui-react/date";
 
-const types = [
-  { value: "date", label: "日" },
-  { value: "month", label: "月" },
-  { value: "year", label: "年" },
-] as const;
-const presentations = [
-  { value: "calendar", label: "日历" },
-  { value: "calendarPicker", label: "日历与滚轮" },
-  { value: "picker", label: "滚轮" },
-] as const;
-const dateShortcuts = [{ label: "十月工作日", value: "2026-10-20 09:30:00" }];
-const rangeShortcuts = [{ label: "十月工作日区间", value: ["2026-10-20 09:30:00", "2026-10-22 18:00:00"] }];
+const types = ["date", "month", "year"] as const;
+const modes = ["scroll", "page", "line", "picker"] as const;
+const shortcuts = [{ label: "本月工作日", value: "2026-10-20 09:30:00" }];
+const rangeShortcuts = [{ label: "本月工作日范围", value: ["2026-10-20 09:30:00", "2026-10-22 18:00:00"] }];
 
 export default function ResponsiveDatePanels() {
-  const [precision, setPrecision] = useState(0);
-  const [layout, setLayout] = useState(1);
-  const [date, setDate] = useState("2026-10-12 09:30:00");
-  const [range, setRange] = useState(["2026-10-12 09:30:00", "2026-10-13 18:00:00"]);
-  const type = types[precision].value;
-  const presentation = presentations[layout].value;
+  const [selected, setSelected] = useState("2026-10-20 09:30:00");
+  const [selectedRange, setSelectedRange] = useState(["2026-10-20 09:30:00", "2026-10-22 18:00:00"]);
+  const [mode, setMode] = useState<DateInteractiveMode>("scroll");
 
-  return <section aria-label="响应式日期面板">
-    <label>日期精度{" "}
-      <select value={type} onChange={event => setPrecision(event.currentTarget.selectedIndex)}>
-        {types.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-      </select>
-    </label>
-    <section aria-label="独立日期与范围面板">
-      <MpDatePicker key={"date-" + type} type={type} disableConfirm={false} presentation="calendar" />
-      <MpDateRangePicker key={"range-" + type} type={type} disableConfirm={false} presentation="calendar" />
-    </section>
-    <label>时间呈现方式{" "}
-      <select value={presentation} onChange={event => setLayout(event.currentTarget.selectedIndex)}>
-        {presentations.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-      </select>
-    </label>
-    <section aria-label="独立日期时间面板">
-      <MpDatePicker value={date} showTime shortcuts={dateShortcuts} presentation={presentation}
-        disableConfirm={false} onValueChange={value => { if (typeof value === "string") setDate(value); }} />
-      <output aria-label="已保存日期时间">{date}</output>
-    </section>
-    <section aria-label="独立日期时间范围面板">
-      <MpDateRangePicker value={range} showTime shortcuts={rangeShortcuts} presentation={presentation}
-        disableConfirm={false} onValueChange={value => {
-          if (Array.isArray(value) && value.every((part): part is string => typeof part === "string")) setRange(value);
-        }} />
-      <output aria-label="已保存日期时间范围">{range.join(" – ")}</output>
-    </section>
-  </section>;
+  return (
+    <div>
+      <MpFormItem layout="vertical" size="sm" label="独立面板交互模式">
+        <MpRadioGroup
+          aria-label="独立面板交互模式"
+          variant="enclosed"
+          size="sm"
+          options={[...modes]}
+          value={mode}
+          onValueChange={(next) => {
+            if (next === "scroll" || next === "page" || next === "line" || next === "picker") setMode(next);
+          }}
+        />
+      </MpFormItem>
+      {types.map((type) => (
+        <section key={type} aria-label={`独立 ${type} 面板`}>
+          <h4>{type} · DatePicker / DateRangePicker</h4>
+          <MpDatePicker type={type} disableConfirm={false} />
+          <MpDateRangePicker type={type} disableConfirm={false} />
+        </section>
+      ))}
+      <section aria-label="独立日期时间面板">
+        <h4>DatePicker · 时间与快捷项</h4>
+        <MpDatePicker
+          value={selected}
+          showTime
+          shortcuts={shortcuts}
+          disableConfirm={false}
+          interactiveMode={mode}
+          onValueChange={(value) => {
+            if (typeof value === "string") setSelected(value);
+          }}
+        />
+      </section>
+      <p role="status" aria-label="独立日期时间已提交">{selected}</p>
+      <section aria-label="独立日期时间范围面板">
+        <h4>DateRangePicker · 时间与快捷项</h4>
+        <MpDateRangePicker
+          value={selectedRange}
+          showTime
+          shortcuts={rangeShortcuts}
+          disableConfirm={false}
+          interactiveMode={mode}
+          onValueChange={(value) => {
+            if (Array.isArray(value) && value.every((part): part is string => typeof part === "string")) {
+              setSelectedRange(value);
+            }
+          }}
+        />
+      </section>
+      <p role="status" aria-label="独立日期时间范围已提交">{JSON.stringify(selectedRange)}</p>
+    </div>
+  );
 }

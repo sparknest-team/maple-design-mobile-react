@@ -6,7 +6,7 @@ export default function ControlledReportActions() {
   const [open, setOpen] = useState(false);
   const [last, setLast] = useState("Awaiting a choice");
   return <div>
-    <button type="button" onClick={() => setOpen(true)}>Manage report</button>
+    <MpButton onClick={() => setOpen(true)}>Manage report</MpButton>
     <MpActionSheet open={open} onOpenChange={setOpen} title="Report actions"
       actions={actions} closeOnClickAction={false} safeArea onSelect={action => setLast(action.name)} />
     <output>{last}</output>

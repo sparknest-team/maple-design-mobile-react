@@ -2,18 +2,34 @@ import { useCallback, useState } from "react";
 import { createPortal } from "react-dom";
 
 type Editor = "slider" | "note" | "code" | "upload" | "rating" | "alerts";
+type Preset = "slider-help" | "slider-error" | "note" | "code" | "upload" | "rating" | "alerts";
+
+const presetOptions: { label: string; value: Preset }[] = [
+  { label: "Slider (help)", value: "slider-help" },
+  { label: "Slider (error)", value: "slider-error" },
+  { label: "Delivery note", value: "note" },
+  { label: "Pickup code", value: "code" },
+  { label: "Receipt upload", value: "upload" },
+  { label: "Delivery rating", value: "rating" },
+  { label: "Delivery alerts", value: "alerts" },
+];
 
 export default function ShadowEditorDescription() {
   const [shadow, setShadow] = useState<ShadowRoot | null>(null);
+  const [preset, setPreset] = useState<Preset>("slider-help");
   const [editor, setEditor] = useState<Editor>();
   const [error, setError] = useState(false);
   const attachShadow = useCallback((host: HTMLDivElement | null) => {
     if (host) setShadow(host.shadowRoot ?? host.attachShadow({ mode: "open" }));
   }, []);
 
-  function openSlider(showError: boolean) {
-    setError(showError);
-    setEditor("slider");
+  function openPreset(target: Preset) {
+    if (target === "slider-help" || target === "slider-error") {
+      setError(target === "slider-error");
+      setEditor("slider");
+      return;
+    }
+    setEditor(target);
   }
 
   function changeOpen(target: Editor, next: boolean) {
@@ -22,13 +38,25 @@ export default function ShadowEditorDescription() {
 
   return (
     <section>
-      <button type="button" onClick={() => openSlider(false)}>Open slider with help</button>
-      <button type="button" onClick={() => openSlider(true)}>Open slider with error</button>
-      <button type="button" onClick={() => setEditor("note")}>Open delivery note with error</button>
-      <button type="button" onClick={() => setEditor("code")}>Open pickup code with error</button>
-      <button type="button" onClick={() => setEditor("upload")}>Open receipt upload with error</button>
-      <button type="button" onClick={() => setEditor("rating")}>Open delivery rating with error</button>
-      <button type="button" onClick={() => setEditor("alerts")}>Open delivery alerts with error</button>
+      <MpSpace wrap align="center">
+        <MpRadio.Group
+          variant="enclosed"
+          size="sm"
+          aria-label="Target editor"
+          value={preset}
+          options={presetOptions}
+          onValueChange={next => {
+            if (typeof next !== "string") return;
+            const selected = next as Preset;
+            setPreset(selected);
+            setEditor(undefined);
+            if (selected === "slider-help" || selected === "slider-error") {
+              setError(selected === "slider-error");
+            }
+          }}
+        />
+        <MpButton size="sm" onClick={() => openPreset(preset)}>Open selected editor</MpButton>
+      </MpSpace>
       <div ref={attachShadow} />
       {shadow && createPortal(
         <MpForm layout="vertical">

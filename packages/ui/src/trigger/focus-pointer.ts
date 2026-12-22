@@ -33,11 +33,20 @@ export function createFocusPointer() {
   function labelIn(path: EventTarget[]) {
     return path.find(item => (item as Element).localName === "label") as HTMLLabelElement | undefined;
   }
+  function resolveLabelControl(label: HTMLLabelElement | undefined) {
+    if (!label) return null;
+    if (label.control) return label.control;
+    const id = label.getAttribute("for");
+    if (!id) return null;
+    const root = label.getRootNode() as Document | ShadowRoot;
+    const target = typeof root.getElementById === "function" ? root.getElementById(id) : null;
+    return target?.hasAttribute("data-field-reference") ? target : null;
+  }
   function blur(next: Node | null, inside: (target: Node) => boolean) {
     if (!press) return;
     const target = press.down.target as Node | null;
     if (next && press.path.includes(next)) press.related = next;
-    else if (target && (next ? labelIn(press.path)?.control === next : !inside(target))) press.related = target;
+    else if (target && (next ? resolveLabelControl(labelIn(press.path)) === next : !inside(target))) press.related = target;
   }
   function matches(event: MouseEvent) {
     const path = event.composedPath();
@@ -47,8 +56,9 @@ export function createFocusPointer() {
     clear();
     if (!event.detail) return false;
     const label = current && labelIn(current.path);
-    if (label?.control && path.includes(label) && !path.includes(label.control)) {
-      labelControl = label.control;
+    const control = resolveLabelControl(label);
+    if (control && label && path.includes(label) && !path.includes(control)) {
+      labelControl = control;
       trustedLabel = event.isTrusted;
       expire();
     }

@@ -7,14 +7,26 @@ export default function Appearance() {
   const [stretch, setStretch] = useState(false);
   return (
     <section>
-      <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-        <label>Variant <select value={variant} onChange={event => setVariant(event.currentTarget.value as TabsVariant)}>
-          <option value="line">Line</option><option value="card">Card</option>
-          <option value="outline">Outline</option><option value="plain">Plain</option>
-          <option value="capsule">Capsule</option><option value="enclosed">Enclosed</option>
-        </select></label>
-        <label><input type="checkbox" checked={large} onChange={event => setLarge(event.currentTarget.checked)} /> Large size</label>
-        <label><input type="checkbox" checked={stretch} onChange={event => setStretch(event.currentTarget.checked)} /> Fill container height</label>
+      <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", marginBottom: 8 }}>
+        <MpRadio.Group
+          variant="enclosed"
+          size="sm"
+          aria-label="Variant"
+          value={variant}
+          options={[
+            { label: "Line", value: "line" },
+            { label: "Card", value: "card" },
+            { label: "Outline", value: "outline" },
+            { label: "Plain", value: "plain" },
+            { label: "Capsule", value: "capsule" },
+            { label: "Enclosed", value: "enclosed" },
+          ]}
+          onValueChange={next => {
+            if (typeof next === "string") setVariant(next as TabsVariant);
+          }}
+        />
+        <MpCheckbox checked={large} onValueChange={next => setLarge(next === true)}>Large size</MpCheckbox>
+        <MpCheckbox checked={stretch} onValueChange={next => setStretch(next === true)}>Fill container height</MpCheckbox>
       </div>
       <MpTabs tabListAriaLabel="Delivery progress" variant={variant} size={large ? "lg" : "sm"} justify={stretch} style={{ minHeight: 130 }}>
         <MpTabs.TabPane name="overview" title="Overview">The order is confirmed.</MpTabs.TabPane>

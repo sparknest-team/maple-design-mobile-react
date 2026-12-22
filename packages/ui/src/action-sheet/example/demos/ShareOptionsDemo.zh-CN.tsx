@@ -16,8 +16,8 @@ export default function ShareOptions() {
   }
   return (
     <div>
-      <button type="button" onClick={() => setOpen(true)}>打开分享菜单</button>
-      <button type="button" onClick={quickShare}>快速分享</button>
+      <MpButton onClick={() => setOpen(true)}>打开分享菜单</MpButton>
+      <MpButton onClick={quickShare}>快速分享</MpButton>
       <MpActionSheet open={open} onOpenChange={setOpen} title="分享方式" actions={actions}
         safeArea swipeToClose onSelect={action => setChoice(action.name)} />
       <output>{choice}</output>

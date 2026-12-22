@@ -20,9 +20,9 @@ export default function CustomInventoryCell() {
   const [current, setCurrent] = useState("");
   return <section>
     <MpTable data={data} columns={columns} pagination={{ defaultPageSize: 2 }}
-      renderPagination={({ page, onChange }) => <button type="button" onClick={() => onChange(page === 1 ? 2 : 1)}>
+      renderPagination={({ page, onChange }) => <MpButton size="xs" onClick={() => onChange(page === 1 ? 2 : 1)}>
         {page === 1 ? "下一页" : "上一页"}
-      </button>}
+      </MpButton>}
       summary={({ data: records }) => [{ key: "total", depot: "本页合计", units: records.reduce((sum, record) => sum + Number(record.units), 0) }]}
       renderSummaryCell={({ record, column }) => column.dataIndex === "units"
         ? <strong>{String(record.units)} 件</strong> : record.depot}

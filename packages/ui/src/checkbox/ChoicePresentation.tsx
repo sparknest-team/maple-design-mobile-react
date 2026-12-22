@@ -8,6 +8,7 @@ import {
   type Ref,
 } from "react";
 import { FieldEditor, type EditorOptions, type FieldEditorHandle } from "../_components/FieldEditor";
+import { fieldReadClass } from "../_components/field-edit-mode";
 import { FormFieldContext, mergeDescription } from "../form/context";
 import type { CheckboxOption } from "./choice-options";
 
@@ -103,6 +104,7 @@ export function ChoicePresentation<V extends ChoiceModel>({
   id,
   attrs,
   blocked,
+  hostClass,
   choices,
   clearFallback,
   resetControlOnClose,
@@ -122,6 +124,7 @@ export function ChoicePresentation<V extends ChoiceModel>({
     | "aria-describedby"
   >;
   blocked: boolean;
+  hostClass?: string;
   choices?: readonly CheckboxOption[];
   clearFallback: V;
   resetControlOnClose?: boolean;
@@ -170,9 +173,7 @@ export function ChoicePresentation<V extends ChoiceModel>({
     return (
       <div
         id={id}
-        className={["mp-field-presentation__read", attrs.className]
-          .filter(Boolean)
-          .join(" ")}
+        className={fieldReadClass((attrs as { size?: unknown }).size, form.size, attrs.className)}
         style={attrs.style}
         aria-label={label}
         aria-labelledby={labelledBy}
@@ -194,8 +195,9 @@ export function ChoicePresentation<V extends ChoiceModel>({
     publish(next, event);
     form.notify?.("change");
   }
+  const resolvedEditMode = options.editMode ?? form.editMode ?? "popup";
   return (
-    <div className={attrs.className} style={attrs.style}>
+    <div className={[hostClass, hostClass && `${hostClass}--${resolvedEditMode}`, "mp-field-presentation-host", attrs.className].filter(Boolean).join(" ")} style={attrs.style}>
       <FieldEditor<V>
         editorRef={editorRef}
         id={id}

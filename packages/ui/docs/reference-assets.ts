@@ -102,6 +102,12 @@ export async function buildDocumentationReference() {
       "> " + words.version + ": " + packageInfo.version,
       "",
       "- [" + words.index + "](" + folder + "/index.md)",
+      ...components.map(id => "- [" + componentName(id, language) + "](" + folder + "/components/" + id + ".md)"),
+      ...practicePages.map(practice => {
+        const guide = readFileSync(join(practicesRoot, practice.id, "guide." + language + ".md"), "utf8");
+        const title = /^# ([^\n]+)\n/.exec(guide)?.[1] ?? practice.id;
+        return "- [" + title + "](" + folder + "/" + practice.route + ".md)";
+      }),
       "",
     ].join("\n");
     assets.set("llms." + language + ".txt", shortIndex);
@@ -111,6 +117,31 @@ export async function buildDocumentationReference() {
     const source = await standaloneSource(readFileSync(filename, "utf8"), filename);
     assets.set(asset, source);
   }));
+  for (const language of docLanguages) {
+    const folder = versionPath + "/" + language;
+    const sections = ["# " + packageInfo.name + " (" + packageInfo.version + " · " + language + ")"];
+    for (const id of components) {
+      const page = assets.get(folder + "/components/" + id + ".md");
+      if (!page) continue;
+      const expanded = page.replace(/\[([^\]]+\.tsx)\]\(\.\.\/examples\/([^)]+)\)/g, (match, label: string, rel: string) => {
+        const code = assets.get(folder + "/examples/" + rel);
+        return code ? "### " + label + "\n\n```tsx\n" + code.trim() + "\n```" : match;
+      });
+      sections.push(expanded.trim());
+    }
+    for (const practice of practicePages) {
+      const page = assets.get(folder + "/" + practice.route + ".md");
+      if (!page) continue;
+      const expanded = page.replace(/\[([^\]]+\.tsx)\]\(\.\.\/examples\/([^)]+)\)/g, (match, label: string, rel: string) => {
+        const code = assets.get(folder + "/examples/" + rel);
+        return code ? "### " + label + "\n\n```tsx\n" + code.trim() + "\n```" : match;
+      });
+      sections.push(expanded.trim());
+    }
+    const fullText = sections.join("\n\n---\n\n") + "\n";
+    assets.set("llms-full." + language + ".txt", fullText);
+    if (language === "zh-CN") assets.set("llms-full.txt", fullText);
+  }
   return assets;
 }
 
@@ -129,7 +160,7 @@ export function documentationReference(): Plugin {
       });
       server.middlewares.use(async (request, response, next) => {
         const file = request.url?.split("?", 1)[0]?.slice(1);
-        if (!file || !(file.startsWith("reference/") || /^llms(?:\.(?:zh-CN|en-US))?\.txt$/.test(file))) return next();
+        if (!file || !(file.startsWith("reference/") || /^llms(?:-full)?(?:\.(?:zh-CN|en-US))?\.txt$/.test(file))) return next();
         try {
           assets ??= buildDocumentationReference();
           const content = (await assets).get(file);

@@ -120,7 +120,12 @@ export function auditPackages(root) {
   const workspaceNames = new Set(manifests.filter(({ label }) => label === 'package.json' || /^packages\/[^/]+\/package\.json$/.test(label)).map(({ pkg }) => pkg.name))
   for (const { file, label, pkg } of manifests) {
     const workspace = label === 'package.json' || /^packages\/[^/]+\/package\.json$/.test(label)
-    if (!workspace && !(label in templates)) throw new Error(`Unclassified package.json: ${label}; internal source modules must not contain package manifests`)
+    const expectedMcpName = rootManifest.name === '@maple-design/workspace-react'
+      ? '@maple-design/local-mcp-react'
+      : '@cedar-design/local-mcp-react'
+    const privateMcpService =
+      label === 'scripts/mcp/package.json' && pkg.name === expectedMcpName && pkg.private === true
+    if (!workspace && !privateMcpService && !(label in templates)) throw new Error(`Unclassified package.json: ${label}; internal source modules must not contain package manifests`)
     if (/^packages\/(?:cedar|maple)-/.test(label)) throw new Error(`Branded package directory: ${label}`)
     validatePackageName(pkg.name, label)
     if (names.has(pkg.name)) throw new Error(`Duplicate package name: ${pkg.name}`)

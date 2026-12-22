@@ -28,16 +28,27 @@ export default function ShadowChoiceDescription() {
     </MpRadio.Group>,
   };
   return <section>
-    <label>控件 <select value={kind} onChange={event => {
-      setOpen(false);
-      setKind(event.currentTarget.value as Choice);
-    }}>
-      <option value="checkbox">复选框</option>
-      <option value="checkbox-group">复选组</option>
-      <option value="radio">单选框</option>
-      <option value="radio-group">单选组</option>
-    </select></label>
-    <button type="button" onClick={() => setOpen(true)}>打开选项编辑器</button>
+    <MpSpace wrap align="center">
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="控件"
+        value={kind}
+        options={[
+          { label: "复选框", value: "checkbox" },
+          { label: "复选组", value: "checkbox-group" },
+          { label: "单选框", value: "radio" },
+          { label: "单选组", value: "radio-group" },
+        ]}
+        onValueChange={next => {
+          if (next === "checkbox" || next === "checkbox-group" || next === "radio" || next === "radio-group") {
+            setOpen(false);
+            setKind(next);
+          }
+        }}
+      />
+      <MpButton size="sm" onClick={() => setOpen(true)}>打开选项编辑器</MpButton>
+    </MpSpace>
     <p id={hint}>短信发送到你的手机号码。</p>
     <div ref={attachShadow} />
     {shadow && createPortal(

@@ -6,6 +6,7 @@ import { eventOriginatesWithin } from "../_utils/event-origin";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import {Fragment,forwardRef,useCallback,useImperativeHandle,useRef,useState,type AriaAttributes,type ReactNode,type Ref} from "react";
 import {useFormField,mergeDescription,useFormErrorDescription} from "../form/context";
+import {fieldReadClass} from "../_components/field-edit-mode";
 import {useI18n} from "../locale-provider/LocaleProvider";
 import {ImagePreviewGroup} from "../image";
 import {Popup,type PopupProps} from "../popup";
@@ -152,7 +153,7 @@ export const DirectUpload = forwardRef<UploadExpose, DirectUploadControlProps>(f
     const isEmpty=!value?.length || (props.emptyValues ?? settings.emptyValues)?.includes(value);
     const names=value?.map(file=>file.name ?? "").filter(Boolean).join(", ");
     const text=isEmpty || !names ? props.emptyText ?? settings.emptyText ?? "-" : names;
-    return <div {...aria} id={controlId} role="group" className={["mp-field-presentation__read",props.className].filter(Boolean).join(" ")}
+    return <div {...aria} id={controlId} role="group" className={fieldReadClass(undefined, settings.size, props.className)}
       style={props.style} aria-labelledby={props["aria-labelledby"] ?? (props["aria-label"]?undefined:settings.labelId)}
       aria-describedby={description}>{props.renderRead ? props.renderRead({value,text}) : text}</div>;
   }

@@ -238,7 +238,7 @@ const dateThemes = {
     "date-justify-content"].map(suffix => "picker-title-" + suffix)],
   "date-range": [...toolbarTokens, ...["background-color", "border-radius", "summary-background-color", "summary-active-background-color",
     "summary-touch-height", "value-date-font-size", "values-font-weight", "column-label-height",
-    "column-label-color", "column-label-font-size", "quick-time-width"].map(suffix => "picker-" + suffix)],
+    "column-label-color", "column-label-font-size"].map(suffix => "picker-" + suffix)],
 };
 for (const [entry, suffixes] of Object.entries(dateThemes)) {
   const entryCss = await readFile(path.join(folder, "es", entry, "style.css"), "utf8");
@@ -264,7 +264,6 @@ for (const file of ["date/style.css", "date-range/style.css", "style.css"]) {
   }
   for (const selector of [
     ".mp-temporal-current--toggle-only > .mp-date-panel__order-error",
-    ".mp-temporal-current--toggle-only > .mp-date-panel-actions__quick",
   ]) {
     if (!sheet.includes(selector)) throw new Error(file + " is missing range footer styling for " + selector);
   }
@@ -278,7 +277,7 @@ for (const entry of ["date", "date-range", "time", "time-range"]) {
   if ((entry === "date" || entry === "date-range") && (
     !sheet.includes(".mp-date-field-popover .mp-date-panel__layout") ||
     !sheet.includes("--mp-trigger-available-height") ||
-    !sheet.includes(".mp-date-field-popover .mp-date-panel__main > :first-child")
+    !sheet.includes(".mp-date-field-popover .mp-date-panel__main > .mp-date-panel__header")
   )) {
     throw new Error(entry + " style is missing viewport fitting for the direct editor");
   }
@@ -939,10 +938,10 @@ try {
         ["TimeRange", "time-range", "readPretty", true, false],
         ["TimeRangePicker", "time-range", "disableConfirm", true, false, "Picker"],
         ["Date", "date", "readPretty", true, false],
-        ["DatePicker", "date", "presentation", "picker", "calendar", "Picker"],
+        ["DatePicker", "date", "interactiveMode", "picker", "scroll", "Picker"],
         ["DateRange", "date-range", "readPretty", true, false],
         ["DateRangePicker", "date-range", "elevation", true, 7, "Picker"],
-        ["DateRangePicker", "date-range", "presentation", "picker", "calendar", "Picker", {rangeGrouping:"endpoint"}],
+        ["DateRangePicker", "date-range", "interactiveMode", "picker", "scroll", "Picker", {rangeGrouping:"endpoint"}],
         ["DateRangePicker", "date-range", "rangeGrouping", "endpoint", "part", "Picker"],
         ["InputNumber", "input-number", "defaultValue", 17, 23],
         ["InputTag", "input-tag", "placeholder", "Imported", "Reviewed"],
@@ -2069,13 +2068,13 @@ try {
         for (const Picker of [esm[name], cjs[name]]) {
           const html = renderToString(React.createElement(Picker, {defaultPickerValue:"2026-12-02",
             shortcuts:[{label:"Shipping preset", value:name==="DatePicker" ? "2026-12-02" : ["2026-12-02","2026-12-04"]}]}));
-          if (!html.includes("2026") || !html.includes("mp-date-panel-actions__quick") || html.includes("Shipping preset"))
+          if (!html.includes("2026") || !html.includes("mp-date-panel__mode-button--quick") || html.includes("Shipping preset"))
             throw new Error(entry + " picker SSR with collapsed presets");
           if (name === "DateRangePicker") {
             const range = renderToString(React.createElement(Picker, {rangeGrouping:"endpoint", showTime:true,
               defaultValue:["2026-12-01 09:00:00","2026-12-04 16:30:00"], timeFields:["hour","minute"]}));
-            if (!range.includes('aria-description="结束时间"') || !range.includes('aria-label="选择时间 09:00"') ||
-                !range.includes('mp-date-range-picker__summary-date">2026-12-04</span>') || range.includes("__summary-time"))
+            if (!range.includes('data-range-endpoint="0" aria-pressed="true"') || !range.includes('data-range-endpoint="1" aria-pressed="false"') ||
+                !range.includes("mp-date-range-picker--with-time") || range.includes("__summary-time"))
               throw new Error(entry + " endpoint date and footer time SSR mismatch");
           }
         }
@@ -2088,7 +2087,7 @@ try {
             const provider = { locale: "en-US", messages: { "en-US": root.Locale.enUS } };
             const calendar = renderToString(React.createElement(root.LocaleProvider, provider,
               React.createElement(surface.DatePicker, {defaultValue:"2026-12-03", dayStartOfWeek:1})));
-            if (!calendar.includes("December 2026") || !calendar.includes('class="mp-calendar-viewport__weekday">M</span>'))
+            if (!calendar.includes("<h4>2026-12</h4>") || !calendar.includes('class="mp-calendar-viewport__weekday">M</span>'))
               throw new Error(entry + " localized calendar header SSR");
           }
           const line = renderToString(React.createElement(root.LocaleProvider, {
@@ -2105,7 +2104,7 @@ try {
           if (surface["_" + fieldName + "Component"] !== surface.default || surface["_" + name + "Component"] !== surface[name] ||
               root[propName] !== surface[propName] || root[pickerPropName] !== surface[pickerPropName] ||
               surface[propName].abbreviation.default !== true || surface[pickerPropName].abbreviation.default !== true ||
-              surface[propName].panelType.default !== "calendar" || surface[pickerPropName].disableConfirm.default !== true ||
+              surface[propName].interactiveMode.default !== "scroll" || surface[pickerPropName].interactiveMode.default !== "scroll" || surface[pickerPropName].disableConfirm.default !== true ||
               (fieldName === "DateRange" && (surface[propName].rangeGrouping.default !== "part" ||
                 surface[pickerPropName].rangeGrouping.default !== "part" || !surface[pickerPropName].rangeGrouping.validator("part"))))
             throw new Error(entry + " public date property definitions or aliases");
@@ -2125,13 +2124,13 @@ try {
   await writeFile(path.join(consumer, "date-types.tsx"), [
     'import { createRef } from "react";',
     'import { DatePicker, type DatePickerInstance, type DatePickerType, type DateProps } from "@maple-design/ui-react/date";',
-    'import DateRange, { DateRangePicker, type DateRangePickerInstance, type DateRangePickerPresentation, type DateRangeEditMode, type DateRangeProps } from "@maple-design/ui-react/date-range";',
+    'import DateRange, { DateRangePicker, type DateRangePickerInstance, type DateInteractiveMode, type DateRangeEditMode, type DateRangeProps } from "@maple-design/ui-react/date-range";',
     'import { TimeRangePicker, type TimeRangePickerProps } from "@maple-design/ui-react/time-range";',
     'const complete = (values: string[], dates: Date[]) => [values, dates];',
     '// @ts-expect-error An endpoint can be absent during selection',
     'const partial: TimeRangePickerProps["onSelect"] = complete;',
     'export const timeRange = <TimeRangePicker onSelect={(values, dates) => values.map((value, i) => [value?.trim(), dates[i]?.getTime()])} onChange={complete} onConfirm={complete}/>;',
-    'const mode: DateRangeEditMode = "direct"; const view: DateRangePickerPresentation = "calendar"; const kind: DatePickerType = "week";',
+    'const mode: DateRangeEditMode = "direct"; const view: DateInteractiveMode = "scroll"; const kind: DatePickerType = "week";',
     'import type { DatePickerOptions, DatePopupOptions } from "@maple-design/ui-react/date";',
     'import type { DateRangePickerOptions, DateRangePopupOptions } from "@maple-design/ui-react/date-range";',
     'export const popup: DateRangePopupOptions = {placement:"bottom-start",popupClass:["delivery",{compact:true}]} satisfies DatePopupOptions;',
@@ -2160,7 +2159,7 @@ try {
     'const optionsWithRendererState = {className:"delivery",rangeField:false};',
     '// @ts-expect-error The renderer owns whether its field is a range.',
     'export const variableRendererState: DateRangePickerOptions = optionsWithRendererState;',
-    'export const examples = [<DatePicker type={kind} ref={createRef<DatePickerInstance>()}/>, <DateRange editMode={mode} popupProps={popup}/>, <DateRangePicker ref={createRef<DateRangePickerInstance>()} presentation={view}/>];',
+    'export const examples = [<DatePicker type={kind} ref={createRef<DatePickerInstance>()}/>, <DateRange editMode={mode} popupProps={popup}/>, <DateRangePicker ref={createRef<DateRangePickerInstance>()} interactiveMode={view}/>];',
   ].join("\n"));
   await writeFile(path.join(consumer, "time-types.tsx"), [
     'import {createRef} from "react";',
@@ -2187,9 +2186,9 @@ try {
     'export const fields = [<Time ref={createRef<TimeExpose>()} renderRead={(s:TimeReadSlotProps)=>s.text} renderActions={(s:TimeActionsSlotProps)=><button disabled={!s.canConfirm} onClick={s.confirm}/>}/>, <TimeRange ref={createRef<TimeRangeExpose>()} renderRead={(s:TimeRangeReadSlotProps)=>s.text} renderActions={(s:TimeRangeActionsSlotProps)=><button disabled={!s.canConfirm} onClick={s.confirm}/>}/>];',
     'import {CascaderPanel, type CascaderPanelInstance} from "@maple-design/ui-react/cascader";',
     'import {Thead,Tbody,Tr,Th,Td,type TheadInstance,type TbodyInstance,type TrInstance,type ThInstance,type TdInstance} from "@maple-design/ui-react/table";',
-    'import type {TimePickerField,TimeRangeEditMode,TimeRangePickerPresentation} from "@maple-design/ui-react/time-range";',
-    'const columns: TimePickerField[] = ["hour","minute"], mode: TimeRangeEditMode = "direct", presentation: TimeRangePickerPresentation = "picker";',
-    'export const controls = [<TimeRange editMode={mode} timeFields={columns}/>,<TimeRangePicker presentation={presentation}/>,<CascaderPanel ref={createRef<CascaderPanelInstance>()}/>,<table><Thead ref={createRef<TheadInstance>()}><Tr ref={createRef<TrInstance>()}><Th ref={createRef<ThInstance>()}/></Tr></Thead><Tbody ref={createRef<TbodyInstance>()}><Tr><Td ref={createRef<TdInstance>()}/></Tr></Tbody></table>];',
+    'import type {TimePickerField,TimeRangeEditMode} from "@maple-design/ui-react/time-range";',
+    'const columns: TimePickerField[] = ["hour","minute"], mode: TimeRangeEditMode = "direct";',
+    'export const controls = [<TimeRange editMode={mode} timeFields={columns}/>,<TimeRangePicker timeFields={columns}/>,<CascaderPanel ref={createRef<CascaderPanelInstance>()}/>,<table><Thead ref={createRef<TheadInstance>()}><Tr ref={createRef<TrInstance>()}><Th ref={createRef<ThInstance>()}/></Tr></Thead><Tbody ref={createRef<TbodyInstance>()}><Tr><Td ref={createRef<TdInstance>()}/></Tr></Tbody></table>];',
   ].join("\n"));
   await writeFile(path.join(consumer, "hover-types.tsx"), [
     'import {createRef, type CSSProperties} from "react";',

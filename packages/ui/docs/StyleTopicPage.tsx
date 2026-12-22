@@ -1,4 +1,4 @@
-import { ComponentApi } from "./ComponentApi";
+import { ComponentApi, ComponentApiOutline } from "./ComponentApi";
 import { LocalizedExample } from "./ComponentExamples";
 import { docsHref, styleGuideRoute, styleTopics, type StyleTopic } from "./doc-routes";
 
@@ -14,8 +14,18 @@ import atomicCssChinese from "./style-topics/atomic-css.zh-CN.md?raw";
 import atomicCssEnglish from "./style-topics/atomic-css.en-US.md?raw";
 import atomicUsageChinese from "./style-topics/atomic-usage.zh-CN.md?raw";
 import atomicUsageEnglish from "./style-topics/atomic-usage.en-US.md?raw";
+import alignmentChinese from "./style-topics/alignment.zh-CN.md?raw";
+import alignmentEnglish from "./style-topics/alignment.en-US.md?raw";
+import { AlignmentVisuals } from "./AlignmentVisuals";
 
-const topics = {
+const topics: Record<
+  StyleTopic,
+  {
+    heading: { "zh-CN": string; "en-US": string };
+    reference: { "zh-CN": string; "en-US": string };
+    demo?: string;
+  }
+> = {
   color: {
     heading: { "zh-CN": "颜色工具类", "en-US": "Color utilities" },
     reference: { "zh-CN": colorChinese, "en-US": colorEnglish },
@@ -46,7 +56,11 @@ const topics = {
     reference: { "zh-CN": atomicUsageChinese, "en-US": atomicUsageEnglish },
     demo: "../src/atomic-usage/example/basic",
   },
-} as const;
+  alignment: {
+    heading: { "zh-CN": "容器与表单对齐", "en-US": "Container and form alignment" },
+    reference: { "zh-CN": alignmentChinese, "en-US": alignmentEnglish },
+  },
+};
 
 export function StyleTopicLinks({ english }: { english: boolean }) {
   const locale = english ? "en-US" : "zh-CN";
@@ -61,22 +75,48 @@ export function StyleTopicLinks({ english }: { english: boolean }) {
   );
 }
 
+export function StyleTopicOutline({
+  english,
+  topic,
+  activeId,
+}: {
+  english: boolean;
+  topic: StyleTopic;
+  activeId?: string;
+}) {
+  const locale = english ? "en-US" : "zh-CN";
+  const { reference, demo } = topics[topic];
+  return (
+    <>
+      <p className="toc-title">{english ? "On this page" : "本页目录"}</p>
+      <ComponentApiOutline page={"style-" + topic} english={english} activeId={activeId} reference={reference[locale]} />
+      {demo && (
+        <a href={`#style-${topic}-example`} className={activeId === `style-${topic}-example` ? "active" : undefined}>
+          {english ? "Example" : "示例"}
+        </a>
+      )}
+    </>
+  );
+}
+
 export function StyleTopicPage({ english, topic }: { english: boolean; topic: StyleTopic }) {
   const locale = english ? "en-US" : "zh-CN";
   const { heading, reference, demo } = topics[topic];
   const related = topic === "color" ? "palette" : topic === "palette" ? "color" : undefined;
   return (
-    <main className="guide-page ds-md-doc" lang={locale}>
+    <main className="ds-md-doc" lang={locale}>
       <h1 className="ds-md-heading ds-md-h1">{heading[locale]}</h1>
-      <a className="guide-link" data-docs-link href={docsHref(styleGuideRoute, locale)}>{english ? "Styles and themes" : "样式与主题"}</a>
       <ComponentApi page={"style-" + topic} english={english} reference={reference[locale]} />
       {related && (
         <a className="guide-link" data-docs-link href={docsHref(styleGuideRoute + "/" + related, locale)}>{topics[related].heading[locale]}</a>
       )}
-      <section className="example-card">
-        <h2 className="ds-md-heading ds-md-h2">{english ? "Example" : "示例"}</h2>
-        <LocalizedExample path={`${demo}.${locale}.tsx`} locale={locale} />
-      </section>
+      {topic === "alignment" && <AlignmentVisuals english={english} />}
+      {demo && (
+        <section className="example-card">
+          <h2 id={`style-${topic}-example`} className="ds-md-heading ds-md-h2">{english ? "Example" : "示例"}</h2>
+          <LocalizedExample path={`${demo}.${locale}.tsx`} locale={locale} />
+        </section>
+      )}
     </main>
   );
 }

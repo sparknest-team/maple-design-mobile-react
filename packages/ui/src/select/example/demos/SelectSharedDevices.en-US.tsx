@@ -20,7 +20,7 @@ export default function SelectSharedDevices() {
 
   return <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
     <div style={{ display: "grid", gap: 8, maxWidth: 400 }}>
-      <button type="button" onClick={() => setRevision(current => current + 1)}>{"Reload both fields"}</button>
+      <MpButton size="sm" onClick={() => setRevision(current => current + 1)}>{"Reload both fields"}</MpButton>
       <MpSelect editMode="direct" aria-label="Primary relay" filterable defaultValue="north" options={options} loading={loading} />
       <MpSelect editMode="direct" aria-label="Secondary relay" filterable defaultValue="south" options={options} loading={loading} />
       <output>{loading ? "Loading the shared catalog" : "Catalog revision" + " " + (loadedRevision + 1)}</output>

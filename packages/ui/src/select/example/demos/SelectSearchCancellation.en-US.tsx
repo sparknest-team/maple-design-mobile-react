@@ -22,8 +22,8 @@ export default function SelectSearchCancellation() {
       <p>Type B23, close the options within 1.8 seconds, and retry the last request. The log shows which queries were sent.</p>
       <MpSelect ref={select} aria-label="Search shipping stops" value={value} onValueChange={next => setValue(typeof next === "string" ? next : "")} editMode="direct" options={load} filterable searchDelay={1800} showExtraOptions={false}
         open={open} onOpenChange={setOpen} />
-      <button type="button" onClick={() => setOpen(false)}>Close options</button>{" "}
-      <button type="button" onClick={() => void select.current?.refresh()}>Retry last request</button>
+      <MpButton size="sm" onClick={() => setOpen(false)}>Close options</MpButton>{" "}
+      <MpButton size="sm" onClick={() => void select.current?.refresh()}>Retry last request</MpButton>
       <p role="status">Sent requests: {requests.map(query => query || "Initial list").join(" → ")}</p>
     </section>
   );

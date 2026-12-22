@@ -6,17 +6,14 @@ export default function RetainedQuery() {
   const [retainInputValue, setRetainInputValue] = useState(true);
 
   return <section>
-    <label>
-      <input type="checkbox" checked={retainInputValue}
-        onChange={event => setRetainInputValue(event.target.checked)}/>
+    <MpCheckbox checked={retainInputValue} onValueChange={next => setRetainInputValue(next === true)}>
       Keep the search term
-    </label>
-    <label>
-      <input type="checkbox" checked={popup} disabled={open} onChange={event => setPopup(event.target.checked)}/>
+    </MpCheckbox>
+    <MpCheckbox checked={popup} disabled={open} onValueChange={next => setPopup(next === true)}>
       Use a popup editor
-    </label>
+    </MpCheckbox>
     <MpSelect editMode={popup ? "popup" : "direct"} aria-label="Search delivery stops" open={open} onOpenChange={setOpen}
       defaultValue="Harbor" filterable={{ retainInputValue }} options={["Harbor", "Pier", "Hill"]}/>
-    <button type="button" onClick={() => setOpen(false)} disabled={!open}>Close the menu</button>
+    <MpButton size="sm" onClick={() => setOpen(false)} disabled={!open}>Close the menu</MpButton>
   </section>;
 }

@@ -9,10 +9,19 @@ export default function DateRangeExample() {
 
   return (
     <MpSpace direction="column">
-      <MpSpace role="group" aria-label="Date-time range grouping">
-        <MpButton aria-pressed={grouping === "endpoint"} onClick={() => setGrouping("endpoint")}>By endpoint</MpButton>
-        <MpButton aria-pressed={grouping === "part"} onClick={() => setGrouping("part")}>By date and time</MpButton>
-      </MpSpace>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="Date-time range grouping"
+        value={grouping}
+        options={[
+          { label: "By endpoint", value: "endpoint" },
+          { label: "By date and time", value: "part" },
+        ]}
+        onValueChange={next => {
+          if (next === "endpoint" || next === "part") setGrouping(next);
+        }}
+      />
       <MpDateRange editMode="popup" aria-label="Date-time range" value={range} onValueChange={setRange} showTime rangeGrouping={grouping} />
     </MpSpace>
   );
