@@ -1,5 +1,13 @@
 # @maple-design/resolver-react
 
+## 0.4.2
+
+### Patch Changes
+
+- Updated dependencies [[`f3bd754`](https://github.com/sparknest-team/maple-design-mobile-react/commit/f3bd7544598478139d111af0f68be7f22f953deb), [`2e512e3`](https://github.com/sparknest-team/maple-design-mobile-react/commit/2e512e3f56968661240d5eee79d1b99e5adb2230)]:
+  - @maple-design/ui-react@0.4.2
+  - @maple-design/icons-react@0.4.2
+
 ## 0.4.1
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @maple-design/ui-react
 
+## 0.4.2
+
+### Patch Changes
+
+- [#22](https://github.com/sparknest-team/maple-design-mobile-react/pull/22) [`f3bd754`](https://github.com/sparknest-team/maple-design-mobile-react/commit/f3bd7544598478139d111af0f68be7f22f953deb) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Align popup field editors, AutoComplete/SelectMenu presentation, readPretty classes, DateWheel styles, on-demand CSS bundles, and 11-scenario practice demos with Vue upstream and `@sparknest/*-react` 1.1.2.
+
+- [#24](https://github.com/sparknest-team/maple-design-mobile-react/pull/24) [`2e512e3`](https://github.com/sparknest-team/maple-design-mobile-react/commit/2e512e3f56968661240d5eee79d1b99e5adb2230) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Align temporal picker presentations, synced upstream component styles, touch-emulator core entry, alignment & AI tooling documentation, MCP server & snapshot tooling, and upgrade `@sparknest/*-react` to `^1.1.4`.
+
 ## 0.4.1
 
 ### Patch Changes
