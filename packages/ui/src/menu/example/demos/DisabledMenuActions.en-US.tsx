@@ -12,8 +12,7 @@ export default function DisabledMenuActions() {
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-        <label><input type="checkbox" checked={disabled} onChange={event => setDisabled(event.target.checked)} />
-          Disable the menu</label>
+        <MpCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>Disable the menu</MpCheckbox>
         <MpMenu disabled={disabled} options={actions} onSelect={(_, option) => setLast(String(option.label))}>
           <MpButton disabled={disabled}>File actions</MpButton>
         </MpMenu>

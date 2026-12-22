@@ -23,6 +23,7 @@ export interface SectionProps extends Omit<HTMLAttributes<HTMLElement>, "title">
   showMarker?: boolean;
   markerPlacement?: SectionMarkerPlacement;
   headingLevel?: SectionHeadingLevel;
+  flush?: boolean;
 }
 export type SectionInstance = HTMLElement;
 export const sectionProps = {
@@ -30,11 +31,12 @@ export const sectionProps = {
   size: {type: String, default: "md", validator: (value: ComponentSize) => componentSizes.includes(value)}, variant: {type: String, default: "heading-line"},
   status: String, showMarker: {type: Boolean, default: false},
   markerPlacement: {type: String, default: "title"}, headingLevel: {type: Number, default: 4, validator: (value: number) => Number.isInteger(value) && value >= 1 && value <= 6},
+  flush: {type: Boolean, default: false},
 } as const;
 const base = "mp-section";
 const SectionControl = forwardRef<SectionInstance, SectionProps>(function Section({
   id, title, description, extra, size = "md", variant = "heading-line", status,
-  showMarker = false, markerPlacement = "title", headingLevel = 4, children, className, ...attrs
+  showMarker = false, markerPlacement = "title", headingLevel = 4, flush = false, children, className, ...attrs
 }, ref) {
   const uid = useId();
   const layout = useContext(FormLayoutContext);
@@ -43,7 +45,7 @@ const SectionControl = forwardRef<SectionInstance, SectionProps>(function Sectio
   const descriptionId = hasContent(description) ? sectionId + "-description" : undefined;
   const Heading = `h${headingLevel}` as const;
   const classes = [base, base + "--variant-" + variant, base + "--" + variant, base + "--size-" + size,
-    status && base + "--status-" + status, status && base + "--" + status,
+    status && base + "--status-" + status, status && base + "--" + status, flush && base + "--flush",
     layout && base + "--form", className].filter(Boolean).join(" ");
   return <section aria-labelledby={titleId} aria-describedby={descriptionId} {...attrs} ref={ref} id={sectionId} className={classes}>
     <div className={base + "__surface" + (showMarker && markerPlacement === "section" ? " " + base + "__surface--marked" : "")}>

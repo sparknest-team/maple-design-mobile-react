@@ -10,6 +10,6 @@ export default function SignatureStrokeStyle() {
     <MpSignature ref={blue} strokeStyle="#1768bd" lineWidth={5} role="img" aria-label="通过属性设置蓝色笔迹" />
     <p>继承文字颜色的红色笔迹</p>
     <MpSignature ref={red} style={{color: "#ba2429"}} lineWidth="0.75" role="img" aria-label="继承文字颜色的红色笔迹" />
-    <button type="button" onClick={() => { blue.current?.reset(); red.current?.reset(); }}>清空两块签名板</button>
+    <MpButton size="sm" onClick={() => { blue.current?.reset(); red.current?.reset(); }}>清空两块签名板</MpButton>
   </section>;
 }

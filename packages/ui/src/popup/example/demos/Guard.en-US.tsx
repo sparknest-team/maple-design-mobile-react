@@ -13,17 +13,17 @@ export default function Guard() {
   }, []);
   return (
     <section>
-      <button type="button" onClick={() => { setReason(""); setOpen(true); }}>Open guarded panel</button>
+      <MpButton size="sm" onClick={() => { setReason(""); setOpen(true); }}>Open guarded panel</MpButton>
       <MpPopup ref={popup} open={open} onOpenChange={setOpen} placement="bottom" aria-label="Confirm closing preferences" beforeClose={beforeClose}>
         {({ close, pending }) => (
           <section style={{ padding: 24 }}>
             <p role="status">Current close reason {reason}</p>
-            <button type="button" disabled={pending} onClick={() => void close()}>Close popup</button>{" "}
-            <button type="button" disabled={pending} onClick={() => void popup.current?.close()}>Call close method</button>{" "}
-            <button type="button" disabled={pending} onClick={() => setOpen(false)}>Set open to false</button>
+            <MpButton size="sm" disabled={pending} onClick={() => void close()}>Close popup</MpButton>{" "}
+            <MpButton size="sm" disabled={pending} onClick={() => void popup.current?.close()}>Call close method</MpButton>{" "}
+            <MpButton size="sm" disabled={pending} onClick={() => setOpen(false)}>Set open to false</MpButton>
             <div>
-              <button type="button" disabled={!pending} onClick={() => decision.current?.(false)}>Deny and keep open</button>{" "}
-              <button type="button" disabled={!pending} onClick={() => decision.current?.(true)}>Allow closure</button>
+              <MpButton size="sm" disabled={!pending} onClick={() => decision.current?.(false)}>Deny and keep open</MpButton>{" "}
+              <MpButton size="sm" disabled={!pending} onClick={() => decision.current?.(true)}>Allow closure</MpButton>
             </div>
           </section>
         )}

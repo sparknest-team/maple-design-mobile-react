@@ -11,22 +11,20 @@ export default function ShipmentManifest() {
   const [rotated, setRotated] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={repeat} onChange={event => setRepeat(event.target.checked)} />
-        Repeat watermark
-      </label>
-      <label>
-        <input type="checkbox" checked={image} onChange={event => setImage(event.target.checked)} />
-        Use inspection stamp
-      </label>
-      <label>
-        <input type="checkbox" checked={grayscale} onChange={event => setGrayscale(event.target.checked)} />
-        Grayscale
-      </label>
-      <label>
-        <input type="checkbox" checked={rotated} onChange={event => setRotated(event.target.checked)} />
-        Rotate watermark
-      </label>
+      <MpSpace wrap>
+        <MpCheckbox checked={repeat} onValueChange={next => setRepeat(next === true)}>
+          Repeat watermark
+        </MpCheckbox>
+        <MpCheckbox checked={image} onValueChange={next => setImage(next === true)}>
+          Use inspection stamp
+        </MpCheckbox>
+        <MpCheckbox checked={grayscale} onValueChange={next => setGrayscale(next === true)}>
+          Grayscale
+        </MpCheckbox>
+        <MpCheckbox checked={rotated} onValueChange={next => setRotated(next === true)}>
+          Rotate watermark
+        </MpCheckbox>
+      </MpSpace>
       <MpWatermark image={image ? seal : undefined} grayscale={grayscale} rotate={rotated ? -22 : 0} content="Internal preview" repeat={repeat} style={{minHeight: 180}}>
         <h3>Shipment manifest</h3>
       </MpWatermark>

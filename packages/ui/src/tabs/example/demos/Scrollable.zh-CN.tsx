@@ -14,7 +14,7 @@ export default function Scrollable() {
   ];
   return (
     <section>
-      <label><input type="checkbox" checked={allowSwipe} onChange={event => setAllowSwipe(event.currentTarget.checked)} /> 允许滑动切换正文</label>
+      <MpCheckbox checked={allowSwipe} onValueChange={next => setAllowSwipe(next === true)}>允许滑动切换正文</MpCheckbox>
       <MpTabs value={value} onChange={setValue} swipeable scrollButtons={false} scrollPosition="center"
         style={{ width: 300, maxWidth: "100%" }}>
         <MpTabs.TabsNavs aria-label="配送进度">

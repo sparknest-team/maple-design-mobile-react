@@ -10,13 +10,12 @@ import type { DateRangeProps } from "../date/DateField";
 import type { DateRangePickerProps } from "../date/DatePicker";
 export type DateRangeType = NonNullable<DateRangeProps["type"]>;
 export type DateRangePickerType = NonNullable<DateRangePickerProps["type"]>;
-export type DateRangePickerPresentation = NonNullable<DateRangePickerProps["presentation"]>;
 export type DateRangeEditMode = NonNullable<DateRangeProps["editMode"]>;
 export type { DateValue, DateSide, DateValueOptions } from "../date/date-value";
 export type { DateDisabledTime, DateRules } from "../date/date-rules";
 export type DateRangePickerInstance = HTMLDivElement;
 export type { DatePopupOptions as DateRangePopupOptions } from "../date/presentation-options";
-export type { DateWheelOptions, DatePickerField } from "../date";
+export type { DateWheelOptions, DatePickerField, DateInteractiveMode } from "../date";
 
 export type DateRangePickerEmits = Pick<DateRangePickerProps,
   "onValueChange" | "onPickerValueUpdate" | "onPickerValueChange" | "onSelectShortcut" | "onSelect" | "onChange" | "onConfirm"

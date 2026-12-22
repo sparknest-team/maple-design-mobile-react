@@ -28,8 +28,8 @@ export default function ExpandSourceBranches() {
 
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
-      <button type="button" disabled={!loaded} onClick={() => table.current?.expand("cached")}>Expand loaded sub-branch</button>
-      <button type="button" onClick={() => table.current?.expandAll()}>Expand source branches</button>
+      <MpButton size="sm" disabled={!loaded} onClick={() => table.current?.expand("cached")}>Expand loaded sub-branch</MpButton>{" "}
+      <MpButton size="sm" onClick={() => table.current?.expandAll()}>Expand source branches</MpButton>
       <p><output aria-live="polite">{expanded.map(key => labels[String(key)]).join(" / ") || "No expanded rows"}</output></p>
       <MpTable ref={table} data={data} columns={columns} pagination={false} loadMore={loadMore}
         onExpandedKeysChange={setExpanded} />

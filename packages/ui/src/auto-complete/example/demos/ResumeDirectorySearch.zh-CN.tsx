@@ -14,9 +14,9 @@ export default function ResumeDirectorySearch() {
 
   return (
     <section>
-      <button type="button" onClick={() => setHidden(flag => !flag)}>
+      <MpButton size="sm" onClick={() => setHidden(flag => !flag)}>
         {hidden ? "恢复目录" : "隐藏目录"}
-      </button>
+      </MpButton>
       <Activity mode={hidden ? "hidden" : "visible"}>
         <MpAutoComplete editMode="direct" aria-label="仓点查询" options={load} searchDelay={5000}
           onSelect={value => setSelected(value)} />

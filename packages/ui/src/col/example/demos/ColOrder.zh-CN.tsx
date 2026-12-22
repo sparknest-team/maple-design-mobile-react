@@ -4,11 +4,11 @@ export default function ColOrder() {
   const [reordered, setReordered] = useState(false);
   return (
     <section>
-      <label><input type="checkbox" checked={reordered} onChange={event => setReordered(event.target.checked)} /> 调整偏移和顺序</label>
+      <MpCheckbox checked={reordered} onValueChange={next => setReordered(next === true)}>调整偏移和顺序</MpCheckbox>
       <MpRow gutter={0} role="group" aria-label="列顺序">
-        <MpCol span={8} order={0}><button type="button">查看摘要</button></MpCol>
+        <MpCol span={8} order={0}><MpButton size="sm">查看摘要</MpButton></MpCol>
         <MpCol span={8} offset={reordered ? 2 : 0} order={reordered ? -1 : 0}>
-          <button type="button">批准交付</button>
+          <MpButton size="sm">批准交付</MpButton>
         </MpCol>
       </MpRow>
     </section>

@@ -26,17 +26,21 @@ export default function FormFieldIdentity() {
   return (
     <section>
       <p>同一个 FormItem 切换 A / B：编辑后重置，各自回到第一次绑定时的初值。</p>
-      <MpSpace wrap style={{ marginBottom: 12 }}>
-        <MpButton disabled={field === "a"} onClick={() => setField("a")}>
-          绑定 A
-        </MpButton>
-        <MpButton disabled={field === "b"} onClick={() => setField("b")}>
-          绑定 B
-        </MpButton>
-        <MpButton disabled={!field} onClick={() => setField("")}>
-          取消绑定
-        </MpButton>
-      </MpSpace>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="绑定字段"
+        style={{ marginBottom: 12 }}
+        value={field}
+        options={[
+          { label: "绑定 A", value: "a" },
+          { label: "绑定 B", value: "b" },
+          { label: "取消绑定", value: "" },
+        ]}
+        onValueChange={next => {
+          if (next === "a" || next === "b" || next === "") setField(next);
+        }}
+      />
       <MpForm
         ref={formRef}
         model={model}

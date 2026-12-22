@@ -83,7 +83,7 @@ const UploadControl=forwardRef<UploadExpose,UploadProps>(function UploadControl(
     defaultValue={local ?? empty} onChange={publish}/>;
   const disabled=props.disabled ?? form.disabled, readOnly=props.readOnly ?? form.readOnly;
   const text=(props.emptyValues ?? form.emptyValues)?.includes(value) ? props.emptyText ?? form.emptyText ?? "-" : value?.map(file=>file.name).filter(Boolean).join(", ") || props.emptyText || form.emptyText || placeholder;
-  return <FieldEditor<Files> id={id} value={value} text={text} blocked={!!(disabled || readOnly)}
+  return <div className={["mp-upload", `mp-upload--${mode}`, "mp-field-presentation-host", props.className].filter(Boolean).join(" ")} style={props.style}><FieldEditor<Files> id={id} value={value} text={text} blocked={!!(disabled || readOnly)}
     options={{editMode:mode,open,defaultOpen,onOpenChange,beforeCommit,openTriggerTarget,placeholder,
       popupContainer:props.popupContainer,"aria-label":props["aria-label"],
       "aria-labelledby":props["aria-labelledby"] ?? (props["aria-label"] ? undefined : form.labelId),
@@ -108,6 +108,6 @@ const UploadControl=forwardRef<UploadExpose,UploadProps>(function UploadControl(
       <DirectUpload {...props} id={id} ref={direct} value={draft} onValueChange={undefined}
         disabled={pending} canInteract={canInteract} readOnly={false} readPretty={false} onChange={files => update(files)}
         onEditorPending={setPreparing} keepUrl={keepUrl}/>
-    </FormFieldContext.Provider>}/>;
+    </FormFieldContext.Provider>}/></div>;
 });
 export const Upload=withPropsDefaults<UploadProps,UploadExpose>(UploadControl,uploadProps);

@@ -14,7 +14,7 @@ export default function RefreshPendingSearch() {
   return <div>
     <MpAutoComplete ref={field} editMode="direct" aria-label="Find a teammate" placeholder="Type al"
       options={search} searchDelay={3000} />
-    <button type="button" onClick={() => void field.current?.refresh()}>Retry search</button>
+    <MpButton size="sm" onClick={() => void field.current?.refresh()}>Retry search</MpButton>
     <p role="status">{request.query || "No search yet"} · Requests {request.count}</p>
   </div>;
 }

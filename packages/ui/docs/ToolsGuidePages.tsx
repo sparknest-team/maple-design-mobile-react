@@ -1,80 +1,412 @@
+import { Fragment, type ReactNode } from "react";
 import packageInfo from "../package.json" with { type: "json" };
-import { ComponentApi } from "./ComponentApi";
-import { docsAssetHref, docsHref, formPracticeRoute, mcpGuideRoute, referenceGuideRoute, toolsRoute } from "./doc-routes";
-import englishGuide from "./tools/ai.en-US.md?raw";
-import chineseGuide from "./tools/ai.zh-CN.md?raw";
+import {
+  docsAssetHref,
+  docsHref,
+  mcpGuideRoute,
+  referenceGuideRoute,
+  skillsGuideRoute,
+  toolsReferenceGuideRoute,
+  toolsRoute,
+} from "./doc-routes";
 
-export function AiGuidePage({ english }: { english: boolean }) {
+import aiEnglish from "./tools/ai.en-US.md?raw";
+import aiChinese from "./tools/ai.zh-CN.md?raw";
+import mcpEnglish from "./tools/mcp.en-US.md?raw";
+import mcpChinese from "./tools/mcp.zh-CN.md?raw";
+import skillsEnglish from "./tools/skills.en-US.md?raw";
+import skillsChinese from "./tools/skills.zh-CN.md?raw";
+import toolsEnglish from "./tools/tools.en-US.md?raw";
+import toolsChinese from "./tools/tools.zh-CN.md?raw";
+import llmsEnglish from "./tools/llms.en-US.md?raw";
+import llmsChinese from "./tools/llms.zh-CN.md?raw";
+
+export type ToolsPageId =
+  | "tools"
+  | typeof mcpGuideRoute
+  | typeof skillsGuideRoute
+  | typeof toolsReferenceGuideRoute
+  | typeof referenceGuideRoute;
+
+export const toolsNavItems: ReadonlyArray<{
+  route: string;
+  pageId: ToolsPageId;
+  zh: string;
+  en: string;
+}> = [
+  { route: toolsRoute, pageId: "tools", zh: "AI 快速开始", en: "AI quick start" },
+  { route: mcpGuideRoute, pageId: mcpGuideRoute, zh: "MCP 接入", en: "MCP setup" },
+  { route: skillsGuideRoute, pageId: skillsGuideRoute, zh: "Skill 与团队规则", en: "Skills and team rules" },
+  { route: toolsReferenceGuideRoute, pageId: toolsReferenceGuideRoute, zh: "工具和内容参考", en: "Tools and content reference" },
+  { route: referenceGuideRoute, pageId: referenceGuideRoute, zh: "LLM 文档", en: "LLM documentation" },
+];
+
+const guides: Record<ToolsPageId, { "zh-CN": string; "en-US": string; prefix: string }> = {
+  tools: { "zh-CN": aiChinese, "en-US": aiEnglish, prefix: "ai" },
+  [mcpGuideRoute]: { "zh-CN": mcpChinese, "en-US": mcpEnglish, prefix: "mcp" },
+  [skillsGuideRoute]: { "zh-CN": skillsChinese, "en-US": skillsEnglish, prefix: "skills" },
+  [toolsReferenceGuideRoute]: { "zh-CN": toolsChinese, "en-US": toolsEnglish, prefix: "tools" },
+  [referenceGuideRoute]: { "zh-CN": llmsChinese, "en-US": llmsEnglish, prefix: "llms" },
+};
+
+type MarkdownBlock =
+  | { kind: "heading"; level: 1 | 2 | 3; id?: string; text: string }
+  | { kind: "code"; code: string }
+  | { kind: "blockquote"; text: string }
+  | { kind: "list"; items: string[] }
+  | { kind: "table"; headers: string[]; rows: string[][] }
+  | { kind: "paragraph"; text: string };
+
+function interpolate(raw: string) {
+  return raw
+    .replaceAll("{package}", packageInfo.name)
+    .replaceAll("{version}", packageInfo.version);
+}
+
+function splitTableCells(line: string) {
+  const inner = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+  const cells: string[] = [];
+  let current = "";
+  let inCode = false;
+  for (let i = 0; i < inner.length; i += 1) {
+    const ch = inner[i];
+    if (ch === "\\" && i + 1 < inner.length && inner[i + 1] === "|") {
+      current += "|";
+      i += 1;
+      continue;
+    }
+    if (ch === "`") {
+      inCode = !inCode;
+      current += ch;
+      continue;
+    }
+    if (ch === "|" && !inCode) {
+      cells.push(current.trim());
+      current = "";
+      continue;
+    }
+    current += ch;
+  }
+  cells.push(current.trim());
+  return cells;
+}
+
+function stripInlineSyntax(text: string) {
+  return text
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .trim();
+}
+
+function parseMarkdown(raw: string, prefix: string): MarkdownBlock[] {
+  const lines = interpolate(raw).replace(/\r\n/g, "\n").split("\n");
+  const blocks: MarkdownBlock[] = [];
+  let index = 0;
+  let sectionCount = 0;
+
+  while (index < lines.length) {
+    const line = lines[index];
+    const trimmed = line.trim();
+
+    if (!trimmed) {
+      index += 1;
+      continue;
+    }
+
+    if (trimmed.startsWith("```")) {
+      const codeLines: string[] = [];
+      index += 1;
+      while (index < lines.length && !lines[index].trim().startsWith("```")) {
+        codeLines.push(lines[index]);
+        index += 1;
+      }
+      if (index < lines.length) index += 1;
+      blocks.push({ kind: "code", code: codeLines.join("\n") });
+      continue;
+    }
+
+    const headingMatch = /^(#{1,3})\s+(.+)$/.exec(trimmed);
+    if (headingMatch) {
+      const level = headingMatch[1].length as 1 | 2 | 3;
+      const text = headingMatch[2].trim();
+      sectionCount += 1;
+      const id = level >= 2 ? `${prefix}-section-${sectionCount}` : undefined;
+      blocks.push({ kind: "heading", level, id, text });
+      index += 1;
+      continue;
+    }
+
+    if (trimmed.startsWith(">")) {
+      const quoteLines: string[] = [];
+      while (index < lines.length && lines[index].trim().startsWith(">")) {
+        quoteLines.push(lines[index].trim().replace(/^>\s?/, ""));
+        index += 1;
+      }
+      blocks.push({ kind: "blockquote", text: quoteLines.join(" ") });
+      continue;
+    }
+
+    if (trimmed.startsWith("|")) {
+      const tableLines: string[] = [];
+      while (index < lines.length && lines[index].trim().startsWith("|")) {
+        tableLines.push(lines[index].trim());
+        index += 1;
+      }
+      const contentRows = tableLines.filter(row => !/^\|[\s:-]+(?:\|[\s:-]+)*\|?$/.test(row));
+      if (contentRows.length > 0) {
+        const [head, ...body] = contentRows;
+        blocks.push({
+          kind: "table",
+          headers: splitTableCells(head),
+          rows: body.map(splitTableCells),
+        });
+      }
+      continue;
+    }
+
+    if (/^[-*]\s+/.test(trimmed)) {
+      const items: string[] = [];
+      while (index < lines.length && /^[-*]\s+/.test(lines[index].trim())) {
+        items.push(lines[index].trim().replace(/^[-*]\s+/, ""));
+        index += 1;
+      }
+      blocks.push({ kind: "list", items });
+      continue;
+    }
+
+    const paragraphLines: string[] = [];
+    while (
+      index < lines.length &&
+      lines[index].trim() &&
+      !lines[index].trim().startsWith("```") &&
+      !/^#{1,3}\s+/.test(lines[index].trim()) &&
+      !lines[index].trim().startsWith(">") &&
+      !lines[index].trim().startsWith("|") &&
+      !/^[-*]\s+/.test(lines[index].trim())
+    ) {
+      paragraphLines.push(lines[index].trim());
+      index += 1;
+    }
+    blocks.push({ kind: "paragraph", text: paragraphLines.join(" ") });
+  }
+
+  return blocks;
+}
+
+function renderFormattedSegment(
+  text: string,
+  language: "zh-CN" | "en-US",
+  keyPrefix: string,
+): ReactNode[] {
+  const pattern = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)]+)\)/g;
+  const nodes: ReactNode[] = [];
+  let lastIndex = 0;
+  let part = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      nodes.push(<Fragment key={`${keyPrefix}-t-${part++}`}>{text.slice(lastIndex, match.index)}</Fragment>);
+    }
+    if (match[1] !== undefined) {
+      nodes.push(<strong key={`${keyPrefix}-b-${part++}`}>{match[1]}</strong>);
+    } else if (match[2] !== undefined && match[3] !== undefined) {
+      const label = match[2];
+      const target = match[3];
+      if (target.startsWith("doc:")) {
+        nodes.push(
+          <a
+            key={`${keyPrefix}-d-${part++}`}
+            className="ds-md-link"
+            data-docs-link
+            href={docsHref(target.slice(4), language)}
+          >
+            {label}
+          </a>,
+        );
+      } else if (target.startsWith("asset:")) {
+        nodes.push(
+          <a
+            key={`${keyPrefix}-a-${part++}`}
+            className="ds-md-link"
+            href={docsAssetHref(target.slice(6))}
+          >
+            {label}
+          </a>,
+        );
+      } else {
+        nodes.push(
+          <a
+            key={`${keyPrefix}-e-${part++}`}
+            className="ds-md-link"
+            href={target}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {label}
+          </a>,
+        );
+      }
+    }
+    lastIndex = pattern.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    nodes.push(<Fragment key={`${keyPrefix}-t-${part++}`}>{text.slice(lastIndex)}</Fragment>);
+  }
+  return nodes;
+}
+
+function renderInline(text: string, language: "zh-CN" | "en-US", keyPrefix: string): ReactNode[] {
+  return text.split(/`([^`]+)`/).map((segment, index) =>
+    index % 2 === 1 ? (
+      <code key={`${keyPrefix}-c-${index}`} className="ds-md-code">
+        {segment}
+      </code>
+    ) : (
+      <Fragment key={`${keyPrefix}-s-${index}`}>
+        {renderFormattedSegment(segment, language, `${keyPrefix}-${index}`)}
+      </Fragment>
+    ),
+  );
+}
+
+export function ToolsGuideOutline({
+  page,
+  english,
+  activeId,
+}: {
+  page: ToolsPageId;
+  english: boolean;
+  activeId?: string;
+}) {
   const language = english ? "en-US" : "zh-CN";
+  const entry = guides[page];
+  const headings = parseMarkdown(entry[language], entry.prefix).filter(
+    (block): block is Extract<MarkdownBlock, { kind: "heading" }> & { id: string } =>
+      block.kind === "heading" && block.level >= 2 && Boolean(block.id),
+  );
+
+  if (!headings.length) return null;
+
   return (
-    <main className="guide-page ds-md-doc" lang={language}>
-      <h1 className="ds-md-heading ds-md-h1">{english ? "AI and tools" : "AI 与工具"}</h1>
-      <ComponentApi page="ai-guide" english={english} reference={english ? englishGuide : chineseGuide} />
-      <ul>
-        <li><a className="ds-md-link" data-docs-link href={docsHref(formPracticeRoute, language)}>{english ? "Multi-step form practice" : "分步表单实践"}</a></li>
-        <li><a className="ds-md-link" data-docs-link href={docsHref(mcpGuideRoute, language)}>{english ? "Connect a local MCP client" : "接入本地 MCP"}</a></li>
-        <li><a className="ds-md-link" data-docs-link href={docsHref(referenceGuideRoute, language)}>{english ? "LLM documentation index" : "LLM 文档索引"}</a></li>
-        <li><a className="ds-md-link" data-docs-link href={docsHref("components/select", language)}>{english ? "Select examples" : "Select 示例"}</a></li>
-        <li><a className="ds-md-link" data-docs-link href={docsHref("components/form", language)}>{english ? "Form validation and submission examples" : "Form 校验与提交示例"}</a></li>
-        <li><a className="ds-md-link" data-docs-link href={docsHref("components/result", language)}>{english ? "Result and recovery examples" : "Result 结果与恢复示例"}</a></li>
-      </ul>
+    <>
+      <p className="toc-title">{english ? "On this page" : "本页目录"}</p>
+      {headings.map(item => {
+        const classes = [item.level === 3 ? "toc-sub" : "", activeId === item.id ? "active" : ""]
+          .filter(Boolean)
+          .join(" ");
+        return (
+          <a key={item.id} href={"#" + item.id} className={classes || undefined}>
+            {stripInlineSyntax(item.text)}
+          </a>
+        );
+      })}
+    </>
+  );
+}
+
+export function ToolsGuideView({ page, english }: { page: ToolsPageId; english: boolean }) {
+  const language = english ? "en-US" : "zh-CN";
+  const entry = guides[page];
+  const blocks = parseMarkdown(entry[language], entry.prefix);
+
+  return (
+    <main className="ds-md-doc" lang={language}>
+      {blocks.map((block, index) => {
+        switch (block.kind) {
+          case "heading":
+            if (block.level === 1) {
+              return (
+                <h1 key={`h1-${index}`} className="ds-md-heading ds-md-h1">
+                  {renderInline(block.text, language, `h1-${index}`)}
+                </h1>
+              );
+            }
+            if (block.level === 2) {
+              return (
+                <h2 key={`h2-${index}`} id={block.id} className="ds-md-heading ds-md-h2">
+                  {renderInline(block.text, language, `h2-${index}`)}
+                </h2>
+              );
+            }
+            return (
+              <h3 key={`h3-${index}`} id={block.id} className="ds-md-heading ds-md-h3">
+                {renderInline(block.text, language, `h3-${index}`)}
+              </h3>
+            );
+          case "code":
+            return (
+              <pre key={`code-${index}`} className="ds-md-pre" dir="ltr">
+                <code>{block.code}</code>
+              </pre>
+            );
+          case "blockquote":
+            return (
+              <blockquote key={`quote-${index}`} className="ds-md-blockquote">
+                <p>{renderInline(block.text, language, `quote-${index}`)}</p>
+              </blockquote>
+            );
+          case "list":
+            return (
+              <ul key={`list-${index}`}>
+                {block.items.map((item, itemIndex) => (
+                  <li key={itemIndex}>{renderInline(item, language, `li-${index}-${itemIndex}`)}</li>
+                ))}
+              </ul>
+            );
+          case "table":
+            return (
+              <div key={`table-${index}`} className="component-api-table">
+                <table className="ds-md-table">
+                  <thead>
+                    <tr>
+                      {block.headers.map((header, colIndex) => (
+                        <th key={colIndex} scope="col">
+                          {renderInline(header, language, `th-${index}-${colIndex}`)}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {block.rows.map((row, rowIndex) => (
+                      <tr key={rowIndex}>
+                        {block.headers.map((_, colIndex) => (
+                          <td key={colIndex}>
+                            {renderInline(row[colIndex] ?? "", language, `td-${index}-${rowIndex}-${colIndex}`)}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+          case "paragraph":
+            return <p key={`p-${index}`}>{renderInline(block.text, language, `p-${index}`)}</p>;
+        }
+      })}
     </main>
   );
 }
 
-export function ReferenceGuidePage({ english }: { english: boolean }) {
-  const language = english ? "en-US" : "zh-CN";
-  const localizedIndex = docsAssetHref("llms." + language + ".txt");
-  const versionIndex = docsAssetHref("reference/" + packageInfo.version + "/" + language + "/index.md");
-  return (
-    <main className="guide-page ds-md-doc" lang={language}>
-      <h1 className="ds-md-heading ds-md-h1">{english ? "LLM documentation index" : "LLM 文档索引"}</h1>
-      <p>{english
-        ? "Give your assistant the index for your language along with the package version installed in your project. The versioned index links to Markdown API references and the original React examples."
-        : "将所需语言的索引和项目实际安装的包版本一并交给助手。版本索引链接到 Markdown API 参考及原始 React 示例。"}</p>
-      <p><code className="ds-md-code">{packageInfo.name}@{packageInfo.version}</code></p>
-      <ul>
-        <li><a className="ds-md-link" href={localizedIndex}>{english ? "Open the text index" : "打开文本索引"}</a></li>
-        <li><a className="ds-md-link" href={versionIndex}>{english ? "Open the index for this version" : "打开当前版本索引"}</a></li>
-      </ul>
-      <p>{english
-        ? "Each site build includes its own package version. For a different version, use the documentation built from that version's checkout."
-        : "每次站点构建提供对应的包版本。如需查阅其他版本，请使用从该版本源码构建的文档。"}</p>
-      <a className="ds-md-link" data-docs-link href={docsHref(toolsRoute, language)}>{english ? "AI quickstart" : "AI 快速开始"}</a>
-    </main>
-  );
+export function AiGuidePage({ english }: { english: boolean }) {
+  return <ToolsGuideView page="tools" english={english} />;
 }
 
 export function McpGuidePage({ english }: { english: boolean }) {
-  const language = english ? "en-US" : "zh-CN";
-  const config = {
-    mcpServers: {
-      "maple-react": {
-        command: "node",
-        args: [
-          "/path/to/design-ui-react/packages/docs-mcp/src/server.mjs",
-          "/path/to/maple-design-mobile-react/packages/ui/dist",
-        ],
-      },
-    },
-  };
-  return (
-    <main className="guide-page ds-md-doc" lang={language}>
-      <h1 className="ds-md-heading ds-md-h1">{english ? "MCP setup" : "MCP 接入"}</h1>
-      <p>{english
-        ? "Use Node 26.13.1 or later. In design-ui-react, run pnpm install. In this library repository, run pnpm build:doc."
-        : "使用 Node 26.13.1 或更新版本。在 design-ui-react 运行 pnpm install，再到组件库仓库运行 pnpm build:doc。"}</p>
-      <p>{english
-        ? "Add a local stdio server in your MCP client and replace the example paths with absolute paths. Add the directories of any saved builds of this package that you want to query."
-        : "在 MCP 客户端添加本地 stdio 服务，将示例路径换成绝对路径。需要查询同一个包的其他版本时，在参数列表追加已保存的构建目录。"}</p>
-      <pre className="ds-md-pre" dir="ltr"><code>{JSON.stringify(config, null, 2)}</code></pre>
-      <p>{english
-        ? "Call list_versions, then pass the exact version and locale to search_components, get_component and get_demo. For get_demo, use the example link returned by get_component."
-        : "先运行 list_versions，再将精确的版本号和语言传给 search_components、get_component 和 get_demo。查询示例时，使用 get_component 返回的示例路径。"}</p>
-      <p>{english
-        ? "Use search_practices to find a business scenario and get_practice to retrieve its guide and complete example."
-        : "使用 search_practices 查找业务场景，再通过 get_practice 获取指南和完整示例。"}</p>
-      <a className="ds-md-link" data-docs-link href={docsHref(referenceGuideRoute, language)}>{english ? "LLM documentation index" : "LLM 文档索引"}</a>
-    </main>
-  );
+  return <ToolsGuideView page={mcpGuideRoute} english={english} />;
+}
+
+export function SkillsGuidePage({ english }: { english: boolean }) {
+  return <ToolsGuideView page={skillsGuideRoute} english={english} />;
+}
+
+export function ToolsReferenceGuidePage({ english }: { english: boolean }) {
+  return <ToolsGuideView page={toolsReferenceGuideRoute} english={english} />;
+}
+
+export function ReferenceGuidePage({ english }: { english: boolean }) {
+  return <ToolsGuideView page={referenceGuideRoute} english={english} />;
 }

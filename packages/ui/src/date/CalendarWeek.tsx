@@ -9,7 +9,7 @@ import {
 } from "./use-calendar-viewport";
 export function CalendarWeek(props: CalendarViewportProps) {
   const { t } = useI18n();
-  const { anchor, readAnchor, minimum, maximum, navigate, renderDay } =
+  const { anchor, readAnchor, hasMin, hasMax, minimum, maximum, navigate, renderDay } =
     useCalendarViewport(props);
   const start = anchor.subtract(
     (anchor.day() - (props.dayStartOfWeek ?? 0) + 7) % 7,
@@ -25,11 +25,12 @@ export function CalendarWeek(props: CalendarViewportProps) {
         : "DD";
   function move(direction: number) {
     const next = readAnchor().add(direction, "week");
-    const bounded = next.isBefore(minimum)
-      ? minimum
-      : next.isAfter(maximum)
-        ? maximum
-        : next;
+    const bounded =
+      hasMin && next.isBefore(minimum)
+        ? minimum
+        : hasMax && next.isAfter(maximum)
+          ? maximum
+          : next;
     navigate(bounded);
   }
   return (
@@ -41,7 +42,7 @@ export function CalendarWeek(props: CalendarViewportProps) {
         <button
           type="button"
           aria-label={t("datePickerPreviousWeek")}
-          disabled={end.subtract(1, "week").isBefore(minimum, "day")}
+          disabled={hasMin && end.subtract(1, "week").isBefore(minimum, "day")}
           onClick={() => move(-1)}
         >
           <IconChevronLeft aria-hidden="true" />
@@ -52,7 +53,7 @@ export function CalendarWeek(props: CalendarViewportProps) {
         <button
           type="button"
           aria-label={t("datePickerNextWeek")}
-          disabled={start.add(1, "week").isAfter(maximum, "day")}
+          disabled={hasMax && start.add(1, "week").isAfter(maximum, "day")}
           onClick={() => move(1)}
         >
           <IconChevronRight aria-hidden="true" />
@@ -65,7 +66,12 @@ export function CalendarWeek(props: CalendarViewportProps) {
           </span>
         ))}
       </div>
-      <div className="mp-calendar-viewport__grid" onKeyDown={event => moveCalendarFocus(event, 7)}>{week.map(day => renderDay(day))}</div>
+      <div
+        className="mp-calendar-viewport__grid"
+        onKeyDown={(event) => moveCalendarFocus(event, 7)}
+      >
+        {week.map((day) => renderDay(day))}
+      </div>
     </section>
   );
 }

@@ -16,16 +16,16 @@ export default function ConfirmDeliverySlot() {
   const label = slots.find(slot => slot.value === saved[0])?.text;
 
   return <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
-    <button type="button" onClick={() => {
+    <MpButton size="sm" onClick={() => {
       setCandidate([...saved]);
       setOpen(true);
-    }}>Edit delivery slot</button>
+    }}>Edit delivery slot</MpButton>
     <output aria-label="Saved slot"> {label}</output>
     <MpPicker ref={picker} title="Delivery slot" dynamic open={open} onOpenChange={setOpen}
       columns={slots} columnLabels={["Delivery slot"]} value={candidate} onValueChange={setCandidate}
       selectedValues={saved} safeArea
-      renderConfirm={() => <button type="button" onClick={() => picker.current?.confirm()}>Save slot</button>}
-      renderCancel={() => <button type="button" onClick={() => picker.current?.cancel()}>Discard changes</button>}
+      renderConfirm={() => <MpButton size="xs" variant="text" onClick={() => picker.current?.confirm()}>Save slot</MpButton>}
+      renderCancel={() => <MpButton size="xs" variant="text" onClick={() => picker.current?.cancel()}>Discard changes</MpButton>}
       onConfirm={values => { setSaved(values); setOpen(false); }} onCancel={() => setOpen(false)} />
   </MpLocaleProvider>;
 }

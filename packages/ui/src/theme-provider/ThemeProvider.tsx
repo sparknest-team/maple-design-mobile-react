@@ -3,7 +3,8 @@ import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { createContext, createElement, forwardRef, useContext, useMemo, type CSSProperties, type ForwardRefExoticComponent, type HTMLAttributes, type RefAttributes } from "react";
 
 export type StyleVarName = `--mp-${string}` | `mp${Capitalize<string>}`;
-export type StyleVars = Record<StyleVarName, string>;
+type InternalStyleVarName = `--mp-internal-${string}` | `mpInternal${Capitalize<string>}`;
+export type StyleVars = Record<StyleVarName, string> & Record<InternalStyleVarName, never>;
 export type ThemeProviderMode = "light" | "dark";
 export type ThemeProviderTheme = ThemeProviderMode | StyleVars;
 export interface ThemeProviderProps extends HTMLAttributes<HTMLElement> {

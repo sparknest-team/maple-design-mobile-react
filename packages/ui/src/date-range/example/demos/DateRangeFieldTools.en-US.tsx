@@ -31,13 +31,20 @@ export default function DateRangeFieldTools() {
   const [notice, setNotice] = useState("");
   const [shortcut, setShortcut] = useState("");
   return <section>
-    <div role="group" aria-label="Range selection mode">
-      <MpButton size="sm" variant={grouping === "part" ? "tonal" : "text"} aria-pressed={grouping === "part"}
-        onClick={() => setGrouping("part")}>Select in sequence</MpButton>
-      <MpButton size="sm" variant={grouping === "endpoint" ? "tonal" : "text"} aria-pressed={grouping === "endpoint"}
-        onClick={() => setGrouping("endpoint")}>Edit each endpoint</MpButton>
-    </div>
-    <MpDateRange editMode="popup" aria-label="Quick date range" panelType="calendar" rangeGrouping={grouping} showTime inputEditable={false} disableConfirm={false}
+    <MpRadio.Group
+      variant="enclosed"
+      size="sm"
+      aria-label="Range selection mode"
+      value={grouping}
+      options={[
+        { label: "Select in sequence", value: "part" },
+        { label: "Edit each endpoint", value: "endpoint" },
+      ]}
+      onValueChange={next => {
+        if (next === "part" || next === "endpoint") setGrouping(next);
+      }}
+    />
+    <MpDateRange editMode="popup" aria-label="Quick date range" rangeGrouping={grouping} showTime inputEditable={false} disableConfirm={false}
       format="DD/MM/YYYY HH:mm:ss" valueFormat="YYYY-MM-DD HH:mm:ss"
       value={selected} onValueChange={setSelected} pickerValue={viewport}
       onPickerValueChange={(value, _dates, texts) => {

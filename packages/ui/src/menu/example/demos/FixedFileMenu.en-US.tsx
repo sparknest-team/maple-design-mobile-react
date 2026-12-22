@@ -11,10 +11,9 @@ export default function FixedFileMenu() {
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <div style={{ maxHeight: 150, overflow: "auto", padding: 12 }}>
-        <label>
-          <input type="checkbox" checked={fixed} onChange={event => setFixed(event.target.checked)} />
+        <MpCheckbox checked={fixed} onValueChange={next => setFixed(next === true)}>
           Fixed positioning
-        </label>
+        </MpCheckbox>
         <p>Scroll the list and check that the menu follows the file button.</p>
         <MpMenu strategy={fixed ? "fixed" : "absolute"} updateAtScroll options={actions}>
           <MpButton>Quarterly reports</MpButton>

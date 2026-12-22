@@ -1,57 +1,57 @@
-## Table API
+## API
 
 从 `@maple-design/ui-react/table` 导入 `Table`、`TableColumn`、`defineTableConfig`、结构组件 `Thead`、`Tbody`、`Tr`、`Th`、`Td` 及类型 `TableProps`、`TableInstance`、`TableColumnData`、`TablePaginationConfig`、`TablePaginationSlotProps`，从 `@maple-design/ui-react/table/style` 导入样式。
 
-### Table 属性
+### Table Props
 
 React `Activity` 隐藏表格时，尚未完成的子行异步加载失效；恢复显示后会清理旧加载指示，允许重新展开加载子行，且旧请求保留的回调不会写入恢复后的行。`loadMore` 同步抛错或返回被拒绝的 Promise 时，表格会清理该行加载状态并通过所属窗口的 `reportError`（不支持时回退至控制台）报告错误，之后可再次点击展开按钮重试；替换行对象或 `loadMore` 函数会使旧请求完成回调失效。`defaultSelectedKeys` 与 `defaultExpandedKeys` 在初始化时复制，接收键数组的回调各自收到独立副本；若回调中同步发起新的选择、展开/收起、筛选或排序操作，以新操作为准并停止旧操作尚未发出的通知。
 
-| 属性 | 类型 | 默认值 | 说明 |
+| 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `columns` | `TableColumnData[]` | `[]` | 列定义数组（也可配合 `Table.Column` 或 `defineTableConfig` 类型化生成）。 |
-| `data` | `TableData[]` | `[]` | 表格数据源数组。 |
-| `rowKey` | `string` | `'key'` | 每条数据记录唯一字符串或数字主键对应的字段名。 |
-| `rowClass` | `ClassName \| ((record: TableData, rowIndex: number) => ClassName)` | - | 数据行附加类名或按行返回类名的函数。 |
-| `tableLayout` | `'fixed' \| 'auto'` | `'fixed'` | 原生表格布局算法。 |
-| `fit` | `boolean` | `true` | 是否将剩余可用宽度自动分配给弹性列。 |
-| `columnResizable` | `boolean` | `false` | 固定布局（`tableLayout="fixed"`）下是否允许拖拽调整列宽。 |
-| `height` | `number \| string` | - | 内部滚动视口固定高度（数字表示像素；与 `maxHeight` 同时传入时受 `maxHeight` 约束上限）。 |
-| `maxHeight` | `number \| string` | - | 内部滚动视口最大高度。 |
-| `stickyHeader` | `boolean \| number` | `false` | 相对于外部滚动容器启用粘性表头；传数字（含 `0`）指定顶部像素偏移。 |
-| `stickyPagination` | `boolean \| number` | `false` | 相对于外部滚动容器启用粘性分页栏；传数字（含 `0`）指定底部像素偏移。 |
-| `scrollbar` | `boolean \| ScrollbarProps` | `false` | 自定义滚动条配置；`false` 使用原生滚动条。 |
-| `virtualListProps` | `TableVirtualListProps` | - | 虚拟滚动配置（支持 `height`、`threshold`、`estimatedSize`、`fixedSize`、`buffer`）。 |
-| `showHeader` | `boolean` | `true` | 是否显示表头。 |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 表格行密度与字号尺寸。 |
-| `bordered` | `boolean \| TableBorder` | `true` | 是否显示表格及单元格边框。 |
-| `stripe` | `boolean` | `false` | 是否启用奇偶斑马纹背景。 |
-| `hoverable` | `boolean` | `true` | 是否启用数据行悬停高亮反馈。 |
-| `loading` | `boolean \| Omit<LoadingProps, 'children'>` | `false` | 表格等待加载反馈开关或 `Loading` 配置对象。 |
-| `rowSelection` | `TableRowSelection` | - | 开启复选或单选行选择（`onlyCurrent` 将选择限制在当前页，翻页生效后先清空旧页选择再应用新页操作）。 |
-| `selectedKeys` | `TableRowKey[]` | - | 受控已选行主键列表。 |
-| `defaultSelectedKeys` | `TableRowKey[]` | - | 非受控初始已选行主键列表。 |
-| `expandable` | `TableExpandable` | - | 可展开行配置。 |
-| `expandedKeys` | `TableRowKey[]` | - | 受控已展开行主键列表。 |
-| `defaultExpandedKeys` | `TableRowKey[]` | - | 非受控初始已展开行主键列表。 |
-| `defaultExpandAllRows` | `boolean` | `false` | 初始化时是否默认展开全部可展开行。 |
-| `loadMore` | `TableLoadMore` | - | 异步延迟加载树形子行的加载函数。 |
-| `indentSize` | `number` | `16` | 树形子行每级缩进像素宽度。 |
-| `showEmptyTree` | `boolean` | `false` | 子树为空时是否保留树缩进占位。 |
-| `hideExpandButtonOnEmpty` | `boolean` | `false` | 子节点为空时是否隐藏展开按钮。 |
-| `draggable` | `TableDraggable` | - | 行拖拽排序配置（`type` 支持 `'row'` 或 `'handle'`；拖动中翻页按预览顺序展示，仅当松开时源行与目标行仍属同一同级父列表且顺序实际改变时才提交新顺序）。 |
-| `pagination` | `boolean \| TablePaginationConfig` | `true` | 分页配置（传 `false` 关闭分页；内置分页器使用表格当前已接受的每页条数执行翻页和跳页；`pagination.container` 支持选择器或 DOM 元素挂载分页栏并保留交互状态）。 |
-| `components` | `TableComponents` | - | 自定义表格组件映射（如通过 `components.operations` 调整或替换内置拖拽、展开与选择操作列）。 |
-| `extraColumn` | `boolean \| TableExtraColumnConfig` | `false` | 独立渲染的业务扩展列配置。 |
-| `rowNumber` | `boolean \| Record<string, unknown>` | - | 是否自动显示行号列及其配置。 |
-| `filterIconAlignLeft` | `boolean` | `false` | 表头筛选图标是否紧随标题左对齐。 |
-| `spanMethod` | `TableSpanMethod` | - | 数据单元格合并计算函数。 |
-| `spanAll` | `boolean` | `false` | 计算 `spanMethod` 合并列索引时是否将内置操作列一并纳入。 |
-| `summary` | `boolean \| TableSummary` | - | 开启底部合计或自定义汇总行生成函数。 |
-| `summaryText` | `string` | `'Summary'` | 默认合计行首列文案。 |
-| `summarySpanMethod` | `TableSpanMethod` | - | 汇总行单元格合并计算函数。 |
-| `dir` | `'ltr' \| 'rtl'` | - | 覆盖表格阅读方向。 |
+| `columns` | 列定义数组（也可配合 `Table.Column` 或 `defineTableConfig` 类型化生成）。 | `TableColumnData[]` | `[]` |
+| `data` | 表格数据源数组。 | `TableData[]` | `[]` |
+| `rowKey` | 每条数据记录唯一字符串或数字主键对应的字段名。 | `string` | `'key'` |
+| `rowClass` | 数据行附加类名或按行返回类名的函数。 | `ClassName \| ((record: TableData, rowIndex: number) => ClassName)` | - |
+| `tableLayout` | 原生表格布局算法。 | `'fixed' \| 'auto'` | `'fixed'` |
+| `fit` | 是否将剩余可用宽度自动分配给弹性列。 | `boolean` | `true` |
+| `columnResizable` | 固定布局（`tableLayout="fixed"`）下是否允许拖拽调整列宽。 | `boolean` | `false` |
+| `height` | 内部滚动视口固定高度（数字表示像素；与 `maxHeight` 同时传入时受 `maxHeight` 约束上限）。 | `number \| string` | - |
+| `maxHeight` | 内部滚动视口最大高度。 | `number \| string` | - |
+| `stickyHeader` | 相对于外部滚动容器启用粘性表头；传数字（含 `0`）指定顶部像素偏移。 | `boolean \| number` | `false` |
+| `stickyPagination` | 相对于外部滚动容器启用粘性分页栏；传数字（含 `0`）指定底部像素偏移。 | `boolean \| number` | `false` |
+| `scrollbar` | 自定义滚动条配置；`false` 使用原生滚动条。 | `boolean \| ScrollbarProps` | `false` |
+| `virtualListProps` | 虚拟滚动配置（支持 `height`、`threshold`、`estimatedSize`、`fixedSize`、`buffer`）。 | `TableVirtualListProps` | - |
+| `showHeader` | 是否显示表头。 | `boolean` | `true` |
+| `size` | 表格行密度与字号尺寸。 | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` |
+| `bordered` | 是否显示表格及单元格边框。 | `boolean \| TableBorder` | `true` |
+| `stripe` | 是否启用奇偶斑马纹背景。 | `boolean` | `false` |
+| `hoverable` | 是否启用数据行悬停高亮反馈。 | `boolean` | `true` |
+| `loading` | 表格等待加载反馈开关或 `Loading` 配置对象。 | `boolean \| Omit<LoadingProps, 'children'>` | `false` |
+| `rowSelection` | 开启复选或单选行选择（`onlyCurrent` 将选择限制在当前页，翻页生效后先清空旧页选择再应用新页操作）。 | `TableRowSelection` | - |
+| `selectedKeys` | 受控已选行主键列表。 | `TableRowKey[]` | - |
+| `defaultSelectedKeys` | 非受控初始已选行主键列表。 | `TableRowKey[]` | - |
+| `expandable` | 可展开行配置。 | `TableExpandable` | - |
+| `expandedKeys` | 受控已展开行主键列表。 | `TableRowKey[]` | - |
+| `defaultExpandedKeys` | 非受控初始已展开行主键列表。 | `TableRowKey[]` | - |
+| `defaultExpandAllRows` | 初始化时是否默认展开全部可展开行。 | `boolean` | `false` |
+| `loadMore` | 异步延迟加载树形子行的加载函数。 | `TableLoadMore` | - |
+| `indentSize` | 树形子行每级缩进像素宽度。 | `number` | `16` |
+| `showEmptyTree` | 子树为空时是否保留树缩进占位。 | `boolean` | `false` |
+| `hideExpandButtonOnEmpty` | 子节点为空时是否隐藏展开按钮。 | `boolean` | `false` |
+| `draggable` | 行拖拽排序配置（`type` 支持 `'row'` 或 `'handle'`；拖动中翻页按预览顺序展示，仅当松开时源行与目标行仍属同一同级父列表且顺序实际改变时才提交新顺序）。 | `TableDraggable` | - |
+| `pagination` | 分页配置（传 `false` 关闭分页；内置分页器使用表格当前已接受的每页条数执行翻页和跳页；`pagination.container` 支持选择器或 DOM 元素挂载分页栏并保留交互状态）。 | `boolean \| TablePaginationConfig` | `true` |
+| `components` | 自定义表格组件映射（如通过 `components.operations` 调整或替换内置拖拽、展开与选择操作列）。 | `TableComponents` | - |
+| `extraColumn` | 独立渲染的业务扩展列配置。 | `boolean \| TableExtraColumnConfig` | `false` |
+| `rowNumber` | 是否自动显示行号列及其配置。 | `boolean \| Record<string, unknown>` | - |
+| `filterIconAlignLeft` | 表头筛选图标是否紧随标题左对齐。 | `boolean` | `false` |
+| `spanMethod` | 数据单元格合并计算函数。 | `TableSpanMethod` | - |
+| `spanAll` | 计算 `spanMethod` 合并列索引时是否将内置操作列一并纳入。 | `boolean` | `false` |
+| `summary` | 开启底部合计或自定义汇总行生成函数。 | `boolean \| TableSummary` | - |
+| `summaryText` | 默认合计行首列文案。 | `string` | `'Summary'` |
+| `summarySpanMethod` | 汇总行单元格合并计算函数。 | `TableSpanMethod` | - |
+| `dir` | 覆盖表格阅读方向。 | `'ltr' \| 'rtl'` | - |
 
-### Table 渲染属性
+### Table Slots
 
 使用原生结构组件 `Table.Thead`、`Table.Tbody`、`Table.Tr`、`Table.Th`、`Table.Td`（或具名导入）可直接组合原生语义表格，各结构组件 `ref` 指向对应 DOM 元素。通过 `renderBody`、`renderRow`、`renderCellElement`、`renderHeaderCellElement` 替换原生元素时，请保留传入属性以维持行语义与表头关联。
 
@@ -74,7 +74,7 @@ React `Activity` 隐藏表格时，尚未完成的子行异步加载失效；恢
 | `renderCellElement` | `TableCellElementRenderer` | 替换原生 `<td>` 数据单元格元素。 |
 | `renderHeaderCellElement` | `TableHeaderCellElementRenderer` | 替换原生 `<th>` 表头单元格元素。 |
 
-### Table 事件回调
+### Table Events
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
@@ -104,7 +104,7 @@ React `Activity` 隐藏表格时，尚未完成的子行异步加载失效；恢
 | `onCellMouseEnter` | `(record: TableData, column: TableColumnData, event: MouseEvent<HTMLTableCellElement>) => void` | 鼠标移入数据单元格时触发。 |
 | `onCellMouseLeave` | `(record: TableData, column: TableColumnData, event: MouseEvent<HTMLTableCellElement>) => void` | 鼠标移出数据单元格时触发。 |
 
-### Table 实例方法
+### Table Methods
 
 通过 `ref` 获取 `TableInstance`（继承根表格容器 `HTMLDivElement` 并挂载以下控制方法）。
 
@@ -119,7 +119,67 @@ React `Activity` 隐藏表格时，尚未完成的子行异步加载失效；恢
 | `clearSorters` | `() => void` | 清空当前排序状态。 |
 | `resetSorters` | `() => void` | 将排序恢复为列上配置的默认排序状态。 |
 
-### TableColumnData 列配置字段
+## Types
+
+```ts
+import {
+  defineTableConfig,
+  Table,
+  TableColumn,
+  Thead,
+  Tbody,
+  Tr,
+  Th,
+  Td,
+  TABLE_EXTRA_COLUMN_KEY,
+  DEFAULT_EXTRA_COLUMN_WIDTH,
+  getExtraColumnWidth,
+  resolveExtraColumnConfig,
+  type TableBodyRenderer,
+  type TableBorder,
+  type TableCellElementRenderer,
+  type TableChangeExtra,
+  type TableColumnData,
+  type TableColumnInstance,
+  type TableColumnProps,
+  type TableComponents,
+  type TableData,
+  type TableDataPath,
+  type TableDraggable,
+  type TableExpandable,
+  type TableExtraColumnConfig,
+  type TableFilterable,
+  type TableFilterData,
+  type TableHeaderCellElementProps,
+  type TableHeaderCellElementRenderer,
+  type TableHeadRenderer,
+  type TableInstance,
+  type TableLoadMore,
+  type TableOperationColumn,
+  type TablePaginationConfig,
+  type TablePaginationSlotProps,
+  type TableProps,
+  type TableRowKey,
+  type TableRowRenderer,
+  type TableRowSelection,
+  type TableSortable,
+  type TableVirtualListProps,
+  type TbodyInstance,
+  type TdInstance,
+  type TheadInstance,
+  type ThInstance,
+  type TrInstance,
+  type TypedTableColumn,
+  type TypedTableConfig,
+  type TypedTableExpandable,
+  type TypedTableFilterable,
+  type TypedTableRow,
+  type TypedTableRowKey,
+  type TypedTableSortable,
+} from '@maple-design/ui-react'
+```
+
+### TableColumnData
 
 `TableColumnData`（及声明式 `Table.Column`）用于描述单列或分组列。本地排序和本地筛选在本地分页之前执行；被 `ellipsis` 截断的表头支持鼠标悬停或键盘聚焦查看完整标题。
 
@@ -145,3 +205,138 @@ React `Activity` 隐藏表格时，尚未完成的子行异步加载失效；恢
 | `headerCellStyle` | `CSSProperties` | 该列表头单元格内联样式。 |
 | `bodyCellStyle` | `CSSProperties \| ((record: TableData) => CSSProperties)` | 该列表体单元格内联样式或按行计算函数。 |
 | `summaryCellStyle` | `CSSProperties \| ((record: TableData) => CSSProperties)` | 该列汇总单元格内联样式或按行计算函数。 |
+
+## CSS Variables
+
+<!-- component-css-variables:start -->
+
+通过以下变量定制组件外观。默认值随表中注明的主题或选择器条件变化；变量仅在对应的尺寸、变体和交互状态下生效。
+
+<div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
+
+| 变量 | 默认值／条件 | 影响的样式 |
+| --- | --- | --- |
+| `--mp-table-body-background-color` | `var(--mp-color-bg-2)` | `background-color` |
+| `--mp-table-body-cell-background-color` | `var(--mp-color-bg-2)` | `background-color` |
+| `--mp-table-body-cell-text-color` | `var(--mp-gray-10)` | `color` |
+| `--mp-table-body-min-height` | `40px` | `min-height` |
+| `--mp-table-body-row-active-background-color` | `var(--mp-color-fill-1)` | `background-color` |
+| `--mp-table-body-row-active-dark-background-color` | `var(--mp-gray-2)` | `background-color` |
+| `--mp-table-body-row-hover-background-color` | `var(--mp-color-fill-1)` | `background-color` |
+| `--mp-table-body-sorted-cell-background-color` | `var(--mp-color-fill-1)` | `background-color` |
+| `--mp-table-body-stripe-row-background-color` | `var(--mp-color-fill-1)` | `background-color` |
+| `--mp-table-border-color` | `var(--mp-sys-color-border-default)` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top`, `box-shadow` |
+| `--mp-table-border-radius` | `var(--mp-sys-surface-card-radius)` | `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
+| `--mp-table-border-style` | `solid` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top` |
+| `--mp-table-border-width` | `var(--mp-sys-surface-card-border-width)` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top`, `bottom`, `box-shadow`, `margin` |
+| `--mp-table-column-handle-right` | `-4px` | `inset-inline-end` |
+| `--mp-table-column-handle-width` | `8px` | `width` |
+| `--mp-table-column-insert-empty-font-size` | `14px` | `font-size` |
+| `--mp-table-column-insert-empty-line-height` | `22px` | `line-height` |
+| `--mp-table-column-insert-empty-text-color` | `var(--mp-color-text-3)` | `color` |
+| `--mp-table-column-insert-group-margin-top` | `16px` | `margin-top` |
+| `--mp-table-column-insert-group-title-font-size` | `12px` | `font-size` |
+| `--mp-table-column-insert-group-title-line-height` | `20px` | `line-height` |
+| `--mp-table-column-insert-group-title-margin-bottom` | `8px` | `margin-bottom` |
+| `--mp-table-column-insert-group-title-text-color` | `var(--mp-color-text-3)` | `color` |
+| `--mp-table-column-insert-item-min-height` | `32px` | `min-height` |
+| `--mp-table-column-insert-max-height` | `calc(100vh - 160px)` | `max-height` |
+| `--mp-table-column-insert-padding` | `16px 20px` | `padding` |
+| `--mp-table-drag-handle-col-width` | `40px` | `max-width`, `min-width`, `width` |
+| `--mp-table-editable-body-cell-border-color` | `var(--mp-color-white)` | `border` |
+| `--mp-table-empty-height` | `240px` | `height` |
+| `--mp-table-empty-image-size` | `48px` | `font-size`, `height`, `width` |
+| `--mp-table-expand-button-border-radius` | `2px` | `border-radius` |
+| `--mp-table-expand-button-font-size` | `12px` | `font-size` |
+| `--mp-table-expand-button-margin-right` | `var(--mp-sys-space-2)` | `margin-inline-end` |
+| `--mp-table-expand-button-size` | `14px` | `height`, `line-height`, `width` |
+| `--mp-table-expand-content-background-color` | `var(--mp-color-fill-1)` | `background-color` |
+| `--mp-table-expand-content-hover-background-color` | `var(--mp-color-fill-1)` | `background-color` |
+| `--mp-table-expand-icon-background-color` | `var(--mp-gray-3)` | `background-color` |
+| `--mp-table-expand-icon-border-color` | `transparent` | `border` |
+| `--mp-table-expand-icon-border-width` | `1px` | `border` |
+| `--mp-table-expand-icon-col-width` | `40px` | `max-width`, `min-width`, `width` |
+| `--mp-table-expand-icon-color` | `var(--mp-color-text-2)` | `color` |
+| `--mp-table-expand-icon-hover-background-color` | `var(--mp-gray-4)` | `background-color` |
+| `--mp-table-expand-icon-hover-border-color` | `transparent` | `border-color` |
+| `--mp-table-expand-icon-hover-color` | `var(--mp-color-text-1)` | `color` |
+| `--mp-table-expand-loading-icon-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-table-extra-column-icon-color` | `var(--mp-color-text-2)` | `color` |
+| `--mp-table-extra-column-icon-hover-color` | `var(--mp-color-text-1)` | `color` |
+| `--mp-table-filters-icon-font-size` | `16px` | `font-size` |
+| `--mp-table-filters-icon-hover-background-color` | `var(--mp-color-fill-4)` | `background` |
+| `--mp-table-filters-width` | `24px` | `width` |
+| `--mp-table-header-cell-action-color` | `var(--mp-color-text-3)` | `color` |
+| `--mp-table-header-cell-action-hover-color` | `var(--mp-color-text-1)` | `color` |
+| `--mp-table-header-cell-action-margin-left` | `2px` | `margin-inline-start` |
+| `--mp-table-header-cell-background-color` | `var(--mp-gray-2)` | `background-color` |
+| `--mp-table-header-cell-text-color` | `var(--mp-gray-10)` | `color` |
+| `--mp-table-header-filters-icon-active-color` | `var(--mp-sys-color-action-primary)` | `color` |
+| `--mp-table-header-filters-icon-color` | `var(--mp-color-text-2)` | `color` |
+| `--mp-table-header-filters-icon-hover-background-color` | `var(--mp-gray-4)` | `background-color` |
+| `--mp-table-header-sorted-cell-background-color` | `var(--mp-gray-3)` | `background-color` |
+| `--mp-table-header-sorted-cell-hover-background-color` | `color-mix(in srgb, var(--mp-gray-4) 50%, transparent)` | `background-color` |
+| `--mp-table-header-sorter-icon-active-color` | `var(--mp-sys-color-action-primary)` | `color` |
+| `--mp-table-header-sorter-icon-color` | `var(--mp-gray-5)` | `color` |
+| `--mp-table-header-sorter-icon-down-top` | `-3px` | `top` |
+| `--mp-table-header-sorter-icon-font-size` | `12px` | `font-size` |
+| `--mp-table-header-sorter-icon-height` | `8px` | `height`, `line-height` |
+| `--mp-table-header-sorter-icon-left` | `1px` | `left` |
+| `--mp-table-header-sorter-icon-margin-left` | `var(--mp-sys-space-4)` | `margin-inline-start` |
+| `--mp-table-header-sorter-icon-next-color` | `var(--mp-gray-6)` | `color` |
+| `--mp-table-header-sorter-icon-up-top` | `-2px` | `top` |
+| `--mp-table-header-sorter-icon-width` | `14px` | `width` |
+| `--mp-table-header-text-font-weight` | `var(--mp-sys-font-weight-medium)` | `font-weight` |
+| `--mp-table-line-height` | `var(--mp-line-height)` | `line-height` |
+| `--mp-table-pagination-margin` | `var(--mp-sys-space-5)` | `margin-bottom`, `margin-top` |
+| `--mp-table-pagination-sticky-background-color` | `var(--mp-color-bg-1)` | `background`, `background-color` |
+| `--mp-table-pagination-sticky-padding` | `12px 0` | `padding` |
+| `--mp-table-resizing-border-color` | `var(--mp-sys-color-action-primary)` | `border-inline-end-color` |
+| `--mp-table-selection-col-width` | `40px` | `max-width`, `min-width`, `width` |
+| `--mp-table-shadow-left` | `inset 6px 0 8px -3px rgba(0, 0, 0, 0.15)` | `box-shadow` |
+| `--mp-table-shadow-right` | `inset -6px 0 8px -3px rgba(0, 0, 0, 0.15)` | `box-shadow` |
+| `--mp-table-shadow-wrapper-width` | `10px` | `width` |
+| `--mp-table-size-lg-extra-icon-font-size` | `16px` | `font-size` |
+| `--mp-table-size-lg-extra-padding-horizontal` | `var(--mp-sys-space-2)` | `padding` |
+| `--mp-table-size-lg-font-size` | `var(--mp-table-size-md-font-size)` | `font-size` |
+| `--mp-table-size-lg-header-font-size` | `var(--mp-table-size-md-header-font-size)` | `font-size` |
+| `--mp-table-size-lg-padding-horizontal` | `var(--mp-table-size-md-padding-horizontal)` | `margin`, `padding` |
+| `--mp-table-size-lg-padding-vertical` | `var(--mp-table-size-md-padding-vertical)` | `margin`, `padding` |
+| `--mp-table-size-md-extra-icon-font-size` | `16px` | `font-size` |
+| `--mp-table-size-md-extra-padding-horizontal` | `var(--mp-sys-space-2)` | `padding` |
+| `--mp-table-size-md-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
+| `--mp-table-size-md-header-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
+| `--mp-table-size-md-padding-horizontal` | `var(--mp-sys-space-6)` | `margin`, `padding` |
+| `--mp-table-size-md-padding-vertical` | `9px` | `margin`, `padding` |
+| `--mp-table-size-sm-extra-icon-font-size` | `14px` | `font-size` |
+| `--mp-table-size-sm-extra-padding-horizontal` | `var(--mp-sys-space-1)` | `padding` |
+| `--mp-table-size-sm-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
+| `--mp-table-size-sm-header-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
+| `--mp-table-size-sm-padding-horizontal` | `var(--mp-sys-space-6)` | `margin`, `padding` |
+| `--mp-table-size-sm-padding-vertical` | `5px` | `margin`, `padding` |
+| `--mp-table-size-xs-extra-icon-font-size` | `14px` | `font-size` |
+| `--mp-table-size-xs-extra-padding-horizontal` | `var(--mp-sys-space-1)` | `padding` |
+| `--mp-table-size-xs-font-size` | `var(--mp-sys-font-size-xs)` | `font-size` |
+| `--mp-table-size-xs-header-font-size` | `var(--mp-sys-font-size-xs)` | `font-size` |
+| `--mp-table-size-xs-padding-horizontal` | `var(--mp-sys-space-6)` | `margin`, `padding` |
+| `--mp-table-size-xs-padding-vertical` | `2px` | `margin`, `padding` |
+| `--mp-table-sticky-scrollbar-height` | `16px` | `height` |
+| `--mp-table-sticky-scrollbar-opacity` | `0.8` | `opacity` |
+| `--mp-table-tfoot-background-color` | `var(--mp-gray-2)` | `background-color` |
+| `--mp-table-th-actions-margin-left` | `8px` | `margin-inline-start` |
+| `--mp-table-transition-duration` | `var(--mp-sys-motion-duration-fast)` | `transition` |
+| `--mp-table-transition-timing-function` | `linear` | `transition` |
+
+</div>
+
+将覆盖设置在组件实际根节点或弹层真实挂载祖先上。例如给该元素添加下列 class，再按需替换变量值：
+
+```css
+.component-theme {
+  --mp-table-body-cell-text-color: var(--mp-gray-10);
+}
+```
+
+显式行内样式及直接写入同一 CSS 属性的 Props 优先于样式表默认值。通过 Portal 挂载到外部容器后，普通 CSS 变量按实际 DOM 挂载位置继承；使用 ThemeProvider 时，请遵循其局部主题与弹层配置规则。局部定制请直接覆盖组件变量；仅修改后代的 system 变量不会重新计算从根继承的组件别名。内部变量不属于公共 API。
+
+<!-- component-css-variables:end -->

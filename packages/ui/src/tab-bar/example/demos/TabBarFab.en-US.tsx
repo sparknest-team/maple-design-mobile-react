@@ -11,10 +11,17 @@ export default function TabBarFab() {
   return (
     <>
       <p>Use the floating action button to publish, take a photo or create an item. Click the plus sign to open the composer and keep the current tab.</p>
-      <MpSpace wrap role="group" aria-label="Floating button position">
-        <MpButton variant={even ? "default" : "outline"} aria-pressed={even} onClick={() => setEven(true)}>4 navigation items: centered button</MpButton>
-        <MpButton variant={!even ? "default" : "outline"} aria-pressed={!even} onClick={() => setEven(false)}>5 navigation items: right-aligned button</MpButton>
-      </MpSpace>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="Floating button position"
+        value={even ? 4 : 5}
+        options={[
+          { label: "4 navigation items: centered button", value: 4 },
+          { label: "5 navigation items: right-aligned button", value: 5 },
+        ]}
+        onValueChange={next => setEven(next === 4)}
+      />
       <MpTabBar value={active} onValueChange={setActive} style={{ marginTop: 40 }}
         fab={<MpIcon size={24}><MIconPlus /></MpIcon>} fabProps={{ "aria-label": "Post update" }}
         onFabClick={() => setOpen(true)}>

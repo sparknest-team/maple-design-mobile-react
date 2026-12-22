@@ -22,11 +22,13 @@ export default function AsyncSubmission() {
     <MpForm.Item field="code" label="Depot code" rules={ruleSource.rules} validateTrigger={[]} feedback>
       <MpInput value={code} onValueChange={next => setCode(next ?? "")} />
     </MpForm.Item>
-    <button type="submit">Submit code</button>
-    <button type="button" disabled={allowCode} onClick={() => {
-      ruleSource.allow();
-      setAllowCode(true);
-    }}>Allow A-10</button>
+    <MpSpace wrap>
+      <MpButton htmlType="submit">Submit code</MpButton>
+      <MpButton disabled={allowCode} onClick={() => {
+        ruleSource.allow();
+        setAllowCode(true);
+      }}>Allow A-10</MpButton>
+    </MpSpace>
     <output aria-label="Latest submission result">{result || "—"}</output>
   </MpForm>;
 }

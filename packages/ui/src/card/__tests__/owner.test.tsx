@@ -14,25 +14,25 @@ it("transfers the floating layer and its document listeners even when its React 
   const second = render(<Card floating floatingDuration={0} onFloatingChange={moved}/>,{container:host});
   try {
     other.body.append(host);
-    await waitFor(() => expect(other.body.style.overflow).toBe("hidden"));
-    expect(document.body.style.overflow).toBe("hidden");
+    await waitFor(() => expect(other.documentElement.style.overflow).toBe("hidden"));
+    expect(document.documentElement.style.overflow).toBe("hidden");
     fireEvent.keyDown(document,{key:"Escape"});
     expect(stays).toHaveBeenCalledOnce();
     expect(moved).not.toHaveBeenCalled();
     fireEvent.keyDown(other,{key:"Escape"});
     expect(moved).toHaveBeenCalledOnce();
     host.remove();
-    await waitFor(() => expect(other.body.style.overflow).toBe(""));
+    await waitFor(() => expect(other.documentElement.style.overflow).toBe(""));
     fireEvent.keyDown(other,{key:"Escape"});
     expect(moved).toHaveBeenCalledOnce();
     const shadowHost = document.createElement("div");
     other.body.append(shadowHost);
     shadowHost.attachShadow({mode:"open"}).append(host);
-    await waitFor(() => expect(other.body.style.overflow).toBe("hidden"));
+    await waitFor(() => expect(other.documentElement.style.overflow).toBe("hidden"));
     first.unmount();
-    expect(document.body.style.overflow).toBe("");
+    expect(document.documentElement.style.overflow).toBe("");
     second.unmount();
-    expect(other.body.style.overflow).toBe("");
+    expect(other.documentElement.style.overflow).toBe("");
   } finally {
     first.unmount(); second.unmount(); host.remove(); frame.remove();
   }
@@ -50,10 +50,10 @@ it.each([false, true])("handles Escape on the first event after document adoptio
   </Card>, {container: host});
   const draft = view.getByRole("textbox", {name: "Draft"});
   try {
-    expect(document.body.style.overflow).toBe("hidden");
+    expect(document.documentElement.style.overflow).toBe("hidden");
     if (detach) host.remove();
     const originOverflow = detach ? "" : "hidden";
-    await waitFor(() => expect(document.body.style.overflow).toBe(originOverflow));
+    await waitFor(() => expect(document.documentElement.style.overflow).toBe(originOverflow));
     other.body.append(host);
     draft.addEventListener("keydown", preventEscape, {once: true});
     const escape = () => new other.defaultView!.KeyboardEvent("keydown", {
@@ -65,8 +65,8 @@ it.each([false, true])("handles Escape on the first event after document adoptio
     act(() => { draft.dispatchEvent(event); });
     expect(close).toHaveBeenCalledExactlyOnceWith(false);
     expect(event.defaultPrevented).toBe(true);
-    expect(other.body.style.overflow).toBe("hidden");
-    expect(document.body.style.overflow).toBe("");
+    expect(other.documentElement.style.overflow).toBe("hidden");
+    expect(document.documentElement.style.overflow).toBe("");
   } finally {
     view.unmount();
     host.remove();

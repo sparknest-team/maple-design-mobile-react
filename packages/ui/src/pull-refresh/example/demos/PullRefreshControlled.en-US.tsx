@@ -5,8 +5,8 @@ export default function ReviewRefreshRequests() {
   const [loading, setLoading] = useState(false);
   const [requests, setRequests] = useState(0);
   return <section>
-    <label><input type="checkbox" checked={accept} onChange={event => setAccept(event.target.checked)} /> Accept pull requests</label>
-    <button type="button" disabled={!loading} onClick={() => setLoading(false)}>Finish loading</button>
+    <MpCheckbox checked={accept} onValueChange={next => setAccept(next === true)}>Accept pull requests</MpCheckbox>
+    <MpButton size="sm" disabled={!loading} onClick={() => setLoading(false)}>Finish loading</MpButton>
     <output aria-label="Refresh requests received">{requests}</output>
     <div style={{ height: 200, overflowY: "auto", overscrollBehavior: "contain" }}>
       <MpPullRefresh value={loading} onChange={next => { if (accept) setLoading(next); }}

@@ -22,21 +22,26 @@ export default function ExternalPager() {
 
   return (
     <MpLocaleProvider locale="en-US" messages={{"en-US": enUS}}>
-      <label>{"Pagination destination"}{" "}
-        <select value={target} onChange={event => {
-          const value = event.currentTarget.value;
-          if (value === "inline" || value === "element" || value === "selector") setTarget(value);
-        }}>
-          <option value="inline">{"Inside the table"}</option>
-          <option value="element">{"External element"}</option>
-          <option value="selector">{"External selector"}</option>
-        </select>
-      </label>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="Pagination destination"
+        style={{ marginBottom: 8 }}
+        value={target}
+        options={[
+          { label: "Inside the table", value: "inline" },
+          { label: "External element", value: "element" },
+          { label: "External selector", value: "selector" },
+        ]}
+        onValueChange={next => {
+          if (next === "inline" || next === "element" || next === "selector") setTarget(next);
+        }}
+      />
       <div tabIndex={0} role="region" aria-label={"Scrollable dispatch records"}
         style={{ width: 440, maxWidth: "100%", maxHeight: 320, overflow: "auto" }}>
         <MpTable rowKey="id" data={records} columns={columns} stickyHeader={0} stickyPagination={0}
           pagination={{ defaultPageSize: 6, container }}
-          paginationLeft={<label>{"Page note"}{" "}<input style={{ width: 86 }} placeholder={"Add note"} /></label>} />
+          paginationLeft={<MpInput editMode="direct" size="xs" aria-label="Page note" style={{ width: 108 }} placeholder={"Add note"} />} />
         <div ref={setElement} data-pagination-host="element" style={{ display: "contents" }} />
         <div id={id} data-pagination-host="selector" style={{ display: "contents" }} />
       </div>

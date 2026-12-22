@@ -9,9 +9,9 @@ export default function Offset() {
   ]);
   return (
     <MpSpace direction="column" style={{ width: "100%" }}>
-      <MpButton onClick={() => setOffset(!offset)}>
-        {offset ? "Hide offset" : "Show offset"}
-      </MpButton>
+      <MpCheckbox checked={offset} onValueChange={next => setOffset(next === true)}>
+        Show offset
+      </MpCheckbox>
       <MpCollapse value={activeNames} onChange={setActiveNames} offset={offset}>
         <MpCollapse.Item title="Beijing Toutiao Technology Co., Ltd." name="1">
           <div>Beijing Toutiao Technology Co., Ltd.</div>

@@ -11,11 +11,10 @@ export default function SwitchSearchPresentation() {
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <div style={{ display: "grid", gap: 8 }}>
-        <label>
-          <input type="checkbox" checked={alternate} onChange={event => setAlternate(event.target.checked)} />
+        <MpCheckbox checked={alternate} onValueChange={next => setAlternate(next === true)}>
           Use popup editing
-        </label>
-        <button type="button" onClick={() => searchRef.current?.focus()}>Focus resource search</button>
+        </MpCheckbox>
+        <MpButton size="sm" onClick={() => searchRef.current?.focus()}>Focus resource search</MpButton>
         <MpSearch ref={searchRef} value={keyword} onValueChange={setKeyword} recentSearches={history}
           editMode={alternate ? "popup" : "direct"}
           renderLabel={() => <strong>Resource</strong>} showAction actionText="Cancel"

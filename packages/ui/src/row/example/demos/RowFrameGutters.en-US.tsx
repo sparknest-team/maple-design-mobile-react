@@ -6,9 +6,17 @@ export default function RowFrameGutters() {
   const [mount, setMount] = useState<HTMLElement | null>(null);
   return (
     <section>
-      <button type="button" aria-pressed={wide} onClick={() => setWide(value => !value)}>
-        {wide ? "Narrow preview" : "Widen preview"}
-      </button>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="Preview width"
+        value={wide ? 820 : 340}
+        options={[
+          { label: "340px", value: 340 },
+          { label: "820px", value: 820 },
+        ]}
+        onValueChange={next => setWide(next === 820)}
+      />
       <div style={{ overflowX: "auto", marginBlockStart: 8 }}>
         <iframe title="Delivery fields" onLoad={event => setMount(event.currentTarget.contentDocument?.body ?? null)}
           srcDoc='<!doctype html><html lang="en-US"><meta name="viewport" content="width=device-width, initial-scale=1"><body style="margin:0;padding:16px"></body></html>'

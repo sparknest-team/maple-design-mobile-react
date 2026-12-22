@@ -24,10 +24,10 @@ export default function SelectPassthrough() {
         <MpSelect editMode="direct" aria-label="下拉菜单透传配置" options={depots} open={open} onOpenChange={setOpen}
           popupContainer={inline ? false : undefined} autoFitPopupWidth triggerProps={triggerProps}
           style={{ maxWidth: 210 }} />
-        <label>
-          <input type="checkbox" checked={inline} onChange={event => setInline(event.currentTarget.checked)} /> {"挂载到字段旁"}
-        </label>
-        <button type="button" onClick={() => setOpen(previous => !previous)}>{open ? "关闭菜单" : "打开菜单"}</button>
+        <MpCheckbox checked={inline} onValueChange={next => setInline(next === true)}>
+          {"挂载到字段旁"}
+        </MpCheckbox>
+        <MpButton size="sm" onClick={() => setOpen(previous => !previous)}>{open ? "关闭菜单" : "打开菜单"}</MpButton>
         <output>{open ? "菜单已打开" : "菜单已关闭"}</output>
       </div>
     </MpLocaleProvider>

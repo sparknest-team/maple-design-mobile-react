@@ -1,4 +1,4 @@
-## Cascader API
+## API
 
 Import `Cascader`, `CascaderPanel` (or `Cascader.CascaderPanel`), and their types from `@maple-design/ui-react/cascader`. The component stylesheet is `@maple-design/ui-react/cascader/style`.
 
@@ -6,67 +6,65 @@ In a searchable `editMode="direct"` field, press `Enter` in the search box while
 
 Disabling an ancestor native `fieldset` closes the direct menu (including menus portaled outside it), aborts remote root option requests, and discards pending `loadMore` results in both `direct` and `popup` modes. Calling `refresh()` while disabled by a `fieldset` does not start a request; controls inside the first `legend` remain interactive. **Clear search** in the popup resets the query, returns focus to the search box, preserves the selected path, and replaces any queued remote search with an empty query.
 
-### Cascader Model and Option Props
+### Cascader Props
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `value` | `CascaderModel \| null` | - | Controlled selection (single value, path array, or array of values/paths; supports strings, numbers, or records keyed by `fieldNames.value`). |
-| `defaultValue` | `CascaderModel \| null` | `""` / `[]` | Initial uncontrolled value (`[]` when `multiple`, `undefined` when single `pathMode`, otherwise `""`). |
-| `options` | `readonly CascaderOption[] \| CascaderOptionsLoader` | `[]` | Nested option tree or a root loader `(query, { signal })`. Records support `label`, `value`, `children`, `disabled`, `isLeaf`, `render`, and `tagProps`. |
-| `fieldNames` | `CascaderFieldNames` | - | Maps custom keys for `label`, `value`, `children`, `disabled`, `isLeaf`, `render`, and `tagProps`. |
-| `pathMode` | `boolean` | `false` | Stores an array from root to target selection (or an array of paths when `multiple` is `true`). |
-| `multiple` | `boolean` | `false` | Enables multiple selection. |
-| `checkStrictly` | `boolean` | `false` | Treats parent branches and descendant items as independent selections. |
-| `loadMore` | `(option: CascaderOptionInfo, done: (children?: CascaderOption[]) => void) => void` | - | Lazily loads child branches: pass child options to `done(children)`, or call `done()` without arguments to finish waiting and allow retry. If a forward arrow key triggers loading and focus remains on that branch (or `Enter`/`Space` is pressed), focus moves to the first enabled child upon arrival. Synchronous exceptions report via the browser window and end waiting (children passed to `done` beforehand remain valid); replacing a node inside a reused `options` array discards stale results from the old node. |
-| `expandTrigger` | `"click" \| "hover"` | `"click"` | Interaction that expands a branch (`"hover"` applies only to content rendered inside the option). |
-| `expandChild` | `boolean` | `false` | Automatically expands the child branch in the column panel. |
-| `fallbackOption` | `boolean \| ((value: CascaderValue \| CascaderValue[]) => { value: unknown; label: string })` | `true` | Supplies a fallback label or record for saved selections absent from the current option tree. |
-| `clearable` | `boolean` | `false` | Enables clearing. Multiple clearing retains disabled selected paths (including paths disabled during the clear callback), and the popup preserves any replacement draft written synchronously during a clear callback. |
-| `emptyValue` | `FieldValue \| (() => FieldValue)` | - | Value written when clearing; in direct mode, clearing is cancelled if `emptyValue` synchronously replaces the selection, disables the field, or unmounts it. |
-| `emptyValues` | `readonly unknown[]` | - | Values treated as empty for read-pretty fallback text and required validation. |
+| `value` | Controlled selection (single value, path array, or array of values/paths; supports strings, numbers, or records keyed by `fieldNames.value`). | `CascaderModel \| null` | - |
+| `defaultValue` | Initial uncontrolled value (`[]` when `multiple`, `undefined` when single `pathMode`, otherwise `""`). | `CascaderModel \| null` | `""` / `[]` |
+| `options` | Nested option tree or a root loader `(query, { signal })`. Records support `label`, `value`, `children`, `disabled`, `isLeaf`, `render`, and `tagProps`. | `readonly CascaderOption[] \| CascaderOptionsLoader` | `[]` |
+| `fieldNames` | Maps custom keys for `label`, `value`, `children`, `disabled`, `isLeaf`, `render`, and `tagProps`. | `CascaderFieldNames` | - |
+| `pathMode` | Stores an array from root to target selection (or an array of paths when `multiple` is `true`). | `boolean` | `false` |
+| `multiple` | Enables multiple selection. | `boolean` | `false` |
+| `checkStrictly` | Treats parent branches and descendant items as independent selections. | `boolean` | `false` |
+| `loadMore` | Lazily loads child branches: pass child options to `done(children)`, or call `done()` without arguments to finish waiting and allow retry. If a forward arrow key triggers loading and focus remains on that branch (or `Enter`/`Space` is pressed), focus moves to the first enabled child upon arrival. Synchronous exceptions report via the browser window and end waiting (children passed to `done` beforehand remain valid); replacing a node inside a reused `options` array discards stale results from the old node. | `(option: CascaderOptionInfo, done: (children?: CascaderOption[]) => void) => void` | - |
+| `expandTrigger` | Interaction that expands a branch (`"hover"` applies only to content rendered inside the option). | `"click" \| "hover"` | `"click"` |
+| `expandChild` | Automatically expands the child branch in the column panel. | `boolean` | `false` |
+| `fallbackOption` | Supplies a fallback label or record for saved selections absent from the current option tree. | `boolean \| ((value: CascaderValue \| CascaderValue[]) => { value: unknown; label: string })` | `true` |
+| `clearable` | Enables clearing. Multiple clearing retains disabled selected paths (including paths disabled during the clear callback), and the popup preserves any replacement draft written synchronously during a clear callback. | `boolean` | `false` |
+| `emptyValue` | Value written when clearing; in direct mode, clearing is cancelled if `emptyValue` synchronously replaces the selection, disables the field, or unmounts it. | `FieldValue \| (() => FieldValue)` | - |
+| `emptyValues` | Values treated as empty for read-pretty fallback text and required validation. | `readonly unknown[]` | - |
 
-### Cascader Search, Popup, and Appearance Props
-
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `editMode` | `"direct" \| "popup"` | `"popup"` | Defaults to a mobile popup editor; pass `"direct"` for an anchored dropdown menu. |
-| `needConfirm` | `boolean` | - | Requires explicit confirmation in deferred popup editing (defaults to `true` for multiple selection; consecutive edits always operate on the latest draft). |
-| `beforeCommit` | `CommitGuard<FieldValue>` | - | Deferred commit guard receiving `{ value, previousValue }`, `done`, and `{ signal, event }` to accept or reject a draft. |
-| `open` | `boolean` | - | Controlled open state of the menu or popup editor. Dismissed columns and search results ignore subsequent activation; keeping a controlled panel open preserves normal interaction. |
-| `defaultOpen` | `boolean` | `false` | Initial open state in uncontrolled mode. |
-| `openTriggerTarget` | `"field" \| "icon"` | `"field"` | Restricts pointer opening in `"direct"` mode to the trailing icon when set to `"icon"`. |
-| `filterable` | `boolean` | - | Enables search filtering (enabled by default when `multiple` is `true`). |
-| `inputValue` | `string` | - | Controlled search query string. |
-| `defaultInputValue` | `string` | `""` | Initial uncontrolled search query string. |
-| `searchDelay` | `number` | `500` | Debounce delay in milliseconds for search notifications and remote loaders (finite non-negative number; invalid values warn in development). |
-| `searchFields` | `readonly ("label" \| "value")[]` | `["label"]` | Fields matched along each option path. In direct single-select search, arrow keys skip disabled results and `Enter` selects the latest highlighted path. |
-| `caseSensitive` | `boolean` | `false` | Makes local search matching case-sensitive. |
-| `filterOption` | `(query: string, option: CascaderOption) => boolean` | - | Custom predicate used to match path options against `query`. |
-| `searchOptionOnlyLabel` | `boolean` | `false` | Displays only the matched candidate's own label in search results instead of the full breadcrumb path. |
-| `formatLabel` | `(path: CascaderOption[]) => string` | - | Formats the displayed field text from the raw selected option path. |
-| `triggerProps` | `Partial<TriggerProps>` | - | Placement and behavior props forwarded to the direct-mode `Trigger` (`CascaderTriggerOptions`). |
-| `popupContainer` | `string \| HTMLElement \| false` | - | Portal mount container; an explicit top-level value (including `false`) overrides `triggerProps.popupContainer`. |
-| `autoFitPopupWidth` | `boolean` | `false` | Matches the direct menu width to the field (`triggerProps.autoFitPopupWidth` overrides top-level). |
-| `unmountOnClose` | `boolean` | `false` | Unmounts direct menu DOM on close (`triggerProps.unmountOnClose` overrides top-level). |
-| `virtualListProps` | `ListVirtualListProps<CascaderOptionInfo>` | - | Virtual list configuration for long columns and search results. |
-| `showTags` | `boolean` | `true` | Renders multiple selections as `Tag` pills. |
-| `maxTagCount` | `number` | `0` | Maximum number of visible tags (`0` means unlimited; must be a non-negative integer or a development warning is emitted). |
-| `tagNowrap` | `boolean` | `false` | Prevents selected tags from wrapping onto multiple lines. |
-| `separator` | `string` | `" / "` | Separator string between path segments or plain-text labels. |
-| `disabled` | `boolean` | - | Disables interaction. |
-| `readOnly` | `boolean` | - | Makes the field read-only. |
-| `readPretty` | `boolean` | - | Renders read-pretty display mode. |
-| `emptyText` | `string` | - | Fallback text shown in `readPretty` mode when empty. |
-| `placeholder` | `string` | - | Placeholder text when no option is selected. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Field size. |
-| `variant` | `"filled" \| "outline" \| "standard"` | `"standard"` | Visual field variant. |
-| `hint` | `boolean` | `false` | Enables floating hint label styling. |
-| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
-| `loading` | `boolean` | `false` | Displays a loading indicator. |
-| `loadingMode` | `"default" \| "line"` | `"default"` | Loading indicator presentation mode. |
-| `textAlign` | `"left" \| "center" \| "right"` | - | Alignment of selected field text. |
+| `editMode` | Defaults to a mobile popup editor; pass `"direct"` for an anchored dropdown menu. | `"direct" \| "popup"` | `"popup"` |
+| `needConfirm` | Requires explicit confirmation in deferred popup editing (defaults to `true` for multiple selection; consecutive edits always operate on the latest draft). | `boolean` | - |
+| `beforeCommit` | Deferred commit guard receiving `{ value, previousValue }`, `done`, and `{ signal, event }` to accept or reject a draft. | `CommitGuard<FieldValue>` | - |
+| `open` | Controlled open state of the menu or popup editor. Dismissed columns and search results ignore subsequent activation; keeping a controlled panel open preserves normal interaction. | `boolean` | - |
+| `defaultOpen` | Initial open state in uncontrolled mode. | `boolean` | `false` |
+| `openTriggerTarget` | Restricts pointer opening in `"direct"` mode to the trailing icon when set to `"icon"`. | `"field" \| "icon"` | `"field"` |
+| `filterable` | Enables search filtering (enabled by default when `multiple` is `true`). | `boolean` | - |
+| `inputValue` | Controlled search query string. | `string` | - |
+| `defaultInputValue` | Initial uncontrolled search query string. | `string` | `""` |
+| `searchDelay` | Debounce delay in milliseconds for search notifications and remote loaders (finite non-negative number; invalid values warn in development). | `number` | `500` |
+| `searchFields` | Fields matched along each option path. In direct single-select search, arrow keys skip disabled results and `Enter` selects the latest highlighted path. | `readonly ("label" \| "value")[]` | `["label"]` |
+| `caseSensitive` | Makes local search matching case-sensitive. | `boolean` | `false` |
+| `filterOption` | Custom predicate used to match path options against `query`. | `(query: string, option: CascaderOption) => boolean` | - |
+| `searchOptionOnlyLabel` | Displays only the matched candidate's own label in search results instead of the full breadcrumb path. | `boolean` | `false` |
+| `formatLabel` | Formats the displayed field text from the raw selected option path. | `(path: CascaderOption[]) => string` | - |
+| `triggerProps` | Placement and behavior props forwarded to the direct-mode `Trigger` (`CascaderTriggerOptions`). | `Partial<TriggerProps>` | - |
+| `popupContainer` | Portal mount container; an explicit top-level value (including `false`) overrides `triggerProps.popupContainer`. | `string \| HTMLElement \| false` | - |
+| `autoFitPopupWidth` | Matches the direct menu width to the field (`triggerProps.autoFitPopupWidth` overrides top-level). | `boolean` | `false` |
+| `unmountOnClose` | Unmounts direct menu DOM on close (`triggerProps.unmountOnClose` overrides top-level). | `boolean` | `false` |
+| `virtualListProps` | Virtual list configuration for long columns and search results. | `ListVirtualListProps<CascaderOptionInfo>` | - |
+| `showTags` | Renders multiple selections as `Tag` pills. | `boolean` | `true` |
+| `maxTagCount` | Maximum number of visible tags (`0` means unlimited; must be a non-negative integer or a development warning is emitted). | `number` | `0` |
+| `tagNowrap` | Prevents selected tags from wrapping onto multiple lines. | `boolean` | `false` |
+| `separator` | Separator string between path segments or plain-text labels. | `string` | `" / "` |
+| `disabled` | Disables interaction. | `boolean` | - |
+| `readOnly` | Makes the field read-only. | `boolean` | - |
+| `readPretty` | Renders read-pretty display mode. | `boolean` | - |
+| `emptyText` | Fallback text shown in `readPretty` mode when empty. | `string` | - |
+| `placeholder` | Placeholder text when no option is selected. | `string` | - |
+| `size` | Field size. | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` |
+| `variant` | Visual field variant. | `"filled" \| "outline" \| "standard"` | `"standard"` |
+| `hint` | Enables floating hint label styling. | `boolean` | `false` |
+| `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `undefined` |
+| `loading` | Displays a loading indicator. | `boolean` | `false` |
+| `loadingMode` | Loading indicator presentation mode. | `"default" \| "line"` | `"default"` |
+| `textAlign` | Alignment of selected field text. | `"left" \| "center" \| "right"` | - |
 
-### Cascader Render Props
+### Cascader Slots
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
@@ -82,7 +80,7 @@ Disabling an ancestor native `fieldset` closes the direct menu (including menus 
 | `renderArrowIcon` | `(scope: { focus: boolean; menuOpen: boolean }) => ReactNode` | Custom dropdown arrow icon renderer. |
 | `renderSearchIcon` | `() => ReactNode` | Custom search icon renderer. |
 
-### Cascader Event Callbacks
+### Cascader Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
@@ -97,7 +95,7 @@ Disabling an ancestor native `fieldset` closes the direct menu (including menus 
 | `onFocus` | `(event: FocusEvent<HTMLElement>) => void` | Fired when the field receives focus. |
 | `onBlur` | `(event: FocusEvent<HTMLElement>) => void` | Fired when the field loses focus. |
 
-### Cascader Instance Methods
+### Cascader Methods
 
 Access `CascaderExpose` (`CascaderInstance`) via `ref`:
 
@@ -111,34 +109,125 @@ Access `CascaderExpose` (`CascaderInstance`) via `ref`:
 
 Use `CascaderPanel` or `Cascader.CascaderPanel` for standalone inline column rendering. Keyboard navigation in virtualized columns moves focus once the target option mounts; moving focus elsewhere or starting a pointer interaction cancels the pending focus transfer.
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `options` | `readonly CascaderOption[]` | `[]` | Nested cascader option tree. |
-| `value` | `CascaderModel` | - | Controlled selection value. |
-| `defaultValue` | `CascaderModel` | `""` / `[]` | Initial selection value in uncontrolled mode. |
-| `multiple` | `boolean` | `false` | Enables multiple selection. |
-| `pathMode` | `boolean` | `false` | Reads and writes full root-to-target path arrays. |
-| `checkStrictly` | `boolean` | `false` | Decouples parent and child selection states. |
-| `expandTrigger` | `"click" \| "hover"` | `"click"` | Interaction that expands a branch. |
-| `expandChild` | `boolean` | `false` | Automatically expands child branches in the column view. |
-| `fieldNames` | `CascaderFieldNames` | - | Maps custom keys on option records. |
-| `loadMore` | `(option: CascaderOptionInfo, done: (children?: CascaderOption[]) => void) => void` | - | Lazy branch loader callback. |
-| `virtualListProps` | `ListVirtualListProps<CascaderOptionInfo>` | - | Virtual scrolling options for long columns. |
+| `options` | Nested cascader option tree. | `readonly CascaderOption[]` | `[]` |
+| `value` | Controlled selection value. | `CascaderModel` | - |
+| `defaultValue` | Initial selection value in uncontrolled mode. | `CascaderModel` | `""` / `[]` |
+| `multiple` | Enables multiple selection. | `boolean` | `false` |
+| `pathMode` | Reads and writes full root-to-target path arrays. | `boolean` | `false` |
+| `checkStrictly` | Decouples parent and child selection states. | `boolean` | `false` |
+| `expandTrigger` | Interaction that expands a branch. | `"click" \| "hover"` | `"click"` |
+| `expandChild` | Automatically expands child branches in the column view. | `boolean` | `false` |
+| `fieldNames` | Maps custom keys on option records. | `CascaderFieldNames` | - |
+| `loadMore` | Lazy branch loader callback. | `(option: CascaderOptionInfo, done: (children?: CascaderOption[]) => void) => void` | - |
+| `virtualListProps` | Virtual scrolling options for long columns. | `ListVirtualListProps<CascaderOptionInfo>` | - |
 
-### CascaderPanel Render Props
+### CascaderPanel Slots
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
 | `renderOption` | `(data: CascaderOptionInfo) => ReactNode` | Custom renderer for each option row. |
 | `empty` | `ReactNode` | Custom empty state node. |
 
-### CascaderPanel Event Callbacks
+### CascaderPanel Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
 | `onValueChange` | `(value: CascaderModel) => void` | Fired directly when the panel selection updates. |
 | `onChange` | `(value: CascaderModel) => void` | Fired directly when the panel selection updates. |
 
-### CascaderPanel Ref
+### CascaderPanel Methods
 
 `ref` forwards to the root native `HTMLDivElement` of `CascaderPanel`.
+
+## Types
+
+```ts
+import {
+  Cascader,
+  CascaderPanel,
+  type CascaderBaseValue,
+  type CascaderEditMode,
+  type CascaderEmits,
+  type CascaderExpose,
+  type CascaderFieldNames,
+  type CascaderInstance,
+  type CascaderLoader,
+  type CascaderModel,
+  type CascaderOption,
+  type CascaderOptionInfo,
+  type CascaderOptionsLoader,
+  type CascaderPanelInstance,
+  type CascaderPanelProps,
+  type CascaderProps,
+  type CascaderReadSlotProps,
+  type CascaderSlots,
+  type CascaderTriggerOptions,
+  type CascaderValue,
+} from '@maple-design/ui-react'
+```
+
+```ts
+export type CascaderPanelInstance = HTMLDivElement
+export type CascaderEditMode = NonNullable<CascaderProps["editMode"]>
+export type CascaderValue = string | number | Record<string, unknown>
+export type CascaderFieldNames = Partial<Record<"label"|"value"|"disabled"|"isLeaf"|"children"|"render"|"tagProps",string>>
+export type CascaderLoader = (option: CascaderOption, done: Done) => void
+export type CascaderOptionsLoader = OptionsLoader<CascaderOption>
+export type CascaderModel = CascaderValue | Choice[]
+```
+
+## CSS Variables
+
+<!-- component-css-variables:start -->
+
+Use these variables to customize the component. Defaults may vary by the selector condition shown. Each variable applies to the corresponding size, variant and interaction states.
+
+<div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
+
+| Variable | Default / condition | Affected styles |
+| --- | --- | --- |
+| `--mp-cascader-checkbox-background-color-hover` | `var(--mp-color-fill-3)` | `background-color` |
+| `--mp-cascader-font-item-size` | `var(--mp-sys-font-size-md)` | `font-size` |
+| `--mp-cascader-item-background-color-active` | `transparent` | `background`, `background-color` |
+| `--mp-cascader-item-background-color-disabled` | `transparent` | `background-color` |
+| `--mp-cascader-item-background-color-disabled-active` | `var(--mp-color-fill-2)` | `background-color` |
+| `--mp-cascader-item-background-color-hover` | `var(--mp-color-fill-2)` | `background`, `background-color` |
+| `--mp-cascader-item-check-color` | `var(--mp-sys-color-action-primary)` | `color` |
+| `--mp-cascader-item-check-size` | `var(--mp-sys-font-size-md)` | `height`, `width` |
+| `--mp-cascader-item-icon-color` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-cascader-item-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-cascader-item-text-color-active` | `var(--mp-sys-color-action-primary)` | `color` |
+| `--mp-cascader-item-text-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
+| `--mp-cascader-item-text-color-disabled-active` | `var(--mp-sys-color-content-disabled)` | `color` |
+| `--mp-cascader-item-text-color-hover` | `var(--mp-cascader-item-text-color)` | `color` |
+| `--mp-cascader-margin-checkbox-right` | `var(--mp-sys-space-4)` | `margin-inline-end` |
+| `--mp-cascader-margin-item-icon-left` | `var(--mp-sys-space-5)` | `margin-inline-start` |
+| `--mp-cascader-option-min-width` | `100px` | `min-width` |
+| `--mp-cascader-padding-item-left` | `var(--mp-sys-space-5)` | `padding-inline-end`, `padding-inline-start` |
+| `--mp-cascader-padding-item-right` | `var(--mp-sys-space-5)` | `margin-inline-end`, `padding-inline-end` |
+| `--mp-cascader-panel-column-max-height` | `200px` | `max-height` |
+| `--mp-cascader-panel-column-min-width` | `120px` | `min-width` |
+| `--mp-cascader-popup-border-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
+| `--mp-cascader-popup-box-shadow` | `0 4px 10px rgba(0, 0, 0, 0.1)` | `box-shadow` |
+| `--mp-cascader-popup-border-color` | `var(--mp-color-fill-3)` | `border`, `border-inline-end`, `border-top` |
+| `--mp-cascader-popup-max-height` | `200px` | `height` |
+| `--mp-cascader-popup-padding-vertical` | `var(--mp-sys-space-2)` | `padding`, `padding-block-end` |
+| `--mp-cascader-size-item-height` | `36px` | `height`, `line-height` |
+| `--mp-cascader-size-item-icon` | `12px` | `height`, `width` |
+| `--mp-cascader-slide-margin` | `120px` | `margin-inline-start` |
+
+</div>
+
+Apply overrides to the rendered component root or the actual popup ancestor. For example, add the following class to that element and replace the value as needed:
+
+```css
+.component-theme {
+  --mp-cascader-font-item-size: var(--mp-sys-font-size-md);
+}
+```
+
+Explicit inline styles and props that write the same CSS property take precedence over stylesheet defaults. When rendered through a Portal, ordinary CSS variables inherit from the actual DOM mount location. When using ThemeProvider, follow its local-theme and popup configuration rules. Override the component variable directly for local styling; root-level aliases are not recalculated merely because a descendant system variable changes. Internal variables are not public APIs.
+
+<!-- component-css-variables:end -->

@@ -10,13 +10,20 @@ export default function PlaceFileMenu() {
   const [placement, setPlacement] = useState<MenuPlacement>("bottom-start");
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
-      <label>菜单方向
-        <select value={placement} onChange={event => setPlacement(event.target.value as MenuPlacement)}>
-          <option value="bottom-start">下方起始</option>
-          <option value="top-start">上方起始</option>
-          <option value="right-start">右侧起始</option>
-        </select>
-      </label>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="菜单方向"
+        value={placement}
+        options={[
+          { label: "下方起始", value: "bottom-start" },
+          { label: "上方起始", value: "top-start" },
+          { label: "右侧起始", value: "right-start" },
+        ]}
+        onValueChange={next => {
+          if (next === "bottom-start" || next === "top-start" || next === "right-start") setPlacement(next);
+        }}
+      />
       <MpMenu placement={placement} options={actions}>
         <MpButton>文件操作</MpButton>
       </MpMenu>

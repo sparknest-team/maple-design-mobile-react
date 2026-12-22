@@ -2,13 +2,13 @@
 
 [时间文本输入](../example/demos/TimeTextEntry.zh-CN.tsx)
 
-`emptyValues` 指定哪些模型值视为空，`emptyValue` 指定清空时提交的值。字段的空值列表会覆盖 Form.Item 与 Form 的配置，必填校验也使用这份列表。[必填时间与自定义空值](../example/demos/RequiredTime.zh-CN.tsx)
+`emptyValues` 指定哪些模型值视为空，`emptyValue` 指定清空时提交的值。字段的空值列表会覆盖 Form.Item 与 Form 的配置，必填校验也使用这份列表。
 
 [时间上下限](../example/demos/TimeBounds.zh-CN.tsx)
 
 [选择与提交事件](../example/demos/SelectionEvents.zh-CN.tsx)
 
-受控弹层在确认后保持打开时，同一份草稿只提交一次。重新选择时间后可以再次确认。[查看示例](../example/demos/RejectedClose.zh-CN.tsx)。
+受控弹层在确认后保持打开时，同一份草稿只提交一次。重新选择时间后可以再次确认。
 
 从只读切回编辑时，“此刻”会立即按当前本地时间和禁用规则更新。选择后需要确认才会提交。
 
@@ -53,8 +53,6 @@ export default function PickupTime() {
 可以用 `TimeEmits` 声明打开、清空等字段事件回调，用 `TimeSlots` 声明自定义字段内容。独立面板对应的类型为 `TimePickerEmits` 和 `TimePickerSlots`。
 
 ## TimePicker
-
-[面板配置与交互示例](../example/demos/TimePickerOptions.zh-CN.tsx)
 
 可在独立面板中选择草稿、用外部值替换草稿，再切换为选择后立即提交。 [完整确认示例](../example/demos/TimePanelDemo.zh-CN.tsx)
 

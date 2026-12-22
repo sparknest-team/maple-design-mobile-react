@@ -1,7 +1,9 @@
-node_modules/
+**/node_modules/
 **/dist/
 **/es/
 coverage/
 *.tgz
 .DS_Store
 artifacts/
+deploy-docs.env
+

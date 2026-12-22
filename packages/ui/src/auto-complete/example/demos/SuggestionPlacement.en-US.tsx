@@ -13,9 +13,9 @@ export default function SuggestionPlacement() {
   const [disabled, setDisabled] = useState(false);
   return (
     <MpSpace direction="column">
-      <MpButton onClick={() => setDisabled(!disabled)}>
-        {disabled ? "Enable input" : "Disable input"}
-      </MpButton>
+      <MpCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>
+        Disable input
+      </MpCheckbox>
       <MpAutoComplete
         editMode="direct"
         disabled={disabled}

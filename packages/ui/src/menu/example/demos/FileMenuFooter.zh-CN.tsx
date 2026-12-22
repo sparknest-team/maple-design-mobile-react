@@ -13,8 +13,8 @@ export default function FileMenuFooter() {
   const readStatus = () => setOpen(saved.current?.computedOpen ?? null);
   return (
     <div>
-      <button type="button" onClick={() => { saved.current = menu.current; }}>保存菜单实例</button>
-      <button type="button" onClick={readStatus}>读取菜单状态</button>
+      <MpButton size="sm" onClick={() => { saved.current = menu.current; }}>保存菜单实例</MpButton>
+      <MpButton size="sm" onClick={readStatus}>读取菜单状态</MpButton>
       <MpMenu ref={menu} options={actions} footer={
         <div style={{ padding: 8 }}>
           <MpButton size="xs" onClick={() => { menu.current?.close(); menu.current?.focusReference(); }}>

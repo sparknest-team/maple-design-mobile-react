@@ -138,10 +138,10 @@ export default function FormCrossField() {
       <p role="status">
         Result: {result}; Submissions: {submissions}
       </p>
-      <MpSpace wrap>
-        <MpButton htmlType="button" aria-pressed={paused} onClick={() => setPaused((prev) => !prev)}>
+      <MpSpace wrap align="center">
+        <MpCheckbox checked={paused} onValueChange={(next) => setPaused(next === true)}>
           Pause cross-field validation
-        </MpButton>
+        </MpCheckbox>
         <MpButton htmlType="button" disabled={!pendingCount} onClick={complete}>
           Resolve cross-field result
         </MpButton>

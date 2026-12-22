@@ -17,6 +17,7 @@ import {
 } from "react";
 import { FieldClearButton } from "../_components/FieldClearButton";
 import { FieldDecorator } from "../_components/FieldDecorator";
+import { fieldReadClass } from "../_components/field-edit-mode";
 import { captureTextSelection, displayText, normalizeTextInputValue, resolveTextLimit } from "../utils/text-input-value";
 import { FormFieldContext, mergeDescription, useFieldEmptyValues, useFormErrorDescription, useFormField } from "../form/context";
 import { TextEditorContext, useTextEditorEvents } from "../_components/text-editor-events";
@@ -197,8 +198,8 @@ export const Input = forwardRef<InputInstance, InputProps>(
     if (readPretty) {
       const text = display ? (type === "password" ? "••••••" : display) : emptyText;
       return (
-        <div className={["mp-input", className].filter(Boolean).join(" ")} style={style} onClick={handleClick}>
-          <div id={id} className="mp-field-presentation__read"
+        <div className={["mp-input", "mp-input--read-pretty", "mp-field-presentation-host", className].filter(Boolean).join(" ")} style={style} onClick={handleClick}>
+          <div id={id} className={fieldReadClass(merged.size, settings.size)}
             aria-label={ariaLabel ?? native["aria-label"]}
             aria-labelledby={native["aria-labelledby"]}
             aria-describedby={native["aria-describedby"]}
@@ -320,7 +321,7 @@ export const Input = forwardRef<InputInstance, InputProps>(
       const name = ariaLabel || native["aria-label"] || undefined;
       const labelledBy = native["aria-labelledby"] ??
         (name ? undefined : settings.labelId);
-      return <div className={["mp-input", className].filter(Boolean).join(" ")} style={style} onClick={handleClick}>
+      return <div className={["mp-input", `mp-input--${editMode}`, "mp-field-presentation-host", className].filter(Boolean).join(" ")} style={style} onClick={handleClick}>
         <InputEditor key={editMode} editorRef={editor}
           options={{ ...props, onClick: undefined, ariaLabel: name, "aria-label": name, "aria-labelledby": labelledBy,
             editMode, open, defaultOpen, beforeCommit, onOpenChange, popupContainer }}

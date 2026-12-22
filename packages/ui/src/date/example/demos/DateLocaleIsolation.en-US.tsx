@@ -1,28 +1,32 @@
 import { useState } from "react";
-import { enUS, zhCN } from "@maple-design/ui-react/locale";
 
 type CalendarDay = string | number | Date | null | undefined;
 type CalendarSelection = CalendarDay | CalendarDay[];
 
 export default function DateLocaleIsolation() {
-  const [alternate, setAlternate] = useState(false);
-  const [month, setMonth] = useState<CalendarSelection>("2025 January 15");
-  const [numeric, setNumeric] = useState<CalendarSelection>("2025-01-15");
+  const [monthModel, setMonthModel] = useState<CalendarSelection>("2025 January 15");
+  const [numericModel, setNumericModel] = useState<CalendarSelection>("2025-01-15");
 
   return (
-    <section aria-label="Date language and model">
-      <label>
-        <input type="checkbox" checked={alternate} onChange={event => setAlternate(event.target.checked)} />
-        Show month names in Chinese
-      </label>
-      <MpLocaleProvider locale={alternate ? "zh-CN" : "en-US"} messages={{ "en-US": enUS, "zh-CN": zhCN }}>
-        <MpDate aria-label="Month name format" value={month} onValueChange={setMonth} editMode="direct"
-          inputEditable format="YYYY MMMM DD" valueFormat="YYYY MMMM DD" />
-        <MpDate aria-label="Numeric date format" value={numeric} onValueChange={setNumeric} editMode="direct"
-          inputEditable format="YYYY MMMM DD" />
-      </MpLocaleProvider>
-      <p>English month model <output>{String(month ?? "")}</output></p>
-      <p>Numeric date model <output>{String(numeric ?? "")}</output></p>
-    </section>
+    <div>
+      <p>
+        Switch the language in the header. Display and typed text follow the UI language; the model protocol stays stable.
+      </p>
+      <MpDate
+        aria-label="Month-name model"
+        value={monthModel}
+        onValueChange={setMonthModel}
+        valueFormat="YYYY MMMM DD"
+        format="YYYY MMMM DD"
+      />
+      <p>Month-name model (stable English protocol): {String(monthModel ?? "")}</p>
+      <MpDate
+        aria-label="Numeric model"
+        value={numericModel}
+        onValueChange={setNumericModel}
+        format="YYYY MMMM DD"
+      />
+      <p>Numeric model: {String(numericModel ?? "")}</p>
+    </div>
   );
 }

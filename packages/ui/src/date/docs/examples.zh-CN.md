@@ -62,13 +62,13 @@
 
 <demo src="../example/demos/DateStringValues.zh-CN.tsx"></demo>
 
-### 日期文本输入
+### 手输与面板选择
 
 <demo src="../example/demos/DateTextEntry.zh-CN.tsx"></demo>
 
 ## 内容与展示
 
-### 日历模式
+### 交互模式
 
 <demo src="../example/demos/DateCalendarMode.zh-CN.tsx"></demo>
 
@@ -86,7 +86,7 @@
 
 <demo src="../example/demos/RejectedClose.zh-CN.tsx"></demo>
 
-### 快捷选项与受控日历视口
+### 字段视口与快捷项事件
 
 <demo src="../example/demos/DateFieldTools.zh-CN.tsx"></demo>
 
@@ -102,13 +102,13 @@
 
 <demo src="../example/demos/PopupPlacement.zh-CN.tsx"></demo>
 
-### 面板打开区域
+### 复制与编辑
 
 <demo src="../example/demos/OpenTriggerTarget.zh-CN.tsx"></demo>
 
 ## DatePicker {#date-picker}
 
-### 独立面板
+### 基本使用
 
 <demo src="../example/demos/DatePickerExample.zh-CN.tsx"></demo>
 
@@ -120,7 +120,7 @@
 
 <demo src="../example/demos/DateTimePresentation.zh-CN.tsx"></demo>
 
-### 响应式日期面板
+### 独立面板窄屏与组合布局
 
 <demo src="../example/demos/ResponsiveDatePanels.zh-CN.tsx"></demo>
 
@@ -128,11 +128,11 @@
 
 <demo src="../example/demos/DatePanelTools.zh-CN.tsx"></demo>
 
-### 今日标记与范围选择
+### 当前日期与范围策略
 
 <demo src="../example/demos/DateCurrentRange.zh-CN.tsx"></demo>
 
-### 日历模式
+### 交互模式
 
 <demo src="../example/demos/DatePickerCalendar.zh-CN.tsx"></demo>
 
@@ -155,25 +155,3 @@
 ### 日期时间
 
 <demo src="../example/demos/DatePickerDateTime.zh-CN.tsx"></demo>
-
-## 更多示例
-
-### 自定义已选日期
-
-<demo src="../example/demos/DateSelectedSummary.zh-CN.tsx"></demo>
-
-### 自定义打开与清空按钮
-
-<demo src="../example/demos/DateFieldIcons.zh-CN.tsx"></demo>
-
-### 日期选择边界
-
-<demo src="../example/demos/DateSelectionLimits.zh-CN.tsx"></demo>
-
-### 面板配置
-
-<demo src="../example/demos/DatePickerOptions.zh-CN.tsx"></demo>
-
-### 配送日期与时间
-
-<demo src="../example/demos/DatePickerDemo.zh-CN.tsx"></demo>

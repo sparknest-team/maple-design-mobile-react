@@ -2,13 +2,13 @@
 
 [Time text entry](../../time/example/demos/TimeTextEntry.en-US.tsx)
 
-In direct editing mode, the Form.Item label names the group containing both time inputs. The panel trigger and custom suffix buttons keep their own actions. [Automatic labelling and required validation example](../example/demos/TimeRangeForm.en-US.tsx)
+In direct editing mode, the Form.Item label names the group containing both time inputs. The panel trigger and custom suffix buttons keep their own actions.
 
 [Time bounds](../example/demos/TimeBounds.en-US.tsx)
 
 [Selection and commit events](../example/demos/SelectionEvents.en-US.tsx)
 
-If a controlled popup stays open after confirmation, the same draft submits once. Selecting a new time allows another confirmation. [See the example](../example/demos/RejectedClose.en-US.tsx).
+If a controlled popup stays open after confirmation, the same draft submits once. Selecting a new time allows another confirmation.
 
 When the panel becomes editable again, Now immediately reflects the current local time and disabled-time rules. Confirm the selection to commit it.
 
@@ -70,8 +70,6 @@ Use `TimeRangeEmits` for field events such as opening or clearing, and `TimeRang
 
 ## TimeRangePicker
 
-[Panel options and interaction example](../example/demos/TimeRangePickerOptions.en-US.tsx)
-
 [Standalone picker with seconds](../example/demos/TimeRangeSeconds.en-US.tsx)
 
 In direct mode, closing and reopening from the field trigger starts on the start time. Opening from an endpoint input edits that endpoint.
@@ -80,4 +78,4 @@ In direct mode, closing and reopening from the field trigger starts on the start
 
 ## Focus a start or end time
 
-In popup mode, call `focus(1)` for the end wheel or `focus(0)` for the start wheel. Confirm to save the draft. Opening the field again starts with the start time. [Complete example](../example/demos/TimeRangeEndpointFocus.en-US.tsx)
+In popup mode, call `focus(1)` for the end wheel or `focus(0)` for the start wheel. Confirm to save the draft. Opening the field again starts with the start time.

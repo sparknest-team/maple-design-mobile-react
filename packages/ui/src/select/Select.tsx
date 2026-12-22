@@ -9,6 +9,7 @@ import { SelectedOptions } from "../_components/SelectedOptions";
 import { FieldClearButton } from "../_components/FieldClearButton";
 import { FieldDecorator } from "../field-decorator";
 import { FieldEditor, type EditorEvent, type EditorOptions, type FieldEditorHandle } from "../_components/FieldEditor";
+import { fieldReadClass } from "../_components/field-edit-mode";
 import { cloneEditorValue, sameEditorSnapshot } from "../_components/clone-editor-value";
 import { FormFieldContext, mergeDescription, useFieldEmptyValues, useFormErrorDescription, useFormField } from "../form/context";
 import { InputPendingFeedback } from "../input/InputEditor";
@@ -136,7 +137,7 @@ const PopupSelect = forwardRef<SelectInstance, SelectProps & {controlId:string; 
   const { value, inputValue, onInputValueChange } = props;
   const [localOpen,setLocalOpen] = useState(!!props.defaultOpen);
   const open = props.open ?? localOpen;
-  const [reference, setReference] = useState<HTMLButtonElement | null>(null);
+  const [reference, setReference] = useState<HTMLElement | null>(null);
   const disabledByFieldset = useFieldsetDisabled(reference);
   const editorOpen = open && !disabledByFieldset && !props.disabled && !props.readOnly && !props.readPretty;
   const wasOpen = useRef(editorOpen);
@@ -164,9 +165,11 @@ const PopupSelect = forwardRef<SelectInstance, SelectProps & {controlId:string; 
   useImperativeHandle(ref,() => ({focus:()=>{if (open) editor.current?.focus();else editor.current?.focusReference?.();},blur:()=>editor.current?.blur(),refresh:source.refresh}));
   if (props.readPretty) {
     const readText = text || (props.emptyText ?? "-");
-    return <div role="group" id={props.controlId} className={["mp-field-presentation__read", props.className].filter(Boolean).join(" ")}
-      style={props.style} aria-label={props["aria-label"]} aria-labelledby={props["aria-labelledby"]}
-      aria-describedby={props["aria-describedby"]} aria-busy={Boolean(props.loading || source.loading) || undefined}>{props.renderRead ? props.renderRead({value,text:readText}) : readText}</div>;
+    return <div className={["mp-select", "mp-select--read-pretty", "mp-field-presentation-host", props.className].filter(Boolean).join(" ")} style={props.style}>
+      <div role="group" id={props.controlId} className={fieldReadClass(props.size)}
+        aria-label={props["aria-label"]} aria-labelledby={props["aria-labelledby"]}
+        aria-describedby={props["aria-describedby"]} aria-busy={Boolean(props.loading || source.loading) || undefined}>{props.renderRead ? props.renderRead({value,text:readText}) : readText}</div>
+    </div>;
   }
   function publish(next:SelectValue,event:Event) {
     if (draftOptions.current) setSubmittedOptions(draftOptions.current);
@@ -177,7 +180,7 @@ const PopupSelect = forwardRef<SelectInstance, SelectProps & {controlId:string; 
     updateQuery("");
     props.onClear?.(event);
   }
-  return <FieldEditor<SelectValue> panelTitle={t("pickerTitle")} editorRef={editor} referenceRef={setReference} id={props.controlId} value={value} text={props.referenceText ?? text}
+  return <div className={["mp-select", `mp-select--${props.editMode ?? "popup"}`, "mp-field-presentation-host", props.className].filter(Boolean).join(" ")} style={props.style}><FieldEditor<SelectValue> panelTitle={t("pickerTitle")} editorRef={editor} referenceRef={setReference} id={props.controlId} value={value} text={props.referenceText ?? text}
     options={{...props,open,onOpenChange:next => {if (next) draftOptions.current = undefined; setLocalOpen(next); props.onOpenChange?.(next);}}}
     blocked={!!(props.disabled || props.readOnly)} copyValue={cloneEditorValue} valid={() => !source.loading && !props.loading}
     referenceLoading={Boolean(props.loading || source.loading)} referenceFeedback={<InputPendingFeedback />}
@@ -201,7 +204,7 @@ const PopupSelect = forwardRef<SelectInstance, SelectProps & {controlId:string; 
         draftOptions.current = retained;
         update(next, event);
       }}/>}
-  />;
+  /></div>;
 });
 
 const SelectField = forwardRef<SelectInstance,SelectProps>((props,ref) => {

@@ -16,9 +16,9 @@ export default function GroupState() {
     <div>
       <p>Controlled: parent accepts updates {accepted}</p>
       <MpRadio.Group value={accepted} onValueChange={setAccepted} options={options} readOnly={readOnly} />
-      <MpButton size="sm" onClick={() => setReadOnly(previous => !previous)}>
-        {readOnly ? "Unlock" : "Read only"}
-      </MpButton>
+      <MpCheckbox checked={readOnly} onValueChange={next => setReadOnly(next === true)}>
+        Read only
+      </MpCheckbox>
     </div>
     <div>
       <p>Parent rejects updates; proposals only {proposed}</p>

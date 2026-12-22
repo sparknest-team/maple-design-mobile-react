@@ -1,71 +1,71 @@
-## Upload API
+## API
 
 Import `Upload`, `useUploader` and types `UploadProps`, `UploadInstance`, `UploadFileItem`, `UploadRequestOptions`, `UploadRejectedFile` from `@maple-design/ui-react/upload`. The stylesheet is `@maple-design/ui-react/upload/style`.
 
-### Props
+### Upload Props
 
 Each `UploadFileItem` carries a stable `uid`, `status` and `percent`, along with optional `File`, `url`, `thumbnailUrl`, `duration`, `response` and `error` fields. Local object URLs (`'object-url'`) remain valid while referenced by an accepted file or an open preview. Automatic submission starts after all selected files report `onRead`; if the field becomes `disabled` or `readOnly` mid-upload, in-flight requests still update the queue while `onProgress`, `onSuccess` and `onError` callbacks are suppressed. A `disabled` field cancels download link activation, whereas `readOnly` fields still allow downloading. If a controlled item keeps its `uid` while its `File` or `url` changes during `beforeRemove`, the new attachment can run its own removal confirmation while the older result leaves the current list intact; changing the `url` of a URL-only item cancels its previous request and ignores late callbacks; retrying the same file synchronously inside `onValueChange` supersedes the previous attempt's pending completion callback; and if `abort()` synchronously replaces a controlled entry, cancelling or removing the old entry leaves the replacement intact. Dismissing the deferred popup editor stops queued chooser, intake, removal and upload actions, while keeping a controlled editor open allows subsequent actions normally.
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `value` | `UploadFileItem[] \| null` | `undefined` | Controlled array of upload queue items. |
-| `defaultValue` | `UploadFileItem[]` | `[]` | Initial queue items in uncontrolled mode. |
-| `accept` | `string` | - | Accepted MIME types or file extensions. |
-| `multiple` | `boolean` | `false` | Allows choosing multiple files at once. |
-| `directory` | `boolean` | `false` | Enables directory selection. |
-| `capture` | `boolean \| 'user' \| 'environment'` | - | Mobile camera/microphone capture attribute. |
-| `draggable` | `boolean` | `false` | Enables drag-and-drop intake (`dragOver` persists across descendants of the same drop zone, clears when disabled, and routes nested drops to the closest enabled drop zone under the pointer). |
-| `reupload` | `boolean` | `false` | Enables replacing an existing file item. |
-| `maxFiles` | `number` | - | Maximum number of files allowed in the queue. |
-| `maxFileSize` | `number` | - | Maximum size of an individual file in bytes. |
-| `maxTotalSize` | `number` | - | Maximum combined size of all files in bytes. |
-| `autoUpload` | `boolean` | `true` | Dispatches uploads automatically after selected files finish reading. |
-| `action` | `string` | - | Target endpoint URL for the default XHR transport. |
-| `method` | `string` | `'post'` | HTTP method for the default transport. |
-| `name` | `string \| ((file: UploadFileItem) => string)` | `'file'` | Form field name or per-file field name resolver. |
-| `headers` | `UploadHeaders` | - | Request headers map or per-file sync/async resolver. |
-| `data` | `UploadData` | - | Extra form payload fields or per-file sync/async resolver. |
-| `withCredentials` | `boolean` | `false` | Sends cross-origin cookies/credentials with the default XHR request. |
-| `isSuccessResponse` | `(xhr: XMLHttpRequest, file: UploadFileItem) => boolean` | - | Custom predicate deciding whether an XHR response succeeded. |
-| `customRequest` | `UploadCustomRequest` | - | Custom upload transport returning an optional `{ abort }` handle and reporting progress/completion via options callbacks. |
-| `resolveType` | `'file' \| 'data-url' \| 'object-url'` | `'object-url'` | Local file resolution mode. |
-| `createThumbnailUrl` | `UploadCreateThumbnailUrl` | - | Custom sync or async thumbnail URL generator. |
-| `listType` | `'text' \| 'picture' \| 'picture-card'` | `'text'` | Visual file list layout. |
-| `imageFit` | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | `'cover'` | Object-fit mode for thumbnail images. |
-| `triggerPosition` | `'before' \| 'after'` | `'after'` | Places the upload trigger before or after the file list. |
-| `initialTriggerInteractive` | `boolean` | `false` | Marks the trigger interactive during initial render. |
-| `requestChoose` | `(chooseFile: () => Promise<void>, event: Event) => void \| Promise<void>` | - | Intercepts trigger activation before opening the file chooser. |
-| `preview` | `boolean` | `true` | Enables built-in image and video previewing. |
-| `showFileList` | `boolean` | `true` | Shows or hides the file queue list. |
-| `showUploadButton` | `boolean` | `true` | Shows or hides the upload trigger button. |
-| `showPreviewButton` | `boolean` | `true` | Shows preview controls on file items. |
-| `showRemoveButton` | `boolean` | `true` | Shows remove controls on file items. |
-| `showRetryButton` | `boolean` | `true` | Shows retry controls on failed items. |
-| `showCancelButton` | `boolean` | `true` | Shows cancel controls on in-flight items. |
-| `showDownloadButton` | `boolean` | `false` | Shows download controls on uploaded items. |
-| `beforeAdd` | `(files: File[]) => File[] \| Promise<File[]>` | - | Filters or transforms raw `File` arrays before intake. |
-| `beforeRead` | `(file: File) => boolean \| File \| Promise<boolean \| File>` | - | Validates or replaces an individual `File` before reading. |
-| `beforeUpload` | `(file: UploadFileItem) => boolean \| File \| Blob \| Promise<boolean \| File \| Blob>` | - | Validates or replaces the payload before uploading. |
-| `beforeRemove` | `(file: UploadFileItem, fileList: UploadFileItem[]) => boolean \| Promise<boolean>` | - | Confirmation guard before removing an item. |
-| `elevation` | `boolean \| number` | `false` | Surface shadow elevation level. |
-| `ripple` | `boolean` | `true` | Enables press ripple feedback. |
-| `disabled` | `boolean` | `undefined` | Disables uploading, removing and downloading. |
-| `status` | `SemanticStatus` | `undefined` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
-| `readOnly` | `boolean` | `undefined` | Prevents queue modifications while keeping preview and download available. |
-| `editMode` | `'direct' \| 'popup'` | `'direct'` | In-place direct editing or deferred popup draft editing. |
-| `open` | `boolean` | `undefined` | Controlled visibility of the deferred popup editor. |
-| `defaultOpen` | `boolean` | `false` | Initial visibility of the deferred popup editor. |
-| `openTriggerTarget` | `'field' \| 'icon'` | `'field'` | Pointer target for opening the deferred popup editor. |
-| `popupContainer` | `string \| HTMLElement \| false` | - | Mount container for preview and deferred editor popups. |
-| `beforeCommit` | `FormBeforeFieldCommit<UploadFileItem[] \| null>` | - | Guard run before committing a deferred popup draft. |
-| `clearable` | `boolean` | `false` | Enables clearing the draft inside the popup editor. |
-| `emptyValue` | `UploadFileItem[] \| null \| (() => UploadFileItem[] \| null)` | `undefined` | Value or factory written when cleared. |
-| `emptyValues` | `readonly unknown[]` | - | Custom values treated as empty. |
-| `placeholder` | `string` | - | Trigger placeholder text when empty in popup editing. |
-| `readPretty` | `boolean` | `undefined` | Renders a read-pretty file summary. |
-| `emptyText` | `string` | `'-'` | Empty placeholder text in `readPretty` mode. |
+| `value` | Controlled array of upload queue items. | `UploadFileItem[] \| null` | `undefined` |
+| `defaultValue` | Initial queue items in uncontrolled mode. | `UploadFileItem[]` | `[]` |
+| `accept` | Accepted MIME types or file extensions. | `string` | - |
+| `multiple` | Allows choosing multiple files at once. | `boolean` | `false` |
+| `directory` | Enables directory selection. | `boolean` | `false` |
+| `capture` | Mobile camera/microphone capture attribute. | `boolean \| 'user' \| 'environment'` | - |
+| `draggable` | Enables drag-and-drop intake (`dragOver` persists across descendants of the same drop zone, clears when disabled, and routes nested drops to the closest enabled drop zone under the pointer). | `boolean` | `false` |
+| `reupload` | Enables replacing an existing file item. | `boolean` | `false` |
+| `maxFiles` | Maximum number of files allowed in the queue. | `number` | - |
+| `maxFileSize` | Maximum size of an individual file in bytes. | `number` | - |
+| `maxTotalSize` | Maximum combined size of all files in bytes. | `number` | - |
+| `autoUpload` | Dispatches uploads automatically after selected files finish reading. | `boolean` | `true` |
+| `action` | Target endpoint URL for the default XHR transport. | `string` | - |
+| `method` | HTTP method for the default transport. | `string` | `'post'` |
+| `name` | Form field name or per-file field name resolver. | `string \| ((file: UploadFileItem) => string)` | `'file'` |
+| `headers` | Request headers map or per-file sync/async resolver. | `UploadHeaders` | - |
+| `data` | Extra form payload fields or per-file sync/async resolver. | `UploadData` | - |
+| `withCredentials` | Sends cross-origin cookies/credentials with the default XHR request. | `boolean` | `false` |
+| `isSuccessResponse` | Custom predicate deciding whether an XHR response succeeded. | `(xhr: XMLHttpRequest, file: UploadFileItem) => boolean` | - |
+| `customRequest` | Custom upload transport returning an optional `{ abort }` handle and reporting progress/completion via options callbacks. | `UploadCustomRequest` | - |
+| `resolveType` | Local file resolution mode. | `'file' \| 'data-url' \| 'object-url'` | `'object-url'` |
+| `createThumbnailUrl` | Custom sync or async thumbnail URL generator. | `UploadCreateThumbnailUrl` | - |
+| `listType` | Visual file list layout. | `'text' \| 'picture' \| 'picture-card'` | `'text'` |
+| `imageFit` | Object-fit mode for thumbnail images. | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | `'cover'` |
+| `triggerPosition` | Places the upload trigger before or after the file list. | `'before' \| 'after'` | `'after'` |
+| `initialTriggerInteractive` | Marks the trigger interactive during initial render. | `boolean` | `false` |
+| `requestChoose` | Intercepts trigger activation before opening the file chooser. | `(chooseFile: () => Promise<void>, event: Event) => void \| Promise<void>` | - |
+| `preview` | Enables built-in image and video previewing. | `boolean` | `true` |
+| `showFileList` | Shows or hides the file queue list. | `boolean` | `true` |
+| `showUploadButton` | Shows or hides the upload trigger button. | `boolean` | `true` |
+| `showPreviewButton` | Shows preview controls on file items. | `boolean` | `true` |
+| `showRemoveButton` | Shows remove controls on file items. | `boolean` | `true` |
+| `showRetryButton` | Shows retry controls on failed items. | `boolean` | `true` |
+| `showCancelButton` | Shows cancel controls on in-flight items. | `boolean` | `true` |
+| `showDownloadButton` | Shows download controls on uploaded items. | `boolean` | `false` |
+| `beforeAdd` | Filters or transforms raw `File` arrays before intake. | `(files: File[]) => File[] \| Promise<File[]>` | - |
+| `beforeRead` | Validates or replaces an individual `File` before reading. | `(file: File) => boolean \| File \| Promise<boolean \| File>` | - |
+| `beforeUpload` | Validates or replaces the payload before uploading. | `(file: UploadFileItem) => boolean \| File \| Blob \| Promise<boolean \| File \| Blob>` | - |
+| `beforeRemove` | Confirmation guard before removing an item. | `(file: UploadFileItem, fileList: UploadFileItem[]) => boolean \| Promise<boolean>` | - |
+| `elevation` | Surface shadow elevation level. | `boolean \| number` | `false` |
+| `ripple` | Enables press ripple feedback. | `boolean` | `true` |
+| `disabled` | Disables uploading, removing and downloading. | `boolean` | `undefined` |
+| `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `undefined` |
+| `readOnly` | Prevents queue modifications while keeping preview and download available. | `boolean` | `undefined` |
+| `editMode` | In-place direct editing or deferred popup draft editing. | `'direct' \| 'popup'` | `'direct'` |
+| `open` | Controlled visibility of the deferred popup editor. | `boolean` | `undefined` |
+| `defaultOpen` | Initial visibility of the deferred popup editor. | `boolean` | `false` |
+| `openTriggerTarget` | Pointer target for opening the deferred popup editor. | `'field' \| 'icon'` | `'field'` |
+| `popupContainer` | Mount container for preview and deferred editor popups. | `string \| HTMLElement \| false` | - |
+| `beforeCommit` | Guard run before committing a deferred popup draft. | `FormBeforeFieldCommit<UploadFileItem[] \| null>` | - |
+| `clearable` | Enables clearing the draft inside the popup editor. | `boolean` | `false` |
+| `emptyValue` | Value or factory written when cleared. | `UploadFileItem[] \| null \| (() => UploadFileItem[] \| null)` | `undefined` |
+| `emptyValues` | Custom values treated as empty. | `readonly unknown[]` | - |
+| `placeholder` | Trigger placeholder text when empty in popup editing. | `string` | - |
+| `readPretty` | Renders a read-pretty file summary. | `boolean` | `undefined` |
+| `emptyText` | Empty placeholder text in `readPretty` mode. | `string` | `'-'` |
 
-### Render Props
+### Upload Slots
 
 Only clicks inside the DOM trigger run the default file chooser automatically; controls rendered inside a `Portal` should call `scope.chooseFile()` explicitly.
 
@@ -76,7 +76,7 @@ Only clicks inside the DOM trigger run the default file chooser automatically; c
 | `renderRemoveButton` | `(scope: UploadItemSlotProps) => ReactNode` | Customizes the per-item remove control. |
 | `renderRead` | `(scope: { value: UploadFileItem[] \| null; text: string }) => ReactNode` | Customizes the `readPretty` file summary. |
 
-### Event Callbacks
+### Upload Events
 
 Progress and completion callbacks carry the current queue entry's latest filename, URL and metadata.
 
@@ -95,7 +95,7 @@ Progress and completion callbacks carry the current queue entry's latest filenam
 | `onPreview` | `(file: UploadFileItem, event: UploadPreviewEvent) => void` | Fired when previewing an item; call `event.preventDefault()` to handle previewing yourself. |
 | `onOpenChange` | `(open: boolean) => void` | Fired when the deferred popup editor requests to open or close. |
 
-### Instance Methods
+### Upload Methods
 
 `ref` exposes `UploadInstance`. Calling `abort()` without a file cancels active requests and stops queued automatic uploads; files that have not yet started keep their status and can be submitted manually via `submit()`.
 
@@ -113,3 +113,102 @@ Progress and completion callbacks carry the current queue entry's latest filenam
 | `getFiles` | `(status?: UploadStatus) => UploadFileItem[]` | Returns cloned queue entries, optionally filtered by `UploadStatus`. |
 | `preview` | `(file: UploadFileItem) => void` | Opens the built-in preview for `file` (including standalone items outside the queue). |
 | `closePreview` | `() => void` | Closes the currently open built-in preview modal. |
+
+## Types
+
+```ts
+import {
+  Upload,
+  useUploader,
+  type UploadBeforeRead,
+  type UploadBeforeRemove,
+  type UploadBeforeUpload,
+  type UploadCapture,
+  type UploadCreateThumbnailUrl,
+  type UploadCustomRequest,
+  type UploadData,
+  type UploadEmits,
+  type UploadExpose,
+  type UploadFileItem,
+  type UploadHeaders,
+  type UploadImageFit,
+  type UploadInstance,
+  type UploadIsSuccessResponse,
+  type UploadItemSlotProps,
+  type UploadListType,
+  type UploadPreviewEvent,
+  type UploadProgressEvent,
+  type UploadProps,
+  type UploadRejectedFile,
+  type UploadRejectedReason,
+  type UploadRenderFile,
+  type UploadRequest,
+  type UploadRequestChoose,
+  type UploadRequestOptions,
+  type UploadResolveType,
+  type UploadSlots,
+  type UploadStatus,
+  type UploadStyleProps,
+  type UploadThumbnailOptions,
+  type UploadTriggerPosition,
+  type UploadTriggerSlotProps,
+  type UploadUseUploaderOptions,
+} from '@maple-design/ui-react'
+```
+
+## CSS Variables
+
+<!-- component-css-variables:start -->
+
+Use these variables to customize the component. Defaults may vary by the selector condition shown. Each variable applies to the corresponding size, variant and interaction states.
+
+<div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
+
+| Variable | Default / condition | Affected styles |
+| --- | --- | --- |
+| `--mp-upload-action-size` | `var(--mp-sys-control-touch-target)` | `height`, `width` |
+| `--mp-upload-active-color` | `var(--mp-sys-color-action-primary)` | `accent-color`, `border-color` |
+| `--mp-upload-background-color` | `var(--mp-sys-color-surface-default)` | `background` |
+| `--mp-upload-border-color` | `var(--mp-sys-color-border-default)` | `border` |
+| `--mp-upload-border-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
+| `--mp-upload-card-size` | `calc(var(--mp-sys-control-height-md) * 2)` | `height`, `min-height`, `width` |
+| `--mp-upload-disabled-opacity` | `0.56` | `opacity` |
+| `--mp-upload-duration-background-color` | `var(--mp-sys-color-surface-tooltip)` | `background` |
+| `--mp-upload-duration-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-upload-duration-font-size` | `var(--mp-sys-font-size-sm)` | `font-size` |
+| `--mp-upload-duration-padding` | `var(--mp-sys-space-1) var(--mp-sys-space-2)` | `padding` |
+| `--mp-upload-duration-border-radius` | `var(--mp-sys-radius-sm)` | `border-radius` |
+| `--mp-upload-error-color` | `var(--mp-sys-color-content-danger)` | `border-color`, `color` |
+| `--mp-upload-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
+| `--mp-upload-gap` | `var(--mp-sys-space-4)` | `gap` |
+| `--mp-upload-hover-background-color` | `var(--mp-sys-color-state-hover)` | `background` |
+| `--mp-upload-item-min-height` | `var(--mp-sys-control-height-md)` | `min-height` |
+| `--mp-upload-item-padding` | `var(--mp-sys-space-4)` | `padding` |
+| `--mp-upload-progress-height` | `var(--mp-sys-space-2)` | `height` |
+| `--mp-upload-secondary-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-upload-status-danger-color` | `var(--mp-sys-color-status-danger)` | `background`, `border-color` |
+| `--mp-upload-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `border-color` |
+| `--mp-upload-status-primary-color` | `var(--mp-sys-color-action-primary)` | `background`, `border-color` |
+| `--mp-upload-status-secondary-color` | `var(--mp-sys-color-content-secondary)` | `background`, `border-color` |
+| `--mp-upload-status-success-color` | `var(--mp-sys-color-status-success)` | `background`, `border-color` |
+| `--mp-upload-status-tertiary-color` | `var(--mp-sys-color-content-tertiary)` | `background`, `border-color` |
+| `--mp-upload-status-warning-color` | `var(--mp-sys-color-status-warning)` | `background`, `border-color` |
+| `--mp-upload-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-upload-thumb-size` | `var(--mp-sys-control-height-lg)` | `height`, `width` |
+| `--mp-upload-trigger-draggable-min-height` | `calc(var(--mp-sys-control-height-md) * 2)` | `min-height` |
+| `--mp-upload-trigger-min-height` | `var(--mp-sys-control-height-md)` | `min-height` |
+| `--mp-upload-trigger-padding-horizontal` | `var(--mp-sys-space-6)` | `padding-inline` |
+
+</div>
+
+Apply overrides to the rendered component root or the actual popup ancestor. For example, add the following class to that element and replace the value as needed:
+
+```css
+.component-theme {
+  --mp-upload-action-size: var(--mp-sys-control-touch-target);
+}
+```
+
+Explicit inline styles and props that write the same CSS property take precedence over stylesheet defaults. When rendered through a Portal, ordinary CSS variables inherit from the actual DOM mount location. When using ThemeProvider, follow its local-theme and popup configuration rules. Override the component variable directly for local styling; root-level aliases are not recalculated merely because a descendant system variable changes. Internal variables are not public APIs.
+
+<!-- component-css-variables:end -->

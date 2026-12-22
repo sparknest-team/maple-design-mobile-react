@@ -19,6 +19,7 @@ import { FieldDecorator } from "../_components/FieldDecorator";
 import { captureTextSelection, displayText, normalizeTextInputValue, resolveTextLimit } from "../utils/text-input-value";
 import { FormFieldContext, mergeDescription, useFieldEmptyValues, useFormErrorDescription, useFormField } from "../form/context";
 import { FieldEditor } from "../_components/FieldEditor";
+import { fieldReadClass } from "../_components/field-edit-mode";
 import { TextEditorContext, useTextEditorEvents } from "../_components/text-editor-events";
 import { NativeTextarea } from "./NativeTextarea";
 import { resolveTextareaAutoSize } from "./sizing";
@@ -185,8 +186,8 @@ export const Textarea = forwardRef<TextareaInstance, TextareaProps>(
     if (readPretty) {
       const text = display ? display : emptyText;
       return (
-        <div className={["mp-textarea", className].filter(Boolean).join(" ")} style={style}>
-          <div id={id} onClick={domClickHandler(onClick)} onClickCapture={domClickHandler(onClickCapture)} className="mp-field-presentation__read"
+        <div className={["mp-textarea", "mp-textarea--read-pretty", "mp-field-presentation-host", className].filter(Boolean).join(" ")} style={style}>
+          <div id={id} onClick={domClickHandler(onClick)} onClickCapture={domClickHandler(onClickCapture)} className={fieldReadClass(merged.size, settings.size)}
             aria-label={ariaLabel ?? native["aria-label"]}
             aria-labelledby={native["aria-labelledby"]}
             aria-describedby={native["aria-describedby"]}
@@ -303,7 +304,7 @@ export const Textarea = forwardRef<TextareaInstance, TextareaProps>(
     if (editMode !== "direct") {
       const name = ariaLabel ?? native["aria-label"];
       const labelledBy = native["aria-labelledby"] ?? (name ? undefined : settings.labelId);
-      return <div className={["mp-textarea", className].filter(Boolean).join(" ")} style={style}>
+      return <div className={["mp-textarea", `mp-textarea--${editMode}`, "mp-field-presentation-host", className].filter(Boolean).join(" ")} style={style}>
         <FieldEditor intent="input" key={editMode} editorRef={editor} referenceEvents={{ onClick: domClickHandler(onClick), onClickCapture: domClickHandler(onClickCapture) }}
           options={{ ...props, editMode, open, defaultOpen, beforeCommit, onOpenChange, popupContainer,
             "aria-label": name, "aria-labelledby": labelledBy }}

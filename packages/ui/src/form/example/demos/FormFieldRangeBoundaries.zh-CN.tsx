@@ -38,7 +38,6 @@ export default function FormFieldRangeBoundaries() {
         <MpFormItem field="days" label="跨月日期">
           <MpDateRange
             value={model.days}
-            panelType="calendar"
             valueFormat="YYYY-MM-DD"
             disabledDate={disabledDay}
             onValueChange={(v) => setModel((prev) => ({ ...prev, days: Array.isArray(v) ? v : [] }))}
@@ -47,7 +46,6 @@ export default function FormFieldRangeBoundaries() {
         <MpFormItem field="months" label="跨年月份">
           <MpDateRange
             value={model.months}
-            panelType="calendar"
             type="month"
             valueFormat="YYYY-MM"
             disabledDate={disabledMonth}
@@ -57,7 +55,6 @@ export default function FormFieldRangeBoundaries() {
         <MpFormItem field="years" label="跨页年份">
           <MpDateRange
             value={model.years}
-            panelType="calendar"
             type="year"
             valueFormat="YYYY"
             disabledDate={disabledYear}

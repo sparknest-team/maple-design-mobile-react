@@ -6,13 +6,19 @@
 
 ## Appearance and presentation
 
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+<demo src="../example/demos/Appearance.en-US.tsx"></demo>
+
 ### Form control size comparison
 
 <demo src="../../field-decorator/example/demos/ControlSizes.en-US.tsx"></demo>
 
 ### Field appearance and nested options
 
-Toggle the floating hint, error state, and border to see how they affect the time field.
+Toggle the floating hint and error state to see how they affect the time field.
 
 <demo src="../example/demos/FieldAppearance.en-US.tsx"></demo>
 
@@ -121,33 +127,3 @@ Use inclusive `min`/`max` bounds together with the three disabled callbacks.
 ### Actions Slots
 
 <demo src="../example/demos/PickerActions.en-US.tsx"></demo>
-
-## Additional examples
-
-### Editor trigger size and loading
-
-<demo src="../example/demos/EditorTriggerAppearance.en-US.tsx"></demo>
-
-### Direct-edit visible wheel columns
-
-<demo src="../example/demos/VisibleTimeWheels.en-US.tsx"></demo>
-
-### Required time with a custom empty value
-
-<demo src="../example/demos/RequiredTime.en-US.tsx"></demo>
-
-### Rejected controlled close
-
-<demo src="../example/demos/RejectedClose.en-US.tsx"></demo>
-
-### Pickup schedule
-
-<demo src="../example/demos/TimeDemo.en-US.tsx"></demo>
-
-### Guard an explicit save
-
-<demo src="../example/demos/SaveGuard.en-US.tsx"></demo>
-
-### Panel options overview
-
-<demo src="../example/demos/TimePickerOptions.en-US.tsx"></demo>

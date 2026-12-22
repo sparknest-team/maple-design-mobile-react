@@ -13,16 +13,25 @@ export default function VisibleDeliveryColumns() {
   const [changes, setChanges] = useState(0);
   return (
     <div>
-      <label>
-        显示列数
-        <select value={count} onChange={event => setCount(Number(event.target.value))}>
-          <option value={1}>1</option><option value={2}>2</option><option value={3}>3</option>
-        </select>
-      </label>
-      <label>
-        <input type="checkbox" checked={compact} onChange={event => setCompact(event.target.checked)} />
-        紧凑行高
-      </label>
+      <MpSpace wrap align="center">
+        <MpRadio.Group
+          variant="enclosed"
+          size="sm"
+          aria-label="显示列数"
+          value={count}
+          options={[
+            { label: "1", value: 1 },
+            { label: "2", value: 2 },
+            { label: "3", value: 3 },
+          ]}
+          onValueChange={next => {
+            if (typeof next === "number") setCount(next);
+          }}
+        />
+        <MpCheckbox checked={compact} onValueChange={next => setCompact(next === true)}>
+          紧凑行高
+        </MpCheckbox>
+      </MpSpace>
       <MpPicker columns={columns} value={initial} columnsCount={count} optionHeight={compact ? 32 : 44}
         optionCount={compact ? 4 : 6} title="安排配送"
         columnLabels={["星期", "时段", "方式"]}

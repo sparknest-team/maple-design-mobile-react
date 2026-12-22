@@ -12,10 +12,9 @@ export default function DisabledDeliveryWheel() {
   const [value, setValue] = useState<PickerValue[]>(["am"]);
   return (
     <div>
-      <label>
-        <input type="checkbox" checked={locked} onChange={event => setLocked(event.target.checked)} />
+      <MpCheckbox checked={locked} onValueChange={next => setLocked(next === true)}>
         锁定时段
-      </label>
+      </MpCheckbox>
       <MpPicker columns={slots} disabled={locked} value={value} onValueChange={setValue}
         title="配送时段" columnLabels={["配送时段"]} />
     </div>

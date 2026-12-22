@@ -19,11 +19,11 @@ export default function DateRangeStringModels() {
         <MpDate aria-label="月份字符串" editMode="direct" type="month" defaultValue="2026-09"
           format="YYYY-MM" valueFormat="YYYY-MM" onValueChange={value => setMonth(JSON.stringify(value))} />
         <output aria-label="已保存月份">{month}</output>
-        <MpDate aria-label="隐藏年份的完整日期" editMode="popup" panelType="picker" dateFields={monthDayFields}
+        <MpDate aria-label="隐藏年份的完整日期" editMode="popup" interactiveMode="picker" dateFields={monthDayFields}
           defaultValue="2024-02-28" format="MM-DD" valueFormat="YYYY-MM-DD"
           onValueChange={value => setFullDate(JSON.stringify(value))} />
         <output aria-label="已保存完整日期">{fullDate}</output>
-        <MpDateRange aria-label="隐藏年份的完整日期范围" editMode="popup" panelType="picker" rangeGrouping="endpoint"
+        <MpDateRange aria-label="隐藏年份的完整日期范围" editMode="popup" interactiveMode="picker" rangeGrouping="endpoint"
           dateFields={monthDayFields} defaultValue={["2024-02-28", "2024-03-01"]} format="MM-DD" valueFormat="YYYY-MM-DD"
           onValueChange={value => setFullRange(JSON.stringify(value))} />
         <output aria-label="已保存完整日期范围">{fullRange}</output>

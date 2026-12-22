@@ -6,6 +6,7 @@ import { fieldsetDisablesControl, useFieldsetDisabled } from "../_utils/use-fiel
 import { forwardRef, useImperativeHandle,useMemo,useRef,useState,type ReactNode } from "react";
 import { useFormField,FormFieldContext,mergeDescription,useFieldEmptyValues } from "../form/context";
 import { FieldEditor,type EditorOptions,type FieldEditorHandle } from "../_components/FieldEditor";
+import { fieldReadClass } from "../_components/field-edit-mode";
 import { useInputGroup } from "../input/context";
 import { optionCatalog,optionKey } from "../select/options";
 import { parseMentionParts } from "./token-codec";
@@ -26,7 +27,7 @@ export interface MentionProps extends Omit<ControlProps,"value"|"onChange">,Edit
 const MentionComponent = forwardRef<MentionInstance, MentionProps>(function Mention({onValueChange,...props}, ref) {
   const {settings,controlId}=useFormField(props.id);
   useFieldEmptyValues(settings, props.emptyValues);
-  const {disabled,readOnly}=useInputGroup(props);
+  const {disabled,readOnly,size}=useInputGroup(props);
   const mode=props.editMode ?? settings.editMode ?? "direct";
   const pretty=props.readPretty ?? settings.readPretty;
   const [fieldReference,setFieldReference]=useState<HTMLElement | null>(null);
@@ -100,7 +101,7 @@ const MentionComponent = forwardRef<MentionInstance, MentionProps>(function Ment
   if (pretty) {
     const empty=props.emptyValues ?? settings.emptyValues ?? ["",null,undefined];
     const readingText=empty.includes(value) ? props.emptyText ?? settings.emptyText ?? "-" : text;
-    return <div className={["mp-field-presentation__read", props.className].filter(Boolean).join(" ")} style={props.style} id={controlId} aria-label={props["aria-label"]}
+    return <div className={fieldReadClass(size, settings.size, props.className)} style={props.style} id={controlId} aria-label={props["aria-label"]}
       aria-labelledby={shared["aria-labelledby"]} aria-describedby={shared["aria-describedby"]} aria-busy={shared.loading || undefined}>
       {props.renderRead ? props.renderRead({value,text:readingText}) : readingText}</div>;
   }
@@ -110,7 +111,7 @@ const MentionComponent = forwardRef<MentionInstance, MentionProps>(function Ment
       onFocus={e=>{props.onFocus?.(e);settings.notify?.("focus");}} onBlur={e=>{props.onBlur?.(e);settings.notify?.("blur");}}
       onClear={e=>{props.onClear?.(e);settings.notify?.("clear");}}/>
   </FormFieldContext.Provider>;
-  return <div ref={setFieldReference} className={props.className} style={props.style}>
+  return <div ref={setFieldReference} className={["mp-mention", `mp-mention--${mode}`, "mp-field-presentation-host", props.className].filter(Boolean).join(" ")} style={props.style}>
     <FieldEditor intent="input" id={controlId} editorRef={editor} options={{...shared,editMode:mode,open,onOpenChange}} value={value} text={text}
       blocked={disabled || readOnly}
       publish={next=>publish(next,draftLabels.current)}

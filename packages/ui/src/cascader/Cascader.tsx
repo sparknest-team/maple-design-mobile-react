@@ -8,6 +8,7 @@ import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref, type ReactNode } from "react";
 import { useI18n } from "../locale-provider/LocaleProvider";
 import { FieldEditor, type EditorEvent, type EditorOptions, type FieldEditorHandle } from "../_components/FieldEditor";
+import { fieldReadClass } from "../_components/field-edit-mode";
 import { SelectedOptions } from "../_components/SelectedOptions";
 import { cloneEditorValue, sameEditorSnapshot } from "../_components/clone-editor-value";
 import { mergeDescription, useFieldEmptyValues, useFormField } from "../form/context";
@@ -266,8 +267,10 @@ const CascaderField = forwardRef<CascaderExpose,CascaderProps>((props,ref) => {
   }
   if (props.readPretty ?? settings.readPretty) {
     const readText = text || (props.emptyText ?? settings.emptyText ?? "-");
-    return <div role="group" id={controlId} className="mp-field-presentation__read"
-      aria-busy={busy || undefined} {...names}>{props.renderRead ? props.renderRead({value, text: readText}) : readText}</div>;
+    return <div className="mp-cascader mp-cascader--read-pretty mp-field-presentation-host">
+      <div role="group" id={controlId} className={fieldReadClass(group.size, settings.size)}
+        aria-busy={busy || undefined} {...names}>{props.renderRead ? props.renderRead({value, text: readText}) : readText}</div>
+    </div>;
   }
   if (mode === "direct") return <DirectCascader referenceRef={attachReference}
     onActivateOption={origin => activateOption.current?.(origin) ?? false}
@@ -297,12 +300,12 @@ const CascaderField = forwardRef<CascaderExpose,CascaderProps>((props,ref) => {
     text={text} placeholder={props.placeholder} busy={busy}
     onClear={props.clearable && selectedItems.length > 0 ? clearDirect : undefined}
     renderEditor={(id, commitSelection, canInteract, query, listId, active) => renderEditor(value, next => commitSelection(() => publish(next)), false, id, readValue, query, listId, active, canInteract)} />;
-  return <FieldEditor<FieldValue> referenceRef={attachReference} panelTitle={t("pickerTitle")} referenceEvents={{ onFocus: props.onFocus, onBlur: props.onBlur, onKeyDown: props.onKeyDown }} editorRef={editor} id={controlId} value={value} text={text}
+  return <div className={`mp-cascader mp-cascader--${mode} mp-field-presentation-host`}><FieldEditor<FieldValue> referenceRef={attachReference} panelTitle={t("pickerTitle")} referenceEvents={{ onFocus: props.onFocus, onBlur: props.onBlur, onKeyDown: props.onKeyDown }} editorRef={editor} id={controlId} value={value} text={text}
     options={{ ...props, ...names }} blocked={!!(group.disabled || group.readOnly)}
     referenceLoading={busy} referenceFeedback={<InputPendingFeedback />}
     equal={matchesFieldSnapshot} valid={() => !busy} publish={publish} publishSelection={(props.needConfirm ?? props.multiple) ? undefined : publish}
     clear={props.clearable ? clearDraft : undefined} onStageClear={props.onClear} clearDisabled={busy} copyValue={cloneEditorValue} showAuxiliaryActions={props.multiple}
-    renderField={renderPopup} />;
+    renderField={renderPopup} /></div>;
 
 });
 export const Cascader = Object.assign(withPropsDefaults<CascaderProps,CascaderExpose>(CascaderField,cascaderProps), { CascaderPanel });

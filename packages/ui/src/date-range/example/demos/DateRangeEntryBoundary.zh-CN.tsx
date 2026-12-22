@@ -15,15 +15,24 @@ export default function DateRangeEntryBoundary() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <p>仅允许选择 2025 年 2 月；移除限制不会改变已有选中值。</p>
-      <MpButton onClick={() => setLimited(prev => !prev)}>
-        {limited ? "移除日期限制" : "恢复日期限制"}
-      </MpButton>
+      <MpCheckbox editMode="direct" checked={limited} onValueChange={next => setLimited(next === true)}>
+        限制在 2025 年 2 月
+      </MpCheckbox>
       <p>切换周起始日：表头与日期列一起更新，不改变选中值。</p>
-      <MpSpace wrap>
-        <MpButton variant={week === 0 ? "tonal" : "outline"} onClick={() => setWeek(0)}>周日起始</MpButton>
-        <MpButton variant={week === 1 ? "tonal" : "outline"} onClick={() => setWeek(1)}>周一起始</MpButton>
-        <MpButton variant={week === 6 ? "tonal" : "outline"} onClick={() => setWeek(6)}>周六起始</MpButton>
-      </MpSpace>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="周起始日"
+        value={week}
+        options={[
+          { label: "周日起始", value: 0 },
+          { label: "周一起始", value: 1 },
+          { label: "周六起始", value: 6 },
+        ]}
+        onValueChange={next => {
+          if (next === 0 || next === 1 || next === 6) setWeek(next);
+        }}
+      />
       <div>
         <p>范围字段：管理输入、浮层和确认流程。</p>
         <MpDateRange
@@ -33,7 +42,6 @@ export default function DateRangeEntryBoundary() {
           editMode="direct"
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
-          panelType="calendar"
           dayStartOfWeek={week}
         />
       </div>
@@ -48,7 +56,6 @@ export default function DateRangeEntryBoundary() {
           onValueChange={setPanelValue}
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
-          presentation="calendar"
           dayStartOfWeek={week}
           disableConfirm={false}
           disabledDate={disabledEnd}

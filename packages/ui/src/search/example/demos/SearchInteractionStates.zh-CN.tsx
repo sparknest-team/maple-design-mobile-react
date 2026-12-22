@@ -5,15 +5,21 @@ export default function SearchInteractionStates() {
   const [state, setState] = useState("normal");
   return (
     <div>
-      <label>
-        字段状态
-        <select value={state} onChange={event => setState(event.target.value)}>
-          <option value="normal">可编辑</option>
-          <option value="disabled">禁用</option>
-          <option value="readonly">只读</option>
-          <option value="reading">阅读</option>
-        </select>
-      </label>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="字段状态"
+        value={state}
+        options={[
+          { label: "可编辑", value: "normal" },
+          { label: "禁用", value: "disabled" },
+          { label: "只读", value: "readonly" },
+          { label: "阅读", value: "reading" },
+        ]}
+        onValueChange={next => {
+          if (typeof next === "string") setState(next);
+        }}
+      />
       <MpSearch ariaLabel="资源关键词" readPretty={state === "reading"}
         disabled={state === "disabled"} readOnly={state === "readonly"} defaultValue="设备 B"
         renderRead={({ text }) => <strong>当前关键词: {text || "—"}</strong>}

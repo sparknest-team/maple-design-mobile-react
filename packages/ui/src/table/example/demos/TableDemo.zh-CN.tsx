@@ -24,19 +24,19 @@ export default function DispatchManifest() {
     <MpTable stickyHeader columnResizable {...config}
     data={southOnly ? shipments.filter(row => row.id === "B01") : shipments}
     renderActions={({dataIndex}) => dataIndex === "warehouse.name" && (
-      <button type="button" aria-pressed={southOnly} onClick={() => setSouthOnly(!southOnly)}>只看南仓</button>
+      <MpCheckbox size="sm" checked={southOnly} onValueChange={next => setSouthOnly(next === true)}>只看南仓</MpCheckbox>
     )}
     summary summaryText="本页合计"
     extraColumn={{width: 72}}
     renderExtraHeader={() => "操作"}
     renderExtraCell={({record}) => (
-      <button type="button" aria-label={`选择 ${record.id}`} onClick={() => setSelected(record.id)}>选择</button>
+      <MpButton size="xs" aria-label={`选择 ${record.id}`} onClick={() => setSelected(record.id)}>选择</MpButton>
     )}
     pagination={{ defaultPageSize: 1 }}
     renderPagination={({ page, pageSize, total, onChange }) => <>
-      <button type="button" disabled={page === 1} onClick={() => onChange(page - 1)}>上一页</button>
+      <MpButton size="xs" disabled={page === 1} onClick={() => onChange(page - 1)}>上一页</MpButton>
       <span>{page} / {Math.ceil(total / pageSize)}</span>
-      <button type="button" disabled={page * pageSize >= total} onClick={() => onChange(page + 1)}>下一页</button>
+      <MpButton size="xs" disabled={page * pageSize >= total} onClick={() => onChange(page + 1)}>下一页</MpButton>
     </>} />
     <output aria-live="polite">{selected && `已选出库单 ${selected}`}</output>
   </>;

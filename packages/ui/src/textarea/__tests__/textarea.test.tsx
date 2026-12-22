@@ -3,6 +3,7 @@ import { createRef, useState } from "react";
 import { Form } from "../../form";
 import { Input } from "../../input";
 import { Loading } from "../../loading";
+import { Switch } from "../../switch";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, expect, it, vi } from "vitest";
@@ -368,8 +369,9 @@ it.each([Input, Textarea])("shows loading in read and popup modes and releases t
   const view = render(<Field {...props} loading readPretty/>);
   expect(view.container.querySelector('.mp-field-presentation__read[aria-busy=true] .mp-pending-feedback')).toBeTruthy();
   view.rerender(<Field {...props} loading editMode="popup"/>);
-  const trigger = screen.getByRole("button",{name:"Name"}) as HTMLButtonElement;
-  expect(trigger.disabled).toBe(false);
+  const trigger = screen.getByRole("button",{name:"Name"});
+  expect(trigger.tagName).toBe("DIV");
+  expect(trigger.getAttribute("aria-disabled")).toBeNull();
   expect(trigger.querySelector(".mp-pending-feedback")).toBeTruthy();
   fireEvent.click(trigger);
   const field = screen.getByRole("textbox") as HTMLInputElement;
@@ -703,4 +705,30 @@ it("discards an active composition when the owner keeps the cancelled editor ope
   fireEvent.input(next, { target: { value: "new" } });
   fireEvent.click(screen.getByRole("button", { name: "确认" }));
   expect(changed).toHaveBeenCalledExactlyOnceWith("new");
+});
+
+it("preserves component BEM host roots on div references and opens popup from explicit form labels", async () => {
+  const user = userEvent.setup();
+  const view = render(
+    <Form>
+      <Form.Item label="Safety notice">
+        <Textarea editMode="popup" defaultValue="Wear helmet" />
+      </Form.Item>
+      <Form.Item label="Notify team">
+        <Switch editMode="popup" defaultChecked />
+      </Form.Item>
+    </Form>
+  );
+  const trigger = screen.getByRole("button", { name: "Safety notice" });
+  expect(trigger.tagName).toBe("DIV");
+  expect(trigger.closest(".mp-textarea")?.className).toContain("mp-textarea--popup");
+  expect(trigger.closest(".mp-textarea")?.className).toContain("mp-field-presentation-host");
+
+  const switchTrigger = screen.getByRole("button", { name: "Notify team" });
+  expect(switchTrigger.tagName).toBe("DIV");
+  expect(switchTrigger.closest(".mp-switch")?.className).toContain("mp-switch--popup");
+  expect(switchTrigger.closest(".mp-switch")?.className).toContain("mp-field-presentation-host");
+
+  await user.click(view.getByText("Safety notice"));
+  await waitFor(() => expect(screen.getByRole("dialog", { name: "Safety notice" })).toBeTruthy());
 });

@@ -10,8 +10,7 @@ export default function NestedMenuHeight() {
   const [limit, setLimit] = useState(true);
   return (
     <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-      <label><input type="checkbox" checked={limit} onChange={event => setLimit(event.target.checked)} />
-        限制为 144 像素</label>
+      <MpCheckbox checked={limit} onValueChange={next => setLimit(next === true)}>限制为 144 像素</MpCheckbox>
       <MpMenu options={options} popupMaxHeight={limit ? 144 : false} submenuTrigger="click">
         <MpButton>选择月份</MpButton>
       </MpMenu>

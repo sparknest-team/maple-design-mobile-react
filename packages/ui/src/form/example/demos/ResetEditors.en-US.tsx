@@ -19,8 +19,8 @@ export default function ResetEditors() {
       </MpForm.Item>
     </MpForm>
     <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-      <button type="submit" form={id}>Submit form</button>
-      <button type="reset" form={id}>Reset form</button>
+      <MpButton htmlType="submit" form={id}>Submit form</MpButton>
+      <MpButton htmlType="reset" form={id}>Reset form</MpButton>
     </div>
     <output aria-label="Current model">{JSON.stringify(model)}</output>
     <p role="status">{submitted}</p>

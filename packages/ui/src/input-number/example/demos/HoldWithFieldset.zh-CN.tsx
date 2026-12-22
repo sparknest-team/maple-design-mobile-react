@@ -13,7 +13,7 @@ export default function HoldWithFieldset() {
         }} />
     </fieldset>
     {paused && <p role="status">核对库存后可继续调整数量。</p>}
-    <button type="button" disabled={!paused} onClick={() => setPaused(false)}>继续调整</button>
+    <MpButton size="sm" disabled={!paused} onClick={() => setPaused(false)}>继续调整</MpButton>
     <output aria-label="当前数量">{quantity}</output>
   </div>;
 }

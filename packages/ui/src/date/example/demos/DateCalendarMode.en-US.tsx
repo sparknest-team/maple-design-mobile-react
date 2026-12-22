@@ -1,34 +1,37 @@
 import { useState } from "react";
+import type { DateInteractiveMode } from "@maple-design/ui-react/date";
 
 type CalendarDay = string | number | Date | null | undefined;
 type CalendarSelection = CalendarDay | CalendarDay[];
-type PanelMode = "calendar" | "calendarPicker" | "picker";
 
 export default function DateCalendarMode() {
-  const [panelType, setPanelType] = useState<PanelMode>("calendar");
+  const [mode, setMode] = useState<DateInteractiveMode>("scroll");
   const [showTime, setShowTime] = useState(false);
+  const [hideYear, setHideYear] = useState(false);
   const [date, setDate] = useState<CalendarSelection>("2026-09-15");
   const [dateTime, setDateTime] = useState<CalendarSelection>("2026-09-15 10:30");
+  const dateFields = hideYear ? (["month", "day"] as const) : (["year", "month", "day"] as const);
 
   return (
-    <MpSpace direction="column" size="lg">
-      <MpFormItem layout="vertical" size="sm" label="Panel presentation">
+    <MpSpace direction="column" align="stretch" size="lg">
+      <MpFormItem layout="vertical" size="sm" label="Interactive mode (interactiveMode)">
         <MpRadioGroup
-          aria-label="Panel presentation"
+          aria-label="Interactive mode"
           variant="enclosed"
           size="sm"
           options={[
-            { label: "Calendar", value: "calendar" },
-            { label: "Calendar and wheels", value: "calendarPicker" },
-            { label: "Wheels", value: "picker" },
+            { label: "Scroll months (scroll)", value: "scroll" },
+            { label: "Paged month (page)", value: "page" },
+            { label: "Week line (line)", value: "line" },
+            { label: "Column wheel (picker)", value: "picker" },
           ]}
-          value={panelType}
+          value={mode}
           onValueChange={next => {
-            if (next === "calendar" || next === "calendarPicker" || next === "picker") setPanelType(next);
+            if (next === "scroll" || next === "page" || next === "line" || next === "picker") setMode(next);
           }}
         />
       </MpFormItem>
-      <MpSpace align="center">
+      <MpSpace wrap align="center">
         <span>Include time</span>
         <MpSwitch
           editMode="direct"
@@ -36,19 +39,42 @@ export default function DateCalendarMode() {
           value={showTime}
           onValueChange={next => setShowTime(next === true)}
         />
+        {mode === "picker" && (
+          <>
+            <span>Hide year column</span>
+            <MpSwitch
+              editMode="direct"
+              aria-label="Hide year column"
+              value={hideYear}
+              onValueChange={next => setHideYear(next === true)}
+            />
+          </>
+        )}
       </MpSpace>
       <MpDate
         editMode="popup"
         aria-label="Select date"
-        panelType={panelType}
+        interactiveMode={mode}
         showTime={showTime}
+        dateFields={dateFields}
         timeFields={["hour", "minute"]}
         format={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
         valueFormat={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
         value={showTime ? dateTime : date}
         onValueChange={showTime ? setDateTime : setDate}
-        placeholder="Select a date from the calendar or wheels"
+        placeholder="Open the date panel"
         clearable
+      />
+      <MpDatePicker
+        interactiveMode={mode}
+        showTime={showTime}
+        dateFields={dateFields}
+        timeFields={["hour", "minute"]}
+        format={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
+        valueFormat={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
+        value={showTime ? dateTime : date}
+        onValueChange={showTime ? setDateTime : setDate}
+        disableConfirm={false}
       />
       <p>Committed value: <output>{String((showTime ? dateTime : date) || "None")}</output></p>
     </MpSpace>

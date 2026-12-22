@@ -105,9 +105,10 @@ it("keeps 02:30 selectable on Lord Howe after the half-hour DST gap", () => {
   const onValueChange = vi.fn();
   const view = render(<DateRangePicker {...common} defaultValue={[start, end]}
     timeZone="Australia/Lord_Howe" disabled={[true, false]} onSelect={onSelect} onValueChange={onValueChange} />);
-  const unavailable = view.queryByRole("option", { name: "02:00" });
-  expect(unavailable).toBeNull();
-  fireEvent.click(view.getByRole("option", { name: "02:30" }));
+  const hours = view.getByRole("listbox", { name: "时" });
+  fireEvent.click(Array.from(hours.querySelectorAll('[role="option"]')).find(el => el.textContent === "02")!);
+  const minutes = view.getByRole("listbox", { name: "分" });
+  expect(Array.from(minutes.querySelectorAll('[role="option"]')).find(el => el.textContent === "00")).toBeUndefined();
   const expected = [start, Date.parse("2026-10-03T15:30:00Z")];
   expect(onSelect.mock.calls.map(([value]) => value)).toEqual([expected]);
   expect(onValueChange).not.toHaveBeenCalled();
@@ -128,9 +129,15 @@ it.each([
     const view = render(<DateRangePicker {...common} valueFormat={valueFormat} defaultValue={[asModel(start), asModel(end)]}
       min={Date.parse("2026-11-01T06:10:00Z")} timeZone={mode === "explicit zone" ? "America/New_York" : undefined}
       disabled={[false, true]} onSelect={onSelect} onValueChange={onValueChange} />);
-    const option = view.getByRole("option", {name:"01:30"});
+    const minutes = view.getByRole("listbox", { name: "分" });
+    const option = Array.from(minutes.querySelectorAll('[role="option"]')).find(el => el.textContent === "30")!;
     expect(option.getAttribute("aria-disabled")).not.toBe("true");
     fireEvent.click(option);
+    const seconds = view.getByRole("listbox", { name: "秒" });
+    const zeroSec = Array.from(seconds.querySelectorAll('[role="option"]')).find(el => el.textContent === "00");
+    if (zeroSec && zeroSec.getAttribute("aria-selected") !== "true") {
+      fireEvent.click(zeroSec);
+    }
 
     const expected = [asModel(Date.parse("2026-11-01T06:30:00Z")), asModel(end)];
     expect(onSelect.mock.calls.map(([value]) => value)).toEqual([expected]);

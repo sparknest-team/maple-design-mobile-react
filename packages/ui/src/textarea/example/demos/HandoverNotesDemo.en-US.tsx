@@ -10,9 +10,9 @@ export default function HandoverNotes() {
         Enter inserts a line. Clear restores the handover template. Confirm
         saves it and Escape keeps the previous note.
       </p>
-      <button type="button" onClick={() => editor.current?.select()}>
+      <MpButton size="sm" onClick={() => editor.current?.select()}>
         Select handover notes
-      </button>
+      </MpButton>
       <MpTextarea
         instanceRef={editor}
         aria-label="Handover notes"

@@ -8,17 +8,21 @@ export default function FieldScroll() {
   const [direction, setDirection] = useState<"start" | "end">("start");
 
   return <div style={{ display: "grid", gap: 12 }}>
-    <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-      <button type="button" onClick={() => form.current?.scrollToField("contact.email")}>定位主要邮箱</button>
-      <button type="button" onClick={() => form.current?.scrollToField("contact_email")}>定位备用邮箱</button>
-      <label>
-        校验滚动目标
-        <select value={direction} onChange={event => setDirection(event.currentTarget.value === "end" ? "end" : "start")}>
-          <option value="start">第一个错误</option>
-          <option value="end">最后一个错误</option>
-        </select>
-      </label>
-      <button type="button" onClick={() => { void form.current?.validate(); }}>校验并定位</button>
+    <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+      <MpButton size="sm" onClick={() => form.current?.scrollToField("contact.email")}>定位主要邮箱</MpButton>
+      <MpButton size="sm" onClick={() => form.current?.scrollToField("contact_email")}>定位备用邮箱</MpButton>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="校验滚动目标"
+        value={direction}
+        options={[
+          { label: "第一个错误", value: "start" },
+          { label: "最后一个错误", value: "end" },
+        ]}
+        onValueChange={next => setDirection(next === "end" ? "end" : "start")}
+      />
+      <MpButton size="sm" onClick={() => { void form.current?.validate(); }}>校验并定位</MpButton>
     </div>
     <div role="region" aria-label="邮箱字段滚动容器" style={{ maxHeight: 230, overflowY: "auto", paddingInline: 10 }}>
       <MpForm ref={form} model={model} layout="vertical" scrollToError={direction} scrollToErrorOffsetY={12}>

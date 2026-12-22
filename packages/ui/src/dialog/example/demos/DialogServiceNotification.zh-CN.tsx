@@ -31,11 +31,11 @@ export default function DialogServiceNotification() {
 
   return (
     <section aria-label="命令式确认通知">
-      <button type="button" disabled={notification === "通知仍在发送"} onClick={() => void openReview()}>打开确认发货对话框</button>{" "}
-      <button type="button" disabled={notification !== "通知仍在发送"} onClick={() => {
+      <MpButton disabled={notification === "通知仍在发送"} onClick={() => void openReview()}>打开确认发货对话框</MpButton>{" "}
+      <MpButton disabled={notification !== "通知仍在发送"} onClick={() => {
         complete.current?.();
         complete.current = null;
-      }}>完成发送通知</button>
+      }}>完成发送通知</MpButton>
       <p role="status">{[result, notification].filter(Boolean).join(" · ")}</p>
     </section>
   );

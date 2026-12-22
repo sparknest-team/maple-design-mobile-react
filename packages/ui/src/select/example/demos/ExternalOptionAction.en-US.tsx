@@ -21,7 +21,7 @@ export default function ExternalOptionAction() {
       virtualListProps={{ height: 120, estimatedSize: 32, buffer: 0, fixedSize: true }}
       triggerProps={{ clickOutsideToClose: false, preventFocus: true }}
       renderOption={option => <>{option.label}{open && actionHost && option.value === "north" && createPortal(
-        <button type="button" aria-expanded={showHours} onClick={() => setShowHours(shown => !shown)}>View North shop hours</button>,
+        <MpButton size="sm" aria-expanded={showHours} onClick={() => setShowHours(shown => !shown)}>View North shop hours</MpButton>,
         actionHost,
       )}</>} />
     {showHours && <p>The North shop is open from 09:00 to 18:00.</p>}

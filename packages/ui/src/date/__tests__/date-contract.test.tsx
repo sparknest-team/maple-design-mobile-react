@@ -111,6 +111,10 @@ describe('date family value and rules', () => {
         'initial-endpoint': 1,
         hosted: false,
         emptyValue: () => undefined,
+        panelType: 'picker',
+        presentation: 'picker',
+        interactiveMode: 'picker',
+        'interactive-mode': 'page',
         elevation: 2,
       }),
     ).toEqual({ elevation: 2 })

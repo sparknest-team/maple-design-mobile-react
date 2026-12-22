@@ -13,11 +13,10 @@ import type { DateProps } from "./DateField";
 import type { DatePickerProps } from "./DatePicker";
 export type DateType = NonNullable<DateProps["type"]>;
 export type DatePickerType = NonNullable<DatePickerProps["type"]>;
-export type DatePickerPresentation = NonNullable<DatePickerProps["presentation"]>;
 export type DatePickerInstance = HTMLDivElement;
 export type DateWheelOptions = NonNullable<DatePickerProps["pickerProps"]>;
 export type DatePickerField = NonNullable<DatePickerProps["dateFields"]>[number];
-export type DateCalendarInteractiveMode = NonNullable<DatePickerProps["interactiveMode"]>;
+export type DateInteractiveMode = NonNullable<DatePickerProps["interactiveMode"]>;
 export type { DatePopupOptions } from "./presentation-options";
 export type DateWeekStart = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 

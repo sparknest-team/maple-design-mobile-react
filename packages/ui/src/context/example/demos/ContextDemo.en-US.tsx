@@ -16,14 +16,9 @@ export default function RipplePreference() {
   }
   return (
     <div>
-      <label>
-        <input
-          type="checkbox"
-          checked={enabled}
-          onChange={(event) => change(event.target.checked)}
-        />
+      <MpCheckbox checked={enabled} onValueChange={(next) => change(next === true)}>
         Enable ripple effects
-      </label>
+      </MpCheckbox>
       <MpButton>Preview ripple</MpButton>
     </div>
   );

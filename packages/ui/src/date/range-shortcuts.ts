@@ -1,7 +1,84 @@
 import dayjs from "dayjs";
-import { outputDateValue, parseDateValue, type DateValueOptions } from "./date-value";
+import {
+  formatDateValue,
+  outputDateValue,
+  parseDateValue,
+  sameDateSelection,
+  type DateValueOptions,
+} from "./date-value";
 import type { DatePoint } from "./time-zone";
 import type { DateShortcut } from "./use-date-panel-tools";
+import type { DateSelection } from "./use-date-selection";
+
+function hasSelectionValue(candidate: DateSelection) {
+  if (candidate === undefined || candidate === null || candidate === "") {
+    return false;
+  }
+  return Array.isArray(candidate)
+    ? candidate.length > 0 &&
+        Array.from(candidate).every(
+          (part) => part !== undefined && part !== null && part !== "",
+        )
+    : true;
+}
+
+export function isShortcutSelected(
+  candidate: DateSelection,
+  draft: DateSelection,
+  options: DateValueOptions,
+) {
+  return (
+    hasSelectionValue(candidate) &&
+    hasSelectionValue(draft) &&
+    sameDateSelection(candidate, draft, options)
+  );
+}
+
+export function formatShortcutSummary(
+  candidate: DateSelection,
+  options: DateValueOptions & { multiple?: boolean },
+): string {
+  if (!hasSelectionValue(candidate)) {
+    return "";
+  }
+  if (Array.isArray(candidate)) {
+    if (options.multiple) {
+      return Array.from(candidate)
+        .map((part) => formatDateValue(part, options))
+        .filter(Boolean)
+        .join(", ");
+    }
+    const start = parseDateValue(candidate[0], options);
+    const end = parseDateValue(candidate[1], options);
+    if (!start || !end) {
+      return "";
+    }
+    if (
+      options.showTime &&
+      typeof options.format !== "function" &&
+      (!options.type || options.type === "date")
+    ) {
+      const startDay = start.format("YYYY-MM-DD");
+      const endDay = end.format("YYYY-MM-DD");
+      if (startDay === endDay) {
+        return `${start.format("MM-DD HH:mm")} – ${end.format("HH:mm")}`;
+      }
+      const hasClock =
+        start.hour() !== 0 ||
+        start.minute() !== 0 ||
+        end.hour() !== 0 ||
+        end.minute() !== 0;
+      if (Math.abs(end.valueOf() - start.valueOf()) <= 48 * 3600 * 1000 && hasClock) {
+        return `${start.format("MM-DD HH:mm")} – ${end.format("MM-DD HH:mm")}`;
+      }
+      return `${startDay} – ${endDay}`;
+    }
+    const startText = formatDateValue(candidate[0], options);
+    const endText = formatDateValue(candidate[1], options);
+    return startText && endText ? `${startText} – ${endText}` : "";
+  }
+  return formatDateValue(candidate as Exclude<DateSelection, readonly unknown[]>, options);
+}
 /** Evaluate relative ranges at selection time, rather than when the panel first opened. */
 export function currentRangeShortcuts(
   options: DateValueOptions & { dayStartOfWeek?: number },

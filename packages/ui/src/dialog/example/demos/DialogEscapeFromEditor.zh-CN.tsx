@@ -12,26 +12,24 @@ export default function DialogEscapeFromEditor() {
 
   return (
     <section>
-      <button type="button" onClick={() => {
+      <MpButton onClick={() => {
         setEditorOwnsEscape(true);
         setRequests(0);
         setOpen(true);
-      }}>打开配送备注</button>
+      }}>打开配送备注</MpButton>
       <output>关闭请求 {requests}</output>
       <MpDialog open={open} onOpenChange={setOpen} title="配送备注" beforeClose={beforeClose}
         closeButtonAriaLabel="关闭配送备注">
         <label>
           备注编辑器
-          <input onKeyDown={event => {
+          <MpInput editMode="direct" onKeyDown={event => {
             if (event.key === "Escape" && editorOwnsEscape) event.preventDefault();
           }} />
         </label>
         <p>
-          <label>
-            <input type="checkbox" checked={editorOwnsEscape}
-              onChange={event => setEditorOwnsEscape(event.target.checked)} />
+          <MpCheckbox checked={editorOwnsEscape} onValueChange={next => setEditorOwnsEscape(next === true)}>
             编辑器接管 Escape
-          </label>
+          </MpCheckbox>
         </p>
       </MpDialog>
     </section>

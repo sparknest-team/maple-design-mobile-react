@@ -14,9 +14,9 @@ export default function ResumeDirectorySearch() {
 
   return (
     <section>
-      <button type="button" onClick={() => setHidden(flag => !flag)}>
+      <MpButton size="sm" onClick={() => setHidden(flag => !flag)}>
         {hidden ? "Restore directory" : "Hide directory"}
-      </button>
+      </MpButton>
       <Activity mode={hidden ? "hidden" : "visible"}>
         <MpAutoComplete editMode="direct" aria-label="Depot lookup" options={load} searchDelay={5000}
           onSelect={value => setSelected(value)} />

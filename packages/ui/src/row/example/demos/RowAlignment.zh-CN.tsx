@@ -8,14 +8,37 @@ export default function RowAlignment() {
   const [align, setAlign] = useState<RowAlign>("start");
   return (
     <section>
-      <label>主轴分布 <select value={justify} onChange={event => setJustify(event.target.value as RowJustify)}>
-        <option value="start">起点</option><option value="center">居中</option>
-        <option value="space-between">两端</option>
-      </select></label>
-      <label>交叉轴对齐 <select value={align} onChange={event => setAlign(event.target.value as RowAlign)}>
-        <option value="start">起点</option><option value="center">居中</option>
-        <option value="end">末端</option><option value="stretch">拉伸</option>
-      </select></label>
+      <MpSpace direction="column" size={8} style={{ marginBottom: 8 }}>
+        <MpRadio.Group
+          variant="enclosed"
+          size="sm"
+          aria-label="主轴分布"
+          value={justify}
+          options={[
+            { label: "起点", value: "start" },
+            { label: "居中", value: "center" },
+            { label: "两端", value: "space-between" },
+          ]}
+          onValueChange={next => {
+            if (next === "start" || next === "center" || next === "space-between") setJustify(next);
+          }}
+        />
+        <MpRadio.Group
+          variant="enclosed"
+          size="sm"
+          aria-label="交叉轴对齐"
+          value={align}
+          options={[
+            { label: "起点", value: "start" },
+            { label: "居中", value: "center" },
+            { label: "末端", value: "end" },
+            { label: "拉伸", value: "stretch" },
+          ]}
+          onValueChange={next => {
+            if (next === "start" || next === "center" || next === "end" || next === "stretch") setAlign(next);
+          }}
+        />
+      </MpSpace>
       <MpRow gutter={0} justify={justify} align={align} role="group" aria-label="行对齐预览"
         style={{ minHeight: 110, border: "1px solid currentColor" }}>
         <MpCol span={6}><div style={tile}>入库</div></MpCol>

@@ -5,10 +5,9 @@ export default function DeliveryDetails() {
   const [rightToLeft, setRightToLeft] = useState(false);
   const [target, setTarget] = useState<HTMLDivElement | null>(null);
   return <section>
-    <label>
-      <input type="checkbox" checked={rightToLeft} onChange={event => setRightToLeft(event.currentTarget.checked)} />
+    <MpCheckbox checked={rightToLeft} onValueChange={next => setRightToLeft(next === true)}>
       Right-to-left layout
-    </label>
+    </MpCheckbox>
     <div style={{position:"relative", height:220, overflow:"hidden", border:"1px solid currentColor"}}>
       <div ref={setTarget} dir="ltr" />
       <div dir={rightToLeft ? "rtl" : "ltr"}>

@@ -17,14 +17,12 @@ export default function DateRangePickerDateTime() {
         timeFields={["hour", "minute"]}
         format="YYYY-MM-DD HH:mm"
         valueFormat="YYYY-MM-DD HH:mm"
-        presentation="calendarPicker"
       />
       <MpDateRangePicker
         value={seconds}
         onValueChange={setSeconds}
         showTime
         timeFields={["hour", "minute", "second"]}
-        presentation="calendarPicker"
       />
       <MpDateRangePicker
         value={picker}
@@ -34,7 +32,7 @@ export default function DateRangePickerDateTime() {
         format="YYYY-MM-DD HH:mm"
         valueFormat="YYYY-MM-DD HH:mm"
         rangeGrouping="endpoint"
-        presentation="picker"
+        interactiveMode="picker"
       />
     </MpSpace>
   );

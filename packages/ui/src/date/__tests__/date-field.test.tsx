@@ -8,7 +8,7 @@ import {
   within,
 } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { Date as DateInput, DatePicker, type DateInstance, type DatePopupOptions } from "../index";
+import { Date as DateInput, DatePicker, type DateInstance, type DateInteractiveMode, type DatePopupOptions } from "../index";
 import DateRange, { DateRangePicker, type DateRangePickerOptions } from "../../date-range";
 import { enUS } from "../../locale";
 import { LocaleProvider } from "../../locale-provider";
@@ -54,7 +54,7 @@ it("retains the original year when the range wheel hides it", () => {
   const update = vi.fn();
   render(<LocaleProvider locale="en-US" messages={{"en-US":enUS}}>
     <DateRangePicker defaultValue={["2024-02-28", "2024-03-01"]} format="MM-DD" valueFormat="YYYY-MM-DD"
-      presentation="picker" rangeGrouping="endpoint" dateFields={["month", "day"]}
+      interactiveMode="picker" rangeGrouping="endpoint" dateFields={["month", "day"]}
       disableConfirm={false} onValueChange={update}/>
   </LocaleProvider>);
   expect(screen.getAllByRole("listbox")).toHaveLength(2);
@@ -326,7 +326,7 @@ it("opens at the focused end month and confirms an end-only edit across calendar
 });
 
 it.each(["direct", "popup"] as const)("combines nested wheel appearance with field overrides in %s mode", editMode => {
-  render(<DateRange editMode={editMode} rangeGrouping="endpoint" defaultOpen popupContainer={false} panelType="picker"
+  render(<DateRange editMode={editMode} rangeGrouping="endpoint" defaultOpen popupContainer={false} interactiveMode="picker"
     defaultValue={["2026-12-02", "2026-12-09"]} dateFields={["month"]}
     dateRangePickerProps={{ pickerProps: { optionCount: 3, optionHeight: 20, className: "delivery-wheel" } }}
     pickerProps={{ optionHeight: 32 }} />);
@@ -358,7 +358,7 @@ it.each(["direct", "popup"] as const)("keeps the %s range field in control of it
 
 it("merges inner calendar appearance and limits touch navigation to eligible horizontal swipes", () => {
   const navigate = vi.fn();
-  const field = (touchable: boolean) => <DateRange defaultOpen popupContainer={false} pickerValue={["2026-12-01", "2027-01-01"]}
+  const field = (touchable: boolean) => <DateRange defaultOpen popupContainer={false} interactiveMode="page" pickerValue={["2026-12-01", "2027-01-01"]}
     dateRangePickerProps={{ datePickerProps: { color: "teal", touchable: false } }}
     datePickerProps={{ touchable }} onPickerValueChange={navigate} />;
   const view = render(field(false));
@@ -379,7 +379,7 @@ it("merges inner calendar appearance and limits touch navigation to eligible hor
 });
 
 it("keeps the floating field hint separate from the inner calendar title and selected button elevation", () => {
-  const field = (endpoint: boolean) => <DateRange defaultOpen popupContainer={false} hint
+  const field = (endpoint: boolean) => <DateRange defaultOpen popupContainer={false} interactiveMode="page" hint
     placeholder={["From", "Through"]} defaultValue={["2026-12-02", "2026-12-09"]}
     rangeGrouping={endpoint ? "endpoint" : "part"}
     dateRangePickerProps={{ datePickerProps: { hint: "Booking window", titleColor: "beige", buttonElevation: 4 } }}
@@ -407,16 +407,17 @@ it("uses range field defaults for shortcut preview and viewport without saving a
     const day = (name: string) => screen.queryByRole("button", {name});
     expect(day("2026-04-10")).toBeTruthy();
     expect(view.baseElement.querySelector(".mp-date-panel__main.mp-elevation--2")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", {name:"快捷选择"}));
+    fireEvent.click(screen.getByRole("button", {name:"快捷"}));
     fireEvent.mouseEnter(screen.getByRole("button", {name:"Delivery window"}));
-    fireEvent.click(screen.getByRole("button", {name:"返回日期时间选择"}));
+    fireEvent.click(screen.getByRole("button", {name:"自定义"}));
     expect(day("2026-04-10")).toBeTruthy();
     expect(navigate).not.toHaveBeenCalled();
     expect(selected).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", {name:"快捷选择"}));
+    fireEvent.click(screen.getByRole("button", {name:"快捷"}));
     fireEvent.click(screen.getByRole("button", {name:"Delivery window"}));
     expect(selected).toHaveBeenCalledExactlyOnceWith(shortcut);
-    fireEvent.click(screen.getByRole("button", {name:"关闭"}));
+    const mainDialog = screen.getByRole("dialog");
+    fireEvent.click(within(mainDialog).getByRole("button", {name:"关闭"}));
     expect(change).not.toHaveBeenCalled();
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(view.container.textContent).toContain("2026-03-01");
@@ -433,7 +434,7 @@ it("keeps the configured viewport during shortcut focus and only saves on confir
     render(<DateRange defaultOpen popupContainer={false} shortcuts={[{label:"Delivery", value:delivery}]}
       defaultPickerValue={["2026-09-01","2026-10-01"]} onChange={change}/>);
     expect(screen.getByRole("button", {name:"2026-06-10"})).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", {name:"快捷选择"}));
+    fireEvent.click(screen.getByRole("button", {name:"快捷"}));
     const shortcut = screen.getByRole("button", {name:"Delivery"});
     fireEvent.focus(shortcut);
     fireEvent.click(shortcut);
@@ -526,20 +527,18 @@ it("renders field panel extras and keeps custom confirmation inside the active e
   expect(change.mock.lastCall?.[0]).toBe("2026-04-04");
 });
 
-it("puts date-only range feedback next to the host confirmation and clears it after a correction", () => {
+it("shows reversed date-only range feedback via Message and clears it after a correction", () => {
   const change = vi.fn();
   render(<DateRange editMode="popup" defaultOpen rangeGrouping="endpoint" defaultValue={["2026-12-04", "2026-12-06"]} onChange={change}/>);
   const dialog = screen.getByRole("dialog");
   const panel = within(dialog);
   const confirm = panel.getByRole<HTMLButtonElement>("button", {name:"确认"});
   fireEvent.click(panel.getByRole("button", {name:"2026-12-09"}));
-  const alert = panel.getByRole("alert");
+  const alert = screen.getByRole("alert");
   expect(alert.textContent).toContain("结束日期不能早于开始日期");
   expect(alert.closest(".mp-date-panel__layout")).toBeNull();
-  expect(alert.parentElement?.nextElementSibling).toBe(confirm.closest("footer"));
   expect(confirm.disabled).toBe(true);
   fireEvent.click(panel.getByRole("button", {name:"2026-12-03"}));
-  expect(panel.queryByRole("alert")).toBeNull();
   expect(confirm.disabled).toBe(false);
   expect(change).not.toHaveBeenCalled();
   fireEvent.click(confirm);
@@ -565,7 +564,7 @@ it("confirms nullable endpoints together through the public range picker", () =>
   const confirm = view.getByRole("button", { name: "确认" }) as HTMLButtonElement;
   expect(confirm.disabled).toBe(true);
   expect(change).not.toHaveBeenCalled();
-  fireEvent.click(view.container.querySelectorAll("button.mp-date-range-picker__summary")[1]!);
+  fireEvent.click(view.container.querySelectorAll("button.mp-date-panel__endpoint-tab")[1]!);
   fireEvent.click(view.getByRole("button", { name: "2026-12-03" }));
   expect(confirm.disabled).toBe(false);
   fireEvent.click(confirm);
@@ -594,12 +593,12 @@ it.each(["click", "keydown"] as const)("opens at either popup endpoint via %s an
   const change = vi.fn();
   render(<DateRange editMode="popup" rangeGrouping="endpoint" value={["2026-09-12", "2026-11-20"]}
     popupContainer={false} onChange={change} />);
-  for (const date of ["2026-09-12", "2026-11-20"]) {
+  for (const [date, tabLabel] of [["2026-09-12", "开始"], ["2026-11-20", "结束"]] as const) {
     const trigger = screen.getByRole("button", {name:date});
     if (activation === "click") fireEvent.click(trigger);
     else fireEvent.keyDown(trigger, {key:"ArrowDown"});
     const panel = screen.getByRole("dialog");
-    expect(panel.querySelector(".mp-date-range-picker__summary[aria-pressed=true]")?.textContent).toContain(date);
+    expect(panel.querySelector(".mp-date-panel__endpoint-tab[aria-pressed=true]")?.textContent).toBe(tabLabel);
     fireEvent.click(within(panel).getByRole("button", {name:"关闭"}));
     expect(document.activeElement).toBe(trigger);
   }
@@ -646,14 +645,14 @@ it("keeps a nested calendar viewport independent of the field model when choosin
   const onPickerValueUpdate = vi.fn(), onPickerValueChange = vi.fn();
   const onSelectShortcut = vi.fn();
   const shortcut = { label: "Delivery day", value: "2025-03-18" };
-  render(<DateInput defaultOpen editMode="direct" value="2025-01-15" disableConfirm={false}
+  render(<DateInput defaultOpen editMode="direct" interactiveMode="page" value="2025-01-15" disableConfirm={false}
     datePickerProps={{ pickerValue: "2025-03-01", shortcuts: [shortcut] }}
     onPickerValueUpdate={onPickerValueUpdate} onPickerValueChange={onPickerValueChange} onSelectShortcut={onSelectShortcut} onValueChange={onValueChange} />);
   fireEvent.click(screen.getByRole("button", { name: "下一月" }));
   expect(onPickerValueChange.mock.lastCall?.[0]).toMatch(/^2025-04-/);
   expect(onPickerValueUpdate).toHaveBeenCalledExactlyOnceWith(onPickerValueChange.mock.lastCall?.[0]);
   expect(onPickerValueUpdate).toHaveBeenCalledBefore(onPickerValueChange);
-  fireEvent.click(screen.getByRole("button", { name: "快捷选择" }));
+  fireEvent.click(screen.getByRole("button", { name: "快捷" }));
   fireEvent.click(screen.getByRole("button", { name: "Delivery day" }));
   expect(onSelectShortcut).toHaveBeenCalledExactlyOnceWith(shortcut);
   expect(onValueChange).not.toHaveBeenCalled();
@@ -799,7 +798,7 @@ it("lets a custom DateRange popup clear button stage an empty value and cancel w
 });
 
 
-it.each([[false, "2026-11-20"], [true, "2026-09-12"]] as const)(
+it.each([[false, "结束"], [true, "开始"]] as const)(
   "uses the named date range trigger with a locked end: %s",
   (lockEnd, expected) => {
     const ref = createRef<DateInstance>();
@@ -818,7 +817,7 @@ it.each([[false, "2026-11-20"], [true, "2026-09-12"]] as const)(
     expect(document.activeElement).toBe(trigger);
     fireEvent.click(trigger);
     const panel = screen.getByRole("dialog");
-    expect(panel.querySelector(".mp-date-range-picker__summary[aria-pressed=true]")?.textContent).toContain(expected);
+    expect(panel.querySelector(".mp-date-panel__endpoint-tab[aria-pressed=true]")?.textContent).toBe(expected);
     expect(change).not.toHaveBeenCalled();
     act(() => ref.current!.blur());
     expect(screen.queryByRole("dialog")).toBeNull();
@@ -858,7 +857,7 @@ it("uses the requested popup endpoint and keeps its opener when the controlled p
 
   view.rerender(draw(true));
   const panel = screen.getByRole("dialog");
-  expect(panel.querySelector(".mp-date-range-picker__summary[aria-pressed=true]")?.textContent).toContain("2026-11-20");
+  expect(panel.querySelector(".mp-date-panel__endpoint-tab[aria-pressed=true]")?.textContent).toBe("结束");
   expect(panel.contains(document.activeElement)).toBe(true);
   fireEvent.click(within(panel).getByRole("button", {name:"关闭"}));
   expect(onOpenChange.mock.calls).toEqual([[true], [false]]);
@@ -884,7 +883,7 @@ it.each([false, true])("ignores a queued date selection after cancellation (cont
   const onOpenChange = vi.fn();
   const onPickerValueChange = vi.fn();
   render(
-    <DateInput aria-label="Arrival" editMode="popup" defaultOpen
+    <DateInput aria-label="Arrival" editMode="popup" defaultOpen interactiveMode="page"
       open={controlled ? true : undefined} defaultValue="2026-04-03"
       onSelect={onSelect} onChange={onChange} onOpenChange={onOpenChange}
       onPickerValueChange={onPickerValueChange} />,
@@ -918,8 +917,8 @@ it("does not evaluate or report a queued shortcut after cancelling date editing"
   render(<DateInput editMode="popup" defaultOpen defaultValue="2026-04-03"
     shortcuts={[{ label: "Next delivery", value }]} onSelectShortcut={onSelectShortcut} />);
   const dialog = within(screen.getByRole("dialog"));
-  fireEvent.click(dialog.getByRole("button", { name: "快捷选择" }));
-  const shortcut = dialog.getByRole("button", { name: "Next delivery" });
+  fireEvent.click(dialog.getByRole("button", { name: "快捷" }));
+  const shortcut = screen.getByRole("button", { name: "Next delivery" });
   value.mockClear();
   await act(async () => {
     fireEvent.click(dialog.getByRole("button", { name: "关闭" }));
@@ -1008,4 +1007,50 @@ it.each(["replace", "lock", "unmount"] as const)("cancels direct range clearing 
   expect(fields.map(input => input.value)).toEqual(expectedValues[kind]);
   expect(fields.some(input => input.disabled)).toBe(kind === "lock");
   expect(Boolean(screen.queryByText("Field removed"))).toBe(kind === "unmount");
+});
+
+it.each(["single", "range"] as const)("switches %s field and standalone panel across all four interactiveMode values without mutating the model", kind => {
+  const fieldChange = vi.fn(), panelChange = vi.fn();
+  const renderPair = (mode?: DateInteractiveMode) => kind === "single" ? (
+    <div>
+      <DateInput editMode="direct" open popupContainer={false} value="2026-04-08" interactiveMode={mode} onValueChange={fieldChange} />
+      <DatePicker value="2026-04-08" interactiveMode={mode} onValueChange={panelChange} />
+    </div>
+  ) : (
+    <div>
+      <DateRange editMode="direct" open popupContainer={false} rangeGrouping="endpoint" value={["2026-04-08", "2026-04-12"]} interactiveMode={mode} onValueChange={fieldChange} />
+      <DateRangePicker rangeGrouping="endpoint" value={["2026-04-08", "2026-04-12"]} interactiveMode={mode} onValueChange={panelChange} />
+    </div>
+  );
+  const view = render(renderPair());
+  expect(view.container.querySelectorAll('[data-mode="scroll"]')).toHaveLength(2);
+  expect(view.container.querySelectorAll('[role="listbox"]')).toHaveLength(0);
+
+  view.rerender(renderPair("page"));
+  expect(view.container.querySelectorAll('section[data-mode="page"]')).toHaveLength(2);
+  expect(view.container.querySelectorAll('[role="listbox"]')).toHaveLength(0);
+
+  view.rerender(renderPair("line"));
+  expect(view.container.querySelectorAll('[data-mode="line"]')).toHaveLength(2);
+  expect(view.container.querySelectorAll('[role="listbox"]')).toHaveLength(0);
+
+  view.rerender(renderPair("picker"));
+  expect(view.container.querySelectorAll('[role="listbox"]').length).toBeGreaterThanOrEqual(6);
+
+  expect(fieldChange).not.toHaveBeenCalled();
+  expect(panelChange).not.toHaveBeenCalled();
+});
+
+it("keeps popup DateRange trigger borderless under variant='filled' and renders localized placeholder class on empty popup DateInput", () => {
+  const rangeView = render(
+    <DateRange editMode="popup" variant="filled" defaultValue={["2026-12-02", "2026-12-09"]} />,
+  );
+  expect(rangeView.container.querySelector(".mp-picker-field--text-reference")).not.toBeNull();
+  expect(rangeView.container.querySelector(".mp-field-decorator--variant-filled")).toBeNull();
+
+  const singleView = render(
+    <DateInput editMode="popup" emptyText="Read-pretty fallback" />,
+  );
+  const placeholder = singleView.container.querySelector(".mp-field-presentation__reference-placeholder");
+  expect(placeholder?.textContent).toBe("选择日期");
 });

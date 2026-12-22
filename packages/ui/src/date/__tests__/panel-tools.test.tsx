@@ -8,6 +8,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { DateShortcuts } from "../DateShortcuts";
+import { formatShortcutSummary, isShortcutSelected } from "../range-shortcuts";
 import { useDatePanelTools, type DateShortcut } from "../use-date-panel-tools";
 afterEach(cleanup);
 function options() {
@@ -101,6 +102,45 @@ it("previews keyboard focus, clears preview on blur and disables unavailable sho
   expect(choose).toHaveBeenCalledWith(0);
   fireEvent.click(screen.getByRole("button", { name: "Unavailable" }));
   expect(choose).toHaveBeenCalledTimes(1);
+});
+
+it("renders menu-style selected state and date summary without polluting button accessible name", () => {
+  const choose = vi.fn(),
+    preview = vi.fn(),
+    items: DateShortcut[] = [
+      { label: "最近三天", value: ["2026-12-19 00:00:00", "2026-12-21 18:00:00"] },
+      { label: "最近一个月", value: ["2026-11-22 00:00:00", "2026-12-21 18:00:00"] },
+      { label: "今天", value: ["2026-12-21 00:00:00", "2026-12-21 18:00:00"] },
+    ];
+  const opts = { range: true, showTime: true } as const;
+  const draft = ["2026-11-22 00:00:00", "2026-12-21 18:00:00"];
+  render(
+    <DateShortcuts
+      shortcuts={items}
+      describe={(item) => {
+        const candidate = Array.isArray(item.value) ? item.value : undefined;
+        return {
+          disabled: false,
+          selected: isShortcutSelected(candidate, draft, opts),
+          summary: formatShortcutSummary(candidate, opts),
+        };
+      }}
+      onChoose={choose}
+      onPreview={preview}
+    />,
+  );
+  const unselected = screen.getByRole("button", { name: "最近三天" });
+  const selected = screen.getByRole("button", { name: "最近一个月" });
+  const sameDay = screen.getByRole("button", { name: "今天" });
+  expect(unselected.classList.contains("mp-date-range-quick-panel__item--selected")).toBe(false);
+  expect(unselected.getAttribute("aria-pressed")).toBe("false");
+  expect(unselected.querySelector(".mp-date-range-quick-panel__value")?.textContent).toBe("2026-12-19 – 2026-12-21");
+  expect(unselected.querySelector(".mp-date-range-quick-panel__check svg")).toBeNull();
+  expect(selected.classList.contains("mp-date-range-quick-panel__item--selected")).toBe(true);
+  expect(selected.getAttribute("aria-pressed")).toBe("true");
+  expect(selected.querySelector(".mp-date-range-quick-panel__value")?.textContent).toBe("2026-11-22 – 2026-12-21");
+  expect(selected.querySelector(".mp-date-range-quick-panel__check svg")).toBeTruthy();
+  expect(sameDay.querySelector(".mp-date-range-quick-panel__value")?.textContent).toBe("12-21 00:00 – 18:00");
 });
 
 it("initializes both range pages and rejects navigation with a missing month", () => {

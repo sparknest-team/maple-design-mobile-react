@@ -7,9 +7,9 @@ export default function DispatchNotice() {
   return <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}>
     <MpNoticeBar key={version} text="新的取件点已开放。" status="success"
       closable onClose={() => setDismissed(true)} />
-    {dismissed && <button ref={node => { node?.focus(); }} type="button" onClick={() => {
+    {dismissed && <MpButton size="sm" ref={node => { node?.focus(); }} onClick={() => {
       setVersion(current => current + 1);
       setDismissed(false);
-    }}>重新显示公告</button>}
+    }}>重新显示公告</MpButton>}
   </MpLocaleProvider>;
 }

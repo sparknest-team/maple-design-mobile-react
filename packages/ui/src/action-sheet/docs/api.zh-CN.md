@@ -2,34 +2,34 @@
 
 从 `@maple-design/ui-react/action-sheet` 导入命名组件 `ActionSheet` 及调用式服务 `showActionSheet`。按需加载样式时导入 `@maple-design/ui-react/action-sheet/style`。
 
-### ActionSheet 属性
+### ActionSheet Props
 
-| 属性 | 类型 | 默认值 | 说明 |
+| 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `open` | `boolean` | - | 受控控制操作面板是否打开。 |
-| `defaultOpen` | `boolean` | `false` | 非受控模式下的初始打开状态。 |
-| `actions` | `readonly ActionSheetItem[]` | `[]` | 操作项列表。退出动画期间忽略选项点击。 |
-| `closeOnClickAction` | `boolean` | `true` | 点击可用操作项并在 `onSelect` 回调执行后，若当前这次打开仍处于激活状态则请求关闭面板；若回调内主动关闭并重新打开面板，新的打开状态保持激活。 |
-| `beforeClose` | `PopupBeforeClose` | - | 关闭前守卫，支持返回布尔值或 Promise，也可调用 `done` 回调同步或异步决定是否允许关闭。 |
-| `swipeToClose` | `boolean` | `false` | 是否允许从标题区域向下滑动关闭面板。 |
-| `swipeThreshold` | `number` | `40` | 下滑触发关闭的位移阈值（单位 px）。 |
-| `overlay` | `boolean` | `true` | 是否显示背景遮罩。 |
-| `overlayClass` | `string` | - | 背景遮罩的自定义类名。 |
-| `overlayStyle` | `CSSProperties` | - | 背景遮罩的自定义行内样式。 |
-| `overlayClosable` | `boolean` | `true` | 点击背景遮罩时是否请求关闭。 |
-| `escToClose` | `boolean` | `true` | 按下 `Escape` 键时是否请求关闭。 |
-| `lockScroll` | `boolean` | `true` | 打开期间是否锁定背景滚动。 |
-| `popupContainer` | `string \| HTMLElement \| false` | `"body"` | 弹层挂载容器，传入选择器、DOM 元素或 `false`（原地渲染）。 |
-| `safeArea` | `boolean` | `false` | 是否应用底部及左右安全区内边距。 |
+| `open` | 受控控制操作面板是否打开。 | `boolean` | - |
+| `defaultOpen` | 非受控模式下的初始打开状态。 | `boolean` | `false` |
+| `actions` | 操作项列表。退出动画期间忽略选项点击。 | `readonly ActionSheetItem[]` | `[]` |
+| `closeOnClickAction` | 点击可用操作项并在 `onSelect` 回调执行后，若当前这次打开仍处于激活状态则请求关闭面板；若回调内主动关闭并重新打开面板，新的打开状态保持激活。 | `boolean` | `true` |
+| `beforeClose` | 关闭前守卫，支持返回布尔值或 Promise，也可调用 `done` 回调同步或异步决定是否允许关闭。 | `PopupBeforeClose` | - |
+| `swipeToClose` | 是否允许从标题区域向下滑动关闭面板。 | `boolean` | `false` |
+| `swipeThreshold` | 下滑触发关闭的位移阈值（单位 px）。 | `number` | `40` |
+| `overlay` | 是否显示背景遮罩。 | `boolean` | `true` |
+| `overlayClass` | 背景遮罩的自定义类名。 | `string` | - |
+| `overlayStyle` | 背景遮罩的自定义行内样式。 | `CSSProperties` | - |
+| `overlayClosable` | 点击背景遮罩时是否请求关闭。 | `boolean` | `true` |
+| `escToClose` | 按下 `Escape` 键时是否请求关闭。 | `boolean` | `true` |
+| `lockScroll` | 打开期间是否锁定背景滚动。 | `boolean` | `true` |
+| `popupContainer` | 弹层挂载容器，传入选择器、DOM 元素或 `false`（原地渲染）。 | `string \| HTMLElement \| false` | `"body"` |
+| `safeArea` | 是否应用底部及左右安全区内边距。 | `boolean` | `false` |
 
-### ActionSheet 渲染属性
+### ActionSheet Slots
 
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
 | `title` | `ReactNode` | 面板顶部标题内容。 |
 | `children` | `ReactNode` | 自定义面板主体内容，传入时替换根据 `actions` 默认生成的操作列表。 |
 
-### ActionSheet 事件回调
+### ActionSheet Events
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
@@ -43,11 +43,11 @@
 | `onClickOverlay` | `(event: MouseEvent) => void` | 点击背景遮罩时触发。 |
 | `onKeyEscape` | `(event: KeyboardEvent) => void` | 按下 `Escape` 键时触发。 |
 
-### ActionSheet 实例引用
+### ActionSheet Methods
 
 `ref`（类型 `ActionSheetInstance`）转发至面板根部原生 `HTMLDivElement`。
 
-### 命令式调用
+### ActionSheet Service
 
 `showActionSheet` 与静态方法 `ActionSheet.*` 指向同一套单例服务入口。打开新面板时会自动清理上一个服务实例。
 
@@ -63,19 +63,31 @@
 | `ActionSheet.resetDefaultOptions` | `() => void` | 同 `showActionSheet.resetDefaultOptions()`。 |
 | `ActionSheet.Component` | `typeof ActionSheetComponent` | 服务暴露的声明式组件入口（同 `showActionSheet.Component`）。 |
 
-### ActionSheetItem 数据结构
+## Types
 
-| 属性 | 类型 | 默认值 | 说明 |
+```ts
+import {
+  showActionSheet,
+  ActionSheet,
+  type ActionSheetActions,
+  type ActionSheetInstance,
+  type ActionSheetItem,
+  type ActionSheetOptions,
+  type ActionSheetProps,
+} from '@maple-design/ui-react'
+```
+
+### ActionSheetItem
+
+| 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `name` | `string` | - | 操作项显示名称（必填）。 |
-| `color` | `string` | - | 操作项文字颜色。 |
-| `icon` | `string` | - | 操作项图标名称。 |
-| `iconSize` | `string \| number` | - | 操作项图标尺寸。 |
-| `namespace` | `string` | - | 图标命名空间。 |
-| `className` | `string` | - | 操作项自定义类名。 |
-| `disabled` | `boolean` | `false` | 是否禁用该操作项。 |
-
-### 类型定义
+| `name` | 操作项显示名称（必填）。 | `string` | - |
+| `color` | 操作项文字颜色。 | `string` | - |
+| `icon` | 操作项图标名称。 | `string` | - |
+| `iconSize` | 操作项图标尺寸。 | `string \| number` | - |
+| `namespace` | 图标命名空间。 | `string` | - |
+| `className` | 操作项自定义类名。 | `string` | - |
+| `disabled` | 是否禁用该操作项。 | `boolean` | `false` |
 
 | 类型 | 说明 |
 | --- | --- |
@@ -84,19 +96,59 @@
 | `ActionSheetActions` | 命令式调用返回结果类型（`ActionSheetItem \| "close"`）。 |
 | `ActionSheetInstance` | 组件根元素引用类型（`HTMLDivElement`）。 |
 
-### CSS 变量
+## 关闭守卫
 
-| 变量 | 说明 |
-| --- | --- |
-| `--mp-action-sheet-background-color` | 面板背景色。 |
-| `--mp-action-sheet-border-radius` | 面板圆角。 |
-| `--mp-action-sheet-border-top` | 面板顶部边框。 |
-| `--mp-action-sheet-title-color` | 标题文字颜色。 |
-| `--mp-action-sheet-title-padding` | 标题内边距。 |
-| `--mp-action-sheet-title-font-size` | 标题字号。 |
-| `--mp-action-sheet-action-item-height` | 操作项高度。 |
-| `--mp-action-sheet-action-item-padding` | 操作项内边距。 |
-| `--mp-action-sheet-action-item-color` | 可用操作项文字颜色。 |
-| `--mp-action-sheet-action-item-disabled-color` | 禁用操作项文字颜色。 |
-| `--mp-action-sheet-icon-margin` | 操作项图标外边距。 |
-| `--mp-action-sheet-icon-size` | 操作项图标尺寸。 |
+守卫签名为 `beforeClose({ reason }, done, { signal, event })`。
+
+可返回 `true` / `false` 或 `Promise<boolean>`；`async` 函数正常完成且返回 `void` 时放行。回调方式使用 `done()` 放行、`done(false)` 拒绝；同步返回 `void` 时等待 `done`，支持异步调用。返回值和 `done` 同时使用时，最先完成的结果生效。等待期间忽略重复关闭请求；抛出异常或拒绝会保留弹层、恢复头部取消按钮的临时禁用态并通过 `onCloseError` 通知。`signal` 和可选原始 `event` 由第三个 `context` 参数提供。关闭完成、组件卸载或替换 `beforeClose` 会使旧守卫结果失效。
+
+仅做记录或校验副作用的同步钩子应显式 `return true`；同步返回 `undefined` 表示仍在等待 `done` 回调。返回 `Promise<void>` 且未调用 `done` 的异步钩子会在 Promise 解析完成后放行。
+
+`Popup` 关闭原因包括 `'overlay'`、`'escape'`、`'route'`、`'swipe'`、`'close'`、`'api'` 和 `'model'`。受控模式下拒绝外部传入的 `open={false}` 时，会触发 `onOpenChange(true)` 请求父组件恢复打开状态。`ActionSheet` 的 `ref` 转发至根部 `HTMLDivElement`，未公开 `requestClose()`；需要受守卫控制的关闭时请通过受控 `open`、头部取消按钮或服务 `close()` 触发，直接卸载组件不会等待内部钩子。
+
+命令式服务（`showActionSheet` / `ActionSheet.open`）中的事件回调仅用于通知，不控制任务完成。服务返回的选择或关闭 Promise 独立于回调异常结算，关闭过渡结束（`onClosed`）时始终卸载并移除所属宿主节点。回调抛出的异常照常向调用栈传播，回调返回的 Promise 不会控制加载状态或阻塞关闭。
+
+`ActionSheet.close()`（及 `showActionSheet.close()`）发起遵循 `beforeClose` 的关闭请求；若被守卫拒绝，当前服务实例保留所有权，后续可再次请求关闭。再次调用 `showActionSheet()` 或 `ActionSheet.open()` 会替换旧单例：直接销毁旧宿主并将旧 Promise 结算为 `'close'`，不等待旧实例的 `beforeClose` 守卫，也不补发生命周期回调。
+
+## CSS Variables
+
+以下为组件使用的 css 变量，可以使用 [ThemeProvider 组件](/zh-CN/components/theme-provider/) 进行样式定制。
+
+<!-- component-css-variables:start -->
+
+通过以下变量定制组件外观。默认值随表中注明的主题或选择器条件变化；变量仅在对应的尺寸、变体和交互状态下生效。
+
+<div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
+
+| 变量 | 默认值／条件 | 影响的样式 |
+| --- | --- | --- |
+| `--mp-action-sheet-action-item-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-action-sheet-action-item-disabled-color` | `var(--mp-color-text-disabled)` | `color` |
+| `--mp-action-sheet-action-item-height` | `48px` | `height`, `max-height` |
+| `--mp-action-sheet-action-item-padding` | `0 18px` | `padding` |
+| `--mp-action-sheet-backdrop-filter` | `var(--mp-sys-backdrop-filter-popup)` | `backdrop-filter` |
+| `--mp-action-sheet-background-color` | `var(--mp-sys-color-surface-overlay)` | `background` |
+| `--mp-action-sheet-border-color` | `var(--mp-sys-popup-border-color)` | `border-top` |
+| `--mp-action-sheet-border-radius` | `var(--mp-sys-radius-lg)` | `border-radius` |
+| `--mp-action-sheet-border-top` | `none` | 组件样式 |
+| `--mp-action-sheet-border-width` | `var(--mp-sys-popup-border-width)` | `border-top` |
+| `--mp-action-sheet-box-shadow` | `var(--mp-sys-shadow-lg)` | `box-shadow` |
+| `--mp-action-sheet-icon-margin` | `0 20px 0 0` | `margin` |
+| `--mp-action-sheet-icon-size` | `24px` | `font-size`, `height`, `width` |
+| `--mp-action-sheet-title-color` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-action-sheet-title-font-size` | `14px` | `font-size` |
+| `--mp-action-sheet-title-padding` | `10px 16px` | `padding` |
+
+</div>
+
+将覆盖设置在组件实际根节点或弹层真实挂载祖先上。例如给该元素添加下列 class，再按需替换变量值：
+
+```css
+.component-theme {
+  --mp-action-sheet-action-item-color: var(--mp-sys-color-content-primary);
+}
+```
+
+显式行内样式及直接写入同一 CSS 属性的 Props 优先于样式表默认值。通过 Portal 挂载到外部容器后，普通 CSS 变量按实际 DOM 挂载位置继承；使用 ThemeProvider 时，请遵循其局部主题与弹层配置规则。局部定制请直接覆盖组件变量；仅修改后代的 system 变量不会重新计算从根继承的组件别名。内部变量不属于公共 API。
+
+<!-- component-css-variables:end -->

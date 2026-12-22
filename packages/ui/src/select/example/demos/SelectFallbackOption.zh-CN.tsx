@@ -9,10 +9,10 @@ export default function SelectFallbackOption() {
   return (
     <MpLocaleProvider locale="zh-CN" messages={{"zh-CN": zhCN}}>
       <div style={{ maxWidth: 370 }}>
-        <label><input type="checkbox" checked={include} onChange={event => setInclude(event.currentTarget.checked)} /> 在菜单中显示已保存线路</label>
+        <MpCheckbox checked={include} onValueChange={next => setInclude(next === true)}>在菜单中显示已保存线路</MpCheckbox>
         <MpSelect aria-label="配送线路" editMode="direct" value={value} options={catalog} onValueChange={next => setValue(typeof next === "string" ? next : "")}
           showExtraOptions={include} fallbackOption={missing => ({ value: missing, label: `已归档线路 ${String(missing)}` })} />
-        <button type="button" onClick={() => setValue("R-03")}>恢复已保存线路</button>
+        <MpButton size="sm" onClick={() => setValue("R-03")}>恢复已保存线路</MpButton>
         <output>{String(value)}</output>
       </div>
     </MpLocaleProvider>

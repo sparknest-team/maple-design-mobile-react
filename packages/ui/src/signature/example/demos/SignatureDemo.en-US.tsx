@@ -8,11 +8,21 @@ export default function DeliverySignature() {
   return <section>
     <p>Sign with your finger</p>
     <MpSignature ref={pad} dataUrlType={format} onStart={() => setPreview("")} />
-    <label>Image format <select value={format} onChange={event => setFormat(event.target.value === "jpg" ? "jpg" : "png")}>
-      <option value="png">PNG</option><option value="jpg">JPEG</option>
-    </select></label>
-    <button type="button" onClick={() => setPreview(pad.current?.confirm() ?? "")}>Preview signature</button>
-    <button type="button" onClick={() => { pad.current?.reset(); setPreview(""); }}>Clear</button>
+    <MpSpace wrap align="center">
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="Image format"
+        value={format}
+        options={[
+          { label: "PNG", value: "png" },
+          { label: "JPEG", value: "jpg" },
+        ]}
+        onValueChange={next => setFormat(next === "jpg" ? "jpg" : "png")}
+      />
+      <MpButton size="sm" onClick={() => setPreview(pad.current?.confirm() ?? "")}>Preview signature</MpButton>
+      <MpButton size="sm" onClick={() => { pad.current?.reset(); setPreview(""); }}>Clear</MpButton>
+    </MpSpace>
     {preview && <img src={preview} alt="Signature preview" style={{maxWidth: "100%"}} />}
   </section>;
 }

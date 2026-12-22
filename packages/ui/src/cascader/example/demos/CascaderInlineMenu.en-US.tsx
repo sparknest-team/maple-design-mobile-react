@@ -20,7 +20,7 @@ export default function CascaderInlineMenu() {
           <MpCascaderPanel options={options} value={value} pathMode
             onValueChange={next => { setValue(next); setOpen(false); }} />
         </div>}>
-        <button type="button" aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? id : undefined}>Choose a delivery region</button>
+        <MpButton aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? id : undefined}>Choose a delivery region</MpButton>
       </InlineMenu>
       <p>Selection <output>{Array.isArray(value) ? value.join(" / ") : "No selection"}</output></p>
     </section>

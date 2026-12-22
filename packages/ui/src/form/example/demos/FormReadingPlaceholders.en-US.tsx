@@ -18,10 +18,23 @@ export default function FormReadingPlaceholders() {
   return (
     <MpSpace direction="column" align="stretch">
       <p style={{ margin: 0 }}>Initial reading mode: Name shows "-", Code and Nickname use their overrides, and numeric 0 stays visible.</p>
-      <MpSpace wrap>
-        <MpButton onClick={() => setReading((prev) => !prev)}>Toggle read / edit</MpButton>
-        <MpButton onClick={() => setEmptyText("None")}>Use "None"</MpButton>
-        <MpButton onClick={() => setEmptyText("-")}>Use default "-"</MpButton>
+      <MpSpace wrap align="center">
+        <MpCheckbox checked={reading} onValueChange={next => setReading(next === true)}>
+          Reading mode
+        </MpCheckbox>
+        <MpRadio.Group
+          variant="enclosed"
+          size="sm"
+          aria-label="Empty placeholder"
+          value={emptyText}
+          options={[
+            { label: 'Default "-"', value: "-" },
+            { label: 'Use "None"', value: "None" },
+          ]}
+          onValueChange={next => {
+            if (typeof next === "string") setEmptyText(next);
+          }}
+        />
       </MpSpace>
       <MpForm model={model} layout="vertical" readPretty={reading} emptyText={emptyText}>
         <MpFormItem field="name" label="Name: inherits Form">

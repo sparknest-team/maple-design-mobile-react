@@ -8,7 +8,7 @@ export default function ResultCustom() {
         marginInline: "auto", border: "1px solid currentColor", borderRadius: "50%", fontSize: 32 }}>✓</span>}
       title={<h4 style={{ margin: 0 }}>Report generated</h4>}
       subtitle="The data is ready."
-      extra={<button type="button" onClick={() => setReady(true)}>Show report summary</button>}>
+      extra={<MpButton size="sm" onClick={() => setReady(true)}>Show report summary</MpButton>}>
       <output aria-live="polite">{ready && "Includes 12 shipment records"}</output>
     </MpResult>
   );

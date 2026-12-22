@@ -15,9 +15,9 @@ export default function Position() {
   return (
     <section>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-        <label><input type="checkbox" checked={vertical} onChange={event => setVertical(event.currentTarget.checked)} /> 纵向导航</label>
-        <label><input type="checkbox" checked={reverse} onChange={event => setReverse(event.currentTarget.checked)} /> 翻转指示器位置</label>
-        <label><input type="checkbox" checked={contentFirst} onChange={event => setContentFirst(event.currentTarget.checked)} /> 正文放在导航前</label>
+        <MpCheckbox checked={vertical} onValueChange={next => setVertical(next === true)}>纵向导航</MpCheckbox>
+        <MpCheckbox checked={reverse} onValueChange={next => setReverse(next === true)}>翻转指示器位置</MpCheckbox>
+        <MpCheckbox checked={contentFirst} onValueChange={next => setContentFirst(next === true)}>正文放在导航前</MpCheckbox>
       </div>
       <MpTabs orientation={vertical ? "vertical" : "horizontal"} indicatorPosition={reverse ? "reverse" : "normal"}>
         {contentFirst ? [items, nav] : [nav, items]}

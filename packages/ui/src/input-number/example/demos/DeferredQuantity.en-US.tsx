@@ -9,10 +9,9 @@ export default function DeferredQuantity() {
 
   return <div style={{ display: "grid", gap: 12 }}>
     <p>Enter an integer of 3 or more. If confirmation is rejected, edit the draft and retry.</p>
-    <label>
-      <input type="checkbox" checked={loading} onChange={event => setLoading(event.currentTarget.checked)} />
+    <MpCheckbox checked={loading} onValueChange={next => setLoading(next === true)}>
       Show loading feedback
-    </label>
+    </MpCheckbox>
     <MpInputNumber aria-label="Packing quantity" editMode="popup" size="xl" mode="input"
       min={0} max={20} value={quantity} onValueChange={setQuantity}
       loading={loading} beforeCommit={canSave} />

@@ -44,13 +44,16 @@ jobs:
       - name: Pack verified packages for release
         if: inputs.prepare_release
         run: |
-          mkdir -p "$RUNNER_TEMP/verified-packages"
+          mkdir -p "$RUNNER_TEMP/verified-packages" "$RUNNER_TEMP/verified-packages/mcp"
           for dir in icons preset-tailwindcss preset-unocss resolver touch-emulator ui; do
             pnpm --dir "packages/$dir" pack --pack-destination "$RUNNER_TEMP/verified-packages"
           done
+          node scripts/mcp/build-snapshot.mjs packages/ui "$RUNNER_TEMP/verified-packages/mcp"
       - uses: actions/upload-artifact@v4
         if: inputs.prepare_release
         with:
           name: verified-packages
-          path: ${{ runner.temp }}/verified-packages/*.tgz
+          path: |
+            ${{ runner.temp }}/verified-packages/*.tgz
+            ${{ runner.temp }}/verified-packages/mcp/*.json.gz
           if-no-files-found: error

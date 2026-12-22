@@ -15,15 +15,24 @@ export default function DateRangeEntryBoundary() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <p>Limit selectable dates to February 2025; removing limits does not change the existing selection.</p>
-      <MpButton onClick={() => setLimited(prev => !prev)}>
-        {limited ? "Remove limits" : "Apply limits"}
-      </MpButton>
+      <MpCheckbox editMode="direct" checked={limited} onValueChange={next => setLimited(next === true)}>
+        Limit to February 2025
+      </MpCheckbox>
       <p>Switch the first weekday: headers and date columns update together, without changing the selection.</p>
-      <MpSpace wrap>
-        <MpButton variant={week === 0 ? "tonal" : "outline"} onClick={() => setWeek(0)}>Sunday first</MpButton>
-        <MpButton variant={week === 1 ? "tonal" : "outline"} onClick={() => setWeek(1)}>Monday first</MpButton>
-        <MpButton variant={week === 6 ? "tonal" : "outline"} onClick={() => setWeek(6)}>Saturday first</MpButton>
-      </MpSpace>
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="First weekday"
+        value={week}
+        options={[
+          { label: "Sunday first", value: 0 },
+          { label: "Monday first", value: 1 },
+          { label: "Saturday first", value: 6 },
+        ]}
+        onValueChange={next => {
+          if (next === 0 || next === 1 || next === 6) setWeek(next);
+        }}
+      />
       <div>
         <p>Range field: input, popup and confirmation ownership.</p>
         <MpDateRange
@@ -33,7 +42,6 @@ export default function DateRangeEntryBoundary() {
           editMode="direct"
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
-          panelType="calendar"
           dayStartOfWeek={week}
         />
       </div>
@@ -48,7 +56,6 @@ export default function DateRangeEntryBoundary() {
           onValueChange={setPanelValue}
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
-          presentation="calendar"
           dayStartOfWeek={week}
           disableConfirm={false}
           disabledDate={disabledEnd}

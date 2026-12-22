@@ -23,18 +23,18 @@ export default function HeadlessTableDemo() {
 
   return (
     <section aria-label="筛选和排序配送站">
-      <button type="button" aria-pressed={northOnly}
-        onClick={() => setFilter("zone", northOnly ? [] : ["北区"])}>
+      <MpCheckbox checked={northOnly}
+        onValueChange={next => setFilter("zone", next === true ? ["北区"] : [])}>
         仅显示北区
-      </button>
+      </MpCheckbox>
       <table>
         <thead>
           <tr>
             <th scope="col">配送站</th>
             <th scope="col" aria-sort={sorter?.direction === "ascend" ? "ascending" : sorter ? "descending" : "none"}>
-              <button type="button" onClick={() => setSorter("units", sorter?.direction === "ascend" ? "descend" : "ascend")}>
+              <MpButton size="xs" variant="text" onClick={() => setSorter("units", sorter?.direction === "ascend" ? "descend" : "ascend")}>
                 按件数排序
-              </button>
+              </MpButton>
             </th>
           </tr>
         </thead>

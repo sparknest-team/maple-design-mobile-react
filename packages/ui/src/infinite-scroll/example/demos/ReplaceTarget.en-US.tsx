@@ -18,10 +18,20 @@ export default function ReplaceTarget() {
   }
   return (
     <section>
-      <label>Observed target <select value={alternate ? "b" : "a"} onChange={event => setAlternate(event.target.value === "b")}>
-        <option value="a">Delivery list A</option><option value="b">Delivery list B</option>
-      </select></label>
-      <label><input type="checkbox" checked={active} onChange={event => setActive(event.target.checked)} /> Mount the listener</label>
+      <MpSpace wrap align="center" style={{ marginBottom: 8 }}>
+        <MpRadio.Group
+          variant="enclosed"
+          size="sm"
+          aria-label="Observed target"
+          value={alternate ? "b" : "a"}
+          options={[
+            { label: "Delivery list A", value: "a" },
+            { label: "Delivery list B", value: "b" },
+          ]}
+          onValueChange={next => setAlternate(next === "b")}
+        />
+        <MpCheckbox checked={active} onValueChange={next => setActive(next === true)}>Mount the listener</MpCheckbox>
+      </MpSpace>
       <MpButton onClick={() => setStatus("idle")}>Begin another cycle</MpButton>
       <MpButton disabled={!active} onClick={() => {
         setVersions(previous => ({...previous, [selected]: previous[selected] + 1}));

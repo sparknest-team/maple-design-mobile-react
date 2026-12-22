@@ -32,7 +32,7 @@ export default function DateStringValues() {
       <MpDateRange
         editMode="popup"
         aria-label="月日范围字符串数组"
-        panelType="picker"
+        interactiveMode="picker"
         rangeGrouping="endpoint"
         dateFields={["month", "day"]}
         value={range}

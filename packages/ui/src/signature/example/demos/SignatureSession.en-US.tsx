@@ -44,18 +44,29 @@ export default function SignatureSession() {
 
   return <section>
     <p>Arm reset or pause, then begin a stroke and keep your finger down.</p>
-    <label>When the next stroke begins <select value={action} onChange={event => setAction(event.target.value as Action)}>
-      <option value="none">No automatic action</option>
-      <option value="reset">Reset after one second</option>
-      <option value="pause">Pause after one second</option>
-    </select></label>
+    <MpRadio.Group
+      variant="enclosed"
+      size="sm"
+      aria-label="When the next stroke begins"
+      value={action}
+      options={[
+        { label: "No automatic action", value: "none" },
+        { label: "Reset after one second", value: "reset" },
+        { label: "Pause after one second", value: "pause" },
+      ]}
+      onValueChange={next => {
+        if (next === "none" || next === "reset" || next === "pause") setAction(next);
+      }}
+    />
     <Activity mode={visible ? "visible" : "hidden"}>
       <MpSignature ref={pad} role="img" aria-label="Signature pad" onStart={start}
         onSigning={() => setUpdates(value => value + 1)} onEnd={end} />
     </Activity>
-    <button type="button" disabled={visible} onClick={() => saved.current?.reset()}>Clear paused signature</button>
-    <button type="button" disabled={visible} onClick={() => setVisible(true)}>Resume pad</button>
-    <button type="button" disabled={!visible} onClick={() => setPreview(pad.current?.confirm())}>Preview current ink</button>
+    <MpSpace wrap>
+      <MpButton size="sm" disabled={visible} onClick={() => saved.current?.reset()}>Clear paused signature</MpButton>
+      <MpButton size="sm" disabled={visible} onClick={() => setVisible(true)}>Resume pad</MpButton>
+      <MpButton size="sm" disabled={!visible} onClick={() => setPreview(pad.current?.confirm())}>Preview current ink</MpButton>
+    </MpSpace>
     <p>
       <span aria-hidden="true">Starts </span><output aria-label="Starts">{starts}</output>
       <span aria-hidden="true"> · Drawing updates </span><output aria-label="Drawing updates">{updates}</output>

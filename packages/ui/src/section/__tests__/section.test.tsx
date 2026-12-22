@@ -50,3 +50,11 @@ it("keeps the body for explicit text when it becomes empty and removes it when o
   view.rerender(<Section title="Shipment"><>{false}</></Section>);
   expect(region.querySelector(".mp-section__content")).toBeNull();
 });
+
+it("toggles mp-section--flush modifier when flush is enabled", () => {
+  const view = render(<Section title="Security" variant="outline">Body</Section>);
+  const region = screen.getByRole("region", { name: "Security" });
+  expect(region.classList.contains("mp-section--flush")).toBe(false);
+  view.rerender(<Section title="Security" variant="outline" flush>Body</Section>);
+  expect(region.classList.contains("mp-section--flush")).toBe(true);
+});

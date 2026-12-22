@@ -1,7 +1,30 @@
-import { ComponentApi } from "./ComponentApi";
+import { ComponentApi, ComponentApiOutline } from "./ComponentApi";
 import { ExampleChapters } from "./ComponentExamples";
 import { docsHref, styleUtilitiesRoute, type styleGuideSection } from "./doc-routes";
-import { StyleTopicLinks, StyleTopicPage } from "./StyleTopicPage";
+import { StyleTopicLinks, StyleTopicOutline, StyleTopicPage } from "./StyleTopicPage";
+
+export function StyleGuideOutline({
+  english,
+  section,
+  activeId,
+}: {
+  english: boolean;
+  section?: ReturnType<typeof styleGuideSection>;
+  activeId?: string;
+}) {
+  if (section && section !== "style" && section !== "utilities") {
+    return <StyleTopicOutline english={english} topic={section} activeId={activeId} />;
+  }
+  return (
+    <>
+      <p className="toc-title">{english ? "On this page" : "本页目录"}</p>
+      <ComponentApiOutline page="style" english={english} activeId={activeId} />
+      <a href="#utilities" className={activeId === "utilities" ? "active" : undefined}>
+        {english ? "Utility classes" : "工具类"}
+      </a>
+    </>
+  );
+}
 
 export default function StyleGuide({ english, section }: { english: boolean; section?: ReturnType<typeof styleGuideSection> }) {
   if (section && section !== "style" && section !== "utilities") {
@@ -9,7 +32,7 @@ export default function StyleGuide({ english, section }: { english: boolean; sec
   }
   const locale = english ? "en-US" : "zh-CN";
   return (
-    <main className="guide-page ds-md-doc" lang={locale}>
+    <main className="ds-md-doc" lang={locale}>
       <h1 className="ds-md-heading ds-md-h1">{english ? "Styles and themes" : "样式与主题"}</h1>
       <StyleTopicLinks english={english} />
       <ul>

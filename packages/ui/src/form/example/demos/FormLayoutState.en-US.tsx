@@ -9,18 +9,24 @@ export default function FormLayoutState() {
   return (
     <MpLocaleProvider locale="en-US" messages={{"en-US": enUS}}>
       <>
-        <label>{"Form layout"}{" "}
-          <select value={layout} onChange={event => {
-            const value = event.currentTarget.value;
-            if (value === "horizontal" || value === "vertical" || value === "inline") setLayout(value);
-          }}>
-            <option value="horizontal">{"Horizontal"}</option>
-            <option value="vertical">{"Vertical"}</option>
-            <option value="inline">{"Inline"}</option>
-          </select>
-        </label>{" "}
-        <label><input type="checkbox" checked={locked} onChange={event => setLocked(event.currentTarget.checked)} /> {"Lock form"}</label>{" "}
-        <label><input type="checkbox" checked={readPretty} onChange={event => setReadPretty(event.currentTarget.checked)} /> {"Reading mode"}</label>
+        <MpSpace wrap align="center" style={{ marginBottom: 12 }}>
+          <MpRadio.Group
+            variant="enclosed"
+            size="sm"
+            aria-label="Form layout"
+            value={layout}
+            options={[
+              { label: "Horizontal", value: "horizontal" },
+              { label: "Vertical", value: "vertical" },
+              { label: "Inline", value: "inline" },
+            ]}
+            onValueChange={next => {
+              if (next === "horizontal" || next === "vertical" || next === "inline") setLayout(next);
+            }}
+          />
+          <MpCheckbox checked={locked} onValueChange={next => setLocked(next === true)}>{"Lock form"}</MpCheckbox>
+          <MpCheckbox checked={readPretty} onValueChange={next => setReadPretty(next === true)}>{"Reading mode"}</MpCheckbox>
+        </MpSpace>
         <MpForm model={model} layout={layout} disabled={locked} readPretty={readPretty}>
           <MpForm.Item label={"Owner"} field="owner">
             <MpInput value={model.owner} onValueChange={owner => setModel(previous => ({ ...previous, owner: owner ?? "" }))} />

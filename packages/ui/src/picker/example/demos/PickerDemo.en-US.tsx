@@ -13,6 +13,6 @@ export default function DeliveryTime() {
   return <section>
     <MpPicker title="Delivery time" toolbar={false} columns={columns} value={values} onValueChange={setValues} />
     <output>{columns[0].find(option => option.value === values[0])?.text}</output>
-    <button type="button" onClick={choose}>Choose in a dialog</button>
+    <MpButton size="sm" onClick={choose}>Choose in a dialog</MpButton>
   </section>;
 }

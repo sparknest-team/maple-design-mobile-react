@@ -8,6 +8,7 @@ import { forwardRef, useRef, useState, type ButtonHTMLAttributes,
   type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { useFieldEmptyValues, useFormErrorDescription, useFormField, mergeDescription } from "../form/context";
 import { FieldEditor, type EditorOptions } from "../_components/FieldEditor";
+import { fieldReadClass } from "../_components/field-edit-mode";
 import { useChoiceModel } from "../checkbox/ChoicePresentation";
 import { InputPendingFeedback } from "../input/InputEditor";
 import { invokeBeforeHook, type BeforeHookDone } from "../utils/before-hook";
@@ -185,7 +186,7 @@ const PresentedSwitch = forwardRef<SwitchInstance, SwitchProps>(function Switch(
   const text = emptyValues.includes(current) || current == null ? emptyText :
     typeof current === "boolean" ? current ? "✓" : "—" : String(current);
   if (readPretty) {
-    return <div id={id} className={["mp-field-presentation__read", control.className].filter(Boolean).join(" ")}
+    return <div id={id} className={fieldReadClass(localControl.size, settings.size, control.className)}
       style={control.style} aria-label={control["aria-label"]} aria-labelledby={control["aria-labelledby"] ?? (control["aria-label"] ? undefined : settings.labelId)}
       aria-describedby={control["aria-describedby"]} aria-busy={control.loading || control["aria-busy"]}>
       {renderRead ? renderRead(current) : text}
@@ -196,7 +197,7 @@ const PresentedSwitch = forwardRef<SwitchInstance, SwitchProps>(function Switch(
     onFocus={event => { control.onFocus?.(event); settings.notify?.("focus"); }}
     onBlur={event => { control.onBlur?.(event); settings.notify?.("blur"); }} />;
   const clear = () => typeof emptyValue === "function" ? emptyValue() : emptyValue === undefined ? uncheckedValue : emptyValue;
-  return <div className={control.className} style={control.style}>
+  return <div className={["mp-switch", `mp-switch--${editMode}`, "mp-field-presentation-host", control.className].filter(Boolean).join(" ")} style={control.style}>
     <FieldEditor<PresentedValue> key={editMode} value={current} text={text} id={id}
       blocked={Boolean(control.disabled || control.readOnly)} locked={locked}
       referenceLoading={control.loading} referenceFeedback={<InputPendingFeedback/>}

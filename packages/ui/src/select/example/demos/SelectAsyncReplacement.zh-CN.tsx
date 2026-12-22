@@ -31,25 +31,29 @@ export default function SelectAsyncReplacement() {
 
   return <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}>
     <div style={{ display: "grid", gap: 8, maxWidth: 420 }}>
-      <label>{"候选来源"}
-        <select value={source} onChange={event => {
-          const next = event.currentTarget.value;
+      <MpRadio.Group
+        variant="enclosed"
+        size="sm"
+        aria-label="候选来源"
+        value={source}
+        options={[
+          { label: "北区目录", value: "north" },
+          { label: "南区目录", value: "south" },
+          { label: "空数组", value: "empty" },
+        ]}
+        onValueChange={next => {
           if (next === "north" || next === "south" || next === "empty") setSource(next);
-        }}>
-          <option value="north">{"北区目录"}</option>
-          <option value="south">{"南区目录"}</option>
-          <option value="empty">{"空数组"}</option>
-        </select>
-      </label>
+        }}
+      />
       <MpSelect editMode="direct" aria-label="切换候选来源" placeholder="选择中继站"
         options={source === "north" ? north : source === "south" ? south : empty} />
       <div>
         {requests.map(request => <p key={request.name}>
           {request.name} · <RequestStatus signal={request.signal} />{" "}
-          <button type="button" onClick={() => {
+          <MpButton size="xs" onClick={() => {
             request.complete();
             setRequests(current => current.filter(item => item !== request));
-          }}>{"返回" + " " + request.name}</button>
+          }}>{"返回" + " " + request.name}</MpButton>
         </p>)}
       </div>
     </div>

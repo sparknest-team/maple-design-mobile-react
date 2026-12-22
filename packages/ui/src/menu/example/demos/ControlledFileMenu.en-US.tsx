@@ -13,10 +13,9 @@ export default function ControlledFileMenu() {
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <div style={{ display: "grid", gap: 8 }}>
-        <label>
-          <input type="checkbox" checked={keepOpen} onChange={event => setKeepOpen(event.target.checked)} />
+        <MpCheckbox checked={keepOpen} onValueChange={next => setKeepOpen(next === true)}>
           Keep the menu open
-        </label>
+        </MpCheckbox>
         <MpMenu open={open} onOpenChange={next => { if (next || !keepOpen) setOpen(next); }}
           onKeyEscape={() => setEscapeCount(count => count + 1)} options={actions}>
           <MpButton>File actions</MpButton>

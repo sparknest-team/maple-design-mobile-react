@@ -11,14 +11,20 @@ export default function CardCoverLayout() {
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <section>
-        <label>
-          Cover arrangement
-          <select value={direction} onChange={event => setDirection(event.target.value as CardDirection)}>
-            <option value="column">Column</option>
-            <option value="row">Row</option>
-            <option value="row-reverse">Reversed row</option>
-          </select>
-        </label>
+        <MpRadio.Group
+          variant="enclosed"
+          size="sm"
+          aria-label="Cover arrangement"
+          value={direction}
+          options={[
+            { label: "Column", value: "column" },
+            { label: "Row", value: "row" },
+            { label: "Reversed row", value: "row-reverse" },
+          ]}
+          onValueChange={next => {
+            if (next === "column" || next === "row" || next === "row-reverse") setDirection(next);
+          }}
+        />
         <MpCard direction={direction} title="Photographer profile" imageSrc={profile}
           imageWidth={direction === "column" ? "100%" : 96} imageHeight={112} imageFit="cover"
           imageAlt="Profile illustration" style={{ marginBlockStart: 8 }}>

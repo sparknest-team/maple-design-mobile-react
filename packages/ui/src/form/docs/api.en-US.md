@@ -4,37 +4,37 @@ Import `Form`, `FormItem` (or `Form.Item`), and form types from `@maple-design/u
 
 ### Form Props
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `model` | `Record<string, unknown>` | - | Record holding current field values bound to controlled inputs. |
-| `rules` | `FormRules` | - | Validation rules keyed by field path; item-level `rules` on `Form.Item` take precedence for that item. |
-| `layout` | `"horizontal" \| "vertical" \| "inline"` | `"vertical"` | Form item arrangement layout. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | - | Inherited control size for descendant fields. |
-| `itemDivider` | `boolean` | `false` | Renders dividers between form items. |
-| `labelAlign` | `"start" \| "end"` | `"end"` | Alignment of item labels. |
-| `contentAlign` | `"start" \| "center" \| "end"` | `"start"` | Alignment of item control areas. |
-| `autoLabelWidth` | `boolean` | `false` | Automatically matches the widest measured visible label in `"horizontal"` layout. |
-| `labelColProps` | `FormColProps` | `{ span: 5, offset: 0 }` | Responsive `Col` props for labels (overridable per `Form.Item`). |
-| `wrapperColProps` | `FormColProps` | `{ span: 19, offset: 0 }` | Responsive `Col` props for control wrappers (overridable per `Form.Item`). |
-| `labelColStyle` | `CSSProperties` | - | Inline styles applied to label columns (overridable per `Form.Item`). |
-| `wrapperColStyle` | `CSSProperties` | - | Inline styles applied to wrapper columns (overridable per `Form.Item`). |
-| `labelColFlex` | `number \| string` | - | Fixed width or flex sizing for label columns (overridable per `Form.Item`). |
-| `disabled` | `boolean` | - | Inherited disabled state for descendant fields (overridable per item or field). |
-| `readOnly` | `boolean` | - | Inherited read-only state for descendant fields (overridable per item or field). |
-| `readPretty` | `boolean` | - | Inherited read-pretty presentation mode (overridable per item or field). |
-| `editMode` | `"direct" \| "popup"` | - | Inherited `"direct"` or `"popup"` editing mode for descendant fields. |
-| `emptyValues` | `readonly unknown[]` | - | Values treated as empty for read-pretty display and built-in `required` checks. |
-| `emptyText` | `string` | - | Fallback text displayed in `readPretty` mode for empty values. |
-| `scrollToError` | `"start" \| "end"` | - | Scrolls to the first (`"start"`) or last (`"end"`) invalid field in DOM order upon failed submission. |
-| `scrollToErrorOffsetY` | `number \| string` | `0` | Top offset reserved above the scrolled invalid field (pixels or CSS length). |
+| `model` | Record holding current field values bound to controlled inputs. | `Record<string, unknown>` | - |
+| `rules` | Validation rules keyed by field path; item-level `rules` on `Form.Item` take precedence for that item. | `FormRules` | - |
+| `layout` | Form item arrangement layout. | `"horizontal" \| "vertical" \| "inline"` | `"vertical"` |
+| `size` | Inherited control size for descendant fields. | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | - |
+| `itemDivider` | Renders dividers between form items. | `boolean` | `false` |
+| `labelAlign` | Alignment of item labels. | `"start" \| "end"` | `"end"` |
+| `contentAlign` | Alignment of item control areas. | `"start" \| "center" \| "end"` | `"start"` |
+| `autoLabelWidth` | Automatically matches the widest measured visible label in `"horizontal"` layout. | `boolean` | `false` |
+| `labelColProps` | Responsive `Col` props for labels (overridable per `Form.Item`). | `FormColProps` | `{ span: 5, offset: 0 }` |
+| `wrapperColProps` | Responsive `Col` props for control wrappers (overridable per `Form.Item`). | `FormColProps` | `{ span: 19, offset: 0 }` |
+| `labelColStyle` | Inline styles applied to label columns (overridable per `Form.Item`). | `CSSProperties` | - |
+| `wrapperColStyle` | Inline styles applied to wrapper columns (overridable per `Form.Item`). | `CSSProperties` | - |
+| `labelColFlex` | Fixed width or flex sizing for label columns (overridable per `Form.Item`). | `number \| string` | - |
+| `disabled` | Inherited disabled state for descendant fields (overridable per item or field). | `boolean` | - |
+| `readOnly` | Inherited read-only state for descendant fields (overridable per item or field). | `boolean` | - |
+| `readPretty` | Inherited read-pretty presentation mode (overridable per item or field). | `boolean` | - |
+| `editMode` | Inherited `"direct"` or `"popup"` editing mode for descendant fields. | `"direct" \| "popup"` | - |
+| `emptyValues` | Values treated as empty for read-pretty display and built-in `required` checks. | `readonly unknown[]` | - |
+| `emptyText` | Fallback text displayed in `readPretty` mode for empty values. | `string` | - |
+| `scrollToError` | Scrolls to the first (`"start"`) or last (`"end"`) invalid field in DOM order upon failed submission. | `"start" \| "end"` | - |
+| `scrollToErrorOffsetY` | Top offset reserved above the scrolled invalid field (pixels or CSS length). | `number \| string` | `0` |
 
-### Form Render Props
+### Form Slots
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
 | `children` | `ReactNode` | `Form.Item` elements and form controls. |
 
-### Form Event Callbacks
+### Form Events
 
 Only the latest active submission delivers callbacks, using the handlers from the latest committed `Form` render. An open uncommitted field draft produces a `field: "editing"` error. Re-submitting inside `onSubmitSuccess` or `onSubmitFailed` causes `onSubmit` to report the newer submission once it settles; asynchronous work returned by callbacks is managed by application code.
 
@@ -46,7 +46,7 @@ Only the latest active submission delivers callbacks, using the handlers from th
 | `onSubmitFailed` | `(result: { values: Record<string, unknown>; errors: Record<string, FormSubmitError> }, event: FormEvent<HTMLFormElement>) => void` | Fired when submission fails validation or encounters an active editing draft. |
 | `onReset` | `(event: FormEvent<HTMLFormElement>) => void` | Fired after a native reset button restores mounted field baselines. |
 
-### Form Instance Methods
+### Form Methods
 
 Access `FormInstance` via `ref` (which augments the root native `HTMLFormElement`):
 
@@ -59,32 +59,32 @@ Access `FormInstance` via `ref` (which augments the root native `HTMLFormElement
 | `setFields` | `(data: Record<string, FormFieldData>) => void` | Patches model values, validation status, or server messages via `FormFieldData` records. |
 | `scrollToField` | `(field: string) => void` | Scrolls the registered field into view within its scroll container. |
 
-### Form.Item Props
+### FormItem Props
 
 `Form.Item` also accepts all layout overrides (`layout`, `labelAlign`, `contentAlign`, `labelColProps`, `wrapperColProps`, `labelColStyle`, `wrapperColStyle`, `labelColFlex`) and inherited field settings (`size`, `disabled`, `readOnly`, `readPretty`, `editMode`, `emptyValues`, `emptyText`).
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `field` | `string` | `""` | Field key, dotted path, or bracket path (e.g. `"rows[0].name"`); rebinding updates registration and cancels any open editor. |
-| `rules` | `FormRule \| FormRule[]` | - | Item-specific validation rules (validator functions or schemas with `safeParseAsync`), overriding `Form` rules for this item. |
-| `htmlFor` | `string` | - | Pairs with a control's native `id` to target it explicitly (clicking an explicit slider label focuses the slider only when the label lies on the native event path). |
-| `labelComponent` | `string` | `"label"` | Element tag used for the label wrapper (e.g. `"div"` or `"span"` when naming a multi-control group). |
-| `hideLabel` | `boolean` | `false` | Hides the visible label column. |
-| `tooltip` | `string` | - | Focusable help tooltip text displayed beside the label. |
-| `showColon` | `boolean` | `false` | Appends a colon after the label text. |
-| `required` | `boolean` | `false` | Enables built-in required validation and displays the required asterisk. |
-| `hideAsterisk` | `boolean` | `false` | Hides the visual required asterisk marker. |
-| `asteriskPosition` | `"start" \| "end"` | `"start"` | Places the required asterisk before (`"start"`) or after (`"end"`) the label. |
-| `validateTrigger` | `FormValidateTrigger \| readonly FormValidateTrigger[]` | `"change"` | Validation trigger event(s): `"change"`, `"input"`, `"focus"`, `"blur"`, `"clear"`, an array of them, or `[]` for manual/submit-only validation. |
-| `validateStatus` | `"success" \| "warning" \| "danger" \| "validating"` | - | Overrides the displayed validation status. |
-| `feedback` | `boolean` | `false` | Enables status feedback visuals on supporting controls. |
-| `noStyle` | `boolean` | `false` | Registers a nested field without rendering visual item chrome. |
-| `rowProps` | `RowProps` | - | Extra `Row` props forwarded to the item row container. |
-| `rowClass` | `PopupClassValue` | - | Custom class applied to the item row container. |
-| `contentClass` | `PopupClassValue` | - | Custom class applied to the control content container. |
-| `contentFlex` | `boolean` | `true` | Enables flex layout on the control content wrapper. |
+| `field` | Field key, dotted path, or bracket path (e.g. `"rows[0].name"`); rebinding updates registration and cancels any open editor. | `string` | `""` |
+| `rules` | Item-specific validation rules (validator functions or schemas with `safeParseAsync`), overriding `Form` rules for this item. | `FormRule \| FormRule[]` | - |
+| `htmlFor` | Pairs with a control's native `id` to target it explicitly (clicking an explicit slider label focuses the slider only when the label lies on the native event path). | `string` | - |
+| `labelComponent` | Element tag used for the label wrapper (e.g. `"div"` or `"span"` when naming a multi-control group). | `string` | `"label"` |
+| `hideLabel` | Hides the visible label column. | `boolean` | `false` |
+| `tooltip` | Focusable help tooltip text displayed beside the label. | `string` | - |
+| `showColon` | Appends a colon after the label text. | `boolean` | `false` |
+| `required` | Enables built-in required validation and displays the required asterisk. | `boolean` | `false` |
+| `hideAsterisk` | Hides the visual required asterisk marker. | `boolean` | `false` |
+| `asteriskPosition` | Places the required asterisk before (`"start"`) or after (`"end"`) the label. | `"start" \| "end"` | `"start"` |
+| `validateTrigger` | Validation trigger event(s): `"change"`, `"input"`, `"focus"`, `"blur"`, `"clear"`, an array of them, or `[]` for manual/submit-only validation. | `FormValidateTrigger \| readonly FormValidateTrigger[]` | `"change"` |
+| `validateStatus` | Overrides the displayed validation status. | `"success" \| "warning" \| "danger" \| "validating"` | - |
+| `feedback` | Enables status feedback visuals on supporting controls. | `boolean` | `false` |
+| `noStyle` | Registers a nested field without rendering visual item chrome. | `boolean` | `false` |
+| `rowProps` | Extra `Row` props forwarded to the item row container. | `RowProps` | - |
+| `rowClass` | Custom class applied to the item row container. | `PopupClassValue` | - |
+| `contentClass` | Custom class applied to the control content container. | `PopupClassValue` | - |
+| `contentFlex` | Enables flex layout on the control content wrapper. | `boolean` | `true` |
 
-### Form.Item Render Props
+### FormItem Slots
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
@@ -93,13 +93,13 @@ Access `FormInstance` via `ref` (which augments the root native `HTMLFormElement
 | `extra` | `ReactNode` | Persistent auxiliary content rendered below the control. |
 | `children` | `ReactNode` | Form control(s) bound to this item. |
 
-### Form.Item Event Callbacks
+### FormItem Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
 | `onValidate` | `(valid: boolean) => void` | Fired with the boolean result when explicit item validation finishes. |
 
-### Form.Item Instance Methods
+### FormItem Methods
 
 Access `FormItemInstance` via `ref` (augmenting the item's root `HTMLDivElement`):
 
@@ -111,7 +111,7 @@ Access `FormItemInstance` via `ref` (augmenting the item's root `HTMLDivElement`
 | `resetField` | `() => void` | Restores this field's baseline value and clears validation feedback. |
 | `reset` | `() => void` | Alias of `resetField()`. |
 
-### Custom Field Integration and Utilities
+### Form Hooks
 
 | API | Type / Signature | Description |
 | --- | --- | --- |
@@ -124,8 +124,104 @@ Access `FormItemInstance` via `ref` (augmenting the item's root `HTMLDivElement`
 | `Form.setPropsDefaults` | `(defaults: Partial<FormProps>) => void` | Configures library-wide default props for `Form`. |
 | `Form.Item.setPropsDefaults` | `(defaults: Partial<FormItemProps>) => void` | Configures library-wide default props for `Form.Item`. |
 
-### Usage notes and edge cases
+## Types
+
+```ts
+import {
+  mapValidateStatusToSemanticStatus,
+  FormItem,
+  Form,
+  useFormErrorDescription,
+  useFormItem,
+  type FormBeforeFieldCommit,
+  type FormColProps,
+  type FormContentAlign,
+  type FormEditingError,
+  type FormEmits,
+  type FormFieldController,
+  type FormFieldData,
+  type FormFieldEditMode,
+  type FormInstance,
+  type FormItemAsteriskPosition,
+  type FormItemInstance,
+  type FormItemProps,
+  type FormItemSlots,
+  type FormItemValidateStatus,
+  type FormLabelAlign,
+  type FormLabelFlex,
+  type FormLayout,
+  type FormLayoutProps,
+  type FormProps,
+  type FormProvider,
+  type FormRule,
+  type FormRuleContext,
+  type FormRules,
+  type FormSlots,
+  type FormSubmitError,
+  type FormValidatedError,
+  type FormValidateErrors,
+  type FormValidateTrigger,
+  type UseFormItemOptions,
+} from '@maple-design/ui-react'
+```
+
+```ts
+export type FormItemAsteriskPosition = "start" | "end"
+export type FormItemValidateStatus = "success" | "warning" | "danger" | "validating"
+export type FormSubmitError = FormValidatedError | FormEditingError
+export type FormLayout = "horizontal" | "vertical" | "inline"
+export type FormFieldEditMode = NonNullable<FormProps["editMode"]>
+export type FormBeforeFieldCommit = CommitGuard<unknown>
+export type FormLabelAlign = "start" | "end"
+export type FormContentAlign = "start" | "center" | "end"
+export type FormColProps = ColProps
+export type FormLabelFlex = string | number
+export type FormRules = Record<string, FormRule | FormRule[]>
+```
+
+## Usage notes and edge cases
 
 - When a validator throws or its Promise rejects, automatic validation triggered by events (such as `blur`) and form submission reports the exception via the owning window's `reportError` (falling back to `console`), settling busy feedback so validation can be retried. Callers invoking `validate()` or `validateField()` directly handle the returned Promise rejection themselves.
 - If a nested model value or field validation rule changes while validation is running (including in-place rule mutations followed by a re-render), the stale result never updates field feedback or fires submission callbacks. Opening any field's deferred editor during submit validation invalidates that submission even if the editor closes before validation finishes.
 - Submission and reset are handled by the native `<form>` receiving the event: a separate form portaled inside a dialog handles its own events, and external buttons can target a form via the native `form` ID attribute.
+
+## CSS Variables
+
+<!-- component-css-variables:start -->
+
+Use these variables to customize the component. Defaults may vary by the selector condition shown. Each variable applies to the corresponding size, variant and interaction states.
+
+<div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
+
+| Variable | Default / condition | Affected styles |
+| --- | --- | --- |
+| `--mp-form-extra-margin-top` | `6px` | `margin-top` |
+| `--mp-form-extra-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-form-extra-text-font-size` | `12px` | `font-size` |
+| `--mp-form-help-line-height` | `1.4` | `line-height` |
+| `--mp-form-item-asterisk-margin` | `4px` | `margin-inline-end`, `margin-inline-start` |
+| `--mp-form-item-label-gap` | `12px` | `margin-inline-end`, `padding-inline-end` |
+| `--mp-form-item-label-width` | `88px` | `flex`, `width` |
+| `--mp-form-label-line-height` | `1.4` | `line-height` |
+| `--mp-form-label-min-height` | `24px` | `min-height` |
+| `--mp-form-label-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-form-required-symbol-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-form-size-md-item-margin-bottom` | `16px` | `margin-bottom`, `padding-block-start` |
+| `--mp-form-size-md-label-font-size` | `14px` | `font-size` |
+| `--mp-form-tooltip-margin-left` | `var(--mp-sys-space-2)` | `padding-inline-start` |
+| `--mp-form-tooltip-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-form-vertical-label-margin-bottom` | `8px` | `margin-bottom` |
+
+</div>
+
+Apply overrides to the rendered component root or the actual popup ancestor. For example, add the following class to that element and replace the value as needed:
+
+```css
+.component-theme {
+  --mp-form-extra-text-color: var(--mp-sys-color-content-secondary);
+}
+```
+
+Explicit inline styles and props that write the same CSS property take precedence over stylesheet defaults. When rendered through a Portal, ordinary CSS variables inherit from the actual DOM mount location. When using ThemeProvider, follow its local-theme and popup configuration rules. Override the component variable directly for local styling; root-level aliases are not recalculated merely because a descendant system variable changes. Internal variables are not public APIs.
+
+<!-- component-css-variables:end -->

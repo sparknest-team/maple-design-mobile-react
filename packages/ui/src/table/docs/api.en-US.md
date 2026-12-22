@@ -1,4 +1,4 @@
-## Table API
+## API
 
 Import `Table`, `TableColumn`, `defineTableConfig`, structural elements `Thead`, `Tbody`, `Tr`, `Th`, `Td`, and types `TableProps`, `TableInstance`, `TableColumnData`, `TablePaginationConfig`, `TablePaginationSlotProps` from `@maple-design/ui-react/table`, and load `@maple-design/ui-react/table/style` for styles.
 
@@ -6,52 +6,52 @@ Import `Table`, `TableColumn`, `defineTableConfig`, structural elements `Thead`,
 
 When React `Activity` hides a table, pending child-row loads are retired; restoring the table clears their loading indicator so the row can be expanded and loaded again, and stale completions cannot populate the restored row. If `loadMore` throws or rejects, the table clears the row's loading state and reports the error through its owning window's `reportError` (falling back to the console when unavailable) so the expander can retry; replacing the record object or `loadMore` invalidates old completion callbacks. `defaultSelectedKeys` and `defaultExpandedKeys` are copied at initialization, and every callback receiving keys or filter values receives its own copy; if a callback initiates a new selection, expand/collapse, filter or sort change, the newer operation supersedes pending notifications from the earlier one.
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `columns` | `TableColumnData[]` | `[]` | Column definitions (can also be authored via `Table.Column` or typed `defineTableConfig`). |
-| `data` | `TableData[]` | `[]` | Array of row data records. |
-| `rowKey` | `string` | `'key'` | Property name holding each record's unique string or numeric key. |
-| `rowClass` | `ClassName \| ((record: TableData, rowIndex: number) => ClassName)` | - | Additional class name or per-row class resolver for body rows. |
-| `tableLayout` | `'fixed' \| 'auto'` | `'fixed'` | Native CSS table layout mode. |
-| `fit` | `boolean` | `true` | Distributes remaining width proportionally across flexible columns. |
-| `columnResizable` | `boolean` | `false` | Enables interactive column resizing in `tableLayout="fixed"` mode. |
-| `height` | `number \| string` | - | Fixed viewport height for internal scrolling (numbers use pixels; capped by `maxHeight` when both are set). |
-| `maxHeight` | `number \| string` | - | Maximum internal scrolling viewport height. |
-| `stickyHeader` | `boolean \| number` | `false` | Enables sticky header positioning relative to the outer scroll container; numbers (including `0`) set the pixel top offset. |
-| `stickyPagination` | `boolean \| number` | `false` | Enables sticky pagination footer positioning; numbers (including `0`) set the pixel bottom offset. |
-| `scrollbar` | `boolean \| ScrollbarProps` | `false` | Custom scrollbar options, or `false` for native scrolling. |
-| `virtualListProps` | `TableVirtualListProps` | - | Virtual row scrolling options (`height`, `threshold`, `estimatedSize`, `fixedSize`, `buffer`). |
-| `showHeader` | `boolean` | `true` | Shows or hides the table header. |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Table density scale. |
-| `bordered` | `boolean \| TableBorder` | `true` | Configures table and cell borders. |
-| `stripe` | `boolean` | `false` | Enables alternating row background stripes. |
-| `hoverable` | `boolean` | `true` | Enables row hover highlight feedback. |
-| `loading` | `boolean \| Omit<LoadingProps, 'children'>` | `false` | Boolean loading flag or `Loading` configuration object. |
-| `rowSelection` | `TableRowSelection` | - | Enables checkbox or radio row selection (`onlyCurrent` scopes selection to the active page and clears the previous page's selection once a page change is accepted). |
-| `selectedKeys` | `TableRowKey[]` | - | Controlled array of selected row keys. |
-| `defaultSelectedKeys` | `TableRowKey[]` | - | Initial selected row keys in uncontrolled mode. |
-| `expandable` | `TableExpandable` | - | Expandable row configuration. |
-| `expandedKeys` | `TableRowKey[]` | - | Controlled array of expanded row keys. |
-| `defaultExpandedKeys` | `TableRowKey[]` | - | Initial expanded row keys in uncontrolled mode. |
-| `defaultExpandAllRows` | `boolean` | `false` | Expands all static expandable rows on initial mount. |
-| `loadMore` | `TableLoadMore` | - | Deferred child-row loader function. |
-| `indentSize` | `number` | `16` | Indentation width in pixels per tree nesting level. |
-| `showEmptyTree` | `boolean` | `false` | Preserves tree indent placeholders when a tree has no children. |
-| `hideExpandButtonOnEmpty` | `boolean` | `false` | Hides the expand toggle on rows with empty `children`. |
-| `draggable` | `TableDraggable` | - | Row drag-and-drop configuration (`type` `'row'` or `'handle'`; pagination reflects live drag preview, and drops commit only when source and target still share a sibling list and order changed). |
-| `pagination` | `boolean \| TablePaginationConfig` | `true` | Pagination options (`false` disables paging; built-in paging uses the currently accepted page size; `pagination.container` portals the footer to an element or selector while preserving live state). |
-| `components` | `TableComponents` | - | Custom component overrides (such as `components.operations` to reorder or replace drag, expand and selection columns). |
-| `extraColumn` | `boolean \| TableExtraColumnConfig` | `false` | Independently rendered business extra column configuration. |
-| `rowNumber` | `boolean \| Record<string, unknown>` | - | Prepends an automatic row-number column. |
-| `filterIconAlignLeft` | `boolean` | `false` | Aligns header filter icons immediately next to the column title. |
-| `spanMethod` | `TableSpanMethod` | - | Row/column cell span resolver for body cells. |
-| `spanAll` | `boolean` | `false` | Includes operation columns in `spanMethod` column indices when `true`. |
-| `summary` | `boolean \| TableSummary` | - | Enables built-in totals or custom summary row builders. |
-| `summaryText` | `string` | `'Summary'` | Default label for the first summary cell. |
-| `summarySpanMethod` | `TableSpanMethod` | - | Cell span resolver for summary rows. |
-| `dir` | `'ltr' \| 'rtl'` | - | Explicit reading direction override. |
+| `columns` | Column definitions (can also be authored via `Table.Column` or typed `defineTableConfig`). | `TableColumnData[]` | `[]` |
+| `data` | Array of row data records. | `TableData[]` | `[]` |
+| `rowKey` | Property name holding each record's unique string or numeric key. | `string` | `'key'` |
+| `rowClass` | Additional class name or per-row class resolver for body rows. | `ClassName \| ((record: TableData, rowIndex: number) => ClassName)` | - |
+| `tableLayout` | Native CSS table layout mode. | `'fixed' \| 'auto'` | `'fixed'` |
+| `fit` | Distributes remaining width proportionally across flexible columns. | `boolean` | `true` |
+| `columnResizable` | Enables interactive column resizing in `tableLayout="fixed"` mode. | `boolean` | `false` |
+| `height` | Fixed viewport height for internal scrolling (numbers use pixels; capped by `maxHeight` when both are set). | `number \| string` | - |
+| `maxHeight` | Maximum internal scrolling viewport height. | `number \| string` | - |
+| `stickyHeader` | Enables sticky header positioning relative to the outer scroll container; numbers (including `0`) set the pixel top offset. | `boolean \| number` | `false` |
+| `stickyPagination` | Enables sticky pagination footer positioning; numbers (including `0`) set the pixel bottom offset. | `boolean \| number` | `false` |
+| `scrollbar` | Custom scrollbar options, or `false` for native scrolling. | `boolean \| ScrollbarProps` | `false` |
+| `virtualListProps` | Virtual row scrolling options (`height`, `threshold`, `estimatedSize`, `fixedSize`, `buffer`). | `TableVirtualListProps` | - |
+| `showHeader` | Shows or hides the table header. | `boolean` | `true` |
+| `size` | Table density scale. | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` |
+| `bordered` | Configures table and cell borders. | `boolean \| TableBorder` | `true` |
+| `stripe` | Enables alternating row background stripes. | `boolean` | `false` |
+| `hoverable` | Enables row hover highlight feedback. | `boolean` | `true` |
+| `loading` | Boolean loading flag or `Loading` configuration object. | `boolean \| Omit<LoadingProps, 'children'>` | `false` |
+| `rowSelection` | Enables checkbox or radio row selection (`onlyCurrent` scopes selection to the active page and clears the previous page's selection once a page change is accepted). | `TableRowSelection` | - |
+| `selectedKeys` | Controlled array of selected row keys. | `TableRowKey[]` | - |
+| `defaultSelectedKeys` | Initial selected row keys in uncontrolled mode. | `TableRowKey[]` | - |
+| `expandable` | Expandable row configuration. | `TableExpandable` | - |
+| `expandedKeys` | Controlled array of expanded row keys. | `TableRowKey[]` | - |
+| `defaultExpandedKeys` | Initial expanded row keys in uncontrolled mode. | `TableRowKey[]` | - |
+| `defaultExpandAllRows` | Expands all static expandable rows on initial mount. | `boolean` | `false` |
+| `loadMore` | Deferred child-row loader function. | `TableLoadMore` | - |
+| `indentSize` | Indentation width in pixels per tree nesting level. | `number` | `16` |
+| `showEmptyTree` | Preserves tree indent placeholders when a tree has no children. | `boolean` | `false` |
+| `hideExpandButtonOnEmpty` | Hides the expand toggle on rows with empty `children`. | `boolean` | `false` |
+| `draggable` | Row drag-and-drop configuration (`type` `'row'` or `'handle'`; pagination reflects live drag preview, and drops commit only when source and target still share a sibling list and order changed). | `TableDraggable` | - |
+| `pagination` | Pagination options (`false` disables paging; built-in paging uses the currently accepted page size; `pagination.container` portals the footer to an element or selector while preserving live state). | `boolean \| TablePaginationConfig` | `true` |
+| `components` | Custom component overrides (such as `components.operations` to reorder or replace drag, expand and selection columns). | `TableComponents` | - |
+| `extraColumn` | Independently rendered business extra column configuration. | `boolean \| TableExtraColumnConfig` | `false` |
+| `rowNumber` | Prepends an automatic row-number column. | `boolean \| Record<string, unknown>` | - |
+| `filterIconAlignLeft` | Aligns header filter icons immediately next to the column title. | `boolean` | `false` |
+| `spanMethod` | Row/column cell span resolver for body cells. | `TableSpanMethod` | - |
+| `spanAll` | Includes operation columns in `spanMethod` column indices when `true`. | `boolean` | `false` |
+| `summary` | Enables built-in totals or custom summary row builders. | `boolean \| TableSummary` | - |
+| `summaryText` | Default label for the first summary cell. | `string` | `'Summary'` |
+| `summarySpanMethod` | Cell span resolver for summary rows. | `TableSpanMethod` | - |
+| `dir` | Explicit reading direction override. | `'ltr' \| 'rtl'` | - |
 
-### Table Render Props
+### Table Slots
 
 Compose native semantic markup with `Table.Thead`, `Table.Tbody`, `Table.Tr`, `Table.Th` and `Table.Td` (whose `ref` props forward their underlying DOM elements). When replacing native elements with `renderBody`, `renderRow`, `renderCellElement` or `renderHeaderCellElement`, preserve the supplied props to maintain row semantics and header associations.
 
@@ -74,7 +74,7 @@ Compose native semantic markup with `Table.Thead`, `Table.Tbody`, `Table.Tr`, `T
 | `renderCellElement` | `TableCellElementRenderer` | Replaces the native `<td>` cell element. |
 | `renderHeaderCellElement` | `TableHeaderCellElementRenderer` | Replaces the native `<th>` header cell element. |
 
-### Table Event Callbacks
+### Table Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
@@ -104,7 +104,7 @@ Compose native semantic markup with `Table.Thead`, `Table.Tbody`, `Table.Tr`, `T
 | `onCellMouseEnter` | `(record: TableData, column: TableColumnData, event: MouseEvent<HTMLTableCellElement>) => void` | Fired when the pointer enters a data cell. |
 | `onCellMouseLeave` | `(record: TableData, column: TableColumnData, event: MouseEvent<HTMLTableCellElement>) => void` | Fired when the pointer leaves a data cell. |
 
-### Table Instance Methods
+### Table Methods
 
 `ref` exposes `TableInstance` (extending the container `HTMLDivElement` with the methods below).
 
@@ -119,7 +119,67 @@ Compose native semantic markup with `Table.Thead`, `Table.Tbody`, `Table.Tr`, `T
 | `clearSorters` | `() => void` | Clears active sorting. |
 | `resetSorters` | `() => void` | Restores the default column sorter. |
 
-### TableColumnData Fields
+## Types
+
+```ts
+import {
+  defineTableConfig,
+  Table,
+  TableColumn,
+  Thead,
+  Tbody,
+  Tr,
+  Th,
+  Td,
+  TABLE_EXTRA_COLUMN_KEY,
+  DEFAULT_EXTRA_COLUMN_WIDTH,
+  getExtraColumnWidth,
+  resolveExtraColumnConfig,
+  type TableBodyRenderer,
+  type TableBorder,
+  type TableCellElementRenderer,
+  type TableChangeExtra,
+  type TableColumnData,
+  type TableColumnInstance,
+  type TableColumnProps,
+  type TableComponents,
+  type TableData,
+  type TableDataPath,
+  type TableDraggable,
+  type TableExpandable,
+  type TableExtraColumnConfig,
+  type TableFilterable,
+  type TableFilterData,
+  type TableHeaderCellElementProps,
+  type TableHeaderCellElementRenderer,
+  type TableHeadRenderer,
+  type TableInstance,
+  type TableLoadMore,
+  type TableOperationColumn,
+  type TablePaginationConfig,
+  type TablePaginationSlotProps,
+  type TableProps,
+  type TableRowKey,
+  type TableRowRenderer,
+  type TableRowSelection,
+  type TableSortable,
+  type TableVirtualListProps,
+  type TbodyInstance,
+  type TdInstance,
+  type TheadInstance,
+  type ThInstance,
+  type TrInstance,
+  type TypedTableColumn,
+  type TypedTableConfig,
+  type TypedTableExpandable,
+  type TypedTableFilterable,
+  type TypedTableRow,
+  type TypedTableRowKey,
+  type TypedTableSortable,
+} from '@maple-design/ui-react'
+```
+
+### TableColumnData
 
 `TableColumnData` (and declarative `Table.Column`) configures individual or grouped columns. Client-side sorting and filtering run before local pagination, and a truncated `ellipsis` header reveals its full title on hover or keyboard focus.
 
@@ -145,3 +205,138 @@ Compose native semantic markup with `Table.Thead`, `Table.Tbody`, `Table.Tr`, `T
 | `headerCellStyle` | `CSSProperties` | Inline style applied to this column's header cell. |
 | `bodyCellStyle` | `CSSProperties \| ((record: TableData) => CSSProperties)` | Inline style or per-row resolver for body cells. |
 | `summaryCellStyle` | `CSSProperties \| ((record: TableData) => CSSProperties)` | Inline style or per-row resolver for summary cells. |
+
+## CSS Variables
+
+<!-- component-css-variables:start -->
+
+Use these variables to customize the component. Defaults may vary by the selector condition shown. Each variable applies to the corresponding size, variant and interaction states.
+
+<div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
+
+| Variable | Default / condition | Affected styles |
+| --- | --- | --- |
+| `--mp-table-body-background-color` | `var(--mp-color-bg-2)` | `background-color` |
+| `--mp-table-body-cell-background-color` | `var(--mp-color-bg-2)` | `background-color` |
+| `--mp-table-body-cell-text-color` | `var(--mp-gray-10)` | `color` |
+| `--mp-table-body-min-height` | `40px` | `min-height` |
+| `--mp-table-body-row-active-background-color` | `var(--mp-color-fill-1)` | `background-color` |
+| `--mp-table-body-row-active-dark-background-color` | `var(--mp-gray-2)` | `background-color` |
+| `--mp-table-body-row-hover-background-color` | `var(--mp-color-fill-1)` | `background-color` |
+| `--mp-table-body-sorted-cell-background-color` | `var(--mp-color-fill-1)` | `background-color` |
+| `--mp-table-body-stripe-row-background-color` | `var(--mp-color-fill-1)` | `background-color` |
+| `--mp-table-border-color` | `var(--mp-sys-color-border-default)` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top`, `box-shadow` |
+| `--mp-table-border-radius` | `var(--mp-sys-surface-card-radius)` | `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
+| `--mp-table-border-style` | `solid` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top` |
+| `--mp-table-border-width` | `var(--mp-sys-surface-card-border-width)` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top`, `bottom`, `box-shadow`, `margin` |
+| `--mp-table-column-handle-right` | `-4px` | `inset-inline-end` |
+| `--mp-table-column-handle-width` | `8px` | `width` |
+| `--mp-table-column-insert-empty-font-size` | `14px` | `font-size` |
+| `--mp-table-column-insert-empty-line-height` | `22px` | `line-height` |
+| `--mp-table-column-insert-empty-text-color` | `var(--mp-color-text-3)` | `color` |
+| `--mp-table-column-insert-group-margin-top` | `16px` | `margin-top` |
+| `--mp-table-column-insert-group-title-font-size` | `12px` | `font-size` |
+| `--mp-table-column-insert-group-title-line-height` | `20px` | `line-height` |
+| `--mp-table-column-insert-group-title-margin-bottom` | `8px` | `margin-bottom` |
+| `--mp-table-column-insert-group-title-text-color` | `var(--mp-color-text-3)` | `color` |
+| `--mp-table-column-insert-item-min-height` | `32px` | `min-height` |
+| `--mp-table-column-insert-max-height` | `calc(100vh - 160px)` | `max-height` |
+| `--mp-table-column-insert-padding` | `16px 20px` | `padding` |
+| `--mp-table-drag-handle-col-width` | `40px` | `max-width`, `min-width`, `width` |
+| `--mp-table-editable-body-cell-border-color` | `var(--mp-color-white)` | `border` |
+| `--mp-table-empty-height` | `240px` | `height` |
+| `--mp-table-empty-image-size` | `48px` | `font-size`, `height`, `width` |
+| `--mp-table-expand-button-border-radius` | `2px` | `border-radius` |
+| `--mp-table-expand-button-font-size` | `12px` | `font-size` |
+| `--mp-table-expand-button-margin-right` | `var(--mp-sys-space-2)` | `margin-inline-end` |
+| `--mp-table-expand-button-size` | `14px` | `height`, `line-height`, `width` |
+| `--mp-table-expand-content-background-color` | `var(--mp-color-fill-1)` | `background-color` |
+| `--mp-table-expand-content-hover-background-color` | `var(--mp-color-fill-1)` | `background-color` |
+| `--mp-table-expand-icon-background-color` | `var(--mp-gray-3)` | `background-color` |
+| `--mp-table-expand-icon-border-color` | `transparent` | `border` |
+| `--mp-table-expand-icon-border-width` | `1px` | `border` |
+| `--mp-table-expand-icon-col-width` | `40px` | `max-width`, `min-width`, `width` |
+| `--mp-table-expand-icon-color` | `var(--mp-color-text-2)` | `color` |
+| `--mp-table-expand-icon-hover-background-color` | `var(--mp-gray-4)` | `background-color` |
+| `--mp-table-expand-icon-hover-border-color` | `transparent` | `border-color` |
+| `--mp-table-expand-icon-hover-color` | `var(--mp-color-text-1)` | `color` |
+| `--mp-table-expand-loading-icon-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-table-extra-column-icon-color` | `var(--mp-color-text-2)` | `color` |
+| `--mp-table-extra-column-icon-hover-color` | `var(--mp-color-text-1)` | `color` |
+| `--mp-table-filters-icon-font-size` | `16px` | `font-size` |
+| `--mp-table-filters-icon-hover-background-color` | `var(--mp-color-fill-4)` | `background` |
+| `--mp-table-filters-width` | `24px` | `width` |
+| `--mp-table-header-cell-action-color` | `var(--mp-color-text-3)` | `color` |
+| `--mp-table-header-cell-action-hover-color` | `var(--mp-color-text-1)` | `color` |
+| `--mp-table-header-cell-action-margin-left` | `2px` | `margin-inline-start` |
+| `--mp-table-header-cell-background-color` | `var(--mp-gray-2)` | `background-color` |
+| `--mp-table-header-cell-text-color` | `var(--mp-gray-10)` | `color` |
+| `--mp-table-header-filters-icon-active-color` | `var(--mp-sys-color-action-primary)` | `color` |
+| `--mp-table-header-filters-icon-color` | `var(--mp-color-text-2)` | `color` |
+| `--mp-table-header-filters-icon-hover-background-color` | `var(--mp-gray-4)` | `background-color` |
+| `--mp-table-header-sorted-cell-background-color` | `var(--mp-gray-3)` | `background-color` |
+| `--mp-table-header-sorted-cell-hover-background-color` | `color-mix(in srgb, var(--mp-gray-4) 50%, transparent)` | `background-color` |
+| `--mp-table-header-sorter-icon-active-color` | `var(--mp-sys-color-action-primary)` | `color` |
+| `--mp-table-header-sorter-icon-color` | `var(--mp-gray-5)` | `color` |
+| `--mp-table-header-sorter-icon-down-top` | `-3px` | `top` |
+| `--mp-table-header-sorter-icon-font-size` | `12px` | `font-size` |
+| `--mp-table-header-sorter-icon-height` | `8px` | `height`, `line-height` |
+| `--mp-table-header-sorter-icon-left` | `1px` | `left` |
+| `--mp-table-header-sorter-icon-margin-left` | `var(--mp-sys-space-4)` | `margin-inline-start` |
+| `--mp-table-header-sorter-icon-next-color` | `var(--mp-gray-6)` | `color` |
+| `--mp-table-header-sorter-icon-up-top` | `-2px` | `top` |
+| `--mp-table-header-sorter-icon-width` | `14px` | `width` |
+| `--mp-table-header-text-font-weight` | `var(--mp-sys-font-weight-medium)` | `font-weight` |
+| `--mp-table-line-height` | `var(--mp-line-height)` | `line-height` |
+| `--mp-table-pagination-margin` | `var(--mp-sys-space-5)` | `margin-bottom`, `margin-top` |
+| `--mp-table-pagination-sticky-background-color` | `var(--mp-color-bg-1)` | `background`, `background-color` |
+| `--mp-table-pagination-sticky-padding` | `12px 0` | `padding` |
+| `--mp-table-resizing-border-color` | `var(--mp-sys-color-action-primary)` | `border-inline-end-color` |
+| `--mp-table-selection-col-width` | `40px` | `max-width`, `min-width`, `width` |
+| `--mp-table-shadow-left` | `inset 6px 0 8px -3px rgba(0, 0, 0, 0.15)` | `box-shadow` |
+| `--mp-table-shadow-right` | `inset -6px 0 8px -3px rgba(0, 0, 0, 0.15)` | `box-shadow` |
+| `--mp-table-shadow-wrapper-width` | `10px` | `width` |
+| `--mp-table-size-lg-extra-icon-font-size` | `16px` | `font-size` |
+| `--mp-table-size-lg-extra-padding-horizontal` | `var(--mp-sys-space-2)` | `padding` |
+| `--mp-table-size-lg-font-size` | `var(--mp-table-size-md-font-size)` | `font-size` |
+| `--mp-table-size-lg-header-font-size` | `var(--mp-table-size-md-header-font-size)` | `font-size` |
+| `--mp-table-size-lg-padding-horizontal` | `var(--mp-table-size-md-padding-horizontal)` | `margin`, `padding` |
+| `--mp-table-size-lg-padding-vertical` | `var(--mp-table-size-md-padding-vertical)` | `margin`, `padding` |
+| `--mp-table-size-md-extra-icon-font-size` | `16px` | `font-size` |
+| `--mp-table-size-md-extra-padding-horizontal` | `var(--mp-sys-space-2)` | `padding` |
+| `--mp-table-size-md-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
+| `--mp-table-size-md-header-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
+| `--mp-table-size-md-padding-horizontal` | `var(--mp-sys-space-6)` | `margin`, `padding` |
+| `--mp-table-size-md-padding-vertical` | `9px` | `margin`, `padding` |
+| `--mp-table-size-sm-extra-icon-font-size` | `14px` | `font-size` |
+| `--mp-table-size-sm-extra-padding-horizontal` | `var(--mp-sys-space-1)` | `padding` |
+| `--mp-table-size-sm-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
+| `--mp-table-size-sm-header-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
+| `--mp-table-size-sm-padding-horizontal` | `var(--mp-sys-space-6)` | `margin`, `padding` |
+| `--mp-table-size-sm-padding-vertical` | `5px` | `margin`, `padding` |
+| `--mp-table-size-xs-extra-icon-font-size` | `14px` | `font-size` |
+| `--mp-table-size-xs-extra-padding-horizontal` | `var(--mp-sys-space-1)` | `padding` |
+| `--mp-table-size-xs-font-size` | `var(--mp-sys-font-size-xs)` | `font-size` |
+| `--mp-table-size-xs-header-font-size` | `var(--mp-sys-font-size-xs)` | `font-size` |
+| `--mp-table-size-xs-padding-horizontal` | `var(--mp-sys-space-6)` | `margin`, `padding` |
+| `--mp-table-size-xs-padding-vertical` | `2px` | `margin`, `padding` |
+| `--mp-table-sticky-scrollbar-height` | `16px` | `height` |
+| `--mp-table-sticky-scrollbar-opacity` | `0.8` | `opacity` |
+| `--mp-table-tfoot-background-color` | `var(--mp-gray-2)` | `background-color` |
+| `--mp-table-th-actions-margin-left` | `8px` | `margin-inline-start` |
+| `--mp-table-transition-duration` | `var(--mp-sys-motion-duration-fast)` | `transition` |
+| `--mp-table-transition-timing-function` | `linear` | `transition` |
+
+</div>
+
+Apply overrides to the rendered component root or the actual popup ancestor. For example, add the following class to that element and replace the value as needed:
+
+```css
+.component-theme {
+  --mp-table-body-cell-text-color: var(--mp-gray-10);
+}
+```
+
+Explicit inline styles and props that write the same CSS property take precedence over stylesheet defaults. When rendered through a Portal, ordinary CSS variables inherit from the actual DOM mount location. When using ThemeProvider, follow its local-theme and popup configuration rules. Override the component variable directly for local styling; root-level aliases are not recalculated merely because a descendant system variable changes. Internal variables are not public APIs.
+
+<!-- component-css-variables:end -->

@@ -17,7 +17,7 @@ function wheel(props: Parameters<typeof DateWheelPanel>[0]) {
   return (
     <StrictMode>
       <LocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
-        <DateWheelPanel presentation="picker" {...props} />
+        <DateWheelPanel interactiveMode="picker" {...props} />
       </LocaleProvider>
     </StrictMode>
   );
@@ -67,8 +67,8 @@ it("reorders visible date columns, clamps leap days and preserves hidden time in
   );
   expect(
     screen.getAllByRole("listbox").map((el) => el.getAttribute("aria-label")),
-  ).toEqual(["M", "Y", "S", "M"]);
-  fireEvent.keyDown(screen.getAllByRole("listbox", { name: "M" })[0]!, {
+  ).toEqual(["M", "Y"]);
+  fireEvent.keyDown(screen.getByRole("listbox", { name: "M" }), {
     key: "ArrowDown",
   });
   expect(onChange.mock.calls[0]?.[0]).toBe("2024-02-29 15:45:12");
@@ -97,7 +97,7 @@ it("keeps the original endpoint and skips disabled days when moving a locked ran
       onChange,
     }),
   );
-  const start = screen.getByRole("button", { name: "2026-05-04" }) as HTMLButtonElement;
+  const start = screen.getByRole("button", { name: enUS["fieldPresentation.rangeStart"] }) as HTMLButtonElement;
   expect(start.disabled).toBe(true);
   fireEvent.click(start);
   const end = screen.getByRole("listbox");
@@ -224,7 +224,9 @@ it("renders only supported fields in caller order and keeps explicit empty colum
   view.rerender(wheel({ ...config, dateFields: ["month", "day", "month"],
     // @ts-expect-error Exercise an untyped caller supplying an unknown field.
     timeFields: ["second", "unknown", "minute", "second"] }));
-  expect(screen.getAllByRole("listbox").map(node => node.getAttribute("aria-label"))).toEqual(["M", "D", "S", "M"]);
-  fireEvent.keyDown(screen.getAllByRole("listbox")[2]!, { key: "ArrowDown" });
+  expect(screen.getAllByRole("listbox").map(node => node.getAttribute("aria-label"))).toEqual(["M", "D"]);
+  fireEvent.click(screen.getByRole("button", { name: enUS.timePickerHint }));
+  expect(screen.getAllByRole("listbox").map(node => node.getAttribute("aria-label"))).toEqual(["S", "M"]);
+  fireEvent.keyDown(screen.getAllByRole("listbox")[0]!, { key: "ArrowDown" });
   expect(onChange.mock.calls[0]?.[0]).toBe("2026-12-03 08:09:11");
 });

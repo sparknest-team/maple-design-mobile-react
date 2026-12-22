@@ -9,15 +9,17 @@ export default function ActivityValidation() {
 
   return (
     <section>
-      <button type="button" onClick={() => setVisible(value => !value)}>{visible ? "Hide project budget" : "Show project budget"}</button>
-      <button type="button" onClick={() => form.current?.setFields({
-        general: { message: "Enter the general budget." },
-        project: { message: "Enter a purpose for the project budget." },
-      })}>Set initial errors</button>
-      <button type="button" onClick={() => form.current?.setFields({
-        project: { message: "The project budget exceeds the limit." },
-      })}>Update project budget error</button>
-      <button type="button" onClick={() => form.current?.clearValidate()}>Clear validation</button>
+      <MpSpace wrap>
+        <MpButton size="sm" onClick={() => setVisible(value => !value)}>{visible ? "Hide project budget" : "Show project budget"}</MpButton>
+        <MpButton size="sm" onClick={() => form.current?.setFields({
+          general: { message: "Enter the general budget." },
+          project: { message: "Enter a purpose for the project budget." },
+        })}>Set initial errors</MpButton>
+        <MpButton size="sm" onClick={() => form.current?.setFields({
+          project: { message: "The project budget exceeds the limit." },
+        })}>Update project budget error</MpButton>
+        <MpButton size="sm" onClick={() => form.current?.clearValidate()}>Clear validation</MpButton>
+      </MpSpace>
       <MpForm ref={form} model={budget} layout="vertical">
         <MpForm.Item label="Budget review">
           <MpForm.Item field="general" noStyle>

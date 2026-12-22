@@ -9,9 +9,9 @@ export default function HandoverNotes() {
       <p>
         Enter 换行。点击底部清空可恢复交接模板，确认后保存，Escape 保留原记录。
       </p>
-      <button type="button" onClick={() => editor.current?.select()}>
+      <MpButton size="sm" onClick={() => editor.current?.select()}>
         选中交接记录
-      </button>
+      </MpButton>
       <MpTextarea
         instanceRef={editor}
         aria-label="交接记录"

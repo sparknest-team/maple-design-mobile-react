@@ -1,3 +1,4 @@
+import "@maple-design/touch-emulator-react";
 import { DemoWorkspace } from "@sparknest/ui-doc-preview-react";
 import { LocaleProvider } from "@maple-design/ui-react/locale-provider";
 import { enUS, zhCN } from "@maple-design/ui-react/locale";

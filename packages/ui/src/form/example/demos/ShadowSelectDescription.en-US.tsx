@@ -15,7 +15,7 @@ export default function ShadowSelectDescription() {
 
   return (
     <section>
-      <button type="button" onClick={() => setOpen(true)}>Open pickup routes</button>
+      <MpButton size="sm" onClick={() => setOpen(true)}>Open pickup routes</MpButton>
       <div ref={attachRoot} />
       {root && createPortal(
         <MpForm layout="vertical">

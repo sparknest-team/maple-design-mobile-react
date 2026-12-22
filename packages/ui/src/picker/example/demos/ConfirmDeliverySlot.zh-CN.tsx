@@ -16,16 +16,16 @@ export default function ConfirmDeliverySlot() {
   const label = slots.find(slot => slot.value === saved[0])?.text;
 
   return <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}>
-    <button type="button" onClick={() => {
+    <MpButton size="sm" onClick={() => {
       setCandidate([...saved]);
       setOpen(true);
-    }}>编辑配送时段</button>
+    }}>编辑配送时段</MpButton>
     <output aria-label="已保存时段"> {label}</output>
     <MpPicker ref={picker} title="配送时段" dynamic open={open} onOpenChange={setOpen}
       columns={slots} columnLabels={["配送时段"]} value={candidate} onValueChange={setCandidate}
       selectedValues={saved} safeArea
-      renderConfirm={() => <button type="button" onClick={() => picker.current?.confirm()}>保存时段</button>}
-      renderCancel={() => <button type="button" onClick={() => picker.current?.cancel()}>放弃修改</button>}
+      renderConfirm={() => <MpButton size="xs" variant="text" onClick={() => picker.current?.confirm()}>保存时段</MpButton>}
+      renderCancel={() => <MpButton size="xs" variant="text" onClick={() => picker.current?.cancel()}>放弃修改</MpButton>}
       onConfirm={values => { setSaved(values); setOpen(false); }} onCancel={() => setOpen(false)} />
   </MpLocaleProvider>;
 }

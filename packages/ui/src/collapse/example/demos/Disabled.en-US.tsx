@@ -4,9 +4,9 @@ export default function Disabled() {
   const [disabled, setDisabled] = useState(false);
   return (
     <MpSpace direction="column" style={{ width: "100%" }}>
-      <MpButton onClick={() => setDisabled(!disabled)}>
-        {disabled ? "Enable" : "Disable"}
-      </MpButton>
+      <MpCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>
+        Disable items
+      </MpCheckbox>
       <MpCollapse defaultValue={[1]}>
         <MpCollapse.Item
           title="Beijing Toutiao Technology Co., Ltd."

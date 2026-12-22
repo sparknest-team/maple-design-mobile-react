@@ -27,13 +27,15 @@ export default function FieldEmptyPolicy() {
         <MpForm.Item field="query" label="Search term" required validateTrigger={[]}>
           <MpSearch value={query} onValueChange={setQuery} emptyValues={emptyTextValues} emptyValue="unassigned" clearable />
         </MpForm.Item>
-        <button type="button" onClick={() => {
-          setLocation("north"); setNote("Call on arrival"); setAmount(2); setQuery("North");
-        }}>Fill in defaults</button>
-        <button type="button" onClick={() => {
-          setLocation("unassigned"); setNote("unassigned"); setAmount(0); setQuery("unassigned"); setSaved("");
-        }}>Set empty values</button>
-        <button type="submit">Save pickup details</button>
+        <MpSpace wrap>
+          <MpButton size="sm" onClick={() => {
+            setLocation("north"); setNote("Call on arrival"); setAmount(2); setQuery("North");
+          }}>Fill in defaults</MpButton>
+          <MpButton size="sm" onClick={() => {
+            setLocation("unassigned"); setNote("unassigned"); setAmount(0); setQuery("unassigned"); setSaved("");
+          }}>Set empty values</MpButton>
+          <MpButton size="sm" htmlType="submit">Save pickup details</MpButton>
+        </MpSpace>
       </MpForm>
       <p>Saved pickup details <output>{saved}</output></p>
     </section>

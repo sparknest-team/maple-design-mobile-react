@@ -37,3 +37,13 @@ it("generates OKLCH contrast-safe themes via Themes.fromSeed", () => {
   expect(lime["--mp-sys-color-content-on-action"]).toBe("#1d2129");
   expect(lime["--mp-sys-color-accent"]).toBe("#816ce0");
 });
+
+it("never overrides internal or private _components CSS variables in built-in presets", () => {
+  for (const brand of ["default", "firefly"] as const) {
+    for (const mode of ["light", "dark"] as const) {
+      for (const key of Object.keys(Themes[brand][mode])) {
+        expect(key).not.toMatch(/^--mp-(?:internal|selection-editor|selected-options|temporal-panel|field-presentation)-/);
+      }
+    }
+  }
+});

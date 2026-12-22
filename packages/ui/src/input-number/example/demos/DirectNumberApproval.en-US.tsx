@@ -24,8 +24,8 @@ export default function DirectNumberApproval() {
           if (value != null) setSaved(value);
         }} />
       <p>
-        <button type="button" disabled={proposed === null} onClick={() => decide.current?.(false)}>Reject quantity</button>{" "}
-        <button type="button" disabled={proposed === null} onClick={() => decide.current?.(true)}>Approve quantity</button>
+        <MpButton size="sm" disabled={proposed === null} onClick={() => decide.current?.(false)}>Reject quantity</MpButton>{" "}
+        <MpButton size="sm" disabled={proposed === null} onClick={() => decide.current?.(true)}>Approve quantity</MpButton>
       </p>
       <output>{proposed === null ? "Ready to edit" : "Awaiting approval for " + proposed}{" · Saved quantity "}{saved}</output>
     </div>

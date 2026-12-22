@@ -34,6 +34,7 @@ function picker(
   rangeOptions?: Pick<DateRangePickerProps, "rangeGrouping" | "exchangeTime">,
   hosted = false,
   canInteract?: () => boolean,
+  popupContainer?: string | HTMLElement | false,
 ) {
   const { rootProps: attrs, panelProps: options } = splitDateProps(props);
   return (
@@ -45,6 +46,7 @@ function picker(
       rangeGrouping={rangePanel ? rangeOptions?.rangeGrouping ?? "part" : undefined}
       initialEndpoint={initialEndpoint}
       hosted={hosted}
+      popupContainer={popupContainer}
       canInteract={canInteract}
       panelRef={panelRef}
       rootAttrs={attrs}
@@ -63,12 +65,13 @@ const RangePickerControl = forwardRef<HTMLDivElement, DateRangePickerProps>(func
 export function FieldPanel({
   rangeField,
   hosted,
+  popupContainer,
   canInteract,
   initialEndpoint,
   rangeGrouping,
   exchangeTime,
   ...options
-}: DatePickerProps & { rangeField: boolean; hosted?: boolean; canInteract?: () => boolean; initialEndpoint: 0 | 1; rangeGrouping?: DateRangePickerProps["rangeGrouping"]; exchangeTime?: boolean }) {
+}: DatePickerProps & { rangeField: boolean; hosted?: boolean; popupContainer?: string | HTMLElement | false; canInteract?: () => boolean; initialEndpoint: 0 | 1; rangeGrouping?: DateRangePickerProps["rangeGrouping"]; exchangeTime?: boolean }) {
   const value = Array.isArray(options.value)
     ? options.value[initialEndpoint]
     : undefined;
@@ -80,6 +83,7 @@ export function FieldPanel({
     { rangeGrouping, exchangeTime },
     hosted,
     canInteract,
+    popupContainer,
   );
 }
 

@@ -94,12 +94,14 @@ export function FieldDecorator(props: Props) {
   }, [Tag]);
   const n = (part = "") =>
     `mp-field-decorator${part ? (part.startsWith("--") ? part : `__${part}`) : ""}`;
+  const resolvedSize = props.size ?? "md";
+  const resolvedVariant = props.variant ?? "outline";
   const hasHint = props.hint && !!props.placeholder;
   const floating =
     hasHint && (props.focused || props.composing || props.filled);
   const border = (state: boolean) => {
     const className = n(state ? "border-state" : "border");
-    return props.variant === "outline" && hasHint ? (
+    return resolvedVariant === "outline" && hasHint ? (
       <fieldset
         key={className}
         className={`${className} ${n("border--notched")}`}
@@ -123,8 +125,8 @@ export function FieldDecorator(props: Props) {
       className={[
         n(),
         props.className,
-        n(`--size-${props.size}`),
-        n(`--variant-${props.variant}`),
+        n(`--size-${resolvedSize}`),
+        n(`--variant-${resolvedVariant}`),
         props.status && n(`--status-${props.status}`),
         props.disabled && n("--disabled"),
         props.readOnly && n("--readonly"),
@@ -160,7 +162,7 @@ export function FieldDecorator(props: Props) {
           {props.loading && props.loadingMode !== "line" && (
             <span className={n("loading-icon")} aria-hidden="true">
               <LoadingIndicator
-                size={{ xs: 12, sm: 14, md: 16, lg: 18, xl: 20 }[props.size]}
+                size={{ xs: 12, sm: 14, md: 16, lg: 18, xl: 20 }[resolvedSize]}
                 icon={props.loadingIcon}
               />
             </span>

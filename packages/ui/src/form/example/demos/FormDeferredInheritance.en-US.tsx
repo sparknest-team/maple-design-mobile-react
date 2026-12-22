@@ -6,7 +6,7 @@ export default function FormDeferredInheritance() {
   return (
     <MpLocaleProvider locale="en-US" messages={{"en-US": enUS}}>
       <>
-        <label><input type="checkbox" checked={deferred} onChange={event => setDeferred(event.currentTarget.checked)} /> {"Confirm changes in a popup"}</label>
+        <MpCheckbox checked={deferred} onValueChange={next => setDeferred(next === true)}>{"Confirm changes in a popup"}</MpCheckbox>
         <MpForm model={model} layout="vertical" editMode={deferred ? "popup" : "direct"}>
           <MpForm.Item label={"Carrier"} field="carrier">
             <MpInput value={model.carrier} onValueChange={carrier => setModel(previous => ({ ...previous, carrier: carrier ?? "" }))} />

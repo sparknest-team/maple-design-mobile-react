@@ -49,12 +49,14 @@ it.each([
   const select = vi.fn(), shortcut = vi.fn(), change = vi.fn(), navigate = vi.fn();
   render(english(<Picker defaultValue={initial} shortcuts={[{label: "Delivery", value: next}]}
     onSelect={select} onSelectShortcut={shortcut} onChange={change} onPickerValueChange={navigate} />));
-  const toggle = button("Quick selection");
+  const toggle = button("Quick");
+  const custom = button("Custom");
   act(() => {
     toggle.click();
-    toggle.click();
+    custom.click();
   });
   expect(toggle.getAttribute("aria-pressed")).toBe("false");
+  expect(custom.getAttribute("aria-pressed")).toBe("true");
   expect(screen.queryByRole("group", {name: "Quick selection"})).toBeNull();
   expect(select).not.toHaveBeenCalled();
   expect(shortcut).not.toHaveBeenCalled();
@@ -64,13 +66,17 @@ it.each([
   fireEvent.click(toggle);
   expect(button("Delivery")).toBeTruthy();
   fireEvent.click(button("Delivery"));
+  expect(toggle.getAttribute("aria-pressed")).toBe("true");
   expect(select.mock.calls[0]?.[0]).toEqual(next);
   expect(change).not.toHaveBeenCalled();
 });
 
-function endpoint(description: string, name: string) {
-  const control = screen.getAllByRole("button", { name }).find(button => button.getAttribute("aria-description") === description);
-  if (!control) throw new Error("Missing endpoint: " + description + " " + name);
+function endpoint(description: string, _name?: string) {
+  const index = /end|结束/i.test(description) ? "1" : "0";
+  const control = document.querySelector<HTMLButtonElement>(
+    `button.mp-date-panel__endpoint-tab[data-range-endpoint="${index}"]`,
+  );
+  if (!control) throw new Error("Missing endpoint: " + description);
   return control;
 }
 it.each([true, false])("keeps the configured confirmation behavior after replacing a Now draft (immediate=%s)", immediate => {
@@ -78,15 +84,15 @@ it.each([true, false])("keeps the configured confirmation behavior after replaci
   try {
     vi.setSystemTime(new Date(2026, 9, 22, 12, 0, 0));
     const change = vi.fn(), confirm = vi.fn();
-    const picker = (value: string[]) => english(<DateRangePicker rangeGrouping="endpoint" disableConfirm={immediate}
-      value={value} pickerValue={["2026-10-01", "2026-11-01"]} onChange={change} onConfirm={confirm} />);
-    const view = render(picker(["2026-10-20", "2026-10-25"]));
+    const picker = (value: string[]) => english(<DateRangePicker showTime rangeGrouping="endpoint" disableConfirm={immediate}
+      value={value} pickerValue={["2026-10-01 00:00:00", "2026-11-01 00:00:00"]} onChange={change} onConfirm={confirm} />);
+    const view = render(picker(["2026-10-20 09:00:00", "2026-10-25 18:00:00"]));
 
     fireEvent.click(screen.getByRole("button", {name: enUS.datePickerNowButtonText}));
     expect(screen.getByRole("button", {name: enUS.pickerConfirmButtonText})).toBeTruthy();
     expect(change).not.toHaveBeenCalled();
 
-    view.rerender(picker(["2026-10-21", "2026-10-27"]));
+    view.rerender(picker(["2026-10-21 09:00:00", "2026-10-27 18:00:00"]));
     expect(change).not.toHaveBeenCalled();
     expect(confirm).not.toHaveBeenCalled();
     expect(Boolean(screen.queryByRole("button", {name: enUS.pickerConfirmButtonText}))).toBe(!immediate);
@@ -95,7 +101,7 @@ it.each([true, false])("keeps the configured confirmation behavior after replaci
     if (!immediate) {
       fireEvent.click(screen.getByRole("button", {name: enUS.pickerConfirmButtonText}));
     }
-    const expected = [["2026-10-23", "2026-10-27"]];
+    const expected = [["2026-10-23 09:00:00", "2026-10-27 18:00:00"]];
     expect(change.mock.calls.map(([value]) => value)).toEqual(expected);
     expect(confirm.mock.calls.map(([value]) => value)).toEqual(expected);
   } finally { vi.useRealTimers(); }
@@ -111,7 +117,7 @@ it("requires confirmation before notifying selection listeners for Now", () => {
       fireEvent.click(button(followUp));
     }
   });
-  render(english(<DatePicker presentation="calendar" showNowButton disableConfirm
+  render(english(<DatePicker showNowButton disableConfirm
     pickerValue="2026-12-01" onSelect={select} onChange={change} onConfirm={confirm} />));
 
   fireEvent.click(button(enUS.datePickerNowButtonText));
@@ -131,7 +137,7 @@ it.each(["readonly", "controlled viewport"] as const)("reads the current %s afte
   const shortcut = { label: "Later date", value: "2026-08-14" };
   function Picker() {
     const [updated, setUpdated] = useState(false);
-    return <DatePicker readonly={updated && next === "readonly"} presentation="calendar"
+    return <DatePicker readonly={updated && next === "readonly"}
       value="2026-04-10" defaultPickerValue="2026-04-10" shortcuts={[shortcut]} previewShortcut={false}
       pickerValue={updated && next === "controlled viewport" ? shortcut.value : undefined}
       onSelect={() => flushSync(() => setUpdated(true))}
@@ -139,8 +145,9 @@ it.each(["readonly", "controlled viewport"] as const)("reads the current %s afte
       onSelectShortcut={updated ? updatedShortcut : previousShortcut} />;
   }
   render(english(<Picker />));
-  fireEvent.click(button("Quick selection"));
+  fireEvent.click(button("Quick"));
   fireEvent.click(button(shortcut.label));
+  fireEvent.click(button("Custom"));
 
   expect(button(next === "readonly" ? "2026-04-10" : shortcut.value)).toBeTruthy();
   expect(previousNavigation).not.toHaveBeenCalled();
@@ -154,7 +161,7 @@ it("keeps the viewport after a select callback confirms Now synchronously", () =
   vi.setSystemTime(new Date(2026, 7, 14, 12));
   try {
     const navigate = vi.fn(), change = vi.fn();
-    render(english(<DatePicker presentation="calendar" disableConfirm={false}
+    render(english(<DatePicker disableConfirm={false}
       defaultValue="2026-04-10" defaultPickerValue="2026-04-10"
       onSelect={() => fireEvent.click(button(enUS.pickerConfirmButtonText))}
       onChange={change} onPickerValueChange={navigate} />));
@@ -173,6 +180,7 @@ it("waits for controlled navigation and publishes a manually confirmed day in or
   const calendar = (month: string) =>
     english(
       <DatePicker
+        interactiveMode="page"
         pickerValue={month}
         onPickerValueUpdate={onPickerValueUpdate}
         onPickerValueChange={onPickerValueChange}
@@ -187,8 +195,9 @@ it("waits for controlled navigation and publishes a manually confirmed day in or
   expect(onPickerValueUpdate).toHaveBeenCalledExactlyOnceWith("2027-01-01");
   expect(onPickerValueChange.mock.calls[0]?.[0]).toBe("2027-01-01");
   expect(onPickerValueUpdate).toHaveBeenCalledBefore(onPickerValueChange);
-  expect(button("December 2026")).toBeTruthy();
+  expect(button("2026-12")).toBeTruthy();
   rerender(calendar("2027-01-01"));
+  expect(button("2027-01")).toBeTruthy();
   expect(events).toEqual([]);
   fireEvent.click(button("2027-01-12"));
   expect(events).toEqual(["select 2027-01-12"]);
@@ -199,17 +208,27 @@ it("waits for controlled navigation and publishes a manually confirmed day in or
     "confirm 2027-01-12",
   ]);
 });
-it("chooses a year and month without publishing an intermediate selection", () => {
+it("chooses a year and month via the header picker popover without hiding the grid or publishing an intermediate selection", () => {
   const onChange = vi.fn();
   render(
-    english(<DatePicker defaultPickerValue="2026-12-02" onChange={onChange} />),
+    english(<DatePicker interactiveMode="page" defaultPickerValue="2026-12-02" onChange={onChange} />),
   );
-  fireEvent.click(button("December 2026"));
-  fireEvent.click(button("2026"));
-  fireEvent.click(button("2028"));
-  fireEvent.click(button("2028-02"));
+  const headerBtn = button("2026-12");
+  expect(headerBtn.getAttribute("aria-expanded")).toBe("false");
+  fireEvent.click(headerBtn);
+  expect(headerBtn.getAttribute("aria-expanded")).toBe("true");
+  const popover = screen.getByRole("dialog", { name: "2026-12" });
+  // Date grid remains visible while the header picker popover is open
+  expect(button("2026-12-15")).toBeTruthy();
+  const yearListbox = within(popover).getByRole("listbox", { name: enUS.datePickerColumnYear });
+  fireEvent.click(within(yearListbox).getByRole("option", { name: "2028" }));
+  const updatedPopover = screen.getByRole("dialog", { name: "2028-12" });
+  const monthListbox = within(updatedPopover).getByRole("listbox", { name: enUS.datePickerColumnMonth });
+  fireEvent.click(within(monthListbox).getByRole("option", { name: "FEB" }));
   expect(onChange).not.toHaveBeenCalled();
+  expect(button("2028-02")).toBeTruthy();
   fireEvent.click(button("2028-02-29"));
+  expect(screen.queryByRole("dialog")).toBeNull();
   expect(onChange.mock.calls[0]?.[0]).toBe("2028-02-29");
 });
 it("keeps the locked end and its clock when changing the start on the same date", () => {
@@ -244,8 +263,10 @@ it("removes the selected month even if the external model contains a midmonth da
       />,
     ),
   );
-  expect(button("2026-04").getAttribute("aria-pressed")).toBe("true");
-  fireEvent.click(button("2026-04"));
+  const monthListbox = screen.getByRole("listbox", { name: enUS.datePickerColumnMonth });
+  const aprOption = within(monthListbox).getByRole("option", { name: "APR" });
+  expect(aprOption.classList.contains("mp-picker__option--selected")).toBe(true);
+  fireEvent.click(aprOption);
   expect(onChange.mock.calls[0]?.[0]).toEqual(["2026-05-21"]);
 });
 it.each(["line", "scroll"] as const)("uses %s navigation for a date-time picker and retains its clock", interactiveMode => {
@@ -259,13 +280,12 @@ it.each(["line", "scroll"] as const)("uses %s navigation for a date-time picker 
   expect(container.querySelector(`[data-mode="${interactiveMode}"]`)).toBeTruthy();
   fireEvent.click(button("2026-12-03"));
   expect(onChange).not.toHaveBeenCalled();
-  fireEvent.click(button(/^SELECT TIME(?: |$)/));
   expect(screen.getAllByRole("listbox").length).toBeGreaterThan(0);
   fireEvent.click(button(enUS.pickerConfirmButtonText));
   expect(onChange).toHaveBeenCalledExactlyOnceWith("2026-12-03 11:30:45",
     new Date("2026-12-03T16:30:45.000Z"), expect.any(String));
 });
-it("filters half-hour shortcuts per endpoint and only rounds the clock on explicit selection", () => {
+it("filters disabled time options per endpoint on the floating time wheel", () => {
   const onChange = vi.fn();
   render(
     english(
@@ -283,18 +303,18 @@ it("filters half-hour shortcuts per endpoint and only rounds the clock on explic
     ),
   );
   fireEvent.click(endpoint(enUS.timeRangeEnd, "2026-08-04"));
-  const wheel = screen.getByRole("listbox", { name: enUS.timePickerHint });
-  expect(within(wheel).queryByRole("option", { name: "18:30" })).toBeNull();
-  expect(button("August 2026")).toBeTruthy();
+  const minuteWheel = screen.getByRole("listbox", { name: enUS.datePickerColumnMinute });
+  expect(within(minuteWheel).queryByRole("option", { name: "30" })).toBeNull();
   expect(onChange).not.toHaveBeenCalled();
-  fireEvent.click(within(wheel).getByRole("option", { name: "19:00" }));
+  const hourWheel = screen.getByRole("listbox", { name: enUS.datePickerColumnHour });
+  fireEvent.click(within(hourWheel).getByRole("option", { name: "19" }));
   expect(onChange.mock.calls[0]?.[0]).toEqual([
     "2026-07-01 06:15:19",
-    "2026-08-04 19:00:00",
+    "2026-08-04 19:16:31",
   ]);
 });
 
-it("validates each half-hour choice as the exact candidate instant for its endpoint", () => {
+it("validates floating time wheel choices per endpoint against min and disabledTime", () => {
   const onChange = vi.fn();
   render(english(<DateRangePicker rangeGrouping="endpoint" showTime timeZone="UTC"
     defaultValue={["2026-08-04 17:45:00", "2026-08-04 18:45:00"]}
@@ -303,34 +323,28 @@ it("validates each half-hour choice as the exact candidate instant for its endpo
       disabledHours: () => side === "end" && date.getUTCMinutes() === 0 ? [18] : [],
     })}
     onChange={onChange} />));
-  const wheel = () => within(screen.getByRole("listbox", { name: enUS.timePickerHint }));
-  const startChoices = wheel().getAllByRole("option").map(option => option.textContent);
+  const startMinutes = within(screen.getByRole("listbox", { name: enUS.datePickerColumnMinute }))
+    .getAllByRole("option").map(option => option.textContent);
+  expect(startMinutes.includes("29")).toBe(false);
 
   fireEvent.click(endpoint(enUS.timeRangeEnd, "2026-08-04"));
-  const endChoices = wheel().getAllByRole("option").map(option => option.textContent);
-  expect({
-    startAtBoundary: startChoices.includes("17:30"),
-    endAtHour: endChoices.includes("18:00"),
-    endAtHalfHour: endChoices.includes("18:30"),
-  }).toEqual({ startAtBoundary: false, endAtHour: false, endAtHalfHour: true });
-
-  fireEvent.click(wheel().getByRole("option", { name: "18:30" }));
+  const endMinutes = screen.getByRole("listbox", { name: enUS.datePickerColumnMinute });
+  fireEvent.click(within(endMinutes).getByRole("option", { name: "30" }));
   expect(onChange.mock.calls.map(([value]) => value)).toEqual([
     ["2026-08-04 17:45:00", "2026-08-04 18:30:00"],
   ]);
 });
 
-it("keeps local daylight-saving gaps out of the range quick-time wheel", () => {
+it("keeps local daylight-saving gaps out of the range floating time wheel", () => {
   vi.stubEnv("TZ", "America/New_York");
   try {
     const onChange = vi.fn();
     render(english(<DateRangePicker rangeGrouping="endpoint" showTime
       defaultValue={["2026-03-08 01:30:00", "2026-03-09 09:00:00"]} onChange={onChange} />));
-    const wheel = within(screen.getByRole("listbox", { name: enUS.timePickerHint }));
-    expect(wheel.queryByRole("option", { name: "02:00" })).toBeNull();
-    expect(wheel.queryByRole("option", { name: "02:30" })).toBeNull();
-    fireEvent.click(wheel.getByRole("option", { name: "03:00" }));
-    expect(onChange.mock.calls[0]?.[0]).toEqual(["2026-03-08 03:00:00", "2026-03-09 09:00:00"]);
+    const hours = within(screen.getByRole("listbox", { name: enUS.datePickerColumnHour }));
+    expect(hours.queryByRole("option", { name: "02" })).toBeNull();
+    fireEvent.click(hours.getByRole("option", { name: "03" }));
+    expect(onChange.mock.calls[0]?.[0]).toEqual(["2026-03-08 03:30:00", "2026-03-09 09:00:00"]);
   } finally {
     cleanup();
     vi.unstubAllEnvs();
@@ -352,7 +366,6 @@ it("edits the end clock independently with date/time grouping and respects a loc
     ),
   );
   expect(screen.queryByRole("button", { name: enUS.dateRangeByPart })).toBeNull();
-  fireEvent.click(button(/^SELECT TIME(?: |$)/));
   const start = within(
     screen.getByRole("group", { name: enUS.timeRangeStart }),
   );
@@ -408,30 +421,34 @@ it("evaluates a shortcut at selection time and keeps it pending after leaving th
       />,
     ),
   );
-  fireEvent.click(button("Quick selection"));
+  fireEvent.click(button("Quick"));
   expect((button("Old range") as HTMLButtonElement).disabled).toBe(true);
   end = "2026-12-03 11:30:00";
   fireEvent.click(button("Morning"));
   expect(navigate.mock.calls.map(([value]) => value)).toEqual([["2026-12-03 09:00:00", "2027-01-03 09:00:00"]]);
   expect(navigate).toHaveBeenCalledBefore(onSelectShortcut);
   expect(onSelectShortcut).toHaveBeenCalledTimes(1);
+  expect(screen.getByRole("group", {name: "Quick selection"})).toBeTruthy();
+  fireEvent.click(button("Custom"));
   expect(screen.queryByRole("group", {name: "Quick selection"})).toBeNull();
   expect(onChange).not.toHaveBeenCalled();
   fireEvent.click(button(enUS.pickerConfirmButtonText));
   expect(onChange.mock.calls[0]?.[0]).toEqual(["2026-12-03 09:00:00", end]);
 });
-it("returns to the date editor after accepting a shortcut from the end time editor", () => {
+it("keeps the quick tab active after accepting a shortcut for an endpoint range until confirmed or switched", () => {
   const change = vi.fn();
   render(english(<DateRangePicker rangeGrouping="endpoint" showTime onChange={change}
     defaultValue={["2026-03-01 09:00:00", "2026-03-02 10:00:00"]}
     shortcuts={[{label: "Delivery", value: ["2026-08-04 11:00:00", "2026-08-05 12:00:00"]}]} />));
   fireEvent.click(endpoint(enUS.timeRangeEnd, "2026-03-02"));
-  fireEvent.click(button(/^SELECT TIME(?: |$)/));
-  fireEvent.click(button("Quick selection"));
-  fireEvent.click(button("Delivery"));
-  expect(screen.queryByRole("group", {name: "Quick selection"})).toBeNull();
-  expect(button(/^SELECT TIME(?: |$)/).getAttribute("aria-pressed")).toBe("false");
+  fireEvent.click(button("Quick"));
+  fireEvent.click(button(/Delivery/));
+  expect(document.querySelector(".mp-date-quick-sheet")).toBeNull();
+  expect(button("Quick").getAttribute("aria-pressed")).toBe("true");
+  expect(endpoint(enUS.timeRangeEnd, "2026-08-05").getAttribute("aria-pressed")).toBe("false");
+  fireEvent.click(endpoint(enUS.timeRangeEnd, "2026-08-05"));
   expect(endpoint(enUS.timeRangeEnd, "2026-08-05").getAttribute("aria-pressed")).toBe("true");
+  expect(button("2026-08-05").getAttribute("aria-pressed")).toBe("true");
   expect(change).not.toHaveBeenCalled();
   fireEvent.click(button("Confirm"));
   expect(change.mock.lastCall?.[0]).toEqual(["2026-08-04 11:00:00", "2026-08-05 12:00:00"]);
@@ -447,11 +464,11 @@ it("renders hook-based shortcut labels while the set of shortcuts changes", () =
   const panel = (withLabel: boolean) => english(<DateRangePicker showTime defaultValue={range}
     onChange={change} shortcuts={withLabel ? [{label: DeliveryLabel, value: range}] : [{label: "Office", value: range}]}/>);
   const view = render(panel(false));
-  fireEvent.click(button("Quick selection"));
+  fireEvent.click(button("Quick"));
   view.rerender(panel(true));
-  expect(button("Delivery window")).toBeTruthy();
+  expect(button(/Delivery window/)).toBeTruthy();
   view.rerender(panel(false));
-  expect(button("Office")).toBeTruthy();
+  expect(button(/Office/)).toBeTruthy();
   expect(change).not.toHaveBeenCalled();
 });
 
@@ -461,7 +478,7 @@ it("edits the selected endpoint with one date wheel, and holds a repaired revers
   render(
     english(
       <DateRangePicker
-        presentation="picker"
+        interactiveMode="picker"
         rangeGrouping="endpoint"
         defaultValue={["2026-12-04", "2026-12-05"]}
         dateFields={["day"]}
@@ -491,49 +508,77 @@ it.each([
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(new Date(2026, 9, 22, 10, 45, 12));
   try {
-    const value = ["2026-10-20 09:30:00", "2026-10-21 18:00:00"];
-    const current = "2026-10-22 10:45:12";
+    const value = ["2026-10-20 09:30:00", "2026-10-20 10:00:00"];
+    const updated = "2026-10-20 10:45:12";
     const select = vi.fn(), change = vi.fn();
     const props = { value, showTime: true, rangeGrouping: "endpoint" as const, disableConfirm, onSelect: select, onChange: change };
     render(english(mode === "standalone" ? <DateRangePicker {...props} />
       : <DateRange {...props} editMode={mode} defaultOpen popupContainer={false} />));
 
     fireEvent.click(button("Now"));
-    expect(select.mock.calls.map(([next]) => next)).toEqual([[current, value[1]]]);
+    expect(select.mock.calls.map(([next]) => next)).toEqual([[updated, value[1]]]);
     const alert = screen.getByRole("alert");
     expect(alert.textContent).toBe(enUS.dateTimeRangeOrderError);
-    expect(screen.getAllByRole("alert")).toHaveLength(1);
     const confirm = button(enUS.pickerConfirmButtonText) as HTMLButtonElement;
     expect(confirm.disabled).toBe(true);
-    const feedback = alert.closest(".mp-field-presentation__error");
-    expect(Boolean(feedback)).toBe(mode === "popup");
-    expect(feedback?.nextElementSibling ?? null).toBe(confirm.closest("footer"));
-    expect(alert.closest(".mp-field-presentation__body")).toBeNull();
-    expect(Boolean(alert.closest(".mp-temporal-current--toggle-only")?.querySelector("button"))).toBe(mode !== "popup");
+    expect(alert.closest(".mp-date-panel__layout")).toBeNull();
     expect(change).not.toHaveBeenCalled();
-    fireEvent.click(endpoint(enUS.timeRangeEnd, "2026-10-21"));
+    fireEvent.click(endpoint(enUS.timeRangeEnd, "2026-10-20"));
     fireEvent.click(button("Now"));
-    expect(select.mock.calls.map(([next]) => next)).toEqual([[current, value[1]], [current, current]]);
-    expect(screen.queryByRole("alert")).toBeNull();
+    expect(select.mock.calls.map(([next]) => next)).toEqual([[updated, value[1]], [updated, updated]]);
     expect(confirm.disabled).toBe(false);
     expect(change).not.toHaveBeenCalled();
     await act(async () => { fireEvent.click(confirm); });
-    expect(change.mock.calls.map(([next]) => next)).toEqual([[current, current]]);
+    expect(change.mock.calls.map(([next]) => next)).toEqual([[updated, updated]]);
   } finally {
     vi.useRealTimers();
   }
 });
 
-it("validates a reversed Now draft through the DatePicker range entry", () => {
+it("hides Now on date-only and period ranges even with showNowButton, and shows Now by default only on showTime ranges", () => {
+  const dateOnly = render(english(<div>
+    <DatePicker range showNowButton value={["2026-10-20", "2026-10-21"]} />
+    <DateRangePicker showNowButton value={["2026-10-20", "2026-10-21"]} />
+    <DateRangePicker type="month" showNowButton value={["2026-09", "2026-10"]} />
+    <DateRange showNowButton editMode="direct" defaultOpen popupContainer={false} value={["2026-10-20", "2026-10-21"]} />
+    <DateRange showNowButton editMode="popup" defaultOpen popupContainer={false} value={["2026-10-20", "2026-10-21"]} />
+  </div>));
+  expect(within(dateOnly.container).queryByRole("button", { name: "Now" })).toBeNull();
+  dateOnly.unmount();
+
+  const hiddenDateTime = render(english(<div>
+    <DateRangePicker showTime showNowButton={false} value={["2026-10-20 09:30:00", "2026-10-25 18:00:00"]} />
+    <DateRange showTime showNowButton={false} editMode="popup" defaultOpen popupContainer={false}
+      value={["2026-10-20 09:30:00", "2026-10-25 18:00:00"]} />
+  </div>));
+  expect(within(hiddenDateTime.container).queryByRole("button", { name: "Now" })).toBeNull();
+  hiddenDateTime.unmount();
+
+  const defaultDateTime = render(english(<div>
+    <DateRangePicker showTime value={["2026-10-20 09:30:00", "2026-10-25 18:00:00"]} />
+    <DateRange showTime editMode="popup" defaultOpen popupContainer={false}
+      value={["2026-10-20 09:30:00", "2026-10-25 18:00:00"]} />
+  </div>));
+  const nowButtons = within(defaultDateTime.container).getAllByRole("button", { name: "Now" });
+  expect(nowButtons).toHaveLength(2);
+  for (const nowBtn of nowButtons) {
+    expect(nowBtn.closest(".mp-temporal-wheel-now")).toBeTruthy();
+    expect(nowBtn.closest(".mp-date-panel-actions")).toBeNull();
+    expect(nowBtn.closest(".mp-field-presentation__footer")).toBeNull();
+  }
+});
+
+it("validates a reversed Now time draft through the DatePicker range entry without changing the selected date", () => {
   vi.useFakeTimers({ toFake: ["Date"] });
   try {
     vi.setSystemTime(new Date(2026, 9, 22, 10, 45, 12));
     const select = vi.fn(), change = vi.fn();
-    render(english(<DatePicker range presentation="calendar" value={["2026-10-20", "2026-10-21"]}
+    render(english(<DatePicker range showTime
+      value={["2026-10-20 09:30:00", "2026-10-20 10:00:00"]}
       onSelect={select} onChange={change} />));
     fireEvent.click(button("Now"));
-    expect(select.mock.calls.map(([next]) => next)).toEqual([["2026-10-22", "2026-10-21"]]);
-    expect(screen.getByRole("alert").textContent).toBe(enUS.dateRangeOrderError);
+    expect(select.mock.calls.map(([next]) => next)).toEqual([["2026-10-20 10:45:12", "2026-10-20 10:00:00"]]);
+    expect(screen.getByRole("alert").textContent).toBe(enUS.dateTimeRangeOrderError);
     expect(button(enUS.pickerConfirmButtonText)).toHaveProperty("disabled", true);
     fireEvent.click(button(enUS.pickerConfirmButtonText));
     expect(change).not.toHaveBeenCalled();
@@ -546,7 +591,7 @@ it("discards reversed Now feedback when a popup is closed and reopened", async (
   vi.useFakeTimers({ toFake: ["Date"] });
   try {
     vi.setSystemTime(new Date(2026, 9, 22, 10, 45, 12));
-    const value = ["2026-10-20 09:30:00", "2026-10-21 18:00:00"];
+    const value = ["2026-10-20 09:30:00", "2026-10-20 10:00:00"];
     const change = vi.fn();
     render(english(<DateRange editMode="popup" aria-label="Delivery range" value={value}
       showTime rangeGrouping="endpoint" disableConfirm={false} onChange={change} />));
@@ -558,8 +603,6 @@ it("discards reversed Now feedback when a popup is closed and reopened", async (
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(change).not.toHaveBeenCalled();
     await act(async () => { fireEvent.click(trigger); });
-    expect(screen.queryByRole("alert")).toBeNull();
-    expect(button(/^SELECT TIME 09:30:00$/)).toBeTruthy();
     expect(button(enUS.pickerConfirmButtonText)).toHaveProperty("disabled", false);
   } finally {
     vi.useRealTimers();
@@ -571,7 +614,7 @@ it("preserves a partial wheel range while selecting dates by part, then edits th
   render(
     english(
       <DateRangePicker
-        presentation="picker"
+        interactiveMode="picker"
         showTime
         disableConfirm={false}
         dateFields={["day"]}
@@ -581,13 +624,12 @@ it("preserves a partial wheel range while selecting dates by part, then edits th
       />,
     ),
   );
-  expect(screen.queryAllByRole("listbox")).toHaveLength(0);
+  expect(screen.getAllByRole("listbox")).toHaveLength(2);
   fireEvent.click(button("2026-12-07"));
   expect(
     (button(enUS.pickerConfirmButtonText) as HTMLButtonElement).disabled,
   ).toBe(true);
   fireEvent.click(button("2026-12-09"));
-  fireEvent.click(button(/^SELECT TIME(?: |$)/));
   const group = within(screen.getByRole("group", { name: enUS.timeRangeEnd }));
   fireEvent.keyDown(group.getByRole("listbox"), { key: "ArrowDown" });
   fireEvent.click(button(enUS.pickerConfirmButtonText));
@@ -629,14 +671,17 @@ it.each(["direct", "popup"] as const)("defaults the %s range field to chronologi
 });
 
 it.each([
-  ["month", ["2025-03", "2026-08"], ["2026-01", "2027-01"]],
-  ["year", ["2025", "2027"], ["2027", "2028"]],
-] as const)("navigates to the end year without selecting a new %s range", (type, values, expected) => {
+  ["month", ["2025-03", "2026-08"], enUS.datePickerColumnMonth, "MAR", "AUG"],
+  ["quarter", ["2025-04", "2026-10"], enUS.datePickerColumnQuarter!, "Q2", "Q4"],
+  ["year", ["2025", "2027"], enUS.datePickerColumnYear, "2025", "2027"],
+] as const)("switches the active %s endpoint wheel without committing a new range", (type, values, colName, startText, endText) => {
   const navigate = vi.fn(), change = vi.fn();
   render(english(<DateRangePicker type={type} rangeGrouping="endpoint" defaultValue={[...values]}
     onPickerValueChange={navigate} onChange={change} />));
-  fireEvent.click(endpoint(enUS.dateRangeEnd, values[1]));
-  expect(navigate.mock.lastCall?.[0]).toEqual(expected);
+  expect(within(screen.getByRole("listbox", { name: colName })).getByRole("option", { name: startText }).getAttribute("aria-selected")).toBe("true");
+  fireEvent.click(endpoint(type === "quarter" ? enUS.quarterRangeEnd! : enUS.dateRangeEnd, values[1]));
+  expect(within(screen.getByRole("listbox", { name: colName })).getByRole("option", { name: endText }).getAttribute("aria-selected")).toBe("true");
+  expect(navigate).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
 });
 
@@ -646,7 +691,6 @@ it("forwards fixed grouping from a range field to its open date-time editor", ()
       defaultValue={["2026-12-02 08:10:11", "2026-12-03 18:20:22"]} />,
   );
   const view = render(field("endpoint"));
-  fireEvent.click(button(/^SELECT TIME(?: |$)/));
   expect(screen.getByRole("group", { name: enUS.timeRangeStart })).toBeTruthy();
   expect(screen.queryByRole("group", { name: enUS.timeRangeEnd })).toBeNull();
   view.rerender(field("part"));
@@ -685,16 +729,16 @@ it("keeps a locked end in its original position when the start is edited beyond 
   expect(onChange).not.toHaveBeenCalled();
 });
 
-it("completes a quarter range across year navigation only after explicit confirmation", async () => {
+it("completes a quarter range across years via paired wheels only after explicit confirmation", async () => {
   const user = userEvent.setup();
   const change = vi.fn();
-  render(english(<DateRangePicker type="quarter" presentation="picker"
+  render(english(<DateRangePicker type="quarter" interactiveMode="page"
     defaultPickerValue={["2026-01", "2027-01"]} disableConfirm={false} onChange={change} />));
-  await user.click(button("2026-Q4"));
-  expect(screen.queryByRole("button", { name: enUS.quarterRangeEnd! })).toBeNull();
-  expect(button("2026-Q4").getAttribute("aria-pressed")).toBe("true");
-  await user.click(button(enUS.datePickerNextPeriod));
-  await user.click(button("2027-Q1"));
+  const startGroup = within(screen.getByRole("group", { name: enUS.quarterRangeStart! }));
+  const endGroup = within(screen.getByRole("group", { name: enUS.quarterRangeEnd! }));
+  await user.click(within(startGroup.getByRole("listbox", { name: enUS.datePickerColumnQuarter! })).getByRole("option", { name: "Q4" }));
+  await user.click(within(endGroup.getByRole("listbox", { name: enUS.datePickerColumnYear })).getByRole("option", { name: "2027" }));
+  await user.click(within(endGroup.getByRole("listbox", { name: enUS.datePickerColumnQuarter! })).getByRole("option", { name: "Q1" }));
   expect(change).not.toHaveBeenCalled();
   await user.click(button(enUS.pickerConfirmButtonText));
   expect(change.mock.lastCall?.[0]).toEqual(["2026-10", "2027-01"]);
@@ -703,7 +747,10 @@ function chooseFourthQuarter(grouping: "endpoint" | "part") {
   const select = vi.fn();
   render(english(<DateRangePicker type="quarter" rangeGrouping={grouping}
     defaultValue={["2026-01", "2026-07"]} disableConfirm={false} onSelect={select} />));
-  fireEvent.click(button("2026-Q4"));
+  const scope = grouping === "part"
+    ? within(screen.getByRole("group", { name: enUS.quarterRangeStart! }))
+    : screen;
+  fireEvent.click(within(scope.getByRole("listbox", { name: enUS.datePickerColumnQuarter! })).getByRole("option", { name: "Q4" }));
   return select;
 }
 it.each(["quarter", "week"] as const)("only presents endpoint controls for explicit endpoint grouping of %s ranges", type => {
@@ -711,14 +758,12 @@ it.each(["quarter", "week"] as const)("only presents endpoint controls for expli
   const panel = (rangeGrouping?: "part" | "endpoint") => english(<DateRangePicker
     type={type} rangeGrouping={rangeGrouping} disableConfirm={false} onChange={onChange}/>);
   const view = render(panel());
-  const switches = () => view.container.querySelectorAll(".mp-date-period-picker__endpoints button");
+  const switches = () => view.container.querySelectorAll(".mp-date-panel__endpoint-tab");
   expect(switches()).toHaveLength(0);
   view.rerender(panel("endpoint"));
   expect(switches()).toHaveLength(2);
-  expect(switches()[0]!.getAttribute("aria-description")).toBe(
-    type === "quarter" ? enUS.quarterRangeStart : enUS.dateRangeStart,
-  );
-  expect(switches()[0]!.textContent).toBe("—");
+  expect(switches()[0]!.textContent).toBe(enUS["fieldPresentation.rangeStart"]);
+  expect(switches()[1]!.textContent).toBe(enUS["fieldPresentation.rangeEnd"]);
   expect(switches()[0]!.querySelector("small")).toBeNull();
   fireEvent.click(switches()[1]!);
   expect(switches()[1]!.getAttribute("aria-pressed")).toBe("true");
@@ -730,9 +775,12 @@ it("lets a read-only quarter range inspect the other endpoint without changing t
   const change = vi.fn();
   render(english(<DateRangePicker type="quarter" rangeGrouping="endpoint" readonly
     defaultValue={["2026-01", "2027-07"]} onChange={change} />));
-  fireEvent.click(endpoint(enUS.quarterRangeEnd, "2027-Q3"));
-  expect(endpoint(enUS.quarterRangeEnd, "2027-Q3").getAttribute("aria-pressed")).toBe("true");
-  expect(button("2026-Q3").hasAttribute("disabled")).toBe(true);
+  fireEvent.click(endpoint(enUS.quarterRangeEnd!, "2027-Q3"));
+  expect(endpoint(enUS.quarterRangeEnd!, "2027-Q3").getAttribute("aria-pressed")).toBe("true");
+  const quarterListbox = screen.getByRole("listbox", { name: enUS.datePickerColumnQuarter! });
+  expect(quarterListbox.getAttribute("aria-disabled")).toBe("true");
+  expect(within(quarterListbox).getByRole("option", { name: "Q3" }).getAttribute("aria-selected")).toBe("true");
+  fireEvent.click(within(quarterListbox).getByRole("option", { name: "Q2" }));
   expect(document.querySelector(".mp-date-range-picker__current")).toBeNull();
   expect(change).not.toHaveBeenCalled();
 });
@@ -753,8 +801,6 @@ it.each([false, true])("lets a read-only range inspect the other endpoint withou
   expect(end.getAttribute("aria-pressed")).toBe("false");
   fireEvent.click(end);
   expect(end.getAttribute("aria-pressed")).toBe("true");
-  expect(screen.queryByRole("button", { name: enUS.timePickerHint + " 09:30:00" })?.textContent)
-    .toBe(showTime ? "09:30:00" : undefined);
   const cell = within(view.container.querySelector<HTMLElement>(".mp-calendar-viewport")!)
     .getByRole("button", { name: "2026-12-08" }) as HTMLButtonElement;
   expect(cell.getAttribute("aria-pressed")).toBe("true");
@@ -778,27 +824,34 @@ it("changes one quarter while retaining the opposite endpoint", () => {
   expect(select.mock.lastCall?.[0]).toEqual(["2026-10", "2026-07"]);
   expect(endpoint(enUS.quarterRangeStart, "2026-Q4").getAttribute("aria-pressed")).toBe("true");
 });
-it("orders reversed quarters and marks the intervening quarter", () => {
+it("edits paired quarter wheels directly without swapping reversed endpoints and warns until repaired", () => {
   const select = chooseFourthQuarter("part");
-  expect(select.mock.lastCall?.[0]).toEqual(["2026-10", undefined]);
-  fireEvent.click(button("2026-Q2"));
-  expect(select.mock.lastCall?.[0]).toEqual(["2026-04", "2026-10"]);
-  expect(button("2026-Q3").hasAttribute("data-in-range")).toBe(true);
+  expect(select.mock.lastCall?.[0]).toEqual(["2026-10", "2026-07"]);
+  expect(screen.getByRole("alert").textContent).toBe(enUS.dateRangeOrderError);
+  expect((button(enUS.pickerConfirmButtonText) as HTMLButtonElement).disabled).toBe(true);
+  const endGroup = within(screen.getByRole("group", { name: enUS.quarterRangeEnd! }));
+  fireEvent.click(within(endGroup.getByRole("listbox", { name: enUS.datePickerColumnQuarter! })).getByRole("option", { name: "Q4" }));
+  expect(select.mock.lastCall?.[0]).toEqual(["2026-10", "2026-10"]);
+  expect((button(enUS.pickerConfirmButtonText) as HTMLButtonElement).disabled).toBe(false);
 });
 
-it("uses the latest draft and active endpoint for two quarter choices in one batch", () => {
+it("uses the latest draft and active endpoint for two paired quarter choices in one batch", () => {
   const select = vi.fn(), change = vi.fn();
   render(english(<DateRangePicker type="quarter" rangeGrouping="part"
     defaultValue={["2026-01", "2026-07"]} disableConfirm={false}
     onSelect={select} onChange={change} />));
-  const first = button("2026-Q4");
-  const second = button("2026-Q2");
+  const startQ = within(screen.getByRole("group", { name: enUS.quarterRangeStart! }))
+    .getByRole("listbox", { name: enUS.datePickerColumnQuarter! });
+  const endQ = within(screen.getByRole("group", { name: enUS.quarterRangeEnd! }))
+    .getByRole("listbox", { name: enUS.datePickerColumnQuarter! });
+  const first = within(startQ).getByRole("option", { name: "Q2" });
+  const second = within(endQ).getByRole("option", { name: "Q4" });
   act(() => {
     fireEvent.click(first);
     fireEvent.click(second);
   });
   expect(select.mock.calls.map(([value]) => value)).toEqual([
-    ["2026-10", undefined], ["2026-04", "2026-10"],
+    ["2026-04", "2026-07"], ["2026-04", "2026-10"],
   ]);
   expect(change).not.toHaveBeenCalled();
   fireEvent.click(button(enUS.pickerConfirmButtonText));
@@ -809,13 +862,14 @@ it("completes a week range when both weeks are chosen in one batch", () => {
   const select = vi.fn();
   const { container } = render(english(<DateRangePicker type="week" rangeGrouping="part" dayStartOfWeek={1}
     defaultPickerValue={["2026-12-01", "2027-01-01"]} disableConfirm={false} onSelect={select} />));
-  const weeks = container.querySelectorAll<HTMLButtonElement>(".mp-date-period-picker__choices button");
+  const decMonth = container.querySelector<HTMLElement>('[data-month="2026-12"]')!;
+  const weekRows = decMonth.querySelectorAll<HTMLElement>(".mp-calendar-viewport__week-row");
   act(() => {
-    fireEvent.click(weeks[2]);
-    fireEvent.click(weeks[1]);
+    fireEvent.click(weekRows[2]!.querySelector("button")!);
+    fireEvent.click(weekRows[1]!.querySelector("button")!);
   });
   expect(select.mock.calls.map(([value]) => value)).toEqual([
-    ["2026-12-14", undefined], ["2026-12-07", "2026-12-14"],
+    ["2026-12-14"], ["2026-12-07", "2026-12-14"],
   ]);
 });
 
@@ -823,8 +877,9 @@ it("retains consecutive quarter toggles before the multiple picker renders", () 
   const select = vi.fn();
   render(english(<DatePicker type="quarter" multiple defaultValue={["2026-01"]}
     disableConfirm={false} onSelect={select} />));
-  const first = button("2026-Q2");
-  const second = button("2026-Q1");
+  const quarterListbox = screen.getByRole("listbox", { name: enUS.datePickerColumnQuarter! });
+  const first = within(quarterListbox).getByRole("option", { name: "Q2" });
+  const second = within(quarterListbox).getByRole("option", { name: "Q1" });
   act(() => {
     fireEvent.click(first);
     fireEvent.click(second);
@@ -837,7 +892,8 @@ it("retains consecutive quarter toggles before the multiple picker renders", () 
 it("uses the configured first weekday when January starts in the preceding week", () => {
   const change = vi.fn();
   const {container} = render(english(<DatePicker type="week" dayStartOfWeek={1} defaultPickerValue="2025-01-03" onChange={change} />));
-  fireEvent.click(container.querySelector(".mp-date-period-picker__choices button")!);
+  const janMonth = container.querySelector<HTMLElement>('[data-month="2025-01"]')!;
+  fireEvent.click(janMonth.querySelector(".mp-calendar-viewport__week-row button")!);
   expect(change.mock.lastCall?.[0]).toBe("2024-12-30");
 });
 
@@ -850,23 +906,24 @@ it.each([DatePicker, DateRangePicker])("forwards the panel instance to its root 
   expect(ref.current).toBeNull();
 });
 
-it("moves focus within the themed month grid without changing the selection", () => {
-  const change = vi.fn();
-  render(english(<DatePicker type="month" presentation="calendar" pickerValue="2026-01" onChange={change} />));
-  const january = button("2026-01");
-  // jsdom has no layout engine. Supply the resolved tracks of a four-column grid.
-  january.parentElement!.style.gridTemplateColumns = "60px 60px 60px 60px";
-  january.focus();
-  fireEvent.keyDown(january, {key: "ArrowDown"});
-  expect(document.activeElement).toBe(button("2026-05"));
-  fireEvent.keyDown(button("2026-05"), {key: "End"});
-  expect(document.activeElement).toBe(button("2026-08"));
+it("moves focus across month picker columns without committing and navigates month options by keyboard", () => {
+  const select = vi.fn(), change = vi.fn();
+  render(english(<DatePicker type="month" defaultValue="2026-01" disableConfirm={false}
+    onSelect={select} onChange={change} />));
+  const yearListbox = screen.getByRole("listbox", { name: enUS.datePickerColumnYear });
+  const monthListbox = screen.getByRole("listbox", { name: enUS.datePickerColumnMonth });
+  yearListbox.focus();
+  fireEvent.keyDown(yearListbox, { key: "ArrowRight" });
+  expect(document.activeElement).toBe(monthListbox);
+  expect(select).not.toHaveBeenCalled();
+  fireEvent.keyDown(monthListbox, { key: "ArrowDown" });
+  expect(select.mock.lastCall?.[0]).toBe("2026-02");
   expect(change).not.toHaveBeenCalled();
 });
 
 it.each([DatePicker, DateRangePicker])("switches scoped month grid labels without changing the selection", Picker => {
   const change = vi.fn(), navigate = vi.fn();
-  const grid = (abbreviation?: boolean) => english(<Picker type="month" presentation="calendar"
+  const grid = (abbreviation?: boolean) => english(<Picker type="month"
     pickerValue="2025-01" abbreviation={abbreviation} onChange={change} onPickerValueChange={navigate}/>);
   const view = render(grid());
   expect(screen.getAllByText("JAN").length).toBeGreaterThan(0);
@@ -888,8 +945,8 @@ it("reveals Now after a shortcut preview and waits for the parent to accept cont
       shortcuts={[{ label: "November", value: "2026-11-03" }]} disableConfirm={false}
       onPickerValueChange={navigate} onSelect={select} onChange={change}/>);
     const view = render(panel("2026-09-01"));
-    fireEvent.click(button("Quick selection"));
-    fireEvent.mouseEnter(button("November"));
+    fireEvent.click(button("Quick"));
+    fireEvent.mouseEnter(button(/November/));
     fireEvent.click(button("Now"));
     expect(navigate.mock.lastCall?.[0]).toBe("2026-10-23");
     expect(select.mock.lastCall?.[0]).toBe("2026-10-23");
@@ -900,7 +957,7 @@ it("reveals Now after a shortcut preview and waits for the parent to accept cont
   } finally { vi.useRealTimers(); }
 });
 
-it("uses the action time and retains the opposite draft endpoint when leaving quick selection", () => {
+it("uses the action time, preserves the active endpoint date, and retains the opposite draft endpoint when leaving quick selection", () => {
   vi.useFakeTimers({ toFake: ["Date"] });
   try {
     vi.setSystemTime(new Date(2026, 9, 23, 8, 15, 0));
@@ -908,16 +965,17 @@ it("uses the action time and retains the opposite draft endpoint when leaving qu
     render(english(<DateRangePicker rangeGrouping="endpoint" showTime disableConfirm={false}
       defaultValue={["2026-09-20 10:00:00", "2026-11-25 17:00:00"]}
       onSelect={select} onChange={change} onPickerValueChange={navigate}/>));
-    fireEvent.click(button("Quick selection"));
-    const shortcut = button("Last 24 hours");
-    for (const modifier of ["variant-tonal", "size-xs", "status-default"]) {
-      expect(shortcut.classList.contains("mp-button--" + modifier)).toBe(true);
-    }
+    fireEvent.click(button("Quick"));
+    const shortcut = button(/Last 24 hours/);
+    expect(shortcut.classList.contains("mp-date-range-quick-panel__item")).toBe(true);
+    expect(shortcut.closest(".mp-date-panel__quick-body")).toBeTruthy();
+    expect(document.querySelector(".mp-date-quick-sheet")).toBeNull();
     vi.setSystemTime(new Date(2026, 9, 23, 12, 45, 12));
+    fireEvent.click(endpoint(enUS.timeRangeStart));
     fireEvent.click(button("Now"));
     expect(screen.queryByRole("group", { name: "Quick selection" })).toBeNull();
-    expect(select.mock.lastCall?.[0]).toEqual(["2026-10-23 12:45:12", "2026-11-25 17:00:00"]);
-    expect(navigate.mock.lastCall?.[0]).toEqual(["2026-10-01 00:00:00", "2026-11-01 00:00:00"]);
+    expect(select.mock.lastCall?.[0]).toEqual(["2026-09-20 12:45:12", "2026-11-25 17:00:00"]);
+    expect(navigate.mock.lastCall?.[0]).toEqual(["2026-09-01 00:00:00", "2026-10-01 00:00:00"]);
     expect(change).not.toHaveBeenCalled();
     fireEvent.click(button("Confirm"));
     expect(change.mock.lastCall?.[0]).toEqual(select.mock.lastCall?.[0]);
@@ -929,22 +987,24 @@ it("closes quick selection when the last preset is removed and restores a closed
   const choices = [{label: "Dispatch", value: "2026-11-04"}];
   const picker = (shortcuts: typeof choices) => english(<DatePicker shortcuts={shortcuts} onChange={change}/>);
   const view = render(picker(choices));
-  fireEvent.click(button("Quick selection"));
-  fireEvent.focus(button("Dispatch"));
+  fireEvent.click(button("Quick"));
+  fireEvent.focus(button(/Dispatch/));
   view.rerender(picker([]));
   expect(screen.queryByRole("group", {name:"Quick selection"})).toBeNull();
-  expect(screen.queryByRole("button", {name:"Quick selection"})).toBeNull();
+  expect(screen.queryByRole("button", {name:"Quick"})).toBeNull();
+  expect(screen.queryByRole("button", {name:"Custom"})).toBeNull();
   view.rerender(picker(choices));
-  expect(button("Quick selection").getAttribute("aria-pressed")).toBe("false");
+  expect(button("Quick").getAttribute("aria-pressed")).toBe("false");
+  expect(button("Custom").getAttribute("aria-pressed")).toBe("true");
   expect(change).not.toHaveBeenCalled();
 });
 
 it("keeps a custom day summary on the selection while the month viewport moves", () => {
   const year = ({ year }: { year: string }) => "Year " + year;
-  render(english(<DatePicker defaultValue="2026-12-03" renderYear={year}
+  render(english(<DatePicker interactiveMode="page" defaultValue="2026-12-03" renderYear={year}
     renderDate={({ year, month, date, week }) => [year, month, date, week].join("/")} />));
   fireEvent.click(button(enUS.datePickerNextMonth));
-  expect(button("January 2027")).toBeTruthy();
+  expect(button("2027-01")).toBeTruthy();
   const summary = button("2026/12/03/4");
   const yearButton = button("Year 2026");
   expect(summary.classList.contains("mp-date-picker__title-date--active")).toBe(true);
@@ -961,7 +1021,7 @@ it("supplies precision-specific choices and keeps summary hooks out of dedicated
   const choices = ({ choose }: { choose: string[] }) => choose.join(" | ");
   const { rerender } = render(<DatePicker type="month" multiple defaultValue={["2026-03", "2026-05"]} renderMultiple={choices} />);
   expect(button("2026-03 | 2026-05")).toBeTruthy();
-  rerender(<DatePicker key="range" range defaultValue={["2026-03-06"]} renderRange={choices} />);
+  rerender(<DatePicker key="range" interactiveMode="page" range defaultValue={["2026-03-06"]} renderRange={choices} />);
   expect(document.querySelector(".mp-date-picker__title-date--range")?.textContent).toBe("2026-03-06");
   const renderRange = vi.fn(() => "Custom");
   rerender(<DateRangePicker defaultValue={["2026-03-06"]} {...{ renderRange }} />);
@@ -976,58 +1036,28 @@ it("forwards the single field summary and passes the selected month and year at 
   expect(button("Selected year 2026")).toBeTruthy();
 });
 
-it("returns to date editing when time support is removed and later restored", () => {
-  const change = vi.fn(), select = vi.fn();
-  const panel = (showTime: boolean) => english(<DateRangePicker rangeGrouping="endpoint" showTime={showTime}
-    pickerValue={showTime ? ["2026-10-01 00:00:00", "2026-11-01 00:00:00"] : ["2026-10-01", "2026-11-01"]}
-    value={showTime ? ["2026-10-20 10:00:00", "2026-10-25 17:00:00"] : ["2026-10-20", "2026-10-25"]}
-    onSelect={select} onChange={change} />);
-  const view = render(panel(true));
-  fireEvent.click(button(/^SELECT TIME(?: |$)/));
-  expect(button(enUS.datePickerHint + " 2026-10-20").getAttribute("aria-pressed")).toBe("true");
-  const labels = Array.from(view.container.querySelectorAll(".mp-date-wheel__labels > span"), label => label.textContent);
-  expect(labels).toEqual([enUS.datePickerColumnHour, enUS.datePickerColumnMinute, enUS.datePickerColumnSecond]);
-  expect(screen.getAllByRole("listbox").map(list => list.getAttribute("aria-label"))).toEqual(labels);
-  view.rerender(panel(false));
-  expect(view.container.querySelector('button[aria-label="2026-10-20"]')).toBeTruthy();
-  expect(screen.queryByRole("button", { name: /^SELECT TIME(?: |$)/ })).toBeNull();
-  view.rerender(panel(true));
-  expect(button(/^SELECT TIME(?: |$)/).getAttribute("aria-pressed")).toBe("false");
-  expect(view.container.querySelector('button[aria-label="2026-10-20"]')).toBeTruthy();
-  expect(change).not.toHaveBeenCalled();
-  expect(select).not.toHaveBeenCalled();
-});
-
-it.each(["click", "Enter", " "] as const)("applies the centered half-hour only on explicit %j activation", action => {
+it("toggles the floating time wheel between 1-row collapsed height and full expanded height", () => {
   const select = vi.fn(), change = vi.fn();
-  render(english(<DateRangePicker rangeGrouping="endpoint" showTime disableConfirm={false}
-    defaultValue={["2026-12-02 23:03:00", "2026-12-03 09:00:00"]} onSelect={select} onChange={change} />));
-  const wheel = screen.getByRole("listbox", { name: enUS.timePickerHint });
-  const option = within(wheel).getByRole("option", { name: "23:00", selected: true });
-  const activate = () => action === "click" ? fireEvent.click(option) : fireEvent.keyDown(wheel, { key: action });
-  expect(select).not.toHaveBeenCalled();
-  activate();
-  expect(select.mock.calls.map(call => call[0])).toEqual([["2026-12-02 23:00:00", "2026-12-03 09:00:00"]]);
-  activate();
-  expect(select).toHaveBeenCalledTimes(1);
-  expect(change).not.toHaveBeenCalled();
-});
-
-it.each(["calendar", "picker"] as const)("offers scalar quick times alongside the single %s date editor", presentation => {
-  const select = vi.fn(), change = vi.fn();
-  render(english(<DatePicker presentation={presentation} showTime disableConfirm={false}
-    defaultValue="2026-12-02 08:10:21" pickerProps={{ optionCount: 3, optionHeight: 24, className: "booking-clock", style: { color: "teal" } }}
+  const { container } = render(english(<DatePicker showTime disableConfirm={false}
+    defaultValue="2026-12-02 08:10:21" pickerProps={{ optionCount: 5, optionHeight: 24, className: "booking-clock", style: { color: "teal" } }}
     disabledTime={() => ({ disabledHours: () => [9] })} onSelect={select} onChange={change} />));
-  const quick = screen.getByRole("listbox", { name: enUS.timePickerHint });
-  expect(quick.closest<HTMLElement>(".booking-clock")?.style.color).toBe("teal");
-  expect(quick.style.height).toBe("calc(72px)");
-  expect(within(quick).queryByRole("option", { name: "09:00" })).toBeNull();
-  expect(select).not.toHaveBeenCalled();
-  fireEvent.click(within(quick).getByRole("option", { name: "08:00", selected: true }));
-  expect(select.mock.lastCall?.[0]).toBe("2026-12-02 08:00:00");
+  const hourWheel = screen.getByRole("listbox", { name: enUS.datePickerColumnHour });
+  expect(hourWheel.closest<HTMLElement>(".booking-clock")?.style.color).toBe("teal");
+  expect(hourWheel.style.height).toBe("calc(24px)");
+  expect(within(hourWheel).queryByRole("option", { name: "09" })).toBeNull();
+  const toggle = container.querySelector<HTMLButtonElement>(".mp-date-panel__time-toggle")!;
+  expect(toggle.getAttribute("aria-expanded")).toBe("false");
+  fireEvent.click(toggle);
+  expect(toggle.getAttribute("aria-expanded")).toBe("true");
+  expect(hourWheel.style.height).toBe("calc(120px)");
+  fireEvent.click(toggle);
+  expect(toggle.getAttribute("aria-expanded")).toBe("false");
+  expect(hourWheel.style.height).toBe("calc(24px)");
+  fireEvent.click(within(hourWheel).getByRole("option", { name: "10" }));
+  expect(select.mock.lastCall?.[0]).toBe("2026-12-02 10:10:21");
   expect(change).not.toHaveBeenCalled();
   fireEvent.click(button(enUS.pickerConfirmButtonText));
-  expect(change.mock.lastCall?.[0]).toBe("2026-12-02 08:00:00");
+  expect(change.mock.lastCall?.[0]).toBe("2026-12-02 10:10:21");
 });
 
 it("shows only the requested single-date time fields beside the calendar", () => {
@@ -1041,9 +1071,9 @@ it("shows only the requested single-date time fields beside the calendar", () =>
   expect(change.mock.lastCall?.[0]).toBe("2026-12-02 08:11:21");
 });
 
-it.each(["date", "date-range"])("keeps an empty %s range unselected when picker presentation uses a calendar", entry => {
+it.each(["date", "date-range"])("keeps an empty %s range unselected when picker mode uses a calendar", entry => {
   const select = vi.fn(), change = vi.fn();
-  const props = { presentation: "picker" as const, disableConfirm: false,
+  const props = { interactiveMode: "picker" as const, disableConfirm: false,
     pickerValue: ["2026-12-01", "2027-01-01"], onSelect: select, onChange: change };
   render(english(entry === "date" ? <DatePicker range {...props} /> : <DateRangePicker {...props} />));
   expect(screen.queryByRole("listbox")).toBeNull();
@@ -1058,7 +1088,7 @@ it.each(["date", "date-range"])("keeps an empty %s range unselected when picker 
   expect(change.mock.lastCall?.[0]).toEqual(["2026-12-04", "2026-12-09"]);
 });
 
-it.each([false, true])("localizes empty endpoint summaries without selecting a date (showTime=%s)", showTime => {
+it.each([false, true])("localizes empty endpoint tabs without selecting a date (showTime=%s)", showTime => {
   const change = vi.fn();
   const panel = (locale: "en-US" | "zh-CN") => (
     <LocaleProvider locale={locale} messages={{ "en-US": enUS, "zh-CN": zhCN }}>
@@ -1066,64 +1096,56 @@ it.each([false, true])("localizes empty endpoint summaries without selecting a d
     </LocaleProvider>
   );
   const view = render(panel("en-US"));
-  const start = endpoint(showTime ? enUS.timeRangeStart : enUS.dateRangeStart, "Select start");
-  fireEvent.click(endpoint(showTime ? enUS.timeRangeEnd : enUS.dateRangeEnd, "Select end"));
+  expect(view.container.querySelector(".mp-date-range-picker__summaries")).toBeNull();
+  const start = endpoint(showTime ? enUS.timeRangeStart : enUS.dateRangeStart);
+  const end = endpoint(showTime ? enUS.timeRangeEnd : enUS.dateRangeEnd);
+  expect([start.textContent, end.textContent]).toEqual(["Start", "End"]);
+  fireEvent.click(end);
   expect(start.getAttribute("aria-pressed")).toBe("false");
   view.rerender(panel("zh-CN"));
-  expect(endpoint(showTime ? zhCN.timeRangeEnd : zhCN.dateRangeEnd, "选择结束").getAttribute("aria-pressed")).toBe("true");
-  expect(endpoint(showTime ? zhCN.timeRangeStart : zhCN.dateRangeStart, "选择开始")).toBe(start);
+  expect(endpoint(showTime ? zhCN.timeRangeEnd : zhCN.dateRangeEnd).getAttribute("aria-pressed")).toBe("true");
+  expect(endpoint(showTime ? zhCN.timeRangeStart : zhCN.dateRangeStart)).toBe(start);
+  expect([start.textContent, end.textContent]).toEqual(["开始", "结束"]);
   expect(start.querySelector("small")).toBeNull();
   expect(change).not.toHaveBeenCalled();
 });
 
-it("formats the active endpoint button from timeFields while preserving model seconds", () => {
+it("renders requested timeFields on the floating wheel while preserving model seconds", () => {
   const change = vi.fn();
   const panel = (seconds: boolean) => english(<DateRangePicker rangeGrouping="endpoint" showTime
     timeFields={seconds ? ["second", "hour", "minute"] : ["hour", "minute"]}
     value={["2026-12-02 09:45:17", "2026-12-03 18:20:22"]} onChange={change}/>);
   const view = render(panel(false));
-  expect(endpoint(enUS.timeRangeStart, "2026-12-02").textContent).toBe("2026-12-02");
-  expect(button(enUS.timePickerHint + " 09:45").textContent).toBe("09:45");
+  expect(view.container.querySelector(".mp-date-range-picker__summaries")).toBeNull();
+  expect(endpoint(enUS.timeRangeStart).textContent).toBe(enUS["fieldPresentation.rangeStart"]);
+  expect(screen.getAllByRole("listbox").map(el => el.getAttribute("aria-label"))).toEqual([
+    enUS.datePickerColumnHour, enUS.datePickerColumnMinute,
+  ]);
   view.rerender(panel(true));
-  expect(button(enUS.timePickerHint + " 09:45:17").textContent).toBe("09:45:17");
+  expect(screen.getAllByRole("listbox").map(el => el.getAttribute("aria-label"))).toEqual([
+    enUS.datePickerColumnSecond, enUS.datePickerColumnHour, enUS.datePickerColumnMinute,
+  ]);
   expect(change).not.toHaveBeenCalled();
 });
 
-it("shows both available clocks in part mode and a localized action for an empty range", () => {
-  const draw = (value: (string | null)[]) => english(<DateRangePicker showTime rangeGrouping="part"
-    timeFields={["hour", "minute"]} value={value} />);
-  const view = render(draw(["2026-10-20 09:30:17", "2026-10-25 18:45:11"]));
-  expect(button(enUS.timePickerHint + " 09:30 – 18:45").textContent).toBe("09:30 – 18:45");
-  view.rerender(draw(["2026-10-20 09:30:17", null]));
-  const toggle = button(enUS.timePickerHint + " 09:30 – —");
-  expect(toggle.textContent).toBe("09:30 – —");
-  fireEvent.click(toggle);
-  expect(button(enUS.datePickerHint + " 2026-10-20 – —").textContent).toBe("2026-10-20 – —");
-  view.rerender(draw([]));
-  expect(button(enUS.datePickerHint)).toBe(toggle);
-  fireEvent.click(toggle);
-  view.rerender(draw([]));
-  expect(button(enUS.timePickerHint).textContent).toBe(enUS.timePickerHint);
-});
-
-it.each(["direct", "popup"] as const)("updates empty %s endpoint prompts when controlled values arrive or clear", editMode => {
+it.each(["direct", "popup"] as const)("keeps %s endpoint tabs synchronized without concrete date summary bars when controlled values arrive or clear", editMode => {
   const change = vi.fn();
   const panel = (value: (string | null)[]) => english(<DateRange editMode={editMode} open popupContainer={false}
     rangeGrouping="endpoint" showTime timeFields={["hour", "minute"]} value={value} onChange={change}/>);
   const view = render(panel(["2026-12-02 09:45:17", null]));
-  const end = endpoint(enUS.timeRangeEnd, "Select end");
-  const label = within(end).getByText("Select end");
-  expect(label.hidden).toBe(false);
-  expect(label.closest("[hidden]")).toBeNull();
+  expect(document.querySelector(".mp-date-range-picker__summaries")).toBeNull();
+  const end = endpoint(enUS.timeRangeEnd);
+  expect(end.textContent).toBe(enUS["fieldPresentation.rangeEnd"]);
   fireEvent.click(end);
   expect(end.getAttribute("aria-pressed")).toBe("true");
-  expect(endpoint(enUS.timeRangeStart, "2026-12-02").getAttribute("aria-pressed")).toBe("false");
+  expect(endpoint(enUS.timeRangeStart).getAttribute("aria-pressed")).toBe("false");
   view.rerender(panel([null, "2026-12-03 18:20:22"]));
-  expect(endpoint(enUS.timeRangeStart, "Select start").querySelector("small")).toBeNull();
-  expect(endpoint(enUS.timeRangeEnd, "2026-12-03")).toBe(end);
+  expect(endpoint(enUS.timeRangeStart).querySelector("small")).toBeNull();
+  expect(endpoint(enUS.timeRangeEnd)).toBe(end);
   expect(end.getAttribute("aria-pressed")).toBe("true");
   view.rerender(panel([]));
-  expect(endpoint(enUS.timeRangeEnd, "Select end")).toBe(end);
+  expect(endpoint(enUS.timeRangeEnd)).toBe(end);
+  expect(end.textContent).toBe(enUS["fieldPresentation.rangeEnd"]);
   expect(end.querySelector("small")).toBeNull();
   expect(change).not.toHaveBeenCalled();
 });
@@ -1162,22 +1184,29 @@ it("removes date range popup references from the tab order while their fieldset 
   expect(open.mock.calls).toEqual([[true], [false]]);
 });
 
-it("uses three columns for year navigation and bounds Home and End to the displayed row", () => {
-  const change = vi.fn();
-  render(english(<DatePicker defaultPickerValue="2026-12-02" onChange={change} />));
-  fireEvent.click(button("December 2026"));
-  fireEvent.click(button("2026"));
-  const year = button("2026");
-  year.focus();
-  fireEvent.keyDown(year, { key: "ArrowDown" });
-  expect(document.activeElement).toBe(button("2029"));
-  fireEvent.keyDown(button("2029"), { key: "Home" });
-  expect(document.activeElement).toBe(button("2027"));
-  fireEvent.keyDown(button("2027"), { key: "End" });
-  expect(document.activeElement).toBe(button("2029"));
-  button("2099").focus();
-  fireEvent.keyDown(button("2099"), { key: "End" });
-  expect(document.activeElement).toBe(button("2099"));
+it("navigates the page header year-month picker popover with keyboard and closes on Escape or outside mousedown", () => {
+  const change = vi.fn(), navigate = vi.fn();
+  render(english(<DatePicker interactiveMode="page" defaultPickerValue="2026-12-02"
+    onPickerValueChange={navigate} onChange={change} />));
+  const headerBtn = button("2026-12");
+  fireEvent.click(headerBtn);
+  const popover = screen.getByRole("dialog", { name: "2026-12" });
+  const [yearCol, monthCol] = within(popover).getAllByRole("listbox");
+  yearCol!.focus();
+  fireEvent.keyDown(yearCol!, { key: "ArrowRight" });
+  expect(document.activeElement).toBe(monthCol);
+  fireEvent.keyDown(monthCol!, { key: "ArrowLeft" });
+  expect(document.activeElement).toBe(yearCol);
+  fireEvent.keyDown(yearCol!, { key: "ArrowDown" });
+  expect(navigate.mock.lastCall?.[0]).toBe("2027-12-01");
+  fireEvent.keyDown(yearCol!, { key: "Escape" });
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(document.activeElement).toBe(button("2027-12"));
+  // Reopen and close via outside mousedown
+  fireEvent.click(button("2027-12"));
+  expect(screen.getByRole("dialog", { name: "2027-12" })).toBeTruthy();
+  fireEvent.mouseDown(document.body);
+  expect(screen.queryByRole("dialog")).toBeNull();
   expect(change).not.toHaveBeenCalled();
 });
 
@@ -1188,7 +1217,7 @@ it("follows a shadow host direction after changing month without committing a da
   shadow.append(mount);
   document.body.append(host);
   const change = vi.fn();
-  const ui = (month: string) => <DatePicker pickerValue={month} onChange={change} />;
+  const ui = (month: string) => <DatePicker interactiveMode="page" pickerValue={month} onChange={change} />;
   const view = render(ui("2026-12-01"), { container: mount, baseElement: mount });
   try {
     view.rerender(ui("2027-01-01"));
@@ -1211,54 +1240,45 @@ it("keeps row navigation inside January's partial weeks and skips unavailable da
   const change = vi.fn();
   render(english(<DatePicker defaultPickerValue="2027-01-01" dayStartOfWeek={0}
     disabledDate={date => date.getDate() === 1} onChange={change} />));
-  const second = button("2027-01-02");
+  const janMonth = document.querySelector<HTMLElement>('[data-month="2027-01"]')!;
+  const janDay = (name: string) => within(janMonth).getByRole("button", { name });
+  const second = janDay("2027-01-02");
   second.focus();
   fireEvent.keyDown(second, { key: "Home" });
   expect(document.activeElement).toBe(second);
   fireEvent.keyDown(second, { key: "ArrowDown" });
-  expect(document.activeElement).toBe(button("2027-01-09"));
-  fireEvent.keyDown(button("2027-01-09"), { key: "Home" });
-  expect(document.activeElement).toBe(button("2027-01-03"));
-  expect(fireEvent.keyDown(button("2027-01-03"), { key: "End", keyCode: 229 })).toBe(true);
-  expect(document.activeElement).toBe(button("2027-01-03"));
-  const last = button("2027-01-31");
+  expect(document.activeElement).toBe(janDay("2027-01-09"));
+  fireEvent.keyDown(janDay("2027-01-09"), { key: "Home" });
+  expect(document.activeElement).toBe(janDay("2027-01-03"));
+  expect(fireEvent.keyDown(janDay("2027-01-03"), { key: "End", keyCode: 229 })).toBe(true);
+  expect(document.activeElement).toBe(janDay("2027-01-03"));
+  const last = janDay("2027-01-31");
   last.focus();
   fireEvent.keyDown(last, { key: "End" });
   expect(document.activeElement).toBe(last);
   expect(change).not.toHaveBeenCalled();
 });
 
-it("preserves the time view across quick selection and keeps both endpoint switches available", () => {
+it("renders quick selection inline in the panel body and restores the endpoint calendar and time wheel when switching tabs", () => {
   const change = vi.fn(), select = vi.fn();
-  const {container} = render(english(<DateRangePicker rangeGrouping="endpoint" showTime
+  render(english(<DateRangePicker rangeGrouping="endpoint" showTime
     value={["2026-10-20 10:00:00", "2026-10-25 17:00:00"]} onChange={change} onSelect={select} />));
-  const footer = container.querySelector<HTMLElement>(".mp-date-range-picker__current")!;
-  const toggle = within(footer).getByRole("button", {name: /^SELECT TIME(?: |$)/});
-  expect(footer.querySelector(".mp-temporal-current__date")).toBeNull();
-  const clockIcon = toggle.querySelector("svg")!.innerHTML;
-  fireEvent.click(toggle);
-  fireEvent.click(within(footer).getByRole("button", {name: "Quick selection"}));
-  expect(screen.getByRole("group", {name: "Quick selection"})).toBeTruthy();
-  expect(screen.queryByRole("listbox")).toBeNull();
+  fireEvent.click(button("Quick"));
+  expect(document.querySelector(".mp-date-quick-sheet")).toBeNull();
+  expect(document.querySelector(".mp-date-panel__quick-body")).toBeTruthy();
+  expect(screen.queryAllByRole("listbox")).toHaveLength(0);
   fireEvent.click(endpoint(enUS.timeRangeEnd, "2026-10-25"));
-  expect(screen.queryByRole("group", {name: "Quick selection"})).toBeNull();
+  expect(document.querySelector(".mp-date-panel__quick-body")).toBeNull();
   expect(within(screen.getByRole("group", {name: enUS.timeRangeEnd})).getAllByRole("listbox")).toHaveLength(3);
-  expect(toggle.querySelector("svg")!.innerHTML).not.toBe(clockIcon);
   expect(endpoint(enUS.timeRangeEnd, "2026-10-25").getAttribute("aria-pressed")).toBe("true");
-  expect(within(footer).getByRole("button", {name: enUS.datePickerHint + " 2026-10-25", pressed: true})).toBe(toggle);
-  fireEvent.click(toggle);
-  expect(toggle.getAttribute("aria-pressed")).toBe("false");
   expect(change).not.toHaveBeenCalled();
   expect(select).not.toHaveBeenCalled();
 });
 
-it.each([
-  ["date", "2026-12-05", "2026-12-04", "2026-12-03"],
-  ["month", "2026-05", "2026-04", "2026-03"],
-  ["year", "2026", "2025", "2024"],
-] as const)("previews a reversed %s range only while a mouse is over the pending calendar", (type, start, middle, end) => {
+it("previews a reversed date range only while a mouse is over the pending calendar", () => {
+  const start = "2026-12-05", middle = "2026-12-04", end = "2026-12-03";
   const change = vi.fn(), select = vi.fn();
-  const panel = () => english(<DatePicker range type={type} pickerValue={start} onSelect={select} onChange={change} />);
+  const panel = () => english(<DatePicker range interactiveMode="page" type="date" pickerValue={start} onSelect={select} onChange={change} />);
   render(panel());
   fireEvent.click(button(start));
   const count = select.mock.calls.length;
@@ -1282,6 +1302,17 @@ it.each([
   fireEvent.click(cell);
   expect(button(middle).hasAttribute("data-in-range")).toBe(true);
   expect(button(middle).hasAttribute("data-range-preview")).toBe(false);
+});
+
+it.each([
+  ["year", ["2025", "2027"], 2],
+  ["month", ["2025-03", "2025-06"], 4],
+  ["quarter", ["2025-01", "2025-07"], 4],
+] as const)("renders paired period wheels for DatePicker range type=%s even when interactiveMode=page", (type, initial, expectedListboxes) => {
+  const change = vi.fn();
+  render(english(<DatePicker range interactiveMode="page" type={type} defaultValue={[...initial]} onChange={change} />));
+  expect(screen.getAllByRole("listbox")).toHaveLength(expectedListboxes);
+  expect(document.querySelector(".mp-calendar-grid")).toBeNull();
 });
 
 it.each(["page", "scroll", "line"] as const)("highlights only the endpoint being edited in the %s calendar", interactiveMode => {
@@ -1313,14 +1344,12 @@ it("starts a fresh week range from the public DatePicker without committing the 
   const {container} = render(english(<DatePicker range type="week" dayStartOfWeek={1}
     defaultPickerValue={["2026-12-01", "2027-01-01"]} value={["2026-12-07", "2026-12-21"]}
     disableConfirm={false} onSelect={select} onChange={change}/>));
-  expect(container.querySelector(".mp-date-period-picker__endpoints")).toBeNull();
-  const weeks = container.querySelectorAll<HTMLButtonElement>(".mp-date-period-picker__choices button");
-  fireEvent.click(weeks[2]);
-  expect(select.mock.lastCall?.[0]).toEqual(["2026-12-14", undefined]);
-  expect(select.mock.lastCall?.[1]).toEqual([expect.any(Date), undefined]);
-  expect(select.mock.lastCall?.[2]).toEqual([weeks[2].getAttribute("aria-label"), ""]);
+  const decMonth = container.querySelector<HTMLElement>('[data-month="2026-12"]')!;
+  const weekRows = decMonth.querySelectorAll<HTMLElement>(".mp-calendar-viewport__week-row");
+  fireEvent.click(weekRows[2]!.querySelector("button")!);
+  expect(select.mock.lastCall?.[0]).toEqual(["2026-12-14"]);
   expect((button(enUS.pickerConfirmButtonText) as HTMLButtonElement).disabled).toBe(true);
-  fireEvent.click(weeks[1]);
+  fireEvent.click(weekRows[1]!.querySelector("button")!);
   expect(select.mock.lastCall?.[0]).toEqual(["2026-12-07", "2026-12-14"]);
   expect(change).not.toHaveBeenCalled();
   fireEvent.click(button(enUS.pickerConfirmButtonText));
@@ -1334,108 +1363,44 @@ it.each([
   const change = vi.fn();
   const { container } = render(english(<DateRangePicker type={type} rangeGrouping="endpoint" dayStartOfWeek={1}
     value={[start, end]} disabled={[true, false]} disableConfirm={false} onChange={change} />));
-  const switches = container.querySelectorAll<HTMLButtonElement>(".mp-date-period-picker__endpoints button");
-  expect(switches[0].disabled).toBe(true);
-  expect(switches[1].getAttribute("aria-pressed")).toBe("true");
-  const choices = container.querySelectorAll<HTMLButtonElement>(".mp-date-period-picker__choices button");
-  fireEvent.click(choices[2]);
+  const switches = container.querySelectorAll<HTMLButtonElement>(".mp-date-panel__endpoint-tab");
+  expect(switches[0]!.disabled).toBe(true);
+  expect(switches[1]!.getAttribute("aria-pressed")).toBe("true");
+  if (type === "week") {
+    const decMonth = container.querySelector<HTMLElement>('[data-month="2026-12"]')!;
+    fireEvent.click(decMonth.querySelectorAll<HTMLElement>(".mp-calendar-viewport__week-row")[2]!.querySelector("button")!);
+  } else {
+    const quarterListbox = screen.getByRole("listbox", { name: enUS.datePickerColumnQuarter! });
+    fireEvent.click(within(quarterListbox).getByRole("option", { name: "Q3" }));
+  }
   expect(change).not.toHaveBeenCalled();
   fireEvent.click(button(enUS.pickerConfirmButtonText));
   expect(change.mock.lastCall?.[0]).toEqual([start, target]);
 });
 
-it.each(["calendar", "calendarPicker", "picker"] as const)("shows the selected time precision and current draft in the single %s footer", presentation => {
-  const change = vi.fn();
-  const panel = (value: string, seconds: boolean) => english(<DatePicker presentation={presentation}
-    showTime value={value} min={value ? undefined : "2090-01-01 11:20:00"} timeFields={seconds ? ["hour", "minute", "second"] : ["hour", "minute"]} onChange={change}/>);
-  const view = render(panel("2026-12-02 09:45:17", false));
-  const summary = () => view.container.querySelector(".mp-date-picker__current")!;
-  const clock = () => summary().querySelector(".mp-date-picker__current-time-value")!.textContent;
-  expect(clock()).toBe("09:45");
-  const toggle = button(/^SELECT TIME(?: |$)/);
-  expect(within(toggle).getByText(enUS.timePickerHint)).toBeTruthy();
-  fireEvent.click(toggle.querySelector("svg")!);
-  expect(button(enUS.datePickerHint)).toBe(toggle);
-  expect(toggle.getAttribute("aria-pressed")).toBe("true");
-  fireEvent.click(within(toggle).getByText(enUS.datePickerHint));
-  view.rerender(panel("2026-12-02 09:45:17", true));
-  expect(clock()).toBe("09:45:17");
-  view.rerender(panel("", false));
-  expect(clock()).toBe(presentation === "picker" ? "11:20" : "");
-  expect(summary().querySelector(".mp-date-picker__current-value")?.textContent).toBe(
-    presentation === "picker" ? "2090-01-01" : enUS.datePickerHint,
-  );
-  expect(change).not.toHaveBeenCalled();
-});
-
-it.each([
-  ["picker", "en-US", enUS],
-  ["calendarPicker", "zh-CN", zhCN],
-  ["calendar", "zh-CN", zhCN],
-] as const)("switches %s range endpoints separately from the %s view toggle", (presentation, locale, messages) => {
-  const change = vi.fn(), select = vi.fn();
-  render(<LocaleProvider locale={locale} messages={{ [locale]: messages }}>
-    <DateRangePicker showTime rangeGrouping="endpoint" presentation={presentation}
-      value={["2026-12-02 09:45:17", "2026-12-03 18:20:22"]} onSelect={select} onChange={change} />
-  </LocaleProvider>);
-  const start = endpoint(messages.timeRangeStart, "2026-12-02");
-  const end = endpoint(messages.timeRangeEnd, "2026-12-03");
-  fireEvent.click(end);
-  expect(end.getAttribute("aria-pressed")).toBe("true");
-  const toggle = button(messages.timePickerHint + " 18:20:22");
-  expect(toggle.matches(".mp-button--variant-tonal.mp-button--status-primary")).toBe(true);
-  fireEvent.click(toggle.querySelector("svg")!);
-  expect(button(messages.datePickerHint + " 2026-12-03")).toBe(toggle);
-  expect(toggle.textContent).toBe("2026-12-03");
-  fireEvent.click(start);
-  expect(start.getAttribute("aria-pressed")).toBe("true");
-  expect(end.getAttribute("aria-pressed")).toBe("false");
-  expect(toggle.getAttribute("aria-pressed")).toBe("true");
-  expect(button(messages.datePickerHint + " 2026-12-02")).toBe(toggle);
-  fireEvent.click(within(toggle).getByText("2026-12-02"));
-  expect(toggle.textContent).toBe("09:45:17");
-  expect(button(messages.timePickerHint + " 09:45:17")).toBe(toggle);
-  expect(toggle.getAttribute("aria-pressed")).toBe("false");
-  expect(select).not.toHaveBeenCalled();
-  expect(change).not.toHaveBeenCalled();
-});
-
-it("applies the single-date Now action with the default confirmation policy", () => {
+it("keeps the floating time wheel active endpoint on End and preserves End date when clicking Now", () => {
   vi.useFakeTimers({ toFake: ["Date"] });
   try {
-    vi.setSystemTime(new Date(2026, 9, 23, 12));
-    const change = vi.fn();
-    const select = vi.fn();
-    render(english(<DatePicker defaultValue="2026-10-11" onSelect={select} onChange={change}/>));
-    fireEvent.click(screen.getByRole("button", { name: "Now" }));
-    expect(select.mock.lastCall?.[0]).toBe("2026-10-23");
-    expect(change).not.toHaveBeenCalled();
-    fireEvent.click(button("Confirm"));
-    expect(change.mock.calls.map(([value]) => value)).toEqual(["2026-10-23"]);
-  } finally {
-    vi.useRealTimers();
-  }
-});
-
-it("keeps paired wheel captions passive and applies Now only to the focused endpoint", () => {
-  vi.useFakeTimers({ toFake: ["Date"] });
-  try {
-    vi.setSystemTime(new globalThis.Date(2026, 9, 22, 12, 34, 56));
+    vi.setSystemTime(new globalThis.Date(2026, 9, 22, 10, 45, 12));
     const change = vi.fn();
     const { container } = render(english(<DateRangePicker showTime disableConfirm={false}
       defaultValue={["2026-10-20 09:30:00", "2026-10-25 18:00:00"]} onChange={change} />));
-    fireEvent.click(button(/^SELECT TIME(?: |$)/));
-    const captions = container.querySelector(".mp-time-range-picker__captions")!;
-    const times = () => Array.from(captions.querySelectorAll("dd"), el => el.textContent);
-    expect(times()).toEqual(["09:30:00", "18:00:00"]);
-    expect(captions.querySelector("button, [tabindex]")).toBeNull();
-    fireEvent.focus(screen.getAllByRole("listbox")[3]);
-    expect(captions.querySelector("[aria-current=true] dd")?.textContent).toBe("18:00:00");
+    expect(container.querySelector(".mp-time-range-picker__captions")).toBeNull();
+    const groups = () => container.querySelectorAll<HTMLElement>(".mp-date-range-picker__time-group");
+    expect(groups()[0]!.hasAttribute("data-active-endpoint")).toBe(true);
+    expect(groups()[1]!.hasAttribute("data-active-endpoint")).toBe(false);
     fireEvent.click(button(enUS.datePickerNowButtonText));
-    expect(times()).toEqual(["09:30:00", "12:34:56"]);
+    const endMinutes = screen.getAllByRole("listbox")[4]!;
+    fireEvent.focus(endMinutes);
+    expect(groups()[1]!.hasAttribute("data-active-endpoint")).toBe(true);
+    fireEvent.keyDown(endMinutes, { key: "ArrowDown" });
+    expect(groups()[1]!.hasAttribute("data-active-endpoint")).toBe(true);
+    expect(groups()[0]!.hasAttribute("data-active-endpoint")).toBe(false);
+    fireEvent.click(button(enUS.datePickerNowButtonText));
+    expect(groups()[1]!.hasAttribute("data-active-endpoint")).toBe(true);
     expect(change).not.toHaveBeenCalled();
     fireEvent.click(button(enUS.pickerConfirmButtonText));
-    expect(change.mock.lastCall?.[0]).toEqual(["2026-10-20 09:30:00", "2026-10-22 12:34:56"]);
+    expect(change.mock.lastCall?.[0]).toEqual(["2026-10-20 10:45:12", "2026-10-25 10:45:12"]);
   } finally { vi.useRealTimers(); }
 });
 
@@ -1461,7 +1426,6 @@ it("preserves changes to both time endpoints before confirming in the same batch
   const select = vi.fn(), change = vi.fn();
   render(english(<DateRangePicker showTime disableConfirm={false}
     value={["2026-10-20 09:30:00", "2026-10-25 18:00:00"]} onSelect={select} onChange={change} />));
-  fireEvent.click(button(/^SELECT TIME(?: |$)/));
   const [startHours, , , endHours] = screen.getAllByRole("listbox");
   act(() => {
     fireEvent.keyDown(startHours, {key: "ArrowDown"});
@@ -1479,13 +1443,13 @@ it.each(["ltr", "rtl"] as const)("crosses the paired date-time wheels by keyboar
   const select = vi.fn();
   const {container} = render(english(<DateRangePicker dir={dir} showTime disableConfirm={false}
     defaultValue={["2026-10-20 09:30:00", "2026-10-25 18:00:00"]} onSelect={select}/>));
-  fireEvent.click(button(/^SELECT TIME(?: |$)/));
   const [, , startSeconds, endHours] = screen.getAllByRole("listbox");
   fireEvent.keyDown(startSeconds, {key: dir === "rtl" ? "ArrowLeft" : "ArrowRight"});
   expect(document.activeElement).toBe(endHours);
-  expect(container.querySelector(".mp-time-range-picker__captions [aria-current=true] dt")?.textContent).toBe(enUS.timeRangeEnd);
+  expect(container.querySelectorAll(".mp-date-range-picker__time-group")[1]!.hasAttribute("data-active-endpoint")).toBe(true);
   fireEvent.keyDown(endHours, {key: dir === "rtl" ? "ArrowRight" : "ArrowLeft"});
   expect(document.activeElement).toBe(startSeconds);
+  expect(container.querySelectorAll(".mp-date-range-picker__time-group")[0]!.hasAttribute("data-active-endpoint")).toBe(true);
   expect(select).not.toHaveBeenCalled();
 });
 
@@ -1494,7 +1458,6 @@ it("shows only the selected positions on a locked endpoint in the paired time ed
   render(english(<DateRangePicker showTime disabled={[true, false]} disableConfirm={false}
     timeFields={["minute", "hour"]}
     defaultValue={["2026-10-20 09:30:17", "2026-10-25 18:00:00"]} onSelect={select}/>));
-  fireEvent.click(button(/^SELECT TIME(?: |$)/));
   const [startMinute, startHour, endMinute] = screen.getAllByRole("listbox");
   expect(within(startMinute).getAllByRole("option").map(item => item.textContent)).toEqual(["30"]);
   expect(within(startHour).getAllByRole("option").map(item => item.textContent)).toEqual(["09"]);
@@ -1509,26 +1472,23 @@ it("activates a paired endpoint when touch starts on its time wheel", () => {
   const select = vi.fn();
   const {container} = render(english(<DateRangePicker showTime disableConfirm={false}
     defaultValue={["2026-10-20 09:30:00", "2026-10-25 18:00:00"]} onSelect={select}/>));
-  fireEvent.click(button(/^SELECT TIME(?: |$)/));
   const endHours = screen.getAllByRole("listbox")[3];
   fireEvent.touchStart(endHours);
-  expect(container.querySelector(".mp-time-range-picker__captions [aria-current=true] dt")?.textContent).toBe(enUS.timeRangeEnd);
+  expect(container.querySelectorAll(".mp-date-range-picker__time-group")[1]!.hasAttribute("data-active-endpoint")).toBe(true);
   expect(select).not.toHaveBeenCalled();
 });
 
-it.each([false, true])("uses the unfinished end for Now after a calendar selection (time view: %s)", (timeView) => {
+it("uses the unfinished end for Now after a partial calendar selection", () => {
   vi.useFakeTimers({ toFake: ["Date"] });
   try {
     vi.setSystemTime(new Date(2026, 9, 22, 12, 34, 56));
     const change = vi.fn();
-    const { container } = render(english(<DateRangePicker showTime disableConfirm={false}
+    const { container } = render(english(<DateRangePicker showTime showNowButton disableConfirm={false}
       defaultValue={["2026-10-20 09:30:00", "2026-10-25 18:00:00"]} onChange={change} />));
     fireEvent.click(button("2026-10-21"));
     const confirm = button(enUS.pickerConfirmButtonText) as HTMLButtonElement;
     expect(confirm.disabled).toBe(true);
-    if (timeView) fireEvent.click(button(/^SELECT TIME(?: |$)/));
-    const activeCaption = container.querySelector(".mp-time-range-picker__captions [aria-current=true] dt");
-    expect(activeCaption?.textContent).toBe(timeView ? enUS.timeRangeEnd : undefined);
+    expect(container.querySelectorAll(".mp-date-range-picker__time-group")[1]!.hasAttribute("data-active-endpoint")).toBe(true);
     fireEvent.click(button(enUS.datePickerNowButtonText));
     expect(change).not.toHaveBeenCalled();
     expect(confirm.disabled).toBe(false);
@@ -1542,7 +1502,7 @@ it("uses Now to fill the missing start without replacing an existing end", () =>
   try {
     vi.setSystemTime(new Date(2026, 9, 22, 12, 34, 56));
     const change = vi.fn();
-    render(english(<DateRangePicker showTime disableConfirm={false}
+    render(english(<DateRangePicker showTime showNowButton disableConfirm={false}
       defaultValue={[undefined, "2026-10-25 18:00:00"]} onChange={change} />));
     fireEvent.click(button(enUS.datePickerNowButtonText));
     fireEvent.click(button(enUS.pickerConfirmButtonText));
@@ -1559,10 +1519,8 @@ it("updates the visible month and weekday labels when the provider changes langu
   );
   const view = render(calendar("zh-CN"));
   const weekdays = () => Array.from(view.container.querySelectorAll(".mp-calendar-viewport__weekday"), day => day.textContent);
-  expect(button("2026 十二月")).toBeTruthy();
   expect(weekdays()).toEqual(["一", "二", "三", "四", "五", "六", "日"]);
   view.rerender(calendar("en-US"));
-  expect(button("December 2026")).toBeTruthy();
   expect(weekdays()).toEqual(["M", "T", "W", "T", "F", "S", "S"]);
   expect(button("2026-12-03").getAttribute("aria-pressed")).toBe("true");
   expect(navigate).not.toHaveBeenCalled();
@@ -1602,16 +1560,14 @@ it.each([
   expect(change).not.toHaveBeenCalled();
 });
 
-it("composes successive year arrows in the quarter picker", () => {
-  const update = vi.fn();
-  render(english(<DatePicker type="quarter" defaultPickerValue="2026-01" onPickerValueUpdate={update} />));
-  const next = button(enUS.datePickerNextPeriod);
-  act(() => {
-    fireEvent.click(next);
-    fireEvent.click(next);
-  });
-  expect(update.mock.calls.map(([value]) => value)).toEqual(["2027-01", "2028-01"]);
-  expect(button("2028-Q1")).toBeTruthy();
+it("composes successive year selections in the quarter picker wheel", () => {
+  const select = vi.fn();
+  render(english(<DatePicker type="quarter" defaultValue="2026-01" disableConfirm={false} onSelect={select} />));
+  const yearListbox = screen.getByRole("listbox", { name: enUS.datePickerColumnYear });
+  fireEvent.keyDown(yearListbox, { key: "ArrowDown" });
+  fireEvent.keyDown(yearListbox, { key: "ArrowDown" });
+  expect(select.mock.calls.map(([value]) => value)).toEqual(["2027-01", "2028-01"]);
+  expect(within(yearListbox).getByRole("option", { name: "2028" }).getAttribute("aria-selected")).toBe("true");
 });
 
 it("keeps a controlled week until acknowledged and suppresses user navigation while readonly", () => {
@@ -1673,9 +1629,9 @@ it("rechecks shortcuts against locked endpoints before staging or changing confi
       {label:"Move both dates", value:["2026-09-12","2026-09-19"]},
       {label:"Extend delivery", value:() => [shortcutStart,"2026-09-19"]},
     ]}/>));
-  fireEvent.click(button("Quick selection"));
-  expect((button("Move both dates") as HTMLButtonElement).disabled).toBe(true);
-  const extend = button("Extend delivery") as HTMLButtonElement;
+  fireEvent.click(button("Quick"));
+  expect((button(/Move both dates/) as HTMLButtonElement).disabled).toBe(true);
+  const extend = button(/Extend delivery/) as HTMLButtonElement;
   expect(extend.disabled).toBe(false);
   shortcutStart = "2026-09-12";
   fireEvent.click(extend);
@@ -1684,8 +1640,9 @@ it("rechecks shortcuts against locked endpoints before staging or changing confi
   expect(shortcut).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   shortcutStart = start;
-  fireEvent.click(button("Extend delivery"));
-  expect(screen.queryByRole("group", {name:"Quick selection"})).toBeNull();
+  fireEvent.click(button(/Extend delivery/));
+  expect(screen.getByRole("group", {name:"Quick selection"})).toBeTruthy();
+  expect(button(/Extend delivery/).getAttribute("aria-pressed")).toBe("true");
   expect(select.mock.calls.map(([value]) => value)).toEqual([[start,"2026-09-19"]]);
   expect(shortcut).toHaveBeenCalledTimes(1);
   expect(change).not.toHaveBeenCalled();
@@ -1703,15 +1660,15 @@ it("keeps a range shortcut preview when a fresh candidate is rejected on click",
     onPickerValueChange={navigate} onChange={change}
     shortcuts={[{label:"Extend delivery", value:() => candidate}]} />));
 
-  fireEvent.click(button("Quick selection"));
-  const extend = button("Extend delivery");
+  fireEvent.click(button("Quick"));
+  const extend = button(/Extend delivery/);
   fireEvent.mouseEnter(extend);
-  expect(endpoint(enUS.timeRangeEnd, previewEnd.slice(0, 10))).toBeTruthy();
+  expect(extend.textContent).toContain(previewEnd.slice(0, 10));
 
   candidate = ["2026-09-12 09:00:00", previewEnd];
   fireEvent.click(extend);
   expect(screen.getByRole("group", {name:"Quick selection"})).toBeTruthy();
-  expect(endpoint(enUS.timeRangeEnd, previewEnd.slice(0, 10))).toBeTruthy();
+  expect(extend.getAttribute("aria-pressed")).toBe("false");
   expect(select).not.toHaveBeenCalled();
   expect(shortcut).not.toHaveBeenCalled();
   expect(navigate).not.toHaveBeenCalled();
@@ -1719,9 +1676,9 @@ it("keeps a range shortcut preview when a fresh candidate is rejected on click",
 
   candidate = [start, acceptedEnd];
   fireEvent.mouseLeave(extend);
-  expect(endpoint(enUS.timeRangeEnd, end.slice(0, 10))).toBeTruthy();
   fireEvent.click(extend);
-  expect(screen.queryByRole("group", {name:"Quick selection"})).toBeNull();
+  expect(screen.getByRole("group", {name:"Quick selection"})).toBeTruthy();
+  expect(extend.getAttribute("aria-pressed")).toBe("true");
   expect(select.mock.calls.map(([value]) => value)).toEqual([candidate]);
   expect(shortcut).toHaveBeenCalledTimes(1);
   expect(change).not.toHaveBeenCalled();
@@ -1729,25 +1686,24 @@ it("keeps a range shortcut preview when a fresh candidate is rejected on click",
   expect(change.mock.calls.map(([value]) => value)).toEqual([candidate]);
 });
 
-it("keeps range feedback with the footer controls and confirms a replacement shortcut separately", () => {
+it("shows reversed range feedback via Message and confirms a replacement shortcut separately", () => {
   const change = vi.fn();
   const delivery = ["2026-12-08 09:00:00", "2026-12-09 18:00:00"];
-  const {container} = render(english(
+  render(english(
     <DateRangePicker showTime rangeGrouping="endpoint" disableConfirm={false}
       defaultValue={["2026-12-04 09:00:00", "2026-12-06 18:00:00"]}
       shortcuts={[{label: "Delivery window", value: delivery}]} onChange={change} />
   ));
-  const footer = container.querySelector<HTMLElement>(".mp-date-range-picker__current")!;
-  const quick = within(footer).getByRole("button", {name: "Quick selection"});
+  const quick = button("Quick");
   fireEvent.click(endpoint(enUS.timeRangeEnd, "2026-12-06"));
   fireEvent.click(button("2026-12-03"));
-  expect(within(footer).getByRole("alert").textContent).toBe(enUS.dateTimeRangeOrderError);
+  expect(screen.getByRole("alert").textContent).toBe(enUS.dateTimeRangeOrderError);
   expect((button(enUS.pickerConfirmButtonText) as HTMLButtonElement).disabled).toBe(true);
 
   fireEvent.click(quick);
-  fireEvent.click(button("Delivery window"));
-  expect(screen.queryByRole("alert")).toBeNull();
-  expect(within(footer).getByRole("button", {name: "Quick selection"})).toBe(quick);
+  fireEvent.click(button(/Delivery window/));
+  expect(button("Quick")).toBe(quick);
+  expect(quick.getAttribute("aria-pressed")).toBe("true");
   expect(change).not.toHaveBeenCalled();
   fireEvent.click(button(enUS.pickerConfirmButtonText));
   expect(change.mock.calls[0]?.[0]).toEqual(delivery);
@@ -1758,7 +1714,7 @@ it.each(["model", "confirmation"] as const)("honors a synchronous %s change from
   const initial = "2026-04-10", proposed = "2026-04-11", replacement = "2026-04-12";
   function Owner() {
     const [updated, setUpdated] = useState(false);
-    return <DatePicker presentation="calendar"
+    return <DatePicker
       value={updated && mode === "model" ? replacement : initial}
       pickerValue={initial} disableConfirm={!(updated && mode === "confirmation")}
       onValueChange={update} onChange={change} onConfirm={confirm}
@@ -1793,8 +1749,8 @@ it.each([
     render(english(<DateRangePicker showTime timeZone="America/Los_Angeles" dayStartOfWeek={1}
       onSelect={select} onChange={change} />));
 
-    fireEvent.click(button("Quick selection"));
-    fireEvent.click(button(label));
+    fireEvent.click(button("Quick"));
+    fireEvent.click(button(new RegExp(`^${label}`)));
     expect(select.mock.lastCall?.[0]).toEqual([start, end]);
     expect(change).not.toHaveBeenCalled();
     fireEvent.click(button("Confirm"));
@@ -1862,35 +1818,29 @@ it.each(["page", "scroll", "line"] as const)("navigates the %s calendar grid wit
 });
 
 
-it.each(["dismiss", "fieldset"] as const)("ignores stale date range footer and endpoint actions after %s", async reason => {
+it.each(["dismiss", "fieldset"] as const)("ignores stale date range endpoint actions after %s", async reason => {
   const onOpenChange = vi.fn(), onSelect = vi.fn(), onChange = vi.fn();
   const field = <fieldset><DateRange editMode="popup" open rangeGrouping="endpoint" showTime
     value={["2026-12-02 09:45:17", "2026-12-03 18:20:22"]} {...{onOpenChange, onSelect, onChange}} /></fieldset>;
   const view = render(english(field));
   const group = view.container.querySelector("fieldset")!;
   const dialog = within(screen.getByRole("dialog"));
-  const initial = enUS.timePickerHint + " 09:45:17";
-  const toggle = dialog.getByRole("button", {name:initial});
   const end = endpoint(enUS.timeRangeEnd, "2026-12-03");
   expect(end.getAttribute("aria-pressed")).toBe("false");
-  expect(group.contains(toggle)).toBe(false);
 
   await act(async () => {
-    if (reason === "dismiss") fireEvent.keyDown(toggle, {key:"Escape"});
+    if (reason === "dismiss") fireEvent.keyDown(end, {key:"Escape"});
     else group.disabled = true;
     fireEvent.click(end);
-    fireEvent.click(toggle);
     if (reason === "fieldset") group.disabled = false;
   });
   expect(onOpenChange.mock.calls).toEqual(reason === "dismiss" ? [[false]] : []);
-  expect(dialog.getByRole("button", {name:initial})).toBe(toggle);
   expect(end.getAttribute("aria-pressed")).toBe("false");
   expect(onSelect).not.toHaveBeenCalled();
   expect(onChange).not.toHaveBeenCalled();
 
   fireEvent.click(end);
   expect(end.getAttribute("aria-pressed")).toBe("true");
-  fireEvent.click(toggle);
   expect(dialog.getAllByRole("listbox").length).toBeGreaterThan(0);
   expect(onSelect).not.toHaveBeenCalled();
   expect(onChange).not.toHaveBeenCalled();

@@ -6,7 +6,7 @@ export default function CardContentSlots() {
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <MpCard title="Proposal for review" headingLevel={3} subtitle="Next review"
-        titleAction={<button type="button" onClick={() => setPinned(value => !value)} aria-pressed={pinned}>Pin</button>}
+        titleAction={<MpCheckbox checked={pinned} onValueChange={next => setPinned(next === true)}>Pin</MpCheckbox>}
         description="Summarize the current delivery dependencies."
         topDivider bottomDivider footerAlign="start"
         footer={<output aria-live="polite">{pinned ? "Pinned" : "Unpinned"}</output>}>

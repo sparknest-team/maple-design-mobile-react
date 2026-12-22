@@ -23,10 +23,9 @@ export default function DeliveryRoutes() {
   });
   return (
     <>
-      <label>
-        <input type="checkbox" checked={merge} onChange={event => setMerge(event.target.checked)} />
+      <MpCheckbox checked={merge} onValueChange={next => setMerge(next === true)}>
         合并连续相同的线路
-      </label>
+      </MpCheckbox>
       <MpTable {...config} />
     </>
   );
