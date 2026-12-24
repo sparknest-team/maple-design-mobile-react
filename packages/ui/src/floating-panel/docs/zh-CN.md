@@ -2,9 +2,9 @@
 
 通过 `anchors` 指定可停靠的高度，单位为像素。松手后面板停在最近的高度。默认停靠点为 100px 和所在窗口高度的 60%。
 
-[完整受控示例](../example/demos/FloatingPanelDemo.zh-CN.tsx)
+[基本使用示例](../example/demos/PanelAnchors.zh-CN.tsx)
 
-将手柄向上拖到 300px，再向下拖回 100px。[连续拖动示例](../example/demos/FloatingPanelConsecutiveGestures.zh-CN.tsx)会显示两次停靠高度。
+将手柄向上或向下拖动，松手后面板会吸附到目标锚点高度。
 
 使用 `defaultValue` 设置非受控初始高度。设置 `value` 后由父组件决定当前高度，可在 `onValueChange` 中接受新值。松手选中另一个停靠点时，依次调用 `onValueChange`、`onChange` 和 `onHeightChange`，并传入拟更新的高度，取消手势会丢弃草稿。
 

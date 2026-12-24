@@ -1,7 +1,5 @@
 # 图片预览
 
-- [预览全屏与下载](../example/demos/ImageDisplayActions.zh-CN.tsx)
-
 - [图片预览手势生命周期](../example/demos/ImageInteractionLifecycle.zh-CN.tsx)
 - [预览组切换与重排](../example/demos/ImageGroupLifecycle.zh-CN.tsx)
 
@@ -18,9 +16,9 @@ export default function RoutePreview() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(true)}>
+      <MpButton aria-expanded={open} onClick={() => setOpen(true)}>
         预览路线图
-      </button>
+      </MpButton>
       <MpImagePreview
         src={routeMap}
         open={open}
@@ -53,8 +51,8 @@ export default function TrailMaps() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(true)}>打开步道地图</button>
-      <button type="button" onClick={() => MpImage.preview({ src: maps[1], previewedImgProps: { alt: "湖畔步道" } })}>预览湖畔地图</button>
+      <MpButton aria-expanded={open} onClick={() => setOpen(true)}>打开步道地图</MpButton>
+      <MpButton onClick={() => MpImage.preview({ src: maps[1], previewedImgProps: { alt: "湖畔步道" } })}>预览湖畔地图</MpButton>
       <MpImagePreviewGroup images={maps} open={open} onOpenChange={setOpen} loop
         indicator={({ imageNumber, length }) => <span className="mp-image-preview__indicator" dir="ltr">{imageNumber} / {length}</span>}
       />

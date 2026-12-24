@@ -1,13 +1,25 @@
-import { useState } from "react";
+import type { MenuOptionData } from "@maple-design/ui-react/menu";
 
-export default function ExportMenu() {
-  const [format, setFormat] = useState("CSV");
-  return <section>
-    <MpMenu modelValue={format} options={[
-      {label:"CSV", value:"CSV"}, {label:"PDF", value:"PDF"}
-    ]} onSelect={value => setFormat(String(value))}>
-      <MpButton size="sm">Export format</MpButton>
+const actionOptions: MenuOptionData[] = [
+  { label: "Edit", value: "edit" },
+  { label: "Copy", value: "copy" },
+  { type: "divider" },
+  { label: "Remove", value: "delete" },
+];
+
+export default function MenuDemo() {
+  return (
+    <MpMenu options={actionOptions}>
+      <MpButton
+        variant="tonal"
+        elevation={false}
+        aria-label="More actions"
+        icon={
+          <MpIcon>
+            <MIconMore />
+          </MpIcon>
+        }
+      />
     </MpMenu>
-    <output>Selected format {format}</output>
-  </section>;
+  );
 }

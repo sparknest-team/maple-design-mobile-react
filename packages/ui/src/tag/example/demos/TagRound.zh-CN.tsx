@@ -1,14 +1,14 @@
 export default function TagRound() {
   return (
     <MpSpace wrap size={["2.666vmin", "2.666vmin"]}>
-      <MpTag shape="rounded" status="primary">
-        圆角标签
+      <MpTag shape="pill" status="primary">
+        胶囊标签
       </MpTag>
       <MpTag shape="pill" variant="outline" status="success">
-        胶囊描边
+        描边胶囊
       </MpTag>
-      <MpTag shape="pill" status="danger" closable>
-        可关闭标签
+      <MpTag shape="rounded" status="danger" closable>
+        常规圆角
       </MpTag>
     </MpSpace>
   );

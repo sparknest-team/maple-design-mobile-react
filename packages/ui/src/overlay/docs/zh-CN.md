@@ -10,14 +10,13 @@ export default function ShippingBackdrop() {
   const opener = useRef<HTMLButtonElement>(null);
   return (
     <>
-      <button
-        type="button"
+      <MpButton
         ref={opener}
         aria-expanded={open}
         onClick={() => setOpen(true)}
       >
         查看配送说明
-      </button>
+      </MpButton>
       <MpOverlay
         open={open}
         onOpenChange={setOpen}
@@ -28,9 +27,9 @@ export default function ShippingBackdrop() {
           style={{ background: "Canvas", color: "CanvasText", padding: 20 }}
         >
           <p>配送进度将通过邮件通知。</p>
-          <button type="button" autoFocus onClick={() => setOpen(false)}>
+          <MpButton autoFocus onClick={() => setOpen(false)}>
             关闭配送说明
-          </button>
+          </MpButton>
         </section>
       </MpOverlay>
     </>

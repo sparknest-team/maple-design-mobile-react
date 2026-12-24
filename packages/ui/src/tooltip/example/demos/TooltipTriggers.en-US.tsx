@@ -9,8 +9,8 @@ export default function TooltipTriggers() {
           onValueChange={value => setTrigger(value === "hover" ? "hover" : "click")}
           variant="enclosed" size="sm" />
       </MpFormItem>
-      <MpTooltip content="Tooltip" trigger={trigger} popupStyle={{ marginTop: 15 }}>
-        <MpButton status="primary">Trigger</MpButton>
+      <MpTooltip content="Tooltip" trigger={trigger}>
+        <MpButton status="primary" style={{ marginTop: 15 }}>Trigger</MpButton>
       </MpTooltip>
     </>
   );

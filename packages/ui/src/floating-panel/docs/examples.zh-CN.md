@@ -1,13 +1,11 @@
+浮动在页面底部的面板，常用于提供额外的功能或信息，用户可灵活上下滑动浏览内容。
+
 ## 基础示例
 
-### 停靠点与拖动范围
+### 基本使用
+
+演示面板限制在 400px 高的独立容器中，不覆盖文档页面；使用 `popupContainer={false}` 与局部固定定位包含块。业务页面不传该属性时仍默认浮动在窗口底部。自定义锚点为 80、180、320px；“仅头部拖拽”中内容只滚动，不改变面板高度。
+
+原生 `id`、`aria-*`、`className`、`style` 和事件监听器作用于实际面板根节点；内置变换与业务样式合并。
 
 <demo src="../example/demos/PanelAnchors.zh-CN.tsx"></demo>
-
-### 连续拖动
-
-<demo src="../example/demos/FloatingPanelConsecutiveGestures.zh-CN.tsx"></demo>
-
-### 受控高度与阅读方向
-
-<demo src="../example/demos/FloatingPanelDemo.zh-CN.tsx"></demo>

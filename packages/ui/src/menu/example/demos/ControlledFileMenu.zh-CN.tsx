@@ -1,24 +1,32 @@
 import { useState } from "react";
 
-const actions = [
-  { value: "copy", label: "复制链接" },
-  { value: "archive", label: "归档" },
-];
-
 export default function ControlledFileMenu() {
-  const [open, setOpen] = useState(false);
-  const [keepOpen, setKeepOpen] = useState(false);
-  const [escapeCount, setEscapeCount] = useState(0);
+  const [controlledOpen, setControlledOpen] = useState(false);
+
   return (
-    <div style={{ display: "grid", gap: 8 }}>
-      <MpCheckbox checked={keepOpen} onValueChange={next => setKeepOpen(next === true)}>
-        保持菜单打开
-      </MpCheckbox>
-      <MpMenu open={open} onOpenChange={next => { if (next || !keepOpen) setOpen(next); }}
-        onKeyEscape={() => setEscapeCount(count => count + 1)} options={actions}>
-        <MpButton>文件操作</MpButton>
+    <MpSpace direction="column">
+      <MpButton
+        onMouseDown={event => event.stopPropagation()}
+        onClick={event => {
+          event.stopPropagation();
+          setControlledOpen(current => !current);
+        }}
+      >
+        {controlledOpen ? "关闭菜单" : "打开菜单"}
+      </MpButton>
+
+      <MpMenu
+        open={controlledOpen}
+        onOpenChange={setControlledOpen}
+        content={
+          <>
+            <MpMenuOption label="Option 1" />
+            <MpMenuOption label="Option 2" />
+          </>
+        }
+      >
+        <MpButton>菜单触发器</MpButton>
       </MpMenu>
-      <output aria-live="polite">收到 Escape 的次数: {escapeCount}</output>
-    </div>
+    </MpSpace>
   );
 }

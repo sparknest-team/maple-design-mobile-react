@@ -1,126 +1,253 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { SafeArea } from "@maple-design/ui-react/safe-area";
 import { zhCN } from "@maple-design/ui-react/locale";
 
-const labels = {
-  popup: "Popup", picker: "Picker", actions: "ActionSheet", keyboard: "NumberKeyboard",
-  tabs: "TabBar", floating: "FloatingPanel", fab: "Fab", editor: "字段编辑浮层",
-};
-type Consumer = keyof typeof labels;
-const consumerOptions = Object.entries(labels).map(([value, label]) => ({ value, label }));
-const selectors = {
-  popup: ".mp-popup__content",
-  picker: ".mp-popup__content",
-  actions: ".mp-popup__content",
-  keyboard: ".mp-popup__content",
-  tabs: ".mp-tab-bar",
-  floating: ".mp-floating-panel",
-  fab: "[class*=mp-fab--position-]",
-  editor: ".mp-field-presentation__panel",
-};
-const people = [{ value: "a", label: "小林" }, { value: "b", label: "小陈" }];
-const columns = [people.map(item => ({ text: item.label, value: item.value }))];
-const actions = people.map(item => ({ name: item.label }));
+const consumers = [
+  "popup",
+  "picker",
+  "action-sheet",
+  "number-keyboard",
+  "tab-bar",
+  "floating-panel",
+  "fab",
+  "field-editor",
+] as const;
 
-export default function SafeAreaComponents() {
-  return <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}><ComponentPreview /></MpLocaleProvider>;
+type Consumer = (typeof consumers)[number];
+
+interface MeasurementRow {
+  key: string;
+  component: string;
+  padding: string;
+  margin: string;
+  bottom: string;
 }
 
-function ComponentPreview() {
+const tableColumns = [
+  { title: "组件", dataIndex: "component" },
+  { title: "内边距", dataIndex: "padding" },
+  { title: "外边距", dataIndex: "margin" },
+  { title: "底部位置", dataIndex: "bottom" },
+];
+
+export default function SafeAreaComponents() {
+  return (
+    <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}>
+      <AffectedComponentsPreview />
+    </MpLocaleProvider>
+  );
+}
+
+function AffectedComponentsPreview() {
+  const [bottom, setBottom] = useState(34);
+  const [left, setLeft] = useState(12);
+  const [right, setRight] = useState(72);
   const [active, setActive] = useState<Consumer>("popup");
   const [open, setOpen] = useState(false);
-  const [measurements, setMeasurements] = useState("");
-  const [host, setHost] = useState<HTMLElement | null>(null);
-  const [insets, setInsets] = useState({ left: 44, right: 12, bottom: 24 });
+  const [host, setHost] = useState<HTMLDivElement | null>(null);
   const [person, setPerson] = useState("a");
-  const overlay = active === "popup" || active === "picker" || active === "actions" || active === "keyboard";
-  const layer = { open, onOpenChange: setOpen, popupContainer: host ?? undefined, lockScroll: false };
-  const measure = useCallback(() => {
-    const element = host?.querySelector(selectors[active]);
-    const style = element?.ownerDocument.defaultView?.getComputedStyle(element);
-    if (style && element?.getClientRects().length) {
-      setMeasurements(`内边距 ${style.padding} · 外边距 ${style.margin} · 底部 ${style.bottom}`);
-    }
-  }, [host, active]);
+  const [measurements, setMeasurements] = useState<MeasurementRow[]>([]);
+
+  const insets = useMemo(() => ({ top: 0, bottom, left, right }), [bottom, left, right]);
+
+  function applyPreset(side: "left" | "right" | "zero") {
+    setLeft(side === "left" ? 72 : side === "right" ? 12 : 0);
+    setRight(side === "right" ? 72 : side === "left" ? 12 : 0);
+    setBottom(side === "zero" ? 0 : 34);
+  }
+
   useEffect(() => {
-    const view = host?.ownerDocument.defaultView;
-    if (!host || !view) return;
-    const observer = new view.MutationObserver(measure);
-    observer.observe(host, { attributes: true, childList: true, subtree: true });
-    const frame = view.requestAnimationFrame(measure);
+    if (!host) return;
+    SafeArea.setInsets(insets, host);
     return () => {
-      view.cancelAnimationFrame(frame);
-      observer.disconnect();
+      SafeArea.setInsets(null, host);
     };
-  }, [host, measure, insets]);
+  }, [host, insets]);
+
+  function measure() {
+    const elements = Array.from(
+      host?.querySelectorAll<HTMLElement>(
+        ".mp-popup__content, .mp-picker, .mp-tab-bar, .mp-floating-panel, .mp-fab, .mp-field-presentation__panel",
+      ) ?? [],
+    );
+    setMeasurements(
+      elements.map((element, index) => {
+        const style = getComputedStyle(element);
+        return {
+          key: `${active}-${index}`,
+          component: active,
+          padding: style.padding,
+          margin: style.margin,
+          bottom: style.bottom,
+        };
+      }),
+    );
+  }
+
+  const isOverlayConsumer = ["popup", "picker", "action-sheet", "number-keyboard"].includes(active);
+
   return (
-    <MpSpace direction="column" size={12}>
-      <MpForm layout="vertical" size="sm">
-        <MpFormItem label="组件">
-          <MpSelect
-            editMode="direct"
-            aria-label="组件"
-            value={active}
-            options={consumerOptions}
-            onValueChange={next => {
-              if (typeof next === "string" && next in labels) {
-                setActive(next as Consumer);
-                setOpen(false);
-                setMeasurements("");
-              }
-            }}
-          />
-        </MpFormItem>
-      </MpForm>
-      <MpSpace wrap size={8} align="flex-end">
-        {(["left", "right", "bottom"] as const).map(edge => {
-          const edgeLabel = { left: "左侧", right: "右侧", bottom: "底部" }[edge];
-          return (
-            <MpFormItem key={edge} layout="vertical" size="sm" label={edgeLabel}>
-              <MpInputNumber
-                editMode="direct"
-                aria-label={edgeLabel}
-                min={0}
-                max={120}
-                value={insets[edge]}
-                onValueChange={next => {
-                  const value = Math.max(0, Math.min(120, Number(next) || 0));
-                  setInsets(current => ({ ...current, [edge]: value }));
-                }}
+    <MpSpace direction="column" align="stretch">
+      <div>
+        底部 px{" "}
+        <MpInputNumber
+          editMode="direct"
+          aria-label="底部 px"
+          value={bottom}
+          min={0}
+          max={80}
+          onValueChange={value => setBottom(Math.max(0, Math.min(80, Number(value) || 0)))}
+        />
+      </div>
+      <div>
+        左侧 px{" "}
+        <MpInputNumber
+          editMode="direct"
+          aria-label="左侧 px"
+          value={left}
+          min={0}
+          max={120}
+          onValueChange={value => setLeft(Math.max(0, Math.min(120, Number(value) || 0)))}
+        />
+      </div>
+      <div>
+        右侧 px{" "}
+        <MpInputNumber
+          editMode="direct"
+          aria-label="右侧 px"
+          value={right}
+          min={0}
+          max={120}
+          onValueChange={value => setRight(Math.max(0, Math.min(120, Number(value) || 0)))}
+        />
+      </div>
+      <MpSpace wrap>
+        <MpButton onClick={() => applyPreset("right")}>Duo · 右侧</MpButton>
+        <MpButton onClick={() => applyPreset("left")}>Duo · 左侧</MpButton>
+        <MpButton onClick={() => applyPreset("zero")}>归零</MpButton>
+      </MpSpace>
+      <p>Duo 不对称模拟，数值不是设备固定参数。</p>
+      <MpFormItem layout="vertical" size="sm" label="active">
+        <MpSelect
+          editMode="direct"
+          clearable={false}
+          aria-label="active"
+          value={active}
+          options={consumers.map(value => ({ value, label: value }))}
+          onValueChange={value => {
+            if (typeof value === "string" && (consumers as readonly string[]).includes(value)) {
+              setActive(value as Consumer);
+              setOpen(false);
+            }
+          }}
+        />
+      </MpFormItem>
+      <MpCollapse>
+        <MpCollapseItem title="查看留白测量" name="details">
+          <MpSpace direction="column" size={12} align="stretch">
+            <div>
+              <MpButton onClick={measure}>读取当前值</MpButton>
+            </div>
+            {measurements.length > 0 ? (
+              <div style={{ maxWidth: "100%", overflowX: "auto" }}>
+                <MpTable columns={tableColumns} data={measurements} pagination={false} />
+              </div>
+            ) : (
+              <p style={{ margin: 0 }}>打开组件后读取数值。</p>
+            )}
+          </MpSpace>
+        </MpCollapseItem>
+      </MpCollapse>
+      <div
+        ref={setHost}
+        aria-label="组件安全区预览"
+        style={{
+          position: "relative",
+          transform: "translateZ(0)",
+          height: 340,
+          overflow: "hidden",
+          border: "1px solid var(--mp-sys-color-border-default)",
+        }}
+      >
+        <MpSafeArea edges={[]}>
+          <p style={{ paddingInline: 12 }}>局部宿主：{JSON.stringify(insets)}</p>
+          {isOverlayConsumer && (
+            <div style={{ paddingInline: 12 }}>
+              <MpButton onClick={() => setOpen(true)}>打开</MpButton>
+            </div>
+          )}
+          {host && active === "popup" && (
+            <MpPopup
+              open={open}
+              onOpenChange={setOpen}
+              placement="bottom"
+              popupContainer={host}
+              lockScroll={false}
+              safeAreaInsetBottom
+              safeAreaInsetLeft
+              safeAreaInsetRight
+            >
+              <div style={{ padding: 16 }}>Popup 消费底部、左、右安全区。</div>
+            </MpPopup>
+          )}
+          {host && active === "picker" && (
+            <MpPicker
+              open={open}
+              onOpenChange={setOpen}
+              dynamic
+              popupContainer={host}
+              columns={[[{ text: "小林", value: "a" }, { text: "小陈", value: "b" }]]}
+              safeArea
+            />
+          )}
+          {host && active === "action-sheet" && (
+            <MpActionSheet
+              open={open}
+              onOpenChange={setOpen}
+              popupContainer={host}
+              lockScroll={false}
+              actions={[{ name: "小林" }, { name: "小陈" }]}
+              safeArea
+            />
+          )}
+          {host && active === "number-keyboard" && (
+            <MpNumberKeyboard
+              open={open}
+              onOpenChange={setOpen}
+              popupContainer={host}
+              lockScroll={false}
+              safeArea
+              title="数字键盘"
+            />
+          )}
+          {active === "tab-bar" && (
+            <MpTabBar safeArea defaultValue="home">
+              <MpTabBarItem name="home" label="首页" />
+              <MpTabBarItem name="profile" label="我的" />
+            </MpTabBar>
+          )}
+          {host && active === "floating-panel" && (
+            <MpFloatingPanel anchors={[140, 240]} popupContainer={host} safeArea>
+              <p style={{ padding: 12, margin: 0 }}>底部、左、右留白</p>
+            </MpFloatingPanel>
+          )}
+          {host && active === "fab" && <MpFab popupContainer={host} safeArea aria-label="快捷操作" />}
+          {host && active === "field-editor" && (
+            <div style={{ paddingInline: 12 }}>
+              <MpSelect
+                value={person}
+                onValueChange={value => setPerson(String(value ?? "a"))}
+                editMode="popup"
+                popupContainer={host}
+                options={[
+                  { value: "a", label: "小林" },
+                  { value: "b", label: "小陈" },
+                ]}
               />
-            </MpFormItem>
-          );
-        })}
-        <MpButton size="sm" variant="outline" onClick={() => setInsets(current => ({ ...current, left: current.right, right: current.left }))}>
-          交换两侧
-        </MpButton>
-        <MpButton size="sm" variant="outline" onClick={() => setInsets({ left: 0, right: 0, bottom: 0 })}>
-          清零留白
-        </MpButton>
-      </MpSpace>
-      <MpSafeArea ref={setHost} edges={[]} insets={insets} style={{ position: "relative", transform: "translateZ(0)",
-        minHeight: 290, border: "1px solid currentColor", background: "Canvas", color: "CanvasText", overflow: "hidden" }}>
-        {overlay && <div style={{ padding: 8 }}><MpButton size="sm" onClick={() => setOpen(true)}>打开组件</MpButton></div>}
-        {host && active === "popup" && <MpPopup {...layer} placement="bottom" aria-label="安全区预览"
-          safeAreaInsetBottom safeAreaInsetLeft safeAreaInsetRight>
-          {({ close }) => <div style={{ padding: 8 }}><MpButton size="sm" variant="outline" onClick={() => { measure(); void close(); }}>测量并关闭</MpButton></div>}
-        </MpPopup>}
-        {host && active === "picker" && <MpPicker {...layer} columns={columns} dynamic safeArea />}
-        {host && active === "actions" && <MpActionSheet {...layer} safeArea actions={actions} closeOnClickAction />}
-        {host && active === "keyboard" && <MpNumberKeyboard {...layer} safeArea title="数字键盘" />}
-        {active === "tabs" && <MpTabBar safeArea defaultValue="home">
-          <MpTabBarItem name="home" label="首页" /><MpTabBarItem name="profile" label="我的" />
-        </MpTabBar>}
-        {host && active === "floating" && <MpFloatingPanel popupContainer={host} safeArea anchors={[120, 230]} defaultValue={120}>
-          <p style={{ padding: 12, margin: 0 }}>拖动面板可改变高度。</p>
-        </MpFloatingPanel>}
-        {host && active === "fab" && <MpFab popupContainer={host} safeArea aria-label="快捷操作" />}
-        {host && active === "editor" && <MpSelect editMode="popup" popupContainer={host} aria-label="联系人" options={people}
-          value={person} onValueChange={value => setPerson(String(value ?? ""))} />}
-      </MpSafeArea>
-      <MpSpace align="center" size={12}>
-        <MpButton size="sm" variant="outline" onClick={measure}>测量间距</MpButton>
-        <p role="status" aria-label="组件间距" style={{ margin: 0 }}>{measurements || "请先打开组件再测量。"}</p>
-      </MpSpace>
+            </div>
+          )}
+        </MpSafeArea>
+      </div>
     </MpSpace>
   );
 }

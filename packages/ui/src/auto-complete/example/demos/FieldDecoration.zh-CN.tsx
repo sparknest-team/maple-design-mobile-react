@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 const options = ["Cedar", "Maple"];
 const variants = ["filled", "outline", "standard"] as const;
 
@@ -22,11 +23,12 @@ export default function FieldDecoration() {
         value={value}
         onValueChange={setValue}
         options={options}
-        placeholder="搜索账号"
+        placeholder="语义状态"
+        status="primary"
         enterKeyHint="search"
-        aria-label="搜索账号"
-        prefix={"@"}
-        suffix={".com"}
+        aria-label="语义状态"
+        prefix="@"
+        suffix=".com"
       />
     </MpSpace>
   );

@@ -1,8 +1,8 @@
+Displays determinate or indeterminate task progress.
+
 ## Basic examples
 
 ### Basic usage
-
-Watch progress advance and reset with the track hidden.
 
 <demo src="../example/demos/ProgressBasicLine.en-US.tsx"></demo>
 
@@ -10,7 +10,9 @@ Watch progress advance and reset with the track hidden.
 
 ### Progress sizes and states
 
-Compare five preset sizes, custom sizes, and eight statuses.
+Compare sizes and semantic states independently of circular, stepped and indeterminate models.
+
+Linear progress grows from inline start, and active/indeterminate animation follows reading direction. Percentages, numeric values and ring angles do not reverse. Reduced-motion preferences still apply.
 
 <demo src="../example/demos/ProgressSizesAndStates.en-US.tsx"></demo>
 
@@ -18,36 +20,24 @@ Compare five preset sizes, custom sizes, and eight statuses.
 
 ### Circular progress
 
-Compare a gradient, a hidden track, and a ring that updates every second.
+Determinate circular `success`/`danger` states show completion/failure icons, including `xs`. The `text` prop overrides these; ARIA numeric values remain.
 
 <demo src="../example/demos/ProgressDemo.en-US.tsx"></demo>
 
 ### Stepped progress
 
-Compare five and ten steps and a fully completed track.
-
 <demo src="../example/demos/ProgressSteps.en-US.tsx"></demo>
 
 ### Indeterminate progress and animation
-
-Compare an indeterminate bar and ring with an animated bar at 60%.
 
 <demo src="../example/demos/ProgressLoop.en-US.tsx"></demo>
 
 ### Gradients, starting angle, hidden track, and text
 
-Toggle the gradient and compare a rotated ring with custom text on a trackless ring.
-
 <demo src="../example/demos/ProgressCustomColors.en-US.tsx"></demo>
 
-### Linear progress styles
-
-Compare a gradient, status colors, and a custom track color.
+### More styles and indeterminate progress
 
 <demo src="../example/demos/ProgressLineStyles.en-US.tsx"></demo>
-
-### Indeterminate progress
-
-Compare linear and circular indeterminate progress on mobile.
 
 <demo src="../example/demos/ProgressIndeterminateLine.en-US.tsx"></demo>

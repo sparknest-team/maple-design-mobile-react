@@ -43,31 +43,45 @@ const rangeShortcuts = [
 ];
 
 export default function DatePanelTools() {
+  const [grouping, setGrouping] = useState<"part" | "endpoint">("part");
   const [selected, setSelected] = useState("2025-01-15 09:00:00");
   const [viewport, setViewport] = useState("2025-01-01 00:00:00");
-  const [grouping, setGrouping] = useState<"part" | "endpoint">("part");
-  return <section>
-    <p>选择值 · {selected} / 日历视口 · {viewport}</p>
-    <MpDatePicker showTime disableConfirm={false}
-      value={selected} onValueChange={value => setSelected(String(value ?? ""))}
-      pickerValue={viewport} onPickerValueChange={value => {
-        if (typeof value === "string") setViewport(value);
-      }} shortcuts={shortcuts} />
-    <p>范围快捷项也会在确认时提交。</p>
-    <MpRadio.Group
-      variant="enclosed"
-      size="sm"
-      aria-label="起止选择模式"
-      value={grouping}
-      options={[
-        { label: "依次选择起止", value: "part" },
-        { label: "分别编辑起止", value: "endpoint" },
-      ]}
-      onValueChange={next => {
-        if (next === "part" || next === "endpoint") setGrouping(next);
-      }}
-    />
-    <MpDateRangePicker showTime disableConfirm={false} rangeGrouping={grouping}
-      defaultValue={["2025-01-10 09:00:00", "2025-01-15 09:00:00"]} shortcuts={rangeShortcuts} />
-  </section>;
+
+  return (
+    <div>
+      <p>选择值：{selected}；视口：{viewport}</p>
+      <MpDatePicker
+        showTime
+        disableConfirm={false}
+        value={selected}
+        onValueChange={value => setSelected(String(value ?? ""))}
+        pickerValue={viewport}
+        onPickerValueUpdate={value => {
+          if (typeof value === "string") setViewport(value);
+        }}
+        shortcuts={shortcuts}
+      />
+      <p>范围快捷项走同一套确认与校验。</p>
+      <MpRadioGroup
+        variant="enclosed"
+        size="sm"
+        aria-label="起止选择模式"
+        value={grouping}
+        options={[
+          { label: "依次选择起止", value: "part" },
+          { label: "分别编辑起止", value: "endpoint" },
+        ]}
+        onValueChange={next => {
+          if (next === "part" || next === "endpoint") setGrouping(next);
+        }}
+      />
+      <MpDateRangePicker
+        rangeGrouping={grouping}
+        showTime
+        defaultValue={["2025-01-10 09:00:00", "2025-01-15 09:00:00"]}
+        shortcuts={rangeShortcuts}
+        disableConfirm={false}
+      />
+    </div>
+  );
 }

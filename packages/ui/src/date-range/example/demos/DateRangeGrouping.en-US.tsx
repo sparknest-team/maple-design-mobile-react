@@ -11,10 +11,10 @@ export default function DateRangeGrouping() {
 
   return (
     <div style={{ display: "grid", justifyItems: "start", gap: 12, maxWidth: "100%" }}>
-      <MpRadio.Group
+      <MpRadioGroup
         variant="enclosed"
         size="sm"
-        aria-label="Range grouping"
+        aria-label="Range selection mode"
         value={grouping}
         options={[
           { label: "By endpoint", value: "endpoint" },

@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 const statuses = [
   "info",
   "success",
@@ -7,6 +8,7 @@ const statuses = [
   "question",
   "empty",
 ] as const;
+
 export default function ResultBasic() {
   const [index, setIndex] = useState(0);
   const status = statuses[index];
@@ -18,7 +20,6 @@ export default function ResultBasic() {
       subtitle="Local state preview"
       extra={
         <>
-          {" "}
           <MpSpace wrap>
             <MpButton
               status="primary"
@@ -28,7 +29,7 @@ export default function ResultBasic() {
             </MpButton>
             <MpButton onClick={() => setIndex(0)}>Reset status</MpButton>
           </MpSpace>
-          <p aria-live="polite">Current status: {status}</p>{" "}
+          <p aria-live="polite">Current status: {status}</p>
         </>
       }
     />

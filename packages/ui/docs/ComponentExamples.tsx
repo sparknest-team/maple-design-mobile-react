@@ -1,5 +1,13 @@
-import { Fragment, lazy, Suspense, type ComponentType, type LazyExoticComponent } from "react";
-import { ComponentApi } from "./ComponentApi";
+import { Fragment, lazy, Suspense, type ComponentType, type LazyExoticComponent, type ReactNode } from "react";
+import {
+  apiText,
+  ComponentApi,
+  parseDocFlowBlocks,
+  renderDocFlowBlock,
+  slugifyApiHeading,
+  stripInlineSyntax,
+  type DocFlowBlock,
+} from "./ComponentApi";
 import navigation from "./component-navigation.json";
 import { DemoSource } from "@sparknest/ui-doc-preview-react";
 import { LocaleProvider } from "@maple-design/ui-react/locale-provider";
@@ -13,37 +21,94 @@ const lazyDemos: Record<string, LazyExoticComponent<ComponentType>> = Object.fro
 );
 type ExampleLocale = "zh-CN" | "en-US";
 
-function inlineCode(text: string) {
-  return text.split(/`([^`]+)`/).map((part, index) =>
-    index % 2 ? <code key={index} className="ds-md-code">{part}</code> : part,
-  );
+type ResolvedExampleBlock = Exclude<DocFlowBlock, { kind: "demo" }> | { kind: "demo"; path: string; name: string };
+
+function splitMarkdownSections(markdown: string, level: 2 | 3): { lead: string; sections: Array<{ heading: string; body: string }> } {
+  const prefix = "#".repeat(level) + " ";
+  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+  const leadLines: string[] = [];
+  const sections: Array<{ heading: string; bodyLines: string[] }> = [];
+  let current: { heading: string; bodyLines: string[] } | undefined;
+  let fence = "";
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    const fenceMatch = /^(`{3,}|~{3,})/.exec(trimmed);
+    if (fenceMatch) {
+      if (!fence) fence = fenceMatch[1];
+      else if (trimmed.startsWith(fence)) fence = "";
+    }
+    if (!fence && line.startsWith(prefix) && line[level] === " ") {
+      current = { heading: line.slice(prefix.length).trim(), bodyLines: [] };
+      sections.push(current);
+      continue;
+    }
+    if (current) current.bodyLines.push(line);
+    else leadLines.push(line);
+  }
+
+  return {
+    lead: leadLines.join("\n").trim(),
+    sections: sections.map(section => ({ heading: section.heading, body: section.bodyLines.join("\n").trim() })),
+  };
+}
+
+function resolveGuideBlocks(guidePath: string, markdown: string): ResolvedExampleBlock[] {
+  return parseDocFlowBlocks(markdown, { allowDemos: true }).map(block => {
+    if (block.kind !== "demo") return block;
+    const sourcePath = ".." + new URL(block.src, new URL(guidePath, "file:///docs/")).pathname;
+    if (!demos[sourcePath] || !sources[sourcePath]) throw new Error("Unknown demo " + sourcePath);
+    const name = sourcePath.split("/").at(-1)?.replace(/\.(zh-CN|en-US)\.tsx$/, "") ?? "demo";
+    return { kind: "demo", path: sourcePath, name };
+  });
 }
 
 function componentGuide(id: string, locale: ExampleLocale) {
   const guidePath = `../src/${id}/docs/examples.${locale}.md`;
   const guide = exampleGuides[guidePath];
   if (!guide) return;
-  const [rawIntro = "", ...rawGroups] = guide.trim().split(/^## /m);
-  return {
-    intro: rawIntro.trim(),
-    groups: rawGroups.filter(Boolean).map((group, index) => {
-      const [heading, ...entries] = group.trim().split(/^### /m);
-      const anchor = /\s+\{#([a-z0-9-]+)\}$/.exec(heading.trim());
+  const seenIds = new Map<string, number>();
+  const uniqueId = (base: string) => {
+    const count = seenIds.get(base) ?? 0;
+    seenIds.set(base, count + 1);
+    return count === 0 ? base : `${base}-${count + 1}`;
+  };
+
+  const top = splitMarkdownSections(guide.trim(), 2);
+  const introBlocks = resolveGuideBlocks(guidePath, top.lead);
+  const groups = top.sections.map((groupSection, index) => {
+    const anchor = /\s+\{#([a-z0-9-]+)\}$/.exec(groupSection.heading);
+    const rawTitle = groupSection.heading.replace(anchor?.[0] ?? "", "").trim();
+    const title = stripInlineSyntax(rawTitle);
+    const groupId = uniqueId(anchor?.[1] ?? `${id}-chapter-${index + 1}`);
+    const sub = splitMarkdownSections(groupSection.body, 3);
+    const introBlocks = resolveGuideBlocks(guidePath, sub.lead);
+    const entries = sub.sections.map(entrySection => {
+      const entryAnchor = /\s+\{#([a-z0-9-]+)\}$/.exec(entrySection.heading);
+      const rawHeading = entrySection.heading.replace(entryAnchor?.[0] ?? "", "").trim();
+      const heading = stripInlineSyntax(rawHeading);
+      const blocks = resolveGuideBlocks(guidePath, entrySection.body);
+      const firstDemo = blocks.find((block): block is Extract<ResolvedExampleBlock, { kind: "demo" }> => block.kind === "demo");
+      const baseId = entryAnchor?.[1] ?? (firstDemo ? `${id}-${firstDemo.name}` : `${id}-${slugifyApiHeading(heading)}`);
       return {
-        id: anchor?.[1] ?? `${id}-chapter-${index + 1}`,
-        title: heading.trim().replace(anchor?.[0] ?? "", ""),
-        entries: entries.map(entry => {
-          const [heading, ...lines] = entry.trim().split("\n");
-          const body = lines.join("\n");
-          const demo = /^<demo src="([^"]+)"><\/demo>\s*$/m.exec(body);
-          if (!demo) throw new Error("Missing demo reference for " + heading);
-          const sourcePath = ".." + new URL(demo[1], new URL(guidePath, "file:///docs/")).pathname;
-          if (!demos[sourcePath] || !sources[sourcePath]) throw new Error("Unknown demo " + sourcePath);
-          const name = sourcePath.split("/").at(-1)?.replace(/\.(zh-CN|en-US)\.tsx$/, "");
-          return { id: `${id}-${name}`, heading, path: sourcePath, description: body.replace(demo[0], "").trim() };
-        }),
+        id: uniqueId(baseId),
+        heading,
+        rawHeading,
+        blocks,
       };
-    }),
+    });
+    return {
+      id: groupId,
+      title,
+      rawTitle,
+      introBlocks,
+      entries,
+    };
+  });
+
+  return {
+    introBlocks,
+    groups,
   };
 }
 
@@ -95,16 +160,26 @@ export function ExampleOutline({id, english, route, activeId}: {id: string; engl
 export function ExampleChapters({id, english}: {id: string; english: boolean}) {
   const locale = english ? "en-US" : "zh-CN";
   const guide = componentGuide(id, locale);
+  function renderExampleBlock(block: ResolvedExampleBlock, key: string): ReactNode {
+    if (block.kind === "demo") {
+      return (
+        <div className="example-card" key={key}>
+          <LocalizedExample path={block.path} locale={locale} />
+        </div>
+      );
+    }
+    return renderDocFlowBlock(block, key);
+  }
   return <LocaleProvider locale={locale} messages={{"en-US": enUS, "zh-CN": zhCN}}>
-    {guide?.intro && <p className="lead">{inlineCode(guide.intro)}</p>}
+    {guide?.introBlocks.map((block, index) => renderExampleBlock(block, `intro-${index}`))}
     {guide ? guide.groups.map(group => (
       <section id={group.id} key={group.id} className="example-group">
-        <h2 className="ds-md-heading ds-md-h2">{group.title}</h2>
+        <h2 className="ds-md-heading ds-md-h2">{apiText(group.rawTitle)}</h2>
+        {group.introBlocks.map((block, index) => renderExampleBlock(block, `${group.id}-intro-${index}`))}
         {group.entries.map(entry => (
-          <section id={entry.id} className="example-card" key={entry.path}>
-            <h3 className="ds-md-heading ds-md-h3">{entry.heading}</h3>
-            {entry.description && <p>{entry.description}</p>}
-            <LocalizedExample path={entry.path} locale={locale} />
+          <section id={entry.id} className="example-entry" key={entry.id}>
+            <h3 className="ds-md-heading ds-md-h3">{apiText(entry.rawHeading)}</h3>
+            {entry.blocks.map((block, index) => renderExampleBlock(block, `${entry.id}-${index}`))}
           </section>
         ))}
       </section>

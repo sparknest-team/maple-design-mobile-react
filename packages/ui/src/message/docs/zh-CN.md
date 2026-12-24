@@ -2,7 +2,7 @@
 
 预览通知会显示在按钮旁，保存草稿会在页面顶部显示一条临时成功消息。
 
-[草稿通知](../example/demos/MessageDemo.zh-CN.tsx)
+[函数调用示例](../example/demos/MessageBasicService.zh-CN.tsx)
 
 设置 `loading` 显示加载图标，设置 `overlay` 阻挡消息后方的交互。普通组件和服务按 `duration` 计时，`Message.loading()` 省略时长时持续展示，可用返回的句柄关闭。外观可独立选择 `default`、`standard`、`text`、`outline` 或 `tonal`。
 
@@ -22,7 +22,7 @@
 
 公开的 `Message.Component` 将原生 `id`、`className`、`style`、`aria-*` 和 `onClick` 等 DOM 事件交给可见的 `role="alert"` 区域。原生属性更新会同步到该节点，内联与 Portal 用法一致。服务调用的 `id` 用于定位并更新队列中的消息。
 
-[原生属性示例](../example/demos/NativeAttributesDemo.zh-CN.tsx)
+[组件调用示例](../example/demos/MessageInline.zh-CN.tsx)
 
 ```ts
 import { Message, type MessageProps, type MessageInstance } from "@maple-design/ui-react/message";

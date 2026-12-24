@@ -59,7 +59,7 @@ export default function ButtonIcons() {
                 variant={variant}
                 size={size}
                 stacked={layout === "stacked"}
-                shape={layout === "icon" ? "circle" : "default"}
+                shape={layout === "icon" ? "circle" : undefined}
                 aria-label={item.label}
                 icon={item.icon}
               >

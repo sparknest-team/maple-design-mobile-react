@@ -13,6 +13,7 @@ export default function RejectedClose() {
         twice.
       </p>
       <MpDate
+        editMode="popup"
         aria-label="Select date"
         value={value}
         open={open}
@@ -29,6 +30,7 @@ export default function RejectedClose() {
       <span data-test="date-transaction-state">
         Value: {value}; commits: {commits}; rejected closes: {closeRequests}
       </span>
+      <MpButton onClick={() => setOpen(false)}>Allow close</MpButton>
     </MpSpace>
   );
 }

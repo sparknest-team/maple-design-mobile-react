@@ -17,10 +17,10 @@ export default function OpenTriggerTarget() {
           { label: "Icon only", value: "icon" },
         ]}
       />
-      <MpSpace size={8}>
+      <label style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
         <MpSwitch value={editable} onValueChange={next => setEditable(next === true)} aria-label="Allow editing" />
         <span>Allow editing / Search</span>
-      </MpSpace>
+      </label>
       <MpTime value={value} onValueChange={setValue} editMode="direct" openTriggerTarget={target} inputEditable={editable} />
       <p style={{ margin: 0 }}>Turn editing off to copy the existing text. In icon-only mode, editing keeps the panel closed.</p>
     </MpSpace>

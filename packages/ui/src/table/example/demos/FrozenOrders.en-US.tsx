@@ -52,10 +52,9 @@ export default function FrozenOrders() {
   return (
     <>
       <p style={{ marginBottom: 8 }}>
-        {" "}
         Also set <code>height</code> and the left and right <code>fixed</code>{" "}
         columns with fixed headers + Fixed columns stay visible when scrolling
-        horizontally.{" "}
+        horizontally.
       </p>
       <MpTable columns={columns} data={data} height={250} pagination={false} />
     </>

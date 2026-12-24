@@ -1,8 +1,8 @@
+Provides a short description for a control, icon, or truncated text. It responds to hover and keyboard focus by default. Use Popover for interactive content.
+
 ## Basic examples
 
 ### Basic usage
-
-Hover or focus to read the description.
 
 <demo src="../example/demos/TooltipDemo.en-US.tsx"></demo>
 
@@ -10,52 +10,45 @@ Hover or focus to read the description.
 
 ### Appearance configuration comparison
 
-Compare all six statuses or both sizes while keeping the other setting fixed.
+Choose a dimension to compare all its values side by side while keeping other settings and content identical. Change the other settings to inspect combinations; input specimens share one model.
+
+<details>
+<summary>Configuration details and limits</summary>
+
+#### Size
+
+Tooltip implements only `md` and `xs`; the default is `md`.
+
+#### Appearance combinations
+
+Use this example for supplementary descriptions on hover. Adjust status, size and compare the component with the same data. Keep the content unchanged while comparing the available settings.
+
+</details>
 
 <demo src="../example/demos/TooltipAppearance.en-US.tsx"></demo>
 
 ## Layout and arrangement
 
-### Placement
-
-Select one of twelve placements for the star button.
+### Placement, offset and trigger
 
 <demo src="../example/demos/TooltipPlacement.en-US.tsx"></demo>
 
-### Offset
-
-Move the tooltip by 64px horizontally and −10px vertically.
-
 <demo src="../example/demos/TooltipOffset.en-US.tsx"></demo>
-
-### Trigger modes
-
-Switch the same button between click and hover.
 
 <demo src="../example/demos/TooltipTriggers.en-US.tsx"></demo>
 
 ## Content and presentation
 
-### Custom content
-
-Display a filled star inside the tooltip.
+### Content, status and color
 
 <demo src="../example/demos/TooltipContent.en-US.tsx"></demo>
 
-### Custom colors
-
-Set the background and text colors.
+With Portal mounting, variables must be in the actual popup scope, for example through `popupStyle`. Trigger-button variables do not automatically inherit into popups.
 
 <demo src="../example/demos/TooltipCustomColors.en-US.tsx"></demo>
 
-### Lifecycle events
-
-Open and close the hint to see its four lifecycle notifications.
+### Events and disabled state
 
 <demo src="../example/demos/TooltipEvents.en-US.tsx"></demo>
-
-### Disabled hint
-
-The disabled tooltip stays hidden.
 
 <demo src="../example/demos/TooltipDisabled.en-US.tsx"></demo>

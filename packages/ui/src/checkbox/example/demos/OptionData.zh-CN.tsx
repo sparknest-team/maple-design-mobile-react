@@ -19,7 +19,7 @@ export default function OptionData() {
     <p style={{ margin: 0 }}>字段映射与标签插槽；只读可聚焦，禁用不可操作。</p>
     <MpCheckbox.Group value={value} onValueChange={setValue} options={options} orientation="vertical"
       fieldNames={{ value: "id", label: "name", disabled: "unavailable", readonly: "locked" }}
-      renderLabel={({ data, checked }) => <>{String(data.name)} {checked ? "✓" : ""}</>} />
+      renderLabel={({ data, checked }) => <>{String(data.label)} {checked ? "✓" : ""}</>} />
     <p style={{ margin: 0 }}>当前值：{JSON.stringify(value)}</p>
     <MpButton onClick={() => setValue([])}>清空</MpButton>
     <p style={{ margin: 0 }}>标签也支持渲染函数；不传 options 时使用默认插槽，传入 [] 时保持空组。</p>

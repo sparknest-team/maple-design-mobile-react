@@ -9,14 +9,17 @@ export default function ControlledPage() {
     setProposal(page);
     if (accept) setCurrent(page);
   }
+
   return (
     <>
-      <MpCheckbox checked={accept} onChange={value => setAccept(value === true)}>接受切换</MpCheckbox>
-      <p>当前：{current} · 请求：{proposal}</p>
+      <MpCheckbox checked={accept} onChange={value => setAccept(value === true)} editMode="direct">接受切换</MpCheckbox>
+      <p>当前页：{current} · 请求页：{proposal}</p>
       <MpCarousel aria-label="受控切页" value={current} onValueChange={update} draggable keyboard style={{ height: 180 }}>
         {[1, 2, 3, 4].map(page => (
           <MpCarousel.Item key={page}>
-            <div style={{ display: "grid", placeItems: "center", height: "100%", background: "#dbeafe", color: "#1e3a8a" }}>第 {page} 页</div>
+            <div style={{ display: "grid", placeItems: "center", height: "100%", background: "#dbeafe", color: "#1e3a8a" }}>
+              第 {page} 页
+            </div>
           </MpCarousel.Item>
         ))}
       </MpCarousel>

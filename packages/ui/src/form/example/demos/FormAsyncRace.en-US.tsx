@@ -1,10 +1,26 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { FormInstance, FormRule } from "@maple-design/ui-react/form";
 
 interface ValidationRequest {
   value: unknown;
   resolve: (error?: string) => void;
 }
+
+const outputStyle: CSSProperties = {
+  boxSizing: "border-box",
+  width: "100%",
+  maxHeight: 240,
+  margin: 0,
+  padding: 12,
+  overflow: "auto",
+  whiteSpace: "pre-wrap",
+  overflowWrap: "anywhere",
+  borderRadius: 6,
+  background: "var(--mp-color-fill-1)",
+  color: "var(--mp-color-text-2)",
+  fontSize: 12,
+  lineHeight: 1.6,
+};
 
 export default function FormAsyncRace() {
   const inputId = useId();
@@ -85,7 +101,7 @@ export default function FormAsyncRace() {
       </div>
       <p role="status">Validation {result} · Pending checks {pending}</p>
       <p>Last checked {checked || "(empty)"}</p>
-      <pre>{JSON.stringify(model, null, 2)}</pre>
+      <pre style={outputStyle}>{JSON.stringify(model, null, 2)}</pre>
     </section>
   );
 }

@@ -10,7 +10,7 @@ export default function AffixChange() {
         <div style={{ boxSizing: "content-box", minHeight: 600, padding: 16 }}>
           <div style={{ height: 40 }} />
           <MpAffix target={target ?? undefined} offsetTop={20} onChange={setFixed}>
-            <MpButton status="primary">状态变化事件</MpButton>
+            <MpButton status="primary">吸附状态变化</MpButton>
           </MpAffix>
         </div>
       </div>

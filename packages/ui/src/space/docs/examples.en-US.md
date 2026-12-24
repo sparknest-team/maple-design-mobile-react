@@ -1,8 +1,8 @@
+Add spacing between adjacent items in a row or column.
+
 ## Basic examples
 
 ### Basic Use
-
-Compare the default spacing between buttons.
 
 <demo src="../example/demos/SpaceBasic.en-US.tsx"></demo>
 
@@ -10,13 +10,13 @@ Compare the default spacing between buttons.
 
 ### Space Size
 
-Use an 8px row gap and a 24px column gap.
+Use `size={12}` for equal spacing, or `size={[8, 24]}` for an 8px row gap and a 24px column gap. Switching direction keeps those gaps on the same axes.
 
 <demo src="../example/demos/SpaceSize.en-US.tsx"></demo>
 
 ### xs / sm / md / lg / xl
 
-Compare the platform defaults from xs through xl.
+The default row × column gaps in pixels are xs 4×4, sm 8×6, md 12×8, lg 16×12 and xl 24×16.
 
 <demo src="../example/demos/SpacePresets.en-US.tsx"></demo>
 
@@ -24,31 +24,27 @@ Compare the platform defaults from xs through xl.
 
 ### Vertical
 
-Arrange three buttons vertically.
-
 <demo src="../example/demos/SpaceVertical.en-US.tsx"></demo>
 
 ### Main-axis alignment comparison
 
-Compare how two buttons share the available space with end, center, and space-between alignment.
+Inherits the nearest native `dir`. `direction="row"` follows reading order; `column` remains top to bottom. justify/align flex-start and flex-end follow their respective flex axes. `size=[rowGap, columnGap]` always describes row and `column` gaps without swapping in RTL. Wrapping and `split` nodes follow content order. Direction changes do not reverse data or recreate children with stable keys.
+
+Compare end, center and space-between alignment while observing how remaining space is allocated.
 
 <demo src="../example/demos/SpaceAlign.en-US.tsx"></demo>
 
 ### Explicit Wrapping
 
-Narrow the container to wrap the buttons.
-
 <demo src="../example/demos/SpaceWrap.en-US.tsx"></demo>
 
 ### Space Around
-
-Distribute free space on both sides of each item.
 
 <demo src="../example/demos/SpaceAround.en-US.tsx"></demo>
 
 ### Layout and alignment
 
-Change direction, cross-axis alignment, and main-axis distribution.
+Use this example for space. Adjust direction, cross-axis alignment, main-axis distribution and compare the component with the same data. Keep the content unchanged while comparing the available settings.
 
 <demo src="../example/demos/SpaceLayout.en-US.tsx"></demo>
 
@@ -56,7 +52,7 @@ Change direction, cross-axis alignment, and main-axis distribution.
 
 ### Interactive layout
 
-Change direction, wrapping, or column gaps, and add or remove items.
+Toggle direction, column gap and wrapping, or add/remove items. Row gap stays 8px; column gap switches between 8px and 24px. Direction does not swap these geometric axes. The narrow preview scrolls horizontally without wrapping.
 
 <demo src="../example/demos/SpaceInteractive.en-US.tsx"></demo>
 
@@ -64,6 +60,6 @@ Change direction, wrapping, or column gaps, and add or remove items.
 
 ### Split wrapping and content state
 
-Type a draft, then change the order and layout to see it stay with its item.
+Change wrapping, direction and order after typing a draft. A separator stays with its preceding item and may appear at a line end.
 
 <demo src="../example/demos/SpaceDemo.en-US.tsx"></demo>

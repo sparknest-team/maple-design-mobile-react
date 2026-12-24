@@ -1,36 +1,68 @@
-import { useState } from "react";
-import type { UploadFileItem } from "@maple-design/ui-react/upload";
-import { enUS } from "@maple-design/ui-react/locale";
+import { useState } from 'react'
+import type { UploadFileItem, UploadListType, UploadTriggerPosition } from '@maple-design/ui-react/upload'
 
-const map = "data:image/svg+xml," + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" fill="#e1f3ec"/><path d="M10 65h45V20h50" stroke="#266050" stroke-width="5" fill="none"/></svg>',
-);
-
-const sampleItems: UploadFileItem[] = [
-  { uid: "example", name: "Route map.svg", type: "image/svg+xml", url: map, status: "success", percent: 100 },
-];
+const initialFiles: UploadFileItem[] = [
+  {
+    uid: 'sample-image',
+    name: 'landscape.svg',
+    type: 'image/svg+xml',
+    url:
+      'data:image/svg+xml,' +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160"><rect width="240" height="160" fill="#e0e7ff"/><circle cx="180" cy="42" r="20" fill="#fbbf24"/><path d="M0 160L80 50L150 140L190 90L240 160Z" fill="#6750a4"/></svg>',
+      ),
+    status: 'success',
+    percent: 100,
+  },
+]
 
 export default function TriggerPosition() {
-  return <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}><UploaderExample /></MpLocaleProvider>;
-}
+  const [files, setFiles] = useState<UploadFileItem[]>(initialFiles)
+  const [listType, setListType] = useState<UploadListType>('picture')
+  const [triggerPosition, setTriggerPosition] = useState<UploadTriggerPosition>('after')
 
-function UploaderExample() {
-  const [before, setBefore] = useState(false);
-  const [rtl, setRtl] = useState(false);
   return (
-    <MpSpace direction="column" size={12}>
-      <MpSpace wrap size={12}>
-        <MpCheckbox checked={before} onValueChange={next => setBefore(next === true)}>
-          Put the picker before the list
-        </MpCheckbox>
-        <MpCheckbox checked={rtl} onValueChange={next => setRtl(next === true)}>
-          Read from right to left
-        </MpCheckbox>
-      </MpSpace>
-      <div dir={rtl ? "rtl" : "ltr"}>
-        <MpUpload aria-label="Expense attachments" defaultValue={sampleItems} triggerPosition={before ? "before" : "after"}
-          multiple autoUpload={false} />
-      </div>
+    <MpSpace className="upload-trigger-position-demo" direction="column">
+      <MpForm>
+        <MpFormItem label="Trigger position">
+          <MpRadioGroup
+            value={triggerPosition}
+            aria-label="Trigger position"
+            onValueChange={(next) => {
+              if (next === 'before' || next === 'after') {
+                setTriggerPosition(next)
+              }
+            }}
+          >
+            <MpRadio value="before">Before the file list</MpRadio>
+            <MpRadio value="after">After the file list</MpRadio>
+          </MpRadioGroup>
+        </MpFormItem>
+        <MpFormItem label="List type">
+          <MpRadioGroup
+            value={listType}
+            aria-label="List type"
+            onValueChange={(next) => {
+              if (next === 'text' || next === 'picture' || next === 'picture-card') {
+                setListType(next)
+              }
+            }}
+          >
+            <MpRadio value="text">text</MpRadio>
+            <MpRadio value="picture">picture</MpRadio>
+            <MpRadio value="picture-card">picture-card</MpRadio>
+          </MpRadioGroup>
+        </MpFormItem>
+      </MpForm>
+      <MpUpload
+        value={files}
+        onValueChange={setFiles}
+        triggerPosition={triggerPosition}
+        listType={listType}
+        accept="image/*"
+        multiple
+      />
+      <p role="status">Selected files: {files.length}</p>
     </MpSpace>
-  );
+  )
 }

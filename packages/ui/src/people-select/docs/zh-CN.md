@@ -43,7 +43,7 @@ const loaders: PeopleSelectOptionsLoader[] = directories.map(people =>
 export default function TeamDirectory() {
   const [team, setTeam] = useState(0);
   return <section>
-    <button type="button" onClick={() => setTeam(current => 1 - current)}>切换团队</button>
+    <MpButton onClick={() => setTeam(current => 1 - current)}>切换团队</MpButton>
     <output>团队 {team + 1}</output>
     <MpPeopleSelect aria-label="审核人员" editMode="direct" options={loaders[team]} clearable />
   </section>;
@@ -56,6 +56,6 @@ export default function TeamDirectory() {
 
 ## 连续搜索
 
-等待下一次防抖查询发送时，旧结果不会成为当前候选。示例中的模拟服务会继续返回旧响应。[完整示例](../example/demos/DirectorySearchRace.zh-CN.tsx)
+等待下一次防抖查询发送时，旧结果不会成为当前候选。示例中的模拟服务会继续返回旧响应。[加载函数示例](../example/demos/OptionsLoader.zh-CN.tsx)
 
 [API 参考](api.zh-CN.md)

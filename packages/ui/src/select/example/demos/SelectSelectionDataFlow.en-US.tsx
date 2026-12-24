@@ -125,7 +125,7 @@ export default function SelectSelectionDataFlow() {
             footer={
               <p style={{ margin: 0, padding: 8 }}>
                 {" "}
-                Committed form value：{show(panel.value)} · update:modelValue ×{" "}
+                Committed form value: {show(panel.value)} · update:modelValue ×{" "}
                 {panel.count}
               </p>
             }

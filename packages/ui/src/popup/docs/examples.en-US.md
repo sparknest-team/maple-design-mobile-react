@@ -1,3 +1,5 @@
+Mobile modal surface entering from the top, bottom, left, right, or center. Popup shares its modal controller with Cedar Drawer while retaining mobile safe-area and transition presentation.
+
 ## Basic examples
 
 ### Basic usage
@@ -7,6 +9,8 @@
 ## Positioning and overlay
 
 ### Placement
+
+Use `safeAreaInsetLeft` and `safeAreaInsetRight` to add safe-area padding on the sides. Both default to `false`. See [SafeArea](/en-US/components/safe-area/) for host insets and nested containers.
 
 <demo src="../example/demos/Placement.en-US.tsx"></demo>
 
@@ -28,28 +32,12 @@
 
 ### Controlled loading
 
+| Prop | Description | Type | Default |
+| --- | --- | --- | --- |
+| `loading` | Explicit business loading state | `boolean` | `false` |
+
+External `loading` blocks close/switch requests; internal `beforeClose` hook waiting is merged for display.
+
+Set `loading` explicitly to display feedback. Ordinary event return values do not drive loading. `beforeClose` hooks retain their documented pending behavior.
+
 <demo src="../example/demos/Loading.en-US.tsx"></demo>
-
-## Focus management
-
-### Nested focus
-
-<demo src="../example/demos/Focus.en-US.tsx"></demo>
-
-## Closing by pulling the header
-
-### Drag the bottom sheet
-
-<demo src="../example/demos/Swipe.en-US.tsx"></demo>
-
-## Asynchronous close interception
-
-### Accept or deny a close request
-
-<demo src="../example/demos/Guard.en-US.tsx"></demo>
-
-### Retain a popup instance
-
-Save the popup instance, toggle loading, and read pending from the saved instance. After unmounting, the saved close method returns false and the close notification count stays at zero.
-
-<demo src="../example/demos/RetainedPopupHandle.en-US.tsx"></demo>

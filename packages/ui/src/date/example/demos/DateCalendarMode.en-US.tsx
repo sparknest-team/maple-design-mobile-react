@@ -8,9 +8,11 @@ export default function DateCalendarMode() {
   const [mode, setMode] = useState<DateInteractiveMode>("scroll");
   const [showTime, setShowTime] = useState(false);
   const [hideYear, setHideYear] = useState(false);
-  const [date, setDate] = useState<CalendarSelection>("2026-09-15");
-  const [dateTime, setDateTime] = useState<CalendarSelection>("2026-09-15 10:30");
+  const [dateValue, setDateValue] = useState<CalendarSelection>("2026-10-20");
+  const [dateTimeValue, setDateTimeValue] = useState<CalendarSelection>("2026-10-20 09:30");
   const dateFields = hideYear ? (["month", "day"] as const) : (["year", "month", "day"] as const);
+  const current = showTime ? dateTimeValue : dateValue;
+  const setCurrent = showTime ? setDateTimeValue : setDateValue;
 
   return (
     <MpSpace direction="column" align="stretch" size="lg">
@@ -51,6 +53,10 @@ export default function DateCalendarMode() {
           </>
         )}
       </MpSpace>
+      <p>
+        Both fields and standalone panels share <code>interactiveMode</code> to switch among the four interaction modes
+        (default <code>scroll</code>). Enable time to compare date-time selection across modes.
+      </p>
       <MpDate
         editMode="popup"
         aria-label="Select date"
@@ -60,8 +66,8 @@ export default function DateCalendarMode() {
         timeFields={["hour", "minute"]}
         format={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
         valueFormat={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
-        value={showTime ? dateTime : date}
-        onValueChange={showTime ? setDateTime : setDate}
+        value={current}
+        onValueChange={setCurrent}
         placeholder="Open the date panel"
         clearable
       />
@@ -72,11 +78,10 @@ export default function DateCalendarMode() {
         timeFields={["hour", "minute"]}
         format={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
         valueFormat={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
-        value={showTime ? dateTime : date}
-        onValueChange={showTime ? setDateTime : setDate}
+        value={current}
+        onValueChange={setCurrent}
         disableConfirm={false}
       />
-      <p>Committed value: <output>{String((showTime ? dateTime : date) || "None")}</output></p>
     </MpSpace>
   );
 }

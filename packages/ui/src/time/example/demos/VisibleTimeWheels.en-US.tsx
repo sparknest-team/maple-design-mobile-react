@@ -8,7 +8,7 @@ export default function VisibleTimeWheels() {
     : order === "minutes-first" ? (["minute", "hour"] as const) : (["hour", "minute"] as const);
 
   return <section style={{ display: "grid", gap: 12, maxWidth: 360 }}>
-    <MpRadio.Group
+    <MpRadioGroup
       variant="enclosed"
       size="sm"
       aria-label="Visible wheel fields"

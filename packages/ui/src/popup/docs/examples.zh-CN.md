@@ -1,3 +1,5 @@
+创建从上、下、左、右或中心出现的移动端模态容器。Popup 与 Cedar Drawer 共用模态表面控制逻辑，但保留移动端安全区和转场布局。
+
 ## 基础示例
 
 ### 基础用法
@@ -7,6 +9,8 @@
 ## 位置与遮罩
 
 ### 弹出位置
+
+通过 `safeAreaInsetLeft`、`safeAreaInsetRight` 为左右两侧增加安全区留白，默认均为 `false`。宿主边距与嵌套容器的用法见 [SafeArea](/zh-CN/components/safe-area/)。
 
 <demo src="../example/demos/Placement.zh-CN.tsx"></demo>
 
@@ -22,34 +26,20 @@
 
 ### 动效时长
 
+动效覆写示例（变量放在实际挂载宿主）：
+
 <demo src="../example/demos/Motion.zh-CN.tsx"></demo>
 
 ## 加载与等待
 
 ### 受控加载
 
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `loading` | 业务显式控制的加载状态 | `boolean` | `false` |
+
+外部 `loading` 暂停关闭／切换操作；内部 `beforeClose` 守卫等待与它合并展示。
+
+通过 `loading` 显式展示等待；普通事件返回值不参与加载。`beforeClose` 守卫按其契约管理内部等待状态。
+
 <demo src="../example/demos/Loading.zh-CN.tsx"></demo>
-
-## 焦点管理
-
-### 嵌套焦点
-
-<demo src="../example/demos/Focus.zh-CN.tsx"></demo>
-
-## 从头部下拉关闭
-
-### 下拉底部弹层
-
-<demo src="../example/demos/Swipe.zh-CN.tsx"></demo>
-
-## 异步关闭拦截
-
-### 允许或拒绝关闭
-
-<demo src="../example/demos/Guard.zh-CN.tsx"></demo>
-
-### 保留弹层实例
-
-保存弹层实例后，切换加载状态并读取原实例的 pending。卸载后再调用旧实例的关闭方法，返回 false，关闭通知数保持为零。
-
-<demo src="../example/demos/RetainedPopupHandle.zh-CN.tsx"></demo>

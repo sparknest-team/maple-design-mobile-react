@@ -1,17 +1,16 @@
-import { useState } from "react";
-import { zhCN } from "@maple-design/ui-react/locale";
-
 export default function CardContentSlots() {
-  const [pinned, setPinned] = useState(false);
   return (
-    <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}>
-      <MpCard title="待评审提案" headingLevel={3} subtitle="下一次评审"
-        titleAction={<MpCheckbox checked={pinned} onValueChange={next => setPinned(next === true)}>置顶</MpCheckbox>}
-        description="整理当前的交付依赖。"
-        topDivider bottomDivider footerAlign="start"
-        footer={<output aria-live="polite">{pinned ? "已置顶" : "未置顶"}</output>}>
-        评审涵盖时间安排和负责人。
-      </MpCard>
-    </MpLocaleProvider>
+    <MpCard
+      topDivider
+      bottomDivider
+      cover={<div style={{ padding: 16 }}>自定义封面</div>}
+      title={<strong>自定义标题</strong>}
+      titleAction={<MpButton size="sm">更多</MpButton>}
+      subtitle={<span>自定义副标题</span>}
+      description={<p style={{ margin: 0 }}>自定义说明</p>}
+      footer={<MpButton status="primary">确认</MpButton>}
+    >
+      默认正文内容
+    </MpCard>
   );
 }

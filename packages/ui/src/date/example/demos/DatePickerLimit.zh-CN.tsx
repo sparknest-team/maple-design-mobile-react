@@ -9,15 +9,12 @@ export default function DatePickerLimit() {
   const [date, setDate] = useState<CalendarSelection>("2020-11-11");
 
   return (
-    <MpSpace direction="column" size="md">
-      <MpDatePicker
-        value={date}
-        onValueChange={setDate}
-        min="2020-10-15"
-        max="2021-01-15"
-        disabledDate={disabledDate}
-      />
-      <p>已选日期：<output>{String(date ?? "")}</output></p>
-    </MpSpace>
+    <MpDatePicker
+      value={date}
+      onValueChange={setDate}
+      min="2020-10-15"
+      max="2021-01-15"
+      disabledDate={disabledDate}
+    />
   );
 }

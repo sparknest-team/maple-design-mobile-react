@@ -1,24 +1,40 @@
 import { useState } from "react";
 
 const photos = [
-  "https://cedar.show/vue/cat.jpg",
-  "https://cedar.show/vue/cat2.jpg",
-  "https://cedar.show/vue/cat3.jpg",
+  "https://maple.show/vue/cat.jpg",
+  "https://maple.show/vue/cat2.jpg",
+  "https://maple.show/vue/cat3.jpg",
 ];
 
 export default function PhotoAutoplay() {
   const [current, setCurrent] = useState(1);
   const [playing, setPlaying] = useState(true);
   const [changes, setChanges] = useState(0);
+
   return (
     <section>
       <MpCheckbox checked={playing} onChange={value => setPlaying(value === true)} editMode="direct">Autoplay</MpCheckbox>
-      <p role="status">Current slide：{current}；Changes：{changes}</p>
-      <MpCarousel aria-label="Photo carousel" value={current} onValueChange={setCurrent}
-        autoPlay={playing ? 2000 : false} onFocus={() => setPlaying(false)} onChange={() => setChanges(count => count + 1)} style={{ height: 180 }}>
+      <p role="status">Current slide: {current}; Changes: {changes}</p>
+      <MpCarousel
+        aria-label="Photo carousel"
+        value={current}
+        onValueChange={setCurrent}
+        autoPlay={playing ? 2000 : false}
+        onFocus={() => setPlaying(false)}
+        onChange={() => setChanges(count => count + 1)}
+        style={{ height: 180 }}
+      >
         {photos.map((src, index) => (
           <MpCarousel.Item key={src}>
-            <img src={src} alt={`Demo image ${index + 1}`} style={{ width: "100%", height: "100%", objectFit: "cover", pointerEvents: "none" }} />
+            <MpImage
+              src={src}
+              alt={`Demo image ${index + 1}`}
+              width="100%"
+              height="100%"
+              objectFit="cover"
+              previewDisabled
+              style={{ pointerEvents: "none" }}
+            />
           </MpCarousel.Item>
         ))}
       </MpCarousel>

@@ -43,7 +43,7 @@ const loaders: PeopleSelectOptionsLoader[] = directories.map(people =>
 export default function TeamDirectory() {
   const [team, setTeam] = useState(0);
   return <section>
-    <button type="button" onClick={() => setTeam(current => 1 - current)}>Switch teams</button>
+    <MpButton onClick={() => setTeam(current => 1 - current)}>Switch teams</MpButton>
     <output>Team {team + 1}</output>
     <MpPeopleSelect aria-label="Reviewer" editMode="direct" options={loaders[team]} clearable />
   </section>;
@@ -56,6 +56,6 @@ Use `PeopleSelectSlots` to type custom person labels, read views, and contact ac
 
 ## Changing a search query
 
-While the next query is waiting to be sent, results from the previous request cannot become candidates. The mock service still returns the older response. [Complete example](../example/demos/DirectorySearchRace.en-US.tsx)
+While the next query is waiting to be sent, results from the previous request cannot become candidates. The mock service still returns the older response. [Options loader example](../example/demos/OptionsLoader.en-US.tsx)
 
 [API reference](api.en-US.md)

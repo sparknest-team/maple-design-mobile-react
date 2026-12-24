@@ -1,145 +1,135 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Message } from "@maple-design/ui-react";
 
-interface MobileTask {
+interface TodoItem {
   id: string;
   region: "east" | "south";
   title: string;
-  station: string;
-  level: "P0" | "P1";
+  tag: "Urgent" | "Routine";
   done: boolean;
 }
 
-const initialTasks: MobileTask[] = [
-  { id: "SH-101", region: "east", title: "Verify coolant flow on Charger #4", station: "Hongqiao Supercharge Hub", level: "P0", done: false },
-  { id: "HZ-108", region: "east", title: "Confirm evening peak-shaving discharge", station: "Binjiang Storage Park", level: "P1", done: false },
-  { id: "SZ-204", region: "south", title: "Calibrate swap bay robotic arm zero-point", station: "Nanshan Swap Depot", level: "P0", done: false },
+const initialTodos: TodoItem[] = [
+  { id: "M-01", region: "east", title: "Hongqiao Station #2 Connector Recheck", tag: "Urgent", done: false },
+  { id: "M-02", region: "south", title: "Nanshan Depot Battery Inbound Sign-off", tag: "Routine", done: false },
+  { id: "M-03", region: "east", title: "Suzhou Park Off-Peak Tariff Check", tag: "Routine", done: true },
 ];
 
 export default function ProjectDashboard({ detailHref }: { detailHref?: (id: string) => string } = {}) {
   const [region, setRegion] = useState<"all" | "east" | "south">("all");
   const [refreshing, setRefreshing] = useState(false);
-  const [tasks, setTasks] = useState(initialTasks);
+  const [powerKw, setPowerKw] = useState(18420);
+  const [todos, setTodos] = useState(initialTodos);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-  const scoped = useMemo(
-    () => tasks.filter((item) => region === "all" || item.region === region),
-    [region, tasks],
+  useEffect(() => () => clearTimeout(timerRef.current), []);
+
+  const visibleTodos = useMemo(
+    () => todos.filter((t) => region === "all" || t.region === region),
+    [region, todos],
   );
-  const pendingCount = scoped.filter((item) => !item.done).length;
-  const onlineRate = Number((98.4 + (scoped.length - pendingCount) * 0.4).toFixed(1));
+  const pendingCount = visibleTodos.filter((t) => !t.done).length;
 
-  function handleRefresh() {
+  function onRefresh() {
     setRefreshing(true);
-    setTimeout(() => {
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => {
+      setPowerKw((prev) => prev + 160);
       setRefreshing(false);
-      Message.success("Station telemetry refreshed");
-    }, 300);
+      Message.success("Metrics refreshed");
+    }, 600);
   }
 
-  function handleResolve(id: string) {
-    setTasks((prev) => prev.map((item) => (item.id === id ? { ...item, done: true } : item)));
-    Message.success(`Ticket ${id} accepted and closed`);
+  function finishTodo(id: string) {
+    setTodos((prev) => prev.map((item) => (item.id === id ? { ...item, done: true } : item)));
+    Message.success("Task completed");
   }
 
   return (
-    <MpPullRefresh value={refreshing} onValueChange={setRefreshing} onRefresh={handleRefresh}>
+    <MpPullRefresh value={refreshing} onValueChange={setRefreshing} onRefresh={onRefresh}>
       <MpSpace direction="column" block size="md">
         <MpNoticeBar
-          status="warning"
-          text="Peak-load advisory: inspect liquid-cooled connector temperatures during 18:00-21:00"
+          status="info"
+          text="Winter peak operations alert: monitor liquid-cooled connector temperatures at high-load hubs."
         />
 
-        <MpCard>
-          <MpPageHeader
-            title="Mobile Operations Board"
-            footer={
-              <MpRadioGroup
-                aria-label="Region scope"
-                editMode="direct"
-                variant="enclosed"
-                size="sm"
-                value={region}
-                options={[
-                  { label: "All Regions", value: "all" },
-                  { label: "East Grid", value: "east" },
-                  { label: "South Grid", value: "south" },
-                ]}
-                onValueChange={(val) => setRegion(val as typeof region)}
-              />
-            }
-          >
-            Live station availability, capacity distribution, and field dispatch queue
-          </MpPageHeader>
-        </MpCard>
+        <MpRadioGroup
+          aria-label="Region scope"
+          value={region}
+          variant="enclosed"
+          size="sm"
+          options={[
+            { label: "All Regions", value: "all" },
+            { label: "East Region", value: "east" },
+            { label: "South Region", value: "south" },
+          ]}
+          onValueChange={(val) => setRegion(val as typeof region)}
+        />
 
         <MpGrid cols={2} colGap={12} rowGap={12}>
           <MpGridItem>
             <MpCard>
-              <MpStatistic title="Active Stations" value={region === "all" ? 48 : region === "east" ? 28 : 20} />
+              <MpStatistic title="Online Stations" value={region === "all" ? 68 : 34} />
             </MpCard>
           </MpGridItem>
           <MpGridItem>
             <MpCard>
-              <MpStatistic title="Availability" value={onlineRate} precision={1} suffix="%" />
+              <MpStatistic title="Live Load (kW)" value={powerKw} showGroupSeparator />
             </MpCard>
           </MpGridItem>
           <MpGridItem>
             <MpCard>
-              <MpStatistic title="Delivered Today" value={region === "south" ? 168 : 342} suffix="MWh" />
+              <MpStatistic title="Active Alarms" value={2} />
             </MpCard>
           </MpGridItem>
           <MpGridItem>
             <MpCard>
-              <MpStatistic title="Open Tickets" value={pendingCount} />
+              <MpStatistic title="Pending Tasks" value={pendingCount} />
             </MpCard>
           </MpGridItem>
         </MpGrid>
 
-        <MpSection title="Live Capacity Share">
+        <MpSection title="Connector Online Breakdown">
           <MpCard>
             <MpProgressGroup
+              max={68}
+              showText
               items={[
-                { label: "Fast-charging output", value: region === "south" ? 64 : 72 },
-                { label: "Peak-shaving reserve", value: 21 },
-                { label: "Maintenance lockout", value: pendingCount * 3 },
+                { label: "In Service", value: 61, color: "#00b42a" },
+                { label: "Maintenance", value: 5, color: "#ff7d00" },
+                { label: "Offline", value: 2, color: "#f53f3f" },
               ]}
             />
           </MpCard>
         </MpSection>
 
-        <MpSection title="Field Action Queue">
-          <MpSpace direction="column" block size="sm">
-            {scoped.map((task) => (
-              <MpCard
-                key={task.id}
-                title={task.title}
-                subtitle={`${task.id} · ${task.station}`}
-                titleAction={
-                  <MpTag size="sm" color={task.level === "P0" ? "red" : "orange"}>
-                    {task.level}
-                  </MpTag>
-                }
-                footer={
-                  <MpSpace align="center">
-                    {detailHref && (
-                      <a className="ds-md-link" data-docs-link href={detailHref(task.id)}>
-                        Inspect
-                      </a>
-                    )}
-                    <MpButton
-                      size="sm"
-                      status={task.done ? "default" : "primary"}
-                      variant={task.done ? "outline" : "default"}
-                      disabled={task.done}
-                      onClick={() => handleResolve(task.id)}
-                    >
-                      {task.done ? "Resolved" : "Accept"}
-                    </MpButton>
+        <MpSection title="Today's Field Tasks">
+          <MpCard>
+            {visibleTodos.map((item) => (
+              <MpCell key={item.id} border>
+                <MpSpace justify="space-between" align="center" block>
+                  <MpSpace align="center" size="xs">
+                    <MpTag color={item.done ? "green" : item.tag === "Urgent" ? "red" : "blue"} size="sm">
+                      {item.done ? "Done" : item.tag}
+                    </MpTag>
+                    <MpEllipsis>{item.title}</MpEllipsis>
                   </MpSpace>
-                }
-              />
+                  <MpSpace align="center" size="xs">
+                    {detailHref && (
+                      <MpLink data-docs-link href={detailHref(item.id)} status="primary" size="sm">
+                        Details
+                      </MpLink>
+                    )}
+                    {!item.done && (
+                      <MpButton size="xs" status="primary" variant="outline" onClick={() => finishTodo(item.id)}>
+                        Complete
+                      </MpButton>
+                    )}
+                  </MpSpace>
+                </MpSpace>
+              </MpCell>
             ))}
-          </MpSpace>
+          </MpCard>
         </MpSection>
       </MpSpace>
     </MpPullRefresh>

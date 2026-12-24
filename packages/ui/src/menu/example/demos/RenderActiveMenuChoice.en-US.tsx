@@ -1,23 +1,74 @@
 import { useState } from "react";
-import { enUS } from "@maple-design/ui-react/locale";
+import type { MenuOptionData, MenuRenderContext, MenuValue } from "@maple-design/ui-react/menu";
 
-const options = [
-  { value: "csv", label: "CSV" },
-  { value: "pdf", label: "PDF" },
-  { value: "tsv", label: "TSV", disabled: true },
+const status = ({ active }: MenuRenderContext) =>
+  active ? "Current item selected" : "Current item unselected";
+
+const options: MenuOptionData[] = [
+  {
+    label: "Settings",
+    value: "settings",
+    extra: status,
+    children: [
+      { label: "Account", value: "account", extra: status },
+      { label: "Notification", value: "notifications", extra: status },
+    ],
+  },
+  { label: "Help", value: "help", extra: status },
 ];
 
+const helpLabel = ({ active }: MenuRenderContext) =>
+  active ? "Help (selected)" : "Help (unselected, visually highlighted)";
+
 export default function RenderActiveMenuChoice() {
-  const [format, setFormat] = useState("csv");
+  const [selectedValue, setSelectedValue] = useState<MenuValue>("account");
+
   return (
-    <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
-      <MpMenu modelValue={format} options={options} hideOnSelect={false}
-        onModelValueChange={value => setFormat(String(value))}
-        optionLabel={({ active, option }) => (
-          <span style={{ fontWeight: active ? 700 : 400 }}>{String(option.label)}</span>
-        )} optionExtra={({ active }) => active ? "Current" : undefined}>
-        <MpButton>Export format</MpButton>
-      </MpMenu>
-    </MpLocaleProvider>
+    <>
+      <p>
+        Current value: {String(selectedValue)}. Account is selected by default. Settings is on the active path, but
+        active=false.
+      </p>
+      <MpSpace wrap>
+        <MpMenu
+          modelValue={selectedValue}
+          onModelValueChange={setSelectedValue}
+          options={options}
+          hideOnSelect={false}
+          submenuTrigger="click"
+        >
+          <MpButton>in the render function active</MpButton>
+        </MpMenu>
+        <MpMenu
+          modelValue={selectedValue}
+          onModelValueChange={setSelectedValue}
+          options={options}
+          hideOnSelect={false}
+          submenuTrigger="click"
+          optionExtra={({ active }) => (
+            <MpTag status={active ? "primary" : "default"}>
+              {active ? "Current item selected" : "Current item unselected"}
+            </MpTag>
+          )}
+        >
+          <MpButton>in the scoped slot active</MpButton>
+        </MpMenu>
+        <MpMenu
+          modelValue={selectedValue}
+          onModelValueChange={setSelectedValue}
+          hideOnSelect={false}
+          content={
+            <>
+              <MpMenuOption value="account">
+                {({ active }) => <>Account: {active ? "Selected" : "Unselected"}</>}
+              </MpMenuOption>
+              <MpMenuOption value="help" label={helpLabel} highlight />
+            </>
+          }
+        >
+          <MpButton>Custom items and highlight</MpButton>
+        </MpMenu>
+      </MpSpace>
+    </>
   );
 }

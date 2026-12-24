@@ -9,9 +9,9 @@ export default function RangeWheelSteps() {
 
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%" }}>
-      <p style={{ margin: 0 }}>Hour step 1, minute step 15, second step 10.</p>
+      <p style={{ margin: 0 }}>Hourly candidates, 15-minute and 10-second intervals.</p>
       <MpCheckbox checked={use12Hours} onValueChange={v => setUse12Hours(v === true)}>
-        12-hour panel while model stays HH:mm:ss
+        12-hour panel; model remains HH:mm:ss
       </MpCheckbox>
       <MpTimeRange
         value={value}
@@ -22,7 +22,7 @@ export default function RangeWheelSteps() {
         step={step}
         style={{ width: "100%", maxWidth: 360 }}
       />
-      <span>{Array.isArray(value) ? value.join(" / ") : String(value ?? "")}</span>
+      <span>{JSON.stringify(value)}</span>
     </MpSpace>
   );
 }

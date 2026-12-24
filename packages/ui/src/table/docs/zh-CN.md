@@ -1,22 +1,22 @@
 # Table 表格
 
-[React API 参考](./api.zh-CN.md)
+[React API 参考](./api.zh-CN.md) · [按章节阅读示例](./examples.zh-CN.md)
 
 ## 表格事件
 
 通过 `onRowDoubleClick`、`onRowContextMenu`、`onRowTouchStart`、`onRowTouchEnd` 和 `onRowTouchCancel` 获取原始行数据及事件，触摸回调接收浏览器原生 `TouchEvent`。`onCellDoubleClick`、`onCellContextMenu`、`onCellMouseEnter` 和 `onCellMouseLeave` 还会提供列配置。`onHeaderClick` 接收列配置及点击事件。自定义行或单元格时，将渲染参数中的 props 传给原生元素即可保留事件。
 
-使用 `renderSummaryCell` 自定义合计行的内容。回调接收合计记录、所在列和合计行索引。[本页合计示例](../example/demos/CustomCell.zh-CN.tsx)。
+使用 `renderSummaryCell` 自定义合计行的内容。回调接收合计记录、所在列和合计行索引。
 
 使用 `renderHead` 自定义可见的 `<thead>`。展开传入的属性可保留生成的表头行和吸顶行为，返回 `null` 可使用默认表头。
 
-使用 `renderHeaderCellElement` 自定义原生列表头。展开传入的 `props` 可保留生成的 ID、合并范围、排序及列宽调整控件。返回 `null` 可用默认表头。[自定义表头示例](../example/demos/CustomHeader.zh-CN.tsx)。
+使用 `renderHeaderCellElement` 自定义原生列表头。展开传入的 `props` 可保留生成的 ID、合并范围、排序及列宽调整控件。返回 `null` 可用默认表头。
 
-使用 `renderCellElement` 自定义数据或合计单元格的原生 `<td>`。展开传入的 `props` 可保留内容、合并范围、事件与表头关联。显式指定 `headers` 时，请引用同一张表中的表头 ID。[自定义单元格示例](../example/demos/CustomCell.zh-CN.tsx)。
+使用 `renderCellElement` 自定义数据或合计单元格的原生 `<td>`。展开传入的 `props` 可保留内容、合并范围、事件与表头关联。显式指定 `headers` 时，请引用同一张表中的表头 ID。
 
-使用 `renderRow` 的 `record`、`rowIndex` 和 `props` 自定义数据行、子行与合计行。将传入的属性展开到原生 `<tr>` 上，以保留单元格与表格事件。设置后，虚拟表格省略自动生成的行位置。[自定义行示例](../example/demos/CustomRow.zh-CN.tsx)。
+使用 `renderRow` 的 `record`、`rowIndex` 和 `props` 自定义数据行、子行与合计行。将传入的属性展开到原生 `<tr>` 上，以保留单元格与表格事件。设置后，虚拟表格省略自动生成的行位置。
 
-使用 `renderBody` 可自定义普通和虚拟表格生成的 `<tbody>`。将参数展开到原生 `<tbody>` 上，保留子行、测量和斑马纹所需的属性。虚拟表格会为每个已挂载的行组调用渲染函数。使用自定义表体时，组件省略自动生成的虚拟行数与行索引，单元格仍关联同一表格中的表头。[自定义表体示例](../example/demos/CustomBody.zh-CN.tsx)。
+使用 `renderBody` 可自定义普通和虚拟表格生成的 `<tbody>`。将参数展开到原生 `<tbody>` 上，保留子行、测量和斑马纹所需的属性。虚拟表格会为每个已挂载的行组调用渲染函数。使用自定义表体时，组件省略自动生成的虚拟行数与行索引，单元格仍关联同一表格中的表头。
 
 从 `@maple-design/ui-react/table` 导入 Table，从 `@maple-design/ui-react/table/style` 导入样式。
 
@@ -50,7 +50,7 @@
 
 移动端可用业务控件更新列的 `filterable.filteredValue`。表格先筛选，再排序、分页。实例方法 `clearFilters` 和 `resetFilters` 支持指定一个或多个字段，`clearSorters` 和 `resetSorters` 清除或恢复排序。`onChange` 提供当前页原始数据、变更原因与有效状态，以及分页前的全部结果。
 
-如果使用自己的表格界面，从 `@maple-design/ui-react/table/features/filter` 和 `@maple-design/ui-react/table/features/sort` 导入 `useTableFilters` 和 `useTableSorting` 管理状态。从对应的 `/client` 入口导入 `filterTableData` 和 `sortTableData` 处理本地数据。两个函数返回新数组并保留原始行对象。设置 `sorter: true` 的列由服务端排序。[自定义筛选与排序示例](../example/demos/HeadlessTableDemo.zh-CN.tsx)。
+如果使用自己的表格界面，从 `@maple-design/ui-react/table/features/filter` 和 `@maple-design/ui-react/table/features/sort` 导入 `useTableFilters` 和 `useTableSorting` 管理状态。从对应的 `/client` 入口导入 `filterTableData` 和 `sortTableData` 处理本地数据。两个函数返回新数组并保留原始行对象。设置 `sorter: true` 的列由服务端排序。
 
 ## 行选择
 
@@ -70,7 +70,7 @@
 
 `tableLayout="auto"` 使用浏览器计算的列宽来定位冻结列。设置 `maxHeight` 或为列开启 `ellipsis` 会切换到固定布局。
 
-为列同时开启 `ellipsis` 和 `tooltip` 后，鼠标悬停或键盘聚焦被截断的表头可以查看完整标题。可排序的表头在同一个焦点上支持查看提示和排序。`tooltip` 也可接收 Tooltip 配置。[试试调整截断表头的列宽](../example/demos/ClippedHeader.zh-CN.tsx)。
+为列同时开启 `ellipsis` 和 `tooltip` 后，鼠标悬停或键盘聚焦被截断的表头可以查看完整标题。可排序的表头在同一个焦点上支持查看提示和排序。`tooltip` 也可接收 Tooltip 配置。
 
 开启 `columnResizable` 后，可拖动列边缘或聚焦分隔条后按方向键调宽。每次调整 10px，按住 Shift 为 50px，Home 恢复到最小值 40px。RTL 下方向键随阅读方向反转。`onColumnResize(dataIndex, width)` 返回字段和请求宽度。
 
@@ -79,13 +79,5 @@
 配送站目录通过 `virtualListProps={{ height: 240, estimatedSize: 42, buffer: 3 }}` 仅挂载可见范围及前后各三条缓冲记录。`estimatedSize` 用于尚未测量的记录；可变高度模式会测量实际行高，包括展开的子行和详情。使用稳定的 `rowKey`，并在需要滚动全部记录时设置 `pagination={false}`。
 
 设置 `scrollbar` 可启用内嵌滚动条，使用 `scrollbar={{ type: "track" }}` 可在滚动区域旁预留轨道空间。虚拟行和固定表头使用同一个滚动容器。
-
-## 完整示例
-
-- [调度清单](../example/demos/TableDemo.zh-CN.tsx)
-- [展开地区行](../example/demos/TableExpansionDemo.zh-CN.tsx)
-- [选择站点](../example/demos/TableSelectionDemo.zh-CN.tsx)
-- [合并配送路线单元格](../example/demos/TableSpanDemo.zh-CN.tsx)
-- [虚拟滚动站点目录](../example/demos/TableVirtualDemo.zh-CN.tsx)
 
 需要调用表格实例方法时，将 ref 传给 `Table`。`Table.Column` 用来声明列，其 React 引用目标类型 `TableColumnInstance` 为 `never`。

@@ -28,7 +28,7 @@ export default function Reviewers() {
         <MpAvatar>小林</MpAvatar><MpAvatar>小周</MpAvatar><MpAvatar>小吴</MpAvatar>
       </MpAvatarGroup>
       <MpPopover title="审核状态" content="正在等待反馈。">
-        <button type="button">查看状态</button>
+        <MpButton>查看状态</MpButton>
       </MpPopover>
     </section>
   );
@@ -51,9 +51,9 @@ export default function ProfileImageFallback() {
     <div>
       <MpAvatar size={48} imageUrl={useBackup ? backup : broken} alt="小林的头像"
         errorContent={<span role="img" aria-label="小林的头像">林</span>} />
-      <button type="button" onClick={() => setUseBackup(value => !value)}>
+      <MpButton onClick={() => setUseBackup(value => !value)}>
         {useBackup ? "切换到失效照片" : "加载备用照片"}
-      </button>
+      </MpButton>
     </div>
   );
 }

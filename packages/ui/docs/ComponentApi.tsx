@@ -12,14 +12,18 @@ export interface ApiOutlineItem {
   title: string;
 }
 
-type ApiBlock =
+export type DocFlowBlock =
   | { kind: "heading"; level: 2 | 3 | 4; id?: string; text: string }
   | { kind: "code"; lang: string; code: string }
   | { kind: "blockquote"; text: string }
   | { kind: "ul"; items: string[] }
   | { kind: "ol"; items: string[] }
   | { kind: "table"; headers: string[]; rows: string[][] }
+  | { kind: "details"; summary: string; children: DocFlowBlock[] }
+  | { kind: "demo"; src: string }
   | { kind: "paragraph"; text: string };
+
+type ApiBlock = DocFlowBlock;
 
 const typesHeadingPattern = /^(?:types?|类型|类型定义|type\s+definitions?)$/i;
 
@@ -33,7 +37,7 @@ function decodeHtmlEntities(value: string) {
     .replace(/&amp;/g, "&");
 }
 
-function stripInlineSyntax(text: string) {
+export function stripInlineSyntax(text: string) {
   return decodeHtmlEntities(text)
     .replace(/<\/?code>/gi, "")
     .replace(/`([^`]+)`/g, "$1")
@@ -101,7 +105,7 @@ function inlineFormatting(text: string, keyPrefix: string): ReactNode[] {
   return nodes;
 }
 
-function apiText(text: string): ReactNode[] {
+export function apiText(text: string): ReactNode[] {
   const codePattern = /<code>([\s\S]*?)<\/code>|`([^`]+)`/gi;
   const nodes: ReactNode[] = [];
   let lastIndex = 0;
@@ -217,30 +221,15 @@ function cells(row: string) {
   return result;
 }
 
-function parseApiDocument(page: string, reference: string): { blocks: ApiBlock[]; outline: ApiOutlineItem[] } {
-  const cleaned = reference.replace(/<!--[\s\S]*?-->/g, "").replace(/\r\n/g, "\n");
-  const lines = cleaned.split("\n");
-  const blocks: ApiBlock[] = [];
-  const outline: ApiOutlineItem[] = [];
-  const seenSlugs = new Map<string, number>();
-  let primaryHeadingSeen = false;
-  let inTypesSection = false;
-  let index = 0;
+interface ParseFlowOptions {
+  allowDemos?: boolean;
+  allocateHeadingId?: (level: 2 | 3 | 4, plain: string) => string | undefined;
+  onHeading?: (level: 2 | 3 | 4, plain: string, id?: string) => void;
+}
 
-  function allocateHeadingId(level: 2 | 3 | 4, plain: string): string | undefined {
-    if (level === 4) return undefined;
-    if (level === 2 && !primaryHeadingSeen) {
-      primaryHeadingSeen = true;
-      const primaryId = `${page}-api`;
-      seenSlugs.set(primaryId, 1);
-      return primaryId;
-    }
-    const slug = slugifyApiHeading(plain);
-    const base = slug === page || slug.startsWith(page + "-") ? slug : `${page}-${slug}`;
-    const count = seenSlugs.get(base) ?? 0;
-    seenSlugs.set(base, count + 1);
-    return count === 0 ? base : `${base}-${count}`;
-  }
+function parseFlowLines(lines: string[], options: ParseFlowOptions = {}): DocFlowBlock[] {
+  const blocks: DocFlowBlock[] = [];
+  let index = 0;
 
   while (index < lines.length) {
     const rawLine = lines[index];
@@ -249,6 +238,15 @@ function parseApiDocument(page: string, reference: string): { blocks: ApiBlock[]
     if (!trimmed || /^<\/?div\b[^>]*>$/i.test(trimmed)) {
       index += 1;
       continue;
+    }
+
+    if (options.allowDemos) {
+      const demoMatch = /^<demo\s+src="([^"]+)"><\/demo>\s*$/i.exec(trimmed);
+      if (demoMatch) {
+        blocks.push({ kind: "demo", src: demoMatch[1] });
+        index += 1;
+        continue;
+      }
     }
 
     const fenceMatch = /^(`{3,}|~{3,})([\w-]*)/.exec(trimmed);
@@ -266,18 +264,54 @@ function parseApiDocument(page: string, reference: string): { blocks: ApiBlock[]
       continue;
     }
 
+    if (/^<details\b[^>]*>$/i.test(trimmed) || /^:::\s*details(?:\s+.*)?$/i.test(trimmed)) {
+      const containerMatch = /^:::\s*details(?:\s+(.*))?$/i.exec(trimmed);
+      let summary = containerMatch?.[1]?.trim() || "";
+      index += 1;
+      if (!containerMatch) {
+        while (index < lines.length && !lines[index].trim()) index += 1;
+        const summaryMatch = index < lines.length ? /^<summary>([\s\S]*?)<\/summary>$/i.exec(lines[index].trim()) : null;
+        if (summaryMatch) {
+          summary = summaryMatch[1].trim();
+          index += 1;
+        }
+      }
+      const innerLines: string[] = [];
+      let depth = 1;
+      while (index < lines.length) {
+        const innerTrimmed = lines[index].trim();
+        if (!containerMatch && /^<details\b[^>]*>$/i.test(innerTrimmed)) {
+          depth += 1;
+        } else if (
+          (!containerMatch && /^<\/details>$/i.test(innerTrimmed)) ||
+          (containerMatch && innerTrimmed === ":::")
+        ) {
+          depth -= 1;
+          if (depth === 0) {
+            index += 1;
+            break;
+          }
+        }
+        innerLines.push(lines[index]);
+        index += 1;
+      }
+      blocks.push({
+        kind: "details",
+        summary: summary || "Details",
+        children: parseFlowLines(innerLines, options),
+      });
+      continue;
+    }
+
     const headingMatch = /^(#{2,4})\s+(.+)$/.exec(trimmed);
     if (headingMatch) {
       const level = headingMatch[1].length as 2 | 3 | 4;
-      const text = headingMatch[2].trim();
+      const rawText = headingMatch[2].trim();
+      const anchor = /\s+\{#([a-z0-9-]+)\}$/.exec(rawText);
+      const text = rawText.replace(anchor?.[0] ?? "", "").trim();
       const plain = stripInlineSyntax(text);
-      const id = allocateHeadingId(level, plain);
-      if (level === 2) {
-        inTypesSection = typesHeadingPattern.test(plain);
-      }
-      if (id && (level === 2 || (level === 3 && !inTypesSection))) {
-        outline.push({ id, level: level as 2 | 3, title: plain });
-      }
+      const id = anchor?.[1] ?? options.allocateHeadingId?.(level, plain);
+      options.onHeading?.(level, plain, id);
       blocks.push({ kind: "heading", level, id, text });
       index += 1;
       continue;
@@ -336,6 +370,10 @@ function parseApiDocument(page: string, reference: string): { blocks: ApiBlock[]
       index < lines.length &&
       lines[index].trim() &&
       !/^<\/?div\b[^>]*>$/i.test(lines[index].trim()) &&
+      !/^<\/?details\b/i.test(lines[index].trim()) &&
+      !/^<summary\b/i.test(lines[index].trim()) &&
+      !/^:::\s*details\b/i.test(lines[index].trim()) &&
+      !(options.allowDemos && /^<demo\s+src=/i.test(lines[index].trim())) &&
       !/^(`{3,}|~{3,})/.test(lines[index].trim()) &&
       !/^#{2,4}\s+/.test(lines[index].trim()) &&
       !lines[index].trim().startsWith(">") &&
@@ -350,6 +388,50 @@ function parseApiDocument(page: string, reference: string): { blocks: ApiBlock[]
       blocks.push({ kind: "paragraph", text: paragraphLines.join(" ") });
     }
   }
+
+  return blocks;
+}
+
+export function parseDocFlowBlocks(markdown: string, options: { allowDemos?: boolean } = {}): DocFlowBlock[] {
+  const cleaned = markdown.replace(/<!--[\s\S]*?-->/g, "").replace(/\r\n/g, "\n");
+  if (!cleaned.trim()) return [];
+  return parseFlowLines(cleaned.split("\n"), options);
+}
+
+function parseApiDocument(page: string, reference: string): { blocks: ApiBlock[]; outline: ApiOutlineItem[] } {
+  const cleaned = reference.replace(/<!--[\s\S]*?-->/g, "").replace(/\r\n/g, "\n");
+  const lines = cleaned.split("\n");
+  const outline: ApiOutlineItem[] = [];
+  const seenSlugs = new Map<string, number>();
+  let primaryHeadingSeen = false;
+  let inTypesSection = false;
+
+  function allocateHeadingId(level: 2 | 3 | 4, plain: string): string | undefined {
+    if (level === 4) return undefined;
+    if (level === 2 && !primaryHeadingSeen) {
+      primaryHeadingSeen = true;
+      const primaryId = `${page}-api`;
+      seenSlugs.set(primaryId, 1);
+      return primaryId;
+    }
+    const slug = slugifyApiHeading(plain);
+    const base = slug === page || slug.startsWith(page + "-") ? slug : `${page}-${slug}`;
+    const count = seenSlugs.get(base) ?? 0;
+    seenSlugs.set(base, count + 1);
+    return count === 0 ? base : `${base}-${count}`;
+  }
+
+  const blocks = parseFlowLines(lines, {
+    allocateHeadingId,
+    onHeading(level, plain, id) {
+      if (level === 2) {
+        inTypesSection = typesHeadingPattern.test(plain);
+      }
+      if (id && (level === 2 || (level === 3 && !inTypesSection))) {
+        outline.push({ id, level: level as 2 | 3, title: plain });
+      }
+    },
+  });
 
   return { blocks, outline };
 }
@@ -411,6 +493,107 @@ export function ComponentApiOutline({
   );
 }
 
+export function renderDocFlowBlock(block: Exclude<DocFlowBlock, { kind: "demo" }>, blockKey: string): ReactNode {
+  if (block.kind === "heading") {
+    if (block.level === 2) {
+      return (
+        <h2 id={block.id} key={`h2-${blockKey}`} className="ds-md-heading ds-md-h2">
+          {apiText(block.text)}
+        </h2>
+      );
+    }
+    if (block.level === 3) {
+      return (
+        <h3 id={block.id} key={`h3-${blockKey}`} className="ds-md-heading ds-md-h3">
+          {apiText(block.text)}
+        </h3>
+      );
+    }
+    return (
+      <h4 key={`h4-${blockKey}`} className="ds-md-heading ds-md-h4">
+        {apiText(block.text)}
+      </h4>
+    );
+  }
+  if (block.kind === "code") {
+    return (
+      <pre key={`pre-${blockKey}`} className="ds-md-pre" dir="ltr">
+        <code>{highlightCode(block.code, block.lang)}</code>
+      </pre>
+    );
+  }
+  if (block.kind === "blockquote") {
+    return (
+      <blockquote key={`bq-${blockKey}`} className="ds-md-blockquote ds-container">
+        <p>{apiText(block.text)}</p>
+      </blockquote>
+    );
+  }
+  if (block.kind === "ul") {
+    return (
+      <ul key={`ul-${blockKey}`}>
+        {block.items.map((item, itemIndex) => (
+          <li key={itemIndex}>{apiText(item)}</li>
+        ))}
+      </ul>
+    );
+  }
+  if (block.kind === "ol") {
+    return (
+      <ol key={`ol-${blockKey}`}>
+        {block.items.map((item, itemIndex) => (
+          <li key={itemIndex}>{apiText(item)}</li>
+        ))}
+      </ol>
+    );
+  }
+  if (block.kind === "details") {
+    return (
+      <details key={`dt-${blockKey}`} className="ds-md-details">
+        <summary>{apiText(block.summary)}</summary>
+        {block.children.map((child, childIndex) =>
+          child.kind === "demo" ? null : renderDocFlowBlock(child, `${blockKey}-${childIndex}`),
+        )}
+      </details>
+    );
+  }
+  if (block.kind === "paragraph") {
+    return <p key={`p-${blockKey}`}>{apiText(block.text)}</p>;
+  }
+  const isTokenTable = /^--/.test(stripInlineSyntax(block.rows[0]?.[0] ?? ""));
+  return (
+    <div
+      className={isTokenTable ? "component-api-table token-reference-table" : "component-api-table"}
+      key={`tbl-${blockKey}`}
+    >
+      <table className="ds-md-table">
+        <thead>
+          <tr>
+            {block.headers.map((column, colIdx) => (
+              <th key={`${colIdx}-${column}`} scope="col">
+                {apiText(column)}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {block.rows.map((row, rowIndex) => {
+            const [prop = "", ...rest] = row;
+            return (
+              <tr key={`${rowIndex}-${prop}`}>
+                <th scope="row">{apiText(prop)}</th>
+                {block.headers.slice(1).map((_, colIdx) => (
+                  <td key={colIdx}>{apiText(rest[colIdx] ?? "")}</td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function ComponentApi({
   page,
   english,
@@ -433,96 +616,9 @@ export function ComponentApi({
       id={primaryHeading ? undefined : `${page}-api`}
       aria-labelledby={primaryHeading?.id}
     >
-      {blocks.map((block, blockIndex) => {
-        if (block.kind === "heading") {
-          if (block.level === 2) {
-            return (
-              <h2 id={block.id} key={`h2-${blockIndex}`} className="ds-md-heading ds-md-h2">
-                {apiText(block.text)}
-              </h2>
-            );
-          }
-          if (block.level === 3) {
-            return (
-              <h3 id={block.id} key={`h3-${blockIndex}`} className="ds-md-heading ds-md-h3">
-                {apiText(block.text)}
-              </h3>
-            );
-          }
-          return (
-            <h4 key={`h4-${blockIndex}`} className="ds-md-heading ds-md-h4">
-              {apiText(block.text)}
-            </h4>
-          );
-        }
-        if (block.kind === "code") {
-          return (
-            <pre key={`pre-${blockIndex}`} className="ds-md-pre" dir="ltr">
-              <code>{highlightCode(block.code, block.lang)}</code>
-            </pre>
-          );
-        }
-        if (block.kind === "blockquote") {
-          return (
-            <blockquote key={`bq-${blockIndex}`} className="ds-container">
-              <p>{apiText(block.text)}</p>
-            </blockquote>
-          );
-        }
-        if (block.kind === "ul") {
-          return (
-            <ul key={`ul-${blockIndex}`}>
-              {block.items.map((item, itemIndex) => (
-                <li key={itemIndex}>{apiText(item)}</li>
-              ))}
-            </ul>
-          );
-        }
-        if (block.kind === "ol") {
-          return (
-            <ol key={`ol-${blockIndex}`}>
-              {block.items.map((item, itemIndex) => (
-                <li key={itemIndex}>{apiText(item)}</li>
-              ))}
-            </ol>
-          );
-        }
-        if (block.kind === "paragraph") {
-          return <p key={`p-${blockIndex}`}>{apiText(block.text)}</p>;
-        }
-        const isTokenTable = /^--/.test(stripInlineSyntax(block.rows[0]?.[0] ?? ""));
-        return (
-          <div
-            className={isTokenTable ? "component-api-table token-reference-table" : "component-api-table"}
-            key={`tbl-${blockIndex}`}
-          >
-            <table className="ds-md-table">
-              <thead>
-                <tr>
-                  {block.headers.map((column, colIdx) => (
-                    <th key={`${colIdx}-${column}`} scope="col">
-                      {apiText(column)}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {block.rows.map((row, rowIndex) => {
-                  const [prop = "", ...rest] = row;
-                  return (
-                    <tr key={`${rowIndex}-${prop}`}>
-                      <th scope="row">{apiText(prop)}</th>
-                      {block.headers.slice(1).map((_, colIdx) => (
-                        <td key={colIdx}>{apiText(rest[colIdx] ?? "")}</td>
-                      ))}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        );
-      })}
+      {blocks.map((block, blockIndex) =>
+        block.kind === "demo" ? null : renderDocFlowBlock(block, String(blockIndex)),
+      )}
     </section>
   );
 }

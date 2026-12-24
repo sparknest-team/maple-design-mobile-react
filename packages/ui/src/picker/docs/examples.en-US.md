@@ -1,57 +1,49 @@
+Two calling methods, function and component, are provided. It also supports cascade mode and can handle multi-level linkage.
+
 ## Basic examples
 
 ### Single column
 
-<demo src="../example/demos/ChooseDeliverySlot.en-US.tsx"></demo>
+Columns follow reading order, and selection indicators sit at logical end. Up/Down, wheels, disabled options and data order retain their existing meaning.
+
+<demo src="../example/demos/SinglePicker.en-US.tsx"></demo>
 
 ## Selection modes and options
 
 ### Multiple columns
 
-<demo src="../example/demos/IndependentDeliveryColumns.en-US.tsx"></demo>
+<demo src="../example/demos/MultiplePicker.en-US.tsx"></demo>
 
 ### Cascading columns
 
-<demo src="../example/demos/CascadingDepots.en-US.tsx"></demo>
+<demo src="../example/demos/CascadePicker.en-US.tsx"></demo>
 
 ### Region selection
 
-<demo src="../example/demos/DeliveryRegionDemo.en-US.tsx"></demo>
+<demo src="../example/demos/AreaPicker.en-US.tsx"></demo>
 
 ### Visible columns
 
-<demo src="../example/demos/VisibleDeliveryColumns.en-US.tsx"></demo>
+<demo src="../example/demos/ColumnsCount.en-US.tsx"></demo>
 
 ### Labels and saved values
 
-<demo src="../example/demos/SavedDeliveryCodes.en-US.tsx"></demo>
+<demo src="../example/demos/ValueMapping.en-US.tsx"></demo>
 
 ## Interaction and invocation
 
 ### Disabled picker
 
-<demo src="../example/demos/DisabledDeliveryWheel.en-US.tsx"></demo>
+While disabled, clicks, touch and keyboard input cannot change the selection. Enabling it resumes from the current model value.
+
+<demo src="../example/demos/DisabledPicker.en-US.tsx"></demo>
 
 ### Two-way binding
 
-<demo src="../example/demos/BindDeliveryTime.en-US.tsx"></demo>
+<demo src="../example/demos/TwoWayBinding.en-US.tsx"></demo>
 
 ### Function call
 
-<demo src="../example/demos/OpenDeliveryPicker.en-US.tsx"></demo>
+Programmatic notification callbacks do not control task completion. Service selection/closing results settle independently of callback errors, and closing completion always releases the owned host. Exceptions still propagate through the caller or host error channel; returned Promises do not control loading or closing.
 
-### Delivery time and dialog
-
-<demo src="../example/demos/PickerDemo.en-US.tsx"></demo>
-
-### Controlled dialog and custom toolbar
-
-Use the wheel to change the candidate. The checkmark shows the saved option until you choose Save slot. Discard changes or Escape to keep the saved option.
-
-<demo src="../example/demos/ConfirmDeliverySlot.en-US.tsx"></demo>
-
-### Resume a saved selection
-
-Move the wheel to Express, then hide and show the picker. Standard is still the saved service and becomes the selected wheel option again. The selection request count stays the same. This example uses React 19.2 Activity.
-
-<demo src="../example/demos/RestoreDeliveryPicker.en-US.tsx"></demo>
+<demo src="../example/demos/FunctionCall.en-US.tsx"></demo>

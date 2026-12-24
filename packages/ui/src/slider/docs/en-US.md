@@ -25,7 +25,7 @@ export default function PriceRange() {
 
 With `editMode="popup"`, `ref.current?.focus(1)` requests the range editor and focuses the upper thumb. Use `focus(0)` for the lower thumb. A controlled editor opens when the owner accepts `onOpenChange(true)`. Call `blur()` to move focus out of the active control while keeping the editor open.
 
-[Greenhouse temperature range](../example/demos/SliderVerticalDemo.en-US.tsx) · [Dragging and interruption](../example/demos/SliderGestureDemo.en-US.tsx)
+[Vertical slider and range](../example/demos/SliderVerticalDemo.en-US.tsx) · [Dragging and interruption](../example/demos/InteractionSession.en-US.tsx)
 
 Use `SliderEmits` to type the `onStart`, `onChange` and `onEnd` callbacks. Use `SliderSlots` for a custom handle (`renderButton`) or read view (`renderRead`).
 
@@ -33,6 +33,6 @@ Use `SliderEmits` to type the `onStart`, `onChange` and `onEnd` callbacks. Use `
 
 Set `emptyValues={[0]}` on a required control to have Form.Item treat zero as unfilled. The slider and rating can still emit zero.
 
-[View the complete example](../example/demos/RequiredScores.en-US.tsx)
+[View the complete example](../example/demos/InteractionStates.en-US.tsx)
 
 [API reference](api.en-US.md)

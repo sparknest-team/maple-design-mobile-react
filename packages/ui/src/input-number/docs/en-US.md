@@ -22,10 +22,12 @@ export default function OrderQuantity() {
     <>
     <MpInputNumber name="quantity" required inputMode="numeric" aria-label="Order quantity" mode="button" min={0} max={20}
       value={quantity} onValueChange={setQuantity} clearable emptyValue={null}
-      renderClearIcon={({ buttonProps }) => (
-        <button {...buttonProps} aria-label="Clear quantity"><span aria-hidden="true">×</span></button>
+      renderClearIcon={({ clear }) => (
+        <MpButton htmlType="button" aria-label="Clear quantity" onMouseDown={event => event.preventDefault()} onClick={clear}>
+          <span aria-hidden="true">×</span>
+        </MpButton>
       )} />
-    <button type="button" onClick={() => editor.current?.select()}>Select saved quantity</button>
+    <MpButton onClick={() => editor.current?.select()}>Select saved quantity</MpButton>
     <MpInputNumber name="editedQuantity" inputMode="numeric" instanceRef={editor} aria-label="Edit order quantity" editMode="popup" mode="input"
       min={0} max={20} value={quantity} onValueChange={setQuantity} />
     <MpInputNumber readPretty value={quantity}

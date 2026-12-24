@@ -10,7 +10,7 @@ export default function PageHeaderDemo() {
         onBack={() => Message.info({ content: "点击返回" })}
         title={
           <MpSpace direction="column" size={0}>
-            <h2 style={{ margin: 0, font: "inherit", paddingBottom: "0.3rem", borderBottom: "1px solid #2e2e32" }}>设计系统</h2>
+            <h2 style={{ margin: 0, font: "inherit" }}>设计系统</h2>
             <small>项目概览</small>
           </MpSpace>
         }

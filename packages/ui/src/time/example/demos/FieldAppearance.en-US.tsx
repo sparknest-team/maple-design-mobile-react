@@ -15,6 +15,7 @@ export default function FieldAppearance() {
         Explicit error state
       </MpCheckbox>
       <MpTime
+        editMode="direct"
         value={value}
         onValueChange={setValue}
         format="HH:mm"

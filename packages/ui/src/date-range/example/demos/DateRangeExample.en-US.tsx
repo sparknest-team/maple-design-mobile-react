@@ -9,10 +9,10 @@ export default function DateRangeExample() {
 
   return (
     <MpSpace direction="column">
-      <MpRadio.Group
+      <MpRadioGroup
         variant="enclosed"
         size="sm"
-        aria-label="Date-time range grouping"
+        aria-label="Range selection mode"
         value={grouping}
         options={[
           { label: "By endpoint", value: "endpoint" },
@@ -22,7 +22,14 @@ export default function DateRangeExample() {
           if (next === "endpoint" || next === "part") setGrouping(next);
         }}
       />
-      <MpDateRange editMode="popup" aria-label="Date-time range" value={range} onValueChange={setRange} showTime rangeGrouping={grouping} />
+      <MpDateRange
+        editMode="popup"
+        aria-label="Date-time range"
+        value={range}
+        onValueChange={setRange}
+        showTime
+        rangeGrouping={grouping}
+      />
     </MpSpace>
   );
 }

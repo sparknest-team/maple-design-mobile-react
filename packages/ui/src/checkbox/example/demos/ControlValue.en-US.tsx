@@ -14,7 +14,7 @@ export default function ControlValue() {
       <MpButton size="sm" onClick={() => control.current?.focus()}>Focus</MpButton>
       <MpButton size="sm" onClick={() => setValue(false)}>Reset</MpButton>
     </MpSpace>
-    <p>Array model:{JSON.stringify(selected, null, 2)}</p>
+    <p>Array model:{JSON.stringify(selected)}</p>
     <MpCheckbox checked={selected} value={0} onValueChange={next => setSelected(Array.isArray(next) ? next : [])}>Number 0</MpCheckbox>
     <MpCheckbox checked={selected} value={false} onValueChange={next => setSelected(Array.isArray(next) ? next : [])}>Boolean false</MpCheckbox>
     <p>Read-only controls can receive focus; disabled controls cannot be edited. Enter/Space activates only this control.</p>

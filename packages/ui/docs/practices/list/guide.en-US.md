@@ -1,16 +1,12 @@
-# Mobile Search List
+# Query list
 
-Replaces wide desktop tables with a touch-friendly Search bar, status pills, SwipeCell cards, and a bottom Popup editor.
+Combine `Search`, status `Tabs`, left-swipe `SwipeCell` actions, and bottom `Popup` sheets instead of squeezing wide desktop tables onto a phone screen.
 
-## Recommended Component Combination
+## Mobile best practices
 
-| Responsibility | Components | Notes |
-| --- | --- | --- |
-| Search & status filter | `MpSearch` + `MpRadioGroup` | Full-width search input paired with single-tap status pills |
-| Swipeable item cards | `MpSwipeCell` + `MpCard` + `MpTag` | Surfaces key identity and status while tucking archival actions into swipe drawers |
-| Bottom sheet editor | `MpPopup` + `MpForm` | `placement="bottom"` sheet with `layout="horizontal" itemDivider` cell inputs |
+- Present each record as a scannable card and place secondary row actions in `SwipeCell`.
+- Move multi-field creation or advanced filters into a bottom `Popup`.
 
-## Layout & Interaction Best Practices
+## Use the example in your app
 
-1. **Prefer vertical cards over horizontal scrolling tables**: Distill records to title, ID, status badge, and key metric for effortless thumb scanning.
-2. **Recoverable empty state**: Always offer a one-tap reset action inside `MpEmpty` when filters match zero records.
+Standalone React component built with `@maple-design/ui-react`.

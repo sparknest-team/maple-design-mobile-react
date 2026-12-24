@@ -1,6 +1,10 @@
+Present events in chronological order.
+
 ## Basic examples
 
 ### Basic usage
+
+- `reverse`: Whether reverse order
 
 <demo src="../example/demos/TimelineDemo.en-US.tsx"></demo>
 
@@ -8,13 +12,32 @@
 
 ### Type
 
+Preview configuration: `label="2017-03-10"`, `lineType="dashed"`, `label="2018-05-12"`.
+
 <demo src="../example/demos/LineTypes.en-US.tsx"></demo>
 
 ## Layout and arrangement
 
 ### Timeline direction and labels
 
-Switch the vertical and horizontal modes, then compare labels on the same side as the content or opposite it.
+Compare orientation, sequence and label placement independently of pending states and custom nodes.
+
+<details>
+<summary>Configuration details and limits</summary>
+
+#### Vertical timeline
+
+Vertical timeline axis.
+
+#### Horizontal timeline
+
+Use `orientation="horizontal"` to display a horizontal timeline.
+
+#### Label placement
+
+Use `labelPosition` to control where label text appears.
+
+</details>
 
 <demo src="../example/demos/Layout.en-US.tsx"></demo>
 
@@ -22,13 +45,13 @@ Switch the vertical and horizontal modes, then compare labels on the same side a
 
 ### Pending
 
-A pending milestone can appear on its own or after loaded records. Custom content takes precedence over the default text.
+When an activity is still in progress, append a pending item and customize its indicator with `dot`.
 
 <demo src="../example/demos/Pending.en-US.tsx"></demo>
 
 ### Mode
 
-In alternate mode, the last entry uses contentPlacement to put its content to the left of the axis.
+- `mode`: The display mode of Timeline
 
 <demo src="../example/demos/Modes.en-US.tsx"></demo>
 
@@ -36,20 +59,18 @@ In alternate mode, the last entry uses contentPlacement to put its content to th
 
 ### Icon
 
+Customize item content with inline status icons and `dotColor`.
+
 <demo src="../example/demos/Icons.en-US.tsx"></demo>
 
 ### Dot
+
+Use `dotColor` and `dotType` to style nodes, or pass custom elements to `dot`.
 
 <demo src="../example/demos/Dots.en-US.tsx"></demo>
 
 ### Custom
 
+Pass custom elements such as `MpTag` to `label`.
+
 <demo src="../example/demos/Labels.en-US.tsx"></demo>
-
-## Additional examples
-
-### Reading direction and reverse order
-
-A horizontal timeline follows reading direction. Reverse is independent and the event data keeps its original order.
-
-<demo src="../example/demos/ReadingDirection.en-US.tsx"></demo>

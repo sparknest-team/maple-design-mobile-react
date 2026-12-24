@@ -1,17 +1,29 @@
-import { useState } from "react";
-
-export default function CompareCodeMask() {
-  const [masked, setMasked] = useState(true);
-  const [code, setCode] = useState<string | null>("2486");
+export default function CodeAppearance() {
   return (
-    <MpSpace direction="column" size={16}>
-      <MpCheckbox checked={masked} onValueChange={next => setMasked(next === true)}>
-        Mask characters
-      </MpCheckbox>
-      <MpVerificationCode aria-label="Outline code" length={4} variant="outline"
-        masked={masked} maskSymbol="•" value={code} onValueChange={setCode} />
-      <MpVerificationCode aria-label="Filled code" length={4} variant="filled"
-        masked={masked} maskSymbol="*" value={code} onValueChange={setCode} />
-    </MpSpace>
+    <div style={{ display: "flex", flexDirection: "column", gap: 20, maxWidth: 420 }}>
+      <MpVerificationCode
+        defaultValue="1234"
+        length={4}
+        masked
+        maskSymbol="*"
+        aria-label="Masked verification code"
+      />
+      <MpVerificationCode
+        defaultValue="1234"
+        length={4}
+        variant="filled"
+        size="lg"
+        align="start"
+        gutter={12}
+        aria-label="Filled verification code"
+      />
+      <MpVerificationCode
+        defaultValue="12"
+        length={4}
+        variant="standard"
+        status="primary"
+        aria-label="Standard verification code"
+      />
+    </div>
   );
 }

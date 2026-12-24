@@ -1,8 +1,8 @@
+Display some space occupying elements with transition effect to optimize the loading process.
+
 ## Basic examples
 
-### Basic usage
-
-Toggle loading to switch between placeholders and content.
+### Basic Usage
 
 <demo src="../example/demos/SkeletonBasic.en-US.tsx"></demo>
 
@@ -10,26 +10,26 @@ Toggle loading to switch between placeholders and content.
 
 ### Skeleton content shapes
 
-Compare title, avatar, card, and row placeholders.
+Compare text-row placeholders with avatar and card shapes according to the final content layout.
 
 <demo src="../example/demos/SkeletonShapes.en-US.tsx"></demo>
 
 ### Animation
 
-Toggle animation. Built-in placeholders stay visible when the system reduces motion.
+Built-in motion respects `prefers-reduced-motion: reduce`, keeping content and state feedback while disabling decorative animations. Adapt custom animations to that preference in your application.
+
+Built-in Skeleton placeholders and standalone Line/Shape primitives default to `aria-hidden="true"`. The root exposes waiting through `aria-busy`. Custom `template` content and the loaded default content remain accessible and can supply business status messages.
 
 <demo src="../example/demos/SkeletonAnimation.en-US.tsx"></demo>
 
-### Fullscreen
+### Fullscreen Mode
 
-The example clears loading after two seconds. Fullscreen uses fixed positioning, so a transformed ancestor can constrain its coverage.
+The demo restores content after two seconds using its own timer. Skeleton neither fetches data nor finishes loading automatically; control `loading` from the result of your application request.
 
 <demo src="../example/demos/SkeletonFullscreen.en-US.tsx"></demo>
 
 ## Customization and slots
 
-### Custom template
-
-Compose a custom placeholder with Skeleton.Shape and Skeleton.Line.
+### Custom Template
 
 <demo src="../example/demos/SkeletonDemo.en-US.tsx"></demo>

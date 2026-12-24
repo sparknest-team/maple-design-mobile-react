@@ -1,9 +1,11 @@
 import { useState } from "react";
+
 export default function NumberStates() {
   const [value, setValue] = useState<number | null | undefined>(3);
-  const [disabled, setDisabled] = useState(false),
-    [readOnly, setReadOnly] = useState(false),
-    [error, setError] = useState(false);
+  const [disabled, setDisabled] = useState(false);
+  const [readOnly, setReadOnly] = useState(false);
+  const [danger, setDanger] = useState(false);
+
   return (
     <MpSpace direction="column" size={16}>
       <MpSpace wrap>
@@ -20,10 +22,10 @@ export default function NumberStates() {
           readonly
         </MpCheckbox>
         <MpCheckbox
-          checked={error}
-          onValueChange={(next) => setError(next === true)}
+          checked={danger}
+          onValueChange={(next) => setDanger(next === true)}
         >
-          error
+          danger
         </MpCheckbox>
       </MpSpace>
       <MpInputNumber
@@ -33,7 +35,7 @@ export default function NumberStates() {
         onValueChange={setValue}
         disabled={disabled}
         readOnly={readOnly}
-        status={error ? "danger" : undefined}
+        status={danger ? "danger" : undefined}
       />
     </MpSpace>
   );

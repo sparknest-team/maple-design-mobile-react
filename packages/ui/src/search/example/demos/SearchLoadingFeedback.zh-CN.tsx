@@ -1,16 +1,14 @@
 import { useState } from "react";
 
 export default function SearchLoadingFeedback() {
-  const [submitted, setSubmitted] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [disabledValue, setDisabledValue] = useState<string | null>("Disabled");
   return (
-    <div>
-      <MpCheckbox checked={loading} onValueChange={next => setLoading(next === true)}>
-        显示加载状态
-      </MpCheckbox>
-      <MpSearch label="工单关键词" searchButton buttonText="查找" loading={loading}
-        onSearch={result => setSubmitted(result.modelValue ?? "")} />
-      <output aria-live="polite">{submitted || "—"}</output>
-    </div>
+    <MpSearch
+      value={disabledValue}
+      onValueChange={setDisabledValue}
+      placeholder="搜索"
+      disabled
+      aria-label="搜索"
+    />
   );
 }

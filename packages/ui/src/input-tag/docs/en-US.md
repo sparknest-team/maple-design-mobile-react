@@ -12,17 +12,16 @@ export default function DeliveryCities() {
   const [dialog, setDialog] = useState(false);
   return (
     <div>
-      <label>
-        <input type="checkbox" checked={dialog} onChange={event => setDialog(event.target.checked)} />
+      <MpCheckbox checked={dialog} onValueChange={next => setDialog(next === true)}>
         Edit in a dialog
-      </label>
+      </MpCheckbox>
       <MpInputTag aria-label="Delivery cities" placeholder="Search or add a city" hint={false}
         editMode={dialog ? "popup" : "direct"} value={cities} onValueChange={setCities}
         inputValue={query} onInputValueChange={setQuery} clearable uniqueValue
         options={[{ isGroup: true, label: "East China", options: ["Shanghai", "Hangzhou", "Suzhou"] }]} />
-      <button type="button" onMouseDown={event => event.preventDefault()} onClick={() => setQuery("Hangzhou")}>
+      <MpButton onMouseDown={event => event.preventDefault()} onClick={() => setQuery("Hangzhou")}>
         Search for Hangzhou
-      </button>
+      </MpButton>
     </div>
   );
 }

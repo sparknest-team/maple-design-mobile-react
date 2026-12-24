@@ -19,7 +19,7 @@ export default function OpenTriggerTarget() {
       />
       <MpSpace size={8}>
         <MpSwitch value={editable} onValueChange={next => setEditable(next === true)} aria-label="Allow editing" />
-        <span>Allow editing / search</span>
+        <span>Allow editing / Search</span>
       </MpSpace>
       <MpTimeRange
         value={value}
@@ -28,7 +28,7 @@ export default function OpenTriggerTarget() {
         openTriggerTarget={target}
         inputEditable={editable}
       />
-      <p style={{ margin: 0 }}>When editing is off, existing text can be copied; in icon-only mode, editing does not open the panel.</p>
+      <p style={{ margin: 0 }}>Turn editing off to copy the existing text. In icon-only mode, editing keeps the panel closed.</p>
     </MpSpace>
   );
 }

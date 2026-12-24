@@ -1,10 +1,11 @@
 import { useState } from "react";
+
 const options = [{ value: "研发" }, { value: "研发平台" }, { value: "设计" }];
 
 export default function FieldStates() {
   const [disabled, setDisabled] = useState(false);
   const [readonly, setReadonly] = useState(false);
-  const [error, setError] = useState(false);
+  const [danger, setDanger] = useState(false);
   const [value, setValue] = useState<string | null>("研发");
   return (
     <MpSpace direction="column" size={16}>
@@ -22,10 +23,10 @@ export default function FieldStates() {
           readonly
         </MpCheckbox>
         <MpCheckbox
-          checked={error}
-          onValueChange={(next) => setError(Boolean(next))}
+          checked={danger}
+          onValueChange={(next) => setDanger(Boolean(next))}
         >
-          error
+          danger
         </MpCheckbox>
       </MpSpace>
       <MpAutoComplete
@@ -35,7 +36,7 @@ export default function FieldStates() {
         clearable
         disabled={disabled}
         readOnly={readonly}
-        status={error ? "danger" : undefined}
+        status={danger ? "danger" : undefined}
         aria-label="输入建议"
       />
     </MpSpace>

@@ -9,14 +9,14 @@ export default function ListPreview() {
   const [type, setType] = useState<LoadingType>("wave");
   return (
     <section>
-      <label>动画类型 <select value={type} onChange={event => setType(event.target.value as LoadingType)}>
-        <option value="circle">圆环</option>
-        <option value="wave">波浪</option>
-        <option value="cube">方块</option>
-        <option value="rect">条形</option>
-        <option value="disappear">圆点</option>
-      </select></label>
-      <button type="button" aria-pressed={busy} onClick={() => setBusy(!busy)}>预览加载状态</button>
+      <MpSelect aria-label="动画类型" value={type} onValueChange={value => setType(value as LoadingType)}>
+        <MpOption value="circle">圆环</MpOption>
+        <MpOption value="wave">波浪</MpOption>
+        <MpOption value="cube">方块</MpOption>
+        <MpOption value="rect">条形</MpOption>
+        <MpOption value="disappear">圆点</MpOption>
+      </MpSelect>
+      <MpButton htmlType="button" aria-pressed={busy} onClick={() => setBusy(!busy)}>预览加载状态</MpButton>
       <MpLoading loading={busy} type={type} tip="正在更新清单">
         <ul><li>阅读清单</li><li>书签</li></ul>
       </MpLoading>
@@ -38,7 +38,7 @@ export default function ArticlePreview() {
   const overlay: LoadingDirectiveOptions = { loading: busy, tip: "正在刷新预览" };
   return (
     <section>
-      <button type="button" aria-pressed={busy} onClick={() => setBusy(!busy)}>预览遮罩</button>
+      <MpButton htmlType="button" aria-pressed={busy} onClick={() => setBusy(!busy)}>预览遮罩</MpButton>
       <article ref={setHost}>
         <h3>文章预览</h3>
         <p>刷新预览时，仍可看到当前草稿。</p>

@@ -29,7 +29,7 @@ export default function SelectFieldStates() {
           checked={error}
           onValueChange={(next) => setError(next === true)}
         >
-          error
+          danger
         </MpCheckbox>
       </MpSpace>
       <MpSelect

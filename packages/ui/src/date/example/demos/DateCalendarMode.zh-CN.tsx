@@ -8,9 +8,11 @@ export default function DateCalendarMode() {
   const [mode, setMode] = useState<DateInteractiveMode>("scroll");
   const [showTime, setShowTime] = useState(false);
   const [hideYear, setHideYear] = useState(false);
-  const [date, setDate] = useState<CalendarSelection>("2026-09-15");
-  const [dateTime, setDateTime] = useState<CalendarSelection>("2026-09-15 10:30");
+  const [dateValue, setDateValue] = useState<CalendarSelection>("2026-10-20");
+  const [dateTimeValue, setDateTimeValue] = useState<CalendarSelection>("2026-10-20 09:30");
   const dateFields = hideYear ? (["month", "day"] as const) : (["year", "month", "day"] as const);
+  const current = showTime ? dateTimeValue : dateValue;
+  const setCurrent = showTime ? setDateTimeValue : setDateValue;
 
   return (
     <MpSpace direction="column" align="stretch" size="lg">
@@ -51,6 +53,10 @@ export default function DateCalendarMode() {
           </>
         )}
       </MpSpace>
+      <p>
+        字段与独立面板共用 <code>interactiveMode</code> 切换四种交互形态（默认{" "}
+        <code>scroll</code>），开启“包含时间”可对比各模式下的时间选择布局。
+      </p>
       <MpDate
         editMode="popup"
         aria-label="选择日期"
@@ -60,8 +66,8 @@ export default function DateCalendarMode() {
         timeFields={["hour", "minute"]}
         format={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
         valueFormat={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
-        value={showTime ? dateTime : date}
-        onValueChange={showTime ? setDateTime : setDate}
+        value={current}
+        onValueChange={setCurrent}
         placeholder="点击打开日期面板"
         clearable
       />
@@ -72,11 +78,10 @@ export default function DateCalendarMode() {
         timeFields={["hour", "minute"]}
         format={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
         valueFormat={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
-        value={showTime ? dateTime : date}
-        onValueChange={showTime ? setDateTime : setDate}
+        value={current}
+        onValueChange={setCurrent}
         disableConfirm={false}
       />
-      <p>已提交值：<output>{String((showTime ? dateTime : date) || "未选择")}</output></p>
     </MpSpace>
   );
 }

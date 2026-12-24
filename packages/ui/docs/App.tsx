@@ -8,7 +8,6 @@ import navigation from "./component-navigation.json";
 import { alarmPracticeRoute, approvalPracticeRoute, cardPracticeRoute, dashboardPracticeRoute, dedicatedComponentPages, detailPracticeRoute, docsHref, formPracticeRoute, i18nGuideRoute, isPracticeRoute, isToolsGuideRoute, listPracticeRoute, localizeDocsPath, mcpGuideRoute, practicePages, practicesRoute, quickstartRoute, readDocsLocation, referenceGuideRoute, resultPracticeRoute, schedulePracticeRoute, skillsGuideRoute, strategyPracticeRoute, styleGuideRoute, styleGuideSection, styleTopics, styleUtilitiesRoute, toolsReferenceGuideRoute, toolsRoute, warehousePracticeRoute } from "./doc-routes";
 import brandLogo from "./brand-logo.png";
 import { Themes } from "../src/themes";
-import LayoutPage from "./LayoutPage";
 import InputPage from "./InputPage";
 import { ComponentApi, ComponentApiOutline } from "./ComponentApi";
 import { HeaderSelect } from "./HeaderSelect";
@@ -158,7 +157,7 @@ function currentPage(hash: string, fallback = "button") {
   if (temporalPage) return temporalPage;
   const examplesRoute = hash.split("/", 2).join("/");
   if (demoLinks.some(link => link.route === examplesRoute)) return examplesRoute;
-  if (hash === "layout" || hash === "start" || hash === "tools") return hash;
+  if (hash === "start" || hash === "tools") return hash;
   if (hash.startsWith("input")) return "input";
   if (hash.startsWith("button-") || ["button", "basic", "appearance", "events", "loading", "group"].includes(hash)) return "button";
   return fallback;
@@ -438,9 +437,6 @@ export default function Docs() {
                     ))}
                   </Fragment>
                 ))}
-                <a href="#layout" className={page === "layout" ? "active" : undefined}>
-                  {temporalEnglish ? "Layout and feedback" : "布局与反馈"}
-                </a>
               </div>
             ) : section === "start" ? (
               <div className="drawer-sidebar-list">
@@ -688,7 +684,6 @@ export default function Docs() {
                   {group.links.map(link => <option key={link.route} value={href(componentRoute(link.route))}>{temporalEnglish ? link.name : link.label}</option>)}
                 </optgroup>
               ))}
-              <option value="#layout">{temporalEnglish ? "Layout and feedback" : "布局与反馈"}</option>
             </select>
           </label>
         </div>
@@ -699,10 +694,8 @@ export default function Docs() {
               className={page === link.route ? "active" : undefined}
               aria-current={page === link.route ? "page" : undefined}>{temporalEnglish ? link.name : link.label}</a>)}
           </Fragment>)}
-          <a href="#layout" className={page === "layout" ? "active" : ""}
-            aria-current={page === "layout" ? "page" : undefined}>{temporalEnglish ? "Layout and feedback" : "布局与反馈"}</a>
         </nav>
-        {page.startsWith("components/") ? <ComponentExamples route={page} english={temporalEnglish} /> : temporalPage ? <TemporalPage key={temporalPage} page={temporalPage} english={temporalEnglish} /> : page === "layout" ? <LayoutPage english={temporalEnglish} /> : page === "input" ? (
+        {page.startsWith("components/") ? <ComponentExamples route={page} english={temporalEnglish} /> : temporalPage ? <TemporalPage key={temporalPage} page={temporalPage} english={temporalEnglish} /> : page === "input" ? (
           <InputPage english={temporalEnglish} />
         ) : (
           <main id="button" className="ds-md-doc" lang={temporalEnglish ? "en-US" : "zh-CN"}>

@@ -1,8 +1,8 @@
+Link component for hyperlink to web pages.
+
 ## Basic examples
 
-### Basic usage
-
-Open the example website in a new tab.
+### Basic Usage
 
 <demo src="../example/demos/LinkDemo.en-US.tsx"></demo>
 
@@ -10,52 +10,53 @@ Open the example website in a new tab.
 
 ### Link sizes and semantic colors
 
-Compare sizes and semantic colors.
+Compare sizes and semantic colors independently of navigation, disabled interception and loading.
+
+<details>
+<summary>Configuration details and limits</summary>
+
+#### Sizes
+
+Text, icons and loading indicators scale together. The default size is `md`.
+
+</details>
 
 <demo src="../example/demos/LinkAppearance.en-US.tsx"></demo>
 
-### Navigation and downloads
-
-Use href and target to open a link.
+### Link Mode
 
 <demo src="../example/demos/LinkNativeAttributes.en-US.tsx"></demo>
 
-### Underline modes
-
-Compare persistent, interactive, and hidden underlines.
+### Underline
 
 <demo src="../example/demos/LinkUnderlineModes.en-US.tsx"></demo>
 
-### Disabled status
-
-A disabled link cannot be activated.
+### Disabled Status
 
 <demo src="../example/demos/LinkDisabledNavigation.en-US.tsx"></demo>
 
-### Hover background
+### Hover Background
 
-Compare the two hover background settings.
+Supports `hoverable` (`false` by default). It adds padding and hover/active backgrounds without changing `underline`. Keyboard focus uses `:focus-visible` independently of `hoverable`.
+
+Disabled or loading links remove `href` / `target` / `rel`, block clicks and leave the Tab order, including explicit `tabIndex`. `loading` takes precedence over `icon`, which updates dynamically.
 
 <demo src="../example/demos/LinkHoverBackground.en-US.tsx"></demo>
 
 ## Content and presentation
 
-### Link icon
-
-Compare the default and custom decorative icons.
+### Icon
 
 <demo src="../example/demos/LinkDecorativeIcons.en-US.tsx"></demo>
 
-### Theme palette
+### Firefly palette
 
-Compare links and buttons in three semantic colors in the light and dark Firefly themes.
+Primary, secondary and tertiary links use the same foreground roles as Button text/outline variants. The example uses a navy surface for bright primary/violet text and a light surface for light-mode secondary text, matching the Button examples.
 
 <demo src="../example/demos/LinkThemeColors.en-US.tsx"></demo>
 
 ## Interaction and control
 
-### Loading and native download
-
-Activate once to prepare the report and again to download it.
+### Loading
 
 <demo src="../example/demos/LinkReportDownload.en-US.tsx"></demo>

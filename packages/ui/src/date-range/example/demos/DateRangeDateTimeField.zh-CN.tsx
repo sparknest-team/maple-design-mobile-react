@@ -22,7 +22,6 @@ export default function DateRangeDateTimeField() {
         placeholder="请选择日期时间范围"
         clearable
       />
-      <p>已选范围：<output>{Array.isArray(dateTimeRange) && dateTimeRange.length ? dateTimeRange.join(" ~ ") : "未选择"}</output></p>
     </MpSpace>
   );
 }

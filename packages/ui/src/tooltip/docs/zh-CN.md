@@ -6,7 +6,7 @@
 export default function DraftHint() {
   return (
     <MpTooltip content="草稿仅对你可见。" status="info">
-      <button type="button">保存草稿</button>
+      <MpButton>保存草稿</MpButton>
     </MpTooltip>
   );
 }

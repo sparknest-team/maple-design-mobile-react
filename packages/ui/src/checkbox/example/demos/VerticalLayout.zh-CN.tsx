@@ -8,6 +8,6 @@ export default function VerticalLayout() {
       <MpCheckbox value={0}>吃饭</MpCheckbox>
       <MpCheckbox value={1}>睡觉</MpCheckbox>
     </MpCheckbox.Group>
-    <div style={{ marginTop: 10 }}>当前的值: {JSON.stringify(value, null, 2)}</div>
+    <div style={{ marginTop: 10 }}>当前的值: {JSON.stringify(value)}</div>
   </>;
 }

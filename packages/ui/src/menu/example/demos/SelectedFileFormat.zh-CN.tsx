@@ -1,20 +1,31 @@
 import { useState } from "react";
+import type { MenuValue } from "@maple-design/ui-react/menu";
 
-const options = [
-  { value: "csv", label: "CSV" },
-  { value: "pdf", label: "PDF" },
-  { value: "tsv", label: "TSV", disabled: true },
+const selectionOptions = [
+  { label: "编辑", value: "edit" },
+  { label: "复制", value: "copy" },
+  { label: "删除", value: "delete" },
 ];
 
 export default function SelectedFileFormat() {
-  const [last, setLast] = useState("");
+  const [active, setActive] = useState<MenuValue>("edit");
+  const [selectedLabel, setSelectedLabel] = useState("编辑");
+
   return (
-    <div>
-      <MpMenu defaultValue="csv" options={options} hideOnSelect={false}
-        onSelect={value => setLast(String(value))}>
-        <MpButton>选择导出格式</MpButton>
+    <MpSpace direction="column">
+      <MpMenu
+        modelValue={active}
+        onModelValueChange={setActive}
+        options={selectionOptions}
+        onSelect={(_value, option) => {
+          setSelectedLabel(String(option.label ?? ""));
+        }}
+      >
+        <MpButton>{selectedLabel || "请选择操作"}</MpButton>
       </MpMenu>
-      <output aria-live="polite">{last}</output>
-    </div>
+      <span>
+        当前值：{String(active || "-")}，最近选择：{selectedLabel || "-"}
+      </span>
+    </MpSpace>
   );
 }

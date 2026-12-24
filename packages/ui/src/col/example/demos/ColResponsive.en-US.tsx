@@ -1,14 +1,29 @@
-const tile = { padding: 8, background: "color-mix(in srgb, currentColor 9%, transparent)" };
+import type { CSSProperties } from "react";
+
+const cellStyle: CSSProperties = {
+  boxSizing: "border-box",
+  padding: 12,
+  minWidth: 0,
+  borderRadius: 4,
+  background: "var(--mp-color-primary)",
+  color: "var(--mp-color-white)",
+  textAlign: "center",
+  overflowWrap: "anywhere",
+};
+
+const softCellStyle: CSSProperties = { ...cellStyle, opacity: 0.7 };
 
 export default function ColResponsive() {
   return (
-    <MpRow gutter={8} role="group" aria-label="Responsive columns" style={{ marginInline: 0 }}>
-      <MpCol span={24} md={{ span: 10, offset: 2 }}>
-        <div style={tile}>Project summary</div>
-      </MpCol>
-      <MpCol span={0} md={{ span: 8, order: -1 }}>
-        <div style={tile}>Supplementary metrics</div>
-      </MpCol>
-    </MpRow>
+    <div>
+      <p style={{ margin: "0 0 12px" }}>xs → sm (576px) → md (768px). Hidden columns return at larger breakpoints.</p>
+      <MpRow gutter={[12, 12]}>
+        <MpCol xs={24} sm={12} md={8}><div style={cellStyle}>24 / 12 / 8</div></MpCol>
+        <MpCol xs={0} sm={12} md={8}><div style={softCellStyle}>Hidden / 12 / 8</div></MpCol>
+        <MpCol span={8} xs={{ span: 20, offset: 4, order: 2 }} md={{ span: 8, offset: 0, order: 0 }}>
+          <div style={cellStyle}>Reset offset / order</div>
+        </MpCol>
+      </MpRow>
+    </div>
   );
 }

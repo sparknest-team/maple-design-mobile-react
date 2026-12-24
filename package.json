@@ -26,11 +26,13 @@
     "check:publish-metadata": "node --test scripts/quality/publish-metadata-check.test.mjs && node scripts/quality/publish-metadata-check.mjs --repo sparknest-team/maple-design-mobile-react",
     "changeset": "changeset",
     "version-packages": "node scripts/quality/check-major-release.mjs && changeset version && pnpm install --lockfile-only --ignore-scripts",
-    "quality": "pnpm lint:check && pnpm check:packages && pnpm check:publish-metadata && pnpm check:styles && pnpm build:lib && pnpm --filter @maple-design/preset-unocss-react test && pnpm typecheck && pnpm test && pnpm build:doc && pnpm build:addons && pnpm package:check",
+    "quality": "pnpm lint:check && pnpm check:packages && pnpm check:publish-metadata && pnpm check:styles && pnpm check:docs-structure && pnpm build:lib && pnpm --filter @maple-design/preset-unocss-react test && pnpm typecheck && pnpm test && pnpm build:doc && pnpm build:addons && pnpm package:check",
     "preview": "pnpm --filter @maple-design/ui-react preview",
     "check:packages": "node --test scripts/quality/package-boundary-check.test.mjs && node scripts/quality/package-boundary-check.mjs",
     "lint:check": "node scripts/quality/lint.mjs --max-warnings 0",
-    "lint:fix": "node scripts/quality/lint.mjs --fix"
+    "lint:fix": "node scripts/quality/lint.mjs --fix",
+    "check:docs-structure": "node --test scripts/quality/docs-structure-check.test.mjs && node scripts/quality/docs-structure-check.mjs",
+    "sync:docs-manifest": "node scripts/sync-docs-manifest.mjs"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^1.0.1",

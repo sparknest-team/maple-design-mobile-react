@@ -3,9 +3,9 @@ import type { DateInteractiveMode } from "@maple-design/ui-react/date";
 
 const presets = [
   ["纽约春季跳时", "America/New_York", "2026-03-08T06:30:00Z"],
-  ["纽约第一次 01:30", "America/New_York", "2026-11-01T05:30:00Z"],
-  ["纽约第二次 01:30", "America/New_York", "2026-11-01T06:30:00Z"],
-  ["豪勋爵岛半小时切换", "Australia/Lord_Howe", "2026-10-03T15:00:00Z"],
+  ["纽约秋季第一次 01:30", "America/New_York", "2026-11-01T05:30:00Z"],
+  ["纽约秋季第二次 01:30", "America/New_York", "2026-11-01T06:30:00Z"],
+  ["半小时夏令时", "Australia/Lord_Howe", "2026-10-03T15:00:00Z"],
 ] as const;
 
 export default function DateTimeZoneViews() {
@@ -15,12 +15,11 @@ export default function DateTimeZoneViews() {
   const [civil, setCivil] = useState("2026-03-08 01:30:00");
 
   const description = instant == null
-    ? "空"
+    ? "未选择"
     : `${new globalThis.Date(instant).toISOString()} · ${new Intl.DateTimeFormat("zh-CN", {
         timeZone: zone,
         dateStyle: "short",
         timeStyle: "long",
-        hourCycle: "h23",
       }).format(new globalThis.Date(instant))}`;
 
   return (

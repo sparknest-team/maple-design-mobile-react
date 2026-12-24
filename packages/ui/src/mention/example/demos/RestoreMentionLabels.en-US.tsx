@@ -1,35 +1,76 @@
-import { useState } from "react";
-import { enUS } from "@maple-design/ui-react/locale";
+import { useEffect, useRef, useState } from "react";
+import type { MentionTokenValue } from "@maple-design/ui-react/mention";
 
-const people = [
-  { value: "lin", label: "Lin Chen" },
-  { value: "ada", label: "Ada Lovelace" },
-  { value: "bob", label: "Bob Reed" },
-];
-const saved = "@[lin] @[ada]";
+const initialNames: Record<string, string> = {
+  "shuai.meng": "Shuai Meng",
+  xiaoming: "Alex",
+  lisi: "Sam Lee",
+};
 
 export default function RestoreMentionLabels() {
-  const [revision, setRevision] = useState(0);
-  const [names, setNames] = useState<typeof people>([]);
+  const [content, setContent] = useState<string | null>(
+    "Contact @[shuai.meng], @[xiaoming], @[lisi]",
+  );
+  const [saved, setSaved] = useState<string | null>(content);
+  const [names, setNames] = useState<Record<string, string>>(initialNames);
+  const [generation, setGeneration] = useState(0);
+  const [readPretty, setReadPretty] = useState(false);
   const [loading, setLoading] = useState(false);
-  function restore() {
-    setNames([]);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(
+    () => () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    },
+    [],
+  );
+
+  const fallbackOption = (value: MentionTokenValue) => {
+    const label = names[String(value)];
+    return label === undefined ? undefined : { label };
+  };
+
+  function saveAndReload() {
+    setSaved(content);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    setNames({});
+    setGeneration((prev) => prev + 1);
     setLoading(true);
-    setRevision(current => current + 1);
-    window.setTimeout(() => {
-      setNames(people);
+    timerRef.current = setTimeout(() => {
+      setNames(initialNames);
       setLoading(false);
-    }, 550);
+    }, 1500);
   }
+
   return (
-    <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
-      <div style={{ display: "grid", gap: 8 }}>
-        <MpButton disabled={loading} onClick={restore}>Restore saved note</MpButton>
-        <MpMention key={revision} atomic readPretty value={saved}
-          fallbackOption={id => names.find(person => person.value === id)}
-          aria-label="Restored handover note" />
-        <output aria-live="polite">{loading ? "Loading names" : saved}</output>
+    <MpSpace
+      direction="column"
+      style={{ width: "100%" }}
+      size={12}
+      data-demo="mention-async-fallback-restore"
+    >
+      <p>Save and reload to resolve names asynchronously.</p>
+      <MpMention
+        key={generation}
+        value={content}
+        onValueChange={setContent}
+        atomic
+        type="textarea"
+        options={[]}
+        fallbackOption={fallbackOption}
+        readPretty={readPretty}
+        aria-label="Reinitialized mentions"
+      />
+      <MpSpace wrap>
+        <MpButton onClick={saveAndReload}>Save and reload</MpButton>
+        <MpButton onClick={() => setReadPretty((prev) => !prev)}>
+          {readPretty ? "Edit" : "Read"}
+        </MpButton>
+      </MpSpace>
+      <div role="status">{loading ? "Loading names…" : "Names loaded"}</div>
+      <div>
+        Saved value: <code data-saved-value>{saved}</code>
       </div>
-    </MpLocaleProvider>
+    </MpSpace>
   );
 }

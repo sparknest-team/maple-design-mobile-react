@@ -7,10 +7,20 @@ import { useState } from "react";
 
 export default function OrderNote() {
   const [note, setNote] = useState("");
-  return <section>
-    <label>Order note <input value={note} onChange={event => setNote(event.target.value)} /></label>
-    <MpFormDetails errorMessage={note.length > 12 ? "Use at most 12 characters." : ""} extraMessage={`${note.length} / 12`}/>
-  </section>;
+  return (
+    <section>
+      <MpInput
+        aria-label="Order note"
+        placeholder="Order note"
+        value={note}
+        onValueChange={(value) => setNote(value ?? "")}
+      />
+      <MpFormDetails
+        errorMessage={note.length > 12 ? "Use at most 12 characters." : ""}
+        extraMessage={`${note.length} / 12`}
+      />
+    </section>
+  );
 }
 ```
 

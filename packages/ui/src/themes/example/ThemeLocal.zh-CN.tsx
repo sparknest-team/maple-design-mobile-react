@@ -1,22 +1,47 @@
-import { useState } from "react";
-import { Themes } from "@maple-design/ui-react/themes";
+import { useMemo, useState } from "react";
 
 export default function ThemeLocal() {
-  const [accent, setAccent] = useState("#4f46a5");
+  const [color, setColor] = useState("#6750a4");
+  const styleVars = useMemo(
+    () => ({
+      "--mp-button-primary-color": color,
+      "--mp-button-primary-foreground-color": "#ffffff",
+      "--mp-button-border-radius": "16px",
+    }),
+    [color],
+  );
 
   return (
-    <div>
-      <label>局部操作色{" "}
-        <input type="color" value={accent} onChange={event => setAccent(event.target.value)} />
-      </label>
-      <MpThemeProvider theme={Themes.default.light}
-        styleVars={{"--mp-sys-color-action-primary": accent, "--mp-field-border-radius": "18px"}}
-        tag="section" aria-label="局部定制"
-        style={{padding: 12, background: "var(--mp-sys-color-surface-page)", color: "var(--mp-sys-color-content-primary)"}}>
-        <p><MpInput aria-label="局部输入框" placeholder="聚焦查看局部强调色" /></p>
-        <MpButton status="primary">局部保存</MpButton>
-      </MpThemeProvider>
-      <p><MpButton status="primary">局部主题以外</MpButton></p>
-    </div>
+    <section aria-label="局部主题覆盖">
+      <MpRadioGroup
+        value={color}
+        orientation="horizontal"
+        editMode="direct"
+        onValueChange={next => {
+          if (typeof next === "string") setColor(next);
+        }}
+      >
+        <MpRadio editMode="direct" value="#6750a4">紫色</MpRadio>
+        <MpRadio editMode="direct" value="#006b5f">青色</MpRadio>
+        <MpRadio editMode="direct" value="#2456a6">蓝色</MpRadio>
+      </MpRadioGroup>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 160px), 1fr))",
+          gap: 16,
+          marginTop: 16,
+        }}
+      >
+        <div>
+          <p>跟随页面</p>
+          <MpButton status="primary" variant="default">默认按钮</MpButton>
+        </div>
+        <MpThemeProvider styleVars={styleVars}>
+          <p>局部覆盖</p>
+          <MpButton status="primary" variant="default">定制按钮</MpButton>
+        </MpThemeProvider>
+      </div>
+    </section>
   );
 }

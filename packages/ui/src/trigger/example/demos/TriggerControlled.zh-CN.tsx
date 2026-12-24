@@ -1,8 +1,7 @@
-import { useId, useRef, useState } from "react";
-import type { TriggerInstance } from "@maple-design/ui-react/trigger";
+import { useState } from "react";
 
 const panelStyle = {
-  padding: 12,
+  padding: "var(--mp-sys-space-5) var(--mp-sys-space-6)",
   color: "var(--mp-sys-color-content-primary)",
   background: "var(--mp-sys-color-surface-overlay)",
   border: "1px solid var(--mp-sys-color-border-default)",
@@ -10,61 +9,32 @@ const panelStyle = {
 };
 
 export default function TriggerControlled() {
-  const trigger = useRef<TriggerInstance>(null);
   const [open, setOpen] = useState(false);
-  const [allow, setAllow] = useState(false);
-  const [offset, setOffset] = useState(8);
-  const [note, setNote] = useState("");
-  const [message, setMessage] = useState("");
-  const panel = useId();
-
-  function request(next: boolean) {
-    if (next) {
-      setOpen(true);
-    } else if (allow) {
-      setMessage("已同意关闭");
-      setOpen(false);
-    } else {
-      setMessage("已拒绝关闭");
-    }
-  }
   return (
-    <MpSpace direction="column" size={12}>
-      <MpCheckbox checked={allow} onValueChange={next => setAllow(next === true)}>
-        允许关闭
-      </MpCheckbox>
-      <MpForm layout="vertical" size="sm">
-        <MpFormItem label="锚点间距">
-          <MpRadioGroup
-            aria-label="锚点间距"
-            variant="enclosed"
-            size="sm"
-            value={offset}
-            options={[
-              { label: "8px", value: 8 },
-              { label: "24px", value: 24 },
-            ]}
-            onValueChange={next => setOffset(Number(next) || 8)}
-          />
-        </MpFormItem>
-      </MpForm>
-      <MpSpace wrap size={12} align="center">
-        <MpTrigger ref={trigger} open={open} onOpenChange={request} trigger="click"
-          placement="bottom-start" popupOffset={offset} autoFitPosition={false} restoreFocus escToClose
-          renderReference={({ open: shown, bindReference }) => (
-            <MpButton {...bindReference({ "aria-expanded": shown, "aria-controls": shown ? panel : undefined })}>
-              打开库存说明
-            </MpButton>
-          )}
-          content={<div id={panel} role="group" aria-label="库存说明" style={panelStyle}>
-            <MpSpace direction="column" size={8}>
-              <MpInput editMode="direct" aria-label="备注" placeholder="备注" value={note} onValueChange={next => setNote(next ?? "")} />
-              <MpButton size="sm" variant="outline" onClick={() => trigger.current?.close()}>调用关闭方法</MpButton>
-            </MpSpace>
-          </div>} />
-        <MpButton variant="outline">查看外部记录</MpButton>
-        <output aria-live="polite">{message}</output>
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        gap: "var(--mp-sys-space-8)",
+        padding: "calc(var(--mp-sys-space-8) * 2) var(--mp-sys-space-6)",
+      }}
+    >
+      <MpSpace>
+        <MpButton onClick={() => setOpen(true)}>外部打开</MpButton>
+        <MpButton variant="outline" onClick={() => setOpen(false)}>外部关闭</MpButton>
       </MpSpace>
-    </MpSpace>
+      <MpTrigger
+        open={open}
+        onOpenChange={setOpen}
+        trigger="click"
+        placement="bottom-start"
+        popupOffset={10}
+        popupTranslate={[16, 0]}
+        content={<div style={panelStyle}>open = {String(open)}</div>}
+      >
+        <MpButton variant="text">受控触发元素</MpButton>
+      </MpTrigger>
+    </div>
   );
 }

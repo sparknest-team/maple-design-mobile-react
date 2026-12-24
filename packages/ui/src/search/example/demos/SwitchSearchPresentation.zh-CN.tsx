@@ -1,28 +1,60 @@
-import { useRef, useState } from "react";
-import type { SearchInstance } from "@maple-design/ui-react/search";
+import { useState } from "react";
+import type { SearchResult } from "@maple-design/ui-react/search";
 
 export default function SwitchSearchPresentation() {
-  const searchRef = useRef<SearchInstance>(null);
-  const [submitted, setSubmitted] = useState("");
-  const [alternate, setAlternate] = useState(false);
   const [keyword, setKeyword] = useState<string | null>("");
-  const [history, setHistory] = useState(["工程 A", "设备 B"]);
+  const [popup, setPopup] = useState(false);
+  const [history, setHistory] = useState(["项目 A", "设备 B"]);
+  const [lastAction, setLastAction] = useState("尚未搜索");
+
+  function recordSearch(result: SearchResult) {
+    setHistory(result.recentSearches);
+    setLastAction(result.modelValue ?? "");
+  }
+  function recordAction(result: SearchResult) {
+    setLastAction(result.modelValue ?? "");
+  }
+
   return (
-    <div style={{ display: "grid", gap: 8 }}>
-      <MpCheckbox checked={alternate} onValueChange={next => setAlternate(next === true)}>
-        使用弹层编辑
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: 12,
+        maxWidth: "100%",
+      }}
+    >
+      <MpCheckbox
+        checked={popup}
+        onValueChange={(next) => setPopup(next === true)}
+      >
+        popup 全屏搜索（关闭后为 direct）
       </MpCheckbox>
-      <MpButton size="sm" onClick={() => searchRef.current?.focus()}>聚焦资源搜索</MpButton>
-      <MpSearch ref={searchRef} value={keyword} onValueChange={setKeyword} recentSearches={history}
-        editMode={alternate ? "popup" : "direct"}
-        renderLabel={() => <strong>资源</strong>} showAction actionText="取消"
-        onCancel={() => setSubmitted("已取消")}
-        onSearch={result => { setHistory(result.recentSearches); setSubmitted(result.modelValue ?? ""); }} />
-      <MpSearch value={keyword} onValueChange={setKeyword} aria-label="同一资源关键词"
-        searchButton buttonText="查找"
-        buttonIcon={<span aria-hidden="true">⌕</span>} buttonContent={<strong>查找</strong>}
-        onSearch={result => setSubmitted(result.modelValue ?? "")} />
-      <output aria-live="polite">{submitted || "—"}</output>
+      <MpSearch
+        value={keyword}
+        onValueChange={setKeyword}
+        editMode={popup ? "popup" : "direct"}
+        recentSearches={history}
+        label="资源"
+        placeholder="输入资源名称"
+        clearable
+        showAction
+        actionText="取消"
+        onCancel={() => setLastAction("已取消")}
+        onSearch={recordSearch}
+      />
+      <MpSearch
+        value={keyword}
+        onValueChange={setKeyword}
+        searchButton
+        buttonProps={{ variant: "outline" }}
+        placeholder="自定义按钮插槽"
+        aria-label="自定义按钮插槽"
+        buttonIcon={<span aria-hidden="true">⌕</span>}
+        buttonContent="查找"
+        onSearch={recordAction}
+      />
+      <div>最近操作：{lastAction}</div>
     </div>
   );
 }

@@ -24,7 +24,7 @@ export default function FieldAppearance() {
         status={error ? "danger" : undefined}
         separator=" → "
       />
-      <span>{value?.join(" → ") ?? ""}</span>
+      <span>{JSON.stringify(value)}</span>
     </MpSpace>
   );
 }

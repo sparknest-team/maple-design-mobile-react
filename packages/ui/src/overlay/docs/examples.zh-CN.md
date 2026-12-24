@@ -1,23 +1,21 @@
+创建一个背景层，用于强调特定的页面元素。
+
 ## 基础示例
 
-### 基础用法
+### 基本使用
 
-打开背景层，点击背景区域或按 Escape 关闭。
+通过 `open` 控制背景层显示，默认点击背景区域会通过 `onOpenChange(false)` 请求关闭。
 
 <demo src="../example/demos/BackdropDemo.zh-CN.tsx"></demo>
 
 ## 内容与展示
 
-### 遮罩内容
-
-先点击内容，再点击背景区域关闭。
+### 嵌入内容
 
 <demo src="../example/demos/OverlayContent.zh-CN.tsx"></demo>
 
 ## 交互与控制
 
 ### 点击事件
-
-点击背景层查看反馈消息。
 
 <demo src="../example/demos/OverlayClick.zh-CN.tsx"></demo>

@@ -9,7 +9,7 @@ export default function DateStringValues() {
   const [range, setRange] = useState<CalendarSelection>(["09-10", "10-10"]);
 
   return (
-    <MpSpace direction="column" size="md">
+    <MpSpace direction="column">
       <MpDate
         editMode="popup"
         aria-label="Date string"
@@ -18,7 +18,7 @@ export default function DateStringValues() {
         format="YYYY-MM-DD"
         valueFormat="YYYY-MM-DD"
       />
-      <p>Date string: <output>{JSON.stringify(date)}</output></p>
+      <p>String: {JSON.stringify(date)}</p>
       <MpDate
         editMode="popup"
         aria-label="Month string"
@@ -28,19 +28,16 @@ export default function DateStringValues() {
         format="YYYY-MM"
         valueFormat="YYYY-MM"
       />
-      <p>Month string: <output>{JSON.stringify(month)}</output></p>
+      <p>Month string: {JSON.stringify(month)}</p>
       <MpDateRange
         editMode="popup"
         aria-label="Month-day range array"
-        interactiveMode="picker"
-        rangeGrouping="endpoint"
-        dateFields={["month", "day"]}
         value={range}
         onValueChange={setRange}
         format="MM-DD"
         valueFormat="MM-DD"
       />
-      <p>Month/day array: <output>{JSON.stringify(range)}</output></p>
+      <p>Month/day array: {JSON.stringify(range)}</p>
     </MpSpace>
   );
 }

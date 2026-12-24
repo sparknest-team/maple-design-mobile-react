@@ -8,11 +8,20 @@ type Family = "default" | "firefly";
 export default function BrandPreview() {
   const [family, setFamily] = useState<Family>("default");
   return <MpThemeProvider theme={Themes[family].light}>
-    <select aria-label="Color theme" value={family} onChange={event => setFamily(event.target.value as Family)}>
-      <option value="default">Default</option>
-      <option value="firefly">Firefly</option>
-    </select>
-    <MpButton status="primary">{"Preview"}</MpButton>
+    <MpSpace align="center" size={12}>
+      <MpRadioGroup
+        aria-label="Color theme"
+        variant="enclosed"
+        size="sm"
+        value={family}
+        options={[
+          { label: "Default", value: "default" },
+          { label: "Firefly", value: "firefly" },
+        ]}
+        onValueChange={next => setFamily(next === "firefly" ? "firefly" : "default")}
+      />
+      <MpButton status="primary">Preview</MpButton>
+    </MpSpace>
   </MpThemeProvider>;
 }
 ```

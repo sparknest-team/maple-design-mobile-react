@@ -1,3 +1,5 @@
+A native button that scrolls the page or an explicit container to the top, with full keyboard support.
+
 ## Basic examples
 
 ### Basic usage
@@ -20,18 +22,12 @@
 
 <demo src="../example/demos/BackTopContent.en-US.tsx"></demo>
 
+The examples use isolated local containers. Omit `targetContainer` to listen to the page, not the nearest scrollable ancestor. A selector that is invalid or missing hides the button; use a getter function for a container mounted asynchronously. `popupContainer` controls where the button renders, not what scrolls.
+
 ## Lifecycle and edge cases
 
 ### Scheduling Lifecycle
 
-This example uses React 19.2 Activity. Switch the target or deactivate the component during a scroll, then invoke the saved command.
+`duration` must be finite, nonnegative milliseconds; zero scrolls immediately. The `easing` presets are `linear`, `quartOut`, and `easeInOutCubic`, or pass a custom function receiving normalized 0–1 progress. Switching targets or deactivating the component with React `Activity` cancels in-flight animation, and retained commands stay inert while inactive.
 
 <demo src="../example/demos/BackTopLifecycle.en-US.tsx"></demo>
-
-## Additional examples
-
-### Duration changes
-
-Scroll the list, switch to immediate return, then run the saved command. The new duration applies to the saved command too.
-
-<demo src="../example/demos/BackTopTiming.en-US.tsx"></demo>

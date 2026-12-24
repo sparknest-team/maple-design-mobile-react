@@ -1,32 +1,47 @@
-import { useState } from "react";
-import { enUS } from "@maple-design/ui-react/locale";
-
-const people = [
-  { value: "lin", label: "Lin Chen" },
-  { value: "ada", label: "Ada Lovelace" },
-  { value: "bob", label: "Bob Reed" },
-];
+import { Activity, useState } from "react";
 
 export default function MentionMirrorLayout() {
-  const [show, setShow] = useState(true);
-  const [narrow, setNarrow] = useState(false);
-  const [message, setMessage] = useState<string | null>("Handover is complete. The next shift should review the following.\n@");
+  const [active, setActive] = useState(true);
+  const [mounted, setMounted] = useState(true);
+  const [disabled, setDisabled] = useState(false);
+  const [searches, setSearches] = useState(0);
+  const [value, setValue] = useState<string | null>(
+    "First line\nSecond line\nThird line\n@al",
+  );
+
   return (
-    <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
-      <MpSpace direction="column" size={12}>
-        <MpSpace wrap size={12}>
-          <MpCheckbox checked={show} onValueChange={next => setShow(next === true)}>
-            Show multiline field
-          </MpCheckbox>
-          <MpCheckbox checked={narrow} onValueChange={next => setNarrow(next === true)}>
-            Narrow the field
-          </MpCheckbox>
-        </MpSpace>
-        <div style={{ width: narrow ? 280 : 540, maxWidth: "100%" }}>
-          {show && <MpMention type="textarea" options={people} aria-label="Handover log"
-            value={message} onValueChange={setMessage} />}
-        </div>
+    <div>
+      <MpSpace wrap>
+        <MpButton htmlType="button" onClick={() => setActive((prev) => !prev)}>
+          Toggle Activity
+        </MpButton>
+        <MpButton htmlType="button" onClick={() => setMounted((prev) => !prev)}>
+          Unmount / Mount
+        </MpButton>
+        <MpButton
+          htmlType="button"
+          onClick={() => setDisabled((prev) => !prev)}
+        >
+          Toggle disabled
+        </MpButton>
       </MpSpace>
-    </MpLocaleProvider>
+      <p>
+        Search notifications: {searches}. Scroll the text area, then type @al,
+        deactivate and reactivate, then type to check caret alignment.
+      </p>
+      {mounted && (
+        <Activity mode={active ? "visible" : "hidden"}>
+          <MpMention
+            value={value}
+            onValueChange={setValue}
+            type="textarea"
+            disabled={disabled}
+            options={["alice", "alex"]}
+            aria-label="Mirror positioning field"
+            onSearch={() => setSearches((prev) => prev + 1)}
+          />
+        </Activity>
+      )}
+    </div>
   );
 }

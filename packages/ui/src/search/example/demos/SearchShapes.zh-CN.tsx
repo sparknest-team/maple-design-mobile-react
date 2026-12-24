@@ -1,9 +1,14 @@
+import { useState } from "react";
+
 export default function SearchShapes() {
+  const [squareValue, setSquareValue] = useState<string | null>("");
   return (
-    <div style={{ display: "grid", gap: 8 }}>
-      <MpSearch shape="default" label="默认搜索框" placeholder="搜索仓库" />
-      <MpSearch shape="rounded" label="圆角搜索框" placeholder="搜索门店" />
-      <MpSearch shape="pill" label="胶囊搜索框" placeholder="搜索订单" />
-    </div>
+    <MpSearch
+      value={squareValue}
+      onValueChange={setSquareValue}
+      placeholder="搜索"
+      shape="rounded"
+      aria-label="搜索"
+    />
   );
 }

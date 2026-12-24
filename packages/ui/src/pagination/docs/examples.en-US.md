@@ -1,3 +1,5 @@
+Pagination with a shared API and container-responsive layout.
+
 ## Basic examples
 
 ### Basic and two-way binding
@@ -18,19 +20,21 @@
 
 ### Simple mode
 
-Simple and compact layouts use the current-page field to jump. Custom page buttons, ellipsis content and jumper affixes apply in full mode.
+In compact mode the current-page input doubles as the jumper. Custom page, ellipsis and jumper prefix/suffix props apply in full mode.
 
 <demo src="../example/demos/Simple.en-US.tsx"></demo>
 
 ### Page window and ellipsis
 
-Tab to a page or ellipsis and press Enter or Space. The current page uses aria-current and the ellipsis jumps across a group of pages.
-
 <demo src="../example/demos/PageWindow.en-US.tsx"></demo>
 
 ### Totals, page sizes and jumpers
 
-Press Enter or leave the field to jump. Out-of-range integers go to the nearest page. Invalid input restores the current page.
+Enter a page and press Enter or leave the field to jump. Out-of-range integers go to the nearest page. Invalid input restores the current page. Page buttons support Tab, Enter and Space, and the current page has `aria-current="page"`.
+
+Compare total labels, page-size selection and page jumpers. Change the available controls and observe their output.
+
+Use `pageSizeProps.placement` for the page-size selector popup, defaulting to `bottom-start`. The position adjusts when space is limited. This option does not change pagination layout.
 
 <demo src="../example/demos/AuxiliaryControls.en-US.tsx"></demo>
 
@@ -44,22 +48,18 @@ Press Enter or leave the field to jump. Out-of-range integers go to the nearest 
 
 ### Container width and compact layout
 
-Narrow the container to collapse the page list while keeping the page-size selector. Turn off responsive layout to keep the full page list.
+At or below compactBreakpoint, the page list collapses and the page-size selector stays available. Set `responsive={false}` to keep the full list.
+
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Page numbers and previous/next meanings remain unchanged; default navigation icons follow reading direction. Page entry, disabled boundaries and selection do not change. Business code controls direction for custom icon renderers.
 
 <demo src="../example/demos/Responsive.en-US.tsx"></demo>
 
 ### Data changes and auto adjustment
 
-Start on page 18, reduce the total to 25, then reset. Turn off automatic adjustment and repeat to compare the current page.
+With `autoAdjust`, changing page size keeps the first visible item in view when possible. An empty result returns to page one. In controlled mode the parent accepts the page update.
 
 <demo src="../example/demos/DataChanges.en-US.tsx"></demo>
 
 ### Full feature controls
 
 <demo src="../example/demos/FullFeatures.en-US.tsx"></demo>
-
-### Keep an unsubmitted page while resizing
-
-Type 08, click Expand pagination, then click Narrow pagination. The field restores 08 while the current page stays at 4. Focus the field and press Enter to go to page 8.
-
-<demo src="../example/demos/JumperDraft.en-US.tsx"></demo>

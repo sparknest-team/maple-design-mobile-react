@@ -1,190 +1,234 @@
 import { useMemo, useState } from "react";
-import { Message } from "@maple-design/ui-react";
+import { Message, type UploadFileItem } from "@maple-design/ui-react";
 
-interface FieldAlarm {
+interface AlarmTicket {
   id: string;
   level: "P0" | "P1";
   title: string;
-  station: string;
-  metric: string;
-  resolved: boolean;
+  status: "Open" | "Assigned" | "Resolved";
+  owner: string;
   logs: string[];
 }
 
-const initialAlarms: FieldAlarm[] = [
+const engineers = [
+  { label: "Liam", value: "Liam" },
+  { label: "Noah", value: "Noah" },
+  { label: "Emma", value: "Emma" },
+];
+
+const initialTickets: AlarmTicket[] = [
   {
     id: "ALM-901",
     level: "P0",
-    title: "Liquid-cooled Connector #2 thermal cutoff",
-    station: "Hongqiao Supercharge Hub",
-    metric: "86.4°C (Limit 80°C)",
-    resolved: false,
-    logs: ["17:12 Edge gateway engaged thermal emergency lockout", "17:13 Pushed to on-site engineer mobile app"],
+    title: "Hongqiao Hub #2 Cable Overheat",
+    status: "Open",
+    owner: "Unassigned",
+    logs: ["14:32 Thermal protection triggered (92C)"],
   },
   {
-    id: "ALM-904",
+    id: "ALM-902",
     level: "P1",
-    title: "Inverter PCS-B RS485 packet loss elevated",
-    station: "Binjiang Storage Park",
-    metric: "Loss 4.8% (5m window)",
-    resolved: false,
-    logs: ["16:50 Intermittent bus B retries detected"],
+    title: "Suzhou Hub BMS Heartbeat Lost",
+    status: "Assigned",
+    owner: "Noah",
+    logs: ["14:15 Noah accepted ticket on mobile"],
   },
 ];
 
 export default function ProjectAlarm() {
-  const [alarms, setAlarms] = useState(initialAlarms);
-  const [filter, setFilter] = useState<"all" | "P0" | "active">("all");
-  const [sheetTarget, setSheetTarget] = useState<FieldAlarm | null>(null);
-  const [closingTarget, setClosingTarget] = useState<FieldAlarm | null>(null);
+  const [tab, setTab] = useState("all");
+  const [popupOpen, setPopupOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [assignee, setAssignee] = useState("Noah");
   const [note, setNote] = useState("");
+  const [photos, setPhotos] = useState<UploadFileItem[]>([
+    { uid: "p-1", name: "coolant-check.jpg", status: "success", percent: 100 },
+  ]);
+  const [tickets, setTickets] = useState(initialTickets);
 
-  const p0Count = alarms.filter((a) => a.level === "P0" && !a.resolved).length;
-  const visible = useMemo(
+  const active = tickets.find((t) => t.id === activeId) ?? null;
+
+  const list = useMemo(
     () =>
-      alarms.filter((a) => {
-        if (filter === "P0") return a.level === "P0";
-        if (filter === "active") return !a.resolved;
-        return true;
-      }),
-    [alarms, filter],
+      tickets.filter(
+        (t) => tab === "all" || (tab === "done" ? t.status === "Resolved" : t.status !== "Resolved"),
+      ),
+    [tickets, tab],
   );
 
-  function closeTicket() {
-    if (!closingTarget) return;
-    const summary = note.trim() || "Cleaned coolant intake filter, verified full-load thermal curve, and restored bay";
-    setAlarms((prev) =>
-      prev.map((a) =>
-        a.id === closingTarget.id
-          ? { ...a, resolved: true, logs: [`Just now Resolved on site: ${summary}`, ...a.logs] }
-          : a,
+  function acceptTicket(id: string) {
+    setTickets((prev) =>
+      prev.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              status: "Assigned",
+              owner: "Liam (On duty)",
+              logs: ["Just now Accepted via mobile swipe", ...item.logs],
+            }
+          : item,
       ),
     );
-    Message.success(`Incident ${closingTarget.id} resolved`);
-    setClosingTarget(null);
+    Message.success(`Accepted ${id}`);
+  }
+
+  function openHandle(item: AlarmTicket) {
+    setActiveId(item.id);
+    setAssignee(item.owner === "Unassigned" ? "Noah" : item.owner);
     setNote("");
+    setPopupOpen(true);
+  }
+
+  function reassign() {
+    if (!active) return;
+    setTickets((prev) =>
+      prev.map((item) =>
+        item.id === active.id
+          ? {
+              ...item,
+              owner: assignee,
+              status: "Assigned",
+              logs: [`Just now Reassigned to ${assignee}`, ...item.logs],
+            }
+          : item,
+      ),
+    );
+    Message.info(`Reassigned to ${assignee}`);
+  }
+
+  function resolveTicket() {
+    if (!active) return;
+    const summary = note.trim() || "Pump bled and verified";
+    setTickets((prev) =>
+      prev.map((item) =>
+        item.id === active.id
+          ? {
+              ...item,
+              status: "Resolved",
+              logs: [`Just now Closed with photo: ${summary}`, ...item.logs],
+            }
+          : item,
+      ),
+    );
+    setPopupOpen(false);
+    Message.success("Ticket closed");
   }
 
   return (
     <MpSpace direction="column" block size="md">
-      {p0Count > 0 && (
-        <MpNoticeBar
-          status="danger"
-          text={`${p0Count} unresolved P0 critical incident requires immediate on-site check`}
-        />
-      )}
+      <MpNoticeBar status="danger" text="P0 Critical: Hongqiao #2 cable overheat. Swipe left to accept." />
 
-      <MpCard>
-        <MpPageHeader
-          title="Field Incident Dispatch"
-          footer={
-            <MpRadioGroup
-              aria-label="Alarm filter"
-              editMode="direct"
-              variant="enclosed"
-              size="sm"
-              value={filter}
-              options={[
-                { label: "All", value: "all" },
-                { label: "P0 Critical", value: "P0" },
-                { label: "Open", value: "active" },
-              ]}
-              onValueChange={(val) => setFilter(val as typeof filter)}
-            />
-          }
-        >
-          One-tap acknowledgment, remote self-test commands, and field repair closure
-        </MpPageHeader>
-      </MpCard>
+      <MpTabs value={tab} tabListAriaLabel="Ticket status" hideContent onValueChange={(val) => setTab(String(val))}>
+        <MpTabPane name="all" title="All" />
+        <MpTabPane name="open" title="Active" />
+        <MpTabPane name="done" title="Resolved" />
+      </MpTabs>
 
       <MpSpace direction="column" block size="sm">
-        {visible.map((item) => (
-          <MpCard
+        {list.map((item) => (
+          <MpSwipeCell
             key={item.id}
-            title={item.title}
-            subtitle={`${item.id} · ${item.station} · ${item.metric}`}
-            titleAction={
-              <MpTag size="sm" color={item.resolved ? "green" : item.level === "P0" ? "red" : "orange"}>
-                {item.resolved ? "Resolved" : item.level}
-              </MpTag>
-            }
-            footer={
-              <MpSpace align="center">
-                <MpButton size="sm" variant="outline" onClick={() => setSheetTarget(item)}>
-                  Quick Action
+            name={item.id}
+            right={
+              item.status === "Open" ? (
+                <MpButton
+                  status="primary"
+                  variant="default"
+                  style={{ height: "100%", borderRadius: 0 }}
+                  onClick={() => acceptTicket(item.id)}
+                >
+                  Accept
                 </MpButton>
+              ) : undefined
+            }
+          >
+            <MpCard
+              title={item.title}
+              subtitle={`${item.id} · Owner: ${item.owner}`}
+              titleAction={
+                <MpTag
+                  color={item.status === "Resolved" ? "green" : item.level === "P0" ? "red" : "orange"}
+                  size="sm"
+                >
+                  {item.level} · {item.status}
+                </MpTag>
+              }
+              footer={
                 <MpButton
                   size="sm"
-                  status={item.resolved ? "default" : "primary"}
-                  variant={item.resolved ? "outline" : "default"}
-                  onClick={() => {
-                    setClosingTarget(item);
-                    setNote("");
-                  }}
+                  status="primary"
+                  variant={item.status === "Resolved" ? "outline" : "default"}
+                  block
+                  onClick={() => openHandle(item)}
                 >
-                  {item.resolved ? "View Log" : "Resolve"}
+                  {item.status === "Resolved" ? "View Timeline" : "Report Fix / Reassign"}
                 </MpButton>
-              </MpSpace>
-            }
-          />
+              }
+            />
+          </MpSwipeCell>
         ))}
       </MpSpace>
 
-      <MpActionSheet
-        open={!!sheetTarget}
-        title={sheetTarget ? `Quick Triage · ${sheetTarget.id}` : "Quick Triage"}
-        actions={[
-          { name: "Acknowledge arrival on site" },
-          { name: "Trigger edge controller self-test" },
-          { name: "Escalate to Tier-2 electrical specialist" },
-        ]}
-        onOpenChange={(open) => !open && setSheetTarget(null)}
-        onSelect={(action) => {
-          if (sheetTarget) {
-            setAlarms((prev) =>
-              prev.map((a) =>
-                a.id === sheetTarget.id ? { ...a, logs: [`Just now Action: ${action.name}`, ...a.logs] } : a,
-              ),
-            );
-            Message.info(`Executed: ${action.name}`);
-          }
-          setSheetTarget(null);
-        }}
-      />
-
-      <MpPopup open={!!closingTarget} placement="bottom" onOpenChange={(open) => !open && setClosingTarget(null)}>
-        {closingTarget && (
+      <MpPopup open={popupOpen} placement="bottom" onOpenChange={setPopupOpen}>
+        {active && (
           <MpCard
-            title={`Repair Closure · ${closingTarget.id}`}
+            title={`Field Action · ${active.id}`}
             footer={
               <MpSpace direction="column" block size="xs">
-                {!closingTarget.resolved && (
-                  <MpButton status="primary" variant="default" block onClick={closeTicket}>
-                    Confirm Recovery & Close
+                {active.status !== "Resolved" && (
+                  <MpButton status="primary" variant="default" block onClick={resolveTicket}>
+                    Resolve Ticket
                   </MpButton>
                 )}
-                <MpButton variant="outline" block onClick={() => setClosingTarget(null)}>
+                <MpButton variant="outline" block onClick={() => setPopupOpen(false)}>
                   Close
                 </MpButton>
               </MpSpace>
             }
           >
             <MpSpace direction="column" block size="sm">
-              <MpCell title="Station" border>{closingTarget.station}</MpCell>
-              <MpCell title="Telemetry" border>{closingTarget.metric}</MpCell>
-              {!closingTarget.resolved && (
-                <MpTextarea
-                  aria-label="Field Resolution Note"
-                  value={note}
-                  placeholder="Record field repair steps and verification reading"
-                  onValueChange={(val) => setNote(val ?? "")}
-                />
+              {active.status !== "Resolved" && (
+                <MpForm layout="vertical">
+                  <MpFormItem label="Reassign">
+                    <MpSpace align="center" block>
+                      <MpPeopleSelect
+                        aria-label="Reassign"
+                        value={assignee}
+                        options={engineers}
+                        onValueChange={(val) => setAssignee(String(val ?? "Noah"))}
+                      />
+                      <MpButton size="sm" variant="outline" onClick={reassign}>
+                        Assign
+                      </MpButton>
+                    </MpSpace>
+                  </MpFormItem>
+                  <MpFormItem label="Field Photo">
+                    <MpUpload
+                      aria-label="Field Photo"
+                      value={photos}
+                      maxFiles={3}
+                      autoUpload={false}
+                      onChange={(files) => setPhotos(files ?? [])}
+                    />
+                  </MpFormItem>
+                  <MpFormItem label="Resolution Note">
+                    <MpTextarea
+                      aria-label="Resolution Note"
+                      value={note}
+                      placeholder="Describe fix"
+                      onValueChange={(val) => setNote(val ?? "")}
+                    />
+                  </MpFormItem>
+                </MpForm>
               )}
-              <MpTimeline>
-                {closingTarget.logs.map((entry, idx) => (
-                  <MpTimelineItem key={idx}>{entry}</MpTimelineItem>
-                ))}
-              </MpTimeline>
+
+              <MpSection title="Timeline">
+                <MpTimeline>
+                  {active.logs.map((log, i) => (
+                    <MpTimelineItem key={i}>{log}</MpTimelineItem>
+                  ))}
+                </MpTimeline>
+              </MpSection>
             </MpSpace>
           </MpCard>
         )}

@@ -15,7 +15,7 @@ export default function ExportMenu() {
     <MpMenu modelValue={format} options={[
       {label:"CSV", value:"CSV"}, {label:"PDF", value:"PDF"}
     ]} onSelect={value => setFormat(String(value))}>
-      <button type="button">Export format</button>
+      <MpButton>Export format</MpButton>
     </MpMenu>
     <output>Selected format {format}</output>
   </section>;

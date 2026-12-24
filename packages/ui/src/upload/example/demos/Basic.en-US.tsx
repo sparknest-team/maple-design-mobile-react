@@ -1,9 +1,8 @@
-import { enUS } from "@maple-design/ui-react/locale";
+import { useState } from 'react'
+import type { UploadFileItem } from '@maple-design/ui-react/upload'
 
 export default function Basic() {
-  return <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}><UploaderExample /></MpLocaleProvider>;
-}
+  const [files, setFiles] = useState<UploadFileItem[]>([])
 
-function UploaderExample() {
-  return <MpUpload aria-label="Expense attachments" multiple autoUpload={false} resolveType="file" />;
+  return <MpUpload value={files} onValueChange={setFiles} multiple />
 }

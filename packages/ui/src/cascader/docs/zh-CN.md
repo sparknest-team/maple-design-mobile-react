@@ -4,7 +4,7 @@
 
 使用 `Cascader` 逐级选择配送区域。打开字段，选择区域后再选择站点。`pathMode` 让 `onChange` 收到从区域到站点的完整值数组。多选模式默认在确认后提交。需要始终显示选项时，可单独渲染 `CascaderPanel`。
 
-[配送区域完整示例](../example/demos/CascaderDemo.zh-CN.tsx)
+[地区路径选择示例](../example/demos/SelectionModes.zh-CN.tsx)
 
 第二个字段支持直接输入站点名称。按 ↓ 高亮匹配站点，再按 Enter 选中完整路径。第三个字段预选了两个停靠站，使用标签的移除按钮即可单独取消该站点。
 
@@ -40,8 +40,8 @@
 
 [按需加载、重试与过期回调](../example/demos/load-more.zh-CN.tsx)
 
-[在自定义按钮上打开级联菜单](../example/demos/CascaderInlineMenu.zh-CN.tsx)
+[独立选择面板](../example/demos/PanelReview.zh-CN.tsx)
 
 ## 输入法搜索
 
-输入法组词结束后才发布搜索词并执行远程搜索。[查看完整示例](../example/demos/SearchComposition.zh-CN.tsx)
+输入法组词结束后才发布搜索词并执行远程搜索。

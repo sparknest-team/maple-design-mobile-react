@@ -1,4 +1,6 @@
-## 选择地区
+逐级选择地区、部门等树形数据。
+
+## 基础示例
 
 ### 保存完整路径
 
@@ -6,11 +8,13 @@
 
 <demo src="../example/demos/SelectionModes.zh-CN.tsx"></demo>
 
-### 只保存末级值
+## 外观与状态
 
-绑定值只包含最后选中的编码。不同分支可能使用相同编码时，请开启 `path-mode` 保存完整路径。
+### 字段外观
 
-<demo src="../example/demos/RegionLeafValue.zh-CN.tsx"></demo>
+<demo src="../example/demos/FieldAppearance.zh-CN.tsx"></demo>
+
+## 选择模式与路径
 
 ### 多选与确认
 
@@ -18,42 +22,39 @@
 
 <demo src="../example/demos/RegionMultiple.zh-CN.tsx"></demo>
 
-### 确认相同的已保存路径
+### 只保存末级值
 
-取消勾选北区，再勾选北区并确认。同一组路径继续保留，保存次数仍为零。
+绑定值只包含最后选中的编码。不同分支可能使用相同编码时，请开启 `pathMode` 保存完整路径。
 
-<demo src="../example/demos/PickupRouteDraft.zh-CN.tsx"></demo>
+<demo src="../example/demos/RegionLeafValue.zh-CN.tsx"></demo>
 
-### 严格选择模式
-
-勾选父项可选中所有可用子项。开启严格模式后再次勾选父项，仅保存父项自己的值。
-
-<demo src="../example/demos/StrictBranchSelection.zh-CN.tsx"></demo>
-
-### 管理已选路径
-
-点击已选数量查看、移除或清空草稿中的路径。清空时保留已禁用的码头。首次确认会模拟保存失败，保留草稿供重试。
-
-<demo src="../example/demos/ManageSelectedPaths.zh-CN.tsx"></demo>
-
-
-## 外观与状态
-
-### 字段外观
-
-<demo src="../example/demos/FieldAppearance.zh-CN.tsx"></demo>
-
-## 搜索与编辑
+## 搜索与展示
 
 ### 按路径搜索
 
-默认按路径上的名称匹配。设置 `searchFields={["label", "value"]}` 可同时搜索名称和编码。
+默认按路径上的名称匹配。设置 `searchFields={['label', 'value']}` 可同时搜索名称和编码。
 
 <demo src="../example/demos/CaseSensitiveSearch.zh-CN.tsx"></demo>
 
-### 输入法搜索
+### 独立选择面板
 
-<demo src="../example/demos/SearchComposition.zh-CN.tsx"></demo>
+直接在页面中展示选项。切换多选和路径模式，观察下方绑定值。
+
+<demo src="../example/demos/PanelReview.zh-CN.tsx"></demo>
+
+## 交互与控制
+
+### 禁用、只读与错误状态
+
+<demo src="../example/demos/FieldStates.zh-CN.tsx"></demo>
+
+## 配置与组合
+
+### 控制弹层的位置
+
+用 `triggerProps` 设置位置和偏移，用 `open` 与 `onOpenChange` 控制展开。
+
+<demo src="../example/demos/PopupControl.zh-CN.tsx"></demo>
 
 ### 只从图标展开
 
@@ -65,48 +66,16 @@
 
 <demo src="../example/demos/OpenTriggerTarget.zh-CN.tsx"></demo>
 
-### 编辑入口的加载反馈
-
-<demo src="../example/demos/PopupReferenceLoading.zh-CN.tsx"></demo>
-
-### 禁用、只读与错误状态
-
-<demo src="../example/demos/FieldStates.zh-CN.tsx"></demo>
-
-### 控制弹层的位置
-
-用 `triggerProps` 设置位置和偏移，用 `open / onOpenChange` 控制展开。
-
-<demo src="../example/demos/PopupControl.zh-CN.tsx"></demo>
-
-## 异步数据与独立面板
+## 异步加载与回显
 
 ### 按需加载下一级
+
+展开分组后调用 `done(children)` 填入子项。请求失败时调用 `done()`，用户可以再次展开重试。
 
 <demo src="../example/demos/load-more.zh-CN.tsx"></demo>
 
 ### 用已保存的 ID 显示设备名称
 
+先有设备路径，再加载选项。通过 `fieldNames` 指定接口中的名称、编码和子节点字段。
+
 <demo src="../example/demos/async-devices.zh-CN.tsx"></demo>
-
-### 从自定义按钮打开选择面板
-
-<demo src="../example/demos/CascaderInlineMenu.zh-CN.tsx"></demo>
-
-### 独立选择面板
-
-直接在页面中展示选项。切换多选和路径模式，观察下方绑定值。
-
-<demo src="../example/demos/PanelReview.zh-CN.tsx"></demo>
-
-### 独立虚拟选择面板
-
-聚焦首项后按向上方向键跳到末项，再按一次会跳过禁用的库区 58。可切换多选和路径保存，或展开按需加载的库区。
-
-<demo src="../example/demos/VirtualPanel.zh-CN.tsx"></demo>
-
-### 替换正在加载的分支
-
-打开港口并点击原泊位发起加载。替换选项后点击新泊位，先交付旧请求，再交付当前请求。界面只显示新泊位子项。
-
-<demo src="../example/demos/ChildSourceReplacement.zh-CN.tsx"></demo>

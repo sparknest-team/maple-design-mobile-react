@@ -1,22 +1,86 @@
 import { useState } from "react";
 
+const variants = ["filled", "outline", "standard"] as const;
+const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
 const types = ["input", "textarea"] as const;
-const statuses = ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"] as const;
-const people = [{ value: "lin", label: "陈琳" }, { value: "ada", label: "艾达" }];
+const statuses = [
+  "default",
+  "primary",
+  "secondary",
+  "tertiary",
+  "info",
+  "success",
+  "warning",
+  "danger",
+] as const;
+const options = [
+  { value: "lin", label: "陈琳" },
+  { value: "ada", label: "艾达" },
+];
 
 export default function Appearance() {
+  const [variant, setVariant] = useState<(typeof variants)[number]>("outline");
+  const [size, setSize] = useState<(typeof sizes)[number]>("md");
   const [type, setType] = useState<(typeof types)[number]>("input");
   const [status, setStatus] = useState<(typeof statuses)[number]>("default");
-  const [axis, setAxis] = useState("status");
+  const [axis, setAxis] = useState("variant");
   const [value, setValue] = useState<string | null>("@陈琳 ");
   const samples =
-    axis === "type"
-      ? types.map((sample) => ({ label: sample, type: sample, status }))
-      : statuses.map((sample) => ({ label: sample, type, status: sample }));
+    axis === "variant"
+      ? variants.map((sample) => ({
+          label: sample,
+          variant: sample,
+          size,
+          type,
+          status,
+        }))
+      : axis === "size"
+        ? sizes.map((sample) => ({
+            label: sample,
+            variant,
+            size: sample,
+            type,
+            status,
+          }))
+        : axis === "type"
+          ? types.map((sample) => ({
+              label: sample,
+              variant,
+              size,
+              type: sample,
+              status,
+            }))
+          : statuses.map((sample) => ({
+              label: sample,
+              variant,
+              size,
+              type,
+              status: sample,
+            }));
 
   return (
     <MpSpace direction="column" size={16}>
       <MpForm layout="vertical">
+        <MpFormItem layout="vertical" size="sm" label="variant">
+          <MpRadioGroup
+            aria-label="variant"
+            variant="enclosed"
+            size="sm"
+            options={[...variants]}
+            value={variant}
+            onValueChange={(next) => setVariant(next as typeof variant)}
+          />
+        </MpFormItem>
+        <MpFormItem layout="vertical" size="sm" label="size">
+          <MpRadioGroup
+            aria-label="size"
+            variant="enclosed"
+            size="sm"
+            options={[...sizes]}
+            value={size}
+            onValueChange={(next) => setSize(next as typeof size)}
+          />
+        </MpFormItem>
         <MpFormItem layout="vertical" size="sm" label="type">
           <MpRadioGroup
             aria-label="type"
@@ -38,17 +102,20 @@ export default function Appearance() {
           />
         </MpFormItem>
       </MpForm>
-      <p>选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。</p>
+      <p>
+        选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。
+      </p>
       <MpRadioGroup
         aria-label="对比配置"
-        options={["type", "status"]}
+        options={["variant", "size", "type", "status"]}
         value={axis}
         onValueChange={(next) => setAxis(String(next))}
       />
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
+          gridTemplateColumns:
+            "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
           gap: 20,
           minWidth: 0,
           maxWidth: "100%",
@@ -64,13 +131,24 @@ export default function Appearance() {
                   fontSize: "0.875em",
                   padding: "3px 6px",
                   borderRadius: 4,
-                  backgroundColor: "rgba(142, 150, 170, 0.14)", color: "inherit",
+                  backgroundColor: "rgba(142, 150, 170, 0.14)",
+                  color: "inherit",
                 }}
               >
                 {`${axis}=${sample.label}`}
               </code>
             </p>
-            <MpMention aria-label={axis + "=" + sample.label} options={people} placeholder="输入 @ 提及同事" type={sample.type} status={sample.status} value={value ?? ""} onValueChange={setValue} />
+            <MpMention
+              aria-label={`${axis}=${sample.label}`}
+              options={options}
+              placeholder="输入 @ 提及同事"
+              variant={sample.variant}
+              size={sample.size}
+              type={sample.type}
+              status={sample.status}
+              value={value ?? ""}
+              onValueChange={setValue}
+            />
           </section>
         ))}
       </div>

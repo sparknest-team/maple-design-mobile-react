@@ -7,22 +7,20 @@ export default function DateRangeLimits() {
   const [value, setValue] = useState<CalendarSelection>(["2026/09/10", "2026/09/15"]);
 
   return (
-    <section aria-label="日期范围限制">
-      <p>选择 2026 年 9 月内的日期。星期日可以作为开始日期。结束日期必须选择其他日期。确认后提交，按 Escape 取消草稿。</p>
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       <MpDateRange
         editMode="popup"
         aria-label="日期范围限制"
-        rangeGrouping="endpoint"
-        placeholder={["开始日期", "结束日期"]}
         value={value}
         onValueChange={setValue}
-        format="DD-MM-YYYY"
         valueFormat="YYYY/MM/DD"
+        format="DD-MM-YYYY"
         min="2026/09/01"
         max="2026/09/30"
         disabledDate={(date, side) => side === "end" && date.getDay() === 0}
       />
-      <p>已提交值 <output>{JSON.stringify(value)}</output></p>
-    </section>
+      <p style={{ margin: 0 }}>仅可选九月，结束日期不能是周日。确认提交，取消丢弃草稿。</p>
+      <output>{JSON.stringify(value)}</output>
+    </div>
   );
 }

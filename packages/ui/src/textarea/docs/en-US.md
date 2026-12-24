@@ -25,22 +25,25 @@ export default function DeliveryInstructions() {
   const [notes, setNotes] = useState<string | null>("");
   const [submitted, setSubmitted] = useState("");
   return (
-    <form onSubmit={event => {
-      event.preventDefault();
-      setSubmitted(String(new FormData(event.currentTarget).get("deliveryNotes") ?? ""));
-    }}>
+    <MpForm model={{ deliveryNotes: notes }} onSubmit={() => setSubmitted(notes ?? "")}>
       <MpTextarea aria-label="Delivery instructions" placeholder="Enter a delivery time or access code" hint={false}
         name="deliveryNotes" wrap="soft"
         value={notes} onValueChange={setNotes} autoSize={{ minRows: 2, maxRows: 5 }}
         maxLength={120} showWordLimit clearable
         wordLength={text => Array.from(text).length}
         wordSlice={(text, limit) => Array.from(text).slice(0, limit).join("")}
-        renderClearIcon={({ buttonProps }) => (
-          <button {...buttonProps} aria-label="Clear delivery instructions"><span aria-hidden="true">×</span></button>
+        renderClearIcon={({ clear, buttonProps }) => (
+          <MIconError
+            role="button"
+            tabIndex={0}
+            aria-label="Clear delivery instructions"
+            onMouseDown={event => buttonProps.onMouseDown?.(event as unknown as React.MouseEvent<HTMLButtonElement>)}
+            onClick={event => clear(event as unknown as React.MouseEvent<HTMLButtonElement>)}
+          />
         )} />
-      <button type="submit">Submit delivery instructions</button>
+      <MpButton htmlType="submit">Submit delivery instructions</MpButton>
       <output aria-live="polite" style={{ whiteSpace: "pre-line" }}>{submitted}</output>
-    </form>
+    </MpForm>
   );
 }
 ```
@@ -72,7 +75,7 @@ export default function HandoverNotes() {
   const [notes, setNotes] = useState<string | null>("Check shelves");
   return <>
     <p>Enter inserts a line. Clear restores the handover template. Confirm saves it and Escape keeps the previous note.</p>
-    <button type="button" onClick={() => editor.current?.select()}>Select handover notes</button>
+    <MpButton onClick={() => editor.current?.select()}>Select handover notes</MpButton>
     <MpTextarea instanceRef={editor} aria-label="Handover notes" editMode="popup" value={notes} onChange={setNotes}
       clearable defaultValue="Check the handover list" maxLength={80} showWordLimit />
     <output aria-live="polite" style={{ whiteSpace: "pre-line" }}>{notes ?? "No handover notes"}</output>

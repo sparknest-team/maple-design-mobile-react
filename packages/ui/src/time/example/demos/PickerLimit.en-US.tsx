@@ -9,7 +9,7 @@ export default function PickerLimit() {
   const [time, setTime] = useState("10:30:40");
 
   return (
-    <MpSpace direction="column" size={12} style={{ width: "100%" }}>
+    <section className="wheel-boundary-demo" style={{ display: "grid", gap: 12, width: "100%" }}>
       <p style={{ margin: 0 }}>Wheel mode: 10:30:38–18:40:22 inclusive, combined with disabled rules.</p>
       <MpTimePicker
         value={time}
@@ -22,6 +22,6 @@ export default function PickerLimit() {
         disabledSeconds={disabledSeconds}
       />
       <p role="status" style={{ margin: 0 }}>Model: {time}</p>
-    </MpSpace>
+    </section>
   );
 }

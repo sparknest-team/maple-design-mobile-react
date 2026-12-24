@@ -1,158 +1,184 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Message } from "@maple-design/ui-react";
 
-interface MobileApproval {
+interface ApprovalOrder {
   id: string;
   title: string;
   applicant: string;
-  scope: string;
+  detail: string;
+  status: "待审批" | "已通过" | "已驳回";
   step: number;
-  status: "pending" | "approved" | "rejected";
-  remark: string;
+  comment: string;
 }
 
-const initialOrders: MobileApproval[] = [
+const initialOrders: ApprovalOrder[] = [
   {
     id: "APR-301",
-    title: "华东大区晚高峰动态服务费上调方案",
-    applicant: "孟帅",
-    scope: "涉及 28 座超充站 · +0.15 元/kWh",
+    title: "华东超充站高峰服务费调整",
+    applicant: "陈琳 · 场站运营组",
+    detail: "0.45 → 0.38 元/kWh",
+    status: "待审批",
     step: 2,
-    status: "pending",
-    remark: "待华东区域运营主管签署复核意见",
+    comment: "",
   },
   {
-    id: "APR-305",
-    title: "深圳南山站增补 2 组 100kWh 备品电池包",
-    applicant: "林悦",
-    scope: "预算 ¥ 168,000 · 紧急备库",
+    id: "APR-302",
+    title: "嘉定仓液冷枪线应急申领",
+    applicant: "吴甲明 · 现场排障组",
+    detail: "申领 4 套液冷终端组件",
+    status: "待审批",
     step: 2,
-    status: "pending",
-    remark: "仓储中心已核实当前可用备品低于安全线",
+    comment: "",
+  },
+  {
+    id: "APR-300",
+    title: "OCC 看板只读权限申请",
+    applicant: "孟帅 · 平台架构组",
+    detail: "角色 occ:viewer",
+    status: "已通过",
+    step: 3,
+    comment: "同意授权",
   },
 ];
 
 export default function ProjectApproval() {
+  const [tab, setTab] = useState("pending");
+  const [popupOpen, setPopupOpen] = useState(false);
+  const [currentId, setCurrentId] = useState<string | null>(null);
+  const [remark, setRemark] = useState("");
   const [orders, setOrders] = useState(initialOrders);
-  const [activeId, setActiveId] = useState<string | number>("APR-301");
-  const [rejectOpen, setRejectOpen] = useState(false);
-  const [reason, setReason] = useState("");
 
-  const current = orders.find((o) => o.id === activeId) ?? orders[0];
+  const current = orders.find((o) => o.id === currentId) ?? null;
 
-  function approveCurrent() {
+  const visibleOrders = useMemo(
+    () => orders.filter((o) => (tab === "pending" ? o.status === "待审批" : o.status !== "待审批")),
+    [orders, tab],
+  );
+
+  function openDetail(item: ApprovalOrder) {
+    setCurrentId(item.id);
+    setRemark("");
+    setPopupOpen(true);
+  }
+
+  function decide(pass: boolean) {
+    if (!current) return;
+    if (!pass && !remark.trim()) {
+      Message.warning("驳回时请填写修改意见");
+      return;
+    }
+    const nextStatus = pass ? "已通过" : "已驳回";
+    const nextComment = remark.trim() || "同意执行";
     setOrders((prev) =>
       prev.map((o) =>
         o.id === current.id
-          ? { ...o, step: 3, status: "approved", remark: "区域主管已移动端签批通过，自动下发生效" }
+          ? {
+              ...o,
+              status: nextStatus,
+              step: pass ? 3 : 2,
+              comment: nextComment,
+            }
           : o,
       ),
     );
-    Message.success(`单据 ${current.id} 已签批通过`);
-  }
-
-  function rejectCurrent() {
-    if (!reason.trim()) {
-      Message.warning("请填写驳回修改意见");
-      return;
-    }
-    setOrders((prev) =>
-      prev.map((o) =>
-        o.id === current.id ? { ...o, status: "rejected", remark: `已驳回：${reason.trim()}` } : o,
-      ),
-    );
-    setRejectOpen(false);
-    setReason("");
-    Message.info(`单据 ${current.id} 已退回修改`);
+    setPopupOpen(false);
+    Message.success(`${current.id} ${nextStatus}`);
   }
 
   return (
     <MpSpace direction="column" block size="md">
       <MpCard>
-        <MpPageHeader title="移动审批与流程签批">
-          纵向节点完整呈现会签上下文，单手快速完成通过或退回留痕
+        <MpPageHeader title="移动流程审批中心" showBack={false}>
+          碎片化快速核对变更摘要、查看纵向审批链路并签署意见
         </MpPageHeader>
       </MpCard>
 
-      <MpTabs variant="capsule" value={activeId} hideContent onValueChange={setActiveId}>
-        {orders.map((item) => (
-          <MpTabs.TabPane key={item.id} name={item.id} title={`${item.id} (${item.status === "pending" ? "待审" : item.status === "approved" ? "已过" : "驳回"})`} />
-        ))}
+      <MpTabs value={tab} tabListAriaLabel="审批状态" hideContent onValueChange={(val) => setTab(String(val))}>
+        <MpTabPane name="pending" title="待我审批" />
+        <MpTabPane name="done" title="我已处理" />
       </MpTabs>
 
-      <MpCard
-        title={current.title}
-        subtitle={current.id}
-        titleAction={
-          <MpTag
-            size="sm"
-            color={current.status === "approved" ? "green" : current.status === "rejected" ? "red" : "brand"}
-          >
-            {current.status === "approved" ? "已通过" : current.status === "rejected" ? "已驳回" : "待签批"}
-          </MpTag>
-        }
-      >
-        <MpCell title="申请人" border>{current.applicant}</MpCell>
-        <MpCell title="影响范围" border>{current.scope}</MpCell>
-        <MpCell title="风控预检">规则冲突与预算额度校验通过</MpCell>
-      </MpCard>
-
-      <MpCard title="审批流转进度">
-        <MpSteps
-          orientation="vertical"
-          modelValue={current.step}
-          status={current.status === "rejected" ? "error" : current.status === "approved" ? "finish" : "process"}
-        >
-          <MpSteps.Step title="提交变更申请" description={`09:40 · ${current.applicant} 发起审批单并锁定快照`} />
-          <MpSteps.Step title="区域主管复核" description={current.remark} />
-          <MpSteps.Step title="自动下发生效" description="归档审计流水并推送生效回执至企业微信" />
-        </MpSteps>
-      </MpCard>
-
-      <MpSafeArea edges={["bottom"]}>
-        <MpSpace block>
-          <MpButton
-            variant="outline"
-            status="danger"
-            block
-            disabled={current.status !== "pending"}
-            onClick={() => setRejectOpen(true)}
-          >
-            驳回修改
-          </MpButton>
-          <MpButton
-            status="primary"
-            variant="default"
-            block
-            disabled={current.status !== "pending"}
-            onClick={approveCurrent}
-          >
-            审批通过
-          </MpButton>
+      {visibleOrders.length === 0 ? (
+        <MpEmpty description="暂无待审批单据" />
+      ) : (
+        <MpSpace direction="column" block size="sm">
+          {visibleOrders.map((item) => (
+            <MpCard
+              key={item.id}
+              title={item.title}
+              subtitle={`${item.applicant} · ${item.detail}`}
+              titleAction={
+                <MpTag
+                  color={item.status === "已通过" ? "green" : item.status === "已驳回" ? "red" : "brand"}
+                  size="sm"
+                >
+                  {item.status}
+                </MpTag>
+              }
+              footer={
+                <MpButton
+                  size="sm"
+                  status={item.status === "待审批" ? "primary" : "default"}
+                  variant={item.status === "待审批" ? "default" : "outline"}
+                  block
+                  onClick={() => openDetail(item)}
+                >
+                  {item.status === "待审批" ? "去审批" : "查看详情"}
+                </MpButton>
+              }
+            />
+          ))}
         </MpSpace>
-      </MpSafeArea>
+      )}
 
-      <MpPopup open={rejectOpen} placement="bottom" onOpenChange={setRejectOpen}>
-        <MpCard
-          title={`驳回单据 · ${current.id}`}
-          footer={
-            <MpSpace direction="column" block size="xs">
-              <MpButton status="danger" variant="default" block onClick={rejectCurrent}>
-                确认退回修改
-              </MpButton>
-              <MpButton variant="outline" block onClick={() => setRejectOpen(false)}>
-                取消
-              </MpButton>
+      <MpPopup open={popupOpen} placement="bottom" onOpenChange={setPopupOpen}>
+        {current && (
+          <MpCard
+            title={current.title}
+            footer={
+              current.status === "待审批" ? (
+                <MpSpace direction="column" block size="xs">
+                  <MpButton status="primary" variant="default" block onClick={() => decide(true)}>
+                    审批通过
+                  </MpButton>
+                  <MpButton status="danger" variant="outline" block onClick={() => decide(false)}>
+                    驳回修改
+                  </MpButton>
+                </MpSpace>
+              ) : (
+                <MpButton variant="outline" block onClick={() => setPopupOpen(false)}>
+                  关闭
+                </MpButton>
+              )
+            }
+          >
+            <MpSpace direction="column" block size="sm">
+              <MpSteps
+                orientation="vertical"
+                modelValue={current.step}
+                status={
+                  current.status === "已通过" ? "finish" : current.status === "已驳回" ? "error" : "process"
+                }
+              >
+                <MpStep description="申请人已提交变更明细">发起审批申请</MpStep>
+                <MpStep description="部门主管核对影响范围与权限">主管复核审批</MpStep>
+                <MpStep description="系统自动下发配置并归档">策略归档生效</MpStep>
+              </MpSteps>
+              <MpCell title="单据编号" border>{current.id}</MpCell>
+              <MpCell title="申请人" border>{current.applicant}</MpCell>
+              <MpCell title="变更摘要" border>{current.detail}</MpCell>
+              {current.comment && <MpCell title="签署意见">{current.comment}</MpCell>}
+              {current.status === "待审批" && (
+                <MpTextarea
+                  aria-label="审批意见"
+                  value={remark}
+                  placeholder="填写审批意见（驳回必填）"
+                  onValueChange={(val) => setRemark(val ?? "")}
+                />
+              )}
             </MpSpace>
-          }
-        >
-          <MpTextarea
-            aria-label="驳回修改意见"
-            value={reason}
-            placeholder="请输入需补充的测算依据或修改建议"
-            onValueChange={(val) => setReason(val ?? "")}
-          />
-        </MpCard>
+          </MpCard>
+        )}
       </MpPopup>
     </MpSpace>
   );

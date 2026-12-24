@@ -1,16 +1,49 @@
-import { zhCN } from "@maple-design/ui-react/locale";
+import type { CSSProperties } from "react";
+
+const title = "项目进度总览：本季度各团队的交付计划与关键里程碑";
+const description = "查看各团队的交付时间、任务依赖，以及下个阶段需要关注的里程碑。";
+
+const buttonStyle: CSSProperties = {
+  width: "100%",
+  minWidth: 0,
+  height: "auto",
+  minHeight: 0,
+  padding: 0,
+  color: "inherit",
+  font: "inherit",
+  justifyContent: "flex-start",
+  textAlign: "start",
+};
+
+const ellipsisStyle: CSSProperties = {
+  display: "block",
+  width: "100%",
+  minWidth: 0,
+  overflow: "hidden",
+  whiteSpace: "nowrap",
+  textOverflow: "ellipsis",
+};
 
 export default function CardLongTitle() {
-  const title = "项目概览与跨团队交付计划、排期及重要说明";
-  const description = "交付说明包含关键节点、跨团队依赖和本周待处理事项。";
-  const ellipsis = { display: "block", maxWidth: 220, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" as const };
   return (
-    <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}>
-      <MpCard headingLevel={3} style={{ maxWidth: 295 }}
-        title={<MpTooltip content={title}><span tabIndex={0} style={ellipsis}>{title}</span></MpTooltip>}
-        description={<MpTooltip content={description}><span tabIndex={0} style={ellipsis}>{description}</span></MpTooltip>}>
-        聚焦标题或描述，查看完整内容。
-      </MpCard>
-    </MpLocaleProvider>
+    <MpCard
+      style={{ width: "100%", maxWidth: 280 }}
+      title={
+        <MpTooltip content={title} trigger="click">
+          <MpButton variant="text" style={buttonStyle}>
+            <span style={ellipsisStyle}>{title}</span>
+          </MpButton>
+        </MpTooltip>
+      }
+      description={
+        <MpTooltip content={description} trigger="click">
+          <MpButton variant="text" style={buttonStyle}>
+            <span style={ellipsisStyle}>{description}</span>
+          </MpButton>
+        </MpTooltip>
+      }
+    >
+      点按标题或说明，即可查看全文。
+    </MpCard>
   );
 }

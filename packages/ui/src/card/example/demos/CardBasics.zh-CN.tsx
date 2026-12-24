@@ -1,11 +1,18 @@
-import { zhCN } from "@maple-design/ui-react/locale";
-
 export default function CardBasics() {
   return (
-    <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}>
-      <MpCard title="配送信息" subtitle="本周五送达" headingLevel={3}>
-        前台会在送达时通知你。
+    <MpSpace direction="column" style={{ width: "100%" }}>
+      <MpCard title="项目概览" description="让团队成员保持同步。" />
+      <MpCard
+        title="项目概览"
+        subtitle="今日更新"
+        description="让团队成员保持同步。"
+        topDivider
+        bottomDivider
+        titleAction={<MpButton size="sm">更多</MpButton>}
+        footer={<MpButton status="primary">查看详情</MpButton>}
+      >
+        发布检查清单与项目动态。
       </MpCard>
-    </MpLocaleProvider>
+    </MpSpace>
   );
 }

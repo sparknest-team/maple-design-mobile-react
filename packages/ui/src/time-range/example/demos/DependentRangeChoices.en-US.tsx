@@ -11,7 +11,7 @@ export default function DependentRangeChoices() {
 
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%" }}>
-      <p style={{ margin: 0 }}>Allowed range 10:30:38–11:30:02. Minutes and seconds follow the chosen hour; blocking all hours disables confirmation.</p>
+      <p style={{ margin: 0 }}>Inclusive 10:30:38–11:30:02. Change the hour to see dependent minutes and seconds; blocking all hours prevents confirmation.</p>
       <MpButton onClick={() => setLocked(current => !current)}>
         {locked ? "Restore choices" : "Block all hours"}
       </MpButton>

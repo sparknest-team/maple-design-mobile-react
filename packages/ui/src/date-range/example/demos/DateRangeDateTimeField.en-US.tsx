@@ -8,10 +8,13 @@ export default function DateRangeDateTimeField() {
 
   return (
     <MpSpace direction="column" size="lg">
-      <p>Select Start or End at the top, then pick a half-hour slot beside the calendar for that endpoint. Now sets the active endpoint to the current date and time.</p>
+      <p>
+        Select Start or End above, then choose a half-hour time beside the calendar. Now sets that endpoint to the
+        current date and time.
+      </p>
       <MpDateRange
         editMode="popup"
-        aria-label="Date-time range"
+        aria-label="Date and time range"
         value={dateTimeRange}
         onValueChange={setDateTimeRange}
         rangeGrouping="endpoint"
@@ -19,10 +22,9 @@ export default function DateRangeDateTimeField() {
         timeFields={["hour", "minute"]}
         format="YYYY-MM-DD HH:mm"
         valueFormat="YYYY-MM-DD HH:mm"
-        placeholder="Select date-time range"
+        placeholder="Select date and time range"
         clearable
       />
-      <p>Selected: <output>{Array.isArray(dateTimeRange) && dateTimeRange.length ? dateTimeRange.join(" ~ ") : "None"}</output></p>
     </MpSpace>
   );
 }

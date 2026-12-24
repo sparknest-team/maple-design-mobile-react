@@ -54,9 +54,9 @@ export default function BreadcrumbRoutes() {
           route === routes[routes.length - 1] ? (
             <span>{route.label}</span>
           ) : (
-            <a href={routeHref(route.label)} onClick={onNavigate}>
+            <MpLink href={routeHref(route.label)} onClick={onNavigate}>
               {route.label}
-            </a>
+            </MpLink>
           )
         }
       />

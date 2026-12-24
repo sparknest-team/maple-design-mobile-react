@@ -17,7 +17,15 @@ export default function SignatureCustom() {
         <MpButton status="primary" onClick={() => setSignature(pad.current?.confirm() ?? "")}>Confirm</MpButton>
         <MpButton status="primary" onClick={reset}>Reset</MpButton>
       </MpSpace>
-      {signature && <img style={{ marginTop: 10 }} src={signature} alt="Signature preview" />}
+      {signature && (
+        <MpImage
+          style={{ marginTop: 10 }}
+          src={signature}
+          alt="Signature preview"
+          objectFit="cover"
+          previewDisabled
+        />
+      )}
     </>
   );
 }

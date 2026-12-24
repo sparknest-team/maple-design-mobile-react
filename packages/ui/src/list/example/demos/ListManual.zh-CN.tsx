@@ -1,9 +1,15 @@
-const contacts = ["周青", "陈晨", "林琳"];
+const items = [
+  { name: "Alice", value: "138 0000 0001" },
+  { name: "Bob", value: "138 0000 0002" },
+  { name: "Carol", value: "138 0000 0003" },
+];
 
 export default function ListManual() {
   return (
-    <MpList size="lg" header="紧急联系人">
-      {contacts.map(contact => <MpListItem key={contact}>{contact}</MpListItem>)}
+    <MpList size="lg">
+      {items.map((item) => (
+        <MpListItem key={item.name}>{item.name}</MpListItem>
+      ))}
     </MpList>
   );
 }

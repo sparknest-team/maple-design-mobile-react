@@ -2,18 +2,22 @@ import { useState } from "react";
 import type { TabsName } from "@maple-design/ui-react/tabs";
 
 export default function Controlled() {
-  const [value, setValue] = useState<TabsName>("overview");
-  const [allowChange, setAllowChange] = useState(true);
+  const [active, setActive] = useState<TabsName>("first");
   return (
-    <section>
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
-        <MpButton size="sm" onClick={() => setValue("tracking")}>打开物流页</MpButton>
-        <MpCheckbox checked={allowChange} onValueChange={next => setAllowChange(next === true)}>接受标签切换请求</MpCheckbox>
-      </div>
-      <MpTabs tabListAriaLabel="配送进度" value={value} onChange={name => { if (allowChange) setValue(name); }}>
-        <MpTabs.TabPane name="overview" title="概览">订单已确认。</MpTabs.TabPane>
-        <MpTabs.TabPane name="tracking" title="物流">包裹已从仓库发出。</MpTabs.TabPane>
+    <>
+      <MpTabs value={active} onValueChange={setActive}>
+        <MpTabsNavs aria-label="步骤">
+          <MpTabNav name="first" title="第一步" />
+          <MpTabNav name="second" title="第二步" />
+        </MpTabsNavs>
+        <MpTabsItems>
+          <MpTabItem name="first">填写信息</MpTabItem>
+          <MpTabItem name="second">确认信息</MpTabItem>
+        </MpTabsItems>
       </MpTabs>
-    </section>
+      <MpButton onClick={() => setActive(prev => (prev === "first" ? "second" : "first"))}>
+        切换到下一步
+      </MpButton>
+    </>
   );
 }

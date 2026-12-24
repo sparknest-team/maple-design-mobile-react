@@ -9,25 +9,53 @@ export default function InteractionSession() {
   const [starts, setStarts] = useState(0);
   const [ends, setEnds] = useState<SliderModelValue[]>([]);
 
-  return <div style={{ width: "100%", padding: "24px 0" }} onKeyDown={event => {
-    switch (event.key.toLowerCase()) {
-      case "d": setDisabled(previous => !previous); break;
-      case "r": setReadOnly(previous => !previous); break;
-      case "m": setMax(previous => previous === 100 ? 80 : 100); break;
-      default: return;
-    }
-    event.preventDefault();
-  }}>
-    <p>拖动滑块时按 D 禁用、R 只读、M 改上限。取消后仍会收到一次 end。While dragging, press D, R or M to cancel by changing the configuration.</p>
-    <MpSlider editMode="direct" value={value} onValueChange={setValue} disabled={disabled}
-      readOnly={readOnly} max={max} aria-label="交互收尾 / Session end" onStart={() => setStarts(count => count + 1)}
-      onEnd={next => setEnds(previous => [...previous, next])} />
-    <p role="status">start: {starts}；end: {ends.length}；最后提案 / Last proposal: {JSON.stringify(ends.at(-1)) ?? "—"}</p>
-    <p>value: {String(value)}；disabled: {String(disabled)}；readonly: {String(readOnly)}；max: {max}</p>
-    <MpButton onClick={() => {
-      setDisabled(false);
-      setReadOnly(false);
-      setMax(100);
-    }}>恢复可交互 / Restore controls</MpButton>
-  </div>;
+  return (
+    <div
+      style={{ width: "100%", padding: "24px 0" }}
+      onKeyDown={(event) => {
+        switch (event.key.toLowerCase()) {
+          case "d":
+            setDisabled((previous) => !previous);
+            break;
+          case "r":
+            setReadOnly((previous) => !previous);
+            break;
+          case "m":
+            setMax((previous) => (previous === 100 ? 80 : 100));
+            break;
+          default:
+            return;
+        }
+        event.preventDefault();
+      }}
+    >
+      <p>拖动滑块时按 D 禁用、R 只读、M 改上限。取消后仍会收到一次 end。</p>
+      <MpSlider
+        editMode="direct"
+        value={value}
+        onValueChange={setValue}
+        disabled={disabled}
+        readOnly={readOnly}
+        max={max}
+        aria-label="交互收尾"
+        onStart={() => setStarts((count) => count + 1)}
+        onEnd={(next) => setEnds((previous) => [...previous, next])}
+      />
+      <p role="status">
+        start: {starts}；end: {ends.length}；最后提案: {JSON.stringify(ends.at(-1)) ?? "—"}
+      </p>
+      <p>
+        value: {String(value)}；disabled: {String(disabled)}；readonly: {String(readOnly)}；max: {max}
+      </p>
+      <MpButton
+        onClick={() => {
+          setDisabled(false);
+          setReadOnly(false);
+          setMax(100);
+        }}
+      >
+        恢复可交互
+      </MpButton>
+    </div>
+  );
 }

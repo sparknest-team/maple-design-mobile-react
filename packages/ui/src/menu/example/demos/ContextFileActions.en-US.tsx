@@ -1,22 +1,23 @@
-import { useState } from "react";
-import { enUS } from "@maple-design/ui-react/locale";
-
-const actions = [
-  { value: "copy", label: "Copy link" },
-  { value: "archive", label: "Archive" },
+const options = [
+  { label: "Option 1", value: "option-1" },
+  { label: "Option 2", value: "option-2" },
+  { label: "Option 3", value: "option-3" },
 ];
 
 export default function ContextFileActions() {
-  const [last, setLast] = useState("");
   return (
-    <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
-      <div>
-        <MpMenu trigger="contextMenu" alignPoint options={actions}
-          onSelect={(_, option) => setLast(String(option.label))}>
-          <MpButton>Right-click for file actions</MpButton>
-        </MpMenu>
-        <output aria-live="polite">{last}</output>
+    <MpMenu trigger="contextMenu" alignPoint options={options}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          height: 160,
+          backgroundColor: "var(--mp-sys-color-surface-muted)",
+        }}
+      >
+        Right-click
       </div>
-    </MpLocaleProvider>
+    </MpMenu>
   );
 }

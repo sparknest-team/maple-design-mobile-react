@@ -1,37 +1,48 @@
+Steps is a navigation bar that guides users through the steps of a task. Progress is controlled by `modelValue`, counted from **1** (aligned with Pagination / PC).
+
 ## Basic examples
 
-### Basic usage
-
-Switch the current step between waiting, in progress, finished, and error.
+### Basic Usage
 
 <demo src="../example/demos/StepsBasic.en-US.tsx"></demo>
 
 ## Appearance and states
 
-### Appearance and states
+### Appearance combinations
 
-Compare sizes and the current status with the same steps.
+Use this example for the current state of a multi-step flow. Adjust status, size and compare the component with the same data. Keep the content unchanged while comparing the available settings.
 
 <demo src="../example/demos/StepsAppearance.en-US.tsx"></demo>
 
-### Step types
+### Step types and states
 
-Compare all four types at the same step and status.
+All four types share one current-step and status model. Click a step or select 1–3, then choose wait, process, finish or error: default, arrow, dot and navigation update together. Status changes the current node's semantic state without changing its index. Titles and descriptions follow the page language to fit the phone preview.
+
+<details>
+<summary>Configuration details and limits</summary>
+
+#### Appearance types
+
+`type` selects `default`, `arrow`, `dot` or `navigation`. It controls appearance; `status` controls workflow progress. Arrow and navigation types are horizontal only. Change the current step to compare all four types. Existing `type` remains supported.
+
+#### Error Status
+
+</details>
+
+contentPlacement shares side vocabulary and spelling, not an identical set across all components. Steps implements only right/bottom; dot and navigation variants have derived rules. Unsupported sides are not added for naming uniformity.
 
 <demo src="../example/demos/StepsDemo.en-US.tsx"></demo>
 
 ## Layout and arrangement
 
-### Vertical layout
-
-Advance the vertical flow through four steps and change the status.
+### Vertical Mode
 
 <demo src="../example/demos/StepsVertical.en-US.tsx"></demo>
 
 ## Interaction and control
 
-### Controlled steps and keyboard
+### Changeable
 
-Select one of the four steps and change its status.
+The current step uses a one-based index. A step with error status can still be current.
 
 <demo src="../example/demos/StepsControlledNavigation.en-US.tsx"></demo>

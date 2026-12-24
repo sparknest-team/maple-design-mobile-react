@@ -14,8 +14,8 @@ export default function TimeBounds() {
 
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%" }}>
-      <p style={{ margin: 0 }}>Inclusive bounds: 10:30:38–10:31:02. Tightening bounds leaves the saved model intact, but out-of-range values cannot be confirmed.</p>
-      <MpCheckbox checked={narrow} onValueChange={v => setNarrow(v === true)}>Tighten lower bound to 10:30:40</MpCheckbox>
+      <p style={{ margin: 0 }}>Inclusive bounds: 10:30:38–10:31:02. Narrowing the bounds preserves the current model but prevents invalid confirmation.</p>
+      <MpCheckbox checked={narrow} onValueChange={v => setNarrow(v === true)}>Move minimum to 10:30:40</MpCheckbox>
       <MpTimeRange
         value={value}
         onValueChange={handleChange}

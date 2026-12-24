@@ -9,10 +9,10 @@ export default function DateRangeExample() {
 
   return (
     <MpSpace direction="column">
-      <MpRadio.Group
+      <MpRadioGroup
         variant="enclosed"
         size="sm"
-        aria-label="日期时间范围分组"
+        aria-label="起止选择模式"
         value={grouping}
         options={[
           { label: "按起止", value: "endpoint" },
@@ -22,7 +22,14 @@ export default function DateRangeExample() {
           if (next === "endpoint" || next === "part") setGrouping(next);
         }}
       />
-      <MpDateRange editMode="popup" aria-label="日期时间范围" value={range} onValueChange={setRange} showTime rangeGrouping={grouping} />
+      <MpDateRange
+        editMode="popup"
+        aria-label="日期时间范围"
+        value={range}
+        onValueChange={setRange}
+        showTime
+        rangeGrouping={grouping}
+      />
     </MpSpace>
   );
 }

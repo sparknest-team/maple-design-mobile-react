@@ -1,8 +1,14 @@
+指针悬停在绑定元素上时进行样式绑定，也可以通过函数获得当前悬停的状态，支持在桌面端或移动端中选择性启用。
+
 ## 基础示例
 
 ### 样式绑定
 
 指针悬停在绑定元素上时进行样式绑定，离开元素时取消样式绑定。
+
+对象样式只覆盖传入的属性，离开或停用时恢复这些属性原有的内联值和 `!important` 优先级；动态切换 `desktop` / `mobile` 参数会清理旧监听。
+
+`HoverOverlay` 的透明度过渡遵循 `prefers-reduced-motion: reduce`，减少动态效果时关闭过渡。
 
 <demo src="../example/demos/HoverStyleBinding.zh-CN.tsx"></demo>
 
@@ -14,22 +20,22 @@
 
 <demo src="../example/demos/HoverFunctionBinding.zh-CN.tsx"></demo>
 
-## 更多示例
+### 针对不同设备选择性启用
 
-### 悬停与焦点
+考虑到不同平台 `hover` 效果的差异性，可通过 `device` 属性将悬停反馈限制在特定平台。
 
-分别用鼠标悬停和键盘聚焦，查看覆盖层的两种状态。
+只在桌面端启用：
 
-<demo src="../example/demos/HoverDemo.zh-CN.tsx"></demo>
+```tsx
+<MpHover device="desktop" value={{ color: "#fff" }}>
+  {(ref) => <MpPaper ref={ref}>HOVER</MpPaper>}
+</MpHover>
+```
 
-### 更换悬浮目标
+只在移动端启用：
 
-把指针移到预览上，通过按钮更换目标。悬浮状态会跟随当前预览。
-
-<demo src="../example/demos/HoverLifecycle.zh-CN.tsx"></demo>
-
-### 覆盖相关的 CSS 属性
-
-悬停时同时应用 padding 和 paddingLeft。调整基础缩进后移开指针，预览会恢复为新的基础样式。
-
-<demo src="../example/demos/HoverStyleOverrides.zh-CN.tsx"></demo>
+```tsx
+<MpHover device="mobile" value={{ color: "#fff" }}>
+  {(ref) => <MpPaper ref={ref}>HOVER</MpPaper>}
+</MpHover>
+```

@@ -2,7 +2,7 @@
 
 从 `@maple-design/ui-react/picker` 命名导入 `Picker` 渲染组件，或调用 `showPicker` 打开底部弹层。引入 `@maple-design/ui-react/picker/style` 加载样式。
 
-[可直接复制的配送时段示例](../example/demos/PickerDemo.zh-CN.tsx)
+[函数调用示例](../example/demos/FunctionCall.zh-CN.tsx)
 
 普通多列通过 `columns` 传入选项数组的数组。使用 `cascade` 时传入树形选项，默认子节点字段为 `children`。可用 `defaultValue` 设置初始值。变化、确认、取消回调依次收到值数组、索引数组和原始选项数组。每一列可以通过方向键、Home 和 End 选择可用项。
 

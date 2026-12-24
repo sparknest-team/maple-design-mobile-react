@@ -22,7 +22,7 @@ export default function GroupDeclarations() {
         <MpCheckbox value={0}>吃饭</MpCheckbox>
         <MpCheckbox value={1}>睡觉</MpCheckbox>
       </MpCheckbox.Group>
-      <div style={{ marginTop: 10 }}>当前的值: {JSON.stringify(selected, null, 2)}</div>
+      <div style={{ marginTop: 10 }}>当前的值: {JSON.stringify(selected)}</div>
       <MpDivider spacing="14px" />
       <MpSpace wrap size={[0, 10]}>
         <MpButton status="primary" onClick={() => group.current?.checkAll()}>全选</MpButton>
@@ -32,7 +32,7 @@ export default function GroupDeclarations() {
     <section style={sectionStyle} data-comparison-scene="checkbox-group-options">
       <h4 style={headingStyle}>选项式 API</h4>
       <MpCheckbox.Group value={optionValues} onValueChange={setOptionValues} options={options} />
-      <div style={{ marginTop: 10 }}>当前的值: {JSON.stringify(optionValues, null, 2)}</div>
+      <div style={{ marginTop: 10 }}>当前的值: {JSON.stringify(optionValues)}</div>
     </section>
   </div>;
 }

@@ -7,13 +7,17 @@ import { type CountdownInstance } from "@maple-design/ui-react/countdown";
 export default function RoundTimer() {
   const timer = useRef<CountdownInstance>(null);
   const [finished, setFinished] = useState(false);
-  return <section>
-    <MpCountdown time={3000} format="ss.SSS" autoStart={false} ref={timer} onEnd={() => setFinished(true)}/>
-    <button type="button" onClick={() => timer.current?.start()}>开始或继续</button>
-    <button type="button" onClick={() => timer.current?.pause()}>暂停</button>
-    <button type="button" onClick={() => { setFinished(false); timer.current?.reset(); }}>重置</button>
-    <span role="status">{finished ? "时间到" : ""}</span>
-  </section>;
+  return (
+    <section>
+      <MpCountdown time={3000} format="ss.SSS" autoStart={false} ref={timer} onEnd={() => setFinished(true)} />
+      <MpSpace wrap>
+        <MpButton onClick={() => timer.current?.start()}>开始或继续</MpButton>
+        <MpButton onClick={() => timer.current?.pause()}>暂停</MpButton>
+        <MpButton onClick={() => { setFinished(false); timer.current?.reset(); }}>重置</MpButton>
+      </MpSpace>
+      <span role="status">{finished ? "时间到" : ""}</span>
+    </section>
+  );
 }
 ```
 

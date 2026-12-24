@@ -10,7 +10,7 @@ export default function FindStop() {
   const [stop, setStop] = useState("");
   const [reading, setReading] = useState(false);
   return <MpForm readPretty emptyText="尚未选择站点">
-    <label><input type="checkbox" checked={reading} onChange={event => setReading(event.target.checked)}/> 阅读模式</label>
+    <MpCheckbox checked={reading} onValueChange={next => setReading(Boolean(next))}>阅读模式</MpCheckbox>
     <MpSearch readPretty={reading ? undefined : false} renderLabel={() => <strong>搜索站点</strong>} recentSearches={history} editMode="popup" clearable
       onSearch={result => {
         setHistory(result.recentSearches);

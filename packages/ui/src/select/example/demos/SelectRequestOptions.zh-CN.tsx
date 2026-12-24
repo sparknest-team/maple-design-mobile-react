@@ -36,11 +36,11 @@ export default function SelectRequestOptions() {
         onValueChange={setValue}
         options={request}
         filterable
-        onLoadError={() => setError("Load failed")}
+        onLoadError={() => setError("加载失败")}
         aria-label="选择人员"
       />
       <p role="alert">{error}</p>
-      <p>Selected: {String(value ?? "")}</p>
+      <p>已选择：{String(value ?? "")}</p>
     </MpSpace>
   );
 }

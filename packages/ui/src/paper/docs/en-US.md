@@ -14,10 +14,10 @@ export default function DeliverySummary() {
   const [count, setCount] = useState(0);
   return (
     <section>
-      <label><input type="checkbox" checked={bordered} onChange={event => setBordered(event.target.checked)} />Show border</label>
+      <MpCheckbox checked={bordered} onValueChange={next => setBordered(next === true)}>Show border</MpCheckbox>
       <MpPaper bordered={bordered} elevation={2} radius="12" width="min(100%, 24rem)" ripple>
         <h3>Delivery summary</h3>
-        <button type="button" onClick={() => setCount(value => value + 1)}>Add parcel</button>
+        <MpButton htmlType="button" onClick={() => setCount(value => value + 1)}>Add parcel</MpButton>
         <output>Parcels {count}</output>
       </MpPaper>
     </section>

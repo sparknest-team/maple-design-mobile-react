@@ -6,10 +6,10 @@ Pasting into a middle cell preserves the preceding characters and overwrites cel
 
 ## Clearing in the editor
 
-Confirming a clear restores `defaultValue` (an empty string by default) when `emptyValue` is omitted. Set `emptyValue={null}` to store null. Clearing does not fire `onFinish`. [Clearing in the editor](../example/demos/ClearPickupCode.en-US.tsx)
+Confirming a clear restores `defaultValue` (an empty string by default) when `emptyValue` is omitted. Set `emptyValue={null}` to store null. Clearing does not fire `onFinish`.
 
 ## Hiding the code field
 
-With React 19.2’s `Activity`, the field retains the accepted code when hidden. It discards unfinished IME composition so editing and pasting can resume when the field is shown. [Resume an interrupted entry](../example/demos/RetainedPickupCode.en-US.tsx)
+With React 19.2’s `Activity`, the field retains the accepted code when hidden. It discards unfinished IME composition so editing and pasting can resume when the field is shown.
 
 [API reference](api.en-US.md)

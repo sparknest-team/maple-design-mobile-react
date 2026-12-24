@@ -6,15 +6,23 @@ const slides = ["#286b72", "#4b5694", "#965734"].map((color, index) => {
 });
 
 const groups = [
-  { name: "indicator-type", title: "Indicator types", values: [
-    { label: "dot", type: "dot", position: "bottom" },
-    { label: "line", type: "line", position: "bottom" },
-    { label: "slider", type: "slider", position: "bottom" },
-  ] },
-  { name: "indicator-position", title: "Indicator positions", values: [
-    { label: "top", type: "dot", position: "top" },
-    { label: "outer", type: "dot", position: "outer" },
-  ] },
+  {
+    name: "indicator-type",
+    title: "Indicator types",
+    values: [
+      { label: "dot", type: "dot", position: "bottom" },
+      { label: "line", type: "line", position: "bottom" },
+      { label: "slider", type: "slider", position: "bottom" },
+    ],
+  },
+  {
+    name: "indicator-position",
+    title: "Indicator positions",
+    values: [
+      { label: "top", type: "dot", position: "top" },
+      { label: "outer", type: "dot", position: "outer" },
+    ],
+  },
 ] as const;
 
 const bounds = { minWidth: 0, maxWidth: "100%" };
@@ -39,11 +47,25 @@ export default function IndicatorComparison() {
             {group.values.map(preset => (
               <div key={preset.label} style={bounds}>
                 <p style={caption}><code style={codeStyle}>{preset.label}</code></p>
-                <MpCarousel aria-label={preset.label} value={current} onValueChange={setCurrent} height={150}
-                  indicatorType={preset.type} indicatorPosition={preset.position}>
+                <MpCarousel
+                  aria-label={preset.label}
+                  value={current}
+                  onValueChange={setCurrent}
+                  height={150}
+                  indicatorType={preset.type}
+                  indicatorPosition={preset.position}
+                >
                   {slides.map((src, index) => (
                     <MpCarousel.Item key={src}>
-                      <img src={src} alt={`Slide ${index + 1}`} style={{ width: "100%", height: "100%", objectFit: "cover", pointerEvents: "none" }} />
+                      <MpImage
+                        src={src}
+                        alt={`Slide ${index + 1}`}
+                        width="100%"
+                        height="100%"
+                        objectFit="cover"
+                        previewDisabled
+                        style={{ pointerEvents: "none" }}
+                      />
                     </MpCarousel.Item>
                   ))}
                 </MpCarousel>

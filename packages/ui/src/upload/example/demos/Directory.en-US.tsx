@@ -1,17 +1,19 @@
-import { enUS } from "@maple-design/ui-react/locale";
+import { useState } from 'react'
+import type { UploadFileItem } from '@maple-design/ui-react/upload'
 
 export default function Directory() {
-  return <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}><UploaderExample /></MpLocaleProvider>;
-}
+  const [files, setFiles] = useState<UploadFileItem[]>([])
 
-function UploaderExample() {
   return (
-    <section>
-      <p>Files are read locally. You can also select individual files below.</p>
-      <p>Select a folder</p>
-      <MpUpload aria-label="Choose an attachment directory" directory multiple autoUpload={false} resolveType="file" />
+    <MpSpace direction="column">
+      <p>
+        Select a folder to list its files locally. Directory support depends on the browser and device; multiple
+        selection is available as a fallback.
+      </p>
+      <p>Select a directory</p>
+      <MpUpload value={files} onValueChange={setFiles} directory multiple />
       <p>Select multiple files</p>
-      <MpUpload aria-label="Choose multiple attachments" multiple autoUpload={false} resolveType="file" />
-    </section>
-  );
+      <MpUpload multiple />
+    </MpSpace>
+  )
 }

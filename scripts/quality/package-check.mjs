@@ -326,10 +326,6 @@ try {
     path.join(consumer, "index.html"),
     '<div id="root"></div><script type="module" src="/main.tsx"></script>',
   );
-  await writeFile(
-    path.join(consumer, "main.tsx"),
-    `import React from 'react'; import LayoutExample from './layout-en-US'; import DeliveryRegion from './deliveryregion-en-US'; import ProviderDemo from './provider-en-US'; import TeamUpdate from './mention-en-US'; import Destination from './autocomplete-en-US'; import PickupCode from './verificationcode-en-US'; import OrderQuantity from './inputnumber-en-US'; import PriceRange from './slider-en-US'; import DeliveryInstructions from './textarea-en-US'; import PickupKeyboard from './numberkeyboard-en-US'; import WorkspaceNavigation from './tabbar-en-US'; import RefreshRecords from './pullrefresh-en-US'; import DeliverySignature from './signature-en-US'; import DeliverySnippet from './code-en-US'; import DeliveryTabs from './tabs-en-US'; import PickupList from './src-list-example-demos-virtual-navigation-en-US'; import DeliveryCities from './inputtag-en-US'; import ShipmentManifest from './watermark-en-US'; import ShipmentProgress from './steps-en-US'; import OrderPages from './pagination-en-US'; import LoadingActions from './loadingbar-en-US'; import DeliveryNotice from './noticebar-en-US'; import OrderNote from './formdetails-en-US'; import TicketCount from './countto-en-US'; import SalesTotal from './statistic-en-US'; import RoundTimer from './countdown-en-US'; import ProjectTrail from './breadcrumb-en-US'; import NotificationChannels from './checkboxeditor-en-US'; import ShareOptions from './shareoptions-en-US'; import DeliverySheet from './deliverysheet-en-US'; import AddressCell from './addresscell-en-US'; import FabricSample from './imagethumbnail-en-US'; import TrailMaps from './imagegallery-en-US'; import RoutePreview from './imagepreview-en-US'; import ShippingBackdrop from './backdrop-en-US'; import DeliveryHover from './hover-en-US'; import RippleCounter from './ripple-en-US'; import RipplePreference from './context-en-US'; import RegionCoverage from './grid-en-US'; import DeliveryStatus from './icon-en-US'; import DeliveryRating from './rate-en-US'; import DeliverySpeed from './radio-en-US'; import EmailPreferences from './checkbox-en-US'; import DeliveryNote from './ellipsis-en-US'; import DeliveryQuestions from './collapse-en-US'; import OrderHistory from './affix-en-US'; import ShipmentFeed from './infinitescroll-en-US'; import BrandPreview from './themes-en-US'; import LocalAppearance from './themeprovider-en-US'; import Updates from './backtop-en-US'; import ShippingSection from './section-en-US'; import ProjectHeader from './pageheader-en-US'; import SaveActions from './splitbutton-en-US'; import ExportMenu from './menu-en-US'; import DeliveryCard from './card-en-US'; import DeliveryHistory from './timeline-en-US'; import StorageUsage from './progressgroup-en-US'; import UploadProgress from './progress-en-US'; import ResultPreview from './result-en-US'; import GuideLink from './link-en-US'; import Feedback from './feedback-en-US'; import ProfileAvatar from './avatar-en-US'; import Reviewers from './reviewers-en-US'; import DraftHint from './tooltip-en-US'; import DeliveryUpdates from './switch-en-US'; import DeliveryEditor from './switcheditor-en-US'; import NotificationSettings from './form-en-US'; import DeliveryDetails from './trigger-en-US'; import SavedItems from './empty-en-US'; import ListPreview from './loading-en-US'; import {createRoot} from 'react-dom/client'; import {Input} from '@maple-design/ui-react/input'; import '@maple-design/ui-react/reset.css'; import '@maple-design/ui-react/style'; import '@maple-design/ui-react/input/style'; createRoot(document.getElementById('root')!).render(React.createElement(React.Fragment, null, React.createElement(LayoutExample), React.createElement(Input, {defaultValue: 'consumer'}), React.createElement(ProfileAvatar), React.createElement(Reviewers), React.createElement(DraftHint), React.createElement(DeliveryUpdates), React.createElement(DeliveryEditor), React.createElement(NotificationSettings), React.createElement(GuideLink), React.createElement(ResultPreview), React.createElement(UploadProgress), React.createElement(StorageUsage), React.createElement(DeliveryHistory), React.createElement(DeliveryCard), React.createElement(NotificationChannels), React.createElement(ShareOptions), React.createElement(DeliverySheet), React.createElement(AddressCell), React.createElement(FabricSample), React.createElement(TrailMaps), React.createElement(RoutePreview), React.createElement(ShippingBackdrop), React.createElement(DeliveryHover), React.createElement(RippleCounter), React.createElement(RipplePreference), React.createElement(RegionCoverage), React.createElement(DeliveryStatus), React.createElement(DeliveryRating), React.createElement(DeliverySpeed), React.createElement(EmailPreferences), React.createElement(DeliveryNote), React.createElement(DeliveryQuestions), React.createElement(OrderHistory), React.createElement(ShipmentFeed), React.createElement(BrandPreview), React.createElement(LocalAppearance), React.createElement(Updates), React.createElement(ShippingSection), React.createElement(ProjectHeader), React.createElement(SaveActions), React.createElement(ExportMenu), React.createElement(ProjectTrail), React.createElement(RoundTimer), React.createElement(SalesTotal), React.createElement(TicketCount), React.createElement(OrderNote), React.createElement(LoadingActions), React.createElement(DeliveryNotice), React.createElement(Destination), React.createElement(DeliveryRegion), React.createElement(ProviderDemo), React.createElement(TeamUpdate), React.createElement(PickupCode), React.createElement(OrderQuantity), React.createElement(PriceRange), React.createElement(DeliveryInstructions), React.createElement(PickupList), React.createElement(DeliveryTabs), React.createElement(DeliverySnippet), React.createElement(DeliverySignature), React.createElement(RefreshRecords), React.createElement(WorkspaceNavigation), React.createElement(PickupKeyboard), React.createElement(DeliveryCities), React.createElement(ShipmentManifest), React.createElement(ShipmentProgress), React.createElement(OrderPages), React.createElement(DeliveryDetails), React.createElement(Feedback), React.createElement(SavedItems), React.createElement(ListPreview)));`,
-  );
   const demoFiles = ["text-field-defaults.tsx", "component-aliases.ts"];
   const cssImports = Object.keys(pkg.exports).filter(entry => entry.endsWith(".css"))
     .map(entry => 'import "' + pkg.name + entry.slice(1) + '";');
@@ -633,10 +629,7 @@ try {
         throw new Error("Missing documentation source for " + match[1] + " in " + locale);
     }
     const relative = path.relative(folder, match[1]);
-    const stem = path.basename(relative).endsWith("Demo")
-      ? path.basename(relative).slice(0, -4)
-      : relative.startsWith("docs" + path.sep) ? relative.slice(5)
-      : relative;
+    const stem = relative.startsWith("docs" + path.sep) ? relative.slice(5) : relative;
     const filename = stem.split(path.sep).join("-").toLowerCase() + "-" + match[2] + ".tsx";
     if (demoFiles.includes(filename)) throw new Error("Duplicate consumer example filename: " + filename);
     const text = await standaloneSource(await readFile(file, "utf8"), file);
@@ -648,6 +641,26 @@ try {
     await writeFile(path.join(consumer, filename), text);
     demoFiles.push(filename);
   }
+  const smokeEntries = [];
+  const seenSmokeDirs = new Set();
+  for (const file of [...sources].sort()) {
+    const match = /^(.*)\.en-US\.tsx$/.exec(file);
+    if (!match) continue;
+    const relative = path.relative(folder, match[1]);
+    if (!relative.startsWith("src" + path.sep)) continue;
+    const compDir = relative.split(path.sep)[1];
+    if (seenSmokeDirs.has(compDir)) continue;
+    const filename = relative.split(path.sep).join("-").toLowerCase() + "-en-US.tsx";
+    if (!demoFiles.includes(filename)) continue;
+    seenSmokeDirs.add(compDir);
+    smokeEntries.push("./" + filename.slice(0, -4));
+  }
+  const smokeImports = smokeEntries.map((mod, idx) => `import Smoke${idx} from ${JSON.stringify(mod)};`).join(" ");
+  const smokeElements = smokeEntries.map((_, idx) => `React.createElement(Smoke${idx})`).join(", ");
+  await writeFile(
+    path.join(consumer, "main.tsx"),
+    `import React from 'react'; ${smokeImports} import {createRoot} from 'react-dom/client'; import {Input} from '@maple-design/ui-react/input'; import {Image} from '@maple-design/ui-react/image'; import '@maple-design/ui-react/reset.css'; import '@maple-design/ui-react/style'; import '@maple-design/ui-react/input/style'; import '@maple-design/ui-react/image/style'; createRoot(document.getElementById('root')!).render(React.createElement(React.Fragment, null, React.createElement(Input, {defaultValue: 'consumer'}), React.createElement(Image, {src: 'https://maple.show/vue/cat.jpg'}), ${smokeElements}));`,
+  );
   let markdownExamples = 0;
   for await (const relative of glob("src/**/*.md", { cwd: folder })) {
     const markdown = await readFile(path.join(folder, relative), "utf8");
@@ -666,31 +679,6 @@ try {
   }
   console.log(`Checking ${sources.size - activityExamples} preview examples and ${markdownExamples} additional Markdown examples in the independent consumer`);
   if (activityExamples) console.log(`${activityExamples} preview examples use Activity from React 19.2`);
-  for (const locale of locales) {
-    const feedbackDoc = await readFile(path.join(folder, "docs", "feedback." + locale + ".md"), "utf8");
-    const feedbackSource = await readFile(path.join(folder, "docs", "FeedbackDemo." + locale + ".tsx"), "utf8");
-    if (!feedbackDoc.includes("```tsx\n" + feedbackSource + "```")) throw new Error("Feedback examples differ for " + locale);
-    const layoutDoc = await readFile(path.join(folder, "docs", "layout." + locale + ".md"), "utf8");
-    const layoutSource = await readFile(path.join(folder, "docs", "LayoutDemo." + locale + ".tsx"), "utf8");
-    if (!layoutDoc.includes("```tsx\n" + layoutSource + "```")) throw new Error("Layout examples differ for " + locale);
-    for (const [component, demo] of [
-      ["watermark", "WatermarkDemo"],
-      ["list", "virtual-navigation"],
-      ["picker", "DeliveryRegionDemo"],
-    ]) {
-      const guide = await readFile(path.join(folder, "src", component, "docs", "examples." + locale + ".md"), "utf8");
-      const filename = demo + "." + locale + ".tsx";
-      const reference = '<demo src="../example/demos/' + filename + '"></demo>';
-      const examplePath = path.join(folder, "src", component, "example/demos", filename);
-      if (!guide.includes(reference) || !sources.has(examplePath))
-        throw new Error("Missing linked " + component + " example for " + locale);
-      if (component === "picker") {
-        const regionSource = await readFile(examplePath, "utf8");
-        if (!sourceImports(examplePath, regionSource).includes(pkg.name + "/json/area.json"))
-          throw new Error("Missing standalone region data import for " + locale);
-      }
-    }
-  }
   await mkdir(path.join(consumer, "node_modules/@types"), { recursive: true });
   for (const peer of ["react", "react-dom", "@types/react", "@types/react-dom"]) {
     await symlink(path.join(peerModules, peer), path.join(consumer, "node_modules", peer), "dir");

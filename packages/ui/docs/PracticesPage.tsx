@@ -99,6 +99,7 @@ interface LocaleExample {
   demo: any;
   guide: string;
   source: string;
+  tag: string;
   title: string;
   summary: string;
   components: string[];
@@ -111,17 +112,19 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishDashboard,
       guide: englishDashboardGuide,
       source: englishDashboardSource,
-      title: "Mobile Operations Board",
-      summary: "Pull-to-refresh mobile ops board with NoticeBar alerts, 2x2 KPI grid, and one-tap dispatch.",
-      components: ["PullRefresh", "NoticeBar", "Statistic", "ProgressGroup"],
+      tag: "KPI",
+      title: "Operations dashboard",
+      summary: "Notice bar, pull-to-refresh 2x2 KPI grid and quick task completion.",
+      components: ["NoticeBar", "PullRefresh", "Statistic", "ProgressGroup"],
     },
     "zh-CN": {
       demo: ChineseDashboard,
       guide: chineseDashboardGuide,
       source: chineseDashboardSource,
-      title: "移动工作台看板",
-      summary: "下拉刷新移动值班看板，集成滚动通知栏、2x2 指标卡与待办快捷接单。",
-      components: ["PullRefresh", "NoticeBar", "Statistic", "ProgressGroup"],
+      tag: "看板",
+      title: "工作台看板",
+      summary: "值班通知栏、下拉刷新 2×2 指标宫格与待办快捷处置。",
+      components: ["NoticeBar", "PullRefresh", "Statistic", "ProgressGroup"],
     },
   },
   [listPracticeRoute]: {
@@ -130,17 +133,19 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishList,
       guide: englishListGuide,
       source: englishListSource,
-      title: "Mobile Search List",
-      summary: "Touch-first station list with Search bar, SwipeCell actions, and bottom Popup editing.",
-      components: ["Search", "SwipeCell", "Popup", "Empty"],
+      tag: "List",
+      title: "Query list",
+      summary: "Mobile search, status tabs, swipe-to-archive and bottom creation sheet.",
+      components: ["Search", "Tabs", "SwipeCell", "Popup"],
     },
     "zh-CN": {
       demo: ChineseList,
       guide: chineseListGuide,
       source: chineseListSource,
-      title: "移动查询列表页",
-      summary: "顶部搜索加状态胶囊过滤，配合左滑快捷操作与底部半屏弹层原位编辑。",
-      components: ["Search", "SwipeCell", "Popup", "Empty"],
+      tag: "列表",
+      title: "查询列表页",
+      summary: "顶部搜索、状态标签切换、左滑快捷操作与底部筛选弹层。",
+      components: ["Search", "Tabs", "SwipeCell", "Popup"],
     },
   },
   [cardPracticeRoute]: {
@@ -149,17 +154,19 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishCards,
       guide: englishCardsGuide,
       source: englishCardsSource,
-      title: "Mobile Resource Cards",
-      summary: "Single-column equipment cards with live load bars, dispatch switches, and telemetry sheet.",
-      components: ["Card", "Progress", "Switch", "Popup"],
+      tag: "Cards",
+      title: "Resource cards",
+      summary: "Single-column device load cards with ActionSheet remote commands.",
+      components: ["Search", "Card", "Progress", "ActionSheet"],
     },
     "zh-CN": {
       demo: ChineseCards,
       guide: chineseCardsGuide,
       source: chineseCardsSource,
-      title: "移动资源卡片页",
-      summary: "单列高可读设备卡片流，承载功率水位、在线并网开关与底部遥测弹层。",
-      components: ["Card", "Progress", "Switch", "Popup"],
+      tag: "卡片",
+      title: "资源卡片页",
+      summary: "单列高可读场站/设备卡片、负载进度与 ActionSheet 快捷控制。",
+      components: ["Search", "Card", "Progress", "ActionSheet"],
     },
   },
   [detailPracticeRoute]: {
@@ -168,17 +175,19 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishDetail,
       guide: englishDetailGuide,
       source: englishDetailSource,
-      title: "Mobile Business Detail",
-      summary: "Full-title vertical PageHeader, vertical 4-stage Steps, Cell metadata, and audit Timeline.",
-      components: ["PageHeader", "Steps", "Cell", "Timeline"],
+      tag: "Detail",
+      title: "Business detail",
+      summary: "Vertical Cell sections, checklist/timeline tabs and SafeArea CTA.",
+      components: ["Steps", "Section", "Cell", "Timeline", "SafeArea"],
     },
     "zh-CN": {
       demo: ChineseDetail,
       guide: chineseDetailGuide,
       source: chineseDetailSource,
-      title: "移动业务详情页",
-      summary: "完整标题纵向页头、4 阶段纵向步骤条、单元格档案与审计时间线留痕。",
-      components: ["PageHeader", "Steps", "Cell", "Timeline"],
+      tag: "详情",
+      title: "业务详情页",
+      summary: "Section + Cell 纵向分组、核验清单/时间线切换与安全区底栏。",
+      components: ["Steps", "Section", "Cell", "Timeline", "SafeArea"],
     },
   },
   [formPracticeRoute]: {
@@ -187,17 +196,19 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishForm,
       guide: englishFormGuide,
       source: englishFormSource,
-      title: "Mobile Step Form",
-      summary: "3-step bottom-labelled horizontal Steps, horizontal cell Form, draft recovery, and weak-network retry.",
-      components: ["Steps", "Form", "PeopleSelect", "Result"],
+      tag: "Form",
+      title: "Multi-step project form",
+      summary: "Short mobile steps, draft recovery and in-place retry on weak networks.",
+      components: ["Steps", "Form", "PeopleSelect", "DateRange", "Result"],
     },
     "zh-CN": {
       demo: ChineseForm,
       guide: chineseFormGuide,
       source: chineseFormSource,
-      title: "移动分步表单页",
-      summary: "3 步上圆标下居中标题步骤条、水平分隔线表单、草稿恢复与弱网原地重试。",
-      components: ["Steps", "Form", "PeopleSelect", "Result"],
+      tag: "表单",
+      title: "分步表单页",
+      summary: "移动端分步录入、人员与日期弹层选择、草稿恢复与提交重试。",
+      components: ["Steps", "Form", "PeopleSelect", "DateRange", "Result"],
     },
   },
   [resultPracticeRoute]: {
@@ -206,17 +217,19 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishResult,
       guide: englishResultGuide,
       source: englishResultSource,
-      title: "Mobile Results & Recovery",
-      summary: "Scrollable capsule Tabs switching between receipts, degraded rollout, 403 access, and 500 retry.",
-      components: ["Tabs", "Result", "Cell", "Button"],
+      tag: "Result",
+      title: "Results and recovery",
+      summary: "Receipt feedback, offline retry, 403 access request and empty states.",
+      components: ["Tabs", "Result", "Empty", "Button"],
     },
     "zh-CN": {
       demo: ChineseResult,
       guide: chineseResultGuide,
       source: chineseResultSource,
+      tag: "反馈",
       title: "结果与异常页",
-      summary: "可横向滚动胶囊页签切换成功回执、弱网降级、403 权限申请与 500 故障自愈。",
-      components: ["Tabs", "Result", "Cell", "Button"],
+      summary: "全屏操作结果、弱网失败重试、403 权限申请与空状态引导。",
+      components: ["Tabs", "Result", "Empty", "Button"],
     },
   },
   [alarmPracticeRoute]: {
@@ -225,17 +238,19 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishAlarm,
       guide: englishAlarmGuide,
       source: englishAlarmSource,
-      title: "Field Incident Dispatch",
-      summary: "On-site P0/P1 alarm feed with ActionSheet quick triage and bottom Popup repair log closure.",
-      components: ["NoticeBar", "ActionSheet", "Popup", "Timeline"],
+      tag: "Ops",
+      title: "Alarms and tickets",
+      summary: "Urgent P0 banner, swipe-to-accept, field photo upload and reassignment.",
+      components: ["NoticeBar", "SwipeCell", "Popup", "Upload", "PeopleSelect", "Timeline"],
     },
     "zh-CN": {
       demo: ChineseAlarm,
       guide: chineseAlarmGuide,
       source: chineseAlarmSource,
-      title: "移动告警与现场排障",
-      summary: "一线工程师掌上告警流，结合 ActionSheet 快速接单与底部弹层排障结单。",
-      components: ["NoticeBar", "ActionSheet", "Popup", "Timeline"],
+      tag: "运维",
+      title: "告警与工单运维",
+      summary: "紧急告警提醒、左滑一键接单、Popup 现场拍照上报与转派。",
+      components: ["NoticeBar", "SwipeCell", "Popup", "Upload", "PeopleSelect", "Timeline"],
     },
   },
   [approvalPracticeRoute]: {
@@ -244,17 +259,19 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishApproval,
       guide: englishApprovalGuide,
       source: englishApprovalSource,
-      title: "Mobile Approvals",
-      summary: "Thumb-friendly approval cards with vertical sign-off Steps, rejection Popup, and SafeArea actions.",
-      components: ["Tabs", "Steps", "Popup", "SafeArea"],
+      tag: "Flow",
+      title: "Approvals and workflows",
+      summary: "Pending/processed tabs, popup summary review and mandatory reject note.",
+      components: ["Tabs", "Popup", "Steps", "Cell", "Textarea"],
     },
     "zh-CN": {
       demo: ChineseApproval,
       guide: chineseApprovalGuide,
       source: chineseApprovalSource,
-      title: "移动审批与流程流转",
-      summary: "单手友好的移动签批工作台，采用纵向审批步骤条、驳回意见弹层与安全区主操作。",
-      components: ["Tabs", "Steps", "Popup", "SafeArea"],
+      tag: "流程",
+      title: "审批与流程流转",
+      summary: "待审/已审切换、单据详情弹层、流程步骤与一键通过/驳回。",
+      components: ["Tabs", "Popup", "Steps", "Cell", "Textarea"],
     },
   },
   [warehousePracticeRoute]: {
@@ -263,17 +280,19 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishWarehouse,
       guide: englishWarehouseGuide,
       source: englishWarehouseSource,
-      title: "Depot Asset Handover",
-      summary: "Mobile spare-parts stock check, simulated barcode scan inbound, and Popup outbound transfer.",
-      components: ["Statistic", "Progress", "SwipeCell", "Popup"],
+      tag: "WMS",
+      title: "Warehouse and asset flow",
+      summary: "Barcode/SN scan verification, outbound counts and exception sheet.",
+      components: ["Search", "Statistic", "Cell", "ActionSheet"],
     },
     "zh-CN": {
       demo: ChineseWarehouse,
       guide: chineseWarehouseGuide,
       source: chineseWarehouseSource,
-      title: "移动仓配与扫码流转",
-      summary: "掌上备件与电池仓位盘点，支持模拟扫码快捷入库与底部弹层领料调拨。",
-      components: ["Statistic", "Progress", "SwipeCell", "Popup"],
+      tag: "资产",
+      title: "仓配与资产流转",
+      summary: "出入库任务单、模拟扫码录入 SN 码、数量核验与异常上报。",
+      components: ["Search", "Statistic", "Cell", "ActionSheet"],
     },
   },
   [strategyPracticeRoute]: {
@@ -282,17 +301,19 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishStrategy,
       guide: englishStrategyGuide,
       source: englishStrategySource,
-      title: "Cluster Policy Tuning",
-      summary: "Replaces desktop sidebar trees with mobile Cascader scope selection and Slider Popup tuning.",
-      components: ["Cascader", "Switch", "Slider", "Popup"],
+      tag: "Policy",
+      title: "Category tree and policy config",
+      summary: "Cascader cluster selector, inline rule switches and slider tuning.",
+      components: ["Cascader", "Switch", "Popup", "Slider"],
     },
     "zh-CN": {
       demo: ChineseStrategy,
       guide: chineseStrategyGuide,
       source: chineseStrategySource,
-      title: "移动分类与策略微调",
-      summary: "以 Cascader 级联选择器替代桌面左树，配合行内开关与滑块弹层微调集群阈值。",
-      components: ["Cascader", "Switch", "Slider", "Popup"],
+      tag: "配置",
+      title: "树形分类与策略配置",
+      summary: "Cascader 级联定位设备组、策略行内开关与阈值弹层微调。",
+      components: ["Cascader", "Switch", "Popup", "Slider"],
     },
   },
   [schedulePracticeRoute]: {
@@ -301,17 +322,19 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
       demo: EnglishSchedule,
       guide: englishScheduleGuide,
       source: englishScheduleSource,
-      title: "Field Shift Execution",
-      summary: "On-site shift checklist with touch checkboxes and handwritten Signature pad sign-off.",
-      components: ["RadioGroup", "Checkbox", "Signature", "Popup"],
+      tag: "Shift",
+      title: "Inspection scheduling",
+      summary: "Daily shift switcher, station checklist and handwritten Signature.",
+      components: ["RadioGroup", "Checkbox", "Popup", "Signature"],
     },
     "zh-CN": {
       demo: ChineseSchedule,
       guide: chineseScheduleGuide,
       source: chineseScheduleSource,
-      title: "现场巡检排班与签字",
-      summary: "现场工程师按班次到站逐项勾选安全核验单，并通过 Signature 手写电子签名归档。",
-      components: ["RadioGroup", "Checkbox", "Signature", "Popup"],
+      tag: "排期",
+      title: "巡检计划与排期",
+      summary: "班次日期快切、今日巡检点位打卡核验与 Signature 手写签字交接。",
+      components: ["RadioGroup", "Checkbox", "Popup", "Signature"],
     },
   },
 };
@@ -332,6 +355,9 @@ function renderGuideBlocks(markdown: string) {
   const blocks = markdown.trim().split(/\n\n+/).slice(1);
   return blocks.map((block, index) => {
     const trimmed = block.trim();
+    if (trimmed.startsWith("```demo")) {
+      return null;
+    }
     if (trimmed.startsWith("## ")) {
       return (
         <h2 key={index} id={`practice-section-${index}`} className="ds-md-heading ds-md-h2">
@@ -386,7 +412,7 @@ function renderGuideBlocks(markdown: string) {
       );
     }
     if (trimmed.startsWith("- ")) {
-      const items = trimmed.split("\n").map((line) => line.replace(/^-\s+/, ""));
+      const items = trimmed.split("\n").map((line) => line.replace(/^\s*-\s+/, ""));
       return (
         <ul key={index}>
           {items.map((item, itemIndex) => (
@@ -442,17 +468,19 @@ export function PracticesPage({ english, route }: { english: boolean; route: str
     const entries = Object.entries(examples).filter(([, item]) => filter === "all" || item.category === filter);
     return (
       <main className="ds-md-doc" lang={language}>
-        <h1 className="ds-md-heading ds-md-h1">{english ? "Mobile Business Scenarios & Best Practices" : "移动端业务场景与最佳实践"}</h1>
+        <h1 className="ds-md-heading ds-md-h1">
+          {english ? "Mobile Business Scenarios & Best Practices" : "移动端业务场景与最佳实践"}
+        </h1>
         <p>
           {english
-            ? "11 touch-first mobile page patterns (6 core base patterns + 5 field operations workflows) built with concise Maple React components—preserving full business copy without artificial truncation."
-            : "提炼自一线巡检、移动值班与掌上运维的 11 类高频页面范式（6 类通用基础场景 + 5 类核心业务场景），完整保留业务语义文案，充分发挥触控手势、级联弹层与纵向/上下结构步骤条优势。"}
+            ? "Touch-native mobile workflows distilled from real field-operations, approval, warehouse, policy, and inspection pages. Every example uses Maple components exclusively."
+            : "面向现场运维、移动审批、仓配作业与日常管理的 11 类高频移动端页面范式，与桌面端 Cedar 保持业务分类一致，交互全部基于 Maple 触控原生组件实现。"}
         </p>
         <div style={{ marginBottom: 16, display: "flex", gap: 8, flexWrap: "wrap" }}>
           {([
-            { value: "all", label: english ? "All Scenarios (11)" : "全部场景 (11)" },
-            { value: "base", label: english ? "Core Base (6)" : "通用基础场景 (6)" },
-            { value: "domain", label: english ? "Field Workflows (5)" : "核心业务场景 (5)" },
+            { value: "all", label: english ? "All (11)" : "全部 (11)" },
+            { value: "base", label: english ? "Core Base (6)" : "通用基础 (6)" },
+            { value: "domain", label: english ? "Operations (5)" : "核心业务 (5)" },
           ] as const).map((tab) => (
             <button
               key={tab.value}
@@ -494,7 +522,7 @@ export function PracticesPage({ english, route }: { english: boolean; route: str
                       {item.title}
                     </a>
                     <span style={{ fontSize: 12, opacity: 0.72 }}>
-                      {details.category === "base" ? (english ? "Base" : "通用基础") : (english ? "Field" : "核心业务")}
+                      {item.tag}
                     </span>
                   </div>
                   <p style={{ margin: 0, fontSize: 13, opacity: 0.85 }}>{item.summary}</p>
@@ -510,6 +538,26 @@ export function PracticesPage({ english, route }: { english: boolean; route: str
             );
           })}
         </div>
+        <h2 className="ds-md-heading ds-md-h2">
+          {english ? "Mobile design principles" : "移动端核心设计准则"}
+        </h2>
+        <ol>
+          <li>
+            {english
+              ? renderInline("**Replace desktop chrome with touch gestures**: Use `PullRefresh` for data reload, `SwipeCell` for row actions, bottom `Popup` / `ActionSheet` for contextual drawers, and `Cascader` instead of side-by-side directory trees.")
+              : renderInline("**用触控组件替代桌面布局**：列表刷新用 `PullRefresh`，快捷行操作用 `SwipeCell` 左滑，上下文筛选与处置用底部 `Popup` / `ActionSheet`，高频创建入口用 `Fab`，层级选择用 `Cascader` / `Picker` 替代左侧树。")}
+          </li>
+          <li>
+            {english
+              ? renderInline("**Single-column readability & thumb-zone CTAs**: Organize record attributes vertically with `Section` + `Cell`, and anchor primary actions inside `SafeArea` at the bottom.")
+              : renderInline("**单列高可读与拇指热区**：移动端严禁照搬多列宽表与密集内联表单，资料展示按 `Section` + `Cell` 纵向分组，主操作下沉至底部并配合 `SafeArea` 留白。")}
+          </li>
+          <li>
+            {english
+              ? renderInline("**Field-ready capabilities**: Combine `Upload` for photo evidence, `Signature` for inspection sign-offs, `PeopleSelect` for reassignments, and barcode/SN verification.")
+              : renderInline("**现场作业能力闭环**：结合 `Upload`（现场拍照凭证）、`Signature`（巡检交接手写签字）、`PeopleSelect`（指派转办）与快捷扫码录入，贴合真实一线移动工作流。")}
+          </li>
+        </ol>
       </main>
     );
   }
@@ -523,7 +571,13 @@ export function PracticesPage({ english, route }: { english: boolean; route: str
     switch (path) {
       case formPracticeRoute: {
         const FormDemo = examples[path][language].demo;
-        return <FormDemo key={routeKey} resultHref={(id: string) => projectHref(resultPracticeRoute, id)} />;
+        return (
+          <FormDemo
+            key={routeKey}
+            detailHref={detailHref}
+            resultHref={(id: string) => projectHref(resultPracticeRoute, id)}
+          />
+        );
       }
       case resultPracticeRoute: {
         const ResultDemo = examples[path][language].demo;
@@ -536,6 +590,10 @@ export function PracticesPage({ english, route }: { english: boolean; route: str
             dashboardHref={docsHref(dashboardPracticeRoute, language)}
           />
         );
+      }
+      case detailPracticeRoute: {
+        const DetailDemo = examples[path][language].demo;
+        return <DetailDemo key={routeKey} listHref={docsHref(listPracticeRoute, language)} />;
       }
       case dashboardPracticeRoute:
       case cardPracticeRoute:

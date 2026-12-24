@@ -15,29 +15,79 @@ export default function NotificationSettings() {
   const [delivery, setDelivery] = useState(false);
   const [urgent, setUrgent] = useState(true);
   const [saved, setSaved] = useState(false);
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   return (
     <section>
-      <button type="button" onClick={() => setLocked(previous => !previous)}>
+      <MpButton htmlType="button" onClick={() => setLocked((previous) => !previous)}>
         {locked ? "Enable editing" : "Lock form"}
-      </button>
-      <MpForm layout="horizontal" autoLabelWidth itemDivider labelAlign="start" disabled={locked} scrollToError="start" scrollToErrorOffsetY="12px" model={{ delivery, urgent }}
-        onModelChange={next => { setDelivery(next.delivery === true); setUrgent(next.urgent === true); }}
-        onReset={() => setSaved(false)} onSubmitSuccess={() => setSaved(true)}>
-        <MpForm.Item field="delivery" tooltip="Get updates when your delivery status changes." label="Delivery updates" help="Unlock the form to change delivery updates.">
-          <MpSwitch value={delivery} onChange={value => { setDelivery(value === true); setSaved(false); }} />
+      </MpButton>
+      <MpForm
+        layout="horizontal"
+        autoLabelWidth
+        itemDivider
+        labelAlign="start"
+        disabled={locked}
+        scrollToError="start"
+        scrollToErrorOffsetY="12px"
+        model={{ delivery, urgent }}
+        onModelChange={(next) => {
+          setDelivery(next.delivery === true);
+          setUrgent(next.urgent === true);
+        }}
+        onReset={() => setSaved(false)}
+        onSubmitSuccess={() => setSaved(true)}
+      >
+        <MpForm.Item
+          field="delivery"
+          tooltip="Get updates when your delivery status changes."
+          label="Delivery updates"
+          help="Unlock the form to change delivery updates."
+        >
+          <MpSwitch
+            value={delivery}
+            onValueChange={(value) => {
+              setDelivery(value === true);
+              setSaved(false);
+            }}
+          />
         </MpForm.Item>
-        <MpForm.Item label="Urgent updates" field="urgent" disabled={false} rules={(value: unknown) => value === true || "Enable urgent updates to save."}>
-          <MpSwitch value={urgent} onChange={value => { setUrgent(value === true); setSaved(false); }} />
+        <MpForm.Item
+          label="Urgent updates"
+          field="urgent"
+          disabled={false}
+          rules={(value: unknown) => value === true || "Enable urgent updates to save."}
+        >
+          <MpSwitch
+            value={urgent}
+            onValueChange={(value) => {
+              setUrgent(value === true);
+              setSaved(false);
+            }}
+          />
         </MpForm.Item>
-        <button type="submit">Save settings</button>
-        <button type="reset">Reset settings</button>
+        <MpSpace>
+          <MpButton status="primary" htmlType="submit">
+            Save settings
+          </MpButton>
+          <MpButton htmlType="reset">Reset settings</MpButton>
+        </MpSpace>
         {saved && <p role="status">Settings saved.</p>}
       </MpForm>
       <section aria-label="Delivery contact">
-        <label><input type="checkbox" checked={includePhone} onChange={event => setIncludePhone(event.target.checked)}/> Add a phone number</label>
+        <MpCheckbox checked={includePhone} editMode="direct" onValueChange={(v) => setIncludePhone(v === true)}>
+          Add a phone number
+        </MpCheckbox>
         <MpForm.Item label="Delivery contact">
-          <input type="email" aria-label={includePhone ? "Email address" : undefined}/>
-          {includePhone && <input type="tel" aria-label="Phone number"/>}
+          <MpInput
+            type="email"
+            aria-label={includePhone ? "Email address" : undefined}
+            value={email}
+            onValueChange={(v) => setEmail(v ?? "")}
+          />
+          {includePhone && (
+            <MpInput type="tel" aria-label="Phone number" value={phone} onValueChange={(v) => setPhone(v ?? "")} />
+          )}
         </MpForm.Item>
       </section>
     </section>
@@ -67,7 +117,7 @@ Call `useFormItem()` in a custom control to read its disabled state, read-only s
 
 Call `validate()` on the item ref to get its validation result. Use `clearValidate()` or `resetValidation()` to clear feedback, and `resetField()` or `reset()` to restore its initial value. Controlled forms receive the updated model through `onModelChange`.
 
-Use `Form.useForm()` to read the nearest form’s model, layout and settings. Outside a form, `form` is undefined. Custom fields can call `form.registerField(controller)` to participate in validation, reset and feedback updates. Call the returned cleanup function on unmount.
+Use `Form.useForm()` to read the nearest form's model, layout and settings. Outside a form, `form` is undefined. Custom fields can call `form.registerField(controller)` to participate in validation, reset and feedback updates. Call the returned cleanup function on unmount.
 
 When a custom field changes during submission, call `form.invalidateSubmitInputs()` to discard the pending submit result. A separate call to `validate()` or `validateField()` can still deliver its own result and callback.
 
@@ -80,13 +130,23 @@ function PickupField({ id, update }: { id: string; update: (value: string) => vo
   const value = String(form?.model?.code ?? "");
   const field = useFormItem();
   const { describe } = useFormErrorDescription();
-  return <input id={id} value={value} inputMode="numeric" disabled={field.mergedDisabled}
-    readOnly={field.mergedReadonly} aria-invalid={field.mergedStatus === "danger" ? true : undefined}
-    aria-describedby={describe(id + "-hint")} onBlur={field.eventHandlers.onBlur}
-    onChange={event => {
-      update(event.currentTarget.value);
-      field.eventHandlers.onChange?.(event);
-    }} />;
+  return (
+    <MpInput
+      id={id}
+      value={value}
+      inputMode="numeric"
+      editMode="direct"
+      disabled={field.mergedDisabled}
+      readOnly={field.mergedReadonly}
+      aria-invalid={field.mergedStatus === "danger" ? true : undefined}
+      aria-describedby={describe(id + "-hint")}
+      onBlur={field.eventHandlers.onBlur}
+      onValueChange={(next) => {
+        update(next ?? "");
+        field.eventHandlers.onChange?.();
+      }}
+    />
+  );
 }
 
 export default function PickupCodeForm() {
@@ -94,18 +154,34 @@ export default function PickupCodeForm() {
   const item = useRef<FormItemInstance>(null);
   const [code, setCode] = useState("");
   const [locked, setLocked] = useState(false);
-  return <section>
-    <label><input type="checkbox" checked={locked} onChange={event => setLocked(event.target.checked)} /> Lock form</label>
-    <MpForm model={{ code }} onModelChange={next => setCode(String(next.code))} disabled={locked}>
-      <MpForm.Item ref={item} field="code" label="Pickup code" htmlFor={id} validateTrigger="blur"
-        rules={value => /^\d{4}$/.test(String(value)) || "Enter a four-digit pickup code."}>
-        <PickupField id={id} update={setCode} />
-      </MpForm.Item>
-      <button disabled={locked} type="button" onClick={() => void item.current?.validate()}>Validate pickup code</button>
-      <button disabled={locked} type="button" onClick={() => item.current?.resetField()}>Reset pickup code</button>
-      <p id={id + "-hint"}>Enter four digits. The field validates on blur.</p>
-    </MpForm>
-  </section>;
+  return (
+    <section>
+      <MpCheckbox checked={locked} editMode="direct" onValueChange={(v) => setLocked(v === true)}>
+        Lock form
+      </MpCheckbox>
+      <MpForm model={{ code }} onModelChange={(next) => setCode(String(next.code))} disabled={locked}>
+        <MpForm.Item
+          ref={item}
+          field="code"
+          label="Pickup code"
+          htmlFor={id}
+          validateTrigger="blur"
+          rules={(value) => /^\d{4}$/.test(String(value)) || "Enter a four-digit pickup code."}
+        >
+          <PickupField id={id} update={setCode} />
+        </MpForm.Item>
+        <MpSpace>
+          <MpButton disabled={locked} htmlType="button" onClick={() => void item.current?.validate()}>
+            Validate pickup code
+          </MpButton>
+          <MpButton disabled={locked} htmlType="button" onClick={() => item.current?.resetField()}>
+            Reset pickup code
+          </MpButton>
+        </MpSpace>
+        <p id={id + "-hint"}>Enter four digits. The field validates on blur.</p>
+      </MpForm>
+    </section>
+  );
 }
 ```
 
@@ -120,24 +196,37 @@ export default function TrackingNumber() {
   const id = useId();
   const [number, setNumber] = useState("");
   const { errorMessage, validateWithTrigger, resetValidation } = MpForm.useValidation();
-  const rule = (value: string) => /^[A-Z]{2}[0-9]{4}$/.test(value) || "Enter two uppercase letters followed by four digits.";
-  return <section>
-    <label htmlFor={id}>Tracking number</label>
-    <input id={id} value={number} aria-invalid={Boolean(errorMessage)}
-      aria-describedby={errorMessage ? id + "-error" : undefined}
-      onChange={event => setNumber(event.target.value)}
-      onBlur={() => void validateWithTrigger(["blur"], "blur", rule, number)} />
-    <button type="button" onClick={resetValidation}>Clear validation</button>
-    <p role="status" id={id + "-error"}>{errorMessage}</p>
-  </section>;
+  const rule = (value: string) =>
+    /^[A-Z]{2}[0-9]{4}$/.test(value) || "Enter two uppercase letters followed by four digits.";
+  return (
+    <section>
+      <MpInput
+        id={id}
+        aria-label="Tracking number"
+        placeholder="Tracking number"
+        editMode="direct"
+        value={number}
+        aria-invalid={Boolean(errorMessage)}
+        aria-describedby={errorMessage ? id + "-error" : undefined}
+        onValueChange={(value) => setNumber(value ?? "")}
+        onBlur={() => void validateWithTrigger(["blur"], "blur", rule, number)}
+      />
+      <MpButton htmlType="button" onClick={resetValidation}>
+        Clear validation
+      </MpButton>
+      <p role="status" id={id + "-error"}>
+        {errorMessage}
+      </p>
+    </section>
+  );
 }
 ```
 
 ## Accessibility and advanced notes
 
-- Use `setFields` to display a server error. The form retains the error if validation throws. A successful retry clears it. [Retry field validation](../example/demos/RetryFieldValidation.en-US.tsx)
-- When `Activity` in React 19.2 or later hides a `noStyle` field, the parent removes its visible validation feedback. Use `setFields` while the field is hidden to change the feedback it shows when visible again. [Validation for fields hidden by Activity](../example/demos/ActivityValidation.en-US.tsx)
-- When an Input or Slider editor opens in another DOM root, its form error or plain-text help is provided inside the editor. To reference a custom hint element, mount the editor in the same root as that hint. [Form descriptions across Shadow DOM](../example/demos/ShadowEditorDescription.en-US.tsx)
+- Use `setFields` to display a server error. The form retains the error if validation throws. A successful retry clears it.
+- When `Activity` in React 19.2 or later hides a `noStyle` field, the parent removes its visible validation feedback. Use `setFields` while the field is hidden to change the feedback it shows when visible again.
+- When an Input or Slider editor opens in another DOM root, its form error or plain-text help is provided inside the editor. To reference a custom hint element, mount the editor in the same root as that hint.
 
 ## TypeScript
 
@@ -145,4 +234,4 @@ Import form types from the package root or the `/form` entry. Use `FormColProps`
 
 `FormValidateErrors` is the result of `await form.validate()`. A successful validation returns `undefined`. On failure, the result maps field names to validation errors. The `onSubmitFailed` callback uses `FormSubmitError` for each error and also covers an editor that is still open.
 
-Use `FormFieldEditMode` for the form’s editing mode and `FormBeforeFieldCommit` for a reusable draft guard. The guard receives the proposed and previous values and an abort signal. The triggering event is optional. `FormEmits` describes submit and reset callbacks. `FormSlots` and `FormItemSlots` describe React content props, including `children` and the item’s `label`, `help`, and `extra`.
+Use `FormFieldEditMode` for the form's editing mode and `FormBeforeFieldCommit` for a reusable draft guard. The guard receives the proposed and previous values and an abort signal. The triggering event is optional. `FormEmits` describes submit and reset callbacks. `FormSlots` and `FormItemSlots` describe React content props, including `children` and the item's `label`, `help`, and `extra`.

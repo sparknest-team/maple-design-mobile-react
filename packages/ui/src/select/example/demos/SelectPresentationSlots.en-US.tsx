@@ -43,13 +43,13 @@ export default function SelectPresentationSlots() {
         footer={<MpTag>Menu footer</MpTag>}
         renderOption={(data) => <MpTag>Item: {data.label}</MpTag>}
         renderLabel={(data) => <MpTag>Selected: {data.label}</MpTag>}
-        renderClearIcon={({ buttonProps }) => (
+        renderClearIcon={({ buttonProps: { type: _type, ...restProps } }) => (
           <MpButton
-            {...buttonProps}
+            {...restProps}
             size="xs"
             onClick={(event) => {
               setClears((count) => count + 1);
-              buttonProps.onClick?.(event);
+              restProps.onClick?.(event);
             }}
           >
             Clear via slot
@@ -67,8 +67,8 @@ export default function SelectPresentationSlots() {
         }
         renderTrigger={
           triggerSlot
-            ? ({ buttonProps }) => (
-                <MpButton {...buttonProps}>Open picker via slot</MpButton>
+            ? ({ buttonProps: { type: _type, ...restProps } }) => (
+                <MpButton {...restProps}>Open picker via slot</MpButton>
               )
             : undefined
         }

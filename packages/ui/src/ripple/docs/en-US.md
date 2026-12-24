@@ -9,42 +9,42 @@ import { useRippleRef } from "@maple-design/ui-react/ripple";
 const slowMotion = {
   "--mp-ripple-expand-duration": "600ms",
   "--mp-ripple-fade-duration": "800ms",
+  padding: "8px 16px",
+  cursor: "pointer",
 } as CSSProperties;
 
 export default function RippleCounter() {
   const [count, setCount] = useState(0);
   const [disabled, setDisabled] = useState(false);
-  const slowRef = useRippleRef<HTMLButtonElement>({ disabled });
+  const slowRef = useRippleRef<HTMLDivElement>({ disabled });
   return (
     <div>
-      <label>
-        <input
-          type="checkbox"
-          checked={disabled}
-          onChange={(event) => setDisabled(event.target.checked)}
-        />
+      <MpCheckbox checked={disabled} onValueChange={(next) => setDisabled(next === true)}>
         Disable this ripple
-      </label>
+      </MpCheckbox>
       <MpRipple color="#4278cc" disabled={disabled}>
         {(ref) => (
-          <button
-            type="button"
+          <MpPaper
             ref={ref}
+            role="button"
+            tabIndex={0}
+            style={{ padding: "8px 16px", cursor: "pointer" }}
             onClick={() => setCount((value) => value + 1)}
           >
             Confirm delivery
-          </button>
+          </MpPaper>
         )}
       </MpRipple>
       <output>Confirmations {count}</output>
-      <button
+      <div
         ref={slowRef}
-        type="button"
+        role="button"
+        tabIndex={0}
         style={slowMotion}
         onClick={() => setCount((value) => value + 1)}
       >
         Confirm with a slower ripple
-      </button>
+      </div>
     </div>
   );
 }

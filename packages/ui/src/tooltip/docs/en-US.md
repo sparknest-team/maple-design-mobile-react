@@ -6,7 +6,7 @@ Hover over the button or focus it with Tab to read the hint. Press Escape to dis
 export default function DraftHint() {
   return (
     <MpTooltip content="Only you can see this draft." status="info">
-      <button type="button">Save draft</button>
+      <MpButton>Save draft</MpButton>
     </MpTooltip>
   );
 }

@@ -35,7 +35,7 @@ export default function RangeClockFormats() {
             use12Hours
             showNextDay
           />
-          <span>当前值: {overnight ? overnight.join(" / ") : ""}</span>
+          <span>当前值: {JSON.stringify(overnight)}</span>
         </MpSpace>
       </section>
     </div>

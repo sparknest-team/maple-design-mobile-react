@@ -10,6 +10,7 @@ export default function RejectedClose() {
     <MpSpace direction="column" size={12}>
       <p>关闭请求会被父级拒绝；修改起止日期后可再次确认，重复确认不应重复提交。</p>
       <MpDateRange
+        editMode="popup"
         aria-label="选择日期范围"
         value={value}
         open={open}

@@ -12,7 +12,7 @@ export default function InteractionStates() {
       <MpSpace wrap>
         <MpCheckbox checked={disabled} onValueChange={v => setDisabled(v === true)}>disabled</MpCheckbox>
         <MpCheckbox checked={readOnly} onValueChange={v => setReadOnly(v === true)}>readonly</MpCheckbox>
-        <MpCheckbox checked={error} onValueChange={v => setError(v === true)}>error</MpCheckbox>
+        <MpCheckbox checked={error} onValueChange={v => setError(v === true)}>danger</MpCheckbox>
       </MpSpace>
       <MpTimeRange value={value} onValueChange={setValue} format="HH:mm" disabled={disabled} readOnly={readOnly} status={error ? "danger" : undefined} />
     </MpSpace>

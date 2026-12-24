@@ -1,21 +1,23 @@
 import { useState } from "react";
+import type { AutoCompleteTriggerOptions } from "@maple-design/ui-react/auto-complete";
+
 const options = [
   { value: "USER_A", label: "Apple" },
   { value: "USER_B", label: "Banana" },
 ];
-const triggerOptions = {
+const triggerOptions: AutoCompleteTriggerOptions = {
   placement: "top-start",
   popupOffset: 8,
   popupContainer: false,
-} as const;
+};
 
 export default function SuggestionPlacement() {
   const [disabled, setDisabled] = useState(false);
   return (
-    <MpSpace direction="column">
-      <MpCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>
-        Disable input
-      </MpCheckbox>
+    <MpSpace direction="column" block>
+      <MpButton onClick={() => setDisabled((prev) => !prev)}>
+        {disabled ? "Enable input" : "Disable input"}
+      </MpButton>
       <MpAutoComplete
         editMode="direct"
         disabled={disabled}

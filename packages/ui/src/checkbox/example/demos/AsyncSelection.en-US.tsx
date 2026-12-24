@@ -68,7 +68,7 @@ export default function AsyncSelection() {
   }
 
   return <MpSpace className="checkbox-async-demo" direction="column">
-    <p>Values survive loading and removing options:{JSON.stringify(value, null, 2)}</p>
+    <p>Values survive loading and removing options:{JSON.stringify(value)}</p>
     <MpCheckbox editMode="direct" checked={manual} onValueChange={next => {
       setManual(next === true);
       remove();
@@ -82,7 +82,7 @@ export default function AsyncSelection() {
     <p aria-live="polite">{loading ? "Loading. Remove the options before completion to cancel this request." : "Loading preserves the current selection and keyboard focus."}</p>
     <MpCheckbox.Group editMode="direct" value={value} onValueChange={setValue} options={options} max={2}
       onChange={() => setChanges(count => count + 1)} />
-    <p>User changes：{changes}</p>
+    <p>User changes: {changes}</p>
     <p role="status">Applied: {applied} · Ignored: {ignored} · Pending: {pending}</p>
   </MpSpace>;
 }

@@ -1,5 +1,5 @@
 const inbox = (
-  <span style={{ display: "inline-block", padding: 12, border: "1px solid currentColor", borderRadius: 4 }}>Inbox</span>
+  <span style={{ display: "inline-block", padding: 12, border: "1px solid currentColor", borderRadius: 4 }}>收件箱</span>
 );
 
 export default function BadgeDemo() {

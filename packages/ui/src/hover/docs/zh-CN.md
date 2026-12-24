@@ -14,18 +14,19 @@ export default function DeliveryHover() {
     <div>
       <MpHover value={handleHovering}>
         {(ref) => (
-          <button
-            type="button"
+          <MpPaper
             ref={ref}
+            role="button"
+            tabIndex={0}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
-            style={{ position: "relative" }}
+            style={{ position: "relative", padding: "8px 12px", cursor: "pointer" }}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
           >
             配送详情
             <MpHover.Overlay hovering={hovering} focusing={focused} />
-          </button>
+          </MpPaper>
         )}
       </MpHover>
       {open && <p>配送需要两个工作日。</p>}

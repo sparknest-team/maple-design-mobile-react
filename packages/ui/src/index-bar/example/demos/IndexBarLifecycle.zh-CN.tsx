@@ -1,53 +1,57 @@
-import { useRef, useState } from "react";
+import { Activity, useRef, useState } from "react";
 import type { IndexBarInstance } from "@maple-design/ui-react/index-bar";
 
-export default function ManageDirectory() {
-  const active = useRef<IndexBarInstance | null>(null);
-  const retained = useRef<IndexBarInstance | null>(null);
+export default function IndexBarLifecycle() {
   const [mounted, setMounted] = useState(true);
-  const [rename, setRename] = useState(false);
-  const [status, setStatus] = useState("尚未收到变更事件");
+  const [active, setActive] = useState(true);
+  const [changes, setChanges] = useState<Array<string | number>>([]);
+  const retained = useRef<IndexBarInstance | null>(null);
+
+  const command = (index: string | number) => retained.current?.scrollTo(index);
+  const record = (value: string | number) => {
+    setChanges(prev => [...prev, value]);
+  };
 
   return (
-    <MpSpace direction="column" size={12}>
-      <MpSpace wrap align="center" size={12}>
-        <MpCheckbox checked={mounted} onValueChange={checked => setMounted(Boolean(checked))}>
-          显示目录
-        </MpCheckbox>
-        <MpCheckbox checked={rename} onValueChange={checked => setRename(Boolean(checked))}>
-          将 B 改为 C
-        </MpCheckbox>
-        <MpButton size="sm" variant="outline" onClick={() => { retained.current = active.current; }}>
-          保留句柄
-        </MpButton>
-        <MpButton size="sm" variant="outline" onClick={() => retained.current?.scrollTo(rename ? "C" : "B")}>
-          用保留句柄定位
-        </MpButton>
-        <MpButton size="sm" variant="outline" onClick={() => active.current?.scrollTo(0, { event: false })}>
-          静默定位到数字 0
-        </MpButton>
+    <div>
+      <h3>生命周期与保留命令</h3>
+      <MpSpace wrap>
+        <MpButton onClick={() => command("C")}>跳转 C</MpButton>
+        <MpButton onClick={() => setActive(value => !value)}>切换激活</MpButton>
+        <MpButton onClick={() => setMounted(value => !value)}>切换挂载</MpButton>
+        <MpButton onClick={() => command("A")}>保留命令 A</MpButton>
       </MpSpace>
-      <output>{status}</output>
+      <p>变化事件: {changes.join(" / ")}</p>
       <div style={{ position: "relative", transform: "translateZ(0)" }}>
-        <div style={{ height: 180, overflowY: "auto", border: "1px solid var(--mp-color-border-2)", borderRadius: 8 }}>
+        <div
+          style={{
+            height: 180,
+            overflow: "auto",
+            position: "relative",
+            border: "1px solid var(--mp-color-border-2)",
+          }}
+        >
           {mounted && (
-            <MpIndexBar
-              ref={active}
-              sticky={false}
-              stickyOffsetTop={8}
-              duration={250}
-              onChange={index => setStatus("选中 " + String(index))}
-            >
-              <MpIndexBar.Anchor index={0} />
-              <p style={{ minHeight: 170, margin: 0, padding: "8px 12px" }}>数字分组</p>
-              <MpIndexBar.Anchor index="0" />
-              <p style={{ minHeight: 170, margin: 0, padding: "8px 12px" }}>文本分组</p>
-              <MpIndexBar.Anchor index={rename ? "C" : "B"} />
-              <p style={{ minHeight: 170, margin: 0, padding: "8px 12px" }}>末尾分组</p>
-            </MpIndexBar>
+            <Activity mode={active ? "visible" : "hidden"}>
+              <MpIndexBar
+                ref={instance => {
+                  if (instance) retained.current = instance;
+                }}
+                duration={600}
+                onChange={record}
+              >
+                {["A", "B", "C"].map(index => (
+                  <div key={index} style={{ height: 240 }}>
+                    <MpIndexBar.Anchor index={index} />
+                    <p>分组 {index}</p>
+                  </div>
+                ))}
+              </MpIndexBar>
+            </Activity>
           )}
         </div>
       </div>
-    </MpSpace>
+      <p>停用／卸载后保留命令不滚动、不通知；激活恢复当前定位，不重复变化事件。</p>
+    </div>
   );
 }

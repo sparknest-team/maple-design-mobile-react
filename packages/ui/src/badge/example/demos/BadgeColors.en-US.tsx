@@ -29,6 +29,16 @@ export default function BadgeColors() {
         ))}
       </MpSpace>
       <MpSpace wrap>
+        {statuses.map((status) => (
+          <MpBadge
+            key={status}
+            variant="tonal"
+            status={status}
+            content={status}
+          />
+        ))}
+      </MpSpace>
+      <MpSpace wrap>
         <MpBadge color="#7816ff" textColor="#ffffff" content="Purple" />
         <MpBadge color="#005f73" textColor="#ffffff" content="Teal" />
       </MpSpace>

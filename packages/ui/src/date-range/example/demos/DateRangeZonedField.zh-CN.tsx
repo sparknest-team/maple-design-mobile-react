@@ -13,7 +13,7 @@ const presets = [
 
 export default function DateRangeZonedField() {
   const [zone, setZone] = useState<string>(presets[0][1]);
-  const [mode, setMode] = useState<DateInteractiveMode>("page");
+  const [mode, setMode] = useState<DateInteractiveMode>("scroll");
   const [lock, setLock] = useState<"none" | "start" | "end" | "both">("none");
   const [range, setRange] = useState<CalendarSelection>(() => [Date.parse(presets[0][2]), Date.parse(presets[0][3])]);
   const [days, setDays] = useState<CalendarSelection>(["2026-10-01", "2026-10-03"]);
@@ -98,7 +98,6 @@ export default function DateRangeZonedField() {
         {presets.map(([label, presetZone, startIso, endIso]) => (
           <MpButton
             key={startIso}
-            size="sm"
             onClick={() => {
               setZone(presetZone);
               setRange([Date.parse(startIso), Date.parse(endIso)]);
@@ -112,8 +111,8 @@ export default function DateRangeZonedField() {
         面板保留顶部起止日期摘要，下方摘要显示当前编辑端点；每次打开默认编辑开始端并定位开始日期（开始端锁定时编辑结束端）。锁定端不允许修改，确认保存，取消保留原值。
       </p>
       <MpSpace wrap>
-        <MpButton size="sm" onClick={() => setDays(["2026-08-01", "2026-08-03"])}>六行月份</MpButton>
-        <MpButton size="sm" onClick={() => setDays(["2026-10-01", "2026-10-03"])}>截图月份</MpButton>
+        <MpButton onClick={() => setDays(["2026-08-01", "2026-08-03"])}>六行月份</MpButton>
+        <MpButton onClick={() => setDays(["2026-10-01", "2026-10-03"])}>截图月份</MpButton>
       </MpSpace>
       <MpDateRange
         value={range}

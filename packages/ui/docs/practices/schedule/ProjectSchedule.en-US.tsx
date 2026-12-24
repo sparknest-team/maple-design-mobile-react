@@ -16,52 +16,56 @@ const initialShifts: ShiftItem[] = [
     id: "INS-01",
     day: "today",
     slot: "09:30 - 11:30",
-    station: "Hongqiao Swap Station",
-    type: "Electrical Safety Inspection",
+    station: "Hongqiao Swap Hub",
+    type: "Electrical Safety Check",
     done: false,
     checks: [
-      { label: "Switchgear thermal rise and grounding resistance normal", checked: true },
-      { label: "Aerosol fire-suppression gauge in green zone", checked: false },
+      { label: "Cabinet temperature and grounding verified", checked: true },
+      { label: "Aerosol fire-suppression pressure in green zone", checked: false },
     ],
   },
   {
     id: "INS-02",
     day: "today",
     slot: "14:00 - 16:00",
-    station: "Jiading Central Supercharge Hub",
-    type: "Liquid-Cooled Cable Audit",
+    station: "Jiading Supercharger",
+    type: "Coolant Loop Check",
     done: true,
-    checks: [{ label: "Coolant reservoir level and circulation pump leak-free", checked: true }],
+    checks: [{ label: "Reservoir level and pump seal verified", checked: true }],
   },
   {
     id: "INS-03",
     day: "tomorrow",
     slot: "10:00 - 12:00",
-    station: "Suzhou Industrial Swap Depot",
-    type: "Quarterly Fire Interlock Drill",
+    station: "Suzhou Park Hub",
+    type: "Quarterly Fire Drill",
     done: false,
-    checks: [{ label: "Smoke detector relay trigger verified", checked: false }],
+    checks: [{ label: "Smoke sensor relay test passed", checked: false }],
   },
 ];
 
 export default function ProjectSchedule() {
-  const [shifts, setShifts] = useState(initialShifts);
   const [dayTab, setDayTab] = useState<"today" | "tomorrow">("today");
+  const [popupOpen, setPopupOpen] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [signed, setSigned] = useState(false);
+  const [shifts, setShifts] = useState(initialShifts);
 
-  const visible = useMemo(() => shifts.filter((s) => s.day === dayTab), [shifts, dayTab]);
+  const visibleShifts = useMemo(() => shifts.filter((s) => s.day === dayTab), [shifts, dayTab]);
   const activeShift = shifts.find((s) => s.id === activeId) ?? null;
+
+  function openCheck(item: ShiftItem) {
+    setActiveId(item.id);
+    setSigned(item.done);
+    setPopupOpen(true);
+  }
 
   function toggleCheck(idx: number, checked: boolean) {
     if (!activeShift) return;
     setShifts((prev) =>
       prev.map((s) =>
         s.id === activeShift.id
-          ? {
-              ...s,
-              checks: s.checks.map((c, i) => (i === idx ? { ...c, checked } : c)),
-            }
+          ? { ...s, checks: s.checks.map((c, i) => (i === idx ? { ...c, checked } : c)) }
           : s,
       ),
     );
@@ -70,48 +74,47 @@ export default function ProjectSchedule() {
   function finishInspect() {
     if (!activeShift) return;
     if (!activeShift.checks.every((c) => c.checked)) {
-      Message.warning("Please complete all on-site safety checks first");
+      Message.warning("Complete all checklist items first");
       return;
     }
     if (!signed) {
-      Message.warning("Please sign in the signature pad before archiving");
+      Message.warning("Sign inside the signature pad to confirm");
       return;
     }
     setShifts((prev) => prev.map((s) => (s.id === activeShift.id ? { ...s, done: true } : s)));
-    setActiveId(null);
-    Message.success(`${activeShift.station} inspection signed and archived`);
+    setPopupOpen(false);
+    Message.success(`${activeShift.station} signed and archived`);
   }
 
   return (
     <MpSpace direction="column" block size="md">
       <MpCard>
-        <MpPageHeader title="Field Shift Execution Sheet">
-          Complete sequential station safety checks on site and sign off electronically
+        <MpPageHeader title="My Field Inspection Shifts" showBack={false}>
+          On-site safety checklist verification and handwritten signature handover
         </MpPageHeader>
       </MpCard>
 
       <MpRadioGroup
-        aria-label="Shift day selector"
-        editMode="direct"
+        aria-label="Shift day switcher"
+        value={dayTab}
         variant="enclosed"
         size="sm"
-        value={dayTab}
         options={[
-          { label: "Today (12-21)", value: "today" },
-          { label: "Tomorrow (12-22)", value: "tomorrow" },
+          { label: "Today (Dec 21)", value: "today" },
+          { label: "Tomorrow (Dec 22)", value: "tomorrow" },
         ]}
         onValueChange={(val) => setDayTab(val as typeof dayTab)}
       />
 
       <MpSpace direction="column" block size="sm">
-        {visible.map((item) => (
+        {visibleShifts.map((item) => (
           <MpCard
             key={item.id}
             title={item.station}
             subtitle={`${item.slot} · ${item.type}`}
             titleAction={
-              <MpTag size="sm" color={item.done ? "green" : "brand"}>
-                {item.done ? "Signed Off" : "Pending"}
+              <MpTag color={item.done ? "green" : "brand"} size="sm">
+                {item.done ? "Signed" : "Scheduled"}
               </MpTag>
             }
             footer={
@@ -120,30 +123,27 @@ export default function ProjectSchedule() {
                 status={item.done ? "default" : "primary"}
                 variant={item.done ? "outline" : "default"}
                 block
-                onClick={() => {
-                  setActiveId(item.id);
-                  setSigned(item.done);
-                }}
+                onClick={() => openCheck(item)}
               >
-                {item.done ? "View Signed Record" : "Start Check-In & Sign"}
+                {item.done ? "View Record" : "Start Checklist & Sign"}
               </MpButton>
             }
           />
         ))}
       </MpSpace>
 
-      <MpPopup open={!!activeShift} placement="bottom" onOpenChange={(open) => !open && setActiveId(null)}>
+      <MpPopup open={popupOpen} placement="bottom" onOpenChange={setPopupOpen}>
         {activeShift && (
           <MpCard
-            title={`On-Site Verification · ${activeShift.station}`}
+            title={`Inspect · ${activeShift.station}`}
             footer={
               <MpSpace direction="column" block size="xs">
                 {!activeShift.done && (
                   <MpButton status="primary" variant="default" block onClick={finishInspect}>
-                    Confirm Signature & Archive
+                    Submit & Sign
                   </MpButton>
                 )}
-                <MpButton variant="outline" block onClick={() => setActiveId(null)}>
+                <MpButton variant="outline" block onClick={() => setPopupOpen(false)}>
                   Close
                 </MpButton>
               </MpSpace>
@@ -151,24 +151,22 @@ export default function ProjectSchedule() {
           >
             <MpSpace direction="column" block size="sm">
               {activeShift.checks.map((chk, idx) => (
-                <MpCheckbox
-                  key={idx}
-                  checked={chk.checked}
-                  disabled={activeShift.done}
-                  onValueChange={(val) => toggleCheck(idx, Boolean(val))}
-                >
-                  {chk.label}
-                </MpCheckbox>
+                <MpCell key={idx} border>
+                  <MpCheckbox
+                    checked={chk.checked}
+                    disabled={activeShift.done}
+                    onValueChange={(val) => toggleCheck(idx, Boolean(val))}
+                  >
+                    {chk.label}
+                  </MpCheckbox>
+                </MpCell>
               ))}
 
               {!activeShift.done && (
-                <MpSection title="Inspector Electronic Signature">
+                <MpSection title="Inspector Signature">
                   <MpPaper>
                     <MpSignature status="primary" onEnd={() => setSigned(true)} />
                   </MpPaper>
-                  <MpButton size="sm" variant="text" onClick={() => setSigned(true)}>
-                    Apply Quick Test Signature
-                  </MpButton>
                 </MpSection>
               )}
             </MpSpace>

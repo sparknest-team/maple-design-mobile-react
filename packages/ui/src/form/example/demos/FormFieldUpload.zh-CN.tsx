@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { zhCN } from "@maple-design/ui-react/locale";
 import type { UploadFileItem } from "@maple-design/ui-react/upload";
 
@@ -10,13 +10,29 @@ const presentations = [
 
 type Model = { attachments: UploadFileItem[] };
 
+const outputStyle: CSSProperties = {
+  boxSizing: "border-box",
+  width: "100%",
+  maxHeight: 240,
+  margin: 0,
+  padding: 12,
+  overflow: "auto",
+  whiteSpace: "pre-wrap",
+  overflowWrap: "anywhere",
+  borderRadius: 6,
+  background: "var(--mp-color-fill-1)",
+  color: "var(--mp-color-text-2)",
+  fontSize: 12,
+  lineHeight: 1.6,
+};
+
 export default function FormFieldUpload() {
   const [editMode, setEditMode] = useState<EditMode>("popup");
   const [model, setModel] = useState<Model>({ attachments: [] });
 
   return (
     <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}>
-      <section aria-label="附件字段">
+      <section aria-label="附件字段" style={{ display: "grid", gap: 16 }}>
         <MpForm.Item layout="vertical" label="字段展示方式">
           <MpRadioGroup aria-label="字段展示方式" options={presentations}
             variant="enclosed" size="sm" value={editMode} editMode="direct"
@@ -30,7 +46,7 @@ export default function FormFieldUpload() {
               onValueChange={attachments => setModel(previous => ({ ...previous, attachments }))}/>
           </MpForm.Item>
         </MpForm>
-        <pre aria-label="当前模型">{JSON.stringify({
+        <pre aria-label="当前模型" style={outputStyle}>{JSON.stringify({
           attachments: model.attachments.map(({ name, status }) => ({ name, status })),
         }, null, 2)}</pre>
       </section>

@@ -15,14 +15,16 @@ export default function DateRangeEntryBoundary() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <p>Limit selectable dates to February 2025; removing limits does not change the existing selection.</p>
-      <MpCheckbox editMode="direct" checked={limited} onValueChange={next => setLimited(next === true)}>
-        Limit to February 2025
-      </MpCheckbox>
+      <div>
+        <MpButton onClick={() => setLimited(prev => !prev)}>
+          {limited ? "Remove limits" : "Apply limits"}
+        </MpButton>
+      </div>
       <p>Switch the first weekday: headers and date columns update together, without changing the selection.</p>
-      <MpRadio.Group
+      <MpRadioGroup
         variant="enclosed"
         size="sm"
-        aria-label="First weekday"
+        aria-label="First day of week"
         value={week}
         options={[
           { label: "Sunday first", value: 0 },
@@ -63,7 +65,7 @@ export default function DateRangeEntryBoundary() {
             <MpButton disabled={disabled} onClick={confirm}>Commit range</MpButton>
           )}
         />
-        <p>Committed: <output>{Array.isArray(panelValue) ? panelValue.join(" ~ ") : ""}</output></p>
+        <p>Committed: {Array.isArray(panelValue) ? panelValue.join(" ~ ") : ""}</p>
       </div>
     </div>
   );

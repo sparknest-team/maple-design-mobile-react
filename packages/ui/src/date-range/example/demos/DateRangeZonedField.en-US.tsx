@@ -13,7 +13,7 @@ const presets = [
 
 export default function DateRangeZonedField() {
   const [zone, setZone] = useState<string>(presets[0][1]);
-  const [mode, setMode] = useState<DateInteractiveMode>("page");
+  const [mode, setMode] = useState<DateInteractiveMode>("scroll");
   const [lock, setLock] = useState<"none" | "start" | "end" | "both">("none");
   const [range, setRange] = useState<CalendarSelection>(() => [Date.parse(presets[0][2]), Date.parse(presets[0][3])]);
   const [days, setDays] = useState<CalendarSelection>(["2026-10-01", "2026-10-03"]);
@@ -98,7 +98,6 @@ export default function DateRangeZonedField() {
         {presets.map(([label, presetZone, startIso, endIso]) => (
           <MpButton
             key={startIso}
-            size="sm"
             onClick={() => {
               setZone(presetZone);
               setRange([Date.parse(startIso), Date.parse(endIso)]);
@@ -112,8 +111,8 @@ export default function DateRangeZonedField() {
         Keep the start/end summaries above the current endpoint summary. Each opening selects the start and returns to its date, or edits the end if the start is locked. Locked endpoints cannot change; confirm saves and cancel preserves committed values.
       </p>
       <MpSpace wrap>
-        <MpButton size="sm" onClick={() => setDays(["2026-08-01", "2026-08-03"])}>Six-week month</MpButton>
-        <MpButton size="sm" onClick={() => setDays(["2026-10-01", "2026-10-03"])}>Screenshot month</MpButton>
+        <MpButton onClick={() => setDays(["2026-08-01", "2026-08-03"])}>Six-week month</MpButton>
+        <MpButton onClick={() => setDays(["2026-10-01", "2026-10-03"])}>Screenshot month</MpButton>
       </MpSpace>
       <MpDateRange
         value={range}

@@ -53,15 +53,14 @@ export default function Loading() {
             previewDisabled
             alt="Cat"
             loader={
-              <img
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  filter: "blur(5px)",
-                }}
+              <MpImage
+                width="100%"
+                height="100%"
+                objectFit="cover"
+                previewDisabled
                 src="https://maple.show/vue/cat2.jpg"
                 alt=""
+                style={{ filter: "blur(5px)" }}
               />
             }
           />

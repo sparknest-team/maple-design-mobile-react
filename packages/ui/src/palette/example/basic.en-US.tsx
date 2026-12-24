@@ -1,29 +1,57 @@
 import "@maple-design/ui-react/style";
 
 const hues = [
-  ["primary", "Primary"], ["success", "Success"], ["warning", "Warning"],
-  ["danger", "Danger"], ["info", "Information"], ["gray", "Gray"],
-];
+  { name: "primary", label: "Primary" },
+  { name: "success", label: "Success" },
+  { name: "warning", label: "Warning" },
+  { name: "danger", label: "Danger" },
+  { name: "info", label: "Info" },
+  { name: "gray", label: "Gray" },
+] as const;
+
+const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 
 export default function PaletteExample() {
   return (
-    <section aria-label="Color scales">
-      {hues.map(([hue, label]) => (
-        <div key={hue}>
-          <h3>{label}</h3>
+    <div style={{ boxSizing: "border-box", width: "100%", padding: "16px 16px 24px", color: "var(--mp-color-text-1)" }}>
+      <h2 style={{ margin: "8px 0 16px", fontSize: 18, fontWeight: 600, lineHeight: 1.4 }}>Color scale 1–10</h2>
+      {hues.map(hue => (
+        <div
+          key={hue.name}
+          style={{
+            marginBottom: 20,
+            overflow: "hidden",
+            borderRadius: 8,
+            background: "var(--mp-color-bg-2)",
+          }}
+        >
+          <div style={{ padding: "10px 12px", fontSize: 14, fontWeight: 500, lineHeight: "20px", color: "var(--mp-color-text-2)" }}>
+            {hue.label}
+          </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))" }}>
-            {Array.from({ length: 10 }, (_, index) => {
-              const step = index + 1;
-              const token = `--mp-${hue}-${step}`;
-              return (
-                <div key={step} title={token} style={{ background: `rgb(var(${token}))`, padding: 12 }}>
-                  <span style={{ background: "var(--mp-color-body)", color: "var(--mp-color-text-1)", padding: 2 }}>{step}</span>
-                </div>
-              );
-            })}
+            {steps.map(step => (
+              <div
+                key={`${hue.name}-${step}`}
+                title={`--mp-${hue.name}-${step}`}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  minWidth: 0,
+                  height: 48,
+                  fontSize: 12,
+                  fontVariantNumeric: "tabular-nums",
+                  color: "#fff",
+                  textShadow: "0 0 2px rgba(0, 0, 0, 0.45)",
+                  background: `var(--mp-${hue.name}-${step})`,
+                }}
+              >
+                {step}
+              </div>
+            ))}
           </div>
         </div>
       ))}
-    </section>
+    </div>
   );
 }

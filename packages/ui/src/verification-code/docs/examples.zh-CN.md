@@ -1,8 +1,8 @@
+验证码输入，支持整码分配、格式化和表单继承。
+
 ## 基础示例
 
 ### 基础输入
-
-键入四位取件码，接受完整值后显示完成。
 
 <demo src="../example/demos/VerificationCodeDemo.zh-CN.tsx"></demo>
 
@@ -10,19 +10,15 @@
 
 ### 变体与掩码
 
-对照两种变体，对同一个值启用或关闭掩码。
-
 <demo src="../example/demos/CodeAppearance.zh-CN.tsx"></demo>
 
 ### 外观组合
 
-固定一项设置，对照所有变体或尺寸。
+适用于分格验证码输入。调整变体、尺寸，用相同数据观察变化。内容保持一致，便于比较不同设置的实际效果。
 
 <demo src="../example/demos/CodeAppearanceLab.zh-CN.tsx"></demo>
 
 ### 只读、禁用和错误
-
-只读格可聚焦，禁用格不能编辑，错误说明关联到验证码组。
 
 <demo src="../example/demos/CodeStates.zh-CN.tsx"></demo>
 
@@ -30,7 +26,9 @@
 
 ### 粘贴、格式化和分隔符
 
-粘贴带分隔符的文字，观察过滤和格式化后的值。
+initial 表示未指定公开覆盖，实际 CSS 在组件元素处读取尺寸 fallback；可直接在组件 style 或主题中覆盖。
+
+继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。验证码是 LTR 内容区域，按原字符串顺序展示、粘贴和移动焦点；外围 align 的 start/end 仍随阅读方向。RTL 不会将验证码字符倒序，数字与文字验证码使用相同的顺序契约。
 
 <demo src="../example/demos/CodeFormatting.zh-CN.tsx"></demo>
 
@@ -38,20 +36,10 @@
 
 ### 交互状态切换
 
-保留句柄后切换编辑模式，验证聚焦和受控接纳。
+适用于分格验证码输入。调整禁用、只读、错误反馈，用相同数据观察变化。控制区始终可用，可以随时恢复编辑；错误外观本身不会触发表单校验。
+
+编辑方式依次取字段、FormItem、Form 的 `editMode`，默认 `direct`。弹出编辑时，确认保存草稿，取消保留原值。
+
+需要校验保存操作时使用 `beforeCommit`。校验失败会保留编辑状态。
 
 <demo src="../example/demos/CodeStateLab.zh-CN.tsx"></demo>
-
-## 更多示例
-
-### 清除与保存
-
-对照清除后保存空值或 null。
-
-<demo src="../example/demos/ClearPickupCode.zh-CN.tsx"></demo>
-
-### 隐藏与恢复
-
-React 19.2 示例。隐藏未完成的输入，再显示当前已接纳的值。
-
-<demo src="../example/demos/RetainedPickupCode.zh-CN.tsx"></demo>

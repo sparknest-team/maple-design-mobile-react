@@ -2,9 +2,9 @@ import Message from "@maple-design/ui-react/message";
 import "@maple-design/ui-react/message/style";
 
 const photos = [
-  "https://cedar.show/vue/cat.jpg",
-  "https://cedar.show/vue/cat2.jpg",
-  "https://cedar.show/vue/cat3.jpg",
+  "https://maple.show/vue/cat.jpg",
+  "https://maple.show/vue/cat2.jpg",
+  "https://maple.show/vue/cat3.jpg",
 ];
 
 export default function ImageChange() {
@@ -13,7 +13,7 @@ export default function ImageChange() {
       <MpCarousel aria-label="照片轮播" style={{ height: 160 }} onChange={slide => Message(String(slide))}>
         {photos.map(src => (
           <MpCarousel.Item key={src}>
-            <img src={src} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", pointerEvents: "none" }} />
+            <MpImage src={src} alt="" width="100%" height="100%" objectFit="cover" previewDisabled style={{ pointerEvents: "none" }} />
           </MpCarousel.Item>
         ))}
       </MpCarousel>

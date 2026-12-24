@@ -2,7 +2,7 @@ import { useState } from "react";
 
 export default function TagDemo() {
   const [show, setShow] = useState(true);
-  const [tags, setTags] = useState(["Tag 1", "Tag 2", "Tag 3"]);
+  const [tags, setTags] = useState(["标签 1", "标签 2", "标签 3"]);
   return (
     <MpSpace wrap size={["2.666vmin", "2.666vmin"]}>
       <MpTag

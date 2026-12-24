@@ -6,40 +6,61 @@ interface StationItem {
   name: string;
   region: string;
   owner: string;
-  status: "online" | "maintenance";
+  status: "Online" | "Maintenance" | "Building";
 }
 
 const initialItems: StationItem[] = [
-  { id: "ST-101", name: "Hongqiao Supercharge Hub", region: "East Grid", owner: "Liam", status: "online" },
-  { id: "ST-102", name: "Nanshan Tech Swap Depot", region: "South Grid", owner: "Maya", status: "online" },
-  { id: "ST-103", name: "Yizhuang Heavy-Truck Port", region: "North Grid", owner: "Noah", status: "maintenance" },
+  { id: "ST-201", name: "Shanghai Hongqiao Swap Hub", region: "East", owner: "Liam", status: "Online" },
+  { id: "ST-202", name: "Suzhou Industrial Park Supercharger", region: "East", owner: "Noah", status: "Maintenance" },
+  { id: "ST-203", name: "Shenzhen Bay Tech Swap Hub", region: "South", owner: "Emma", status: "Online" },
+  { id: "ST-204", name: "Guangzhou Pazhou Expo Supercharger", region: "South", owner: "Liam", status: "Building" },
 ];
 
 export default function ProjectList({ detailHref }: { detailHref?: (id: string) => string } = {}) {
-  const [items, setItems] = useState(initialItems);
   const [keyword, setKeyword] = useState("");
-  const [status, setStatus] = useState<"all" | "online" | "maintenance">("all");
-  const [editing, setEditing] = useState<StationItem | null>(null);
+  const [activeTab, setActiveTab] = useState("all");
+  const [createOpen, setCreateOpen] = useState(false);
+  const [draft, setDraft] = useState({ name: "", region: "East", owner: "Liam" });
+  const [items, setItems] = useState(initialItems);
 
-  const visible = useMemo(
+  const filtered = useMemo(
     () =>
       items.filter((item) => {
         const kw = keyword.trim().toLowerCase();
-        if (kw && !item.name.toLowerCase().includes(kw) && !item.id.toLowerCase().includes(kw)) return false;
-        if (status !== "all" && item.status !== status) return false;
-        return true;
+        const hitKw =
+          !kw ||
+          item.name.toLowerCase().includes(kw) ||
+          item.id.toLowerCase().includes(kw) ||
+          item.owner.toLowerCase().includes(kw);
+        const hitTab = activeTab === "all" || item.status === activeTab;
+        return hitKw && hitTab;
       }),
-    [items, keyword, status],
+    [items, keyword, activeTab],
   );
 
-  function saveEdit() {
-    if (!editing || !editing.name.trim()) return;
-    setItems((prev) => {
-      const exists = prev.some((row) => row.id === editing.id);
-      return exists ? prev.map((row) => (row.id === editing.id ? editing : row)) : [editing, ...prev];
-    });
-    setEditing(null);
-    Message.success("Station record saved");
+  function createStation() {
+    if (!draft.name.trim()) {
+      Message.warning("Enter a station name");
+      return;
+    }
+    setItems((prev) => [
+      {
+        id: `ST-${201 + prev.length}`,
+        name: draft.name.trim(),
+        region: draft.region,
+        owner: draft.owner,
+        status: "Building",
+      },
+      ...prev,
+    ]);
+    setDraft((prev) => ({ ...prev, name: "" }));
+    setCreateOpen(false);
+    Message.success("Station created");
+  }
+
+  function archiveItem(id: string) {
+    setItems((prev) => prev.filter((i) => i.id !== id));
+    Message.info(`Archived ${id}`);
   }
 
   return (
@@ -47,73 +68,49 @@ export default function ProjectList({ detailHref }: { detailHref?: (id: string) 
       <MpCard>
         <MpPageHeader
           title="Mobile Station Ledger"
-          footer={
-            <MpButton
-              size="sm"
-              status="primary"
-              variant="default"
-              onClick={() =>
-                setEditing({
-                  id: `ST-${104 + items.length}`,
-                  name: "",
-                  region: "East Grid",
-                  owner: "Liam",
-                  status: "online",
-                })
-              }
-            >
+          showBack={false}
+          extra={
+            <MpButton size="sm" status="primary" variant="default" onClick={() => setCreateOpen(true)}>
               New Station
             </MpButton>
           }
         >
-          Instant keyword search, swipe-to-archive actions, and bottom-sheet editing
+          Keyword search, status tabs, and swipe-left quick archiving
         </MpPageHeader>
       </MpCard>
 
       <MpSearch
         aria-label="Search stations"
         value={keyword}
-        placeholder="Search station name or ID"
-        clearable
+        placeholder="Search station name, ID, or owner"
         onValueChange={(val) => setKeyword(val ?? "")}
       />
 
-      <MpRadioGroup
-        aria-label="Operating status filter"
-        editMode="direct"
-        variant="enclosed"
-        size="sm"
-        value={status}
-        options={[
-          { label: "All", value: "all" },
-          { label: "Online", value: "online" },
-          { label: "Maintenance", value: "maintenance" },
-        ]}
-        onValueChange={(val) => setStatus(val as typeof status)}
-      />
+      <MpTabs
+        value={activeTab}
+        tabListAriaLabel="Station status"
+        hideContent
+        onValueChange={(val) => setActiveTab(String(val))}
+      >
+        <MpTabPane name="all" title="All" />
+        <MpTabPane name="Online" title="Online" />
+        <MpTabPane name="Maintenance" title="Maintenance" />
+        <MpTabPane name="Building" title="Building" />
+      </MpTabs>
 
-      {visible.length === 0 ? (
-        <MpCard>
-          <MpEmpty description="No stations match the active filters">
-            <MpButton size="sm" variant="outline" onClick={() => { setKeyword(""); setStatus("all"); }}>
-              Clear Filters
-            </MpButton>
-          </MpEmpty>
-        </MpCard>
+      {filtered.length === 0 ? (
+        <MpEmpty description="No matching station records" />
       ) : (
         <MpSpace direction="column" block size="sm">
-          {visible.map((item) => (
+          {filtered.map((item) => (
             <MpSwipeCell
               key={item.id}
+              name={item.id}
               right={
                 <MpButton
                   status="danger"
-                  variant="default"
                   style={{ height: "100%", borderRadius: 0 }}
-                  onClick={() => {
-                    setItems((prev) => prev.filter((row) => row.id !== item.id));
-                    Message.success(`Archived ${item.name}`);
-                  }}
+                  onClick={() => archiveItem(item.id)}
                 >
                   Archive
                 </MpButton>
@@ -121,23 +118,21 @@ export default function ProjectList({ detailHref }: { detailHref?: (id: string) 
             >
               <MpCard
                 title={item.name}
-                subtitle={`${item.id} · ${item.region} · Lead: ${item.owner}`}
+                subtitle={`${item.id} · ${item.region} · Owner ${item.owner}`}
                 titleAction={
-                  <MpTag size="sm" color={item.status === "online" ? "green" : "orange"}>
-                    {item.status === "online" ? "Online" : "Maintenance"}
+                  <MpTag
+                    color={item.status === "Online" ? "green" : item.status === "Maintenance" ? "orange" : "blue"}
+                    size="sm"
+                  >
+                    {item.status}
                   </MpTag>
                 }
                 footer={
-                  <MpSpace align="center">
-                    {detailHref && (
-                      <a className="ds-md-link" data-docs-link href={detailHref(item.id)}>
-                        Archive
-                      </a>
-                    )}
-                    <MpButton size="sm" variant="outline" onClick={() => setEditing({ ...item })}>
-                      Edit
-                    </MpButton>
-                  </MpSpace>
+                  detailHref ? (
+                    <MpLink data-docs-link href={detailHref(item.id)} status="primary" size="sm">
+                      View Details
+                    </MpLink>
+                  ) : undefined
                 }
               />
             </MpSwipeCell>
@@ -145,56 +140,46 @@ export default function ProjectList({ detailHref }: { detailHref?: (id: string) 
         </MpSpace>
       )}
 
-      <MpPopup open={!!editing} placement="bottom" onOpenChange={(open) => !open && setEditing(null)}>
-        {editing && (
-          <MpCard
-            title={`Edit Station · ${editing.id}`}
-            footer={
-              <MpSpace direction="column" block size="xs">
-                <MpButton status="primary" variant="default" block onClick={saveEdit}>
-                  Save Station
-                </MpButton>
-                <MpButton variant="outline" block onClick={() => setEditing(null)}>
-                  Cancel
-                </MpButton>
-              </MpSpace>
-            }
-          >
-            <MpForm layout="horizontal" labelColFlex="5.5rem" itemDivider>
-              <MpFormItem label="Name" required>
-                <MpInput
-                  aria-label="Station Name"
-                  variant="standard"
-                  value={editing.name}
-                  placeholder="Enter station name"
-                  onValueChange={(val) => setEditing({ ...editing, name: val ?? "" })}
-                />
-              </MpFormItem>
-              <MpFormItem label="Owner">
-                <MpInput
-                  aria-label="Owner"
-                  variant="standard"
-                  value={editing.owner}
-                  onValueChange={(val) => setEditing({ ...editing, owner: val ?? "" })}
-                />
-              </MpFormItem>
-              <MpFormItem label="Status">
-                <MpRadioGroup
-                  aria-label="Sheet operating status"
-                  editMode="direct"
-                  variant="enclosed"
-                  size="sm"
-                  value={editing.status}
-                  options={[
-                    { label: "Online", value: "online" },
-                    { label: "Maintenance", value: "maintenance" },
-                  ]}
-                  onValueChange={(val) => setEditing({ ...editing, status: val as StationItem["status"] })}
-                />
-              </MpFormItem>
-            </MpForm>
-          </MpCard>
-        )}
+      <MpPopup open={createOpen} placement="bottom" onOpenChange={setCreateOpen}>
+        <MpCard
+          title="Quick Create Station"
+          footer={
+            <MpSpace direction="column" block size="xs">
+              <MpButton status="primary" variant="default" block onClick={createStation}>
+                Save Station
+              </MpButton>
+              <MpButton variant="outline" block onClick={() => setCreateOpen(false)}>
+                Cancel
+              </MpButton>
+            </MpSpace>
+          }
+        >
+          <MpForm model={draft} layout="horizontal" labelColFlex="5rem" itemDivider>
+            <MpFormItem label="Station Name" required>
+              <MpInput
+                aria-label="Station Name"
+                value={draft.name}
+                variant="standard"
+                placeholder="Enter station name"
+                onValueChange={(val) => setDraft({ ...draft, name: val ?? "" })}
+              />
+            </MpFormItem>
+            <MpFormItem label="Region">
+              <MpRadioGroup
+                aria-label="Region"
+                editMode="direct"
+                value={draft.region}
+                variant="enclosed"
+                size="sm"
+                options={[
+                  { label: "East", value: "East" },
+                  { label: "South", value: "South" },
+                ]}
+                onValueChange={(val) => setDraft({ ...draft, region: String(val ?? "East") })}
+              />
+            </MpFormItem>
+          </MpForm>
+        </MpCard>
       </MpPopup>
     </MpSpace>
   );

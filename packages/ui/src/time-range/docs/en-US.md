@@ -50,17 +50,16 @@ export default function ServiceWindow() {
   return <div>
     <MpTimeRange aria-label="Overnight service window" value={window} onValueChange={setWindow}
       clearable emptyValue={() => []} rangeGrouping="endpoint" format="HH:mm" step={{minute: 30}} showNextDay showNowButton={false}/>
-    <form onSubmit={event => {
-      event.preventDefault();
+    <MpForm onSubmit={(_result, event) => {
       const hours = new FormData(event.currentTarget).getAll("openingHours");
       setSavedHours(hours.join(" – "));
     }}>
       <MpTimeRange name="openingHours" required editMode="direct" rangeGrouping="endpoint" inputEditable format="HH:mm" defaultValue={["09:00", "17:30"]}
         renderSeparator={() => <span>to</span>}
         placeholder={["Opening time", "Closing time"]}/>
-      <button type="submit">Save hours</button>
+      <MpButton htmlType="submit" status="primary">Save hours</MpButton>
       <output>{savedHours}</output>
-    </form>
+    </MpForm>
     <output>{window?.join(" – ")}</output>
   </div>;
 }

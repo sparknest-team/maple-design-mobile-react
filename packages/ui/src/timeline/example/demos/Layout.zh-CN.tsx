@@ -14,7 +14,7 @@ const headingStyle = { margin: "0 0 12px", fontSize: 14 };
 const companyItems = companies.map(company => (
   <MpTimeline.Item key={company.date} label={company.date}>
     <MpRow style={{ display: "inline-flex", alignItems: "center" }}>
-      <img width={40} alt="" style={{ marginRight: 16, marginBottom: 12 }} src={company.logo} />
+      <MpImage width={40} objectFit="cover" previewDisabled alt="" style={{ marginRight: 16, marginBottom: 12 }} src={company.logo} />
       <div style={{ marginBottom: 12 }}>
         {company.name}
         <div style={{ fontSize: 12, color: "#4E5969" }}>{company.description}</div>

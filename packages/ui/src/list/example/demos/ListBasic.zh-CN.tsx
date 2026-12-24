@@ -1,16 +1,21 @@
-const parcels = [
-  { id: "015", location: "前台" },
-  { id: "029", location: "南门" },
-  { id: "036", location: "东门" },
+const items = [
+  { name: "Alice", value: "138 0000 0001" },
+  { name: "Bob", value: "138 0000 0002" },
+  { name: "Carol", value: "138 0000 0003" },
 ];
 
 export default function ListBasic() {
   return (
     <MpList
-      header="待领取包裹"
-      footer="共 3 件包裹"
-      data={parcels}
-      renderItem={({ item }) => <MpListItem key={item.id}>{item.id} · {item.location}</MpListItem>}
+      data={items}
+      bordered
+      header="联系人"
+      footer={`${items.length} 项`}
+      renderItem={({ item, index }) => (
+        <MpListItem key={item.name} prefix={index + 1} suffix={item.value}>
+          {item.name}
+        </MpListItem>
+      )}
     />
   );
 }

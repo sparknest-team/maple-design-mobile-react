@@ -1,24 +1,25 @@
 import { useState } from "react";
 import type { SelectProps } from "@maple-design/ui-react/select";
+
 const options = Array.from(
   { length: 200 },
-  (_, index) => "Item " + (index + 1),
+  (_, index) => `条目 ${index + 1}`,
 );
+
 export default function SelectMenuLifecycle() {
   const [active, setActive] = useState(true);
   const [open, setOpen] = useState(false);
-  const [value, setValue] = useState<SelectProps["value"]>("Item 101");
+  const [value, setValue] = useState<SelectProps["value"]>("条目 101");
   return (
     <div>
       <MpButton onClick={() => setOpen((previous) => !previous)}>
-        Open / close
+        打开 / 关闭
       </MpButton>
       <MpButton onClick={() => setActive((previous) => !previous)}>
-        Activate / deactivate
+        激活 / 停用
       </MpButton>
       <p>
-        Open the menu, navigate with Arrow keys, then close or deactivate. Old
-        scrolling must not replay.
+        打开菜单并用方向键移动高亮，随后关闭或停用；旧的滚动任务不会在恢复后重放。
       </p>
       <div hidden={!active} style={{ display: active ? "contents" : "none" }}>
         <MpSelect

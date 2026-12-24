@@ -1,14 +1,11 @@
 import { useState } from "react";
 
-export default function PickupCode() {
+export default function VerificationCodeDemo() {
   const [code, setCode] = useState<string | null>("");
-  const [complete, setComplete] = useState(false);
   return (
-    <>
-      <MpVerificationCode aria-label="Pickup code" length={4} value={code}
-        onValueChange={next => { setCode(next); setComplete(false); }}
-        onFinish={() => setComplete(true)} />
-      <output>{complete ? "Pickup code complete" : ""}</output>
-    </>
+    <div style={{ maxWidth: 420 }}>
+      <MpVerificationCode value={code} onValueChange={setCode} aria-label="verification code" />
+      <p>Value: {code || "empty"}</p>
+    </div>
   );
 }

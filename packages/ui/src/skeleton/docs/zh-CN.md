@@ -5,17 +5,24 @@ import { useState } from "react";
 
 export default function DeliveryPreview() {
   const [loading, setLoading] = useState(true);
-  return <section>
-    <button type="button" onClick={() => setLoading(value => !value)}>
-      {loading ? "显示配送信息" : "重新加载"}
-    </button>
-    <MpSkeleton loading={loading} template={<>
-      <MpSkeleton.Shape shape="circle" size="sm" />
-      <MpSkeleton.Line rows={2} widths={["80%", "120"]} />
-    </>}>
-      <p>配送单已就绪</p>
-    </MpSkeleton>
-  </section>;
+  return (
+    <section>
+      <MpButton htmlType="button" onClick={() => setLoading(value => !value)}>
+        {loading ? "显示配送信息" : "重新加载"}
+      </MpButton>
+      <MpSkeleton
+        loading={loading}
+        template={
+          <>
+            <MpSkeleton.Shape shape="circle" size="sm" />
+            <MpSkeleton.Line rows={2} widths={["80%", "120"]} />
+          </>
+        }
+      >
+        <p>配送单已就绪</p>
+      </MpSkeleton>
+    </section>
+  );
 }
 ```
 

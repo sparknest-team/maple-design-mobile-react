@@ -20,10 +20,10 @@ export default function DateRangePickerCalendar() {
           variant="enclosed"
           size="sm"
           options={[
-            { label: "Scrolling months (scroll)", value: "scroll" },
-            { label: "Paged months (page)", value: "page" },
+            { label: "Scroll months (scroll)", value: "scroll" },
+            { label: "Paged month (page)", value: "page" },
             { label: "Week line (line)", value: "line" },
-            { label: "Wheel columns (picker)", value: "picker" },
+            { label: "Column wheel (picker)", value: "picker" },
           ]}
           value={mode}
           onValueChange={next => {
@@ -41,7 +41,10 @@ export default function DateRangePickerCalendar() {
           <MpSwitch editMode="direct" aria-label="Hide year column" value={hideYear} onValueChange={next => setHideYear(next === true)} />
         </MpSpace>
       )}
-      <p>Switch across all four interactiveMode values (scroll / page / line / picker); enable time to compare date-time ranges while preserving selections.</p>
+      <p>
+        Standalone panels also use <code>interactiveMode</code> to switch among the three calendar views and column
+        wheels; enable time to compare date-time ranges.
+      </p>
       <MpDateRangePicker
         value={showTime ? dateTimeRange : dateRange}
         onValueChange={showTime ? setDateTimeRange : setDateRange}

@@ -14,16 +14,16 @@ export default function DateRangePickerCalendar() {
 
   return (
     <MpSpace direction="column" align="stretch" size="lg">
-      <MpFormItem layout="vertical" size="sm" label="交互模式（interactiveMode）">
+      <MpFormItem layout="vertical" size="sm" label="交互模式 (interactiveMode)">
         <MpRadioGroup
           aria-label="交互模式"
           variant="enclosed"
           size="sm"
           options={[
-            { label: "滚动月历（scroll）", value: "scroll" },
-            { label: "翻页月历（page）", value: "page" },
-            { label: "单周行（line）", value: "line" },
-            { label: "滚轮列（picker）", value: "picker" },
+            { label: "多月滚动 (scroll)", value: "scroll" },
+            { label: "翻页月历 (page)", value: "page" },
+            { label: "单周行 (line)", value: "line" },
+            { label: "列式滚轮 (picker)", value: "picker" },
           ]}
           value={mode}
           onValueChange={next => {
@@ -41,7 +41,9 @@ export default function DateRangePickerCalendar() {
           <MpSwitch editMode="direct" aria-label="不选择年份" value={hideYear} onValueChange={next => setHideYear(next === true)} />
         </MpSpace>
       )}
-      <p>切换四种 interactiveMode（scroll / page / line / picker）；开启“包含时间”可体验日期时间范围，切换模式保留已选值。</p>
+      <p>
+        独立面板同样通过 <code>interactiveMode</code> 切换三种日历视图与列式滚轮；开启“包含时间”可体验日期时间范围。
+      </p>
       <MpDateRangePicker
         value={showTime ? dateTimeRange : dateRange}
         onValueChange={showTime ? setDateTimeRange : setDateRange}

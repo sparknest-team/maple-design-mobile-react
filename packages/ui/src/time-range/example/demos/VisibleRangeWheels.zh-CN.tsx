@@ -38,7 +38,7 @@ export default function VisibleRangeWheels() {
         format="HH:mm:ss"
         timeFields={fields}
       />
-      <p style={{ margin: 0 }}>隐藏字段保留原值：{value.join(" / ")}</p>
+      <p style={{ margin: 0 }}>隐藏字段保留原值：{JSON.stringify(value)}</p>
     </MpSpace>
   );
 }

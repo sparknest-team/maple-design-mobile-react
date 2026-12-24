@@ -1,6 +1,15 @@
-export default function DeliveryTabs() {
-  return <MpTabs tabListAriaLabel="配送进度" activationMode="manual" lazyLoad>
-    <MpTabPane name="order" title="订单">订单已确认</MpTabPane>
-    <MpTabPane name="tracking" title="物流">包裹已发出</MpTabPane>
-  </MpTabs>;
+export default function TabsDemo() {
+  return (
+    <MpTabs defaultValue="overview" tabListAriaLabel="页面内容">
+      <MpTabPane name="overview" title="概览">
+        概览内容
+      </MpTabPane>
+      <MpTabPane name="details" title="详情">
+        详情内容
+      </MpTabPane>
+      <MpTabPane name="settings" title="设置">
+        设置内容
+      </MpTabPane>
+    </MpTabs>
+  );
 }

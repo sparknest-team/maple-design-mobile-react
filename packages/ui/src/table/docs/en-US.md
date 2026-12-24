@@ -1,22 +1,22 @@
 # Table
 
-[React API reference](./api.en-US.md)
+[React API reference](./api.en-US.md) · [Browse examples by chapter](./examples.en-US.md)
 
 ## Table interactions
 
 Use `onRowDoubleClick`, `onRowContextMenu`, `onRowTouchStart`, `onRowTouchEnd` and `onRowTouchCancel` to receive the original row and its event. Touch callbacks receive the native `TouchEvent`. The cell callbacks `onCellDoubleClick`, `onCellContextMenu`, `onCellMouseEnter` and `onCellMouseLeave` also receive the column. `onHeaderClick` receives the column and click event. When rendering a custom row or cell, spread the supplied props to keep these handlers.
 
-Use `renderSummaryCell` to customize the content of summary rows. It receives the summary record, column and summary-row index. [Page subtotal example](../example/demos/CustomCell.en-US.tsx).
+Use `renderSummaryCell` to customize the content of summary rows. It receives the summary record, column and summary-row index.
 
 Use `renderHead` to customize the visible `<thead>`. Spread the supplied props to retain the generated header rows and sticky behavior. Return `null` to use the default header.
 
-Use `renderHeaderCellElement` to customize a native column header. Spread the supplied `props` to keep the generated ID, column span and sort or resize controls. Return `null` to use the default header. [Custom header example](../example/demos/CustomHeader.en-US.tsx).
+Use `renderHeaderCellElement` to customize a native column header. Spread the supplied `props` to keep the generated ID, column span and sort or resize controls. Return `null` to use the default header.
 
-Use `renderCellElement` to customize the native `<td>` of a data or summary cell. Spread the supplied `props` to retain content, spans, events and header references. An explicit `headers` value must reference header IDs in the same table. [Custom cell example](../example/demos/CustomCell.en-US.tsx).
+Use `renderCellElement` to customize the native `<td>` of a data or summary cell. Spread the supplied `props` to retain content, spans, events and header references. An explicit `headers` value must reference header IDs in the same table.
 
-Use `renderRow` with `record`, `rowIndex`, and `props` to customize data, nested and summary rows. Spread the supplied props onto a native `<tr>` to preserve cells and table events. Virtual tables omit automatic row positions while this renderer is present. [Custom row example](../example/demos/CustomRow.en-US.tsx).
+Use `renderRow` with `record`, `rowIndex`, and `props` to customize data, nested and summary rows. Spread the supplied props onto a native `<tr>` to preserve cells and table events. Virtual tables omit automatic row positions while this renderer is present.
 
-Use `renderBody` to customize the generated `<tbody>` for both normal and virtual tables. Spread the supplied props onto the native body to preserve rows, measurements and striping. A virtual table calls the renderer for each mounted row group. With a custom body, the table omits its automatic virtual row count and indices and keeps the cell-to-header associations. [Custom body example](../example/demos/CustomBody.en-US.tsx).
+Use `renderBody` to customize the generated `<tbody>` for both normal and virtual tables. Spread the supplied props onto the native body to preserve rows, measurements and striping. A virtual table calls the renderer for each mounted row group. With a custom body, the table omits its automatic virtual row count and indices and keeps the cell-to-header associations.
 
 Import Table from `@maple-design/ui-react/table` and styles from `@maple-design/ui-react/table/style`.
 
@@ -50,7 +50,7 @@ The order of `sortable.sortDirections` defines how clicking the header or pressi
 
 On mobile, application controls can set a column’s `filterable.filteredValue`. The table filters before sorting and pagination. The instance methods `clearFilters` and `resetFilters` accept one or more fields. Use `clearSorters` or `resetSorters` to clear or restore sorting. The `onChange` callback receives the raw rows on the current page, the change reason and effective state, and the full result before pagination.
 
-To build your own table UI, import `useTableFilters` and `useTableSorting` from `@maple-design/ui-react/table/features/filter` and `@maple-design/ui-react/table/features/sort`. Import `filterTableData` and `sortTableData` from the corresponding `/client` entries to process local data. Both return new arrays and preserve the original row objects. A column with `sorter: true` delegates sorting to the server. [Custom filtering and sorting example](../example/demos/HeadlessTableDemo.en-US.tsx).
+To build your own table UI, import `useTableFilters` and `useTableSorting` from `@maple-design/ui-react/table/features/filter` and `@maple-design/ui-react/table/features/sort`. Import `filterTableData` and `sortTableData` from the corresponding `/client` entries to process local data. Both return new arrays and preserve the original row objects. A column with `sorter: true` delegates sorting to the server.
 
 ## Row selection
 
@@ -70,7 +70,7 @@ The dispatch manifest gives the warehouse column a minimum width of 160px and th
 
 With `tableLayout="auto"`, frozen offsets use column widths measured in the browser. Setting `maxHeight` or enabling column `ellipsis` switches the table to fixed layout.
 
-Set `ellipsis` and `tooltip` on a column to reveal its full header title on hover or focus when it is clipped. Sortable headers use the same keyboard stop for the tooltip and sorting. You can pass Tooltip options to customize the hint. [Try resizing a clipped header](../example/demos/ClippedHeader.en-US.tsx).
+Set `ellipsis` and `tooltip` on a column to reveal its full header title on hover or focus when it is clipped. Sortable headers use the same keyboard stop for the tooltip and sorting. You can pass Tooltip options to customize the hint.
 
 Enable `columnResizable` to drag a column edge or focus its separator and use the arrow keys. Each step is 10px, or 50px with Shift. Home resets to the 40px minimum. Arrow directions reverse in RTL. `onColumnResize(dataIndex, width)` reports the field and requested width.
 
@@ -79,13 +79,5 @@ Enable `columnResizable` to drag a column edge or focus its separator and use th
 The depot directory uses `virtualListProps={{ height: 240, estimatedSize: 42, buffer: 3 }}` to mount the visible records plus three on either side. The estimate applies until the table measures a record. Variable-height measurement includes expanded children and details. Use a stable `rowKey` and set `pagination={false}` to scroll through the entire dataset.
 
 Set `scrollbar` to enable embedded scrollbar tracks, or use `scrollbar={{ type: "track" }}` to reserve space beside the viewport. Virtual rows and sticky headers use the same scroll container.
-
-## Complete examples
-
-- [Dispatch manifest](../example/demos/TableDemo.en-US.tsx)
-- [Expand region rows](../example/demos/TableExpansionDemo.en-US.tsx)
-- [Select depots](../example/demos/TableSelectionDemo.en-US.tsx)
-- [Merge delivery route cells](../example/demos/TableSpanDemo.en-US.tsx)
-- [Virtualized depot directory](../example/demos/TableVirtualDemo.en-US.tsx)
 
 Attach the ref to `Table` for imperative operations. `Table.Column` declares a column. Its React ref target type, `TableColumnInstance`, resolves to `never`.

@@ -1,29 +1,47 @@
-import { useState } from "react";
-
-const people = [
-  { value: "lin", label: "陈琳" },
-  { value: "ada", label: "艾达" },
-  { value: "bob", label: "鲍勃" },
-];
+import { Activity, useState } from "react";
 
 export default function MentionMirrorLayout() {
-  const [show, setShow] = useState(true);
-  const [narrow, setNarrow] = useState(false);
-  const [message, setMessage] = useState<string | null>("交接完成，下一班请关注事项。\n@");
+  const [active, setActive] = useState(true);
+  const [mounted, setMounted] = useState(true);
+  const [disabled, setDisabled] = useState(false);
+  const [searches, setSearches] = useState(0);
+  const [value, setValue] = useState<string | null>(
+    "第一行\n第二行\n第三行\n@al",
+  );
+
   return (
-    <MpSpace direction="column" size={12}>
-      <MpSpace wrap size={12}>
-        <MpCheckbox checked={show} onValueChange={next => setShow(next === true)}>
-          显示多行输入框
-        </MpCheckbox>
-        <MpCheckbox checked={narrow} onValueChange={next => setNarrow(next === true)}>
-          缩窄输入框
-        </MpCheckbox>
+    <div>
+      <MpSpace wrap>
+        <MpButton htmlType="button" onClick={() => setActive((prev) => !prev)}>
+          切换 Activity
+        </MpButton>
+        <MpButton htmlType="button" onClick={() => setMounted((prev) => !prev)}>
+          卸载／挂载
+        </MpButton>
+        <MpButton
+          htmlType="button"
+          onClick={() => setDisabled((prev) => !prev)}
+        >
+          切换禁用
+        </MpButton>
       </MpSpace>
-      <div style={{ width: narrow ? 280 : 540, maxWidth: "100%" }}>
-        {show && <MpMention type="textarea" options={people} aria-label="交接记录"
-          value={message} onValueChange={setMessage} />}
-      </div>
-    </MpSpace>
+      <p>
+        搜索通知：{searches}。在文本域滚动后输入
+        @al，停用再激活，继续输入检查镜像定位。
+      </p>
+      {mounted && (
+        <Activity mode={active ? "visible" : "hidden"}>
+          <MpMention
+            value={value}
+            onValueChange={setValue}
+            type="textarea"
+            disabled={disabled}
+            options={["alice", "alex"]}
+            aria-label="镜像定位测试输入"
+            onSearch={() => setSearches((prev) => prev + 1)}
+          />
+        </Activity>
+      )}
+    </div>
   );
 }

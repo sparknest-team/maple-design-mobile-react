@@ -16,7 +16,6 @@ export default function DateRangeBasicUsage() {
         placeholder="请选择日期范围"
         clearable
       />
-      <p>已选范围：<output>{Array.isArray(range) && range.length ? range.join(" ~ ") : "未选择"}</output></p>
     </MpSpace>
   );
 }

@@ -124,7 +124,7 @@ export function readDocsLocation({ pathname, hash }: Pick<Location, "pathname" |
   const page = path === themesRoute ? "components/themes" : path;
 
   if (!route) return { hash: page, language };
-  if (route.includes("/") || ["start", "tools", "layout"].includes(route)) {
+  if (route.includes("/") || ["start", "tools"].includes(route)) {
     return { hash: route, language };
   }
   if (localizedGuidePages.includes(page)) {

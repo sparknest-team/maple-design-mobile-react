@@ -1,6 +1,8 @@
+自动播放的间隔是业务播放节奏（business-clock），不是 CSS 动效时长；默认关闭，启用 `true` 时默认 3000ms，数字／配置间隔、hover/focus/隐藏暂停规则保持。取消或重排使旧播放任务失效；当前回调消费一次后才调用导航。停用／卸载保留 `next`／`prev`／`to`、键盘和滚轮入口无效，不能翻页或拦截输入。激活建立新观察器／事件绑定，解绑前迟交付不得借新 active 状态重新排任务。
+
 ## 基础示例
 
-### 基础用法
+### 基本使用
 
 <demo src="../example/demos/BasicImages.zh-CN.tsx"></demo>
 
@@ -10,29 +12,73 @@
 
 <demo src="../example/demos/VerticalImages.zh-CN.tsx"></demo>
 
-### 同时展示多项
+### 多图同屏
+
+示例同时显示 2.5 项，可拖拽并切换“接受切换”和“循环”。当前页显示父级接受的页序号（从 1 开始），请求页记录切换请求，切换次数统计 `onChange` 通知。拒绝更新时，收到请求或 `onChange` 不表示受控值已更新；接受后可正反拖动，关闭循环后不会越过首尾边界。
 
 <demo src="../example/demos/MultipleSlides.zh-CN.tsx"></demo>
 
-### 居中展示
+### 居中当前滑块
 
 <demo src="../example/demos/CenteredSlides.zh-CN.tsx"></demo>
 
-### 自动宽度
+### auto-sized
+
+“反转顺序”以卡片宽度作为本示例的唯一 `key`，反转同一批卡片。当前页按页序号而非业务卡片身份解释：页序号 2 从 220px 变成 180px，索引与 `onChange` 次数不变；向左拖到页序号 3 后恢复顺序，当前位置对应 180px，向右拖回页序号 2。重排本身不提交切换；任意插入排序、身份保持、持按中重排和物理触屏仍未覆盖。
+
+活动第五项删除组合：选中新增第五项后关闭“增加末项”，父级当前页仍为 5、切换次数不增加；显示层将越界索引限制到剩余第四项并居中。随后向左拖动才按四项循环到 1，回写受控值并增加一次 `onChange`。这里不自动修正父级受控值；业务若需要删除即重写索引，应自行更新 `value`。未覆盖任意重排或持按手势中删除。
+
+“清空项目”临时移除所有卡片，空态导航禁用、拖动不发切换；解除后恢复此前配置的卡片，不自动切换。从初始页序号 1 清空再恢复后，向右拖动可正常循环到末项。此流程未覆盖非零越界受控索引或清空途中仍按住指针。
+
+从末项页序号 4 清空再恢复时，父级当前页保留原值、切换次数不增加；恢复后末项仍居中，随后向左拖动才循环到 1 并增加一次 `onChange`。空态不把受控父级值强制回写 0。此记录不覆盖活动末项删除、任意越界值或手势中清空。
+
+“增加末项”追加 200px 第五项，不改变当前有效索引或增加 `onChange`；从首项向右拖到新增项，再向右拖回原末项后移除第五项，仍保持原末项和次数。此时向左拖可按恢复后的四项循环回首项。这里只覆盖移除非活动末项，未认证删除当前项、任意重排或手势途中增删。
+
+先拖到末项，再开启“加宽卡片”（各项增加 80px）和“窄容器”（300px），当前受控值与 `onChange` 次数不因尺寸变化而增加；观察当前 340px 卡片重新居中，再向左拖动循环到首项。恢复开关后应继续居中。本段描述真实 `ResizeObserver` 响应已结束手势后的尺寸变化，不代表按住拖动期间改变尺寸。
+
+示例中的项目宽度不同。拖动时当前项保持居中，首尾可以循环切换；当前页显示已接受的页序号（从 1 开始），切换次数显示 `onChange` 通知次数。
 
 <demo src="../example/demos/AutoWidthSlides.zh-CN.tsx"></demo>
 
 ## 切换控件与效果
 
-### 导航箭头
+### 切换箭头
+
+通过 `showArrow` 控制切换箭头的显示时机，支持 `always`、`hover`、`never`。两端默认 `always`。
 
 <demo src="../example/demos/NavigationArrows.zh-CN.tsx"></demo>
 
 ### 指示器样式与位置
 
+所有指示器方案使用相同的三张本地幻灯片和当前页模型。点击任一方案的指示器或翻页箭头，其他方案同步切换。第一组比较 `dot`、`line`、`slider` 样式，第二组比较 `top`、`outer` 位置；窄屏下自动纵向排列。
+
+<details>
+<summary>配置说明与使用限制</summary>
+
+#### 指示器类型
+
+通过 `indicatorType` 设置指示器类型，支持 `dot`、`line`、`slider`。隐藏指示器请使用 `indicator={false}`。
+
+</details>
+
 <demo src="../example/demos/IndicatorComparison.zh-CN.tsx"></demo>
 
-### 切换效果
+### 切换效果对比
+
+在各预览中切换相邻项，比较淡入淡出、卡片与滑动效果；自动播放和输入方式不混入效果配置。
+
+<details>
+<summary>配置说明与使用限制</summary>
+
+#### 淡入淡出效果
+
+通过指示器按钮切换，非活动页透明且退出交互。各页重叠在同一网格位置，活动页占满视口宽度而不是分列。
+
+#### 卡片效果
+
+活动项恢复原始比例和不透明度，相邻项缩小、降低不透明度；上一页/下一页按钮支持原生键盘操作。
+
+</details>
 
 <demo src="../example/demos/EffectComparison.zh-CN.tsx"></demo>
 
@@ -42,172 +88,58 @@
 
 ## 播放与交互
 
-### 禁止循环
+### 禁止循环轮播
 
 <demo src="../example/demos/NonLoopingImages.zh-CN.tsx"></demo>
 
-### 自动播放
+### 开启自动播放
+
+示例使用 2000ms 间隔，显示页码从 1 开始（API 序号同样从 1 开始）。开关支持停止与继续；焦点在轮播内部时自动暂停。
+
+通过 `autoPlay` 开启自动播放。传入 `true` 使用默认间隔 3000ms；传入数字则作为间隔（毫秒）。
 
 <demo src="../example/demos/PhotoAutoplay.zh-CN.tsx"></demo>
 
-### 悬停暂停
+### 自动播放悬停暂停
 
 <demo src="../example/demos/HoverPause.zh-CN.tsx"></demo>
 
-### 悬停指示器切页
+### 悬停触发
 
 <demo src="../example/demos/HoverImages.zh-CN.tsx"></demo>
 
-### 滚轮切页
+### 鼠标滚轮控制
+
+滚轮作用在轮播区域时切换页，不滚动外层页面；开启 `loop` 时从首项向前切换到末项。该能力不等同于触屏拖拽。
 
 <demo src="../example/demos/WheelImages.zh-CN.tsx"></demo>
 
-### 键盘切页
+### 键盘控制
 
 <demo src="../example/demos/KeyboardImages.zh-CN.tsx"></demo>
 
-### 切页事件
+### 监听切换
 
 <demo src="../example/demos/ImageChange.zh-CN.tsx"></demo>
 
-### 受控切页
+### controlled
 
 <demo src="../example/demos/ControlledPage.zh-CN.tsx"></demo>
 
-### 可交互的轮播内容
+### interactive-content
+
+当前索引和变更次数展示受控模型。输入框内的方向键、Home/End 和鼠标拖选文字保留原生编辑，不切换轮播；拖动背景，或聚焦轮播容器后按方向键，才切换页面。返回原页面仍保留输入文字；示例不涉及外部保存或物理触屏文字选择。
 
 <demo src="../example/demos/EditableSlides.zh-CN.tsx"></demo>
 
 ## 生命周期
 
-### 调度与激活
+### Scheduler lifecycle / 调度生命周期
+
+变更内容、重新触发导航或卸载组件都会取消未完成的幻灯片位移。自动播放计时独立于 CSS 过渡。
 
 <demo src="../example/demos/PlaybackLifecycle.zh-CN.tsx"></demo>
 
-### 拖动时切换布局
+### 介绍
 
-拖动一段距离并保持按下，等待每屏张数变为 2 再松开。当前页保持在第 1 页。之后重新拖动可正常切页。
-
-<demo src="../example/demos/CarouselDragLayout.zh-CN.tsx"></demo>
-
-### 暂停并更换幻灯片
-
-暂停轮播后移除最后一页，恢复后使用已保存的实例导航。目标页超出当前范围时会停在最后一页。
-
-<demo src="../example/demos/CarouselSuspension.zh-CN.tsx"></demo>
-
-## 补充示例
-
-### 行程轮播
-
-使用箭头或键盘查看不同站点。
-
-<demo src="../example/demos/CarouselDemo.zh-CN.tsx"></demo>
-
-### 垂直方向
-
-用上下方向键或沿竖轴拖动切页。
-
-<demo src="../example/demos/CarouselVertical.zh-CN.tsx"></demo>
-
-### 悬停切页
-
-鼠标悬停指示器即可切换，点击仍可切换。
-
-<demo src="../example/demos/CarouselHoverIndicators.zh-CN.tsx"></demo>
-
-### 禁止循环
-
-首尾不能继续翻页，对应箭头自动禁用。
-
-<demo src="../example/demos/CarouselBoundaries.zh-CN.tsx"></demo>
-
-### 键盘操作
-
-聚焦轮播区后，左右键随阅读方向切换，Home 和 End 跳到首尾。
-
-<demo src="../example/demos/CarouselKeyboard.zh-CN.tsx"></demo>
-
-### 滚轮翻页
-
-开启后，在轮播内容上滚动可切页。
-
-<demo src="../example/demos/CarouselMousewheel.zh-CN.tsx"></demo>
-
-### 切页事件
-
-记录前后页码和操作来源。传入 event: false 可静默切页。
-
-<demo src="../example/demos/CarouselChangeEvents.zh-CN.tsx"></demo>
-
-### 居中展示
-
-当前项居中，两边可以露出相邻项。
-
-<demo src="../example/demos/CarouselCentered.zh-CN.tsx"></demo>
-
-### 导航箭头
-
-比较始终可用、悬停或聚焦时显示、隐藏三种模式。
-
-<demo src="../example/demos/CarouselArrowModes.zh-CN.tsx"></demo>
-
-### 悬停暂停
-
-播放时切换悬停暂停，移开指针后重新计时。
-
-<demo src="../example/demos/CarouselPauseOnHover.zh-CN.tsx"></demo>
-
-### 自动播放
-
-开启数字间隔自动播放，到达末页后停止。
-
-<demo src="../example/demos/CarouselAutoPlay.zh-CN.tsx"></demo>
-
-### 自定义指示器
-
-通过渲染函数显示章节名称，使用 to 跳转。
-
-<demo src="../example/demos/CarouselChapterLinks.zh-CN.tsx"></demo>
-
-### 同时展示多项
-
-同时显示两项，间距可使用百分比和 CSS 计算式。
-
-<demo src="../example/demos/CarouselGalleryDemo.zh-CN.tsx"></demo>
-
-### 受控页码
-
-关闭接受请求后，可继续看到切页提议。
-
-<demo src="../example/demos/ControlledCarousel.zh-CN.tsx"></demo>
-
-### 切换效果
-
-在相同内容上试用滑动、淡入淡出和卡片效果。
-
-<demo src="../example/demos/CarouselEffects.zh-CN.tsx"></demo>
-
-### 指示器样式和位置
-
-可独立调整指示器的样式和位置。
-
-<demo src="../example/demos/CarouselIndicatorModes.zh-CN.tsx"></demo>
-
-### 自动尺寸
-
-调整卡片尺寸并切换横向与竖向。
-
-<demo src="../example/demos/AutoSizedCarousel.zh-CN.tsx"></demo>
-
-### 页内交互内容
-
-编辑备注，再离开并返回该页，检查输入内容是否保留。
-
-<demo src="../example/demos/CarouselInteractiveSlide.zh-CN.tsx"></demo>
-
-### 播放调度与显隐
-
-在播放期间隐藏或卸载轮播。恢复后从新的间隔开始，旧计时不会补播。
-
-<demo src="../example/demos/CarouselPlaybackLifecycle.zh-CN.tsx"></demo>
+显示可以在屏幕上滚动和滑动的项目集合。两端均支持 `effect`、`centeredSlides`。

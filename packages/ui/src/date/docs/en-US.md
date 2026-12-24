@@ -34,8 +34,6 @@ With `<DatePicker range interactiveMode="picker" />`, select the start and end d
 
 In the default grouping for week and quarter ranges, choosing the first period starts a new draft. The second position in the `onSelect` value stays `undefined` until you pick the other endpoint. With `disableConfirm={false}`, confirm the completed range to publish it.
 
-[Delivery dates and pickup time example](../example/demos/DatePickerDemo.en-US.tsx)
-
 Use `DateEmits` for field events such as clearing or opening, and `DatePickerEmits` for standalone panel events such as confirmation. The change callback receives the value, parsed dates, and formatted text.
 
 In popup mode, calling `focus()` opens the editor and moves focus into the panel. Calling `blur()` releases focus and keeps the panel open with its draft available for further edits.

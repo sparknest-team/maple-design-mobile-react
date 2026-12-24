@@ -44,9 +44,8 @@ export default function SelectSearchMatching() {
         aria-label="Input Apple, apple or USER_A"
       />
       <p>
-        {" "}
-        Default search label, Case insensitive. With two fields configured,,
-        USER_A and Apple can find the same option.{" "}
+        Default search label, case-insensitive. With two fields configured,
+        USER_A and Apple can find the same option.
       </p>
     </MpSpace>
   );

@@ -15,13 +15,13 @@ export default function RegionCoverage() {
       ))}
       <MpGrid.Item suffix>
         {({ overflow }) => (
-          <button
-            type="button"
+          <MpButton
+            htmlType="button"
             aria-expanded={!collapsed}
             onClick={() => setCollapsed((value) => !value)}
           >
             {overflow ? "显示全部区域" : "收起区域"}
-          </button>
+          </MpButton>
         )}
       </MpGrid.Item>
     </MpGrid>
@@ -50,5 +50,3 @@ export default function RegionCoverage() {
 Grid.Item 和 GridItem 引用同一个组件。两个组件都支持原生 div 属性，ref 指向对应的 div 元素。
 
 ResponsiveValue 可以分别设置 xs、sm、md、lg、xl 和 xxl，对应最小宽度 0、576、768、992、1200 和 1600 像素。优先采用当前宽度下已配置的最大断点。服务端首次渲染使用 xs，挂载后按实际视口更新。
-
-[折叠时计算可见项](../example/demos/GridVisibleItems.zh-CN.tsx)

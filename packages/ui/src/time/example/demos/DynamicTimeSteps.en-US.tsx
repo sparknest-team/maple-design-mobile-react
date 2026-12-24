@@ -18,13 +18,14 @@ export default function DynamicTimeSteps() {
   }
 
   return (
-    <MpSpace direction="column" size={12} style={{ width: "100%" }}>
+    <MpSpace className="time-step-demo" direction="column" size={12} style={{ width: "100%" }}>
       <MpCheckbox checked={fiveHours} onValueChange={v => setFiveHours(v === true)}>12-hour display with a 5-hour step</MpCheckbox>
       <MpCheckbox checked={coarse} onValueChange={v => setCoarse(v === true)}>Use 30-minute intervals</MpCheckbox>
       <MpCheckbox checked={blockAfternoon} onValueChange={v => setBlockAfternoon(v === true)}>Disable 15:00 (03 PM)</MpCheckbox>
       <MpCheckbox checked={accept} onValueChange={v => setAccept(v === true)}>Accept controlled updates</MpCheckbox>
       <p style={{ margin: 0 }}>Confirmation validates the current step. Changing a rule does not change the committed value.</p>
       <MpTime
+        editMode="direct"
         value={value}
         onValueChange={update}
         format="HH:mm:ss"

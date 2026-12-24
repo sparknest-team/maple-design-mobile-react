@@ -16,7 +16,7 @@ export default function FieldStates() {
       <MpSpace wrap>
         <MpCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>Disabled</MpCheckbox>
         <MpCheckbox checked={readOnly} onValueChange={next => setReadOnly(next === true)}>Read-only</MpCheckbox>
-        <MpCheckbox checked={error} onValueChange={next => setError(next === true)}>Error</MpCheckbox>
+        <MpCheckbox checked={error} onValueChange={next => setError(next === true)}>Danger</MpCheckbox>
       </MpSpace>
       <MpCascader clearable options={options} value={value} onValueChange={setValue}
         disabled={disabled} readOnly={readOnly} status={error ? "danger" : undefined} />

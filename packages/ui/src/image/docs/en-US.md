@@ -1,7 +1,5 @@
 # Image preview
 
-- [Preview fullscreen and download](../example/demos/ImageDisplayActions.en-US.tsx)
-
 - [Image preview gesture lifecycle](../example/demos/ImageInteractionLifecycle.en-US.tsx)
 - [Preview group navigation and reordering](../example/demos/ImageGroupLifecycle.en-US.tsx)
 
@@ -18,9 +16,9 @@ export default function RoutePreview() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(true)}>
+      <MpButton aria-expanded={open} onClick={() => setOpen(true)}>
         Preview route map
-      </button>
+      </MpButton>
       <MpImagePreview
         src={routeMap}
         open={open}
@@ -53,8 +51,8 @@ export default function TrailMaps() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(true)}>Open trail maps</button>
-      <button type="button" onClick={() => MpImage.preview({ src: maps[1], previewedImgProps: { alt: "Lake trail" } })}>Preview the lake map</button>
+      <MpButton aria-expanded={open} onClick={() => setOpen(true)}>Open trail maps</MpButton>
+      <MpButton onClick={() => MpImage.preview({ src: maps[1], previewedImgProps: { alt: "Lake trail" } })}>Preview the lake map</MpButton>
       <MpImagePreviewGroup images={maps} open={open} onOpenChange={setOpen} loop
         indicator={({ imageNumber, length }) => <span className="mp-image-preview__indicator" dir="ltr">{imageNumber} / {length}</span>}
       />

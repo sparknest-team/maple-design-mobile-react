@@ -27,7 +27,7 @@ export default function EmptyMarkers() {
         <MpButton onClick={() => setQuantity(-1)}>Set to -1</MpButton>
       </MpSpace>
       <p>
-        Current model:<output>{String(model.quantity)}</output>
+        Current model: <output>{String(model.quantity)}</output>
       </p>
       <p>This field clears to 0 without treating 0 as missing.</p>
       <MpForm layout="vertical">

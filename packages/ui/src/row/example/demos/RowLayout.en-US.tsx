@@ -1,26 +1,61 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
+import type { RowAlign, RowJustify } from "@maple-design/ui-react/row";
 
-const tile = { padding: 8, background: "color-mix(in srgb, currentColor 9%, transparent)" };
+const cellStyle: CSSProperties = {
+  boxSizing: "border-box",
+  padding: 12,
+  minWidth: 0,
+  borderRadius: 4,
+  background: "var(--mp-color-primary)",
+  color: "var(--mp-color-white)",
+  textAlign: "center",
+  overflowWrap: "anywhere",
+};
 
 export default function RowLayout() {
-  const [wrap, setWrap] = useState(true);
-  const [gutter, setGutter] = useState(true);
-  const [alignEnd, setAlignEnd] = useState(false);
+  const [align, setAlign] = useState<RowAlign>("start");
+  const [justify, setJustify] = useState<RowJustify>("start");
+
   return (
-    <section>
-      <MpSpace wrap>
-        <MpCheckbox checked={wrap} onValueChange={next => setWrap(next === true)}>Allow wrapping</MpCheckbox>
-        <MpCheckbox checked={gutter} onValueChange={next => setGutter(next === true)}>Use gutters</MpCheckbox>
-        <MpCheckbox checked={alignEnd} onValueChange={next => setAlignEnd(next === true)}>Align along the bottom</MpCheckbox>
-      </MpSpace>
-      <div style={{ overflowX: "auto", padding: 12 }}>
-        <MpRow wrap={wrap} gutter={gutter ? [20, 12] : 0} align={alignEnd ? "end" : "start"}
-          role="group" aria-label="Layout comparison" style={{ minHeight: 124 }}>
-          <MpCol span={10}><div style={tile}>Receive</div></MpCol>
-          <MpCol span={10}><div style={{ ...tile, minHeight: 64 }}>Inspect</div></MpCol>
-          <MpCol span={10}><div style={tile}>Store</div></MpCol>
-        </MpRow>
-      </div>
-    </section>
+    <MpSpace direction="column" size={16}>
+      <MpForm layout="vertical">
+        <MpFormItem layout="vertical" size="sm" label="align">
+          <MpRadioGroup
+            value={align}
+            aria-label="align"
+            variant="enclosed"
+            size="sm"
+            options={[
+              { label: "start", value: "start" },
+              { label: "center", value: "center" },
+              { label: "end", value: "end" },
+              { label: "stretch", value: "stretch" },
+            ]}
+            onValueChange={value => value && setAlign(value as RowAlign)}
+          />
+        </MpFormItem>
+        <MpFormItem layout="vertical" size="sm" label="justify">
+          <MpRadioGroup
+            value={justify}
+            aria-label="justify"
+            variant="enclosed"
+            size="sm"
+            options={[
+              { label: "start", value: "start" },
+              { label: "center", value: "center" },
+              { label: "end", value: "end" },
+              { label: "space-around", value: "space-around" },
+              { label: "space-between", value: "space-between" },
+            ]}
+            onValueChange={value => value && setJustify(value as RowJustify)}
+          />
+        </MpFormItem>
+      </MpForm>
+      <MpRow gutter={12} align={align} justify={justify}>
+        {[1, 2, 3].map(i => (
+          <MpCol key={i} span={8}><div style={cellStyle}>8</div></MpCol>
+        ))}
+      </MpRow>
+    </MpSpace>
   );
 }

@@ -1,12 +1,18 @@
+import { useState } from 'react'
+import type { UploadFileItem } from '@maple-design/ui-react/upload'
 
 export default function Directory() {
+  const [files, setFiles] = useState<UploadFileItem[]>([])
+
   return (
-    <section>
-      <p>此示例仅读取本地文件。也可以使用下面的普通多选入口。</p>
+    <MpSpace direction="column">
+      <p>
+        选择目录后查看文件列表；本例只读取本地文件，不发送请求。目录选择取决于浏览器与系统文件选择器，移动设备可使用普通多选入口。
+      </p>
       <p>目录选择</p>
-      <MpUpload aria-label="选择附件文件夹" directory multiple autoUpload={false} resolveType="file" />
+      <MpUpload value={files} onValueChange={setFiles} directory multiple />
       <p>普通文件多选</p>
-      <MpUpload aria-label="选择多个附件" multiple autoUpload={false} resolveType="file" />
-    </section>
-  );
+      <MpUpload multiple />
+    </MpSpace>
+  )
 }

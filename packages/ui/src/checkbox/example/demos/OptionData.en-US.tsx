@@ -19,7 +19,7 @@ export default function OptionData() {
     <p style={{ margin: 0 }}>Field mapping and label slots. Read-only options can receive focus; disabled options cannot be edited.</p>
     <MpCheckbox.Group value={value} onValueChange={setValue} options={options} orientation="vertical"
       fieldNames={{ value: "id", label: "name", disabled: "unavailable", readonly: "locked" }}
-      renderLabel={({ data, checked }) => <>{String(data.name)} {checked ? "✓" : ""}</>} />
+      renderLabel={({ data, checked }) => <>{String(data.label)} {checked ? "✓" : ""}</>} />
     <p style={{ margin: 0 }}>Current value: {JSON.stringify(value)}</p>
     <MpButton onClick={() => setValue([])}>Clear</MpButton>
     <p style={{ margin: 0 }}>Labels also support render functions. Omitting options uses the default slot; passing [] renders an empty group.</p>

@@ -1,53 +1,87 @@
-import { useRef, useState } from "react";
-import type { UploadFileItem, UploadInstance, UploadRequestOptions } from "@maple-design/ui-react/upload";
+import { useEffect, useRef, useState } from 'react'
+import type {
+  UploadCustomRequest,
+  UploadFileItem,
+  UploadInstance,
+  UploadProgressEvent,
+} from '@maple-design/ui-react/upload'
 
 export default function Manual() {
-  const uploader = useRef<UploadInstance>(null);
-  const sequence = useRef(0);
-  const attempted = useRef(new Set<UploadFileItem["uid"]>());
-  const [failFirst, setFailFirst] = useState(false);
-  const [files, setFiles] = useState<UploadFileItem[]>([]);
-  const pending = files.some(file => ["ready", "canceled", "error"].includes(file.status ?? ""));
-  const completed = files.filter(file => file.status === "success").length;
+  const [files, setFiles] = useState<UploadFileItem[]>([])
+  const [failOnce, setFailOnce] = useState(false)
+  const uploaderRef = useRef<UploadInstance>(null)
+  const timersRef = useRef(new Set<ReturnType<typeof setInterval>>())
+  const attemptsRef = useRef(new Map<string, number>())
+  const sequenceRef = useRef(0)
+
+  const pending = files.some((file) => ['ready', 'error', 'canceled'].includes(file.status))
 
   function addSample() {
-    const id = ++sequence.current;
-    const file = new File(["本地上传示例。"], `example-${id}.txt`, { type: "text/plain" });
-    setFiles(previous => [...previous, {
-      uid: "sample-" + id, name: file.name, size: file.size, type: file.type,
-      file, status: "ready", percent: 0,
-    }]);
+    const id = ++sequenceRef.current
+    const file = new File(['Local upload example.'], `example-${id}.txt`, { type: 'text/plain' })
+    setFiles((prev) => [
+      ...prev,
+      { uid: `sample-${id}`, name: file.name, size: file.size, type: file.type, file, status: 'ready', percent: 0 },
+    ])
   }
 
-  function request({ file, onProgress, onError, onSuccess }: UploadRequestOptions) {
-    const reject = failFirst && !attempted.current.has(file.uid);
-    attempted.current.add(file.uid);
-    let percent = 0;
-    const timer = window.setInterval(() => {
-      percent += 10;
-      onProgress(Object.assign(new ProgressEvent("progress"), { percent }));
-      if (percent < 100) return;
-      window.clearInterval(timer);
-      if (reject) onError(new Error("模拟上传失败，请重试"));
-      else onSuccess({ ok: true });
-    }, 150);
-    return { abort: () => window.clearInterval(timer) };
+  const request: UploadCustomRequest = ({ file, onProgress, onSuccess, onError }) => {
+    const attempt = (attemptsRef.current.get(file.uid) ?? 0) + 1
+    attemptsRef.current.set(file.uid, attempt)
+    const reject = failOnce && attempt === 1
+    let percent = 0
+    const stop = () => {
+      clearInterval(timer)
+      timersRef.current.delete(timer)
+    }
+    const timer = setInterval(() => {
+      percent += 10
+      onProgress(Object.assign(new ProgressEvent('progress'), { percent }) as UploadProgressEvent)
+      if (percent >= 100) {
+        stop()
+        if (reject) {
+          onError(new Error('模拟上传失败，请重试'))
+        } else {
+          onSuccess({ ok: true })
+        }
+      }
+    }, 150)
+    timersRef.current.add(timer)
+    return { abort: stop }
   }
+
+  useEffect(() => {
+    const timers = timersRef.current
+    const uploader = uploaderRef.current
+    return () => {
+      uploader?.abort()
+      timers.forEach((timer) => clearInterval(timer))
+      timers.clear()
+    }
+  }, [])
 
   return (
-    <MpSpace direction="column" size={12}>
-      <MpCheckbox checked={failFirst} onValueChange={next => setFailFirst(next === true)}>
+    <MpSpace direction="column">
+      <MpCheckbox checked={failOnce} onValueChange={(next) => setFailOnce(next === true)}>
         模拟首次失败
       </MpCheckbox>
-      <MpUpload ref={uploader} aria-label="附件上传队列" multiple value={files} onChange={setFiles}
-        autoUpload={false} customRequest={request} />
-      <MpSpace wrap size={8}>
+      <MpUpload
+        ref={uploaderRef}
+        value={files}
+        onValueChange={setFiles}
+        multiple
+        autoUpload={false}
+        customRequest={request}
+      />
+      <MpSpace wrap>
         <MpButton onClick={addSample}>加入示例文件</MpButton>
-        <MpButton status="primary" disabled={!pending} onClick={() => void uploader.current?.submit()}>开始上传</MpButton>
-        <MpButton variant="outline" disabled={!files.some(file => file.status === "uploading")}
-          onClick={() => uploader.current?.abort()}>取消上传</MpButton>
+        <MpButton disabled={!pending} onClick={() => void uploaderRef.current?.submit()}>
+          开始上传
+        </MpButton>
       </MpSpace>
-      <p role="status" style={{ margin: 0 }}>已完成 {completed} / {files.length}</p>
+      <p role="status">
+        已完成: {files.filter((file) => file.status === 'success').length} / {files.length}
+      </p>
     </MpSpace>
-  );
+  )
 }

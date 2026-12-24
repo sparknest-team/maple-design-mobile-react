@@ -24,7 +24,7 @@ export default function DeliveryRating() {
 
 在 `editMode="popup"` 模式下，调用 `ref.current?.focus()` 会请求打开编辑器，并在打开后聚焦评分控件。如果通过 `open` 控制展开状态，请在 `onOpenChange` 中处理请求。调用 `blur()` 会移开焦点，编辑器仍保持打开。
 
-[自定义评分符号](../example/demos/RateAppearanceDemo.zh-CN.tsx) · [十分制评分](../example/demos/RateRulesDemo.zh-CN.tsx)
+[自定义评分符号](../example/demos/RateAppearanceDemo.zh-CN.tsx) · [评分总数与清除](../example/demos/RateCountAndClear.zh-CN.tsx)
 
 受控模式下，用 `onValueChange` 更新绑定值。它会在 `onChange` 之前收到本次操作提出的新值。
 

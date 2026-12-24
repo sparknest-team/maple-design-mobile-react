@@ -1,20 +1,35 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 
-export default function DeliveryDetails() {
-  const [plain, setPlain] = useState(false);
+const cellStyle: CSSProperties = {
+  boxSizing: "border-box",
+  padding: 12,
+  minWidth: 0,
+  borderRadius: 4,
+  background: "var(--mp-color-primary)",
+  color: "var(--mp-color-white)",
+  textAlign: "center",
+  overflowWrap: "anywhere",
+};
+
+export default function RowWrap() {
+  const [wrap, setWrap] = useState(true);
+  const [div, setDiv] = useState(false);
+
   return (
-    <section>
-      <MpCheckbox checked={plain} onValueChange={next => setPlain(next === true)}>
-        Use plain layout
-      </MpCheckbox>
-      <MpRow div={plain} gutter={[{ xs: 8, md: 24 }, 12]}>
-        <MpCol span={24} md={8}>
-          <label>Recipient<MpInput editMode="direct" /></label>
-        </MpCol>
-        <MpCol span={24} md={16}>
-          <label>Delivery notes<MpInput editMode="direct" /></label>
-        </MpCol>
-      </MpRow>
-    </section>
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
+        <MpSwitch value={wrap} aria-label="Wrap" onValueChange={value => setWrap(Boolean(value))} />
+        <span>Wrap</span>
+        <MpSwitch value={div} aria-label="Plain div" onValueChange={value => setDiv(Boolean(value))} />
+        <span>Plain div</span>
+      </div>
+      <div style={{ overflow: "auto", padding: 8 }}>
+        <MpRow wrap={wrap} div={div}>
+          {[1, 2, 3].map(i => (
+            <MpCol key={i} span={12}><div style={cellStyle}>{i}</div></MpCol>
+          ))}
+        </MpRow>
+      </div>
+    </div>
   );
 }

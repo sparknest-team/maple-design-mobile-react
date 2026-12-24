@@ -25,22 +25,25 @@ export default function DeliveryInstructions() {
   const [notes, setNotes] = useState<string | null>("");
   const [submitted, setSubmitted] = useState("");
   return (
-    <form onSubmit={event => {
-      event.preventDefault();
-      setSubmitted(String(new FormData(event.currentTarget).get("deliveryNotes") ?? ""));
-    }}>
+    <MpForm model={{ deliveryNotes: notes }} onSubmit={() => setSubmitted(notes ?? "")}>
       <MpTextarea aria-label="配送备注" placeholder="请输入配送时间或门禁说明" hint={false}
         name="deliveryNotes" wrap="soft"
         value={notes} onValueChange={setNotes} autoSize={{ minRows: 2, maxRows: 5 }}
         maxLength={120} showWordLimit clearable
         wordLength={text => Array.from(text).length}
         wordSlice={(text, limit) => Array.from(text).slice(0, limit).join("")}
-        renderClearIcon={({ buttonProps }) => (
-          <button {...buttonProps} aria-label="清空配送备注"><span aria-hidden="true">×</span></button>
+        renderClearIcon={({ clear, buttonProps }) => (
+          <MIconError
+            role="button"
+            tabIndex={0}
+            aria-label="清空配送备注"
+            onMouseDown={event => buttonProps.onMouseDown?.(event as unknown as React.MouseEvent<HTMLButtonElement>)}
+            onClick={event => clear(event as unknown as React.MouseEvent<HTMLButtonElement>)}
+          />
         )} />
-      <button type="submit">提交配送备注</button>
+      <MpButton htmlType="submit">提交配送备注</MpButton>
       <output aria-live="polite" style={{ whiteSpace: "pre-line" }}>{submitted}</output>
-    </form>
+    </MpForm>
   );
 }
 ```
@@ -72,7 +75,7 @@ export default function HandoverNotes() {
   const [notes, setNotes] = useState<string | null>("检查货架");
   return <>
     <p>Enter 换行。点击底部清空可恢复交接模板，确认后保存，Escape 保留原记录。</p>
-    <button type="button" onClick={() => editor.current?.select()}>选中交接记录</button>
+    <MpButton onClick={() => editor.current?.select()}>选中交接记录</MpButton>
     <MpTextarea instanceRef={editor} aria-label="交接记录" editMode="popup" value={notes} onChange={setNotes}
       clearable defaultValue="核对交接清单" maxLength={80} showWordLimit />
     <output aria-live="polite" style={{ whiteSpace: "pre-line" }}>{notes ?? "暂无交接记录"}</output>

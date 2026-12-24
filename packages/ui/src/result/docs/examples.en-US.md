@@ -1,8 +1,10 @@
+It is used to show the results to users.
+
 ## Basic examples
 
-### Basic usage
+### Basic Usage
 
-Cycle through six result states and reset to the initial status.
+Next status cycles six local result states and updates the title and graphic; Reset status returns to `info`. These buttons neither send requests nor navigate. `Result` displays the supplied `status` without inferring it from title text.
 
 <demo src="../example/demos/ResultBasic.en-US.tsx"></demo>
 
@@ -10,20 +12,6 @@ Cycle through six result states and reset to the initial status.
 
 ### Status
 
-Open the result in a popup and dismiss it with its confirmation action.
+Result supports `info`, `success`, `warning`, `danger`, `question`, `empty`, `403`, `404`, and `500`. Built-in graphic entry animation follows `animation` and the system reduced-motion preference. The `icon` prop replaces the built-in graphic and can receive the normalized `size`; its content controls its own size and animation.
 
 <demo src="../example/demos/ResultPopup.en-US.tsx"></demo>
-
-### All statuses
-
-Inspect all nine statuses and their illustrations.
-
-<demo src="../example/demos/ResultDemo.en-US.tsx"></demo>
-
-## Custom content
-
-### Custom graphic and action
-
-Use the icon renderer to receive the normalized size, then reveal the report summary from the action area.
-
-<demo src="../example/demos/ResultCustom.en-US.tsx"></demo>

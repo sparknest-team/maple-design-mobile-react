@@ -16,7 +16,7 @@ export default function Draggable() {
             else setFullscreen(value => !value);
           }
         }}>
-        <p>While dragging the title, press D Toggle dragging. Press F toggles full screen. Reopen after closing. Drag the title, press D to disable dragging or F for fullscreen, and reopen after closing.</p>
+        <p>Drag the title, press D to toggle dragging or F for fullscreen, and reopen after closing.</p>
         <MpSpace wrap>
           <MpButton onClick={() => setDraggable(value => !value)}>{draggable ? "Disable drag" : "Enable drag"}</MpButton>
           <MpButton onClick={() => setFullscreen(value => !value)}>{fullscreen ? "Exit fullscreen" : "Fullscreen"}</MpButton>

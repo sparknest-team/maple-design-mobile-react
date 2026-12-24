@@ -1,45 +1,37 @@
 import { useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import type { TabsName } from "@maple-design/ui-react/tabs";
-import { enUS } from "@maple-design/ui-react/locale";
-
-const initial = [
-  { name: "overview", title: "Overview" },
-  { name: "tracking", title: "Tracking" },
-];
 
 export default function EditableDeliveryTabs() {
-  const [panes, setPanes] = useState(initial);
-  const [noteHost, setNoteHost] = useState<HTMLDivElement | null>(null);
-  const [saved, setSaved] = useState(0);
-  const sequence = useRef(0);
+  const [tabs, setTabs] = useState([
+    { key: "1", title: "Label 1", content: "Label 1 Content" },
+    { key: "2", title: "Label 2", content: "Label 2 Content" },
+    { key: "3", title: "Fixed tag", content: "This tag cannot be closed." },
+  ]);
+  const countRef = useRef(4);
 
   function add() {
-    const id = ++sequence.current;
-    setPanes(previous => [...previous, { name: "draft-" + id, title: "Dispatch draft " + id }]);
+    const key = String(countRef.current++);
+    setTabs(prev => [...prev, { key, title: `Label ${key}`, content: `Label ${key} Content` }]);
   }
 
-  function remove(name: TabsName) {
-    setPanes(previous => previous.filter(pane => pane.name !== name));
+  function remove(key: TabsName) {
+    setTabs(prev => prev.filter(tab => tab.key !== key));
   }
 
   return (
-    <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
-      <section aria-label="Editable tabs">
-        <p>Use Add to create a draft. Focus a draft tab and press Delete to close it. The Tracking note button works independently.</p>
-        <div ref={setNoteHost} />
-        <p role="status">Notes saved {saved}</p>
-        <MpTabs defaultValue="overview" tabListAriaLabel="Editable tabs" editable showAddButton autoSwitch onAdd={add} onDelete={remove}>
-          {panes.map(pane => <MpTabPane key={pane.name} name={pane.name} closable={pane.name !== "overview"} title={<>
-            {pane.title}
-            {pane.name === "tracking" && noteHost && createPortal(
-              <MpButton size="sm" onClick={() => setSaved(count => count + 1)}>Save tracking note</MpButton>, noteHost,
-            )}
-          </>}>
-            <p>{pane.title}</p>
-          </MpTabPane>)}
-        </MpTabs>
-      </section>
-    </MpLocaleProvider>
+    <MpTabs variant="card" editable showAddButton autoSwitch onAdd={add} onDelete={remove}>
+      <MpTabsNavs aria-label="Editable tag">
+        {tabs.map(tab => (
+          <MpTabNav key={tab.key} name={tab.key} title={tab.title} closable={tab.key !== "3"} />
+        ))}
+      </MpTabsNavs>
+      <MpTabsItems>
+        {tabs.map(tab => (
+          <MpTabItem key={tab.key} name={tab.key}>
+            {tab.content}
+          </MpTabItem>
+        ))}
+      </MpTabsItems>
+    </MpTabs>
   );
 }

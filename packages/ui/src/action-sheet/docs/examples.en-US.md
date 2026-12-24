@@ -1,33 +1,19 @@
+An action sheet pops up to give the user the ability to select options.
+`ActionSheet` supports service and component calls. The service mounts to `document.body`; the component uses its host application context and `popupContainer`.
+The function returns a `Promise` resolving to the selected `action`, or `'close'` when dismissed.
+
 ## Basic examples
 
 ### Function call
 
-Try the basic sheet, a custom title, a disabled option, keeping the sheet open after selection, and custom option colors. Selecting an item shows a message.
-
 <demo src="../example/demos/ActionSheetService.en-US.tsx"></demo>
 
-## Declarative usage and state control
+## Declarative usage and state
 
-### Component usage
+### Component Call
+
+When an action is selected, `closeOnClickAction` requests an `open` update via `onOpenChange`. A controlled parent that keeps `open={true}` keeps the sheet open. Without `open`, `defaultOpen` initializes internal state.
+
+Default actions use native buttons; disabled actions cannot be focused or selected. The `title` prop names the dialog unless an explicit `aria-label` or `aria-labelledby` overrides it. The visible cancel button requests closure through the close guard.
 
 <demo src="../example/demos/ActionSheetExamples.en-US.tsx"></demo>
-
-### Controlled selection
-
-Saving a draft leaves the sheet open. Publishing is disabled. Use the cancel button to close.
-
-<demo src="../example/demos/ActionSheetControlled.en-US.tsx"></demo>
-
-### Sharing menu
-
-Open the same sharing options through the component or the service. The selected action appears below.
-
-<demo src="../example/demos/ShareOptionsDemo.en-US.tsx"></demo>
-
-## Swipe down on the title
-
-### Guarded swipe dismissal
-
-Drag the title down by more than 60px. The guard rejects the first close and allows the next attempt.
-
-<demo src="../example/demos/ActionSheetSwipe.en-US.tsx"></demo>

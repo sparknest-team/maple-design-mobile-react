@@ -1,22 +1,27 @@
 import { useState } from "react";
-import { enUS } from "@maple-design/ui-react/locale";
 
-const people = [
-  { value: "lin", label: "Lin Chen" },
-  { value: "ada", label: "Ada Lovelace" },
-  { value: "bob", label: "Bob Reed" },
-];
+const options = ["Bytedance", "Bytedesign", "Bytenumner"];
 
 export default function PlainTeamMention() {
-  const [message, setMessage] = useState<string | null>("");
+  const [value, setValue] = useState<string | null>("");
+  const [text, setText] = useState<string | null>("");
   return (
-    <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
-      <div>
-        <MpMention aria-label="Shift handover" options={people}
-          placeholder="Type @ to find a teammate"
-          value={message} onValueChange={setMessage} />
-        <output aria-live="polite">{message}</output>
-      </div>
-    </MpLocaleProvider>
+    <MpSpace direction="column" size="lg" style={{ width: "100%" }}>
+      <MpMention
+        value={value}
+        onValueChange={setValue}
+        options={options}
+        placeholder="enter something"
+        aria-label="Single-line mention"
+      />
+      <MpMention
+        value={text}
+        onValueChange={setText}
+        options={options}
+        type="textarea"
+        placeholder="enter something"
+        aria-label="Multiline mention"
+      />
+    </MpSpace>
   );
 }

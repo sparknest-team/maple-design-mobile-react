@@ -15,13 +15,13 @@ export default function RegionCoverage() {
       ))}
       <MpGrid.Item suffix>
         {({ overflow }) => (
-          <button
-            type="button"
+          <MpButton
+            htmlType="button"
             aria-expanded={!collapsed}
             onClick={() => setCollapsed((value) => !value)}
           >
             {overflow ? "Show all regions" : "Show fewer regions"}
-          </button>
+          </MpButton>
         )}
       </MpGrid.Item>
     </MpGrid>
@@ -50,5 +50,3 @@ export default function RegionCoverage() {
 Grid.Item and GridItem reference the same component. Both components accept native div attributes and forward their refs to their div elements.
 
 ResponsiveValue accepts xs, sm, md, lg, xl and xxl at minimum widths of 0, 576, 768, 992, 1200 and 1600 pixels. The largest matching configured breakpoint wins. Server rendering uses xs, then the client updates the layout for the actual viewport.
-
-[Calculate visible items when collapsed](../example/demos/GridVisibleItems.en-US.tsx)

@@ -16,8 +16,12 @@ const configFile = new URL(".oxlint-docs-" + randomUUID() + ".json", root);
 writeFileSync(configFile, JSON.stringify(config), { flag: "wx" });
 try {
   const executable = fileURLToPath(new URL("node_modules/oxlint/bin/oxlint", root));
+  const cliArgs = process.argv.slice(2);
+  const hasExplicitTarget = cliArgs.some(
+    (arg, index) => !arg.startsWith("-") && cliArgs[index - 1] !== "--max-warnings" && cliArgs[index - 1] !== "--config",
+  );
   const result = spawnSync(process.execPath, [
-    executable, "--config", fileURLToPath(configFile), ".", ...process.argv.slice(2),
+    executable, "--config", fileURLToPath(configFile), ...(hasExplicitTarget ? [] : ["."]), ...cliArgs,
   ], { cwd: fileURLToPath(root), stdio: "inherit" });
   if (result.error) throw result.error;
   process.exitCode = result.status ?? 1;

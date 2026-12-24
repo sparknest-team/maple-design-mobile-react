@@ -22,7 +22,7 @@ export default function GroupDeclarations() {
         <MpCheckbox value={0}>Eat</MpCheckbox>
         <MpCheckbox value={1}>Sleep</MpCheckbox>
       </MpCheckbox.Group>
-      <div style={{ marginTop: 10 }}>Current value: {JSON.stringify(selected, null, 2)}</div>
+      <div style={{ marginTop: 10 }}>Current value: {JSON.stringify(selected)}</div>
       <MpDivider spacing="14px" />
       <MpSpace wrap size={[0, 10]}>
         <MpButton status="primary" onClick={() => group.current?.checkAll()}>Check all</MpButton>
@@ -32,7 +32,7 @@ export default function GroupDeclarations() {
     <section style={sectionStyle} data-comparison-scene="checkbox-group-options">
       <h4 style={headingStyle}>Options API</h4>
       <MpCheckbox.Group value={optionValues} onValueChange={setOptionValues} options={options} />
-      <div style={{ marginTop: 10 }}>Current value: {JSON.stringify(optionValues, null, 2)}</div>
+      <div style={{ marginTop: 10 }}>Current value: {JSON.stringify(optionValues)}</div>
     </section>
   </div>;
 }

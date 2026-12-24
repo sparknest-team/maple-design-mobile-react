@@ -1,143 +1,135 @@
 import { useState } from "react";
 import { Message } from "@maple-design/ui-react";
 
-interface LockerItem {
-  id: string;
+interface ManifestItem {
+  sn: string;
   name: string;
-  bin: string;
-  qty: number;
-  capacity: number;
-  safety: number;
+  status: string;
 }
 
-const initialItems: LockerItem[] = [
-  { id: "SKU-600L", name: "600kW Liquid-Cooled Cable Assembly", bin: "Bin A-02", qty: 14, capacity: 24, safety: 8 },
-  { id: "SKU-PCS4", name: "215kWh Storage Inverter Module PCS", bin: "Bin B-05", qty: 3, capacity: 16, safety: 5 },
-  { id: "SKU-BMS9", name: "Swap Bay Master Controller BMS-V3", bin: "Bin C-01", qty: 19, capacity: 30, safety: 10 },
+const initialManifest: ManifestItem[] = [
+  { sn: "SN-100K-8801", name: "100kWh Long-Range Pack #01", status: "Verified" },
+  { sn: "SN-100K-8802", name: "100kWh Long-Range Pack #02", status: "Awaiting scan" },
+  { sn: "SN-CBL-3309", name: "Liquid-Cooled Cable #09", status: "Awaiting scan" },
 ];
 
 export default function ProjectWarehouse() {
-  const [items, setItems] = useState(initialItems);
-  const [drawing, setDrawing] = useState<LockerItem | null>(null);
-  const [drawQty, setDrawQty] = useState(1);
+  const [snInput, setSnInput] = useState("");
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [activeSn, setActiveSn] = useState<string | null>(null);
+  const [manifest, setManifest] = useState(initialManifest);
 
-  const totalUnits = items.reduce((sum, i) => sum + i.qty, 0);
-  const lowCount = items.filter((i) => i.qty < i.safety).length;
+  const scannedCount = manifest.filter((m) => m.status === "Verified").length;
+  const activeItem = manifest.find((m) => m.sn === activeSn) ?? null;
 
-  function simulateScanInbound() {
-    setItems((prev) =>
-      prev.map((item, idx) => (idx === 1 ? { ...item, qty: Math.min(item.capacity, item.qty + 4) } : item)),
-    );
-    Message.success("Barcode scan inbound confirmed: SKU-PCS4 +4 units");
+  function verifySn(code: string) {
+    const query = code.trim().toUpperCase();
+    if (!query) {
+      Message.warning("Serial number not in current manifest");
+      return;
+    }
+    const target = manifest.find((m) => m.sn.includes(query));
+    if (!target) {
+      Message.warning("Serial number not in current manifest");
+      return;
+    }
+    if (target.status === "Verified") {
+      Message.info(`${target.sn} already verified`);
+      return;
+    }
+    setManifest((prev) => prev.map((m) => (m.sn === target.sn ? { ...m, status: "Verified" } : m)));
+    setSnInput("");
+    Message.success(`Verified ${target.sn}`);
   }
 
-  function confirmOutbound() {
-    if (!drawing || drawQty <= 0) return;
-    setItems((prev) =>
-      prev.map((item) => (item.id === drawing.id ? { ...item, qty: Math.max(0, item.qty - drawQty) } : item)),
-    );
-    Message.success(`Issued ${drawQty} unit(s) of ${drawing.id}`);
-    setDrawing(null);
+  function simulateScan() {
+    const next = manifest.find((m) => m.status === "Awaiting scan");
+    if (!next) {
+      Message.success("All items in manifest are verified");
+      return;
+    }
+    verifySn(next.sn);
+  }
+
+  function openIssue(item: ManifestItem) {
+    setActiveSn(item.sn);
+    setSheetOpen(true);
+  }
+
+  function markIssue(action: { name: string }) {
+    if (!activeItem) return;
+    setManifest((prev) => prev.map((m) => (m.sn === activeItem.sn ? { ...m, status: action.name } : m)));
+    Message.warning(`${activeItem.sn}: ${action.name}`);
   }
 
   return (
     <MpSpace direction="column" block size="md">
       <MpCard>
         <MpPageHeader
-          title="Depot Asset Handover"
+          title="Handheld Warehouse Verification"
+          showBack={false}
           footer={
-            <MpButton status="primary" variant="default" block onClick={simulateScanInbound}>
-              Simulate Barcode Inbound (+4 Low-Stock Units)
+            <MpButton size="sm" status="primary" variant="default" block onClick={simulateScan}>
+              Simulate Scanning Next Manifest Item
             </MpButton>
           }
         >
-          Forward locker stock check, safety alerts, and field repair requisitions
+          Transfer TR-501 · Outbound barcode scanning and serial-number check
         </MpPageHeader>
       </MpCard>
 
-      <MpGrid cols={2} colGap={12} rowGap={12}>
+      <MpGrid cols={2} colGap={12}>
         <MpGridItem>
           <MpCard>
-            <MpStatistic title="Units in Locker" value={totalUnits} />
+            <MpStatistic title="Manifest Total" value={manifest.length} />
           </MpCard>
         </MpGridItem>
         <MpGridItem>
           <MpCard>
-            <MpStatistic title="Low-Stock Alerts" value={lowCount} />
+            <MpStatistic title="Verified" value={scannedCount} />
           </MpCard>
         </MpGridItem>
       </MpGrid>
 
-      <MpSpace direction="column" block size="sm">
-        {items.map((item) => (
-          <MpCard
-            key={item.id}
-            title={item.name}
-            subtitle={`${item.id} · ${item.bin} · ${item.qty}/${item.capacity} available`}
-            titleAction={
-              <MpTag size="sm" color={item.qty < item.safety ? "orange" : "green"}>
-                {item.qty < item.safety ? "Low Stock" : "Healthy"}
-              </MpTag>
-            }
-            footer={
-              <MpButton
-                size="sm"
-                variant="outline"
-                block
-                disabled={item.qty <= 0}
-                onClick={() => {
-                  setDrawing(item);
-                  setDrawQty(1);
-                }}
-              >
-                Requisition Outbound
-              </MpButton>
-            }
-          >
-            <MpProgress
-              percent={Math.round((item.qty / item.capacity) * 100)}
-              status={item.qty < item.safety ? "warning" : "primary"}
-            />
-          </MpCard>
-        ))}
-      </MpSpace>
+      <MpSearch
+        aria-label="Serial number verification"
+        value={snInput}
+        placeholder="Enter last 4 digits of SN (e.g. 8802)"
+        onValueChange={(val) => setSnInput(val ?? "")}
+        onSearch={({ modelValue }) => verifySn(modelValue ?? "")}
+      />
 
-      <MpPopup open={!!drawing} placement="bottom" onOpenChange={(open) => !open && setDrawing(null)}>
-        {drawing && (
-          <MpCard
-            title={`Outbound Requisition · ${drawing.id}`}
-            footer={
-              <MpSpace direction="column" block size="xs">
-                <MpButton status="primary" variant="default" block onClick={confirmOutbound}>
-                  Confirm Outbound Issue
-                </MpButton>
-                <MpButton variant="outline" block onClick={() => setDrawing(null)}>
-                  Cancel
+      <MpSection title="Manifest Items">
+        <MpCard>
+          {manifest.map((item) => (
+            <MpCell key={item.sn} border>
+              <MpSpace justify="space-between" align="center" block>
+                <MpSpace direction="column" size="xs">
+                  <MpEllipsis>{item.name}</MpEllipsis>
+                  <MpTag
+                    color={item.status === "Verified" ? "green" : item.status === "Awaiting scan" ? "blue" : "red"}
+                    size="sm"
+                  >
+                    {item.sn} · {item.status}
+                  </MpTag>
+                </MpSpace>
+                <MpButton size="xs" variant="outline" onClick={() => openIssue(item)}>
+                  Flag
                 </MpButton>
               </MpSpace>
-            }
-          >
-            <MpForm layout="horizontal" labelColFlex="5.5rem" itemDivider>
-              <MpFormItem label="Part">
-                <span>{drawing.name}</span>
-              </MpFormItem>
-              <MpFormItem label="Available">
-                <span>{drawing.qty} units</span>
-              </MpFormItem>
-              <MpFormItem label="Quantity" required>
-                <MpInputNumber
-                  aria-label="Requisition Quantity"
-                  variant="standard"
-                  value={drawQty}
-                  min={1}
-                  max={drawing.qty}
-                  onValueChange={(val) => setDrawQty(Number(val ?? 1))}
-                />
-              </MpFormItem>
-            </MpForm>
-          </MpCard>
-        )}
-      </MpPopup>
+            </MpCell>
+          ))}
+        </MpCard>
+      </MpSection>
+
+      <MpActionSheet
+        open={sheetOpen}
+        onOpenChange={setSheetOpen}
+        title={`Flag Exception · ${activeItem?.sn || ""}`}
+        actions={[{ name: "Label unreadable" }, { name: "Crate damaged" }, { name: "Missing accessory" }]}
+        safeArea
+        onSelect={markIssue}
+      />
     </MpSpace>
   );
 }

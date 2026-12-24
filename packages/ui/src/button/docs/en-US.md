@@ -42,9 +42,9 @@ export default function HandoverForm() {
   const [location, setLocation] = useState("Receiving dock");
   const [submitted, setSubmitted] = useState("");
   const [previewStatus, setPreviewStatus] = useState("");
-  return <form onSubmit={event => { event.preventDefault(); setSubmitted(location); }}
-    onReset={event => { event.preventDefault(); setLocation("Receiving dock"); setSubmitted(""); }}>
-    <MpInput aria-label="Handover location" value={location} onChange={value => setLocation(value ?? "")} />
+  return <MpForm onSubmit={() => setSubmitted(location)}
+    onReset={() => { setLocation("Receiving dock"); setSubmitted(""); }}>
+    <MpInput aria-label="Handover location" value={location} onValueChange={value => setLocation(value ?? "")} />
     <MpButton htmlType="submit">Submit location</MpButton>
     <MpButton htmlType="reset">Reset location</MpButton>
     <MpButton focusable={false}>Skip keyboard focus</MpButton>
@@ -52,7 +52,7 @@ export default function HandoverForm() {
       onClick={() => setPreviewStatus("Preview activated")}>Preview location</MpButton>
     <output aria-live="polite">{submitted && `Submitted location · ${submitted}`}</output>
     <output aria-live="polite">{previewStatus}</output>
-  </form>;
+  </MpForm>;
 }
 ```
 
@@ -91,11 +91,11 @@ export default function GroupContent() {
   const [loading, setLoading] = useState(false);
 
   return <section style={{ display: "grid", justifyItems: "start", gap: 16 }}>
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-      <label><input type="checkbox" checked={stacked} onChange={event => setStacked(event.target.checked)} />Stack icons above labels</label>
-      <label><input type="checkbox" checked={vertical} onChange={event => setVertical(event.target.checked)} />Vertical group</label>
-      <label><input type="checkbox" checked={loading} onChange={event => setLoading(event.target.checked)} />Load save action</label>
-    </div>
+    <MpSpace wrap>
+      <MpCheckbox checked={stacked} onValueChange={next => setStacked(next === true)}>Stack icons above labels</MpCheckbox>
+      <MpCheckbox checked={vertical} onValueChange={next => setVertical(next === true)}>Vertical group</MpCheckbox>
+      <MpCheckbox checked={loading} onValueChange={next => setLoading(next === true)}>Load save action</MpCheckbox>
+    </MpSpace>
     <MpButton.Group aria-label="Save or cancel" status="primary" stacked={stacked} vertical={vertical}>
       <MpButton icon={<MIconCheck />} loading={loading}>Save</MpButton>
       <MpButton icon={<MIconClose />}>Cancel</MpButton>
@@ -113,11 +113,11 @@ export default function ButtonFeedback() {
   const [ripple, setRipple] = useState(true);
   const [elevation, setElevation] = useState(0);
 
-  return <section style={{ display: "grid", justifyItems: "start", gap: 16 }}>
-    <label><input type="checkbox" checked={ripple} onChange={event => setRipple(event.target.checked)} />Ripple feedback</label>
-    <label>Elevation <input type="range" min={0} max={24} value={elevation}
-      onChange={event => setElevation(event.target.valueAsNumber)} /> <output>{elevation}</output></label>
+  return <MpSpace direction="column" size={16}>
+    <MpCheckbox checked={ripple} onValueChange={next => setRipple(next === true)}>Ripple feedback</MpCheckbox>
+    <label>Elevation <MpInputNumber min={0} max={24} value={elevation}
+      onValueChange={value => setElevation(typeof value === "number" ? value : 0)} aria-label="Button elevation" /> <output>{elevation}</output></label>
     <MpButton variant="default" ripple={ripple} elevation={elevation}>Click to compare feedback</MpButton>
-  </section>;
+  </MpSpace>;
 }
 ```

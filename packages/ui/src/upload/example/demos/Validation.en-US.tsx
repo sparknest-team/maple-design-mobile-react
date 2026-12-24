@@ -1,22 +1,34 @@
-import { useState } from "react";
-import type { UploadRejectedFile, UploadRejectedReason } from "@maple-design/ui-react/upload";
-import { enUS } from "@maple-design/ui-react/locale";
+import { useState } from 'react'
+import type { UploadFileItem, UploadRejectedFile } from '@maple-design/ui-react/upload'
 
-export default function Validation() {
-  return <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}><UploaderExample /></MpLocaleProvider>;
+const reasons: Record<string, string> = {
+  accept: 'Images only',
+  'max-files': 'Up to 3 images',
+  'max-file-size': 'Up to 2 MiB per image',
 }
 
-function UploaderExample() {
-  const [rejected, setRejected] = useState<UploadRejectedFile[]>([]);
-  const reasons: Record<UploadRejectedReason, string> = {
-    accept: "Images only", "before-add": "File was rejected", "before-read": "Reading was declined",
-    "max-file-size": "Maximum 2 MiB per image", "max-total-size": "Total size limit exceeded", "max-files": "At most three images", "read-error": "Reading failed",
-  };
+export default function Validation() {
+  const [files, setFiles] = useState<UploadFileItem[]>([])
+  const [feedback, setFeedback] = useState('')
+
+  function handleRejected(items: UploadRejectedFile[]) {
+    setFeedback(items.map((item) => `${item.file.name}: ${reasons[item.reason] || item.reason}`).join('; '))
+  }
+
   return (
-    <section>
-      <MpUpload aria-label="Image attachments" accept="image/*" multiple draggable maxFiles={3} maxFileSize={2 * 1024 * 1024}
-        listType="picture" autoUpload={false} onRejected={setRejected} />
-      <output aria-live="polite">{rejected.map(({ file, reason }) => file.name + ": " + reasons[reason]).join(" · ")}</output>
-    </section>
-  );
+    <MpSpace direction="column">
+      <p>Choose up to 3 images, each no larger than 2 MiB. Remove an image to add another.</p>
+      <MpUpload
+        value={files}
+        onValueChange={setFiles}
+        listType="picture"
+        accept="image/*"
+        multiple
+        maxFiles={3}
+        maxFileSize={2 * 1024 * 1024}
+        onRejected={handleRejected}
+      />
+      <p role="status">{feedback}</p>
+    </MpSpace>
+  )
 }

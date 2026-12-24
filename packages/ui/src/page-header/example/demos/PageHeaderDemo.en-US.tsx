@@ -10,7 +10,7 @@ export default function PageHeaderDemo() {
         onBack={() => Message.info({ content: "Go back" })}
         title={
           <MpSpace direction="column" size={0}>
-            <h2 style={{ margin: 0, font: "inherit", paddingBottom: "0.3rem", borderBottom: "1px solid #2e2e32" }}>Design system</h2>
+            <h2 style={{ margin: 0, font: "inherit" }}>Design system</h2>
             <small>Project overview</small>
           </MpSpace>
         }

@@ -12,17 +12,17 @@ export default function WatermarkText() {
         onValueChange={(next) => setDark(next === true)}
         editMode="direct"
       >
-        Dark surface / Dark surface
+        Dark surface
       </MpCheckbox>
       <MpCheckbox
         checked={shown}
         onValueChange={(next) => setShown(next === true)}
         editMode="direct"
       >
-        Show watermark / Show watermark
+        Show watermark
       </MpCheckbox>
       <label>
-        Watermark text / Watermark text
+        Watermark text
         <MpInput
           value={content}
           onValueChange={(next) => setContent(next ?? "")}
@@ -46,9 +46,9 @@ export default function WatermarkText() {
               gap: 12,
             }}
           >
-            <p>Local synthetic content / Local synthetic content</p>
+            <p>Local synthetic content</p>
             <MpButton htmlType="button" onClick={() => setClicks((n) => n + 1)}>
-              Click through / Click through
+              Click through
             </MpButton>
           </div>
         </MpWatermark>

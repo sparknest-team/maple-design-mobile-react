@@ -6,20 +6,13 @@ type CalendarSelection = CalendarDay | CalendarDay[];
 export default function QuarterRange() {
   const [grouping, setGrouping] = useState<"part" | "endpoint">("part");
   const [quarters, setQuarters] = useState<CalendarSelection>(["2026-01", "2026-07"]);
-  const range = {
-    type: "quarter" as const,
-    rangeGrouping: grouping,
-    value: quarters,
-    onValueChange: setQuarters,
-    disableConfirm: false,
-  };
 
   return (
-    <section>
-      <MpRadio.Group
+    <div style={{ display: "grid", justifyItems: "start", gap: 12, maxWidth: "100%" }}>
+      <MpRadioGroup
         variant="enclosed"
         size="sm"
-        aria-label="Grouping"
+        aria-label="Quarter selection mode"
         value={grouping}
         options={[
           { label: "By endpoint", value: "endpoint" },
@@ -29,13 +22,22 @@ export default function QuarterRange() {
           if (next === "endpoint" || next === "part") setGrouping(next);
         }}
       />
-      <section aria-label="Quarter range field">
-        <MpDateRange {...range} editMode="popup" aria-label="Quarter range" placeholder={["Start quarter", "End quarter"]} />
-      </section>
-      <section aria-label="Standalone quarter range panel">
-        <MpDateRangePicker {...range} renderExtra={() => <p>Reports use calendar quarters.</p>} />
-      </section>
-      <p>Committed value <output>{JSON.stringify(quarters)}</output></p>
-    </section>
+      <MpDateRange
+        editMode="popup"
+        aria-label="Quarter range"
+        value={quarters}
+        onValueChange={setQuarters}
+        type="quarter"
+        rangeGrouping={grouping}
+      />
+      <MpDateRangePicker
+        disableConfirm={false}
+        value={quarters}
+        onValueChange={setQuarters}
+        type="quarter"
+        rangeGrouping={grouping}
+        renderExtra={() => <small>Reports use calendar quarters.</small>}
+      />
+    </div>
   );
 }

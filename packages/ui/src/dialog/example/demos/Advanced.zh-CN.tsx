@@ -1,26 +1,24 @@
 import { useState } from "react";
 
 export default function Advanced() {
-  const [open, setOpen] = useState(false);
-  const [mode, setMode] = useState<"footer" | "title" | "body" | "unmount">("footer");
-  function show(next: typeof mode) {
-    setMode(next);
-    setOpen(true);
-  }
+  const [hideFooterOpen, setHideFooterOpen] = useState(false);
+  const [hideTitleOpen, setHideTitleOpen] = useState(false);
+  const [customBodyOpen, setCustomBodyOpen] = useState(false);
+  const [unmountOpen, setUnmountOpen] = useState(false);
+
   return (
     <>
-      <MpButton status="warning" block style={{ marginBottom: 11 }} onClick={() => show("footer")}>隐藏 Footer</MpButton>
-      <MpButton status="warning" block style={{ marginBottom: 11 }} onClick={() => show("title")}>隐藏标题</MpButton>
-      <MpButton status="warning" block style={{ marginBottom: 11 }} onClick={() => show("body")}>自定义 body</MpButton>
-      <MpButton status="warning" block style={{ marginBottom: 11 }} onClick={() => show("unmount")}>关闭后卸载</MpButton>
-      <MpDialog open={open} onOpenChange={setOpen} title="兰亭序" aria-label="兰亭序"
-        status={mode === "title" ? "warning" : mode === "unmount" ? undefined : "info"}
-        footer={mode !== "footer"} hideTitle={mode === "title"} unmountOnClose={mode === "unmount"}
-        message={mode === "body" ? undefined : "兰亭临帖 行书如行云流水"}
-        messageAlign={mode === "body" ? "center" : undefined}
-        bodyStyle={mode === "body" ? { padding: 0, background: "rgba(41, 121, 255, 0.08)", borderRadius: 8, fontWeight: 500 } : undefined}>
-        {mode === "body" ? <div style={{ padding: "16px 20px" }}>兰亭临帖 行书如行云流水</div> : undefined}
+      <MpButton status="warning" block style={{ marginBottom: 11 }} onClick={() => setHideFooterOpen(true)}>隐藏 Footer</MpButton>
+      <MpDialog open={hideFooterOpen} onOpenChange={setHideFooterOpen} status="info" footer={false} title="兰亭序" message="兰亭临帖 行书如行云流水" />
+      <MpButton status="warning" block style={{ marginBottom: 11 }} onClick={() => setHideTitleOpen(true)}>隐藏标题</MpButton>
+      <MpDialog open={hideTitleOpen} onOpenChange={setHideTitleOpen} status="warning" hideTitle aria-label="兰亭序" message="兰亭临帖 行书如行云流水" />
+      <MpButton status="warning" block style={{ marginBottom: 11 }} onClick={() => setCustomBodyOpen(true)}>自定义 body</MpButton>
+      <MpDialog open={customBodyOpen} onOpenChange={setCustomBodyOpen} status="info" title="兰亭序" messageAlign="center"
+        bodyStyle={{ padding: 0, background: "rgba(41, 121, 255, 0.08)", borderRadius: 8, fontWeight: 500 }}>
+        <div style={{ padding: "16px 20px" }}>兰亭临帖 行书如行云流水</div>
       </MpDialog>
+      <MpButton status="warning" block style={{ marginBottom: 11 }} onClick={() => setUnmountOpen(true)}>关闭后卸载</MpButton>
+      <MpDialog open={unmountOpen} onOpenChange={setUnmountOpen} unmountOnClose title="兰亭序" message="兰亭临帖 行书如行云流水" />
     </>
   );
 }

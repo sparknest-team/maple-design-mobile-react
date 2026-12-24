@@ -40,6 +40,7 @@ function CustomConfirmField({
         role="checkbox"
         aria-checked={value}
         aria-readonly={mergedReadonly}
+        aria-invalid={mergedStatus === "danger" ? true : undefined}
         aria-describedby={describe(ariaDescribedBy)}
         disabled={mergedDisabled}
         onClick={(event) => {

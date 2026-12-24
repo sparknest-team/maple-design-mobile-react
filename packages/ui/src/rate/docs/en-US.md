@@ -24,7 +24,7 @@ In a right-to-left layout, click the right half of a star to select a half point
 
 With `editMode="popup"`, calling `ref.current?.focus()` requests the editor and focuses the slider when it opens. If you control `open`, accept the request through `onOpenChange`. Call `blur()` to release focus while keeping the editor open.
 
-[Custom rating symbols](../example/demos/RateAppearanceDemo.en-US.tsx) · [Ten-point rating](../example/demos/RateRulesDemo.en-US.tsx)
+[Custom rating symbols](../example/demos/RateAppearanceDemo.en-US.tsx) · [Rating count and clearing](../example/demos/RateCountAndClear.en-US.tsx)
 
 Use `onValueChange` to update the controlled value. It receives the proposed value before `onChange`.
 

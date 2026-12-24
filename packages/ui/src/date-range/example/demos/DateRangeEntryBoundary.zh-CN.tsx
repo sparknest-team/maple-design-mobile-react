@@ -15,11 +15,13 @@ export default function DateRangeEntryBoundary() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <p>仅允许选择 2025 年 2 月；移除限制不会改变已有选中值。</p>
-      <MpCheckbox editMode="direct" checked={limited} onValueChange={next => setLimited(next === true)}>
-        限制在 2025 年 2 月
-      </MpCheckbox>
+      <div>
+        <MpButton onClick={() => setLimited(prev => !prev)}>
+          {limited ? "移除日期限制" : "恢复日期限制"}
+        </MpButton>
+      </div>
       <p>切换周起始日：表头与日期列一起更新，不改变选中值。</p>
-      <MpRadio.Group
+      <MpRadioGroup
         variant="enclosed"
         size="sm"
         aria-label="周起始日"
@@ -63,7 +65,7 @@ export default function DateRangeEntryBoundary() {
             <MpButton disabled={disabled} onClick={confirm}>提交日期范围</MpButton>
           )}
         />
-        <p>已提交：<output>{Array.isArray(panelValue) ? panelValue.join(" ~ ") : ""}</output></p>
+        <p>已提交：{Array.isArray(panelValue) ? panelValue.join(" ~ ") : ""}</p>
       </div>
     </div>
   );

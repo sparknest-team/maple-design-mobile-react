@@ -5,34 +5,28 @@ type CalendarSelection = CalendarDay | CalendarDay[];
 
 export default function DateRangeInteractionStates() {
   const [value, setValue] = useState<CalendarSelection>(["2026-10-23", "2026-10-25"]);
-  const [disabled, setDisabled] = useState(false);
-  const [readOnly, setReadOnly] = useState(false);
-  const [error, setError] = useState(false);
+  const [readonly, setReadonly] = useState(false);
+  const [danger, setDanger] = useState(false);
 
   return (
     <MpSpace direction="column" size={16}>
       <MpSpace wrap>
-        <MpCheckbox editMode="direct" checked={disabled} onValueChange={next => setDisabled(next === true)}>
-          禁用
+        <MpCheckbox editMode="direct" checked={readonly} onValueChange={next => setReadonly(next === true)}>
+          readonly
         </MpCheckbox>
-        <MpCheckbox editMode="direct" checked={readOnly} onValueChange={next => setReadOnly(next === true)}>
-          只读
-        </MpCheckbox>
-        <MpCheckbox editMode="direct" checked={error} onValueChange={next => setError(next === true)}>
-          错误状态
+        <MpCheckbox editMode="direct" checked={danger} onValueChange={next => setDanger(next === true)}>
+          danger
         </MpCheckbox>
       </MpSpace>
       <MpDateRange
-        aria-label="交互状态测试日期范围"
+        aria-label="交互状态对比"
         editMode="popup"
         value={value}
         onValueChange={setValue}
         valueFormat="YYYY-MM-DD"
-        disabled={disabled}
-        readOnly={readOnly}
-        status={error ? "danger" : undefined}
+        readOnly={readonly}
+        status={danger ? "danger" : undefined}
       />
-      <p>当前值：<output>{Array.isArray(value) && value.length ? value.join(" ~ ") : "未选择"}</output></p>
     </MpSpace>
   );
 }

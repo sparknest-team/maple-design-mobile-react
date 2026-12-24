@@ -25,10 +25,10 @@ MentionInstance 实例提供 `focus()`、`blur()` 和异步 `refresh()`。原子
 
 - [在团队动态中提及成员](../example/demos/MentionDemo.zh-CN.tsx)
 
-切换到只读时会取消当前请求。恢复编辑后，当前搜索词可以重新加载候选。[只读搜索示例](../example/demos/ReadOnlySearch.zh-CN.tsx)
+切换到只读时会取消当前请求。恢复编辑后，当前搜索词可以重新加载候选。
 
-编辑时，原生的 `name`、`form`、`required`、`aria-invalid` 和 `aria-errormessage` 作用于内部输入框。候选列表的展开状态和关联 ID 由 Mention 维护。调用 `onKeyDown` 的事件对象上的 `preventDefault()` 可阻止本次按键触发候选操作。 [原生表单提交示例](../example/demos/MentionForm.zh-CN.tsx)
+编辑时，原生的 `name`、`form`、`required`、`aria-invalid` 和 `aria-errormessage` 作用于内部输入框。候选列表的展开状态和关联 ID 由 Mention 维护。调用 `onKeyDown` 的事件对象上的 `preventDefault()` 可阻止本次按键触发候选操作。
 
-输入 `@al`，把焦点移到“重试搜索”按钮再点击。`refresh()` 会重试上次的查询，候选列表保持关闭。[重试示例](../example/demos/RefreshClosedSearch.zh-CN.tsx)
+当候选列表收起后，调用 `refresh()` 会重试上次的查询，同时候选列表保持关闭。
 
 [API 参考](api.zh-CN.md)

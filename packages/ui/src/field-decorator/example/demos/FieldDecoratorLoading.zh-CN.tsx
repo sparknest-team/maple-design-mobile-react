@@ -1,37 +1,55 @@
 import { useState } from "react";
 import type { FieldDecoratorLoadingMode } from "@maple-design/ui-react/field-decorator";
 
-const services = [{ label: "门店取件", value: "pickup" }];
-
-export default function SharedFieldLoading() {
+export default function FieldDecoratorLoading() {
   const [busy, setBusy] = useState(true);
   const [mode, setMode] = useState<FieldDecoratorLoadingMode>("line");
-  const [text, setText] = useState("保留派送草稿");
-  const loading = {loading: busy, loadingMode: mode};
-  return <div>
-    <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-      <MpCheckbox checked={busy} onValueChange={next => setBusy(next === true)}>正在加载</MpCheckbox>
-      <MpRadio.Group
-        variant="enclosed"
-        size="sm"
-        aria-label="加载样式"
+  const [text, setText] = useState("加载时仍可编辑");
+  return (
+    <MpSpace direction="column" size={16}>
+      <MpSpace>
+        <MpSwitch value={busy} onValueChange={(next) => setBusy(next === true)} />
+        加载状态
+      </MpSpace>
+      <MpRadioGroup
         value={mode}
-        options={[
-          { label: "进度线", value: "line" },
-          { label: "指示器", value: "default" },
-        ]}
-        onValueChange={next => setMode(next === "default" ? "default" : "line")}
+        onValueChange={(next) => setMode(next === "default" ? "default" : "line")}
+        options={["default", "line"]}
+        variant="enclosed"
+        aria-label="字段加载布局"
       />
-    </div>
-    <div style={{ display: "grid", maxWidth: 460, gap: 12, marginBlockStart: 12 }}>
-      <MpInput {...loading} hint clearable placeholder="派送草稿"
-        value={text} onValueChange={value => setText(value ?? "")}
-        loadingIcon={<span aria-hidden="true">↻</span>} />
-      <MpTextarea {...loading} hint editMode="direct" rows={2} placeholder="多行备注" />
-      <MpSelect {...loading} editMode="direct" options={services} aria-label="取件方式"
-        placeholder="取件方式" />
-      <MpDate {...loading} editMode="direct" aria-label="配送日期"
-        placeholder="配送日期" />
-    </div>
-  </div>;
+      <MpForm layout="vertical">
+        <MpFormItem label="文本">
+          <MpInput
+            value={text}
+            onValueChange={(next) => setText(next ?? "")}
+            loading={busy}
+            loadingMode={mode}
+          />
+        </MpFormItem>
+        <MpFormItem label="多行文本">
+          <MpTextarea
+            value={text}
+            onValueChange={(next) => setText(next ?? "")}
+            loading={busy}
+            loadingMode={mode}
+          />
+        </MpFormItem>
+        <MpFormItem label="选择">
+          <MpSelect
+            editMode="direct"
+            options={[{ label: "选项", value: "a" }]}
+            loading={busy}
+            loadingMode={mode}
+          />
+        </MpFormItem>
+        <MpFormItem label="日期">
+          <MpDate editMode="direct" loading={busy} loadingMode={mode} />
+        </MpFormItem>
+      </MpForm>
+      <p>
+        加载展示由同一个 FieldDecorator 实现，不隐式禁用输入；需要禁止操作时单独设置 disabled 或 readOnly。
+      </p>
+    </MpSpace>
+  );
 }

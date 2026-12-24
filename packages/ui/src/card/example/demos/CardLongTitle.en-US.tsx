@@ -1,16 +1,49 @@
-import { enUS } from "@maple-design/ui-react/locale";
+import type { CSSProperties } from "react";
+
+const title = "Project overview with a long title that does not fit on one line";
+const description = "Review the delivery schedule, dependencies and upcoming milestones for each team.";
+
+const buttonStyle: CSSProperties = {
+  width: "100%",
+  minWidth: 0,
+  height: "auto",
+  minHeight: 0,
+  padding: 0,
+  color: "inherit",
+  font: "inherit",
+  justifyContent: "flex-start",
+  textAlign: "start",
+};
+
+const ellipsisStyle: CSSProperties = {
+  display: "block",
+  width: "100%",
+  minWidth: 0,
+  overflow: "hidden",
+  whiteSpace: "nowrap",
+  textOverflow: "ellipsis",
+};
 
 export default function CardLongTitle() {
-  const title = "Project overview, cross-team delivery schedules, and important dependencies";
-  const description = "Delivery notes include milestones, dependencies, and the remaining items for this week.";
-  const ellipsis = { display: "block", maxWidth: 220, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" as const };
   return (
-    <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
-      <MpCard headingLevel={3} style={{ maxWidth: 295 }}
-        title={<MpTooltip content={title}><span tabIndex={0} style={ellipsis}>{title}</span></MpTooltip>}
-        description={<MpTooltip content={description}><span tabIndex={0} style={ellipsis}>{description}</span></MpTooltip>}>
-        Focus the title or description to read the full text.
-      </MpCard>
-    </MpLocaleProvider>
+    <MpCard
+      style={{ width: "100%", maxWidth: 280 }}
+      title={
+        <MpTooltip content={title} trigger="click">
+          <MpButton variant="text" style={buttonStyle}>
+            <span style={ellipsisStyle}>{title}</span>
+          </MpButton>
+        </MpTooltip>
+      }
+      description={
+        <MpTooltip content={description} trigger="click">
+          <MpButton variant="text" style={buttonStyle}>
+            <span style={ellipsisStyle}>{description}</span>
+          </MpButton>
+        </MpTooltip>
+      }
+    >
+      Tap the title or description to read the full text.
+    </MpCard>
   );
 }

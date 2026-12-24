@@ -10,21 +10,35 @@ export default function AutoWidthSlides() {
   const [reversed, setReversed] = useState(false);
   const widths = empty ? [] : [140, 220, 180, 260, ...(extra ? [200] : [])];
   if (reversed) widths.reverse();
+
   return (
     <section>
-      <MpCheckbox checked={wider} onChange={value => setWider(value === true)} editMode="direct">加宽卡片</MpCheckbox>
-      <MpCheckbox checked={compact} onChange={value => setCompact(value === true)} editMode="direct">窄容器</MpCheckbox>
-      <MpCheckbox checked={extra} onChange={value => setExtra(value === true)} editMode="direct">增加卡片</MpCheckbox>
-      <MpCheckbox checked={empty} onChange={value => setEmpty(value === true)} editMode="direct">清空</MpCheckbox>
-      <MpCheckbox checked={reversed} onChange={value => setReversed(value === true)} editMode="direct">反转卡片</MpCheckbox>
-      <p role="status">当前：{current} · 切换次数：{changes}</p>
-      <MpCarousel value={current} onValueChange={setCurrent} onChange={() => setChanges(count => count + 1)}
-        height={180} style={{ width: compact ? 300 : "100%" }} slidesPerView="auto" spaceBetween={12} centeredSlides draggable>
+      <MpSpace wrap>
+        <MpCheckbox checked={wider} onChange={value => setWider(value === true)} editMode="direct">加宽卡片</MpCheckbox>
+        <MpCheckbox checked={compact} onChange={value => setCompact(value === true)} editMode="direct">窄容器</MpCheckbox>
+        <MpCheckbox checked={extra} onChange={value => setExtra(value === true)} editMode="direct">增加末项</MpCheckbox>
+        <MpCheckbox checked={empty} onChange={value => setEmpty(value === true)} editMode="direct">清空项目</MpCheckbox>
+        <MpCheckbox checked={reversed} onChange={value => setReversed(value === true)} editMode="direct">反转顺序</MpCheckbox>
+      </MpSpace>
+      <p role="status">当前页：{current} · 切换次数：{changes}</p>
+      <MpCarousel
+        value={current}
+        onValueChange={setCurrent}
+        onChange={() => setChanges(count => count + 1)}
+        height={180}
+        style={{ width: compact ? 300 : "100%" }}
+        slidesPerView="auto"
+        spaceBetween={12}
+        centeredSlides
+        draggable
+      >
         {widths.map(base => {
           const width = base + (wider ? 80 : 0);
           return (
             <MpCarousel.Item key={width} style={{ width }}>
-              <div style={{ display: "grid", placeItems: "center", height: "100%", background: "#e0e7ff", color: "#312e81" }}>{width}px</div>
+              <div style={{ display: "grid", placeItems: "center", height: "100%", background: "#e0e7ff", color: "#312e81" }}>
+                {width}px
+              </div>
             </MpCarousel.Item>
           );
         })}

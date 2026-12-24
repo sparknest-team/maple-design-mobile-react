@@ -2,7 +2,7 @@
 
 Preview an inline notification or save a draft to show a temporary success message.
 
-[Draft notifications](../example/demos/MessageDemo.en-US.tsx)
+[Function call example](../example/demos/MessageBasicService.en-US.tsx)
 
 Use `loading` to show a spinner and `overlay` to block interaction behind the message. The ordinary component and service honor `duration`; `Message.loading()` stays open until closed unless a duration is supplied. Choose `default`, `standard`, `text`, `outline`, or `tonal` independently of status.
 
@@ -22,7 +22,7 @@ With `pauseOnHover: true`, moving the pointer over the message pauses its timer.
 
 `Message.Component` forwards native `id`, `className`, `style`, `aria-*`, and handlers such as `onClick` to the visible `role="alert"` region. Updates reach that node in both inline and portal rendering. The service uses `id` to identify and update a queued message.
 
-[Native attributes example](../example/demos/NativeAttributesDemo.en-US.tsx)
+[Component usage example](../example/demos/MessageInline.en-US.tsx)
 
 ```ts
 import { Message, type MessageProps, type MessageInstance } from "@maple-design/ui-react/message";

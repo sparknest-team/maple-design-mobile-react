@@ -11,6 +11,6 @@ export default function MappedFields() {
   const [value, setValue] = useState<CheckboxValue[] | null>([]);
   return <>
     <MpCheckbox.Group value={value} onValueChange={setValue} options={options} fieldNames={{ label: "name", value: "id" }} />
-    <div style={{ marginTop: 10 }}>当前的值: {JSON.stringify(value, null, 2)}</div>
+    <div style={{ marginTop: 10 }}>当前的值: {JSON.stringify(value)}</div>
   </>;
 }

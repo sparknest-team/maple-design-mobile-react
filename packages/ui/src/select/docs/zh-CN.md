@@ -4,11 +4,11 @@
 
 [按章节阅读示例](./examples.zh-CN.md)
 
-`emptyValues` 可指定代表未选中的模型值。Form.Item 的必填校验优先使用字段配置。[表单字段空值覆盖示例](../example/demos/FieldEmptyPolicy.zh-CN.tsx)
+`emptyValues` 可指定代表未选中的模型值。Form.Item 的必填校验优先使用字段配置。[表单字段空值覆盖示例](../example/demos/SelectEmptyValues.zh-CN.tsx)
 
 从 `@maple-design/ui-react/select` 导入 `Select`、`Option`、`Optgroup` 和 `selectProps`，并导入 `@maple-design/ui-react/select/style` 加载字段与菜单样式。
 
-独立使用时默认打开移动端选择弹层。设置 `editMode="direct"` 可在字段旁展开选项。单选默认值为空字符串，多选默认值为空数组，且默认开启过滤。[完整示例](../example/demos/SelectDemo.zh-CN.tsx)
+独立使用时默认打开移动端选择弹层。设置 `editMode="direct"` 可在字段旁展开选项。单选默认值为空字符串，多选默认值为空数组，且默认开启过滤。[完整示例](../example/demos/SelectChildOptions.zh-CN.tsx)
 
 ## 配置直接选择
 
@@ -26,15 +26,15 @@
 
 直接编辑时，`renderArrowIcon({ focus, menuOpen })` 可定制展开箭头。可搜索的菜单展开后改用 `renderSearchIcon()`。触发按钮保留可访问名称和键盘操作。
 
-用 `renderSelected()` 替换整个已选区域，包括多选标签。单选输入搜索词时暂时隐藏自定义内容，清空选项后恢复空字段。 [已选数量示例](../example/demos/SelectedSummary.zh-CN.tsx)
+用 `renderSelected()` 替换整个已选区域，包括多选标签。单选输入搜索词时暂时隐藏自定义内容，清空选项后恢复空字段。 [已选数量示例](../example/demos/SelectPresentationSlots.zh-CN.tsx)
 
 直接编辑时，可用 `loadingIcon` 替换字段的加载图标。设置 `loadingMode="line"` 后显示加载线并保留菜单触发按钮。[加载状态示例](../example/demos/LoadingIndicator.zh-CN.tsx)
 
-通过 `renderTrigger({ buttonProps, value, text, open })` 可将直接编辑字段替换为按钮。将 `buttonProps` 展开到按钮上，可关联菜单并保留键盘导航。该按钮可打开列表，适用于无需输入搜索词的场景。[自定义触发按钮示例](../example/demos/CustomTrigger.zh-CN.tsx)
+通过 `renderTrigger({ buttonProps, value, text, open })` 可将直接编辑字段替换为按钮。将 `buttonProps` 展开到按钮上，可关联菜单并保留键盘导航。该按钮可打开列表，适用于无需输入搜索词的场景。[自定义触发按钮示例](../example/demos/SelectPresentationSlots.zh-CN.tsx)
 
 设置 `openTriggerTarget="icon"` 后，可在菜单收起时先输入搜索词。打开菜单时应用搜索词，并发起远程搜索。
 
-将 `filterable` 设为 `{ retainInputValue: true }` 可在重新打开菜单或弹窗时恢复搜索词。默认在编辑器实际关闭时重置搜索词。[搜索词保留示例](../example/demos/RetainedQuery.zh-CN.tsx)
+将 `filterable` 设为 `{ retainInputValue: true }` 可在重新打开菜单或弹窗时恢复搜索词。默认在编辑器实际关闭时重置搜索词。[搜索匹配示例](../example/demos/SelectSearchMatching.zh-CN.tsx)
 
 ## 实例聚焦与远程选项刷新
 
@@ -44,4 +44,4 @@
 
 ## 使用输入法搜索
 
-直接编辑和弹层编辑都在确认组词候选后才更新查询。组词期间 Enter 和 Escape 留给输入法。直接编辑的面板关闭、字段切换只读或受控查询被替换时，旧组词会被丢弃。 [按城市查找提货点](../example/demos/PickupSearch.zh-CN.tsx)
+直接编辑和弹层编辑都在确认组词候选后才更新查询。组词期间 Enter 和 Escape 留给输入法。直接编辑的面板关闭、字段切换只读或受控查询被替换时，旧组词会被丢弃。 [查看中英文示例](#components/select)

@@ -1,142 +1,134 @@
 import { useMemo, useState } from "react";
 import { Message } from "@maple-design/ui-react";
 
-interface ClusterCard {
+interface DeviceItem {
   id: string;
   name: string;
-  zone: string;
-  powerKw: number;
+  status: "Charging" | "Idle" | "High load";
   load: number;
-  active: boolean;
+  starred: boolean;
 }
 
-const initialClusters: ClusterCard[] = [
-  { id: "CL-01", name: "Hongqiao T2 Liquid-Cooled Cluster", zone: "East · Shanghai", powerKw: 720, load: 84, active: true },
-  { id: "CL-02", name: "Binjiang Solar-Storage Microgrid", zone: "East · Hangzhou", powerKw: 480, load: 62, active: true },
-  { id: "CL-03", name: "Nanshan Robotic Swap Array", zone: "South · Shenzhen", powerKw: 600, load: 0, active: false },
+const initialDevices: DeviceItem[] = [
+  { id: "CHG-01", name: "Hongqiao #1 Liquid-Cooled Supercharger", status: "Charging", load: 84, starred: true },
+  { id: "CHG-02", name: "Jiading #4 Fast Charger", status: "Idle", load: 12, starred: false },
+  { id: "CHG-03", name: "Shenzhen Bay V2G Bidirectional Charger", status: "High load", load: 95, starred: true },
+];
+
+const actions = [
+  { name: "Apply Smart Power Derating" },
+  { name: "Fetch Gateway Diagnostic Logs" },
+  { name: "Soft-Reboot Comm Module" },
 ];
 
 export default function ProjectCards({ detailHref }: { detailHref?: (id: string) => string } = {}) {
-  const [clusters, setClusters] = useState(initialClusters);
   const [keyword, setKeyword] = useState("");
-  const [filter, setFilter] = useState<"all" | "active" | "paused">("all");
-  const [inspecting, setInspecting] = useState<ClusterCard | null>(null);
+  const [filter, setFilter] = useState("all");
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [currentDevice, setCurrentDevice] = useState<DeviceItem | null>(null);
+  const [devices, setDevices] = useState(initialDevices);
 
-  const visible = useMemo(
+  const filtered = useMemo(
     () =>
-      clusters.filter((item) => {
-        if (keyword.trim() && !item.name.toLowerCase().includes(keyword.trim().toLowerCase())) return false;
-        if (filter === "active" && !item.active) return false;
-        if (filter === "paused" && item.active) return false;
-        return true;
+      devices.filter((d) => {
+        const kw = keyword.trim().toLowerCase();
+        const hitKw = !kw || d.name.toLowerCase().includes(kw) || d.id.toLowerCase().includes(kw);
+        const hitFilter = filter === "all" || (filter === "star" ? d.starred : d.status === filter);
+        return hitKw && hitFilter;
       }),
-    [clusters, keyword, filter],
+    [devices, keyword, filter],
   );
 
-  function toggleCluster(id: string, next: boolean) {
-    setClusters((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, active: next, load: next ? 58 : 0 } : item)),
-    );
-    Message.success(`${id} ${next ? "connected to grid" : "switched to standby"}`);
+  function toggleStar(id: string) {
+    setDevices((prev) => prev.map((d) => (d.id === id ? { ...d, starred: !d.starred } : d)));
+  }
+
+  function openActions(item: DeviceItem) {
+    setCurrentDevice(item);
+    setSheetOpen(true);
+  }
+
+  function onSelectAction(action: { name: string }) {
+    if (currentDevice) {
+      Message.success(`Executed on ${currentDevice.id}: ${action.name}`);
+    }
   }
 
   return (
     <MpSpace direction="column" block size="md">
       <MpCard>
-        <MpPageHeader title="Supercharge & Microgrid Cards">
-          Monitor rated power, live load, and remote grid-connect switches on mobile
+        <MpPageHeader title="Terminal Equipment Status Cards" showBack={false}>
+          Live load progress monitoring and bottom ActionSheet remote commands
         </MpPageHeader>
       </MpCard>
 
       <MpSearch
-        aria-label="Search cluster cards"
+        aria-label="Search terminals"
         value={keyword}
-        placeholder="Search cluster name"
-        clearable
+        placeholder="Search terminal name or ID"
         onValueChange={(val) => setKeyword(val ?? "")}
       />
 
       <MpRadioGroup
-        aria-label="Cluster status filter"
-        editMode="direct"
+        aria-label="Terminal filter"
+        value={filter}
         variant="enclosed"
         size="sm"
-        value={filter}
         options={[
           { label: "All", value: "all" },
-          { label: "Active", value: "active" },
-          { label: "Standby", value: "paused" },
+          { label: "Starred", value: "star" },
+          { label: "High load", value: "High load" },
         ]}
-        onValueChange={(val) => setFilter(val as typeof filter)}
+        onValueChange={(val) => setFilter(String(val ?? "all"))}
       />
 
-      {visible.length === 0 ? (
-        <MpCard>
-          <MpEmpty description="No matching cluster cards">
-            <MpButton size="sm" variant="outline" onClick={() => { setKeyword(""); setFilter("all"); }}>
-              Reset Filters
-            </MpButton>
-          </MpEmpty>
-        </MpCard>
+      {filtered.length === 0 ? (
+        <MpEmpty description="No matching terminal cards" />
       ) : (
         <MpSpace direction="column" block size="sm">
-          {visible.map((item) => (
+          {filtered.map((item) => (
             <MpCard
               key={item.id}
               title={item.name}
-              subtitle={`${item.id} · ${item.zone}`}
+              subtitle={item.id}
               titleAction={
-                <MpTag size="sm" color={item.active ? "green" : "gray"}>
-                  {item.active ? "Active" : "Standby"}
+                <MpTag
+                  color={item.status === "High load" ? "red" : item.status === "Charging" ? "brand" : "green"}
+                  size="sm"
+                >
+                  {item.status}
                 </MpTag>
               }
               footer={
                 <MpSpace align="center">
                   {detailHref && (
-                    <a className="ds-md-link" data-docs-link href={detailHref(item.id)}>
-                      Archive
-                    </a>
+                    <MpLink data-docs-link href={detailHref(item.id)} status="primary" size="sm">
+                      Details
+                    </MpLink>
                   )}
-                  <MpButton size="sm" variant="outline" onClick={() => setInspecting(item)}>
-                    Telemetry
+                  <MpButton size="sm" variant="outline" onClick={() => toggleStar(item.id)}>
+                    {item.starred ? "Unstar" : "Star"}
+                  </MpButton>
+                  <MpButton size="sm" status="primary" variant="default" onClick={() => openActions(item)}>
+                    Commands
                   </MpButton>
                 </MpSpace>
               }
             >
-              <MpSpace direction="column" block size="sm">
-                <MpSpace align="center" style={{ justifyContent: "space-between", width: "100%" }}>
-                  <span>Rated Capacity: {item.powerKw} kW</span>
-                  <MpSwitch
-                    aria-label={`Toggle ${item.name}`}
-                    value={item.active}
-                    onValueChange={(checked) => toggleCluster(item.id, Boolean(checked))}
-                  />
-                </MpSpace>
-                <MpProgress percent={item.load} status={item.load > 80 ? "warning" : "primary"} />
-              </MpSpace>
+              <MpProgress percent={item.load} status={item.load > 90 ? "danger" : "primary"} />
             </MpCard>
           ))}
         </MpSpace>
       )}
 
-      <MpPopup open={!!inspecting} placement="bottom" onOpenChange={(open) => !open && setInspecting(null)}>
-        {inspecting && (
-          <MpCard
-            title={`Telemetry Snapshot · ${inspecting.name}`}
-            footer={
-              <MpButton variant="outline" block onClick={() => setInspecting(null)}>
-                Close
-              </MpButton>
-            }
-          >
-            <MpCell title="Cluster ID" border>{inspecting.id}</MpCell>
-            <MpCell title="Zone" border>{inspecting.zone}</MpCell>
-            <MpCell title="Rated Power" border>{inspecting.powerKw} kW</MpCell>
-            <MpCell title="Live Load" border>{inspecting.load}%</MpCell>
-            <MpCell title="Gateway Health">{inspecting.active ? "MQTT Connected (18ms)" : "Standby Muted"}</MpCell>
-          </MpCard>
-        )}
-      </MpPopup>
+      <MpActionSheet
+        open={sheetOpen}
+        onOpenChange={setSheetOpen}
+        title={`Remote Control · ${currentDevice?.id || ""}`}
+        actions={actions}
+        safeArea
+        onSelect={onSelectAction}
+      />
     </MpSpace>
   );
 }

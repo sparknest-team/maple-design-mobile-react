@@ -13,7 +13,6 @@ export default function DateRangeWithFormItem() {
           <MpDateRange value={period} onValueChange={setPeriod} placeholder="请选择" clearable />
         </MpFormItem>
       </MpForm>
-      <p>表单字段值：<output>{Array.isArray(period) && period.length ? period.join(" ~ ") : "未选择"}</output></p>
     </MpSpace>
   );
 }

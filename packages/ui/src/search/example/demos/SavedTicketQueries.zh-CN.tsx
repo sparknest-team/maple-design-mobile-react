@@ -1,21 +1,23 @@
 import { useState } from "react";
 
-const initialHistory = ["登录失败", "重置密码"];
-
 export default function SavedTicketQueries() {
-  const [submitted, setSubmitted] = useState("");
-  const [history, updateHistory] = useState(initialHistory);
-  function setHistory(words: string[]) {
-    updateHistory(words);
-  }
+  const [historyValue, setHistoryValue] = useState<string | null>("");
+  const [recentSearches, setRecentSearches] = useState([
+    "Maple",
+    "Cedar",
+    "InputNumber",
+  ]);
   return (
-    <div>
-      <MpSearch label="搜索工单" recentSearches={history} maxSearchHistoryCount={3}
-        clearable searchButton buttonText="查找" onSearch={result => {
-          setHistory(result.recentSearches);
-          setSubmitted(result.modelValue ?? "");
-        }} />
-      <output aria-live="polite">{submitted || "—"}</output>
-    </div>
+    <MpSearch
+      value={historyValue}
+      onValueChange={setHistoryValue}
+      placeholder="搜索"
+      recentSearches={recentSearches}
+      showAction
+      actionType="search"
+      actionText="搜索"
+      aria-label="搜索"
+      onSearch={(result) => setRecentSearches(result.recentSearches)}
+    />
   );
 }

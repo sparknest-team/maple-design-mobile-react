@@ -18,14 +18,14 @@ export default function WatermarkFallback() {
         onValueChange={(next) => setFailed(next === true)}
         editMode="direct"
       >
-        Fail local image / Fail local image
+        Fail local image
       </MpCheckbox>
       <MpButton
         htmlType="button"
         disabled={!failed}
         onClick={() => setFailed(false)}
       >
-        Restore image / Restore image
+        Restore image
       </MpButton>
       <MpWatermark
         content="FALLBACK 201"

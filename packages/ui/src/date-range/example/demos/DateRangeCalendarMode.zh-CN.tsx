@@ -41,7 +41,9 @@ export default function DateRangeCalendarMode() {
           <MpSwitch editMode="direct" aria-label="不选择年份" value={hideYear} onValueChange={next => setHideYear(next === true)} />
         </MpSpace>
       )}
-      <p>通过 interactiveMode 切换三种日历视图与列式滚轮；开启“包含时间”可体验日期时间范围，切换模式保留已选值。</p>
+      <p>
+        通过 <code>interactiveMode</code> 切换三种日历视图与列式滚轮；开启“包含时间”可体验日期时间范围，切换模式保留已选值。
+      </p>
       <MpDateRange
         editMode="popup"
         aria-label="日期范围"

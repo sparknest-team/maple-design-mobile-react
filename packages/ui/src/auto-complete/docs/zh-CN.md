@@ -51,8 +51,6 @@
 
 用 `emptyValues` 将应用中的占位模型值视为空。Form.Item 必填校验会采用字段的配置，提交时会保留原始模型值。
 
-[查看完整示例](../example/demos/AssignmentFieldEmptyPolicy.zh-CN.tsx)
-
-输入 `al`，在防抖结束前点击“重试搜索”。`refresh()` 立即请求刚输入的查询，原定时请求不会再重复发送。[重试示例](../example/demos/RefreshPendingSearch.zh-CN.tsx)
+在防抖结束前调用 `refresh()` 会立即请求刚输入的查询，原定时请求不会再重复发送。
 
 [API 参考](api.zh-CN.md)

@@ -7,32 +7,31 @@ export default function DateInteractionStates() {
   const [value, setValue] = useState<CalendarSelection>("2026-10-23");
   const [disabled, setDisabled] = useState(false);
   const [readOnly, setReadOnly] = useState(false);
-  const [error, setError] = useState(false);
+  const [danger, setDanger] = useState(false);
 
   return (
     <MpSpace direction="column" size={16}>
       <MpSpace wrap>
         <MpCheckbox editMode="direct" checked={disabled} onValueChange={next => setDisabled(next === true)}>
-          Disabled
+          disabled
         </MpCheckbox>
         <MpCheckbox editMode="direct" checked={readOnly} onValueChange={next => setReadOnly(next === true)}>
-          Read-only
+          readonly
         </MpCheckbox>
-        <MpCheckbox editMode="direct" checked={error} onValueChange={next => setError(next === true)}>
-          Error
+        <MpCheckbox editMode="direct" checked={danger} onValueChange={next => setDanger(next === true)}>
+          danger
         </MpCheckbox>
       </MpSpace>
       <MpDate
         aria-label="Interaction state date"
-        editMode="direct"
+        editMode="popup"
         value={value}
         onValueChange={setValue}
         valueFormat="YYYY-MM-DD"
         disabled={disabled}
         readOnly={readOnly}
-        status={error ? "danger" : undefined}
+        status={danger ? "danger" : undefined}
       />
-      <p>Current value: <output>{String(value || "None")}</output></p>
     </MpSpace>
   );
 }

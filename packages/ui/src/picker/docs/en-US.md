@@ -2,7 +2,7 @@
 
 Import the named `Picker` component from `@maple-design/ui-react/picker` for an inline picker, or call `showPicker` to display a bottom sheet. Import `@maple-design/ui-react/picker/style` for styles.
 
-[Complete delivery time example](../example/demos/PickerDemo.en-US.tsx)
+[Function call example](../example/demos/FunctionCall.en-US.tsx)
 
 Pass an array of option arrays for independent columns. With `cascade`, pass a tree of options whose child arrays default to the `children` field. Use `defaultValue` for an initial selection. Change, confirm, and cancel callbacks receive arrays of values, indexes, and original options, in that order. Arrow keys, Home, and End navigate enabled options in a column.
 

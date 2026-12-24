@@ -5,11 +5,21 @@ import { useState } from "react";
 
 export default function SalesTotal() {
   const [value, setValue] = useState(1234.5);
-  return <section>
-    <MpStatistic title="Daily sales" value={value} prefix="¥" precision={2}
-      showGroupSeparator tabularNums animation animationDuration={500}/>
-    <button type="button" onClick={() => setValue(amount => amount + 100)}>Add a sale</button>
-  </section>;
+  return (
+    <section>
+      <MpStatistic
+        title="Daily sales"
+        value={value}
+        prefix="¥"
+        precision={2}
+        showGroupSeparator
+        tabularNums
+        animation
+        animationDuration={500}
+      />
+      <MpButton onClick={() => setValue(amount => amount + 100)}>Add a sale</MpButton>
+    </section>
+  );
 }
 ```
 
@@ -25,19 +35,42 @@ export default function GrowthAnimation() {
   return (
     <fieldset>
       <legend>Growth animation</legend>
-      <MpStatistic title="Monthly growth" value={50.52} precision={2} suffix="%" tabularNums
-        animation start={playing} valueFrom={origin} animationDuration={duration} />
-      <label>Starting value <select value={origin} onChange={e => setOrigin(Number(e.target.value))}>
-        <option value={0}>0%</option>
-        <option value={20}>20%</option>
-      </select></label>
-      <label>Duration <select value={duration} onChange={e => setDuration(Number(e.target.value))}>
-        <option value={800}>800 ms</option>
-        <option value={1600}>1600 ms</option>
-      </select></label>
-      <button type="button" onClick={() => setPlaying(value => !value)}>
+      <MpStatistic
+        title="Monthly growth"
+        value={50.52}
+        precision={2}
+        suffix="%"
+        tabularNums
+        animation
+        start={playing}
+        valueFrom={origin}
+        animationDuration={duration}
+      />
+      <MpForm layout="vertical" size="sm">
+        <MpFormItem label="Starting value">
+          <MpSelect
+            aria-label="Starting value"
+            value={origin}
+            onValueChange={next => setOrigin(Number(next))}
+          >
+            <MpOption value={0} label="0%" />
+            <MpOption value={20} label="20%" />
+          </MpSelect>
+        </MpFormItem>
+        <MpFormItem label="Duration">
+          <MpSelect
+            aria-label="Duration"
+            value={duration}
+            onValueChange={next => setDuration(Number(next))}
+          >
+            <MpOption value={800} label="800 ms" />
+            <MpOption value={1600} label="1600 ms" />
+          </MpSelect>
+        </MpFormItem>
+      </MpForm>
+      <MpButton onClick={() => setPlaying(value => !value)}>
         {playing ? "Pause growth animation" : "Play growth animation"}
-      </button>
+      </MpButton>
     </fieldset>
   );
 }

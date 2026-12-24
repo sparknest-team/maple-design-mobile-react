@@ -1,17 +1,34 @@
-import { useState } from "react";
-import type { UploadRejectedFile, UploadRejectedReason } from "@maple-design/ui-react/upload";
+import { useState } from 'react'
+import type { UploadFileItem, UploadRejectedFile } from '@maple-design/ui-react/upload'
+
+const reasons: Record<string, string> = {
+  accept: '仅支持图片',
+  'max-files': '最多选择 3 张图片',
+  'max-file-size': '每张图片不能超过 2 MiB',
+}
 
 export default function Validation() {
-  const [rejected, setRejected] = useState<UploadRejectedFile[]>([]);
-  const reasons: Record<UploadRejectedReason, string> = {
-    accept: "只允许图片", "before-add": "文件被拒绝", "before-read": "不允许读取",
-    "max-file-size": "每张图片最多 2 MiB", "max-total-size": "文件总大小超限", "max-files": "最多三张图片", "read-error": "读取失败",
-  };
+  const [files, setFiles] = useState<UploadFileItem[]>([])
+  const [feedback, setFeedback] = useState('')
+
+  function handleRejected(items: UploadRejectedFile[]) {
+    setFeedback(items.map((item) => `${item.file.name}: ${reasons[item.reason] || item.reason}`).join('; '))
+  }
+
   return (
-    <section>
-      <MpUpload aria-label="图片附件" accept="image/*" multiple draggable maxFiles={3} maxFileSize={2 * 1024 * 1024}
-        listType="picture" autoUpload={false} onRejected={setRejected} />
-      <output aria-live="polite">{rejected.map(({ file, reason }) => file.name + ": " + reasons[reason]).join(" · ")}</output>
-    </section>
-  );
+    <MpSpace direction="column">
+      <p>最多选择 3 张图片，每张不超过 2 MiB；达到数量上限后，可删除一张再添加。</p>
+      <MpUpload
+        value={files}
+        onValueChange={setFiles}
+        listType="picture"
+        accept="image/*"
+        multiple
+        maxFiles={3}
+        maxFileSize={2 * 1024 * 1024}
+        onRejected={handleRejected}
+      />
+      <p role="status">{feedback}</p>
+    </MpSpace>
+  )
 }

@@ -1,8 +1,8 @@
+Make the element draggable freely.
+
 ## Basic examples
 
-### Basic usage
-
-Move the button inside the bordered area.
+### Basic Use
 
 <demo src="../example/demos/DragDemo.en-US.tsx"></demo>
 
@@ -10,46 +10,24 @@ Move the button inside the bordered area.
 
 ### Disabled
 
-The disabled button stays in place.
-
 <demo src="../example/demos/DragDisabled.en-US.tsx"></demo>
 
-## Axes and drag bounds
+## Direction and boundaries
 
-### Drag axis
-
-Drag the button horizontally.
+### Direction
 
 <demo src="../example/demos/DragAxis.en-US.tsx"></demo>
 
-### Bounds
-
-Release the button to snap 24px from the edge.
+### Boundary
 
 <demo src="../example/demos/DragBoundary.en-US.tsx"></demo>
 
-### External host and reading direction
+## Content and presentation
 
-A portaled element follows the source reading direction and preserves the note when direction changes.
-
-<demo src="../example/demos/PortalDirection.en-US.tsx"></demo>
-
-### Move between containers
-
-Edit the note and drag the label. Switch containers, then drag again or reset the position. The note stays in the same input.
-
-<demo src="../example/demos/DragContainer.en-US.tsx"></demo>
-
-## Content and display
-
-### Snap axis
-
-Drag each button, then release to snap horizontally or vertically.
+### Attraction Direction
 
 <demo src="../example/demos/DragAttraction.en-US.tsx"></demo>
 
-### Reset position
-
-Drag the button, then reset it to its initial position.
+### Reset Position
 
 <demo src="../example/demos/DragReset.en-US.tsx"></demo>

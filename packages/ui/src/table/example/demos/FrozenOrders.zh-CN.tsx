@@ -52,9 +52,8 @@ export default function FrozenOrders() {
   return (
     <>
       <p style={{ marginBottom: 8 }}>
-        {" "}
         同时设置 <code>height</code> 与左右 <code>fixed</code> 列：表头固定 +
-        横向滚动时固定列保持可见。{" "}
+        横向滚动时固定列保持可见。
       </p>
       <MpTable columns={columns} data={data} height={250} pagination={false} />
     </>

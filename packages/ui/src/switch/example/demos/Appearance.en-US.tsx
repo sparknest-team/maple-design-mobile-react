@@ -1,21 +1,25 @@
 import { useState } from "react";
 
 const variants = ["default", "outline", "tonal", "line"] as const;
+const shapes = ["default", "rounded", "pill"] as const;
 const sizes = ["sm", "md", "lg"] as const;
 const statuses = ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"] as const;
 
 export default function Appearance() {
   const [variant, setVariant] = useState<(typeof variants)[number]>("default");
+  const [shape, setShape] = useState<(typeof shapes)[number]>("default");
   const [size, setSize] = useState<(typeof sizes)[number]>("md");
   const [status, setStatus] = useState<(typeof statuses)[number]>("primary");
   const [axis, setAxis] = useState("variant");
   const [value, setValue] = useState(true);
   const samples =
     axis === "variant"
-      ? variants.map((sample) => ({ label: sample, variant: sample, size, status }))
+      ? variants.map((sample) => ({ label: sample, variant: sample, shape, size, status }))
+      : axis === "shape"
+      ? shapes.map((sample) => ({ label: sample, variant, shape: sample, size, status }))
       : axis === "size"
-      ? sizes.map((sample) => ({ label: sample, variant, size: sample, status }))
-      : statuses.map((sample) => ({ label: sample, variant, size, status: sample }));
+      ? sizes.map((sample) => ({ label: sample, variant, shape, size: sample, status }))
+      : statuses.map((sample) => ({ label: sample, variant, shape, size, status: sample }));
 
   return (
     <MpSpace direction="column" size={16}>
@@ -28,6 +32,16 @@ export default function Appearance() {
             options={[...variants]}
             value={variant}
             onValueChange={(next) => setVariant(next as typeof variant)}
+          />
+        </MpFormItem>
+        <MpFormItem layout="vertical" size="sm" label="shape">
+          <MpRadioGroup
+            aria-label="shape"
+            variant="enclosed"
+            size="sm"
+            options={[...shapes]}
+            value={shape}
+            onValueChange={(next) => setShape(next as typeof shape)}
           />
         </MpFormItem>
         <MpFormItem layout="vertical" size="sm" label="size">
@@ -54,7 +68,7 @@ export default function Appearance() {
       <p>Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
       <MpRadioGroup
         aria-label="Compare configuration"
-        options={["variant", "size", "status"]}
+        options={["variant", "shape", "size", "status"]}
         value={axis}
         onValueChange={(next) => setAxis(String(next))}
       />
@@ -77,13 +91,22 @@ export default function Appearance() {
                   fontSize: "0.875em",
                   padding: "3px 6px",
                   borderRadius: 4,
-                  backgroundColor: "rgba(142, 150, 170, 0.14)", color: "inherit",
+                  backgroundColor: "rgba(142, 150, 170, 0.14)",
+                  color: "inherit",
                 }}
               >
                 {`${axis}=${sample.label}`}
               </code>
             </p>
-            <MpSwitch aria-label={axis + "=" + sample.label} variant={sample.variant} size={sample.size} status={sample.status} value={value} onValueChange={(next) => setValue(next === true)} />
+            <MpSwitch
+              aria-label={axis + "=" + sample.label}
+              variant={sample.variant}
+              shape={sample.shape}
+              size={sample.size}
+              status={sample.status}
+              value={value}
+              onValueChange={(next) => setValue(next === true)}
+            />
           </section>
         ))}
       </div>

@@ -13,10 +13,9 @@ export default function DateRangeBasicUsage() {
         aria-label="Date range"
         value={range}
         onValueChange={setRange}
-        placeholder="Select date range"
+        placeholder="Select a date range"
         clearable
       />
-      <p>Selected: <output>{Array.isArray(range) && range.length ? range.join(" ~ ") : "None"}</output></p>
     </MpSpace>
   );
 }

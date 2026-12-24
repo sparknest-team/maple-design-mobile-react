@@ -1,3 +1,5 @@
+Use columns to define the headers and data to supply the records.
+
 ## Basic examples
 
 ### Basic table
@@ -7,12 +9,6 @@
 ### Adaptive column widths
 
 <demo src="../example/demos/AdaptiveColumns.en-US.tsx"></demo>
-
-### Clipped header title
-
-Focus or hover over the first title to read it in full. Widen the column with its separator until the title fits. Press Enter on the title to change the sort order.
-
-<demo src="../example/demos/ClippedHeader.en-US.tsx"></demo>
 
 ### Grouped headers
 
@@ -44,12 +40,6 @@ Focus or hover over the first title to read it in full. Widen the column with it
 
 <demo src="../example/demos/ExpandableVirtualBins.en-US.tsx"></demo>
 
-### Expand branches from the source data
-
-Open the remote branch to load its child, then expand the loaded sub-branch explicitly. Calling expandAll() rebuilds the expansion state from data while leaving the loaded child in the table.
-
-<demo src="../example/demos/ExpandSourceBranches.en-US.tsx"></demo>
-
 ## Data and states
 
 ### Sorting and pagination
@@ -71,59 +61,3 @@ Open the remote branch to load its child, then expand the loaded sub-branch expl
 ### Loading
 
 <demo src="../example/demos/LoadingOrders.en-US.tsx"></demo>
-
-## Additional examples
-
-### Custom header
-
-<demo src="../example/demos/CustomHeader.en-US.tsx"></demo>
-
-### Custom row
-
-<demo src="../example/demos/CustomRow.en-US.tsx"></demo>
-
-### Custom body
-
-<demo src="../example/demos/CustomBody.en-US.tsx"></demo>
-
-### Dispatch manifest
-
-<demo src="../example/demos/TableDemo.en-US.tsx"></demo>
-
-### Select depots
-
-<demo src="../example/demos/TableSelectionDemo.en-US.tsx"></demo>
-
-### Tree rows
-
-<demo src="../example/demos/TableExpansionDemo.en-US.tsx"></demo>
-
-### Merged cells
-
-<demo src="../example/demos/TableSpanDemo.en-US.tsx"></demo>
-
-### Drag virtual rows
-
-<demo src="../example/demos/TableVirtualDemo.en-US.tsx"></demo>
-
-### Custom cell
-
-<demo src="../example/demos/CustomCell.en-US.tsx"></demo>
-
-### Standalone sorting and filtering
-
-<demo src="../example/demos/HeadlessTableDemo.en-US.tsx"></demo>
-
-## Pagination placement and controls
-
-### Replace pagination content inside the managed footer
-
-Use custom controls for the page and page size. Table slices the rows and keeps the footer pinned to the outer scroll container.
-
-<demo src="../example/demos/ManagedTablePagination.en-US.tsx"></demo>
-
-### Mount pagination externally
-
-Turn to the next page, enter a note, then move the pager between its inline destination, a DOM element and a selector. The page and note stay with the pager.
-
-<demo src="../example/demos/ExternalTablePagination.en-US.tsx"></demo>

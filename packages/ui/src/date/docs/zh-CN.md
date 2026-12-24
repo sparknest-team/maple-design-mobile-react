@@ -34,8 +34,6 @@
 
 按默认分组编辑周范围或季度范围时，第一次选择会开始一段新草稿。`onSelect` 值的第二项为 `undefined`，直到选定另一端。设置 `disableConfirm={false}` 后，选齐两端并确认才会提交。
 
-[配送日期与取件时间示例](../example/demos/DatePickerDemo.zh-CN.tsx)
-
 可用 `DateEmits` 声明清空、打开等字段事件，用 `DatePickerEmits` 声明独立面板的确认等事件。变更回调依次接收选中值、解析后的日期和格式化文本。
 
 弹窗编辑时，实例的 `focus()` 会打开编辑器并将焦点移入面板。`blur()` 会移出焦点，面板保持打开，草稿可继续编辑。

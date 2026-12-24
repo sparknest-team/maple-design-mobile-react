@@ -58,9 +58,9 @@ export default function HandoverForm() {
   const [location, setLocation] = useState("收货区");
   const [submitted, setSubmitted] = useState("");
   const [previewStatus, setPreviewStatus] = useState("");
-  return <form onSubmit={event => { event.preventDefault(); setSubmitted(location); }}
-    onReset={event => { event.preventDefault(); setLocation("收货区"); setSubmitted(""); }}>
-    <MpInput aria-label="交接地点" value={location} onChange={value => setLocation(value ?? "")} />
+  return <MpForm onSubmit={() => setSubmitted(location)}
+    onReset={() => { setLocation("收货区"); setSubmitted(""); }}>
+    <MpInput aria-label="交接地点" value={location} onValueChange={value => setLocation(value ?? "")} />
     <MpButton htmlType="submit">提交地点</MpButton>
     <MpButton htmlType="reset">重置地点</MpButton>
     <MpButton focusable={false}>跳过键盘聚焦</MpButton>
@@ -68,7 +68,7 @@ export default function HandoverForm() {
       onClick={() => setPreviewStatus("已触发预览")}>预览地点</MpButton>
     <output aria-live="polite">{submitted && `已提交地点 · ${submitted}`}</output>
     <output aria-live="polite">{previewStatus}</output>
-  </form>;
+  </MpForm>;
 }
 ```
 
@@ -107,11 +107,11 @@ export default function GroupContent() {
   const [loading, setLoading] = useState(false);
 
   return <section style={{ display: "grid", justifyItems: "start", gap: 16 }}>
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-      <label><input type="checkbox" checked={stacked} onChange={event => setStacked(event.target.checked)} />图标与文字上下排列</label>
-      <label><input type="checkbox" checked={vertical} onChange={event => setVertical(event.target.checked)} />纵向按钮组</label>
-      <label><input type="checkbox" checked={loading} onChange={event => setLoading(event.target.checked)} />保存按钮加载中</label>
-    </div>
+    <MpSpace wrap>
+      <MpCheckbox checked={stacked} onValueChange={next => setStacked(next === true)}>图标与文字上下排列</MpCheckbox>
+      <MpCheckbox checked={vertical} onValueChange={next => setVertical(next === true)}>纵向按钮组</MpCheckbox>
+      <MpCheckbox checked={loading} onValueChange={next => setLoading(next === true)}>保存按钮加载中</MpCheckbox>
+    </MpSpace>
     <MpButton.Group aria-label="保存或取消" status="primary" stacked={stacked} vertical={vertical}>
       <MpButton icon={<MIconCheck />} loading={loading}>保存</MpButton>
       <MpButton icon={<MIconClose />}>取消</MpButton>
@@ -129,11 +129,11 @@ export default function ButtonFeedback() {
   const [ripple, setRipple] = useState(true);
   const [elevation, setElevation] = useState(0);
 
-  return <section style={{ display: "grid", justifyItems: "start", gap: 16 }}>
-    <label><input type="checkbox" checked={ripple} onChange={event => setRipple(event.target.checked)} />水波反馈</label>
-    <label>阴影层级 <input type="range" min={0} max={24} value={elevation}
-      onChange={event => setElevation(event.target.valueAsNumber)} /> <output>{elevation}</output></label>
+  return <MpSpace direction="column" size={16}>
+    <MpCheckbox checked={ripple} onValueChange={next => setRipple(next === true)}>水波反馈</MpCheckbox>
+    <label>阴影层级 <MpInputNumber min={0} max={24} value={elevation}
+      onValueChange={value => setElevation(typeof value === "number" ? value : 0)} aria-label="按钮阴影层级" /> <output>{elevation}</output></label>
     <MpButton variant="default" ripple={ripple} elevation={elevation}>点击比较反馈</MpButton>
-  </section>;
+  </MpSpace>;
 }
 ```

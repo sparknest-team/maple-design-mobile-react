@@ -22,10 +22,12 @@ export default function OrderQuantity() {
     <>
     <MpInputNumber name="quantity" required inputMode="numeric" aria-label="订购数量" mode="button" min={0} max={20}
       value={quantity} onValueChange={setQuantity} clearable emptyValue={null}
-      renderClearIcon={({ buttonProps }) => (
-        <button {...buttonProps} aria-label="清空数量"><span aria-hidden="true">×</span></button>
+      renderClearIcon={({ clear }) => (
+        <MpButton htmlType="button" aria-label="清空数量" onMouseDown={event => event.preventDefault()} onClick={clear}>
+          <span aria-hidden="true">×</span>
+        </MpButton>
       )} />
-    <button type="button" onClick={() => editor.current?.select()}>选中已保存数量</button>
+    <MpButton onClick={() => editor.current?.select()}>选中已保存数量</MpButton>
     <MpInputNumber name="editedQuantity" inputMode="numeric" instanceRef={editor} aria-label="编辑订购数量" editMode="popup" mode="input"
       min={0} max={20} value={quantity} onValueChange={setQuantity} />
     <MpInputNumber readPretty value={quantity}

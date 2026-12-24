@@ -2,9 +2,9 @@
 
 Focus the carousel and use the arrow keys to change stops. Home and End select the first and last stops.
 
-[Trip preview](../example/demos/CarouselDemo.en-US.tsx)
+[Keyboard Control](../example/demos/KeyboardImages.en-US.tsx)
 
-[Coastal stops](../example/demos/CarouselGalleryDemo.en-US.tsx)
+[Multiple Slides Per View](../example/demos/MultipleSlides.en-US.tsx)
 
 Object-form `autoPlay` pauses while the carousel has focus or the pointer hovers over it. Set `hoverToPause: false` to keep playing on hover. After React Activity hides and restores the carousel, automatic playback starts a new interval.
 

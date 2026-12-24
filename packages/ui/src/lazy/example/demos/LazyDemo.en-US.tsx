@@ -1,20 +1,30 @@
-import { useState } from "react";
+const images = [0, 1, 2, 3, 4];
 
-function swatch(color: string) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60"><rect width="100" height="60" fill="${color}"/><path d="M0 40 100 20" stroke="white" stroke-width="3"/></svg>`;
-  return "data:image/svg+xml," + encodeURIComponent(svg);
-}
-export default function FabricSwatches() {
-  const [blue, setBlue] = useState(false);
-  const src = swatch(blue ? "#416983" : "#97714b");
+export default function LazyDemo() {
   return (
-    <section>
-      <MpButton size="sm" onClick={() => setBlue(value => !value)}>
-        Change swatch
-      </MpButton>
-      <MpLazy src={src}>
-        {(ref) => <img ref={ref} alt="Fabric swatch" width={100} height={60} />}
-      </MpLazy>
-    </section>
+    <div>
+      {images.map((item) => (
+        <MpLazy
+          key={item}
+          src="https://maple.show/vue/cat.jpg"
+          target="background-image"
+        >
+          {(ref) => (
+            <div
+              ref={ref}
+              role="img"
+              aria-label="Cat"
+              style={{
+                width: "100%",
+                height: 200,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                pointerEvents: "none",
+              }}
+            />
+          )}
+        </MpLazy>
+      ))}
+    </div>
   );
 }

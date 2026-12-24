@@ -1,143 +1,135 @@
 import { useState } from "react";
 import { Message } from "@maple-design/ui-react";
 
-interface LockerItem {
-  id: string;
+interface ManifestItem {
+  sn: string;
   name: string;
-  bin: string;
-  qty: number;
-  capacity: number;
-  safety: number;
+  status: string;
 }
 
-const initialItems: LockerItem[] = [
-  { id: "SKU-600L", name: "600kW 液冷超充枪线总成", bin: "A-02 货位", qty: 14, capacity: 24, safety: 8 },
-  { id: "SKU-PCS4", name: "215kWh 储能变流模块 PCS", bin: "B-05 货位", qty: 3, capacity: 16, safety: 5 },
-  { id: "SKU-BMS9", name: "换电仓主控采集板 BMS-V3", bin: "C-01 货位", qty: 19, capacity: 30, safety: 10 },
+const initialManifest: ManifestItem[] = [
+  { sn: "SN-100K-8801", name: "100kWh 长续航电池包 #01", status: "已核销" },
+  { sn: "SN-100K-8802", name: "100kWh 长续航电池包 #02", status: "待扫码" },
+  { sn: "SN-CBL-3309", name: "液冷超充枪线组件 #09", status: "待扫码" },
 ];
 
 export default function ProjectWarehouse() {
-  const [items, setItems] = useState(initialItems);
-  const [drawing, setDrawing] = useState<LockerItem | null>(null);
-  const [drawQty, setDrawQty] = useState(1);
+  const [snInput, setSnInput] = useState("");
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [activeSn, setActiveSn] = useState<string | null>(null);
+  const [manifest, setManifest] = useState(initialManifest);
 
-  const totalUnits = items.reduce((sum, i) => sum + i.qty, 0);
-  const lowCount = items.filter((i) => i.qty < i.safety).length;
+  const scannedCount = manifest.filter((m) => m.status === "已核销").length;
+  const activeItem = manifest.find((m) => m.sn === activeSn) ?? null;
 
-  function simulateScanInbound() {
-    setItems((prev) =>
-      prev.map((item, idx) => (idx === 1 ? { ...item, qty: Math.min(item.capacity, item.qty + 4) } : item)),
-    );
-    Message.success("扫码验收入库成功：SKU-PCS4 +4 件");
+  function verifySn(code: string) {
+    const query = code.trim().toUpperCase();
+    if (!query) {
+      Message.warning("当前调拨单未找到该序列号");
+      return;
+    }
+    const target = manifest.find((m) => m.sn.includes(query));
+    if (!target) {
+      Message.warning("当前调拨单未找到该序列号");
+      return;
+    }
+    if (target.status === "已核销") {
+      Message.info(`${target.sn} 已核销，请勿重复扫描`);
+      return;
+    }
+    setManifest((prev) => prev.map((m) => (m.sn === target.sn ? { ...m, status: "已核销" } : m)));
+    setSnInput("");
+    Message.success(`核销成功：${target.sn}`);
   }
 
-  function confirmOutbound() {
-    if (!drawing || drawQty <= 0) return;
-    setItems((prev) =>
-      prev.map((item) => (item.id === drawing.id ? { ...item, qty: Math.max(0, item.qty - drawQty) } : item)),
-    );
-    Message.success(`已领用出库：${drawing.name} × ${drawQty}`);
-    setDrawing(null);
+  function simulateScan() {
+    const next = manifest.find((m) => m.status === "待扫码");
+    if (!next) {
+      Message.success("本单全部备件均已扫码核销完毕");
+      return;
+    }
+    verifySn(next.sn);
+  }
+
+  function openIssue(item: ManifestItem) {
+    setActiveSn(item.sn);
+    setSheetOpen(true);
+  }
+
+  function markIssue(action: { name: string }) {
+    if (!activeItem) return;
+    setManifest((prev) => prev.map((m) => (m.sn === activeItem.sn ? { ...m, status: action.name } : m)));
+    Message.warning(`${activeItem.sn} 已登记：${action.name}`);
   }
 
   return (
     <MpSpace direction="column" block size="md">
       <MpCard>
         <MpPageHeader
-          title="移动仓配与扫码流转"
+          title="移动仓配扫码核销作业"
+          showBack={false}
           footer={
-            <MpButton status="primary" variant="default" block onClick={simulateScanInbound}>
-              模拟扫码快捷入库 (+4 件预警备件)
+            <MpButton size="sm" status="primary" variant="default" block onClick={simulateScan}>
+              模拟现场扫码录入下一件备件
             </MpButton>
           }
         >
-          前置备件柜盘点、低水位预警与现场抢修扫码领料
+          调拨单 TR-501 · 支持 PDA 扫码枪、摄像头扫码与序列号手输补录
         </MpPageHeader>
       </MpCard>
 
-      <MpGrid cols={2} colGap={12} rowGap={12}>
+      <MpGrid cols={2} colGap={12}>
         <MpGridItem>
           <MpCard>
-            <MpStatistic title="在库备件总数" value={totalUnits} suffix="件" />
+            <MpStatistic title="应核销件数" value={manifest.length} />
           </MpCard>
         </MpGridItem>
         <MpGridItem>
           <MpCard>
-            <MpStatistic title="低库存预警项" value={lowCount} suffix="项" />
+            <MpStatistic title="已扫码核销" value={scannedCount} />
           </MpCard>
         </MpGridItem>
       </MpGrid>
 
-      <MpSpace direction="column" block size="sm">
-        {items.map((item) => (
-          <MpCard
-            key={item.id}
-            title={item.name}
-            subtitle={`${item.id} · ${item.bin} · 可用 ${item.qty}/${item.capacity} 件`}
-            titleAction={
-              <MpTag size="sm" color={item.qty < item.safety ? "orange" : "green"}>
-                {item.qty < item.safety ? "待补货" : "充足"}
-              </MpTag>
-            }
-            footer={
-              <MpButton
-                size="sm"
-                variant="outline"
-                block
-                disabled={item.qty <= 0}
-                onClick={() => {
-                  setDrawing(item);
-                  setDrawQty(1);
-                }}
-              >
-                现场领用出库
-              </MpButton>
-            }
-          >
-            <MpProgress
-              percent={Math.round((item.qty / item.capacity) * 100)}
-              status={item.qty < item.safety ? "warning" : "primary"}
-            />
-          </MpCard>
-        ))}
-      </MpSpace>
+      <MpSearch
+        aria-label="序列号核销"
+        value={snInput}
+        placeholder="输入序列号后四位回车核销 (如 8802)"
+        onValueChange={(val) => setSnInput(val ?? "")}
+        onSearch={({ modelValue }) => verifySn(modelValue ?? "")}
+      />
 
-      <MpPopup open={!!drawing} placement="bottom" onOpenChange={(open) => !open && setDrawing(null)}>
-        {drawing && (
-          <MpCard
-            title={`领用出库 · ${drawing.id}`}
-            footer={
-              <MpSpace direction="column" block size="xs">
-                <MpButton status="primary" variant="default" block onClick={confirmOutbound}>
-                  确认扫码出库
-                </MpButton>
-                <MpButton variant="outline" block onClick={() => setDrawing(null)}>
-                  取消
+      <MpSection title="本单待核销明细">
+        <MpCard>
+          {manifest.map((item) => (
+            <MpCell key={item.sn} border>
+              <MpSpace justify="space-between" align="center" block>
+                <MpSpace direction="column" size="xs">
+                  <MpEllipsis>{item.name}</MpEllipsis>
+                  <MpTag
+                    color={item.status === "已核销" ? "green" : item.status === "待扫码" ? "blue" : "red"}
+                    size="sm"
+                  >
+                    {item.sn} · {item.status}
+                  </MpTag>
+                </MpSpace>
+                <MpButton size="xs" variant="outline" onClick={() => openIssue(item)}>
+                  异常
                 </MpButton>
               </MpSpace>
-            }
-          >
-            <MpForm layout="horizontal" labelColFlex="5.5rem" itemDivider>
-              <MpFormItem label="备件名称">
-                <span>{drawing.name}</span>
-              </MpFormItem>
-              <MpFormItem label="当前可领">
-                <span>{drawing.qty} 件</span>
-              </MpFormItem>
-              <MpFormItem label="领用数量" required>
-                <MpInputNumber
-                  aria-label="领用数量"
-                  variant="standard"
-                  value={drawQty}
-                  min={1}
-                  max={drawing.qty}
-                  onValueChange={(val) => setDrawQty(Number(val ?? 1))}
-                />
-              </MpFormItem>
-            </MpForm>
-          </MpCard>
-        )}
-      </MpPopup>
+            </MpCell>
+          ))}
+        </MpCard>
+      </MpSection>
+
+      <MpActionSheet
+        open={sheetOpen}
+        onOpenChange={setSheetOpen}
+        title={`异常登记 · ${activeItem?.sn || ""}`}
+        actions={[{ name: "条码污损人工复核" }, { name: "外箱磕碰暂缓出库" }, { name: "实物缺件待补发" }]}
+        safeArea
+        onSelect={markIssue}
+      />
     </MpSpace>
   );
 }

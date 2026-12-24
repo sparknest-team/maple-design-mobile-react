@@ -13,17 +13,15 @@ export default function DateFieldProtocol() {
   const [timeRange, setTimeRange] = useState<TimeRangeModelValue>(["23:00", "01:00"]);
 
   return (
-    <MpSpace direction="column" size="md">
-      <p>范围字段点击右侧终点可直接编辑结束端；弹层内切换起止端仅修改草稿，确认后才写回模型。</p>
-      <MpSpace align="center">
-        <span>禁用字段</span>
-        <MpSwitch
-          editMode="direct"
-          aria-label="禁用字段"
-          value={disabled}
-          onValueChange={next => setDisabled(next === true)}
-        />
-      </MpSpace>
+    <MpSpace direction="column">
+      <p>范围字段：点击右侧输入可从结束端选择；面板切换起止端只修改草稿，确认后写回。</p>
+      <span>禁用字段</span>
+      <MpSwitch
+        editMode="direct"
+        aria-label="禁用字段"
+        value={disabled}
+        onValueChange={next => setDisabled(next === true)}
+      />
       <MpDate
         editMode="popup"
         aria-label="日期"
@@ -36,12 +34,11 @@ export default function DateFieldProtocol() {
       <MpDateRange
         editMode="popup"
         aria-label="日期范围"
-        rangeGrouping="endpoint"
         value={dateRange}
         onValueChange={setDateRange}
         disabled={disabled}
         clearable
-        placeholder={["开始日期", "结束日期"]}
+        placeholder="日期范围"
       />
       <MpTime
         editMode="popup"
@@ -62,10 +59,10 @@ export default function DateFieldProtocol() {
         disabled={disabled}
         clearable
         showNextDay
-        placeholder={["开始时间", "结束时间"]}
+        placeholder="时间范围"
       />
-      <p>日期：<output>{String(date || "未选择")}</output>；日期范围：<output>{JSON.stringify(dateRange)}</output></p>
-      <p>时间：<output>{String(time || "未选择")}</output>；时间范围：<output>{JSON.stringify(timeRange)}</output></p>
+      <p>日期：{String(date || "未选择")}；日期范围：{JSON.stringify(dateRange)}</p>
+      <p>时间：{String(time || "未选择")}；时间范围：{JSON.stringify(timeRange)}</p>
     </MpSpace>
   );
 }

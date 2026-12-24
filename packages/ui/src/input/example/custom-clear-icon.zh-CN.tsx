@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
+
 export default function DemoCustomClearIcon() {
   const [customClearValue, setCustomClearValue] = useState("Clear me");
   return (
@@ -7,10 +8,21 @@ export default function DemoCustomClearIcon() {
       onValueChange={(next) => setCustomClearValue(next ?? "")}
       clearable
       placeholder="可清除文本"
-      renderClearIcon={({ buttonProps }) => (
-        <button {...buttonProps} aria-label="清空">
-          <MIconError />
-        </button>
+      renderClearIcon={({ clear, buttonProps }) => (
+        <MIconError
+          role="button"
+          tabIndex={0}
+          aria-label={buttonProps["aria-label"]}
+          style={{ cursor: "pointer" }}
+          onMouseDown={(event) =>
+            buttonProps.onMouseDown?.(
+              event as unknown as MouseEvent<HTMLButtonElement>,
+            )
+          }
+          onClick={(event) =>
+            clear(event as unknown as MouseEvent<HTMLButtonElement>)
+          }
+        />
       )}
     />
   );

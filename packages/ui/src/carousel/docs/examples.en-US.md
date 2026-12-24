@@ -1,213 +1,145 @@
+Autoplay interval is business playback cadence (business-clock), not CSS duration. Autoplay remains off by default; `true` uses 3000ms, with existing numeric/config intervals and hover/focus/hidden pause rules. Cancellation/replacement invalidates old playback work; delivery consumes once before navigation. Retained inactive/disposed `next`/`prev`/`to`, keyboard and wheel cannot navigate or intercept input. Activation creates fresh observer/event bindings; detached deliveries cannot use a newer active state to reschedule.
+
 ## Basic examples
 
-### Basic usage
+### Basic Usage
 
 <demo src="../example/demos/BasicImages.en-US.tsx"></demo>
 
 ## Direction and layout
 
-### Vertical carousel
+### Vertical Carousel
 
 <demo src="../example/demos/VerticalImages.en-US.tsx"></demo>
 
-### Multiple slides per view
+### Multiple Slides Per View
+
+The demo shows 2.5 items and lets you drag or toggle acceptance and looping. Current is the parent-accepted page index starting at 1, Proposal records requests, and Changes counts `onChange` notifications. When updates are rejected, a request or `onChange` does not mean the model changed. Accepted updates allow dragging in either direction; disabling looping prevents crossing the ends.
 
 <demo src="../example/demos/MultipleSlides.en-US.tsx"></demo>
 
-### Centered slides
+### Centered Slides
 
 <demo src="../example/demos/CenteredSlides.en-US.tsx"></demo>
 
-### Auto-sized slides
+### auto-sized
+
+Reverse cards reorders the same uniquely keyed cards (their distinct widths are the demo keys). Current is positional, not a business-card identity: slide number 2 changes from 220px to 180px without changing the index or event count. Drag left to slide number 3, restore order to show 180px there, then drag right to slide number 2. Reordering alone emits no change. Arbitrary insertion/sorting, identity-following selection, reordering during a held gesture and physical touch remain unverified.
+
+When the active fifth card is removed, parent Current stays 5 without another change; the view clamps it to the remaining fourth card and centers that card. A subsequent left drag wraps to 1 and updates the model once. Applications that need immediate parent-index correction must update `value` themselves. Arbitrary reordering and deletion during a held gesture remain unverified.
+
+Empty temporarily removes every card: navigation is disabled and dragging emits no change. Turning it off restores the configured cards without switching. Clearing and restoring from slide number 1 allows a subsequent right drag to wrap to the last item. This does not cover nonzero out-of-range controlled indices or clearing during a held gesture.
+
+Clearing from slide number 4 retains the parent Current and change count. Restoring centers the last card; the next left drag wraps to 1 and emits once. Empty content does not force the controlled parent value to 0. Active-card deletion, arbitrary invalid indices and clearing during a held gesture remain unverified.
+
+Extra card appends a 200px fifth item without changing a valid current index or incrementing Changes. Drag right from the first item to reach it, then right again to the original last item before removing the extra card. The index and count stay unchanged; dragging left then wraps across the restored four-item boundary. This covers removing an inactive final item, not deleting the active item, arbitrary reordering, or changes during a held gesture.
+
+Drag to the last item, then enable Wider cards (80px added per item) and the 300px viewport. Resizing does not change the model or increment Changes: the current 340px card recenters, and a left drag can wrap to the first item. Restoring both switches recenters again. This paragraph describes `ResizeObserver` updates after a completed gesture, not resizing while holding a drag.
+
+Items have different widths. Dragging keeps the current item centered and can loop across either end. Current shows the accepted page index starting at 1; Changes counts `onChange` notifications.
 
 <demo src="../example/demos/AutoWidthSlides.en-US.tsx"></demo>
 
 ## Navigation and effects
 
-### Navigation arrows
+### Navigation Arrows
+
+Use `showArrow` to control when arrows appear: `always`, `hover`, or `never`. Both libraries default to `always`.
 
 <demo src="../example/demos/NavigationArrows.en-US.tsx"></demo>
 
 ### Indicator style and position
 
+All indicator presets use the same three local slides and active-slide model. Click an indicator or a navigation arrow in any specimen: every specimen changes to the same slide. The first group compares `dot`, `line` and `slider`; the second compares `top` and `outer` positions. The grid stacks on narrow screens.
+
+<details>
+<summary>Configuration details and limits</summary>
+
+#### Indicator Types
+
+Use `indicatorType` for `dot`, `line`, or `slider`. Hide indicators with `indicator={false}`.
+
+</details>
+
 <demo src="../example/demos/IndicatorComparison.en-US.tsx"></demo>
 
 ### Transition effects
 
+Change adjacent slides to compare fade, card and slide effects independently of autoplay and input methods.
+
+<details>
+<summary>Configuration details and limits</summary>
+
+#### Fade Effect
+
+Use the indicator buttons to switch pages. Inactive slides become transparent and inert. All slides overlap in one grid cell, keeping the active slide at the viewport width rather than splitting the track into columns.
+
+#### Card Effect
+
+The active slide uses full scale and opacity; neighboring slides are scaled down and dimmed. Previous/next buttons retain native keyboard activation.
+
+</details>
+
 <demo src="../example/demos/EffectComparison.en-US.tsx"></demo>
 
-### Custom indicators
+### Custom Indicator
 
 <demo src="../example/demos/PageIndicators.en-US.tsx"></demo>
 
 ## Playback and interaction
 
-### Disable looping
+### Forbid Loop
 
 <demo src="../example/demos/NonLoopingImages.en-US.tsx"></demo>
 
 ### Autoplay
 
+The demo uses a 2000ms interval. Displayed slide numbers start at 1; API indices remain one-based. Toggle playback off/on to stop/resume. Focus inside the carousel also pauses playback.
+
+Enable autoplay with `autoPlay`. `true` uses a 3000ms interval; a number is the interval in milliseconds.
+
 <demo src="../example/demos/PhotoAutoplay.en-US.tsx"></demo>
 
-### Pause on hover
+### Autoplay with Hover to Pause
 
 <demo src="../example/demos/HoverPause.en-US.tsx"></demo>
 
-### Hover to select
+### Trigger with Hover
 
 <demo src="../example/demos/HoverImages.en-US.tsx"></demo>
 
-### Mousewheel navigation
+### Mousewheel Control
+
+Wheeling over the carousel changes slides without scrolling the outer page. With `loop` enabled, moving backward from the first slide selects the last. This is separate from touch dragging.
 
 <demo src="../example/demos/WheelImages.en-US.tsx"></demo>
 
-### Keyboard navigation
+### Keyboard Control
 
 <demo src="../example/demos/KeyboardImages.en-US.tsx"></demo>
 
-### Slide change events
+### Handle Change
 
 <demo src="../example/demos/ImageChange.en-US.tsx"></demo>
 
-### Controlled slide
+### controlled
 
 <demo src="../example/demos/ControlledPage.en-US.tsx"></demo>
 
-### Interactive slide content
+### interactive-content
+
+The current index and change count expose the controlled model. Arrow/Home/End keys and mouse text selection inside inputs remain native editing actions, not slide navigation. Drag the background or focus the carousel container and press an arrow key to change slides; returning to a slide retains its input text. This example does not demonstrate saving text externally or physical touch selection.
 
 <demo src="../example/demos/EditableSlides.en-US.tsx"></demo>
 
 ## Lifecycle
 
-### Scheduling and visibility
+### Scheduler lifecycle
+
+Changing content, restarting navigation or unmounting cancels pending slide movement. Autoplay timing is independent of CSS transitions.
 
 <demo src="../example/demos/PlaybackLifecycle.en-US.tsx"></demo>
 
-### Change the layout while dragging
+### Intro
 
-Drag and keep the pointer pressed until two slides fit in the viewport, then release. The current page stays on page one. Start a fresh drag to navigate.
-
-<demo src="../example/demos/CarouselDragLayout.en-US.tsx"></demo>
-
-### Suspend and replace slides
-
-Suspend the carousel, remove the last slide and resume. Use the saved instance to navigate. An out-of-range destination stops at the last available slide.
-
-<demo src="../example/demos/CarouselSuspension.en-US.tsx"></demo>
-
-## Additional examples
-
-### Trip preview
-
-Use the arrows or keyboard to visit each stop.
-
-<demo src="../example/demos/CarouselDemo.en-US.tsx"></demo>
-
-### Vertical carousel
-
-Use Up and Down or drag vertically to change slides.
-
-<demo src="../example/demos/CarouselVertical.en-US.tsx"></demo>
-
-### Hover to select
-
-Hover over an indicator with the mouse or click it to change slides.
-
-<demo src="../example/demos/CarouselHoverIndicators.en-US.tsx"></demo>
-
-### Stop at the boundaries
-
-The arrows are disabled at the first and last boundaries.
-
-<demo src="../example/demos/CarouselBoundaries.en-US.tsx"></demo>
-
-### Keyboard navigation
-
-Focus the carousel and use the arrows in either reading direction. Home and End jump to the boundaries.
-
-<demo src="../example/demos/CarouselKeyboard.en-US.tsx"></demo>
-
-### Mousewheel navigation
-
-Enable wheel navigation and scroll over the slides.
-
-<demo src="../example/demos/CarouselMousewheel.en-US.tsx"></demo>
-
-### Slide change events
-
-Record previous and next slide numbers and the action source. Pass event: false for a silent jump.
-
-<demo src="../example/demos/CarouselChangeEvents.en-US.tsx"></demo>
-
-### Centered slides
-
-Center the active slide while adjacent slides remain partially visible.
-
-<demo src="../example/demos/CarouselCentered.en-US.tsx"></demo>
-
-### Navigation arrows
-
-Compare arrows shown always, on hover or focus, and never.
-
-<demo src="../example/demos/CarouselArrowModes.en-US.tsx"></demo>
-
-### Pause on hover
-
-Toggle hover pausing during playback. Moving the pointer away starts a full interval.
-
-<demo src="../example/demos/CarouselPauseOnHover.en-US.tsx"></demo>
-
-### Autoplay
-
-Start playback with a numeric interval. It stops at the final slide.
-
-<demo src="../example/demos/CarouselAutoPlay.en-US.tsx"></demo>
-
-### Custom indicators
-
-Render chapter names and call to to navigate directly.
-
-<demo src="../example/demos/CarouselChapterLinks.en-US.tsx"></demo>
-
-### Multiple slides per view
-
-Show two slides at a time and use a CSS expression for the gap.
-
-<demo src="../example/demos/CarouselGalleryDemo.en-US.tsx"></demo>
-
-### Controlled slide
-
-Turn off acceptance to observe navigation requests while keeping the current slide.
-
-<demo src="../example/demos/ControlledCarousel.en-US.tsx"></demo>
-
-### Transition effects
-
-Try slide, fade, and card effects with the same slides.
-
-<demo src="../example/demos/CarouselEffects.en-US.tsx"></demo>
-
-### Indicator style and position
-
-Change indicator style and position independently.
-
-<demo src="../example/demos/CarouselIndicatorModes.en-US.tsx"></demo>
-
-### Auto-sized slides
-
-Change card sizes and switch between horizontal and vertical layouts.
-
-<demo src="../example/demos/AutoSizedCarousel.en-US.tsx"></demo>
-
-### Interactive slide content
-
-Edit the booking note, leave the slide, and return to see the retained value.
-
-<demo src="../example/demos/CarouselInteractiveSlide.en-US.tsx"></demo>
-
-### Scheduling and visibility
-
-Hide or unmount during playback. Restoring the carousel starts a full interval.
-
-<demo src="../example/demos/CarouselPlaybackLifecycle.en-US.tsx"></demo>
+Displays a collection of items that can be scrolled and swiped. Both libraries support `effect` and `centeredSlides`.

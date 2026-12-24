@@ -11,10 +11,10 @@ export default function TimeRangePanelDemo() {
 
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%" }}>
-      <MpCheckbox checked={immediate} onValueChange={v => setImmediate(v === true)}>Commit immediately without confirm</MpCheckbox>
+      <MpCheckbox checked={immediate} onValueChange={v => setImmediate(v === true)}>Commit without confirmation</MpCheckbox>
       <MpCheckbox checked={hideDisabled} onValueChange={v => setHideDisabled(v === true)}>Hide disabled hours (00–07)</MpCheckbox>
-      <MpCheckbox checked={readOnly} onValueChange={v => setReadOnly(v === true)}>Readonly (draft cannot commit)</MpCheckbox>
-      <MpButton variant="outline" onClick={() => setValue(["11:00", "20:00"])}>Replace model externally</MpButton>
+      <MpCheckbox checked={readOnly} onValueChange={v => setReadOnly(v === true)}>Read only (draft cannot be submitted)</MpCheckbox>
+      <MpButton variant="outline" onClick={() => setValue(["11:00", "20:00"])}>Replace value externally</MpButton>
       <MpTimeRangePicker
         value={value}
         format="HH:mm"
@@ -24,11 +24,11 @@ export default function TimeRangePanelDemo() {
         hideDisabledOptions={hideDisabled}
         disabledHours={disabledHours}
         onConfirm={() => setConfirmations(count => count + 1)}
-        renderExtra={() => <p style={{ margin: 0 }}>Both wheels share one draft and commit together on confirm.</p>}
+        renderExtra={() => <p style={{ margin: 0 }}>The paired wheels share one draft and confirmation.</p>}
       />
-      <span>Confirmed commits: {confirmations}</span>
+      <span>Valid confirmations: {confirmations}</span>
       <span>Committed value: {JSON.stringify(value)}</span>
-      <p style={{ margin: 0 }}>By default, selection only edits the draft until Confirm updates the committed value above.</p>
+      <p style={{ margin: 0 }}>With confirmation enabled, selection only changes the draft. The value above changes after confirmation.</p>
     </MpSpace>
   );
 }

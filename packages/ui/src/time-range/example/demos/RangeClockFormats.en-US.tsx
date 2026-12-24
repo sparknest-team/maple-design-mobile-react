@@ -11,14 +11,14 @@ export default function RangeClockFormats() {
       <section style={{ minWidth: 0, maxWidth: "100%" }}>
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>24-hour format and seconds</h4>
         <MpSpace direction="column" size="lg">
-          <MpTimeRange value={range24} onValueChange={setRange24} format="HH:mm:ss" placeholder="With seconds" clearable />
+          <MpTimeRange value={range24} onValueChange={setRange24} format="HH:mm:ss" placeholder="Time range with seconds" clearable />
         </MpSpace>
       </section>
 
       <section style={{ minWidth: 0, maxWidth: "100%" }}>
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>AM/PM and midnight/noon</h4>
         <MpSpace direction="column" size={12} style={{ width: "100%" }}>
-          <p style={{ margin: 0 }}>Switch AM/PM on either endpoint. 12 AM is midnight and 12 PM is noon.</p>
+          <p style={{ margin: 0 }}>Switch AM/PM at either endpoint. 12 AM is midnight; 12 PM is noon.</p>
           <MpTimeRange
             value={overnight}
             onValueChange={setOvernight}
@@ -35,7 +35,7 @@ export default function RangeClockFormats() {
             use12Hours
             showNextDay
           />
-          <span>Current value: {overnight ? overnight.join(" / ") : ""}</span>
+          <span>Model: {JSON.stringify(overnight)}</span>
         </MpSpace>
       </section>
     </div>

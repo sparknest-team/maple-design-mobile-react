@@ -7,7 +7,7 @@ export default function DateInteractionStates() {
   const [value, setValue] = useState<CalendarSelection>("2026-10-23");
   const [disabled, setDisabled] = useState(false);
   const [readOnly, setReadOnly] = useState(false);
-  const [error, setError] = useState(false);
+  const [danger, setDanger] = useState(false);
 
   return (
     <MpSpace direction="column" size={16}>
@@ -18,21 +18,20 @@ export default function DateInteractionStates() {
         <MpCheckbox editMode="direct" checked={readOnly} onValueChange={next => setReadOnly(next === true)}>
           只读
         </MpCheckbox>
-        <MpCheckbox editMode="direct" checked={error} onValueChange={next => setError(next === true)}>
+        <MpCheckbox editMode="direct" checked={danger} onValueChange={next => setDanger(next === true)}>
           错误状态
         </MpCheckbox>
       </MpSpace>
       <MpDate
         aria-label="交互状态测试日期"
-        editMode="direct"
+        editMode="popup"
         value={value}
         onValueChange={setValue}
         valueFormat="YYYY-MM-DD"
         disabled={disabled}
         readOnly={readOnly}
-        status={error ? "danger" : undefined}
+        status={danger ? "danger" : undefined}
       />
-      <p>当前值：<output>{String(value || "未选择")}</output></p>
     </MpSpace>
   );
 }

@@ -1,17 +1,29 @@
-import { useState } from "react";
-
-export default function CompareCodeMask() {
-  const [masked, setMasked] = useState(true);
-  const [code, setCode] = useState<string | null>("2486");
+export default function CodeAppearance() {
   return (
-    <MpSpace direction="column" size={16}>
-      <MpCheckbox checked={masked} onValueChange={next => setMasked(next === true)}>
-        隐藏字符
-      </MpCheckbox>
-      <MpVerificationCode aria-label="描边验证码" length={4} variant="outline"
-        masked={masked} maskSymbol="•" value={code} onValueChange={setCode} />
-      <MpVerificationCode aria-label="填充验证码" length={4} variant="filled"
-        masked={masked} maskSymbol="*" value={code} onValueChange={setCode} />
-    </MpSpace>
+    <div style={{ display: "flex", flexDirection: "column", gap: 20, maxWidth: 420 }}>
+      <MpVerificationCode
+        defaultValue="1234"
+        length={4}
+        masked
+        maskSymbol="*"
+        aria-label="掩码验证码"
+      />
+      <MpVerificationCode
+        defaultValue="1234"
+        length={4}
+        variant="filled"
+        size="lg"
+        align="start"
+        gutter={12}
+        aria-label="填充验证码"
+      />
+      <MpVerificationCode
+        defaultValue="12"
+        length={4}
+        variant="standard"
+        status="primary"
+        aria-label="线条验证码"
+      />
+    </div>
   );
 }

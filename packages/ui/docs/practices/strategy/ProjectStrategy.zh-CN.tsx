@@ -1,12 +1,11 @@
 import { useMemo, useState } from "react";
 import { Message } from "@maple-design/ui-react";
 
-interface MobileRule {
+interface StrategyRule {
   id: string;
   cluster: string;
   name: string;
   limit: number;
-  unit: string;
   enabled: boolean;
 }
 
@@ -26,32 +25,45 @@ const clusterOptions = [
   },
 ];
 
-const initialRules: MobileRule[] = [
-  { id: "R-01", cluster: "east-sh", name: "枪线过温自动降功率阈值", limit: 85, unit: "°C", enabled: true },
-  { id: "R-02", cluster: "east-sh", name: "电池仓夜间 SOC 均衡目标", limit: 92, unit: "%", enabled: true },
-  { id: "R-03", cluster: "east-js", name: "换电排队繁忙引导阈值", limit: 80, unit: "%", enabled: true },
-  { id: "R-04", cluster: "south-gd", name: "微网储能峰段放电上限", limit: 75, unit: "%", enabled: false },
+const initialStrategies: StrategyRule[] = [
+  { id: "R-01", cluster: "east-sh", name: "枪线过温自动降功率 (°C)", limit: 85, enabled: true },
+  { id: "R-02", cluster: "east-sh", name: "电池仓夜间 SOC 均衡目标 (%)", limit: 92, enabled: true },
+  { id: "R-03", cluster: "east-js", name: "换电排队繁忙预警阈值 (%)", limit: 80, enabled: true },
+  { id: "R-04", cluster: "south-gd", name: "微网储能峰段放电上限 (%)", limit: 75, enabled: false },
 ];
 
 export default function ProjectStrategy() {
   const [cluster, setCluster] = useState("east-sh");
-  const [rules, setRules] = useState(initialRules);
-  const [tuning, setTuning] = useState<MobileRule | null>(null);
+  const [popupOpen, setPopupOpen] = useState(false);
+  const [editItem, setEditItem] = useState({ id: "", name: "", limit: 85 });
+  const [strategies, setStrategies] = useState(initialStrategies);
 
-  const scoped = useMemo(() => rules.filter((r) => r.cluster === cluster), [rules, cluster]);
+  const scopedList = useMemo(
+    () => strategies.filter((s) => s.cluster === cluster),
+    [strategies, cluster],
+  );
+
+  function toggleSwitch(item: StrategyRule, val: boolean) {
+    setStrategies((prev) => prev.map((s) => (s.id === item.id ? { ...s, enabled: val } : s)));
+    Message.info(`${item.name} 已${val ? "启用" : "停用"}`);
+  }
+
+  function openTune(item: StrategyRule) {
+    setEditItem({ id: item.id, name: item.name, limit: item.limit });
+    setPopupOpen(true);
+  }
 
   function saveTune() {
-    if (!tuning) return;
-    setRules((prev) => prev.map((r) => (r.id === tuning.id ? tuning : r)));
-    Message.success(`阈值已更新为 ${tuning.limit}${tuning.unit}`);
-    setTuning(null);
+    setStrategies((prev) => prev.map((s) => (s.id === editItem.id ? { ...s, limit: editItem.limit } : s)));
+    setPopupOpen(false);
+    Message.success(`阈值已更新为 ${editItem.limit}`);
   }
 
   return (
     <MpSpace direction="column" block size="md">
       <MpCard>
-        <MpPageHeader title="区域集群移动策略配置">
-          通过 Cascader 级联弹层定位集群作用域，替代桌面端左侧常驻树
+        <MpPageHeader title="区域集群移动策略配置" showBack={false}>
+          通过 Cascader 级联弹层定位集群，替代桌面端左侧目录树
         </MpPageHeader>
       </MpCard>
 
@@ -62,7 +74,10 @@ export default function ProjectStrategy() {
               aria-label="目标集群"
               value={cluster}
               options={clusterOptions}
-              onValueChange={(val) => val && setCluster(String(Array.isArray(val) ? val[val.length - 1] : val))}
+              placeholder="选择区域运营集群"
+              onValueChange={(val) =>
+                val && setCluster(String(Array.isArray(val) ? val[val.length - 1] : val))
+              }
             />
           </MpFormItem>
         </MpForm>
@@ -70,23 +85,20 @@ export default function ProjectStrategy() {
 
       <MpSection title="生效策略清单">
         <MpSpace direction="column" block size="sm">
-          {scoped.map((item) => (
+          {scopedList.map((item) => (
             <MpCard
               key={item.id}
               title={item.name}
-              subtitle={`${item.id} · 当前设定值：${item.limit}${item.unit}`}
+              subtitle={`${item.id} · 当前阈值：${item.limit}`}
               titleAction={
                 <MpSwitch
                   aria-label={`启用 ${item.name}`}
                   value={item.enabled}
-                  onValueChange={(checked) => {
-                    setRules((prev) => prev.map((r) => (r.id === item.id ? { ...r, enabled: Boolean(checked) } : r)));
-                    Message.info(`${item.name} 已${checked ? "启用" : "停用"}`);
-                  }}
+                  onValueChange={(v) => toggleSwitch(item, Boolean(v))}
                 />
               }
               footer={
-                <MpButton size="sm" variant="outline" block onClick={() => setTuning({ ...item })}>
+                <MpButton size="sm" variant="outline" block onClick={() => openTune(item)}>
                   调整阈值参数
                 </MpButton>
               }
@@ -95,35 +107,35 @@ export default function ProjectStrategy() {
         </MpSpace>
       </MpSection>
 
-      <MpPopup open={!!tuning} placement="bottom" onOpenChange={(open) => !open && setTuning(null)}>
-        {tuning && (
-          <MpCard
-            title={`阈值微调 · ${tuning.id}`}
-            footer={
-              <MpSpace direction="column" block size="xs">
-                <MpButton status="primary" variant="default" block onClick={saveTune}>
-                  确认下发网关
-                </MpButton>
-                <MpButton variant="outline" block onClick={() => setTuning(null)}>
-                  取消
-                </MpButton>
-              </MpSpace>
-            }
-          >
-            <MpSpace direction="column" block size="md">
-              <MpCell title="策略名称" border>{tuning.name}</MpCell>
-              <MpCell title={`当前设定：${tuning.limit}${tuning.unit}`}>
-                <MpSlider
-                  aria-label="阈值滑块"
-                  value={tuning.limit}
-                  min={50}
-                  max={100}
-                  onValueChange={(val) => setTuning({ ...tuning, limit: Number(Array.isArray(val) ? val[0] : val) })}
-                />
-              </MpCell>
+      <MpPopup open={popupOpen} placement="bottom" onOpenChange={setPopupOpen}>
+        <MpCard
+          title={`阈值微调 · ${editItem.id}`}
+          footer={
+            <MpSpace direction="column" block size="xs">
+              <MpButton status="primary" variant="default" block onClick={saveTune}>
+                确认下发
+              </MpButton>
+              <MpButton variant="outline" block onClick={() => setPopupOpen(false)}>
+                取消
+              </MpButton>
             </MpSpace>
-          </MpCard>
-        )}
+          }
+        >
+          <MpSpace direction="column" block size="md">
+            <MpCell title="策略项" border>{editItem.name}</MpCell>
+            <MpCell title={`设定值：${editItem.limit}`}>
+              <MpSlider
+                aria-label="阈值滑块"
+                value={editItem.limit}
+                min={50}
+                max={100}
+                onValueChange={(val) =>
+                  setEditItem({ ...editItem, limit: Number(Array.isArray(val) ? val[0] : val) })
+                }
+              />
+            </MpCell>
+          </MpSpace>
+        </MpCard>
       </MpPopup>
     </MpSpace>
   );

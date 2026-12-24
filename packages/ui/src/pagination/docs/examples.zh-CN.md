@@ -1,3 +1,5 @@
+两端统一 API、交互与演示，支持按容器宽度自适应布局。
+
 ## 基础示例
 
 ### 基础与双向绑定
@@ -18,19 +20,21 @@
 
 ### 简洁模式
 
-简洁和窄屏模式使用当前页输入框跳页。自定义页码、省略按钮与跳页前后缀应用在完整模式。
+简洁模式直接用当前页输入框跳页。自定义页码、省略号和跳页框前后缀插槽用于完整模式。
 
 <demo src="../example/demos/Simple.zh-CN.tsx"></demo>
 
 ### 更多页码与省略跳转
 
-使用 Tab 聚焦页码或省略按钮，再按 Enter 或空格。当前页通过 aria-current 标明，省略按钮可以跨页跳转。
-
 <demo src="../example/demos/PageWindow.zh-CN.tsx"></demo>
 
 ### 总数、每页条数与跳页
 
-按 Enter 或移开焦点确认跳页。超出范围的整数会跳到最近的有效页，无效输入恢复为当前页。
+输入页码后按 Enter 或移出焦点即可跳页。超出范围的整数取最近的有效页码，其他无效输入恢复为当前页。页码按钮可用 Tab、Enter、Space 操作，当前页带有 `aria-current="page"`。
+
+比较三种分页附加能力。更改页码或每页条数时观察对应输出，数据总数与自动修正另行说明。
+
+通过 `pageSizeProps.placement` 设置条数选择器的弹出方向，默认 `bottom-start`；空间不足时自动调整。这项配置不改变分页器自身的布局。
 
 <demo src="../example/demos/AuxiliaryControls.zh-CN.tsx"></demo>
 
@@ -44,22 +48,18 @@
 
 ### 容器宽度与窄屏布局
 
-缩窄容器以观察页码收起，每页条数仍可选择。关闭响应式布局会保留完整页码列表。
+容器宽度达到 compactBreakpoint 或更窄时，页码收起，仍可选择每页条数。设置 `responsive={false}` 可保留完整页码。
+
+继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。页码与上一页/下一页含义保持不变，默认前后图形跟随阅读方向。输入页码、禁用边界和选择不因方向切换而改变；自定义图形渲染属性由业务决定方向。
 
 <demo src="../example/demos/Responsive.zh-CN.tsx"></demo>
 
 ### 数据变化与自动调整
 
-从第 18 页开始，将总数减少至 25 后重置。关闭自动调整并重复操作，比较两次的当前页码。
+`autoAdjust` 尽量保留原页面首条数据的位置。总数变为零时回到第一页；受控模式下由父组件接收页码更新。
 
 <demo src="../example/demos/DataChanges.zh-CN.tsx"></demo>
 
 ### 完整功能交互
 
 <demo src="../example/demos/FullFeatures.zh-CN.tsx"></demo>
-
-### 跨布局保留未提交的页码
-
-输入 08，先点击「展开分页」再点「收窄分页」。跳页框会恢复 08，此时当前页仍是 4。聚焦输入框后按 Enter 即可跳到第 8 页。
-
-<demo src="../example/demos/JumperDraft.zh-CN.tsx"></demo>

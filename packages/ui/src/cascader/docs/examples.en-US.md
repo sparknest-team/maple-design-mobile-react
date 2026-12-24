@@ -1,4 +1,6 @@
-## Select a region
+Choose from a hierarchy such as regions or departments.
+
+## Basic examples
 
 ### Save the full path
 
@@ -6,11 +8,13 @@ Select West Lake District to see the province, city and district codes in the bo
 
 <demo src="../example/demos/SelectionModes.en-US.tsx"></demo>
 
-### Save the leaf value
+## Appearance and states
 
-The bound value holds the final code. Enable `path-mode` if different branches can contain the same code.
+### Field appearance
 
-<demo src="../example/demos/RegionLeafValue.en-US.tsx"></demo>
+<demo src="../example/demos/FieldAppearance.en-US.tsx"></demo>
+
+## Selection modes and paths
 
 ### Multiple selection and confirmation
 
@@ -18,44 +22,41 @@ Use the checkbox to select an item and its label to open the next level. In a mu
 
 <demo src="../example/demos/RegionMultiple.en-US.tsx"></demo>
 
-### Confirm the same saved paths
+### Save the leaf value
 
-Deselect North district, select it again, and confirm. The same paths stay saved and the save counter stays at zero.
+The bound value holds the final code. Enable `pathMode` if different branches can contain the same code.
 
-<demo src="../example/demos/PickupRouteDraft.en-US.tsx"></demo>
+<demo src="../example/demos/RegionLeafValue.en-US.tsx"></demo>
 
-### Strict branch selection
-
-Select a parent to check its available leaves. Enable strict mode and check the same parent to save only its own value.
-
-<demo src="../example/demos/StrictBranchSelection.en-US.tsx"></demo>
-
-### Manage selected paths
-
-Open the selection count to review, remove, or clear draft paths. Clearing keeps the disabled quay selected. The first confirmation simulates a failed save and leaves the draft available for retry.
-
-<demo src="../example/demos/ManageSelectedPaths.en-US.tsx"></demo>
-
-
-## Appearance and states
-
-### Field appearance
-
-<demo src="../example/demos/FieldAppearance.en-US.tsx"></demo>
-
-## Search and editing
+## Search and presentation
 
 ### Search along a path
 
-Search matches labels along each path. Set `searchFields={["label", "value"]}` to search both labels and codes.
+Search matches labels along each path. Set `searchFields={['label', 'value']}` to search both labels and codes.
 
 <demo src="../example/demos/CaseSensitiveSearch.en-US.tsx"></demo>
 
-### Search with an input method
+### Standalone selection panel
 
-<demo src="../example/demos/SearchComposition.en-US.tsx"></demo>
+Embed the options directly in the page. Switch the selection and path modes to compare the bound values.
 
-### Open from the icon only
+<demo src="../example/demos/PanelReview.en-US.tsx"></demo>
+
+## Interaction and control
+
+### Disabled, read-only and error states
+
+<demo src="../example/demos/FieldStates.en-US.tsx"></demo>
+
+## Configuration and composition
+
+### Position the popup
+
+Use `triggerProps` for placement and offset, and `open` with `onOpenChange` to control visibility.
+
+<demo src="../example/demos/PopupControl.en-US.tsx"></demo>
+
+### Open from the icon
 
 Limit opening to the icon when users need to select and copy the field text.
 
@@ -65,48 +66,16 @@ When using search in Shadow DOM, set `popupContainer={false}` to render the popu
 
 <demo src="../example/demos/OpenTriggerTarget.en-US.tsx"></demo>
 
-### Loading feedback on the editor trigger
-
-<demo src="../example/demos/PopupReferenceLoading.en-US.tsx"></demo>
-
-### Disabled, read-only, and error states
-
-<demo src="../example/demos/FieldStates.en-US.tsx"></demo>
-
-### Control popup placement
-
-Use `triggerProps` for placement and offset, and `open / onOpenChange` to control visibility.
-
-<demo src="../example/demos/PopupControl.en-US.tsx"></demo>
-
-## Async data and standalone panels
+## Async loading and value resolution
 
 ### Load children on demand
+
+Call `done(children)` when children arrive. On failure call `done()` so the user can expand the group to retry.
 
 <demo src="../example/demos/load-more.en-US.tsx"></demo>
 
 ### Display device names for saved IDs
 
+Load the options after setting the saved path. Map the label, ID and children from the response with `fieldNames`.
+
 <demo src="../example/demos/async-devices.en-US.tsx"></demo>
-
-### Open a selection panel from a custom button
-
-<demo src="../example/demos/CascaderInlineMenu.en-US.tsx"></demo>
-
-### Standalone selection panel
-
-Use the panel on its own. Switch multiple selection and path mode to see how the bound value changes.
-
-<demo src="../example/demos/PanelReview.en-US.tsx"></demo>
-
-### Standalone virtual selection panel
-
-Focus the first item and press Arrow Up to wrap to the last option. Press it again to skip the disabled Zone 58. Try multiple selection, full paths, or expanding the on-demand zone.
-
-<demo src="../example/demos/VirtualPanel.en-US.tsx"></demo>
-
-### Replace a loading branch
-
-Open Port, then open Original berth to start loading. Replace the option and open Replacement berth. Complete the old request before the current one. Only the current child appears.
-
-<demo src="../example/demos/ChildSourceReplacement.en-US.tsx"></demo>

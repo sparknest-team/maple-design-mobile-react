@@ -10,12 +10,12 @@ export default function BadgeDot() {
             borderRadius: "4px",
           }}
         >
-          Inbox
+          收件箱
         </span>
       </MpBadge>
       <MpBadge dot content={1} offsetX={6} offsetY={-2}>
         <MpLink href="#" onClick={(event) => event.preventDefault()}>
-          Messages
+          消息
         </MpLink>
       </MpBadge>
     </MpSpace>

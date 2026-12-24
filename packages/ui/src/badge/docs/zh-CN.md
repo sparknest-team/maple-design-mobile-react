@@ -9,8 +9,8 @@ export default function InboxBadge() {
   const [unread, setUnread] = useState(2);
   return <div>
     <MpBadge content={unread} max={3} showZero mode="inline">未读消息</MpBadge>
-    <button type="button" onClick={() => setUnread(count => count + 1)}>接收消息</button>
-    <button type="button" onClick={() => setUnread(0)}>标为已读</button>
+    <MpButton onClick={() => setUnread(count => count + 1)}>接收消息</MpButton>
+    <MpButton onClick={() => setUnread(0)}>标为已读</MpButton>
   </div>;
 }
 ```

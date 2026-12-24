@@ -8,35 +8,34 @@ export default function DateEntryBoundary() {
   const [fieldValue, setFieldValue] = useState<CalendarSelection>("2025-02-12");
   const [panelValue, setPanelValue] = useState<CalendarSelection>("2025-02-12");
   const [week, setWeek] = useState<0 | 1 | 6>(1);
-  const [interactiveMode, setInteractiveMode] = useState<"scroll" | "page" | "line" | "picker">("scroll");
+  const [mode, setMode] = useState<"picker" | "scroll" | "page">("scroll");
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <p>Limit selectable dates to February 2025; removing limits does not change the existing selection.</p>
-      <MpCheckbox editMode="direct" checked={limited} onValueChange={next => setLimited(next === true)}>
-        Limit to February 2025
-      </MpCheckbox>
+      <MpButton onClick={() => setLimited(prev => !prev)}>
+        {limited ? "Remove limits" : "Apply limits"}
+      </MpButton>
       <p>The root interactiveMode selects the view. Nested datePickerProps only configures calendar appearance.</p>
-      <MpRadio.Group
+      <MpRadioGroup
         variant="enclosed"
         size="sm"
         aria-label="Interactive mode"
-        value={interactiveMode}
+        value={mode}
         options={[
-          { label: "Scroll", value: "scroll" },
-          { label: "Page", value: "page" },
-          { label: "Week line", value: "line" },
           { label: "Wheel", value: "picker" },
+          { label: "Scroll calendar", value: "scroll" },
+          { label: "Paged calendar", value: "page" },
         ]}
         onValueChange={next => {
-          if (next === "scroll" || next === "page" || next === "line" || next === "picker") setInteractiveMode(next);
+          if (next === "picker" || next === "scroll" || next === "page") setMode(next);
         }}
       />
       <p>Changing the first weekday updates both headers and date columns, without changing the selection.</p>
-      <MpRadio.Group
+      <MpRadioGroup
         variant="enclosed"
         size="sm"
-        aria-label="First weekday"
+        aria-label="First day of week"
         value={week}
         options={[
           { label: "Sunday first", value: 0 },
@@ -48,15 +47,15 @@ export default function DateEntryBoundary() {
         }}
       />
       <div>
-        <p>Field: input and popup ownership; use datePickerProps for panel appearance.</p>
+        <p>Field: input and popup ownership; use datePickerProps for presentation.</p>
         <MpDate
           editMode="popup"
-          aria-label="Appointment date"
+          aria-label="Select date"
           value={fieldValue}
           onValueChange={setFieldValue}
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
-          interactiveMode={interactiveMode}
+          interactiveMode={mode}
           datePickerProps={{ dayStartOfWeek: week }}
           placeholder="Select date"
         />
@@ -68,11 +67,11 @@ export default function DateEntryBoundary() {
           onValueChange={setPanelValue}
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
-          interactiveMode={interactiveMode}
+          interactiveMode={mode}
           dayStartOfWeek={week}
           disableConfirm={false}
         />
-        <p>Committed: <output>{String(panelValue ?? "")}</output></p>
+        <p>Committed: {String(panelValue ?? "")}</p>
       </div>
     </div>
   );

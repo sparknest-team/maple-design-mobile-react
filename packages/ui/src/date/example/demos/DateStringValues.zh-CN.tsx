@@ -9,7 +9,7 @@ export default function DateStringValues() {
   const [range, setRange] = useState<CalendarSelection>(["09-10", "10-10"]);
 
   return (
-    <MpSpace direction="column" size="md">
+    <MpSpace direction="column">
       <MpDate
         editMode="popup"
         aria-label="日期字符串"
@@ -18,7 +18,7 @@ export default function DateStringValues() {
         format="YYYY-MM-DD"
         valueFormat="YYYY-MM-DD"
       />
-      <p>日期字符串：<output>{JSON.stringify(date)}</output></p>
+      <p>字符串：{JSON.stringify(date)}</p>
       <MpDate
         editMode="popup"
         aria-label="月份字符串"
@@ -28,19 +28,16 @@ export default function DateStringValues() {
         format="YYYY-MM"
         valueFormat="YYYY-MM"
       />
-      <p>月份字符串：<output>{JSON.stringify(month)}</output></p>
+      <p>月份字符串：{JSON.stringify(month)}</p>
       <MpDateRange
         editMode="popup"
         aria-label="月日范围字符串数组"
-        interactiveMode="picker"
-        rangeGrouping="endpoint"
-        dateFields={["month", "day"]}
         value={range}
         onValueChange={setRange}
         format="MM-DD"
         valueFormat="MM-DD"
       />
-      <p>月日数组：<output>{JSON.stringify(range)}</output></p>
+      <p>月日数组：{JSON.stringify(range)}</p>
     </MpSpace>
   );
 }

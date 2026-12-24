@@ -7,17 +7,16 @@ export default function DeliveryDetails() {
   const id = useId();
   const [atPointer, setAtPointer] = useState(false);
   return <section>
-    <label>
-      <input type="checkbox" checked={atPointer} onChange={event => setAtPointer(event.target.checked)} />
+    <MpCheckbox checked={atPointer} onValueChange={next => setAtPointer(next === true)}>
       Open at the pointer with a right-click
-    </label>
+    </MpCheckbox>
     <MpTrigger key={String(atPointer)} trigger={atPointer ? "contextMenu" : "click"} alignPoint={atPointer}
       placement="bottom-start" popupOffset={atPointer ? 0 : 8}
       renderReference={({ open, bindReference }) => (
         <div>
-          <button type="button" {...bindReference({ "aria-expanded": open, "aria-controls": open ? id : undefined })}>
+          <MpButton {...bindReference({ "aria-expanded": open, "aria-controls": open ? id : undefined })}>
             Delivery details
-          </button>
+          </MpButton>
         </div>
       )}
       content={<div id={id} role="group" aria-label="Delivery information"

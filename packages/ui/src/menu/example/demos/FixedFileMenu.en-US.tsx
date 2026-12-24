@@ -1,25 +1,51 @@
 import { useState } from "react";
-import { enUS } from "@maple-design/ui-react/locale";
+import type { MenuOptionData, MenuStrategy } from "@maple-design/ui-react/menu";
 
-const actions = [
-  { value: "copy", label: "Copy link" },
-  { value: "archive", label: "Archive" },
+const options: MenuOptionData[] = [
+  {
+    label: "Actions",
+    children: [
+      {
+        label: "Export",
+        children: [
+          { label: "CSV", value: "csv" },
+          { label: "JSON", value: "json" },
+        ],
+      },
+      { label: "Copy", value: "copy" },
+    ],
+  },
 ];
 
 export default function FixedFileMenu() {
-  const [fixed, setFixed] = useState(true);
+  const [strategy, setStrategy] = useState<MenuStrategy>("fixed");
+
   return (
-    <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
-      <div style={{ maxHeight: 150, overflow: "auto", padding: 12 }}>
-        <MpCheckbox checked={fixed} onValueChange={next => setFixed(next === true)}>
-          Fixed positioning
-        </MpCheckbox>
-        <p>Scroll the list and check that the menu follows the file button.</p>
-        <MpMenu strategy={fixed ? "fixed" : "absolute"} updateAtScroll options={actions}>
-          <MpButton>Quarterly reports</MpButton>
-        </MpMenu>
-        <p>Files are archived in the quarterly reports folder.</p>
-      </div>
-    </MpLocaleProvider>
+    <MpSpace direction="column">
+      <MpButton onClick={() => setStrategy(current => (current === "fixed" ? "absolute" : "fixed"))}>
+        Toggle positioning: {strategy}
+      </MpButton>
+      <MpMenu
+        strategy={strategy}
+        options={options}
+        submenuTrigger="click"
+        footer={
+          <MpButton
+            variant="text"
+            onClick={event => {
+              event.stopPropagation();
+              setStrategy(current => (current === "fixed" ? "absolute" : "fixed"));
+            }}
+          >
+            Switch while open: {strategy}
+          </MpButton>
+        }
+      >
+        <MpButton>Open three-level menu</MpButton>
+      </MpMenu>
+      <small>
+        The strategy applies to every submenu. The mounting container is controlled separately by popupContainer.
+      </small>
+    </MpSpace>
   );
 }

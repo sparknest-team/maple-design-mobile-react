@@ -43,13 +43,13 @@ export default function SelectPresentationSlots() {
         footer={<MpTag>菜单页脚</MpTag>}
         renderOption={(data) => <MpTag>选项：{data.label}</MpTag>}
         renderLabel={(data) => <MpTag>已选：{data.label}</MpTag>}
-        renderClearIcon={({ buttonProps }) => (
+        renderClearIcon={({ buttonProps: { type: _type, ...restProps } }) => (
           <MpButton
-            {...buttonProps}
+            {...restProps}
             size="xs"
             onClick={(event) => {
               setClears((count) => count + 1);
-              buttonProps.onClick?.(event);
+              restProps.onClick?.(event);
             }}
           >
             插槽清空
@@ -67,8 +67,8 @@ export default function SelectPresentationSlots() {
         }
         renderTrigger={
           triggerSlot
-            ? ({ buttonProps }) => (
-                <MpButton {...buttonProps}>插槽打开选择器</MpButton>
+            ? ({ buttonProps: { type: _type, ...restProps } }) => (
+                <MpButton {...restProps}>插槽打开选择器</MpButton>
               )
             : undefined
         }

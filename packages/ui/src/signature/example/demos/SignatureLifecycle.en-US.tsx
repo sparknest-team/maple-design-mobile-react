@@ -60,7 +60,7 @@ export default function SignatureLifecycle() {
         <MpButton onClick={() => { setVisible(true); setStatus("Resumed; start a fresh stroke"); }}>Resume pad</MpButton>
         <MpButton disabled={!visible} onClick={reset}>Reset now</MpButton>
       </MpSpace>
-      <p role="status">start: {starts}；signing: {signs}；end: {ends}；{status}</p>
+      <p role="status">start: {starts}; signing: {signs}; end: {ends}; {status}</p>
     </MpSpace>
   );
 }

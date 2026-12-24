@@ -1,16 +1,11 @@
-# Mobile Resource Cards
+# Resource cards
 
-Single-column mobile equipment cards for supercharge clusters and microgrid units featuring live load bars, dispatch switches, and telemetry sheets.
+Browse station or charger load cards in a single-column stream and group remote device commands into a bottom `ActionSheet`.
 
-## Recommended Component Combination
+## Mobile best practices
 
-| Responsibility | Components | Notes |
-| --- | --- | --- |
-| Search & filter bar | `MpSearch` + `MpRadioGroup` | Stacks search and segmented status pills cleanly for thumb reach |
-| Equipment card stream | `MpCard` + `MpTag` + `MpProgress` + `MpSwitch` | Keeps full device names readable alongside utilization bars |
-| Telemetry bottom sheet | `MpPopup` + `MpCell` | Opens detailed gateway metrics in a bottom sheet without losing scroll position |
+- Limit card footers to at most two thumb-friendly buttons; delegate command lists to `ActionSheet` with `safeArea`.
 
-## Layout & Interaction Best Practices
+## Use the example in your app
 
-1. **Single-column cards on narrow viewports**: Keep interactive equipment cards full-width on phones so titles, switches, and progress bars never cramp.
-2. **Separate toggle and navigation zones**: Place the dispatch `MpSwitch` inside the card body and inspection buttons in the footer to avoid mis-taps.
+Standalone React component built with `@maple-design/ui-react`.

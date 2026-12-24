@@ -1,17 +1,11 @@
-# Mobile Business Detail
+# Business detail
 
-For 4+ stage business lifecycles or steps carrying timestamps and descriptions, use **vertical `MpSteps` (`orientation="vertical"`)** paired with `MpCell` rows and an audit `MpTimeline`.
+Organize mobile record attributes vertically with `Section` + `Cell`, separate checklists and audit logs with `Tabs`, and anchor the primary CTA inside `SafeArea`.
 
-## Recommended Component Combination
+## Mobile best practices
 
-| Responsibility | Components | Notes |
-| --- | --- | --- |
-| Stacked mobile header | `MpPageHeader` + `MpTag` | Keeps title and status badge clean on row 1, placing order code and CTA in body/footer |
-| Vertical lifecycle steps | `MpCard` + `MpSteps` (`orientation="vertical"`) | Displays 4+ stages with full titles and rich descriptions without horizontal crowding |
-| Mobile key-value rows | `MpCard` + `MpCell` | Clean left-label / right-value rows optimized for narrow viewports |
-| Checklist & audit trail | `MpTabs` + `MpCheckbox` + `MpTimeline` | Tracks on-site safety checks and chronological workflow mutations |
+- Replace multi-column desktop description tables with vertical key-value `Cell` rows so long identifiers stay readable.
 
-## Layout & Interaction Best Practices
+## Use the example in your app
 
-1. **Use vertical steps for 4+ stages on mobile**: Vertical layout eliminates horizontal text squeezing and accommodates full descriptions cleanly.
-2. **1-based `modelValue` sync**: `MpSteps` uses 1-based indexing; switch `status="finish"` once the final stage is reached.
+Standalone React component built with `@maple-design/ui-react`.

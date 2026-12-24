@@ -1,8 +1,12 @@
+Icons are independent SVG React components. Use the Resolver for on-demand imports and the `Icon` wrapper to control size, color, and rotation.
+
+On-demand imports retain only the helpers and individual SVG components you use.
+
 ## Basic examples
 
 ### Basic Usage
 
-Icons inherit the surrounding text size and color. Set `size="40"` for a fixed 40px icon.
+Icons inherit the surrounding text size and color. Set `size={20}` for a fixed 20px icon.
 
 <demo src="../example/demos/IconBasic.en-US.tsx"></demo>
 
@@ -24,7 +28,7 @@ Use `rotate` for a static angle and `spin` for continuous rotation; they can be 
 
 ### All Icons
 
-Both libraries use the same canonical names. Click a card to copy a standalone on-demand import example.
+Both libraries use the same canonical names. Search ignores surrounding whitespace and case; clearing restores all icons. Larger cards wrap the complete name. Click or press Enter / Space to copy a standalone on-demand import example. Copying uses the Clipboard API and requires a secure context and clipboard permission; failures display an error.
 
 <demo src="../example/demos/IconCatalogDemo.en-US.tsx"></demo>
 
@@ -32,7 +36,7 @@ Both libraries use the same canonical names. Click a card to copy a standalone o
 
 ### Custom Icon
 
-Turn off custom artwork to reveal the current registered icon immediately.
+Place a custom SVG inside `MpIcon`; the `Icon` wrapper controls its size and color. Turn off custom artwork to reveal the current registered icon immediately.
 
 <demo src="../example/demos/IconCustom.en-US.tsx"></demo>
 
@@ -44,20 +48,14 @@ Turn off custom artwork to reveal the current registered icon immediately.
 
 ### Dynamic Name
 
+`name` is a kebab-case name such as `arrow-left`. It resolves icons registered in the current `IconProvider` and does not load the entire library. Click the button to switch the name and icon together. When `children` are provided, they take priority over `name`.
+
 <demo src="../example/demos/IconDemo.en-US.tsx"></demo>
 
 ## Lifecycle and edge cases
 
 ### Name Changes and Lifecycle
 
-This example uses React 19.2 Activity. Change the name while hidden and reveal the latest icon. Unregistered names render no glyph.
+This example uses React 19.2 `Activity`. Change the name while hidden and reveal the latest icon without replaying old animations. Unregistered names render no glyph.
 
 <demo src="../example/demos/IconLifecycle.en-US.tsx"></demo>
-
-## Additional examples
-
-### DOM click boundary
-
-Try both controls and compare their click counts.
-
-<demo src="../example/demos/IconClickBoundary.en-US.tsx"></demo>

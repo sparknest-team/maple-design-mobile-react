@@ -1,8 +1,7 @@
-import { useId, useRef, useState } from "react";
-import type { TriggerInstance } from "@maple-design/ui-react/trigger";
+import { useState } from "react";
 
 const panelStyle = {
-  padding: 12,
+  padding: "var(--mp-sys-space-5) var(--mp-sys-space-6)",
   color: "var(--mp-sys-color-content-primary)",
   background: "var(--mp-sys-color-surface-overlay)",
   border: "1px solid var(--mp-sys-color-border-default)",
@@ -10,61 +9,32 @@ const panelStyle = {
 };
 
 export default function TriggerControlled() {
-  const trigger = useRef<TriggerInstance>(null);
   const [open, setOpen] = useState(false);
-  const [allow, setAllow] = useState(false);
-  const [offset, setOffset] = useState(8);
-  const [note, setNote] = useState("");
-  const [message, setMessage] = useState("");
-  const panel = useId();
-
-  function request(next: boolean) {
-    if (next) {
-      setOpen(true);
-    } else if (allow) {
-      setMessage("Close accepted");
-      setOpen(false);
-    } else {
-      setMessage("Close declined");
-    }
-  }
   return (
-    <MpSpace direction="column" size={12}>
-      <MpCheckbox checked={allow} onValueChange={next => setAllow(next === true)}>
-        Accept close requests
-      </MpCheckbox>
-      <MpForm layout="vertical" size="sm">
-        <MpFormItem label="Popup gap">
-          <MpRadioGroup
-            aria-label="Popup gap"
-            variant="enclosed"
-            size="sm"
-            value={offset}
-            options={[
-              { label: "8px", value: 8 },
-              { label: "24px", value: 24 },
-            ]}
-            onValueChange={next => setOffset(Number(next) || 8)}
-          />
-        </MpFormItem>
-      </MpForm>
-      <MpSpace wrap size={12} align="center">
-        <MpTrigger ref={trigger} open={open} onOpenChange={request} trigger="click"
-          placement="bottom-start" popupOffset={offset} autoFitPosition={false} restoreFocus escToClose
-          renderReference={({ open: shown, bindReference }) => (
-            <MpButton {...bindReference({ "aria-expanded": shown, "aria-controls": shown ? panel : undefined })}>
-              Open stock notes
-            </MpButton>
-          )}
-          content={<div id={panel} role="group" aria-label="Stock notes" style={panelStyle}>
-            <MpSpace direction="column" size={8}>
-              <MpInput editMode="direct" aria-label="Note" placeholder="Note" value={note} onValueChange={next => setNote(next ?? "")} />
-              <MpButton size="sm" variant="outline" onClick={() => trigger.current?.close()}>Close via instance</MpButton>
-            </MpSpace>
-          </div>} />
-        <MpButton variant="outline">Outside record</MpButton>
-        <output aria-live="polite">{message}</output>
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        gap: "var(--mp-sys-space-8)",
+        padding: "calc(var(--mp-sys-space-8) * 2) var(--mp-sys-space-6)",
+      }}
+    >
+      <MpSpace>
+        <MpButton onClick={() => setOpen(true)}>Open externally</MpButton>
+        <MpButton variant="outline" onClick={() => setOpen(false)}>Close externally</MpButton>
       </MpSpace>
-    </MpSpace>
+      <MpTrigger
+        open={open}
+        onOpenChange={setOpen}
+        trigger="click"
+        placement="bottom-start"
+        popupOffset={10}
+        popupTranslate={[16, 0]}
+        content={<div style={panelStyle}>open = {String(open)}</div>}
+      >
+        <MpButton variant="text">Controlled trigger</MpButton>
+      </MpTrigger>
+    </div>
   );
 }

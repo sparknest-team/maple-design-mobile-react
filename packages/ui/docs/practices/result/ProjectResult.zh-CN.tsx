@@ -1,40 +1,37 @@
 import { useState } from "react";
 import { Message, type ResultStatus } from "@maple-design/ui-react";
 
-type Mode = "success" | "warning" | "403" | "500";
+type Mode = "success" | "offline" | "forbidden" | "empty";
 
-const configs: Record<Mode, { status: ResultStatus; title: string; subtitle: string; code: string; cta: string }> = {
+const configs: Record<
+  Exclude<Mode, "empty">,
+  { status: ResultStatus; title: string; subtitle: string; primary: string; secondary: string }
+> = {
   success: {
     status: "success",
-    title: "现场巡检工单已归档",
-    subtitle: "虹桥换电站 12 项电气安全指标与红外测温记录已同步至云端台账。",
-    code: "RECEIPT-2026-8841",
-    cta: "核对云端归档回执",
+    title: "现场抢修工单已办结",
+    subtitle: "单号 WO-2026-8812 · 排障照片与恢复报文已同步至调度中心",
+    primary: "返回移动工单列表",
+    secondary: "查看办结电子回执",
   },
-  warning: {
+  offline: {
+    status: "danger",
+    title: "地下场站网络连接异常",
+    subtitle: "当前移动网络信号较弱，核验数据暂未上传成功，请移动至信号良好区域重试。",
+    primary: "立即重试上传",
+    secondary: "暂存为本地离线草稿",
+  },
+  forbidden: {
     status: "warning",
-    title: "离线暂存待弱网补传",
-    subtitle: "地下车库信号较弱，3 张现场铭牌照片已加密暂存本地，恢复联网后自动续传。",
-    code: "OFFLINE-CACHE-03",
-    cta: "立即重试上传队列",
-  },
-  "403": {
-    status: "403",
-    title: "暂无高压配电柜远程分闸权限",
-    subtitle: "当前账号为「驻站巡检员」，执行高压远程分合闸需申请「区域值班长」临时授权。",
-    code: "AUTH-HV-LOCK",
-    cta: "一键发起临时授权",
-  },
-  "500": {
-    status: "500",
-    title: "边缘网关遥测握手超时",
-    subtitle: "场站本地网关正在重启主控进程，请稍后重试连接或上报诊断编号。",
-    code: "TRACE-9920-503",
-    cta: "重新连接场站网关",
+    title: "403 暂无远程控制权限",
+    subtitle: "当前账号仅具巡检只读权限，需申请「现场运维工程师」角色授权后方可下发指令。",
+    primary: "一键发起权限申请",
+    secondary: "联系当班值班长",
   },
 };
 
 export default function ProjectResult({
+  detailHref,
   listHref,
 }: {
   detailHref?: (id: string) => string;
@@ -43,60 +40,71 @@ export default function ProjectResult({
   dashboardHref?: string;
 } = {}) {
   const [mode, setMode] = useState<Mode>("success");
-  const current = configs[mode];
 
-  function handlePrimary() {
-    if (mode === "500" || mode === "warning") {
-      setMode("success");
-      Message.success("重试成功，数据已完整同步至云端");
-    } else {
-      Message.success(`已执行：${current.cta}`);
-    }
+  function act(label: string) {
+    Message.info(`执行操作：${label}`);
   }
+
+  const current = mode === "empty" ? null : configs[mode];
 
   return (
     <MpSpace direction="column" block size="md">
       <MpCard>
-        <MpPageHeader title="移动结果与异常恢复">
-          覆盖提交回执、弱网离线暂存、403 临时授权与 500 故障重连
+        <MpPageHeader title="移动结果与异常恢复反馈" showBack={false}>
+          覆盖办结回执、户外弱网重试、403 权限申请与搜索空状态
         </MpPageHeader>
       </MpCard>
 
       <MpTabs
-        variant="capsule"
         value={mode}
+        variant="capsule"
+        tabListAriaLabel="结果状态场景"
         hideContent
         onValueChange={(val) => setMode(val as Mode)}
       >
-        <MpTabs.TabPane name="success" title="提交成功" />
-        <MpTabs.TabPane name="warning" title="弱网暂存" />
-        <MpTabs.TabPane name="403" title="403 无权限" />
-        <MpTabs.TabPane name="500" title="500 故障" />
+        <MpTabPane name="success" title="办结成功回执" />
+        <MpTabPane name="offline" title="弱网连接异常" />
+        <MpTabPane name="forbidden" title="403 权限拦截" />
+        <MpTabPane name="empty" title="搜索结果为空" />
       </MpTabs>
 
-      <MpCard>
-        <MpResult
-          status={current.status}
-          title={current.title}
-          subtitle={current.subtitle}
-          extra={
-            <MpSpace direction="column" block size="xs">
-              <MpButton status="primary" variant="default" block onClick={handlePrimary}>
-                {current.cta}
-              </MpButton>
-              {listHref && (
-                <a className="ds-md-link" data-docs-link href={listHref} style={{ textAlign: "center", paddingTop: 4 }}>
-                  返回场站列表
-                </a>
-              )}
-            </MpSpace>
-          }
-        >
-          <MpCell title="回执/追踪单号" border>{current.code}</MpCell>
-          <MpCell title="触发时间" border>2026-12-21 17:45</MpCell>
-          <MpCell title="值班响应组">华东现场机动排障组</MpCell>
-        </MpResult>
-      </MpCard>
+      {mode === "empty" || !current ? (
+        <MpCard>
+          <MpEmpty description="当前筛选条件下未找到匹配的附近场站">
+            <MpButton status="primary" variant="default" size="sm" onClick={() => act("清空全部筛选条件")}>
+              清空全部筛选条件
+            </MpButton>
+          </MpEmpty>
+        </MpCard>
+      ) : (
+        <MpCard>
+          <MpResult
+            status={current.status}
+            title={current.title}
+            subtitle={current.subtitle}
+            extra={
+              <MpSpace direction="column" block size="xs">
+                <MpButton status="primary" variant="default" block onClick={() => act(current.primary)}>
+                  {current.primary}
+                </MpButton>
+                <MpButton variant="outline" block onClick={() => act(current.secondary)}>
+                  {current.secondary}
+                </MpButton>
+                {mode === "success" && detailHref && (
+                  <MpLink data-docs-link href={detailHref("WO-2026-8812")} status="primary">
+                    打开工单详情页
+                  </MpLink>
+                )}
+                {listHref && (
+                  <MpLink data-docs-link href={listHref} status="primary">
+                    前往查询列表页
+                  </MpLink>
+                )}
+              </MpSpace>
+            }
+          />
+        </MpCard>
+      )}
     </MpSpace>
   );
 }

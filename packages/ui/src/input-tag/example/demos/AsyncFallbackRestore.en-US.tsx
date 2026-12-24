@@ -1,53 +1,61 @@
 import { useEffect, useRef, useState } from "react";
 import type { InputTagValue } from "@maple-design/ui-react/input-tag";
 
-const ids = ["alex", "sam"];
-const labels = ["Alex Wang", "Sam Lee"];
-const directory = new Map(ids.map((id, index) => [id, labels[index]]));
+const initialIds = ["shuai.meng", "xiaoming", "lisi"];
+const directory: Record<string, string> = {
+  "shuai.meng": "Shuai Meng",
+  xiaoming: "Alex",
+  lisi: "Sam Lee",
+};
 
 export default function AsyncFallbackRestore() {
-  const [members, setMembers] = useState<InputTagValue>(ids);
-  const [saved, setSaved] = useState<InputTagValue>(ids);
-  const [names, setNames] = useState<ReadonlyMap<string, string>>(directory);
+  const [values, setValues] = useState<InputTagValue>(initialIds);
+  const [saved, setSaved] = useState<InputTagValue>(initialIds);
+  const [names, setNames] = useState<Record<string, string>>(directory);
   const [generation, setGeneration] = useState(0);
-  const [read, setRead] = useState(false);
+  const [readPretty, setReadPretty] = useState(false);
+  const [loading, setLoading] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
   useEffect(() => () => clearTimeout(timer.current), []);
 
   function saveAndReload() {
-    const snapshot = Array.isArray(members) ? [...members] : members;
+    const snapshot = Array.isArray(values) ? [...values] : values;
     setSaved(snapshot);
-    setMembers(snapshot);
-    setGeneration(value => value + 1);
-    setNames(new Map());
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setNames(directory), 1500);
+    setNames({});
+    setValues(snapshot);
+    setGeneration((current) => current + 1);
+    setLoading(true);
+    timer.current = setTimeout(() => {
+      setNames(directory);
+      setLoading(false);
+    }, 1500);
   }
 
   return (
-    <MpSpace direction="column" style={{ width: "100%" }} size={12}>
-      <p style={{ margin: 0 }}>Save and reload. IDs appear until the names arrive, and switching between edit and read preserves the selection.</p>
+    <MpSpace direction="column" style={{ width: "100%" }} size={12} data-demo="input-tag-async-fallback-restore">
+      <p style={{ margin: 0 }}>Save and reload to resolve names asynchronously.</p>
       <MpInputTag
         key={generation}
-        editMode="direct"
         aria-label="Team members"
-        value={members}
-        onValueChange={setMembers}
-        readPretty={read}
-        fallbackOption={value => {
-          const label = names.get(String(value));
+        value={values}
+        onValueChange={setValues}
+        readPretty={readPretty}
+        fallbackOption={(value) => {
+          const label = names[String(value)];
           return label === undefined ? undefined : { value, label };
         }}
       />
-      <MpSpace wrap size={12}>
+      <MpSpace wrap>
         <MpButton onClick={saveAndReload}>Save and reload</MpButton>
-        <MpButton variant="outline" onClick={() => setRead(value => !value)}>
-          {read ? "Edit" : "Read"}
+        <MpButton onClick={() => setReadPretty((current) => !current)}>
+          {readPretty ? "Edit" : "Read"}
         </MpButton>
       </MpSpace>
-      <div role="status">{names.size ? "Names loaded" : "Loading names…"}</div>
+      <div role="status">{loading ? "Loading names…" : "Names loaded"}</div>
       <div>
-        Saved IDs <code>{JSON.stringify(saved)}</code>
+        Saved values: <code data-saved-value>{JSON.stringify(saved)}</code>
       </div>
     </MpSpace>
   );

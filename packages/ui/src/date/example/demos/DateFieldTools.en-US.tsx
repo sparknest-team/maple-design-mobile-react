@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { DateShortcut } from "@maple-design/ui-react/date";
 
 function pastDate(months: number) {
   const target = new Date();
@@ -14,7 +15,7 @@ function pastDate(months: number) {
   return target;
 }
 
-const shortcuts = [
+const shortcuts: DateShortcut[] = [
   { label: "3 days ago", value: () => pastDate(0) },
   { label: "1 month ago", value: () => pastDate(1) },
   { label: "6 months ago", value: () => pastDate(6) },
@@ -25,19 +26,31 @@ export default function DateFieldTools() {
   const [selected, setSelected] = useState("2025-01-15 09:00:00");
   const [viewport, setViewport] = useState("2025-01-01 00:00:00");
   const [notice, setNotice] = useState("");
-  const [shortcut, setShortcut] = useState("");
-  return <section>
-    <MpDate editMode="popup" aria-label="Shortcut date and time" showTime inputEditable={false} disableConfirm={false}
-      format="DD/MM/YYYY HH:mm:ss" valueFormat="YYYY-MM-DD HH:mm:ss"
-      value={selected} onValueChange={value => setSelected(String(value ?? ""))}
-      datePickerProps={{ pickerValue: viewport, shortcuts }}
-      onPickerValueChange={(value, _dates, texts) => {
-        if (typeof value === "string") setViewport(value);
-        setNotice(String(texts));
-      }}
-      onSelectShortcut={item => setShortcut(String(item.label))} />
-    <p>Selected date · {selected} / Controlled viewport · {viewport}</p>
-    <p>Viewport event · {notice} / Shortcut event · {shortcut}</p>
-    <p>Navigation preserves the selected date. Confirm to apply a shortcut.</p>
-  </section>;
+  const [shortcutNotice, setShortcutNotice] = useState("");
+
+  return (
+    <div>
+      <MpDate
+        editMode="popup"
+        aria-label="Shortcut date and time"
+        showTime
+        inputEditable={false}
+        format="DD/MM/YYYY HH:mm:ss"
+        valueFormat="YYYY-MM-DD HH:mm:ss"
+        value={selected}
+        onValueChange={value => setSelected(String(value ?? ""))}
+        datePickerProps={{ pickerValue: viewport, shortcuts }}
+        onPickerValueUpdate={value => {
+          if (typeof value === "string") setViewport(value);
+        }}
+        onPickerValueChange={(_value, _dates, texts) => {
+          setNotice(String(texts));
+        }}
+        onSelectShortcut={shortcut => setShortcutNotice(String(shortcut.label))}
+      />
+      <p>Selected model: {selected}; Controlled viewport: {viewport}</p>
+      <p>Viewport event: {notice}; Shortcut event: {shortcutNotice}</p>
+      <p>Navigation does not change selection. Shortcuts select a draft; Confirm commits it.</p>
+    </div>
+  );
 }

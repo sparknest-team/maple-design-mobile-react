@@ -1,38 +1,47 @@
 import { useState } from "react";
 import { Message } from "@maple-design/ui-react";
 
-const stageTitles = ["Order Created", "Outbound Check", "In Transit", "Depot Signed"];
+interface CheckItem {
+  id: string;
+  label: string;
+  done: boolean;
+}
 
-export default function ProjectDetail() {
-  const [stage, setStage] = useState(2);
-  const [activeTab, setActiveTab] = useState<string | number>("checks");
-  const [checks, setChecks] = useState([
-    { id: "c1", label: "BMS cell voltage delta under 15mV and insulation verified", done: true },
-    { id: "c2", label: "Shockproof latches and quick-disconnect coolant seals intact", done: false },
-  ]);
-  const [logs, setLogs] = useState([
-    { time: "10:30", text: "Warehouse inspector completed BMS static SOH check" },
-    { time: "09:15", text: "Liam created 100kWh battery transfer order BAT-2026-0892" },
-  ]);
+const initialChecks: CheckItem[] = [
+  { id: "c1", label: "BMS telemetry self-test normal", done: true },
+  { id: "c2", label: "High-voltage shockproof latches and transit seal intact", done: true },
+  { id: "c3", label: "Transit manifest matches physical pack count", done: false },
+];
 
-  const finished = stage >= stageTitles.length;
+const initialLogs = [
+  { time: "14:20", text: "Noah completed outbound insulation recheck at Shanghai Jiading Depot" },
+  { time: "11:05", text: "Liam created cross-depot battery transfer order BAT-2026-0892" },
+];
 
-  function advanceStage() {
-    if (finished) return;
-    const next = stage + 1;
-    setStage(next);
-    setLogs((prev) => [{ time: "Just now", text: `Workflow advanced to "${stageTitles[next - 1]}"` }, ...prev]);
-    Message.success(`Advanced to: ${stageTitles[next - 1]}`);
+export default function ProjectDetail({ listHref }: { listHref?: string } = {}) {
+  const [step, setStep] = useState(2);
+  const [checks, setChecks] = useState(initialChecks);
+  const [logs, setLogs] = useState(initialLogs);
+
+  const allDone = checks.every((c) => c.done);
+
+  function toggleItem(id: string, val: boolean) {
+    const target = checks.find((c) => c.id === id);
+    setChecks((prev) => prev.map((c) => (c.id === id ? { ...c, done: val } : c)));
+    if (target) {
+      setLogs((prev) => [{ time: "Just now", text: `${val ? "Verified" : "Reopened"}: ${target.label}` }, ...prev]);
+    }
   }
 
-  function toggleCheck(id: string, checked: boolean) {
-    setChecks((prev) => prev.map((item) => (item.id === id ? { ...item, done: checked } : item)));
-    const target = checks.find((item) => item.id === id);
-    if (target) {
-      setLogs((prev) => [
-        { time: "Just now", text: `${checked ? "Verified" : "Reopened"}: ${target.label}` },
-        ...prev,
-      ]);
+  function advance() {
+    if (!allDone) {
+      Message.warning("Complete all on-site safety checklist items first");
+      return;
+    }
+    if (step < 3) {
+      setStep(3);
+      setLogs((prev) => [{ time: "Just now", text: "On-site sign-off confirmed; battery pack shelved" }, ...prev]);
+      Message.success("Inbound sign-off completed");
     }
   }
 
@@ -40,74 +49,78 @@ export default function ProjectDetail() {
     <MpSpace direction="column" block size="md">
       <MpCard>
         <MpPageHeader
-          title="Battery Transfer Detail"
-          extra={<MpTag size="sm" color={finished ? "green" : "brand"}>{finished ? "Signed Off" : stageTitles[stage - 1]}</MpTag>}
+          title="Cross-Depot Battery Transfer Detail"
+          showBack={false}
+          extra={
+            <MpTag color={step === 3 ? "green" : "brand"} size="sm">
+              {step === 3 ? "Signed & Shelved" : "Pending Check"}
+            </MpTag>
+          }
           footer={
-            <MpButton
-              status="primary"
-              variant="default"
-              block
-              disabled={finished}
-              onClick={advanceStage}
-            >
-              {finished ? "Transfer Completed" : "Advance Stage"}
-            </MpButton>
+            listHref ? (
+              <MpLink data-docs-link href={listHref} status="primary" size="sm">
+                Back to Query List
+              </MpLink>
+            ) : undefined
           }
         >
-          BAT-2026-0892 · 100kWh Liquid-Cooled Pack Cross-Depot Transfer
+          Order BAT-2026-0892 · 100kWh Long-Range Battery Asset Transfer
         </MpPageHeader>
       </MpCard>
 
-      <MpCard title="Lifecycle Progress">
-        <MpSteps
-          orientation="vertical"
-          modelValue={stage}
-          status={finished ? "finish" : "process"}
-        >
-          <MpSteps.Step title="Order Created" description="09:15 · Liam initiated cross-depot transfer order" />
-          <MpSteps.Step title="Outbound Check" description="Kunshan hub verified BMS balance and coolant seal" />
-          <MpSteps.Step title="In Transit" description="Linehaul carrier streaming GPS and thermal telemetry" />
-          <MpSteps.Step title="Depot Signed" description="Hongqiao swap station scanned pack into active bay" />
-        </MpSteps>
-      </MpCard>
+      <MpSection title="Transfer Lifecycle Stages">
+        <MpCard>
+          <MpSteps orientation="vertical" modelValue={step} status={step === 3 ? "finish" : "process"}>
+            <MpStep description="Shanghai Jiading Depot completed outbound scan and loading">
+              Order Created & Outbound Recheck
+            </MpStep>
+            <MpStep description="Receiving engineer verifies BMS telemetry, seal, and manifest">
+              On-Site Safety Verification
+            </MpStep>
+            <MpStep description="Confirm receipt and update swap hub available inventory">
+              Station Sign-off & Shelving
+            </MpStep>
+          </MpSteps>
+        </MpCard>
+      </MpSection>
 
-      <MpCard title="Core Archive">
-        <MpCell title="Order ID" border>BAT-2026-0892</MpCell>
-        <MpCell title="Asset Spec" border>100kWh Liquid-Cooled Pack</MpCell>
-        <MpCell title="Source Depot" border>Kunshan Regional Hub (A-04)</MpCell>
-        <MpCell title="Target Station" border>Hongqiao Swap Station</MpCell>
-        <MpCell title="Custodian" border>Liam</MpCell>
-        <MpCell title="State of Health">98.6% SOH</MpCell>
-      </MpCard>
+      <MpSection title="Asset Profile">
+        <MpCard>
+          <MpCell title="Pack Specification" border>100kWh Long-Range Traction Pack</MpCell>
+          <MpCell title="Source Depot" border>Shanghai Jiading Central Depot</MpCell>
+          <MpCell title="Receiving Station" border>Suzhou Industrial Park Swap Hub</MpCell>
+          <MpCell title="On-Site Handover Lead">Liam (East Field Ops)</MpCell>
+        </MpCard>
+      </MpSection>
 
       <MpCard>
-        <MpTabs value={activeTab} onValueChange={setActiveTab}>
-          <MpTabs.TabPane name="checks" title={`Safety Checks (${checks.filter((c) => c.done).length}/${checks.length})`}>
-            <MpSpace direction="column" block size="sm" style={{ paddingTop: 12 }}>
-              {checks.map((item) => (
-                <MpCheckbox
-                  key={item.id}
-                  checked={item.done}
-                  onValueChange={(val) => toggleCheck(item.id, Boolean(val))}
-                >
+        <MpTabs defaultValue="checks" tabListAriaLabel="Detail records">
+          <MpTabPane name="checks" title="On-Site Safety Checklist">
+            {checks.map((item) => (
+              <MpCell key={item.id} border>
+                <MpCheckbox checked={item.done} onValueChange={(v) => toggleItem(item.id, Boolean(v))}>
                   {item.label}
                 </MpCheckbox>
+              </MpCell>
+            ))}
+          </MpTabPane>
+          <MpTabPane name="logs" title="Audit & Transfer Trail">
+            <MpTimeline>
+              {logs.map((log, idx) => (
+                <MpTimelineItem key={idx} label={log.time}>
+                  {log.text}
+                </MpTimelineItem>
               ))}
-            </MpSpace>
-          </MpTabs.TabPane>
-          <MpTabs.TabPane name="timeline" title={`Audit Log (${logs.length})`}>
-            <div style={{ paddingTop: 12 }}>
-              <MpTimeline>
-                {logs.map((log, idx) => (
-                  <MpTimelineItem key={idx} label={log.time}>
-                    {log.text}
-                  </MpTimelineItem>
-                ))}
-              </MpTimeline>
-            </div>
-          </MpTabs.TabPane>
+            </MpTimeline>
+          </MpTabPane>
         </MpTabs>
       </MpCard>
+
+      <MpSafeArea edges={["bottom"]}>
+        <MpButton status="primary" variant="default" block disabled={step >= 3} onClick={advance}>
+          {step >= 3 ? "Station Inbound Sign-off Completed" : "Confirm Checks & Sign Off Inbound"}
+        </MpButton>
+      </MpSafeArea>
     </MpSpace>
   );
 }

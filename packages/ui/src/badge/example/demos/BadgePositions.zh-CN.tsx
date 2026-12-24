@@ -17,19 +17,19 @@ export default function BadgePositions() {
     <MpSpace direction="column" size={24}>
       <MpSpace wrap>
         <MpButton onClick={() => setOffset((value) => value + 1)}>
-          Offset +1
+          偏移 +1
         </MpButton>
         <MpButton onClick={() => setOffset((value) => value - 1)}>
-          Offset -1
+          偏移 -1
         </MpButton>
-        <MpButton onClick={() => setOffset(0)}>Reset</MpButton>
+        <MpButton onClick={() => setOffset(0)}>重置</MpButton>
         <MpSwitch
           value={dot}
           onValueChange={(value) => setDot(value === true)}
-          aria-label="Toggle dot"
+          aria-label="切换圆点"
         />
       </MpSpace>
-      <output aria-live="polite">Offset: {offset}px</output>
+      <output aria-live="polite">偏移量: {offset}px</output>
       <MpSpace wrap size={32}>
         {positions.map((position) => (
           <MpBadge

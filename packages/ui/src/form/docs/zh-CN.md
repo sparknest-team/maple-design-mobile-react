@@ -15,29 +15,79 @@ export default function NotificationSettings() {
   const [delivery, setDelivery] = useState(false);
   const [urgent, setUrgent] = useState(true);
   const [saved, setSaved] = useState(false);
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   return (
     <section>
-      <button type="button" onClick={() => setLocked(previous => !previous)}>
+      <MpButton htmlType="button" onClick={() => setLocked((previous) => !previous)}>
         {locked ? "允许编辑" : "锁定表单"}
-      </button>
-      <MpForm layout="horizontal" autoLabelWidth itemDivider labelAlign="start" disabled={locked} scrollToError="start" scrollToErrorOffsetY="12px" model={{ delivery, urgent }}
-        onModelChange={next => { setDelivery(next.delivery === true); setUrgent(next.urgent === true); }}
-        onReset={() => setSaved(false)} onSubmitSuccess={() => setSaved(true)}>
-        <MpForm.Item field="delivery" tooltip="配送状态变化时接收通知。" label="配送通知" help="解锁后可以修改配送通知。">
-          <MpSwitch value={delivery} onChange={value => { setDelivery(value === true); setSaved(false); }} />
+      </MpButton>
+      <MpForm
+        layout="horizontal"
+        autoLabelWidth
+        itemDivider
+        labelAlign="start"
+        disabled={locked}
+        scrollToError="start"
+        scrollToErrorOffsetY="12px"
+        model={{ delivery, urgent }}
+        onModelChange={(next) => {
+          setDelivery(next.delivery === true);
+          setUrgent(next.urgent === true);
+        }}
+        onReset={() => setSaved(false)}
+        onSubmitSuccess={() => setSaved(true)}
+      >
+        <MpForm.Item
+          field="delivery"
+          tooltip="配送状态变化时接收通知。"
+          label="配送通知"
+          help="解锁后可以修改配送通知。"
+        >
+          <MpSwitch
+            value={delivery}
+            onValueChange={(value) => {
+              setDelivery(value === true);
+              setSaved(false);
+            }}
+          />
         </MpForm.Item>
-        <MpForm.Item label="紧急通知" field="urgent" disabled={false} rules={(value: unknown) => value === true || "请开启紧急通知后再保存。"}>
-          <MpSwitch value={urgent} onChange={value => { setUrgent(value === true); setSaved(false); }} />
+        <MpForm.Item
+          label="紧急通知"
+          field="urgent"
+          disabled={false}
+          rules={(value: unknown) => value === true || "请开启紧急通知后再保存。"}
+        >
+          <MpSwitch
+            value={urgent}
+            onValueChange={(value) => {
+              setUrgent(value === true);
+              setSaved(false);
+            }}
+          />
         </MpForm.Item>
-        <button type="submit">保存设置</button>
-        <button type="reset">重置设置</button>
+        <MpSpace>
+          <MpButton status="primary" htmlType="submit">
+            保存设置
+          </MpButton>
+          <MpButton htmlType="reset">重置设置</MpButton>
+        </MpSpace>
         {saved && <p role="status">设置已保存。</p>}
       </MpForm>
       <section aria-label="配送联系方式">
-        <label><input type="checkbox" checked={includePhone} onChange={event => setIncludePhone(event.target.checked)}/> 添加联系电话</label>
+        <MpCheckbox checked={includePhone} editMode="direct" onValueChange={(v) => setIncludePhone(v === true)}>
+          添加联系电话
+        </MpCheckbox>
         <MpForm.Item label="配送联系方式">
-          <input type="email" aria-label={includePhone ? "电子邮箱" : undefined}/>
-          {includePhone && <input type="tel" aria-label="联系电话"/>}
+          <MpInput
+            type="email"
+            aria-label={includePhone ? "电子邮箱" : undefined}
+            value={email}
+            onValueChange={(v) => setEmail(v ?? "")}
+          />
+          {includePhone && (
+            <MpInput type="tel" aria-label="联系电话" value={phone} onValueChange={(v) => setPhone(v ?? "")} />
+          )}
         </MpForm.Item>
       </section>
     </section>
@@ -80,13 +130,23 @@ function PickupField({ id, update }: { id: string; update: (value: string) => vo
   const value = String(form?.model?.code ?? "");
   const field = useFormItem();
   const { describe } = useFormErrorDescription();
-  return <input id={id} value={value} inputMode="numeric" disabled={field.mergedDisabled}
-    readOnly={field.mergedReadonly} aria-invalid={field.mergedStatus === "danger" ? true : undefined}
-    aria-describedby={describe(id + "-hint")} onBlur={field.eventHandlers.onBlur}
-    onChange={event => {
-      update(event.currentTarget.value);
-      field.eventHandlers.onChange?.(event);
-    }} />;
+  return (
+    <MpInput
+      id={id}
+      value={value}
+      inputMode="numeric"
+      editMode="direct"
+      disabled={field.mergedDisabled}
+      readOnly={field.mergedReadonly}
+      aria-invalid={field.mergedStatus === "danger" ? true : undefined}
+      aria-describedby={describe(id + "-hint")}
+      onBlur={field.eventHandlers.onBlur}
+      onValueChange={(next) => {
+        update(next ?? "");
+        field.eventHandlers.onChange?.();
+      }}
+    />
+  );
 }
 
 export default function PickupCodeForm() {
@@ -94,18 +154,34 @@ export default function PickupCodeForm() {
   const item = useRef<FormItemInstance>(null);
   const [code, setCode] = useState("");
   const [locked, setLocked] = useState(false);
-  return <section>
-    <label><input type="checkbox" checked={locked} onChange={event => setLocked(event.target.checked)} /> 锁定表单</label>
-    <MpForm model={{ code }} onModelChange={next => setCode(String(next.code))} disabled={locked}>
-      <MpForm.Item ref={item} field="code" label="取件码" htmlFor={id} validateTrigger="blur"
-        rules={value => /^\d{4}$/.test(String(value)) || "取件码必须是四位数字。"}>
-        <PickupField id={id} update={setCode} />
-      </MpForm.Item>
-      <button disabled={locked} type="button" onClick={() => void item.current?.validate()}>校验取件码</button>
-      <button disabled={locked} type="button" onClick={() => item.current?.resetField()}>重置取件码</button>
-      <p id={id + "-hint"}>输入四位数字，离开输入框时校验。</p>
-    </MpForm>
-  </section>;
+  return (
+    <section>
+      <MpCheckbox checked={locked} editMode="direct" onValueChange={(v) => setLocked(v === true)}>
+        锁定表单
+      </MpCheckbox>
+      <MpForm model={{ code }} onModelChange={(next) => setCode(String(next.code))} disabled={locked}>
+        <MpForm.Item
+          ref={item}
+          field="code"
+          label="取件码"
+          htmlFor={id}
+          validateTrigger="blur"
+          rules={(value) => /^\d{4}$/.test(String(value)) || "取件码必须是四位数字。"}
+        >
+          <PickupField id={id} update={setCode} />
+        </MpForm.Item>
+        <MpSpace>
+          <MpButton disabled={locked} htmlType="button" onClick={() => void item.current?.validate()}>
+            校验取件码
+          </MpButton>
+          <MpButton disabled={locked} htmlType="button" onClick={() => item.current?.resetField()}>
+            重置取件码
+          </MpButton>
+        </MpSpace>
+        <p id={id + "-hint"}>输入四位数字，离开输入框时校验。</p>
+      </MpForm>
+    </section>
+  );
 }
 ```
 
@@ -121,23 +197,35 @@ export default function TrackingNumber() {
   const [number, setNumber] = useState("");
   const { errorMessage, validateWithTrigger, resetValidation } = MpForm.useValidation();
   const rule = (value: string) => /^[A-Z]{2}[0-9]{4}$/.test(value) || "请输入两位大写字母和四位数字。";
-  return <section>
-    <label htmlFor={id}>运单号</label>
-    <input id={id} value={number} aria-invalid={Boolean(errorMessage)}
-      aria-describedby={errorMessage ? id + "-error" : undefined}
-      onChange={event => setNumber(event.target.value)}
-      onBlur={() => void validateWithTrigger(["blur"], "blur", rule, number)} />
-    <button type="button" onClick={resetValidation}>清除校验结果</button>
-    <p role="status" id={id + "-error"}>{errorMessage}</p>
-  </section>;
+  return (
+    <section>
+      <MpInput
+        id={id}
+        aria-label="运单号"
+        placeholder="运单号"
+        editMode="direct"
+        value={number}
+        aria-invalid={Boolean(errorMessage)}
+        aria-describedby={errorMessage ? id + "-error" : undefined}
+        onValueChange={(value) => setNumber(value ?? "")}
+        onBlur={() => void validateWithTrigger(["blur"], "blur", rule, number)}
+      />
+      <MpButton htmlType="button" onClick={resetValidation}>
+        清除校验结果
+      </MpButton>
+      <p role="status" id={id + "-error"}>
+        {errorMessage}
+      </p>
+    </section>
+  );
 }
 ```
 
 ## 无障碍与进阶说明
 
-- 通过 `setFields` 显示服务端错误。校验请求抛错后，已有错误仍可读取，下一次校验成功后会清除。 [重试字段校验](../example/demos/RetryFieldValidation.zh-CN.tsx)
-- React 19.2 及以上的 `Activity` 隐藏 `noStyle` 字段时，父级会移除它的可见校验说明。隐藏期间可用 `setFields` 更新错误，重新显示时会恢复最新说明。 [隐藏字段的校验反馈](../example/demos/ActivityValidation.zh-CN.tsx)
-- 当 Input 或 Slider 的编辑弹层挂载到另一个 DOM 根节点时，表单错误或纯文本帮助说明会在弹层内提供。若要引用自定义提示元素，请将弹层挂载到与提示相同的根节点。 [跨 Shadow DOM 的表单说明](../example/demos/ShadowEditorDescription.zh-CN.tsx)
+- 通过 `setFields` 显示服务端错误。校验请求抛错后，已有错误仍可读取，下一次校验成功后会清除。
+- React 19.2 及以上的 `Activity` 隐藏 `noStyle` 字段时，父级会移除它的可见校验说明。隐藏期间可用 `setFields` 更新错误，重新显示时会恢复最新说明。
+- 当 Input 或 Slider 的编辑弹层挂载到另一个 DOM 根节点时，表单错误或纯文本帮助说明会在弹层内提供。若要引用自定义提示元素，请将弹层挂载到与提示相同的根节点。
 
 ## TypeScript 类型
 

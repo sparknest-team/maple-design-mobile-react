@@ -1,19 +1,38 @@
-import type { UploadFileItem } from "@maple-design/ui-react/upload";
-import { enUS } from "@maple-design/ui-react/locale";
+import { useState } from 'react'
+import type { UploadFileItem } from '@maple-design/ui-react/upload'
 
-const map = "data:image/svg+xml," + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" fill="#e1f3ec"/><path d="M10 65h45V20h50" stroke="#266050" stroke-width="5" fill="none"/></svg>',
-);
-
-const sampleItems: UploadFileItem[] = [
-  { uid: "example", name: "Route map.svg", type: "image/svg+xml", url: map, status: "success", percent: 100 },
-];
+const initialFiles: UploadFileItem[] = [
+  {
+    uid: 'sample-image',
+    name: 'landscape.svg',
+    type: 'image/svg+xml',
+    url:
+      'data:image/svg+xml,' +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160"><rect width="240" height="160" fill="#e0e7ff"/><circle cx="180" cy="42" r="20" fill="#fbbf24"/><path d="M0 160L80 50L150 140L190 90L240 160Z" fill="#6750a4"/></svg>',
+      ),
+    status: 'success',
+    percent: 100,
+  },
+]
 
 export default function Media() {
-  return <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}><UploaderExample /></MpLocaleProvider>;
-}
+  const [files, setFiles] = useState<UploadFileItem[]>(initialFiles)
+  const [enabled, setEnabled] = useState(true)
 
-function UploaderExample() {
-  return <MpUpload aria-label="Images and videos" defaultValue={sampleItems} accept="image/*,video/*" multiple
-    listType="picture-card" autoUpload={false} />;
+  return (
+    <MpSpace direction="column">
+      <MpCheckbox checked={enabled} onValueChange={(next) => setEnabled(next === true)}>
+        Enable built-in preview
+      </MpCheckbox>
+      <MpUpload
+        value={files}
+        onValueChange={setFiles}
+        listType="picture"
+        accept="image/*,video/*"
+        multiple
+        preview={enabled}
+      />
+    </MpSpace>
+  )
 }

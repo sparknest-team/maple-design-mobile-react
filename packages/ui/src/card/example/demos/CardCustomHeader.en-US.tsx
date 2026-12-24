@@ -1,12 +1,15 @@
-import { enUS } from "@maple-design/ui-react/locale";
-
 export default function CardCustomHeader() {
   return (
-    <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
-      <MpCard header={<header style={{ paddingBlockEnd: 8 }}><h3 style={{ margin: 0 }}>Club notice</h3>
-          <small>Updated this month</small></header>} variant="tonal">
-        Open to visitors on Saturday afternoon.
-      </MpCard>
-    </MpLocaleProvider>
+    <MpCard
+      title="Fallback title"
+      header={
+        <header style={{ padding: 16 }}>
+          <strong>Custom header</strong>
+          <p style={{ margin: "4px 0 0" }}>Replaces the title and subtitle region.</p>
+        </header>
+      }
+    >
+      Card content
+    </MpCard>
   );
 }

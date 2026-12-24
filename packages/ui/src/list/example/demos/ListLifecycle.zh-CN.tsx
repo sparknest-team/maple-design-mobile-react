@@ -1,45 +1,38 @@
-import { Activity, useLayoutEffect, useRef, useState } from "react";
+import { Activity, useCallback, useRef, useState } from "react";
 import type { ListInstance } from "@maple-design/ui-react/list";
 
-const rows = Array.from({ length: 100 }, (_, index) => ({
-  key: index + 1,
-  label: "包裹" + " " + (index + 1),
-}));
+const rows = Array.from({ length: 100 }, (_, key) => ({ key }));
 
 export default function ListLifecycle() {
-  const list = useRef<ListInstance>(null);
-  const [visible, setVisible] = useState(true);
-  const [nextParcel, setNextParcel] = useState<number | null>(null);
-
-  useLayoutEffect(() => {
-    if (visible && nextParcel !== null) {
-      list.current?.scrollIntoView({ key: nextParcel, align: "top" });
+  const [active, setActive] = useState(true);
+  const [mounted, setMounted] = useState(true);
+  const retained = useRef<ListInstance | null>(null);
+  const capture = useCallback((instance: ListInstance | null) => {
+    if (instance) {
+      retained.current = instance;
     }
-  }, [visible, nextParcel]);
+  }, []);
 
   return (
     <div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-        <MpButton size="sm" onClick={() => { setNextParcel(null); setVisible(value => !value); }}>
-          {visible ? "隐藏列表" : "恢复列表位置"}
+      <MpSpace wrap>
+        <MpButton onClick={() => setActive((value) => !value)}>停用与激活</MpButton>
+        <MpButton onClick={() => setMounted((value) => !value)}>挂载与销毁缓存</MpButton>
+        <MpButton onClick={() => retained.current?.scrollIntoView({ key: 50, align: "top" })}>
+          保留命令：第 51 行
         </MpButton>
-        <MpButton size="sm" disabled={!visible} onClick={() => list.current?.scrollIntoView({ key: 50 })}>
-          定位包裹 50
-        </MpButton>
-        <MpButton size="sm" disabled={visible} onClick={() => { setNextParcel(80); setVisible(true); }}>
-          恢复并定位包裹 80
-        </MpButton>
-      </div>
-      <Activity mode={visible ? "visible" : "hidden"}>
-        <MpList ref={list} data={rows}
-          virtualListProps={{ height: 144, fixedSize: true, estimatedSize: 36, buffer: 1 }}
-          renderItem={({ item, index }) => (
-            <MpListItem aria-posinset={index + 1} aria-setsize={rows.length} style={{ height: 36, minWidth: 480 }}>
-              {item.label}
-            </MpListItem>
-          )}
-        />
-      </Activity>
+      </MpSpace>
+      <p>停用或销毁后的命令不再生效，重新激活也不会重放。</p>
+      {mounted && (
+        <Activity mode={active ? "visible" : "hidden"}>
+          <MpList
+            ref={capture}
+            data={rows}
+            virtualListProps={{ height: 100, fixedSize: true, estimatedSize: 20, buffer: 2, itemKey: "key" }}
+            renderItem={({ item }) => <div style={{ height: 20 }}>{item.key + 1}</div>}
+          />
+        </Activity>
+      )}
     </div>
   );
 }

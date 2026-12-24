@@ -20,13 +20,19 @@ const titles: Record<ResultStatus, string> = {
 
 export default function ResultPreview() {
   const [status, setStatus] = useState<ResultStatus>("success");
-  return <section>
-    <label>Result status <select value={status} onChange={event => setStatus(event.target.value as ResultStatus)}>
-      {resultStatuses.map(value => <option value={value} key={value}>{titles[value]}</option>)}
-    </select></label>
-    <MpResult status={status} title={titles[status]} imageSize={88}
-      extra={<button type="button" onClick={() => setStatus("success")}>Show saved result</button>}/>
-  </section>;
+  return (
+    <section>
+      <MpSelect aria-label="Result status" value={status} onValueChange={value => setStatus(value as ResultStatus)}>
+        {resultStatuses.map(value => <MpOption value={value} key={value}>{titles[value]}</MpOption>)}
+      </MpSelect>
+      <MpResult
+        status={status}
+        title={titles[status]}
+        imageSize={88}
+        extra={<MpButton htmlType="button" onClick={() => setStatus("success")}>Show saved result</MpButton>}
+      />
+    </section>
+  );
 }
 ```
 

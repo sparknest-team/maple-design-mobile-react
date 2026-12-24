@@ -1,10 +1,22 @@
 export default function CustomStyle() {
   return (
-    <MpTabs tabListAriaLabel="配送进度" variant="outline"
-      itemStyle={{ padding: 16 }} itemWrapperStyle={{ border: "1px solid #a8b4c0", borderRadius: 8 }}
-      tabStyle={{ fontWeight: 600 }}>
-      <MpTabs.TabPane name="overview" title="概览">订单已确认。</MpTabs.TabPane>
-        <MpTabs.TabPane name="tracking" title="物流">包裹已从仓库发出。</MpTabs.TabPane>
+    <MpTabs
+      defaultValue="overview"
+      itemClass="custom-tab-content"
+      itemStyle={{ padding: "16px" }}
+      itemWrapperClass="custom-tab-panel"
+      itemWrapperStyle={{ border: "1px solid currentColor", borderRadius: "8px" }}
+      tabClass="custom-tab-label"
+      tabStyle={{ borderRadius: "8px" }}
+    >
+      <MpTabsNavs style={{ paddingInline: 0 }}>
+        <MpTabNav name="overview" title="概览" />
+        <MpTabNav name="details" title="详情" />
+      </MpTabsNavs>
+      <MpTabsItems>
+        <MpTabItem name="overview">统一设置导航、内容和内容外层样式。</MpTabItem>
+        <MpTabItem name="details">自定义类名保留内置选中状态，样式支持响应式更新。</MpTabItem>
+      </MpTabsItems>
     </MpTabs>
   );
 }

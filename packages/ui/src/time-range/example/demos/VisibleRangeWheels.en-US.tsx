@@ -19,8 +19,8 @@ export default function VisibleRangeWheels() {
           onValueChange={(next) => setPreset(String(next ?? "hour-minute"))}
           aria-label="Visible wheel fields"
           options={[
-            { label: "Hour / Minute", value: "hour-minute" },
-            { label: "Minute / Hour", value: "minute-hour" },
+            { label: "Hour / minute", value: "hour-minute" },
+            { label: "Minute / hour", value: "minute-hour" },
             { label: "Second only", value: "second" },
           ]}
           variant="enclosed"
@@ -38,7 +38,7 @@ export default function VisibleRangeWheels() {
         format="HH:mm:ss"
         timeFields={fields}
       />
-      <p style={{ margin: 0 }}>Hidden fields preserve saved values: {value.join(" / ")}</p>
+      <p style={{ margin: 0 }}>Hidden fields retain their values: {JSON.stringify(value)}</p>
     </MpSpace>
   );
 }

@@ -16,7 +16,7 @@ export default function DemoBasic() {
         placeholder="Clearable text"
       />
       <div style={{ color: "var(--mp-field-blur-color)", fontSize: 12 }}>
-        Current value：{basicValue || "-"}
+        Current value: {basicValue || "-"}
       </div>
     </MpSpace>
   );

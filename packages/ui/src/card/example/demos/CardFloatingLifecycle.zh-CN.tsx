@@ -1,36 +1,65 @@
-import { useState } from "react";
-import { zhCN } from "@maple-design/ui-react/locale";
+import { Activity, useState } from "react";
 
 export default function CardFloatingLifecycle() {
   const [active, setActive] = useState(true);
   const [mounted, setMounted] = useState(true);
   const [floating, setFloating] = useState(false);
   const [ripple, setRipple] = useState(true);
-  const [animate, setAnimate] = useState(true);
+  const [duration, setDuration] = useState(250);
+
   return (
-    <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}>
-      <section>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
-          <MpButton size="sm" onClick={() => setFloating(value => !value)}>切换浮层</MpButton>
-          <MpButton size="sm" onClick={() => setActive(value => !value)}>{active ? "暂时隐藏" : "恢复卡片"}</MpButton>
-          <MpButton size="sm" onClick={() => setMounted(value => !value)}>{mounted ? "卸载卡片" : "重新挂载"}</MpButton>
-          <MpCheckbox checked={ripple} onValueChange={next => setRipple(next === true)}>等待水波</MpCheckbox>
-          <MpCheckbox checked={animate} onValueChange={next => setAnimate(next === true)}>启用动画</MpCheckbox>
-        </div>
-        <div hidden={!active}>
-          {mounted && <MpCard title="浮层生命周期" floating={active && floating} onFloatingChange={setFloating}
-            ripple={ripple} floatingDuration={animate ? 250 : 0}
+    <div>
+      <MpSpace wrap>
+        <MpButton onClick={() => setFloating((value) => !value)}>浮起与回落</MpButton>
+        <MpButton onClick={() => setActive((value) => !value)}>停用与激活</MpButton>
+        <MpButton onClick={() => setMounted((value) => !value)}>卸载与挂载</MpButton>
+        <MpButton onClick={() => setRipple((value) => !value)}>涟漪等待</MpButton>
+        <MpButton onClick={() => setDuration((value) => (value ? 0 : 250))}>零与默认时长</MpButton>
+      </MpSpace>
+      <p>
+        快速切换浮起状态，在 500ms 涟漪等待或布局收敛期间停用再重新激活，旧任务不会重置较新的阶段。
+      </p>
+      {mounted && (
+        <Activity mode={active ? "visible" : "hidden"}>
+          <MpCard
+            floating={active && floating}
+            onFloatingChange={setFloating}
+            ripple={ripple}
+            floatingDuration={duration}
+            title="浮起生命周期"
             floatingContent={
-              <div>
-                <label>草稿备注 <MpInput editMode="direct" defaultValue="等待复核" /></label>{" "}
-                <MpButton size="sm" onClick={() => setActive(false)}>暂时隐藏</MpButton>{" "}
-                <MpButton size="sm" onClick={() => setMounted(false)}>卸载卡片</MpButton>
-              </div>
-            }>
-            打开浮层检查草稿和焦点。
-          </MpCard>}
-        </div>
-      </section>
-    </MpLocaleProvider>
+              <MpSpace wrap>
+                <MpButton
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setFloating(false);
+                  }}
+                >
+                  回落
+                </MpButton>
+                <MpButton
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setActive(false);
+                  }}
+                >
+                  停用
+                </MpButton>
+                <MpButton
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setMounted(false);
+                  }}
+                >
+                  卸载
+                </MpButton>
+              </MpSpace>
+            }
+          >
+            卡片内容
+          </MpCard>
+        </Activity>
+      )}
+    </div>
   );
 }

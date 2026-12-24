@@ -12,8 +12,10 @@ export default function StorageUsage() {
     ...(includeBackup ? [{label: "Backup", value: 45, color: "#ad7545"}] : []),
   ];
   return <section>
-    <label><input type="checkbox" checked={circle} onChange={event => setCircle(event.target.checked)}/>Circular view</label>
-    <label><input type="checkbox" checked={includeBackup} onChange={event => setIncludeBackup(event.target.checked)}/>Include backup</label>
+    <MpSpace wrap>
+      <MpCheckbox checked={circle} onValueChange={next => setCircle(next === true)}>Circular view</MpCheckbox>
+      <MpCheckbox checked={includeBackup} onValueChange={next => setIncludeBackup(next === true)}>Include backup</MpCheckbox>
+    </MpSpace>
     <MpProgressGroup aria-label="Storage usage" items={items} mode={circle ? "circle" : "line"} showText
       renderTooltip={({item}) => item.label + " · " + item.percent + "% requested, " + item.displayPercent + "% shown"}/>
   </section>;

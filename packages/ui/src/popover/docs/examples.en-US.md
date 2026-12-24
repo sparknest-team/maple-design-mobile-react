@@ -1,53 +1,37 @@
+Shows structured, interactive content after the reference is clicked. Use Tooltip for a short, non-interactive description.
+
 ## Basic examples
 
 ### Basic usage
 
-Open the popover to read the device status.
+Set theme variables on the container that receives the popup.
 
 <demo src="../example/demos/PopoverBasics.en-US.tsx"></demo>
 
 ## Content and presentation
 
-### Placement, offset, and width
+### Placement, offset and width
 
-Choose a placement, then compare a translated popover and one that matches its trigger width.
+Open popovers one at a time to compare placement, offsets and trigger-width fitting.
+
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Content defaults to inline-start alignment and popovers inherit source direction. Logical start/end follow reading direction; explicit left/right placements remain physical.
 
 <demo src="../example/demos/PopoverPositioning.en-US.tsx"></demo>
 
-### Trigger modes
-
-Switch between click, hover and context menu.
+### Trigger and controlled state
 
 <demo src="../example/demos/PopoverTriggers.en-US.tsx"></demo>
 
-### Controlled visibility
-
-Select an item to close the controlled popover.
-
 <demo src="../example/demos/PopoverControlled.en-US.tsx"></demo>
 
-### Lifecycle events
-
-Open and close the popover to see the four lifecycle notifications.
-
 <demo src="../example/demos/PopoverEvents.en-US.tsx"></demo>
-
-### Disabled state
-
-The disabled button keeps the popover closed.
 
 <demo src="../example/demos/PopoverDisabled.en-US.tsx"></demo>
 
 ## Interaction and control
 
-### Interactive note
+### Interactive content and retained state
 
-Write a note in the popup and close it.
+With `hideEmpty`, the panel is hidden when the title is empty and the body contains only whitespace. The `open` state is unchanged and the panel appears when content becomes available. Component nodes count as content.
 
 <demo src="../example/demos/QuickNote.en-US.tsx"></demo>
-
-### Retain draft on close
-
-Compare the native input value when the panel is kept and when it unmounts.
-
-<demo src="../example/demos/PopoverRetainedDraft.en-US.tsx"></demo>

@@ -11,7 +11,7 @@ export default function DemoTextareaDemo() {
         placeholder="Enter multiple lines"
         aria-label="Controlled text"
       />
-      <p role="status">Current value:{value || "(empty)"}</p>
+      <p role="status">Current value: {value || "(empty)"}</p>
       <MpTextarea
         defaultValue="An uncontrolled initial value"
         aria-label="Non- Controlled text"
@@ -23,7 +23,7 @@ export default function DemoTextareaDemo() {
         placeholder="Enter surrounding whitespace and inspect the model"
         aria-label="Trimmed text"
       />
-      <p role="status">Trimmed value:{JSON.stringify(trimmed)}</p>
+      <p role="status">Trimmed value: {JSON.stringify(trimmed)}</p>
     </MpSpace>
   );
 }

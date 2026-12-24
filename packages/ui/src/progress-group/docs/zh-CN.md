@@ -12,8 +12,10 @@ export default function StorageUsage() {
     ...(includeBackup ? [{label: "备份", value: 45, color: "#ad7545"}] : []),
   ];
   return <section>
-    <label><input type="checkbox" checked={circle} onChange={event => setCircle(event.target.checked)}/>环形视图</label>
-    <label><input type="checkbox" checked={includeBackup} onChange={event => setIncludeBackup(event.target.checked)}/>计入备份</label>
+    <MpSpace wrap>
+      <MpCheckbox checked={circle} onValueChange={next => setCircle(next === true)}>环形视图</MpCheckbox>
+      <MpCheckbox checked={includeBackup} onValueChange={next => setIncludeBackup(next === true)}>计入备份</MpCheckbox>
+    </MpSpace>
     <MpProgressGroup aria-label="存储用量" items={items} mode={circle ? "circle" : "line"} showText
       renderTooltip={({item}) => item.label + " · " + item.percent + "% 申请，" + item.displayPercent + "% 显示"}/>
   </section>;

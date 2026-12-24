@@ -1,22 +1,49 @@
 import { useState } from "react";
+import type { MenuOptionData, MenuStrategy } from "@maple-design/ui-react/menu";
 
-const actions = [
-  { value: "copy", label: "复制链接" },
-  { value: "archive", label: "归档" },
+const options: MenuOptionData[] = [
+  {
+    label: "操作",
+    children: [
+      {
+        label: "导出",
+        children: [
+          { label: "CSV", value: "csv" },
+          { label: "JSON", value: "json" },
+        ],
+      },
+      { label: "复制", value: "copy" },
+    ],
+  },
 ];
 
 export default function FixedFileMenu() {
-  const [fixed, setFixed] = useState(true);
+  const [strategy, setStrategy] = useState<MenuStrategy>("fixed");
+
   return (
-    <div style={{ maxHeight: 150, overflow: "auto", padding: 12 }}>
-      <MpCheckbox checked={fixed} onValueChange={next => setFixed(next === true)}>
-        固定定位
-      </MpCheckbox>
-      <p>上下滚动列表，检查菜单是否跟随文件按钮。</p>
-      <MpMenu strategy={fixed ? "fixed" : "absolute"} updateAtScroll options={actions}>
-        <MpButton>季度报表</MpButton>
+    <MpSpace direction="column">
+      <MpButton onClick={() => setStrategy(current => (current === "fixed" ? "absolute" : "fixed"))}>
+        切换定位：{strategy}
+      </MpButton>
+      <MpMenu
+        strategy={strategy}
+        options={options}
+        submenuTrigger="click"
+        footer={
+          <MpButton
+            variant="text"
+            onClick={event => {
+              event.stopPropagation();
+              setStrategy(current => (current === "fixed" ? "absolute" : "fixed"));
+            }}
+          >
+            展开时切换：{strategy}
+          </MpButton>
+        }
+      >
+        <MpButton>打开三级菜单</MpButton>
       </MpMenu>
-      <p>归档位置为季度报表目录。</p>
-    </div>
+      <small>所有层级继承同一定位策略；挂载容器仍由 popupContainer 单独控制。</small>
+    </MpSpace>
   );
 }

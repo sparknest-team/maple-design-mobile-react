@@ -1,64 +1,81 @@
 import { useState } from "react";
 import type { InputTagValue } from "@maple-design/ui-react/input-tag";
 
-const titles = new Map([["react.dev", "React"], ["github.com", "GitHub"]]);
-
-async function searchLinks(query: string, { signal }: { signal: AbortSignal }) {
-  const address = query.trim();
-  let url: URL;
-  try {
-    url = new URL(address);
-  } catch {
-    return [];
-  }
-  const title = titles.get(url.hostname);
-  if (!["http:", "https:"].includes(url.protocol) || !title) return [];
-  await new Promise<void>((resolve, reject) => {
-    const timer = setTimeout(() => {
-      signal.removeEventListener("abort", cancel);
-      resolve();
-    }, 400);
-    function cancel() {
-      clearTimeout(timer);
-      reject(signal.reason);
-    }
-    if (signal.aborted) cancel();
-    else signal.addEventListener("abort", cancel, { once: true });
-  });
-  return [{ value: address, label: title }];
-}
+const titles: Record<string, string> = { "vuejs.org": "Vue.js", "github.com": "GitHub" };
 
 export default function LinkTitle() {
   const [links, setLinks] = useState<InputTagValue>([]);
-  const [submitted, setSubmitted] = useState<InputTagValue>();
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
+  const [submitted, setSubmitted] = useState<InputTagValue | undefined>(undefined);
+
+  async function searchLinks(query: string, { signal }: { signal: AbortSignal }) {
+    let url: URL;
+    try {
+      url = new URL(query.trim());
+      if (!["http:", "https:"].includes(url.protocol) || !url.hostname.includes(".")) {
+        return [];
+      }
+    } catch {
+      return [];
+    }
+    const title = titles[url.hostname];
+    if (!title) {
+      return [];
+    }
+    setError("");
+    await new Promise<void>((resolve, reject) => {
+      const cancel = () => {
+        clearTimeout(timer);
+        reject(new DOMException("Aborted", "AbortError"));
+      };
+      const timer = setTimeout(() => {
+        signal.removeEventListener("abort", cancel);
+        resolve();
+      }, 400);
+      if (signal.aborted) {
+        cancel();
+      } else {
+        signal.addEventListener("abort", cancel, { once: true });
+      }
+    });
+    return [{ value: query.trim(), label: title }];
+  }
+
+  const hasLinks = Array.isArray(links) && links.length > 0;
 
   return (
-    <form onSubmit={event => { event.preventDefault(); setSubmitted(links); }}>
-      <MpSpace direction="column" style={{ width: "100%" }} size={12}>
-        <p style={{ margin: 0 }}>Paste or type https://react.dev or https://github.com and wait for its title.</p>
-        <MpInputTag
-          editMode="direct"
-          value={links}
-          onValueChange={setLinks}
-          options={searchLinks}
-          aria-label="Paste or type a link"
-          placeholder="Paste or type a link"
-          minSearchLength={8}
-          autoCommitSingle
-          uniqueValue
-          clearable
-          onSearch={() => setError(false)}
-          onLoadError={() => setError(true)}
-        />
-        {error && <p role="alert" style={{ margin: 0 }}>Could not load the page title.</p>}
-        <div>
-          <MpButton htmlType="submit" disabled={!Array.isArray(links) || !links.length}>
-            Submit links
-          </MpButton>
-        </div>
-        {submitted !== undefined && <pre role="status" style={{ margin: 0 }}>{JSON.stringify({ links: submitted }, null, 2)}</pre>}
-      </MpSpace>
-    </form>
+    <MpSpace direction="column" style={{ width: "100%" }} size={12}>
+      <p style={{ margin: 0 }}>
+        Paste or type https://vuejs.org or https://github.com to resolve its title automatically.
+      </p>
+      <MpInputTag
+        value={links}
+        onValueChange={setLinks}
+        options={searchLinks}
+        minSearchLength={8}
+        searchDelay={300}
+        autoCommitSingle
+        uniqueValue
+        placeholder="Paste or type a URL"
+        aria-label="Paste or type a URL"
+        clearable
+        onLoadError={() => setError("Could not fetch the title.")}
+      />
+      {error && (
+        <p role="alert" style={{ margin: 0 }}>
+          {error}
+        </p>
+      )}
+      <div>
+        <MpButton disabled={!hasLinks} onClick={() => setSubmitted(Array.isArray(links) ? [...links] : links)}>
+          Submit
+        </MpButton>
+      </div>
+      {submitted !== undefined && (
+        <pre aria-live="polite" style={{ margin: 0 }}>
+          {JSON.stringify({ links: submitted }, null, 2)}
+        </pre>
+      )}
+    </MpSpace>
   );
 }

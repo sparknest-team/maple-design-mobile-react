@@ -1,4 +1,8 @@
+import { useState } from 'react'
+import type { UploadFileItem } from '@maple-design/ui-react/upload'
 
 export default function Basic() {
-  return <MpUpload aria-label="报销附件" multiple autoUpload={false} resolveType="file" />;
+  const [files, setFiles] = useState<UploadFileItem[]>([])
+
+  return <MpUpload value={files} onValueChange={setFiles} multiple />
 }

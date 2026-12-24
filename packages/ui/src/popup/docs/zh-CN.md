@@ -11,14 +11,14 @@ export default function DeliverySheet() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)}>查看配送说明</button>
+      <MpButton onClick={() => setOpen(true)}>查看配送说明</MpButton>
       <MpPopup open={open} onOpenChange={setOpen} placement="bottom" swipeToClose
         safeAreaInsetBottom aria-label="配送说明">
         {({ close }) => (
           <section style={{ padding: 20 }}>
             <h2 data-popup-swipe-handle="">配送说明</h2>
             <p>请在北门出示取件码。</p>
-            <button type="button" onClick={() => void close()}>知道了</button>
+            <MpButton onClick={() => void close()}>知道了</MpButton>
           </section>
         )}
       </MpPopup>

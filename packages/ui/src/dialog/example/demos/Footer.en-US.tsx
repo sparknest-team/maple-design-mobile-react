@@ -9,9 +9,9 @@ export default function Footer() {
         title={<MIconInfoCircleFill style={{ color: "var(--mp-color-primary)" }} />}
         footer={({ close, cancel, confirm }) => (
           <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, padding: "0 12px 12px" }}>
-            <MpButton style={{ marginBottom: 11 }} variant="text" onClick={() => close()}>Close</MpButton>
-            <MpButton style={{ marginBottom: 11 }} variant="text" onClick={event => cancel(event.nativeEvent)}>Cancel</MpButton>
-            <MpButton style={{ marginBottom: 11 }} status="primary" onClick={event => confirm(event.nativeEvent)}>Confirm</MpButton>
+            <MpButton variant="text" onClick={() => close()}>Close</MpButton>
+            <MpButton variant="text" onClick={event => cancel(event.nativeEvent)}>Cancel</MpButton>
+            <MpButton status="primary" onClick={event => confirm(event.nativeEvent)}>Confirm</MpButton>
           </div>
         )}>
         <MpCell>Calligraphy practice Flowing brushwork</MpCell>

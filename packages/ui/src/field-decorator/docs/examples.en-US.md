@@ -1,26 +1,16 @@
+FieldDecorator is the display shell for Input, Textarea, Select, and date/time controls, responsible for borders, sizes, floating hints, prefixes/suffixes, and the clear button without managing input values, form validation, or popup visibility.
+
 ## Basic examples
 
-### Control sizes
-
-Compare five sizes and three variants across single-line controls, long tags, and multiline fields.
+### Basic usage
 
 <demo src="../example/demos/ControlSizes.en-US.tsx"></demo>
-
-### Native field and clear
-
-The floating label and description belong to the native input. Clearing reveals the error description.
-
-<demo src="../example/demos/FieldDecoratorDemo.en-US.tsx"></demo>
-
-### Date field hint and name
-
-Toggle the visual hint. The date input keeps its accessible name.
-
-<demo src="../example/demos/DecorativeDateHint.en-US.tsx"></demo>
 
 ## Appearance and states
 
 ### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
 
 <demo src="../example/demos/Appearance.en-US.tsx"></demo>
 
@@ -28,6 +18,6 @@ Toggle the visual hint. The date input keeps its accessible name.
 
 ### Shared field loading
 
-Compare the progress line and indicator in Input, Textarea, Select, and Date. The draft stays editable while loading.
+Changing `tag` rebinds size observation to the current root and content nodes. Unmounting releases observation and queued measurements; a frame from an earlier root cannot change current layout.
 
 <demo src="../example/demos/FieldDecoratorLoading.en-US.tsx"></demo>

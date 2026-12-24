@@ -9,9 +9,9 @@ export default function SavedItems() {
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       {saved ? (
-        <p>Reading list <button type="button" onClick={() => setSaved(false)}>Remove</button></p>
+        <p>Reading list <MpButton onClick={() => setSaved(false)}>Remove</MpButton></p>
       ) : (
-        <MpEmpty imageSize="sm" extra={<button type="button" onClick={() => setSaved(true)}>Create list</button>} />
+        <MpEmpty imageSize="sm" extra={<MpButton onClick={() => setSaved(true)}>Create list</MpButton>} />
       )}
     </MpLocaleProvider>
   );

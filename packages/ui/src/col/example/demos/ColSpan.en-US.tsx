@@ -1,22 +1,48 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 
-const tile = { padding: 8, background: "color-mix(in srgb, currentColor 9%, transparent)" };
+const cellStyle: CSSProperties = {
+  boxSizing: "border-box",
+  padding: 12,
+  minWidth: 0,
+  borderRadius: 4,
+  background: "var(--mp-color-primary)",
+  color: "var(--mp-color-white)",
+  textAlign: "center",
+  overflowWrap: "anywhere",
+};
+
+const softCellStyle: CSSProperties = { ...cellStyle, opacity: 0.7 };
 
 export default function ColSpan() {
   const [span, setSpan] = useState(8);
   const [offset, setOffset] = useState(4);
-  const [rtl, setRtl] = useState(false);
+
   return (
-    <section style={{ display: "grid", gap: 12 }}>
-      <div>Span <MpRadio.Group aria-label="Span" editMode="direct" value={span}
-        options={[4, 8, 12]} onValueChange={value => setSpan(Number(value))} /></div>
-      <div>Offset <MpRadio.Group aria-label="Offset" editMode="direct" value={offset}
-        options={[0, 4, 8]} onValueChange={value => setOffset(Number(value))} /></div>
-      <MpCheckbox checked={rtl} onValueChange={next => setRtl(next === true)}>Right to left</MpCheckbox>
-      <MpRow gutter={12} dir={rtl ? "rtl" : "ltr"} role="group" aria-label="Column offset preview">
-        <MpCol span={span} offset={offset}><div style={tile}>{span} / +{offset}</div></MpCol>
-        <MpCol span={4}><div style={tile}>4</div></MpCol>
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
+        <span>Span</span>
+        <MpRadioGroup value={span} aria-label="Span" onValueChange={value => setSpan(Number(value ?? 8))}>
+          {[4, 8, 12].map(value => (
+            <MpRadio key={value} value={value}>{value}</MpRadio>
+          ))}
+        </MpRadioGroup>
+      </div>
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
+        <span>Offset</span>
+        <MpRadioGroup value={offset} aria-label="Offset" onValueChange={value => setOffset(Number(value ?? 4))}>
+          {[0, 4, 8].map(value => (
+            <MpRadio key={value} value={value}>{value}</MpRadio>
+          ))}
+        </MpRadioGroup>
+      </div>
+      <MpRow gutter={12}>
+        <MpCol span={span} offset={offset}>
+          <div style={cellStyle}>{span} / +{offset}</div>
+        </MpCol>
+        <MpCol span={4}>
+          <div style={softCellStyle}>4</div>
+        </MpCol>
       </MpRow>
-    </section>
+    </div>
   );
 }

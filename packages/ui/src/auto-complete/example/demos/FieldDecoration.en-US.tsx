@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 const options = ["Cedar", "Maple"];
 const variants = ["filled", "outline", "standard"] as const;
 
@@ -22,11 +23,12 @@ export default function FieldDecoration() {
         value={value}
         onValueChange={setValue}
         options={options}
-        placeholder="Search handle"
+        placeholder="Semantic status"
+        status="primary"
         enterKeyHint="search"
-        aria-label="Search handle"
-        prefix={"@"}
-        suffix={".com"}
+        aria-label="Semantic status"
+        prefix="@"
+        suffix=".com"
       />
     </MpSpace>
   );

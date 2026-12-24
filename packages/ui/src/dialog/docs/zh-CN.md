@@ -6,7 +6,7 @@
 
 [归档草稿](../example/demos/DialogDemo.zh-CN.tsx)
 
-对话框挂载到外部容器时仍跟随声明位置的阅读方向。可通过原生 `dir` 属性指定方向。[外部容器的阅读方向示例](../example/demos/PortalDirection.zh-CN.tsx)
+对话框挂载到外部容器时仍跟随声明位置的阅读方向。可通过原生 `dir` 属性指定方向。
 
 回调形式的 `beforeClose` 会等待 `done()` 允许关闭，或 `done(false)` 拒绝关闭。React Activity 隐藏弹窗或组件卸载时，可用 `context.signal` 取消等待中的工作。恢复显示后，用户可以重新确认。从 dialog 子入口可导入 `DialogBeforeClose`、`BeforeHookContext` 和 `BeforeHookDone`。
 

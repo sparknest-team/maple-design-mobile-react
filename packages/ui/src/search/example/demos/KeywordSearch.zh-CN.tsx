@@ -1,13 +1,18 @@
 import { useState } from "react";
 
 export default function KeywordSearch() {
+  const [value, setValue] = useState<string | null>("");
   const [submitted, setSubmitted] = useState("");
   return (
-    <div>
-      <MpSearch label="工单关键词" clearable
-        placeholder="输入关键词并按回车"
-        onSearch={result => setSubmitted(result.modelValue ?? "")} />
-      <output aria-live="polite">{submitted || "—"}</output>
-    </div>
+    <>
+      <MpSearch
+        value={value}
+        onValueChange={setValue}
+        label="地址"
+        placeholder="搜索"
+        onSearch={(result) => setSubmitted(result.modelValue ?? "")}
+      />
+      <p role="status">搜索结果：{submitted || "尚未搜索"}</p>
+    </>
   );
 }

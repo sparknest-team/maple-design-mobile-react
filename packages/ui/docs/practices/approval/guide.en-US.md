@@ -1,16 +1,12 @@
-# Mobile Approvals
+# Approvals and workflows
 
-Thumb-friendly mobile sign-off flow pairing **vertical `MpSteps`** (showing reviewer names and timestamps cleanly) with a bottom `MpPopup` rejection form and `MpSafeArea` action bar.
+Review tariff updates, spare-part allocations, and access requests on the go with decision summary cards and a bottom approval sheet.
 
-## Recommended Component Combination
+## Recommended components
 
-| Responsibility | Components | Notes |
-| --- | --- | --- |
-| Request switcher | `MpTabs` (`variant="capsule"`) | Switches pending requests cleanly on narrow screens without deep scrolling |
-| Vertical sign-off trail | `MpSteps` (`orientation="vertical"`) | Accommodates reviewer names, timestamps, and comments without text clipping |
-| Rejection & safe area | `MpPopup` + `MpTextarea` + `MpSafeArea` | Requires explicit rejection rationale and respects bottom gesture insets |
+- **Queue switcher**: `Tabs` + `Card` + `Tag`
+- **Review bottom sheet**: `Popup` + `Steps` + `Cell` + `Textarea`
 
-## Layout & Interaction Best Practices
+## Use the example in your app
 
-1. **Always use vertical steps when showing reviewer notes**: Vertical steps display full reviewer names and comments cleanly on mobile viewports.
-2. **Protect bottom sign-off controls with `MpSafeArea`**: Wrap bottom decision bars with `edges={["bottom"]}` so buttons clear home-indicator gestures.
+Standalone React component built with `@maple-design/ui-react`. Rejecting a request enforces a non-empty review comment.

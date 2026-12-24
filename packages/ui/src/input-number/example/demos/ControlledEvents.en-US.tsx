@@ -5,7 +5,7 @@ export default function ControlledEvents() {
   const [logs, setLogs] = useState<string[]>([]);
   function log(name: string, next?: Model) {
     setLogs((items) =>
-      [name + ": " + String(next ?? "empty"), ...items].slice(0, 6),
+      [name + ": " + String(next ?? "Empty"), ...items].slice(0, 6),
     );
   }
   const column = { display: "flex", flexDirection: "column" as const, gap: 12 };

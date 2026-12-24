@@ -13,15 +13,14 @@ export default function ShipmentProgress() {
   const [type, setType] = useState<StepsType>("default");
   return (
     <>
-      <label>
-        步骤条样式
-        <select value={type} onChange={event => setType(event.target.value as StepsType)}>
-          <option value="default">标准</option>
-          <option value="arrow">箭头</option>
-          <option value="dot">点状</option>
-          <option value="navigation">导航</option>
-        </select>
-      </label>
+      <MpFormItem label="步骤条样式">
+        <MpSelect aria-label="步骤条样式" clearable={false} value={type} onValueChange={value => setType(value as StepsType)}>
+          <MpOption value="default">标准</MpOption>
+          <MpOption value="arrow">箭头</MpOption>
+          <MpOption value="dot">点状</MpOption>
+          <MpOption value="navigation">导航</MpOption>
+        </MpSelect>
+      </MpFormItem>
       <MpSteps type={type} aria-label="发货进度" modelValue={current} changeable onValueChange={setCurrent}>
         <MpSteps.Step title="已接单" />
         <MpSteps.Step title="打包中" />

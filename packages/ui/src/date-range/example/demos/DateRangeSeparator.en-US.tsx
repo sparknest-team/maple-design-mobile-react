@@ -9,6 +9,7 @@ export default function DateRangeSeparator() {
   return (
     <MpSpace direction="column" size="lg">
       <MpDateRange
+        editMode="popup"
         aria-label="Custom separator"
         value={customSeparator}
         onValueChange={setCustomSeparator}

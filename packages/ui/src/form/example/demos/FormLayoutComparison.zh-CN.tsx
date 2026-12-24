@@ -41,6 +41,7 @@ export default function FormLayoutComparison() {
 
   return (
     <MpSpace direction="column" align="stretch" size={16}>
+      <style>{".layout-comparison-form .mp-form-item--inline { width: min(100%, 22rem); margin-inline-end: 0; }"}</style>
       <MpForm layout="vertical" editMode="direct">
         <MpFormItem label="表单布局">
           <MpRadioGroup
@@ -103,6 +104,7 @@ export default function FormLayoutComparison() {
         {modeDescription[readPretty ? "readPretty" : mode]}
       </p>
       <MpForm
+        className="layout-comparison-form"
         model={model}
         layout={layout}
         contentAlign={contentAlign}

@@ -1,11 +1,29 @@
-const tile = { padding: 8, background: "color-mix(in srgb, currentColor 9%, transparent)" };
+import type { CSSProperties } from "react";
+
+const cellStyle: CSSProperties = {
+  boxSizing: "border-box",
+  padding: 12,
+  minWidth: 0,
+  borderRadius: 4,
+  background: "var(--mp-color-primary)",
+  color: "var(--mp-color-white)",
+  textAlign: "center",
+  overflowWrap: "anywhere",
+};
+
+const softCellStyle: CSSProperties = { ...cellStyle, opacity: 0.7 };
 
 export default function ColFlex() {
   return (
-    <MpRow gutter={0} wrap={false} role="group" aria-label="Flexible widths">
-      <MpCol flex={1}><div style={tile}>1</div></MpCol>
-      <MpCol flex={2}><div style={tile}>2</div></MpCol>
-      <MpCol flex="88px"><div style={tile}>88px</div></MpCol>
-    </MpRow>
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <MpRow gutter={12}>
+        <MpCol flex={1}><div style={cellStyle}>1</div></MpCol>
+        <MpCol flex={2}><div style={softCellStyle}>2</div></MpCol>
+      </MpRow>
+      <MpRow gutter={12} wrap={false}>
+        <MpCol flex="100px"><div style={cellStyle}>100px</div></MpCol>
+        <MpCol flex="auto"><div style={softCellStyle}>auto</div></MpCol>
+      </MpRow>
+    </div>
   );
 }

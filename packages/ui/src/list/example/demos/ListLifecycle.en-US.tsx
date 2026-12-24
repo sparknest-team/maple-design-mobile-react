@@ -1,45 +1,38 @@
-import { Activity, useLayoutEffect, useRef, useState } from "react";
+import { Activity, useCallback, useRef, useState } from "react";
 import type { ListInstance } from "@maple-design/ui-react/list";
 
-const rows = Array.from({ length: 100 }, (_, index) => ({
-  key: index + 1,
-  label: "Parcel" + " " + (index + 1),
-}));
+const rows = Array.from({ length: 100 }, (_, key) => ({ key }));
 
 export default function ListLifecycle() {
-  const list = useRef<ListInstance>(null);
-  const [visible, setVisible] = useState(true);
-  const [nextParcel, setNextParcel] = useState<number | null>(null);
-
-  useLayoutEffect(() => {
-    if (visible && nextParcel !== null) {
-      list.current?.scrollIntoView({ key: nextParcel, align: "top" });
+  const [active, setActive] = useState(true);
+  const [mounted, setMounted] = useState(true);
+  const retained = useRef<ListInstance | null>(null);
+  const capture = useCallback((instance: ListInstance | null) => {
+    if (instance) {
+      retained.current = instance;
     }
-  }, [visible, nextParcel]);
+  }, []);
 
   return (
     <div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-        <MpButton size="sm" onClick={() => { setNextParcel(null); setVisible(value => !value); }}>
-          {visible ? "Hide list" : "Restore position"}
+      <MpSpace wrap>
+        <MpButton onClick={() => setActive((value) => !value)}>Activate / deactivate</MpButton>
+        <MpButton onClick={() => setMounted((value) => !value)}>Mount / dispose cache</MpButton>
+        <MpButton onClick={() => retained.current?.scrollIntoView({ key: 50, align: "top" })}>
+          Retained command: row 51
         </MpButton>
-        <MpButton size="sm" disabled={!visible} onClick={() => list.current?.scrollIntoView({ key: 50 })}>
-          Find parcel 50
-        </MpButton>
-        <MpButton size="sm" disabled={visible} onClick={() => { setNextParcel(80); setVisible(true); }}>
-          Restore and find parcel 80
-        </MpButton>
-      </div>
-      <Activity mode={visible ? "visible" : "hidden"}>
-        <MpList ref={list} data={rows}
-          virtualListProps={{ height: 144, fixedSize: true, estimatedSize: 36, buffer: 1 }}
-          renderItem={({ item, index }) => (
-            <MpListItem aria-posinset={index + 1} aria-setsize={rows.length} style={{ height: 36, minWidth: 480 }}>
-              {item.label}
-            </MpListItem>
-          )}
-        />
-      </Activity>
+      </MpSpace>
+      <p>Inactive/disposed commands do nothing. Activation never replays them.</p>
+      {mounted && (
+        <Activity mode={active ? "visible" : "hidden"}>
+          <MpList
+            ref={capture}
+            data={rows}
+            virtualListProps={{ height: 100, fixedSize: true, estimatedSize: 20, buffer: 2, itemKey: "key" }}
+            renderItem={({ item }) => <div style={{ height: 20 }}>{item.key + 1}</div>}
+          />
+        </Activity>
+      )}
     </div>
   );
 }

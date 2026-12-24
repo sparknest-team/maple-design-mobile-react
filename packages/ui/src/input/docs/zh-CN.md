@@ -8,7 +8,7 @@
 - [原生输入属性](../example/native-attributes.zh-CN.tsx)
 - [自定义清空图标](../example/custom-clear-icon.zh-CN.tsx)
 
-`emptyValues` 指定输入框视为空的模型值，会覆盖 Form.Item 和 Form 的空值配置。直接输入和弹层确认都按这份列表执行必填校验。`emptyValue` 指定清空时写入的模型值。[必填与自定义空值示例](../example/required-empty.zh-CN.tsx)
+`emptyValues` 指定输入框视为空的模型值，会覆盖 Form.Item 和 Form 的空值配置。直接输入和弹层确认都按这份列表执行必填校验。`emptyValue` 指定清空时写入的模型值。
 
 [异步校验反馈](../example/form-feedback.zh-CN.tsx)
 
@@ -68,7 +68,7 @@ export default function EmptyKeyword() {
       </MpForm.Item>
     </MpForm>
     <MpInput aria-label="弹层编辑关键词" editMode="popup" value={keyword} onValueChange={setKeyword} clearable emptyValue={null} />
-    <button type="button" onClick={() => setKeyword("到店自取")}>恢复初值</button>
+    <MpButton onClick={() => setKeyword("到店自取")}>恢复初值</MpButton>
     <p>当前模型 <output>{JSON.stringify(keyword)}</output></p>
   </section>;
 }
@@ -113,7 +113,7 @@ export default function EditName() {
   const [name, setName] = useState<string | null>("小林");
   return (
     <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}>
-      <button type="button" onClick={() => editor.current?.select()}>选中姓名</button>
+      <MpButton onClick={() => editor.current?.select()}>选中姓名</MpButton>
       <MpForm>
         <MpForm.Item label="姓名">
           <MpInput instanceRef={editor} clearable emptyValue={null} editMode="popup" value={name} onChange={setName} />
@@ -155,7 +155,7 @@ export default function AccessPhrase() {
         <MpInput.Password aria-label="访问口令" defaultValue="demo-pass" defaultVisibility />
       </MpInput.Group>
     </MpForm>
-    <button type="button" onClick={() => setReading(!reading)}>{reading ? "返回编辑" : "查看只读结果"}</button>
+    <MpButton onClick={() => setReading(!reading)}>{reading ? "返回编辑" : "查看只读结果"}</MpButton>
   </>;
 }
 ```

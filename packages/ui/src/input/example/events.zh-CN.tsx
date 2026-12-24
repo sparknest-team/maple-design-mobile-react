@@ -18,8 +18,10 @@ export default function InputEvents() {
         clearable
         placeholder="输入后尝试清空"
       />
-      <p style={{ margin: 0 }}>输入文字并清空，观察输入、值更新和提交事件。</p>
-      <output>{events.join(" → ") || "等待交互"}</output>
+      <p style={{ margin: 0 }}>
+        输入：input → onValueChange；清空：clear → input → onValueChange → onCommit。
+      </p>
+      <output>{events.join(" → ") || "等待操作"}</output>
     </div>
   );
 }

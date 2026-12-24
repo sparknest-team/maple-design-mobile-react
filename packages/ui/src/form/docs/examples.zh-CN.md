@@ -4,45 +4,55 @@
 
 ### 基础表单
 
-展示多类型表单控件的统一校验与原生提交、重置流程；函数规则返回 `true` 表示通过，返回错误文字或 `false` 表示校验未通过。
+展示多类型表单控件的统一校验与提交、重置流程；函数规则返回 `true` 表示通过，返回错误文字或 `false` 表示业务校验不通过。
 
 <demo src="../example/demos/FormBasic.zh-CN.tsx"></demo>
+
+## 阅读方向
+
+### 紧凑账户表单
+
+在已绑定 `model` 的 Form 中，编辑时可用 `compact` 联动外层 `FormItem` 的 `layout` 与 `hideLabel`。内层字段保持挂载，隐藏外层标签时，输入框仍需有可访问名称。
+
+<demo src="../example/demos/FormCompactAccount.zh-CN.tsx"></demo>
 
 ## 表单外观与布局
 
 ### 布局切换与单项覆盖
 
-组合切换 `vertical`、`horizontal`、`inline` 布局与 `direct / popup` 编辑方式及独立的 `readPretty` 阅读开关，并通过 `contentAlign` 控制内容对齐，备注项可单独覆盖布局或恢复继承。
+`editMode` 表示编辑模式：`direct` 始终显示控件；`popup` 打开移动编辑弹层。`readPretty` 是独立布尔属性。`FormItem` 和字段未设置时继承上层。横向 `FormItem` 默认不启用 Row 的栅格 gutter，保留默认 16px 间距，可通过 `rowProps.gutter` 显式覆盖。
+
+阅读方向与对齐：`contentAlign` 支持 `start`、`center`、`end`（默认 `start`），`labelAlign` 支持 `start`、`end`（默认 `end`）；LTR 下保持默认布局，RTL 按阅读方向排列，字段覆盖与逐实例标签列样式优先，切换方向不重置业务值、校验结果或只读／禁用状态。
+
+组合切换 `vertical`、`horizontal`、`inline` 布局与 `direct / popup` 编辑方式及独立的 `readPretty` 阅读开关，对比标签、控件、字段值及长文字换行的对齐效果，已有数据保持不变。备注项可单独覆盖布局或恢复继承。`popup` 点击字段值进入弹层并确认保存；`readPretty` 展示纯文字。
+
+`contentAlign` 可切换 `start`、`center`、`end`，在各字段模式下保持一致。`FormItem` 默认继承 `Form`，也可单独覆盖；紧凑控件在内容区内移动，输入与展示值按指定方向对齐。标签、帮助和错误信息独立排列。字段显式设置的 `textAlign` 优先于继承值。
 
 <demo src="../example/demos/FormLayoutComparison.zh-CN.tsx"></demo>
 
-### 紧凑账户表单
-
-在已绑定 `model` 的 Form 中，编辑时可用 `compact` 联动外层 `FormItem` 的 `layout` 与 `hideLabel`，内层字段保持挂载并提供可访问名称。
-
-<demo src="../example/demos/FormCompactAccount.zh-CN.tsx"></demo>
-
 ### 标签与内容装饰
-
-支持 `required`、`showColon`、`tooltip` 提示与 `contentFlex={false}` 自定义内容区排布。
 
 <demo src="../example/demos/FormDecoration.zh-CN.tsx"></demo>
 
 ### 局部表单分区
 
-使用 `MpSection` 对局部表单字段分组展示，支持切换 `heading-line`、`plain`、`outline` 风格与标题标记，并保留父表单布局、禁用状态和校验。
+仅将现场处置 SOP、安全须知和处置要点放入分区，页面使用 Divider 分隔后续字段。切换标题线、仅标题、描边分区三种风格或切换标题标记时，已填内容会保留。`MpSection` 中的字段继续使用父 Form 的布局、标签宽度、禁用状态和校验。标题可省略。当前不提供折叠与分区级布局覆盖。
 
 <demo src="../example/demos/FormPartialSection.zh-CN.tsx"></demo>
 
 ### 分区标题操作
 
-通过 `extra` 属性在分区标题右侧放置“引用模板”和“清空”操作，仅作用于当前分区字段，分区外的技能等级保持不变。
+通过 `extra` 属性在标题右侧放置操作。“引用模板”填充现场处置字段，“清空”只清空当前分区。可先修改分区外的技能等级，再点击操作，观察该值保持不变。
 
 <demo src="../example/demos/FormSectionActions.zh-CN.tsx"></demo>
 
 ### 标签宽度方案对比
 
-切换自动测量、响应式栅格和固定宽度，三种方案共用同一份表单数据；修改最长标签或隐藏联系方式可观察自动重新测量。
+先输入数据，再切换自动测量、响应式栅格和固定宽度，三种方案使用同一份表单数据。修改最长标签或隐藏联系方式，观察自动测量更新。响应式方案在 576px 以下上下排列；固定宽度默认 6rem，联系方式单项覆盖为 8rem。
+
+#### 响应式标签栅格
+
+`horizontal` 默认标签占 5/24、内容占 19/24；Maple 默认 `vertical`。只有横向布局使用栅格比例和自动宽度，响应式参数按视口断点生效。`FormItem` 显式覆盖 `Form`，Col／style 对象整项替换。`labelColFlex` 优先于 `autoLabelWidth`：带单位字符串表示宽度，数字表示 Col 伸缩比例，并非 px；内容填满剩余空间。隐藏标签后内容占满。自动宽度随标签变化、字段移除更新，各表单独立计算。窄屏长标签可用 `vertical` 或固定宽度。
 
 <demo src="../example/demos/FormLabelWidths.zh-CN.tsx"></demo>
 
@@ -50,61 +60,43 @@
 
 ### 同一标签下的多个控件
 
-混合使用多个控件时，为可见标签设置唯一 ID，并用 `aria-labelledby` 显式命名分组，同时为每个控件提供独立名称。
+混合使用多个控件时，为可见标签设置唯一 ID，并用它显式命名分组；每个控件也需要自己的名称。每个 `FormItem` 实例应使用不同的 ID。
 
 <demo src="../example/demos/FormMixedFieldLabel.zh-CN.tsx"></demo>
 
 ### 文本与数值字段
 
-编辑单行文本、多行说明、数量和六位验证码，查看提交后的表单模型。
-
 <demo src="../example/demos/FormFieldText.zh-CN.tsx"></demo>
 
 ### 开关与勾选字段
-
-在同一表单里切换开关、单个复选框、复选框组和单选组的编辑方式，确认后的值会更新下方模型。
 
 <demo src="../example/demos/FormFieldChoice.zh-CN.tsx"></demo>
 
 ### 下拉选择字段
 
-尝试筛选分组选项、选择最多三台设备、输入团队名称或清空人员字段。
-
 <demo src="../example/demos/FormFieldSelection.zh-CN.tsx"></demo>
 
 ### 直接／弹窗编辑的已选区域对照
-
-`direct` 下拉只显示选项，已选标签与清空留在输入框；`popup` 编辑面板保留已选与清空，确认后提交。
 
 <demo src="../example/demos/FormSelectionSummary.zh-CN.tsx"></demo>
 
 ### 层级选择字段
 
-筛选并选择地区，比较仅保存末级值与保存完整地区路径的结果。
-
 <demo src="../example/demos/FormFieldTree.zh-CN.tsx"></demo>
 
 ### 日期字段
-
-对比单日期、日期范围、日期时间和日期时间范围，切换表单编辑方式时四个字段继续使用各自已提交的值。
 
 <demo src="../example/demos/FormFieldDate.zh-CN.tsx"></demo>
 
 ### 时间字段
 
-用同一个表单编辑单个时间与时间范围，切换直输和延迟编辑，观察确认后的时分写回模型。
-
 <demo src="../example/demos/FormFieldTime.zh-CN.tsx"></demo>
 
 ### 进度与评分字段
 
-修改进度和评分，查看两项提交值如何写回同一个表单模型。
-
 <demo src="../example/demos/FormFieldRating.zh-CN.tsx"></demo>
 
 ### 附件字段
-
-在本地添加或移除附件，确认编辑后在下方查看文件名和状态。
 
 <demo src="../example/demos/FormFieldUpload.zh-CN.tsx"></demo>
 
@@ -112,13 +104,15 @@
 
 ### 跨字段校验与原生提交
 
-“暂停跨字段校验”通过手动返回结果模拟异步校验；提交等待期间修改依赖字段、重置表单或卸载组件会使该次提交失效。
+“暂停跨字段校验”示例通过手动返回结果模拟异步校验。提交等待期间修改依赖字段、重置表单或卸载组件，会使该次提交失效；确认当前输入后可重新提交。
+
+未暂停时确认规则立即比较当前源代码。先匹配通过，再修改源代码，主动只校验确认值或重新提交会显示依赖错误；改正确认值后可按 Enter 或提交按钮提交。原生重置清空模型、反馈和上次提交值，提交次数累计不清零。依赖由业务主动复验，单纯编辑不保证已有成功态仍有效；本地示例不等于任意异步提交竞争或外部持久化。
 
 <demo src="../example/demos/FormCrossField.zh-CN.tsx"></demo>
 
 ### 清空时校验
 
-`validateTrigger="clear"` 只在点击控件清空按钮时触发校验，普通输入不会触发；可主动校验或重置表单。
+`validateTrigger="clear"` 只在用户点击控件的清空按钮时校验；普通输入不会触发。清空后重新输入不会自动清除错误，可主动校验或重置表单。
 
 <demo src="../example/demos/FormClearTrigger.zh-CN.tsx"></demo>
 
@@ -130,7 +124,9 @@
 
 ### 表单事件
 
-使用 Button 的 `htmlType="submit"` 与 `htmlType="reset"` 触发原生表单提交和重置，并展示校验结果与当前模型。
+Button 使用 `htmlType="submit"` / `htmlType="reset"` 触发原生表单事件。示例同时展示校验结果和当前模型；重置恢复初始值并清除错误。
+
+通过 `onSubmit` 与 `onReset` 事件处理原生表单提交和重置行为。
 
 <demo src="../example/demos/FormEvents.zh-CN.tsx"></demo>
 
@@ -138,25 +134,27 @@
 
 ### 字段展示与确认提交
 
-对比 `editMode`（`direct` / `popup`）、`readPretty` 阅读态与 `layout` 的组合及单项覆盖，弹窗取消不保存本次修改。
+`Form`、`FormItem`、`Input`、`Select` 支持 `editMode` 继承：字段 > `FormItem` > `Form`。未设置时保留字段各自的默认值；Maple 支持 `direct / popup`。选择字段单选默认即选即提交、多选默认确认；其他字段保留各自确认方式，`readPretty` 只阅读。Select、Cascader、AutoComplete、Date／DateRange、Time／TimeRange 默认 `popup`，其余字段默认 `direct`。
+
+`editMode` 只控制字段编辑方式，不改变 `layout`、标签宽度或栅格比例。非 `vertical` 布局中，标签与右侧字段内容垂直居中，错误提示和帮助文字不参与居中。
 
 <demo src="../example/demos/FormFieldPresentation.zh-CN.tsx"></demo>
 
+### edit-mode 继承规则
+
+`Form` 支持 `direct / popup`，未设置时保留字段各自的默认值；`FormItem` 和字段继承显式设置的值，显式值覆盖。`readPretty` 是阅读展示，与 `readOnly` / `disabled` 分开。确认编辑未结束时整表提交会失败并保留草稿；`reset` 取消编辑。原有受控绑定与子元素保持不变。
+
 ### 校验展示状态
 
-显式 `validateStatus` 只控制展示外观（`success` / `warning` / `danger` / `validating`），不改变实际校验结果。
+显式 `validateStatus` 优先于自动状态；仅 `danger` 显示错误，其他状态显示 `help`。它不改变 `validate` 的真实结果。自动校验经过 `validating` → `success` / `danger`；`clearValidate` 恢复未校验状态。`setFields` 仅传 `message` 设为 `danger`，`status: ''`、`message: ''` 可清空。显式 `validateStatus="success"` 会使边框变绿，自动校验通过保持默认边框并在开启 `feedback` 时仅显示反馈图标；`validating` 保持默认边框且不触发控件 loading。
 
 <demo src="../example/demos/FormPresentationStatus.zh-CN.tsx"></demo>
 
 ### 独立面板操作区
 
-对比默认面板操作区与通过 `renderActions` 自定义的面板确认操作。
-
 <demo src="../example/demos/FormFieldPanelActions.zh-CN.tsx"></demo>
 
 ### 确认事件来源
-
-在弹窗模式中打开字段、修改并保存，观察真实确认事件来源的记录变化。
 
 <demo src="../example/demos/FormChangeSource.zh-CN.tsx"></demo>
 
@@ -164,57 +162,68 @@
 
 ### 多字段异步聚合
 
-两个独立本地 Promise 规则分别等待手动返回，可测试原生异步提交的最新提交生效与命令式校验聚合行为。
+显式调用 `validate()` 或 `validateField()` 会使等待中的旧原生 `submit` 失效：命令校验有自己的结果，不应让旧 `submit` 在完成后把旧错误或成功与当前模型混发。此后新的原生 `submit` 仍正常等待自己的字段校验并通知一次。该规则仅逻辑失效、不取消真实请求，不清空历史提交计数。等待中修改模型或规则也会使本次提交失效，需重新提交校验。
+
+“返回最新用户名结果 / 返回最新代码结果”优先结清对应字段最新任务，可让新 `submit` 先完成、旧结果最后返回。新成功后旧失败不追加提交或恢复错误；新失败后旧成功不追加提交或清除新错误。仍须等最新提交的两个字段都返回，单个字段返回不提交；默认“返回用户名/代码结果”继续返回最早任务。
+
+原生 `submit` 采用最新提交生效：旧提交仍等待时再次提交，使旧提交的 `onSubmit` / `onSubmitSuccess` / `onSubmitFailed` 续体失效。等待期间调用 `resetFields`（含原生 `reset`）或卸载同样使该提交失效，旧 Promise 结清后不再触发提交通知。
 
 <demo src="../example/demos/FormAsyncFields.zh-CN.tsx"></demo>
 
 ### 禁用、只读与异步确认
 
-在弹窗字段 `beforeCommit` 异步保存期间切换保存结果，或在等待期间禁用、只读或重置表单，观察草稿是否提交。
-
 <demo src="../example/demos/FormPresentationState.zh-CN.tsx"></demo>
 
 ### 异步校验的返回顺序
 
-先校验非 `admin` 用户名再校验 `admin`，先返回最新结果再返回最早结果，观察旧错误不会覆盖最新字段状态。
+主动调用 `validateField` 后可继续修改字段并发起新校验。本例用真实 Promise 规则且不访问网络，关闭自动触发，只通过按钮发起。先校验 `guest`，再校验 `admin`，先返回最新结果再返回最早结果，观察旧错误不会覆盖最新字段状态。结果文案由示例请求序号保护，“本次校验值”是校验快照，不是服务端提交。
+
+等待中可切换表单 `disabled` / `readOnly`、卸载或重新挂载异步字段、或通过 `setFields` 写入显式服务端错误，交错调用 `validate()` 与 `validateField('name')` 并按不同顺序返回结果，观察字段反馈和最新校验结果。
 
 <demo src="../example/demos/FormAsyncRace.zh-CN.tsx"></demo>
 
 ### 日期范围的跨页边界
 
-比较日期、月份、年份范围中禁用项（2027-01-01、2026-12、2100 年）的不可作为端点但可跨过的行为。
+比较日期、月份、年份范围：禁用 2027-01-01、2026-12、2100 年。禁用项不能作为端点，范围可以跨过它们；翻页后检查禁用项仍保持灰态。
 
 <demo src="../example/demos/FormFieldRangeBoundaries.zh-CN.tsx"></demo>
 
 ### 异步提交的输入归属
 
-提交等待期间修改输入后再返回旧结果，提交次数保持为 0；重新提交并返回最新结果才会触发提交通知。
+原生提交只接受本次校验期间保持有效的模型和规则。等待中修改任意模型字段（包括其他字段或改后恢复）、替换模型／规则、修改 `FormItem` 的规则／`required`／`field`，或增删已注册字段，会使本次提交失效。旧校验成功或失败都不再触发 `onSubmit`、`onSubmitSuccess`、`onSubmitFailed`，也不触发自动错误滚动；需重新提交校验最新输入。
 
 <demo src="../example/demos/FormSubmitInputs.zh-CN.tsx"></demo>
 
 ### 动态字段与重置初值
 
-复用同一个 `FormItem` 切换绑定 `a` / `b` 字段，各自保留首次绑定的初始值并在重置时恢复。
+复用同一个 `FormItem` 时，`field` 变化会自动释放旧字段注册，并注册新的非空字段；清空 `field` 会取消注册。每个字段路径在该实例内保留首次可用初值，重访字段不会用当前编辑值覆盖初值。`resetFields` 按字段克隆初值，`0`、`false`、`null` 和缺失的 `undefined` 都保留。切换身份会取消旧编辑器、清理旧反馈，并使旧字段集合的校验回调失效。
 
 <demo src="../example/demos/FormFieldIdentity.zh-CN.tsx"></demo>
 
 ## FormItem 表单项
 
+### 介绍
+
+表单项组件，负责渲染标签、校验规则和错误信息。需与 `Form`、表单控件配合使用。
+
+- 传入 `label`：外置标签布局，`Input` / `Select` 会自动关闭浮动 `hint`。
+- 不传 `label`：不渲染外置标签，控件继续使用浮动 `placeholder`。
+
 ### 外置标签
 
-传入 `label` 后使用外置标签，并通过 `layout="vertical"` 纵向排列。
+传入 `label` 后使用外置标签，并可通过 `layout="vertical"` 纵向排列。
 
 <demo src="../example/demos/FormVerticalLabel.zh-CN.tsx"></demo>
 
 ### 左右布局
 
-使用 `layout="horizontal"` 横向排列标签与控件。
+使用 `layout="horizontal"` 横向排列标签与控件，也可在单个 `FormItem` 上覆盖布局。
 
 <demo src="../example/demos/FormHorizontalLayout.zh-CN.tsx"></demo>
 
 ### 浮动 Placeholder（不写 label）
 
-不传 `label` 时不渲染外置标签，Input 继续使用浮动 placeholder。
+不传 `label` 时不渲染外置标签，`Input` 继续使用浮动 `placeholder`。
 
 <demo src="../example/demos/FormFloatingPlaceholder.zh-CN.tsx"></demo>
 
@@ -226,19 +235,19 @@
 
 ### 自定义表单控件
 
-自定义控件通过 `useFormItem` 与 `useFormErrorDescription` 接入错误态、禁用／只读继承和校验触发器。
+自定义控件通过 `useFormItem` 接入错误态和校验触发器，并调用 `useFormErrorDescription()` 将返回的 `describe(existingIds)` 绑定到交互元素的 `aria-describedby`，保留已有描述并随 `FormItem` 错误显示或清除同步错误 ID。读取 `mergedDisabled` / `mergedReadonly` / `mergedStatus` 继承 `Form` 和 `FormItem` 状态，在 `mergedStatus === 'danger'` 时绑定 `aria-invalid`，并在点击切换值后通知 `eventHandlers.onChange`。
 
 <demo src="../example/demos/FormCustomControl.zh-CN.tsx"></demo>
 
 ### 交互状态切换
 
-切换整张表单的 `disabled` 与 `readOnly` 状态，观察同一字段数据的状态继承效果。
+适用于整张表单的状态继承。调整禁用、只读，用相同数据观察变化。控制区始终可用，可以随时恢复编辑；错误外观本身不会触发表单校验。
 
 <demo src="../example/demos/FormStateLab.zh-CN.tsx"></demo>
 
 ### 桌面与移动的同场景展示
 
-点击部门、日期或时间打开弹窗，先修改后取消，再修改并确认，比较下方已提交模型。
+点击部门、日期或时间，打开 Popup。先修改后取消，再修改并确认，比较下方已提交模型。
 
 <demo src="../example/demos/FormPlatformPresentation.zh-CN.tsx"></demo>
 
@@ -250,122 +259,12 @@
 
 ### 空值标记与必填校验
 
-接口用 `-1` 表示未选择；初始校验显示必填错误，选择部门后校验通过，点击清空恢复 `-1`。
+接口用 `-1` 表示未选择。点击“校验”会显示必填错误；选择部门后再次校验通过。点击清空返回 `-1`，再次校验失败。Form 统一提供识别列表，字段单独指定清空输出；自定义校验仍收到原值。
 
 <demo src="../example/demos/FormEmptyValuesValidation.zh-CN.tsx"></demo>
 
 ### 阅读空文案与配置继承
 
-初始阅读模式下演示字段 `emptyText` 优先级（字段 > FormItem > Form），数字 `0` 仍保持可见。
+初始为阅读模式，姓名继承 Form 的默认“-”，编号使用 `FormItem` 的“未分配”，昵称使用字段的“匿名”，数量 `0` 保持可见。切换空文案只影响继承的字段；切换阅读／编辑不改模型。优先级为字段 > `FormItem` > `Form`。
 
 <demo src="../example/demos/FormReadingPlaceholders.zh-CN.tsx"></demo>
-
-## 更多示例
-
-### 通知设置与开关表单
-
-演示受控开关、表单锁定、单字段解除禁用以及原生提交和重置状态。
-
-<demo src="../example/demos/FormDemo.zh-CN.tsx"></demo>
-
-### 复杂字段与错误定位
-
-演示嵌套字段路径配置以及校验失败时的自动滚动定位。
-
-<demo src="../example/demos/FieldScroll.zh-CN.tsx"></demo>
-
-### 动态添加控件共用标签
-
-先点击单个字段标签聚焦输入框；添加电话号码后，共用可见标签为组合命名且各控件拥有独立名称。
-
-<demo src="../example/demos/FormNamedGroup.zh-CN.tsx"></demo>
-
-### 滑块标签和帮助区
-
-点击配送距离标签聚焦滑块，距离说明显示在独立的帮助区。
-
-<demo src="../example/demos/FormPortalSliderLabel.zh-CN.tsx"></demo>
-
-### 布局切换与表单项覆盖
-
-切换布局、锁定表单或查看保存值，配送备注仍按自己的设置纵向排列并可单独编辑。
-
-<demo src="../example/demos/FormLayoutState.zh-CN.tsx"></demo>
-
-### 自定义表单字段
-
-通过 `useFormItem` 与 `FormItemInstance` 在自定义原生输入框中接入单字段校验与重置。
-
-<demo src="../example/demos/FormFieldDemo.zh-CN.tsx"></demo>
-
-### 跨字段提交校验
-
-演示通过函数规则访问同表单另一字段值进行一致性校验与提交。
-
-<demo src="../example/demos/CrossFieldSubmit.zh-CN.tsx"></demo>
-
-### 独立字段校验
-
-演示使用 `MpForm.useValidation` 脱离表单实例管理单字段校验与清除。
-
-<demo src="../example/demos/FormValidationDemo.zh-CN.tsx"></demo>
-
-### 保存草稿与重置初值
-
-验证弹窗编辑未确认草稿与整表重置初值之间的协作行为。
-
-<demo src="../example/demos/ResetEditors.zh-CN.tsx"></demo>
-
-### 跨 Shadow DOM 的说明
-
-验证在 Shadow DOM 中延迟编辑滑块与表单错误提示的无障碍关联。
-
-<demo src="../example/demos/ShadowEditorDescription.zh-CN.tsx"></demo>
-
-### 跨 Shadow DOM 的选项说明
-
-验证在 Shadow DOM 中选择类控件与表单错误描述的无障碍关联。
-
-<demo src="../example/demos/ShadowChoiceDescription.zh-CN.tsx"></demo>
-
-### 跨 Shadow DOM 的 Select 搜索反馈
-
-验证在 Shadow DOM 中 `Select` 搜索提示与错误描述的关联。
-
-<demo src="../example/demos/ShadowSelectDescription.zh-CN.tsx"></demo>
-
-### 跨 Shadow DOM 的提及反馈
-
-验证在 Shadow DOM 中 `Mention` 输入提示与错误描述的关联。
-
-<demo src="../example/demos/ShadowMentionDescription.zh-CN.tsx"></demo>
-
-### 跨 Shadow DOM 的级联选择错误提示
-
-直接编辑时表单提示关联到字段；弹层编辑时由对话框承载提示，搜索框保留自身搜索语义。
-
-<demo src="../example/demos/ShadowCascaderDescription.zh-CN.tsx"></demo>
-
-### 编辑模式继承
-
-切换表单的编辑模式，第一个字段继承表单配置，第二个字段始终直接编辑。
-
-<demo src="../example/demos/FormDeferredInheritance.zh-CN.tsx"></demo>
-
-### 异步提交归属校验
-
-在异步校验等待期间切换校验规则使旧提交失效，再次提交采用新规则。
-
-<demo src="../example/demos/AsyncSubmission.zh-CN.tsx"></demo>
-
-### 隐藏后恢复校验
-
-演示字段隐藏再重新展示后的校验状态恢复行为。
-
-<demo src="../example/demos/ActivityValidation.zh-CN.tsx"></demo>
-
-### 重试字段校验
-
-演示单字段校验失败后修改输入并重试校验的流程。
-
-<demo src="../example/demos/RetryFieldValidation.zh-CN.tsx"></demo>

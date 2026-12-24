@@ -24,7 +24,7 @@ export default function EmptyMarkers() {
         <MpButton onClick={() => setQuantity(-1)}>设为 -1</MpButton>
       </MpSpace>
       <p>
-        当前模型:<output>{String(model.quantity)}</output>
+        当前模型: <output>{String(model.quantity)}</output>
       </p>
       <p>此字段清空后恢复为 0，0 仍是有效值，不会显示为空。</p>
       <MpForm layout="vertical">

@@ -1,142 +1,134 @@
 import { useMemo, useState } from "react";
 import { Message } from "@maple-design/ui-react";
 
-interface ClusterCard {
+interface DeviceItem {
   id: string;
   name: string;
-  zone: string;
-  powerKw: number;
+  status: "充电中" | "空闲" | "高负载";
   load: number;
-  active: boolean;
+  starred: boolean;
 }
 
-const initialClusters: ClusterCard[] = [
-  { id: "CL-01", name: "虹桥 T2 液冷超充集群", zone: "华东 · 上海", powerKw: 720, load: 84, active: true },
-  { id: "CL-02", name: "滨江园区光储充微网", zone: "华东 · 杭州", powerKw: 480, load: 62, active: true },
-  { id: "CL-03", name: "南山科技园换电阵列", zone: "华南 · 深圳", powerKw: 600, load: 0, active: false },
+const initialDevices: DeviceItem[] = [
+  { id: "CHG-01", name: "虹桥站 1 号液冷超充桩", status: "充电中", load: 84, starred: true },
+  { id: "CHG-02", name: "嘉定站 4 号快充终端", status: "空闲", load: 12, starred: false },
+  { id: "CHG-03", name: "深圳湾站 V2G 双向桩", status: "高负载", load: 95, starred: true },
+];
+
+const actions = [
+  { name: "下发智能降功率保护" },
+  { name: "远程拉取网关诊断日志" },
+  { name: "软重启通讯模组" },
 ];
 
 export default function ProjectCards({ detailHref }: { detailHref?: (id: string) => string } = {}) {
-  const [clusters, setClusters] = useState(initialClusters);
   const [keyword, setKeyword] = useState("");
-  const [filter, setFilter] = useState<"all" | "active" | "paused">("all");
-  const [inspecting, setInspecting] = useState<ClusterCard | null>(null);
+  const [filter, setFilter] = useState("all");
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [currentDevice, setCurrentDevice] = useState<DeviceItem | null>(null);
+  const [devices, setDevices] = useState(initialDevices);
 
-  const visible = useMemo(
+  const filtered = useMemo(
     () =>
-      clusters.filter((item) => {
-        if (keyword.trim() && !item.name.toLowerCase().includes(keyword.trim().toLowerCase())) return false;
-        if (filter === "active" && !item.active) return false;
-        if (filter === "paused" && item.active) return false;
-        return true;
+      devices.filter((d) => {
+        const kw = keyword.trim();
+        const hitKw = !kw || d.name.includes(kw) || d.id.includes(kw);
+        const hitFilter = filter === "all" || (filter === "star" ? d.starred : d.status === filter);
+        return hitKw && hitFilter;
       }),
-    [clusters, keyword, filter],
+    [devices, keyword, filter],
   );
 
-  function toggleCluster(id: string, next: boolean) {
-    setClusters((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, active: next, load: next ? 58 : 0 } : item)),
-    );
-    Message.success(`${id} 已${next ? "恢复并网投运" : "切入待机维护"}`);
+  function toggleStar(id: string) {
+    setDevices((prev) => prev.map((d) => (d.id === id ? { ...d, starred: !d.starred } : d)));
+  }
+
+  function openActions(item: DeviceItem) {
+    setCurrentDevice(item);
+    setSheetOpen(true);
+  }
+
+  function onSelectAction(action: { name: string }) {
+    if (currentDevice) {
+      Message.success(`已对 ${currentDevice.id} 执行：${action.name}`);
+    }
   }
 
   return (
     <MpSpace direction="column" block size="md">
       <MpCard>
-        <MpPageHeader title="超充与微网资源卡片">
-          掌上监控集群额定功率、实时负载水位与远程并网开关
+        <MpPageHeader title="终端设备状态卡片" showBack={false}>
+          实时负载进度监控与底部动作面板远程控制指令
         </MpPageHeader>
       </MpCard>
 
       <MpSearch
-        aria-label="搜索集群卡片"
+        aria-label="搜索终端"
         value={keyword}
-        placeholder="搜索集群名称"
-        clearable
+        placeholder="搜索终端名称或编号"
         onValueChange={(val) => setKeyword(val ?? "")}
       />
 
       <MpRadioGroup
-        aria-label="集群状态过滤"
-        editMode="direct"
+        aria-label="终端筛选"
+        value={filter}
         variant="enclosed"
         size="sm"
-        value={filter}
         options={[
-          { label: "全部集群", value: "all" },
-          { label: "并网投运", value: "active" },
-          { label: "待机维护", value: "paused" },
+          { label: "全部", value: "all" },
+          { label: "重点关注", value: "star" },
+          { label: "高负载", value: "高负载" },
         ]}
-        onValueChange={(val) => setFilter(val as typeof filter)}
+        onValueChange={(val) => setFilter(String(val ?? "all"))}
       />
 
-      {visible.length === 0 ? (
-        <MpCard>
-          <MpEmpty description="无匹配的设备集群卡片">
-            <MpButton size="sm" variant="outline" onClick={() => { setKeyword(""); setFilter("all"); }}>
-              重置过滤
-            </MpButton>
-          </MpEmpty>
-        </MpCard>
+      {filtered.length === 0 ? (
+        <MpEmpty description="暂无匹配的终端卡片" />
       ) : (
         <MpSpace direction="column" block size="sm">
-          {visible.map((item) => (
+          {filtered.map((item) => (
             <MpCard
               key={item.id}
               title={item.name}
-              subtitle={`${item.id} · ${item.zone}`}
+              subtitle={item.id}
               titleAction={
-                <MpTag size="sm" color={item.active ? "green" : "gray"}>
-                  {item.active ? "并网中" : "待机"}
+                <MpTag
+                  color={item.status === "高负载" ? "red" : item.status === "充电中" ? "brand" : "green"}
+                  size="sm"
+                >
+                  {item.status}
                 </MpTag>
               }
               footer={
                 <MpSpace align="center">
                   {detailHref && (
-                    <a className="ds-md-link" data-docs-link href={detailHref(item.id)}>
-                      档案页
-                    </a>
+                    <MpLink data-docs-link href={detailHref(item.id)} status="primary" size="sm">
+                      详情
+                    </MpLink>
                   )}
-                  <MpButton size="sm" variant="outline" onClick={() => setInspecting(item)}>
-                    遥测快照
+                  <MpButton size="sm" variant="outline" onClick={() => toggleStar(item.id)}>
+                    {item.starred ? "取消关注" : "关注"}
+                  </MpButton>
+                  <MpButton size="sm" status="primary" variant="default" onClick={() => openActions(item)}>
+                    远程指令
                   </MpButton>
                 </MpSpace>
               }
             >
-              <MpSpace direction="column" block size="sm">
-                <MpSpace align="center" style={{ justifyContent: "space-between", width: "100%" }}>
-                  <span>额定总功率：{item.powerKw} kW</span>
-                  <MpSwitch
-                    aria-label={`切换 ${item.name}`}
-                    value={item.active}
-                    onValueChange={(checked) => toggleCluster(item.id, Boolean(checked))}
-                  />
-                </MpSpace>
-                <MpProgress percent={item.load} status={item.load > 80 ? "warning" : "primary"} />
-              </MpSpace>
+              <MpProgress percent={item.load} status={item.load > 90 ? "danger" : "primary"} />
             </MpCard>
           ))}
         </MpSpace>
       )}
 
-      <MpPopup open={!!inspecting} placement="bottom" onOpenChange={(open) => !open && setInspecting(null)}>
-        {inspecting && (
-          <MpCard
-            title={`遥测快照 · ${inspecting.name}`}
-            footer={
-              <MpButton variant="outline" block onClick={() => setInspecting(null)}>
-                关闭
-              </MpButton>
-            }
-          >
-            <MpCell title="集群编号" border>{inspecting.id}</MpCell>
-            <MpCell title="所属区域" border>{inspecting.zone}</MpCell>
-            <MpCell title="额定功率" border>{inspecting.powerKw} kW</MpCell>
-            <MpCell title="实时负载率" border>{inspecting.load}%</MpCell>
-            <MpCell title="边缘网关状态">{inspecting.active ? "MQTT 在线 (18ms)" : "维护静默"}</MpCell>
-          </MpCard>
-        )}
-      </MpPopup>
+      <MpActionSheet
+        open={sheetOpen}
+        onOpenChange={setSheetOpen}
+        title={`远程控制 · ${currentDevice?.id || ""}`}
+        actions={actions}
+        safeArea
+        onSelect={onSelectAction}
+      />
     </MpSpace>
   );
 }

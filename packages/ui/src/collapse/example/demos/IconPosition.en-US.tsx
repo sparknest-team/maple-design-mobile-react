@@ -1,27 +1,17 @@
 import { useState } from "react";
 
 export default function IconPosition() {
-  const [hideIcon, setHideIcon] = useState(false);
   const [position, setPosition] = useState<"left" | "right">("left");
+  const [hideIcon, setHideIcon] = useState(false);
   return (
     <MpSpace direction="column" style={{ width: "100%" }}>
-      <MpSpace wrap align="center">
-        <MpRadio.Group
-          variant="enclosed"
-          size="sm"
-          aria-label="Icon position"
-          value={position}
-          options={[
-            { label: "Icon left", value: "left" },
-            { label: "Icon right", value: "right" },
-          ]}
-          onValueChange={next => {
-            if (next === "left" || next === "right") setPosition(next);
-          }}
-        />
-        <MpCheckbox checked={!hideIcon} onValueChange={next => setHideIcon(next !== true)}>
-          Show icon
-        </MpCheckbox>
+      <MpSpace>
+        <MpButton onClick={() => setPosition(prev => (prev === "right" ? "left" : "right"))}>
+          {position === "right" ? "Icon left" : "Icon right"}
+        </MpButton>
+        <MpButton onClick={() => setHideIcon(prev => !prev)}>
+          {hideIcon ? "Show icon" : "Hide icon"}
+        </MpButton>
       </MpSpace>
       <MpCollapse
         defaultValue={["1"]}
@@ -35,11 +25,7 @@ export default function IconPosition() {
         >
           <div>Beijing Toutiao Technology Co., Ltd.</div>
         </MpCollapse.Item>
-        <MpCollapse.Item
-          title="Beijing Toutiao Technology Co., Ltd."
-          name="2"
-          disabled
-        >
+        <MpCollapse.Item title="Beijing Toutiao Technology Co., Ltd." name="2" disabled>
           <div>Beijing Toutiao Technology Co., Ltd.</div>
         </MpCollapse.Item>
         <MpCollapse.Item title="Beijing Toutiao Technology Co., Ltd." name="3">

@@ -1,38 +1,47 @@
 import { useState } from "react";
 import { Message } from "@maple-design/ui-react";
 
-const stageTitles = ["单据创建", "出库核验", "在途运输", "场站签收"];
+interface CheckItem {
+  id: string;
+  label: string;
+  done: boolean;
+}
 
-export default function ProjectDetail() {
-  const [stage, setStage] = useState(2);
-  const [activeTab, setActiveTab] = useState<string | number>("checks");
-  const [checks, setChecks] = useState([
-    { id: "c1", label: "BMS 电芯压差小于 15mV 且绝缘检测合格", done: true },
-    { id: "c2", label: "防震锁扣与温控冷板盲插接口封签完好", done: false },
-  ]);
-  const [logs, setLogs] = useState([
-    { time: "10:30", text: "仓储专员 完成电池包 BMS 静态健康度复检" },
-    { time: "09:15", text: "孟帅 创建 100kWh 电池资产跨仓调拨单 BAT-2026-0892" },
-  ]);
+const initialChecks: CheckItem[] = [
+  { id: "c1", label: "BMS 电池管理系统通讯报文自检正常", done: true },
+  { id: "c2", label: "高压防震箱体锁扣与运输铅封完好无损", done: true },
+  { id: "c3", label: "随车调拨交接单与实物件数核对一致", done: false },
+];
 
-  const finished = stage >= stageTitles.length;
+const initialLogs = [
+  { time: "14:20", text: "吴甲明 完成上海嘉定中心仓出库绝缘复检" },
+  { time: "11:05", text: "孟帅 创建电池跨仓调拨流转单 BAT-2026-0892" },
+];
 
-  function advanceStage() {
-    if (finished) return;
-    const next = stage + 1;
-    setStage(next);
-    setLogs((prev) => [{ time: "刚刚", text: `流转节点推进至「${stageTitles[next - 1]}」` }, ...prev]);
-    Message.success(`已推进至：${stageTitles[next - 1]}`);
+export default function ProjectDetail({ listHref }: { listHref?: string } = {}) {
+  const [step, setStep] = useState(2);
+  const [checks, setChecks] = useState(initialChecks);
+  const [logs, setLogs] = useState(initialLogs);
+
+  const allDone = checks.every((c) => c.done);
+
+  function toggleItem(id: string, val: boolean) {
+    const target = checks.find((c) => c.id === id);
+    setChecks((prev) => prev.map((c) => (c.id === id ? { ...c, done: val } : c)));
+    if (target) {
+      setLogs((prev) => [{ time: "刚刚", text: `${val ? "完成核验" : "撤回核验"}：${target.label}` }, ...prev]);
+    }
   }
 
-  function toggleCheck(id: string, checked: boolean) {
-    setChecks((prev) => prev.map((item) => (item.id === id ? { ...item, done: checked } : item)));
-    const target = checks.find((item) => item.id === id);
-    if (target) {
-      setLogs((prev) => [
-        { time: "刚刚", text: `${checked ? "完成核验" : "撤回核验"}：${target.label}` },
-        ...prev,
-      ]);
+  function advance() {
+    if (!allDone) {
+      Message.warning("请先勾选完成全部现场安全核验项");
+      return;
+    }
+    if (step < 3) {
+      setStep(3);
+      setLogs((prev) => [{ time: "刚刚", text: "现场确认签收完毕，电池包已入站上架" }, ...prev]);
+      Message.success("已完成入站签收");
     }
   }
 
@@ -40,74 +49,72 @@ export default function ProjectDetail() {
     <MpSpace direction="column" block size="md">
       <MpCard>
         <MpPageHeader
-          title="电池流转单详情"
-          extra={<MpTag size="sm" color={finished ? "green" : "brand"}>{finished ? "已签收" : stageTitles[stage - 1]}</MpTag>}
+          title="电池跨仓调拨流转单详情"
+          showBack={false}
+          extra={
+            <MpTag color={step === 3 ? "green" : "brand"} size="sm">
+              {step === 3 ? "已入站签收" : "待现场核验"}
+            </MpTag>
+          }
           footer={
-            <MpButton
-              status="primary"
-              variant="default"
-              block
-              disabled={finished}
-              onClick={advanceStage}
-            >
-              {finished ? "流转已签收归档" : "推进下一流转阶段"}
-            </MpButton>
+            listHref ? (
+              <MpLink data-docs-link href={listHref} status="primary" size="sm">
+                返回查询列表页
+              </MpLink>
+            ) : undefined
           }
         >
-          BAT-2026-0892 · 100kWh 液冷动力电池包跨仓调拨
+          单据编号 BAT-2026-0892 · 100kWh 长续航电池资产调拨
         </MpPageHeader>
       </MpCard>
 
-      <MpCard title="生命周期流转进度">
-        <MpSteps
-          orientation="vertical"
-          modelValue={stage}
-          status={finished ? "finish" : "process"}
-        >
-          <MpSteps.Step title="单据创建" description="09:15 · 孟帅 发起跨仓调拨立项单" />
-          <MpSteps.Step title="出库核验" description="昆山区域中心仓完成 BMS 与气密性检测" />
-          <MpSteps.Step title="在途运输" description="干线冷链专车 GPS 温控遥测回传中" />
-          <MpSteps.Step title="场站签收" description="上海虹桥枢纽换电站扫码入仓上架" />
-        </MpSteps>
-      </MpCard>
+      <MpSection title="流转阶段进度">
+        <MpCard>
+          <MpSteps orientation="vertical" modelValue={step} status={step === 3 ? "finish" : "process"}>
+            <MpStep description="上海嘉定中心仓已完成出库扫码与装车">调拨单立项与出库复检</MpStep>
+            <MpStep description="接收站工程师核对 BMS 状态、铅封与随车单据">到达场站现场安全核验</MpStep>
+            <MpStep description="确认签收并同步更新换电站可用电池台账">场站入库签收与上架</MpStep>
+          </MpSteps>
+        </MpCard>
+      </MpSection>
 
-      <MpCard title="基础档案">
-        <MpCell title="调拨单号" border>BAT-2026-0892</MpCell>
-        <MpCell title="资产规格" border>100kWh 长续航液冷电池包</MpCell>
-        <MpCell title="调出仓库" border>昆山区域中心仓 (A-04)</MpCell>
-        <MpCell title="目标场站" border>上海虹桥枢纽换电站</MpCell>
-        <MpCell title="押运负责人" border>孟帅</MpCell>
-        <MpCell title="电池健康度">98.6% SOH</MpCell>
-      </MpCard>
+      <MpSection title="资产基础档案">
+        <MpCard>
+          <MpCell title="电池包规格" border>100kWh 长续航动力电池包</MpCell>
+          <MpCell title="调出仓库" border>上海嘉定中心备件仓</MpCell>
+          <MpCell title="接收场站" border>苏州工业园综合换电站</MpCell>
+          <MpCell title="现场交接负责人">孟帅（华东运维组）</MpCell>
+        </MpCard>
+      </MpSection>
 
       <MpCard>
-        <MpTabs value={activeTab} onValueChange={setActiveTab}>
-          <MpTabs.TabPane name="checks" title={`安全核验 (${checks.filter((c) => c.done).length}/${checks.length})`}>
-            <MpSpace direction="column" block size="sm" style={{ paddingTop: 12 }}>
-              {checks.map((item) => (
-                <MpCheckbox
-                  key={item.id}
-                  checked={item.done}
-                  onValueChange={(val) => toggleCheck(item.id, Boolean(val))}
-                >
+        <MpTabs defaultValue="checks" tabListAriaLabel="详情记录">
+          <MpTabPane name="checks" title="现场安全核验清单">
+            {checks.map((item) => (
+              <MpCell key={item.id} border>
+                <MpCheckbox checked={item.done} onValueChange={(v) => toggleItem(item.id, Boolean(v))}>
                   {item.label}
                 </MpCheckbox>
+              </MpCell>
+            ))}
+          </MpTabPane>
+          <MpTabPane name="logs" title="审计与流转轨迹">
+            <MpTimeline>
+              {logs.map((log, idx) => (
+                <MpTimelineItem key={idx} label={log.time}>
+                  {log.text}
+                </MpTimelineItem>
               ))}
-            </MpSpace>
-          </MpTabs.TabPane>
-          <MpTabs.TabPane name="timeline" title={`审计流水 (${logs.length})`}>
-            <div style={{ paddingTop: 12 }}>
-              <MpTimeline>
-                {logs.map((log, idx) => (
-                  <MpTimelineItem key={idx} label={log.time}>
-                    {log.text}
-                  </MpTimelineItem>
-                ))}
-              </MpTimeline>
-            </div>
-          </MpTabs.TabPane>
+            </MpTimeline>
+          </MpTabPane>
         </MpTabs>
       </MpCard>
+
+      <MpSafeArea edges={["bottom"]}>
+        <MpButton status="primary" variant="default" block disabled={step >= 3} onClick={advance}>
+          {step >= 3 ? "已完成场站入库签收" : "确认核验通过并入站签收"}
+        </MpButton>
+      </MpSafeArea>
     </MpSpace>
   );
 }

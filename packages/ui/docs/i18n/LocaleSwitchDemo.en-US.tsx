@@ -7,13 +7,13 @@ export default function LocaleSwitchDemo() {
   const [english, setEnglish] = useState(true);
 
   return (
-    <section>
-      <button type="button" aria-pressed={english} onClick={() => setEnglish(value => !value)}>
+    <MpSpace direction="column" align="flex-start" size="sm" block>
+      <MpButton aria-pressed={english} onClick={() => setEnglish(value => !value)}>
         Use English for the alert
-      </button>
+      </MpButton>
       <MpLocaleProvider locale={english ? "en-US" : "zh-CN"} messages={messages}>
         <MpAlert closable status="success">Delivery preferences saved.</MpAlert>
       </MpLocaleProvider>
-    </section>
+    </MpSpace>
   );
 }

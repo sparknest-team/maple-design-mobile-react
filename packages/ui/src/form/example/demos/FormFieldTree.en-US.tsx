@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { enUS } from "@maple-design/ui-react/locale";
 import type { CascaderOption, CascaderModel } from "@maple-design/ui-react/cascader";
 
@@ -42,6 +42,22 @@ type Model = {
   trees: CascaderModel | null | undefined;
 };
 
+const outputStyle: CSSProperties = {
+  boxSizing: "border-box",
+  width: "100%",
+  maxHeight: 240,
+  margin: 0,
+  padding: 12,
+  overflow: "auto",
+  whiteSpace: "pre-wrap",
+  overflowWrap: "anywhere",
+  borderRadius: 6,
+  background: "var(--mp-color-fill-1)",
+  color: "var(--mp-color-text-2)",
+  fontSize: 12,
+  lineHeight: 1.6,
+};
+
 export default function FormFieldTree() {
   const [editMode, setEditMode] = useState<EditMode>("popup");
   const [model, setModel] = useState<Model>({ region: "shanghai", regions: ["shanghai", "hangzhou"],
@@ -49,7 +65,7 @@ export default function FormFieldTree() {
 
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
-      <section aria-label="Hierarchical fields">
+      <section aria-label="Hierarchical fields" style={{ display: "grid", gap: 16 }}>
         <MpForm.Item layout="vertical" label="Field presentation">
           <MpRadioGroup aria-label="Field presentation" options={presentations}
             variant="enclosed" size="sm" value={editMode} editMode="direct"
@@ -75,7 +91,7 @@ export default function FormFieldTree() {
               onValueChange={trees => setModel(previous => ({ ...previous, trees }))}/>
           </MpForm.Item>
         </MpForm>
-        <pre aria-label="Current model">{JSON.stringify(model, null, 2)}</pre>
+        <pre aria-label="Current model" style={outputStyle}>{JSON.stringify(model, null, 2)}</pre>
       </section>
     </MpLocaleProvider>
   );

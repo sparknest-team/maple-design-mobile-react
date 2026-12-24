@@ -50,17 +50,16 @@ export default function ServiceWindow() {
   return <div>
     <MpTimeRange aria-label="跨午夜服务时段" value={window} onValueChange={setWindow}
       clearable emptyValue={() => []} rangeGrouping="endpoint" format="HH:mm" step={{minute: 30}} showNextDay showNowButton={false}/>
-    <form onSubmit={event => {
-      event.preventDefault();
+    <MpForm onSubmit={(_result, event) => {
       const hours = new FormData(event.currentTarget).getAll("openingHours");
       setSavedHours(hours.join(" – "));
     }}>
       <MpTimeRange name="openingHours" required editMode="direct" rangeGrouping="endpoint" inputEditable format="HH:mm" defaultValue={["09:00", "17:30"]}
         renderSeparator={() => <span>至</span>}
         placeholder={["营业开始时间", "营业结束时间"]}/>
-      <button type="submit">保存时段</button>
+      <MpButton htmlType="submit" status="primary">保存时段</MpButton>
       <output>{savedHours}</output>
-    </form>
+    </MpForm>
     <output>{window?.join(" – ")}</output>
   </div>;
 }

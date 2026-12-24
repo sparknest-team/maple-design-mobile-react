@@ -1,7 +1,15 @@
+import type { CSSProperties } from "react";
+
 const labelStyle = {
   color: "var(--mp-color-text-3)",
   fontSize: "var(--mp-font-size-sm)",
 };
+
+const customImageAvatarStyle = {
+  "--mp-avatar-text-padding-inline": "0px",
+  overflow: "hidden",
+} as CSSProperties;
+
 export default function AvatarImageSources() {
   return (
     <MpSpace align="center" size={16} wrap>
@@ -19,10 +27,22 @@ export default function AvatarImageSources() {
         <span style={labelStyle}>方形图片</span>
       </MpSpace>
       <MpSpace direction="column" align="center" size={8}>
-        <MpAvatar size={48}>
-          <img src="https://maple.show/vue/cat.jpg" alt="默认插槽中的图片" />
+        <MpAvatar
+          size={48}
+          autoFixFontSize={false}
+          style={customImageAvatarStyle}
+        >
+          <MpImage
+            src="https://maple.show/vue/cat.jpg"
+            alt="默认插槽中的图片"
+            width={48}
+            height={48}
+            radius="50%"
+            objectFit="cover"
+            previewDisabled
+          />
         </MpAvatar>
-        <span style={labelStyle}>默认插槽 img</span>
+        <span style={labelStyle}>自定义子图片</span>
       </MpSpace>
     </MpSpace>
   );

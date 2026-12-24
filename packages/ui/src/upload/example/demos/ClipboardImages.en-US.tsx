@@ -1,43 +1,73 @@
-import { useState, type ClipboardEvent } from "react";
-import { useUploader, type UploadRejectedReason } from "@maple-design/ui-react/upload";
+import { useState, type ClipboardEvent } from 'react'
+import { useUploader, type UploadFileItem } from '@maple-design/ui-react/upload'
 
-const labels: Partial<Record<UploadRejectedReason, string>> = {
-  "max-files": "Accepts up to 3 images", "max-file-size": "Each image must be at most 1 MiB", accept: "Only image files are accepted",
-};
+const rejectionMessages: Record<string, string> = {
+  'max-files': 'Up to 3 images',
+  'max-file-size': 'Each image must be at most 1 MiB',
+  accept: 'Images only',
+}
 
 export default function ClipboardImages() {
-  const [error, setError] = useState("");
-  const uploader = useUploader({
-    accept: "image/*", maxFiles: 3, maxFileSize: 1024 * 1024, autoUpload: false,
-    onRejected: files => setError(files.map(({ reason }) => labels[reason] ?? "The file could not be read").join(" · ")),
-  });
+  const [files, setFiles] = useState<UploadFileItem[]>([])
+  const [message, setMessage] = useState('')
 
-  function add(files: File[]) {
-    setError("");
-    void uploader.addFiles(files);
-  }
+  const uploader = useUploader({
+    value: files,
+    onValueChange: setFiles,
+    accept: 'image/*',
+    maxFiles: 3,
+    maxFileSize: 1024 * 1024,
+    autoUpload: false,
+    onRejected: (rejected) => {
+      setMessage(
+        rejected.map((item) => rejectionMessages[item.reason] ?? 'Unable to read the file; choose again').join(', '),
+      )
+    },
+  })
 
   function paste(event: ClipboardEvent<HTMLTextAreaElement>) {
-    const files = Array.from(event.clipboardData.files);
-    if (!files.length) return;
-    event.preventDefault();
-    add(files);
+    const incoming = Array.from(event.clipboardData?.files ?? [])
+    if (!incoming.length) {
+      return
+    }
+    event.preventDefault()
+    setMessage('')
+    void uploader.addFiles(incoming)
+  }
+
+  function addExample() {
+    setMessage('')
+    void uploader.addFiles([
+      new File(['<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"/>'], 'local-example.svg', {
+        type: 'image/svg+xml',
+      }),
+    ])
+  }
+
+  function reset() {
+    uploader.reset()
+    setMessage('')
   }
 
   return (
-    <section aria-label="Clipboard images">
-      <MpSpace direction="column" size={12}>
-        <MpTextarea editMode="direct" aria-label="Paste an image or text" placeholder="Paste an image or text here" onPaste={paste} />
-        <MpSpace wrap size={8}>
-          <MpButton onClick={() => {
-            const image = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><rect width="24" height="24" fill="#2563eb"/></svg>';
-            add([new File([image], "local-example.svg", { type: "image/svg+xml" })]);
-          }}>Add a sample image</MpButton>
-          <MpButton variant="outline" onClick={() => { uploader.reset(); setError(""); }}>Clear attachments</MpButton>
-        </MpSpace>
-        <p role="status" style={{ margin: 0 }}>Files accepted {uploader.fileList.length} · {error}</p>
-        <ul style={{ margin: 0 }}>{uploader.fileList.map(file => <li key={file.uid}>{file.name}</li>)}</ul>
+    <MpSpace direction="column">
+      <p>
+        Paste clipboard images into the field. Up to 3 images, each at most 1 MiB. Files stay local; ordinary text input
+        is unchanged.
+      </p>
+      <MpTextarea placeholder="Paste images or text here" onPaste={paste} />
+      <MpSpace wrap>
+        <MpButton onClick={addExample}>Add a sample image</MpButton>
+        <MpButton onClick={reset}>Clear files</MpButton>
       </MpSpace>
-    </section>
-  );
+      <p role="status">
+        Accepted {files.length} files.{message ? ` ${message}` : ''}
+      </p>
+      <ul>
+        {files.map((file) => (
+          <li key={file.uid}>{file.name}</li>
+        ))}
+      </ul>
+    </MpSpace>
+  )
 }

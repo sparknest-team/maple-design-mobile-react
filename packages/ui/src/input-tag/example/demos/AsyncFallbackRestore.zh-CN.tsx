@@ -1,53 +1,61 @@
 import { useEffect, useRef, useState } from "react";
 import type { InputTagValue } from "@maple-design/ui-react/input-tag";
 
-const ids = ["alex", "sam"];
-const labels = ["王小明", "李思"];
-const directory = new Map(ids.map((id, index) => [id, labels[index]]));
+const initialIds = ["shuai.meng", "xiaoming", "lisi"];
+const directory: Record<string, string> = {
+  "shuai.meng": "孟帅",
+  xiaoming: "小明",
+  lisi: "李四",
+};
 
 export default function AsyncFallbackRestore() {
-  const [members, setMembers] = useState<InputTagValue>(ids);
-  const [saved, setSaved] = useState<InputTagValue>(ids);
-  const [names, setNames] = useState<ReadonlyMap<string, string>>(directory);
+  const [values, setValues] = useState<InputTagValue>(initialIds);
+  const [saved, setSaved] = useState<InputTagValue>(initialIds);
+  const [names, setNames] = useState<Record<string, string>>(directory);
   const [generation, setGeneration] = useState(0);
-  const [read, setRead] = useState(false);
+  const [readPretty, setReadPretty] = useState(false);
+  const [loading, setLoading] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
   useEffect(() => () => clearTimeout(timer.current), []);
 
   function saveAndReload() {
-    const snapshot = Array.isArray(members) ? [...members] : members;
+    const snapshot = Array.isArray(values) ? [...values] : values;
     setSaved(snapshot);
-    setMembers(snapshot);
-    setGeneration(value => value + 1);
-    setNames(new Map());
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setNames(directory), 1500);
+    setNames({});
+    setValues(snapshot);
+    setGeneration((current) => current + 1);
+    setLoading(true);
+    timer.current = setTimeout(() => {
+      setNames(directory);
+      setLoading(false);
+    }, 1500);
   }
 
   return (
-    <MpSpace direction="column" style={{ width: "100%" }} size={12}>
-      <p style={{ margin: 0 }}>保存并重新加载。名称返回前显示 ID，读写切换会保留当前选择。</p>
+    <MpSpace direction="column" style={{ width: "100%" }} size={12} data-demo="input-tag-async-fallback-restore">
+      <p style={{ margin: 0 }}>模拟保存后重新初始化：请求期间先显示 ID，姓名返回后自动更新。</p>
       <MpInputTag
         key={generation}
-        editMode="direct"
         aria-label="成员"
-        value={members}
-        onValueChange={setMembers}
-        readPretty={read}
-        fallbackOption={value => {
-          const label = names.get(String(value));
+        value={values}
+        onValueChange={setValues}
+        readPretty={readPretty}
+        fallbackOption={(value) => {
+          const label = names[String(value)];
           return label === undefined ? undefined : { value, label };
         }}
       />
-      <MpSpace wrap size={12}>
-        <MpButton onClick={saveAndReload}>保存并重新加载</MpButton>
-        <MpButton variant="outline" onClick={() => setRead(value => !value)}>
-          {read ? "切换到编辑态" : "切换到阅读态"}
+      <MpSpace wrap>
+        <MpButton onClick={saveAndReload}>模拟保存并重新加载</MpButton>
+        <MpButton onClick={() => setReadPretty((current) => !current)}>
+          {readPretty ? "切换到编辑态" : "切换到阅读态"}
         </MpButton>
       </MpSpace>
-      <div role="status">{names.size ? "名称已加载" : "正在加载名称…"}</div>
+      <div role="status">{loading ? "正在加载姓名…" : "姓名已加载"}</div>
       <div>
-        已保存的 ID <code>{JSON.stringify(saved)}</code>
+        模拟保存值：<code data-saved-value>{JSON.stringify(saved)}</code>
       </div>
     </MpSpace>
   );

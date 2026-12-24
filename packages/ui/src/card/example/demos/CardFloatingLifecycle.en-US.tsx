@@ -1,36 +1,65 @@
-import { useState } from "react";
-import { enUS } from "@maple-design/ui-react/locale";
+import { Activity, useState } from "react";
 
 export default function CardFloatingLifecycle() {
   const [active, setActive] = useState(true);
   const [mounted, setMounted] = useState(true);
   const [floating, setFloating] = useState(false);
   const [ripple, setRipple] = useState(true);
-  const [animate, setAnimate] = useState(true);
+  const [duration, setDuration] = useState(250);
+
   return (
-    <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
-      <section>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
-          <MpButton size="sm" onClick={() => setFloating(value => !value)}>Toggle floating</MpButton>
-          <MpButton size="sm" onClick={() => setActive(value => !value)}>{active ? "Suspend card" : "Resume card"}</MpButton>
-          <MpButton size="sm" onClick={() => setMounted(value => !value)}>{mounted ? "Unmount card" : "Mount card"}</MpButton>
-          <MpCheckbox checked={ripple} onValueChange={next => setRipple(next === true)}>Wait for ripple</MpCheckbox>
-          <MpCheckbox checked={animate} onValueChange={next => setAnimate(next === true)}>Animate</MpCheckbox>
-        </div>
-        <div hidden={!active}>
-          {mounted && <MpCard title="Floating lifecycle" floating={active && floating} onFloatingChange={setFloating}
-            ripple={ripple} floatingDuration={animate ? 250 : 0}
+    <div>
+      <MpSpace wrap>
+        <MpButton onClick={() => setFloating((value) => !value)}>Float</MpButton>
+        <MpButton onClick={() => setActive((value) => !value)}>Deactivate and reactivate</MpButton>
+        <MpButton onClick={() => setMounted((value) => !value)}>Unmount and mount</MpButton>
+        <MpButton onClick={() => setRipple((value) => !value)}>Ripple wait</MpButton>
+        <MpButton onClick={() => setDuration((value) => (value ? 0 : 250))}>Zero and default duration</MpButton>
+      </MpSpace>
+      <p>
+        Toggle floating rapidly, suspend during 500ms ripple wait or layout settlement, then activate. Old tasks must not reset a newer phase.
+      </p>
+      {mounted && (
+        <Activity mode={active ? "visible" : "hidden"}>
+          <MpCard
+            floating={active && floating}
+            onFloatingChange={setFloating}
+            ripple={ripple}
+            floatingDuration={duration}
+            title="Floating lifecycle"
             floatingContent={
-              <div>
-                <label>Draft note <MpInput editMode="direct" defaultValue="Awaiting review" /></label>{" "}
-                <MpButton size="sm" onClick={() => setActive(false)}>Suspend card</MpButton>{" "}
-                <MpButton size="sm" onClick={() => setMounted(false)}>Unmount card</MpButton>
-              </div>
-            }>
-            Expand the card to inspect the draft and its focus.
-          </MpCard>}
-        </div>
-      </section>
-    </MpLocaleProvider>
+              <MpSpace wrap>
+                <MpButton
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setFloating(false);
+                  }}
+                >
+                  Collapse
+                </MpButton>
+                <MpButton
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setActive(false);
+                  }}
+                >
+                  Deactivate
+                </MpButton>
+                <MpButton
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setMounted(false);
+                  }}
+                >
+                  Unmount
+                </MpButton>
+              </MpSpace>
+            }
+          >
+            Card content
+          </MpCard>
+        </Activity>
+      )}
+    </div>
   );
 }

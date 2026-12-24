@@ -7,28 +7,21 @@ const initialItems = [
 ];
 
 export default function ProgressGroupDemo() {
+  const [items, setItems] = useState(initialItems);
   const [max, setMax] = useState(100);
-  const [visible, setVisible] = useState(true);
   const [tooltip, setTooltip] = useState(true);
-  const items = visible ? initialItems : [];
   return (
     <MpSpace direction="column" size="24px" data-demo-capacity>
-      <MpSpace wrap align="center">
-        <MpRadio.Group
-          variant="enclosed"
-          size="sm"
-          aria-label="Capacity"
-          value={max}
-          options={[
-            { label: "Capacity 100", value: 100 },
-            { label: "Capacity 200", value: 200 },
-          ]}
-          onValueChange={next => {
-            if (next === 100 || next === 200) setMax(next);
-          }}
-        />
-        <MpCheckbox checked={visible} onValueChange={next => setVisible(next === true)}>Show data</MpCheckbox>
-        <MpCheckbox checked={tooltip} onValueChange={next => setTooltip(next === true)}>Show tooltips</MpCheckbox>
+      <MpSpace wrap>
+        <MpButton onClick={() => setMax(current => (current === 100 ? 200 : 100))}>
+          Capacity: {max}
+        </MpButton>
+        <MpButton onClick={() => setItems(current => (current.length ? [] : initialItems))}>
+          {items.length ? "Clear data" : "Restore data"}
+        </MpButton>
+        <MpButton onClick={() => setTooltip(current => !current)}>
+          Tooltips: {tooltip ? "on" : "off"}
+        </MpButton>
       </MpSpace>
       <MpProgressGroup items={items} max={max} tooltip={tooltip} showText aria-label="Capacity line" />
       <MpProgressGroup mode="circle" items={items} max={max} tooltip={tooltip} showText aria-label="Capacity circle" />

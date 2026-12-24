@@ -8,11 +8,17 @@ export default function ShippingSection() {
   const [variant, setVariant] = useState<SectionVariant>("outline");
   return <MpSection title="配送地址" description="此订单的收货地点" headingLevel={2} variant={variant}
     showMarker markerPlacement="section" extra={
-      <select aria-label="分组风格" value={variant}
-        onChange={event => setVariant(event.target.value === "tonal" ? "tonal" : "outline")}>
-        <option value="outline">描边</option>
-        <option value="tonal">浅色</option>
-      </select>
+      <MpSelect
+        editMode="direct"
+        clearable={false}
+        aria-label="分组风格"
+        value={variant}
+        options={[
+          { label: "描边", value: "outline" },
+          { label: "浅色", value: "tonal" },
+        ]}
+        onValueChange={value => setVariant(value === "tonal" ? "tonal" : "outline")}
+      />
     }>
     北门前台
   </MpSection>;

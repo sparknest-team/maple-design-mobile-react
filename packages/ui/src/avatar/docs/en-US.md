@@ -28,7 +28,7 @@ export default function Reviewers() {
         <MpAvatar>Ada</MpAvatar><MpAvatar>Kai</MpAvatar><MpAvatar>Jo</MpAvatar>
       </MpAvatarGroup>
       <MpPopover title="Review status" content="Waiting for feedback.">
-        <button type="button">View status</button>
+        <MpButton>View status</MpButton>
       </MpPopover>
     </section>
   );
@@ -51,9 +51,9 @@ export default function ProfileImageFallback() {
     <div>
       <MpAvatar size={48} imageUrl={useBackup ? backup : broken} alt="Ada’s profile photo"
         errorContent={<span role="img" aria-label="Ada’s profile photo">AL</span>} />
-      <button type="button" onClick={() => setUseBackup(value => !value)}>
+      <MpButton onClick={() => setUseBackup(value => !value)}>
         {useBackup ? "Try broken photo" : "Load backup photo"}
-      </button>
+      </MpButton>
     </div>
   );
 }

@@ -22,7 +22,7 @@ export default function RangeWheelSteps() {
         step={step}
         style={{ width: "100%", maxWidth: 360 }}
       />
-      <span>{Array.isArray(value) ? value.join(" / ") : String(value ?? "")}</span>
+      <span>{JSON.stringify(value)}</span>
     </MpSpace>
   );
 }

@@ -1,14 +1,22 @@
+Select files by clicking or dragging, with image lists, previews and controlled uploads. Examples use local files and simulated requests.
+
 ## Basic examples
 
 ### Basic usage
+
+Choose one or more local files and remove them from the list. Without `action` / `customRequest`, files are read locally without requests.
 
 <demo src="../example/demos/Basic.en-US.tsx"></demo>
 
 ### List types
 
+Switch between `text`, `picture` and `picture-card` using the same file list. Add or remove files, then switch layouts without losing the selection.
+
 <demo src="../example/demos/ListTypes.en-US.tsx"></demo>
 
 ### Upload trigger position
+
+Switch the entry between before and after the file list, then compare the three list types. The default places the entry after the list. Switching position keeps the selected files and their order.
 
 <demo src="../example/demos/TriggerPosition.en-US.tsx"></demo>
 
@@ -16,27 +24,35 @@
 
 ### Appearance configuration comparison
 
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
 <demo src="../example/demos/Appearance.en-US.tsx"></demo>
 
 ## Selection and validation
 
 ### Drag and drop
 
+Click the drop zone or drag images into it, then click a thumbnail to preview. Touch devices can use the file picker.
+
 <demo src="../example/demos/DragAndDrop.en-US.tsx"></demo>
 
 ### File validation
 
-Accepts up to three images of 2 MiB each.
+Accept images only, up to 3 files and 2 MiB per image. Rejections show a reason; remove an image to make room for another.
 
 <demo src="../example/demos/Validation.en-US.tsx"></demo>
 
 ### Single file and replacement
 
-Replacement remains available at the file limit. An accepted replacement keeps the original list position.
+Use `maxFiles={1}` with `reupload`. Click the replacement action to choose a new image; the list keeps one file.
 
 <demo src="../example/demos/Replacement.en-US.tsx"></demo>
 
 ### Select a directory
+
+Select a folder to list its files. Use ordinary multiple selection on browsers or devices without directory support.
+
+For photos, use `accept="image/*"`. Leave `capture` unset or set `capture={false}` to keep the system file/photo picker. Use `capture` only for direct camera capture; available choices depend on the browser and device.
 
 <demo src="../example/demos/Directory.en-US.tsx"></demo>
 
@@ -44,17 +60,19 @@ Replacement remains available at the file limit. An accepted replacement keeps t
 
 ### Image and video preview
 
-Choose an image or video. Open the preview from the file list.
+Preview the included image, or select a local video and click its thumbnail to play it. Turn preview off to disable the built-in viewer.
 
 <demo src="../example/demos/Media.en-US.tsx"></demo>
 
 ### Readonly, disabled and reading mode
 
-In read-only mode, the sample file can still be downloaded. Switch to Disabled to verify that the download action is unavailable.
+Switch the same data between editable, readonly, disabled and reading modes. Readonly keeps preview; disabled blocks interaction; reading mode shows the value without the upload editor.
 
 <demo src="../example/demos/States.en-US.tsx"></demo>
 
 ### Custom trigger and preview
+
+Customize the trigger and remove action with `renderTrigger` and `renderRemoveButton`, and use the `onPreview` callback to open a custom preview Dialog.
 
 <demo src="../example/demos/CustomSurface.en-US.tsx"></demo>
 
@@ -62,15 +80,21 @@ In read-only mode, the sample file can still be downloaded. Switch to Disabled t
 
 ### Manual upload, progress and retry
 
-Choose files or add a sample, then start the upload. Cancel a transfer or simulate a failure on the first attempt and retry.
+Choose files or add a sample, then start uploading. Cancel active uploads and retry a simulated first failure. A local timer simulates requests without sending files.
+
+`beforeUpload` returning `false` or resolving to `false` is a business veto: no transport starts, the item stays `ready`, and neither `onError` nor `onRejected` is emitted. Throwing or rejecting is a preparation failure: no transport starts, the item becomes `error`, and the existing `onError(item)` callback reports the original cause as `item.error` exactly once. This callback covers preparation and transport failures; it does not imply an HTTP request was sent. Both outcomes permit a later submission with a valid hook result. Notification return Promises do not hold the preparation task open. Obsolete or canceled attempts cannot report a new `error`.
 
 <demo src="../example/demos/Manual.en-US.tsx"></demo>
 
 ### Confirm before removing
 
+Removing a file opens a confirmation Dialog. Cancel keeps the file; confirm removes it.
+
 <demo src="../example/demos/ConfirmRemove.en-US.tsx"></demo>
 
 ### Externally managed upload state
+
+Manage progress and results through the `onRead` callback. Add a sample and complete it to see the controlled list update; no built-in request is used.
 
 <demo src="../example/demos/ExternalQueue.en-US.tsx"></demo>
 
@@ -78,62 +102,18 @@ Choose files or add a sample, then start the upload. Cancel a transfer or simula
 
 ### External upload button
 
+Hide the built-in trigger and call `chooseFile()` from an external button. Place the button before or after the list without changing the files.
+
 <demo src="../example/demos/ExternalTrigger.en-US.tsx"></demo>
 
 ### Upload in a Dialog
+
+Open a Dialog to select or drop images and preview them. Closing keeps the selection so you can continue next time.
 
 <demo src="../example/demos/DialogUpload.en-US.tsx"></demo>
 
 ### Paste clipboard images
 
+Paste images into the input area and use `useUploader.addFiles` to reuse reading and validation. Ordinary text keeps its native input behavior.
+
 <demo src="../example/demos/ClipboardImages.en-US.tsx"></demo>
-
-## Additional examples
-
-### Approve after accept filtering
-
-<demo src="../example/demos/InvoiceIntake.en-US.tsx"></demo>
-
-### Review attachment count
-
-<demo src="../example/demos/UploadDemo.en-US.tsx"></demo>
-
-### Help outside the trigger
-
-The help text is rendered in a Portal outside the upload trigger. Clicking it leaves the request count at zero. The help button calls `chooseFile` directly, and clicking the upload trigger goes through `requestChoose`.
-
-<demo src="../example/demos/PortalTriggerHelp.en-US.tsx"></demo>
-
-### Cancel and retry after hiding
-
-<demo src="../example/demos/UploadPauseAndRetry.en-US.tsx"></demo>
-
-### Replacing an attachment during confirmation
-
-Click Delete for the draft invoice, then replace it with the final invoice and click Delete again. You can approve each removal separately. Only approving the final invoice removes the current attachment.
-
-<demo src="../example/demos/ReplacePendingRemoval.en-US.tsx"></demo>
-
-### Accept or discard an upload proposal
-
-A file is submitted once the application accepts it. Discarding the proposal preserves the accepted list.
-
-<demo src="../example/demos/StagedUpload.en-US.tsx"></demo>
-
-### Save and cancel attachment drafts
-
-Confirm to save the draft or cancel to keep the saved list.
-
-<demo src="../example/demos/UploadEditorDemo.en-US.tsx"></demo>
-
-### Preview the requested image
-
-Open the green image and navigate to the blue image in the gallery. Open the external orange image to see it on its own.
-
-<demo src="../example/demos/UploadExactPreview.en-US.tsx"></demo>
-
-### Resume a local image
-
-This example uses React 19.2. Add a local image, hide the attachment area and show it again. Open the same image in the preview, then remove it from the list to release its local URL.
-
-<demo src="../example/demos/UploadRetainedLocalImage.en-US.tsx"></demo>

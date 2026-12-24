@@ -1,16 +1,32 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
+
+const cellStyle: CSSProperties = {
+  boxSizing: "border-box",
+  padding: 12,
+  minWidth: 0,
+  borderRadius: 4,
+  background: "var(--mp-color-primary)",
+  color: "var(--mp-color-white)",
+  textAlign: "center",
+  overflowWrap: "anywhere",
+};
 
 export default function ColOrder() {
-  const [reordered, setReordered] = useState(false);
+  const [reverse, setReverse] = useState(false);
+
   return (
-    <section>
-      <MpCheckbox checked={reordered} onValueChange={next => setReordered(next === true)}>调整偏移和顺序</MpCheckbox>
-      <MpRow gutter={0} role="group" aria-label="列顺序">
-        <MpCol span={8} order={0}><MpButton size="sm">查看摘要</MpButton></MpCol>
-        <MpCol span={8} offset={reordered ? 2 : 0} order={reordered ? -1 : 0}>
-          <MpButton size="sm">批准交付</MpButton>
-        </MpCol>
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
+        <MpSwitch value={reverse} aria-label="倒序排列" onValueChange={value => setReverse(Boolean(value))} />
+        <span>倒序排列</span>
+      </div>
+      <MpRow gutter={12}>
+        {[1, 2, 3].map(i => (
+          <MpCol key={i} span={8} order={reverse ? 3 - i : 0}>
+            <div style={cellStyle}>{i}</div>
+          </MpCol>
+        ))}
       </MpRow>
-    </section>
+    </div>
   );
 }

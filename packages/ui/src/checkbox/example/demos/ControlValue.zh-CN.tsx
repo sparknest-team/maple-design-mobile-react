@@ -14,7 +14,7 @@ export default function ControlValue() {
       <MpButton size="sm" onClick={() => control.current?.focus()}>聚焦</MpButton>
       <MpButton size="sm" onClick={() => setValue(false)}>重置</MpButton>
     </MpSpace>
-    <p>数组模型：{JSON.stringify(selected, null, 2)}</p>
+    <p>数组模型：{JSON.stringify(selected)}</p>
     <MpCheckbox checked={selected} value={0} onValueChange={next => setSelected(Array.isArray(next) ? next : [])}>数值 0</MpCheckbox>
     <MpCheckbox checked={selected} value={false} onValueChange={next => setSelected(Array.isArray(next) ? next : [])}>布尔 false</MpCheckbox>
     <p>只读允许聚焦，禁用不允许操作；Enter/空格只影响当前控件。</p>

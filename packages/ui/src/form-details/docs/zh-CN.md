@@ -7,10 +7,20 @@ import { useState } from "react";
 
 export default function OrderNote() {
   const [note, setNote] = useState("");
-  return <section>
-    <label>订单备注 <input value={note} onChange={event => setNote(event.target.value)} /></label>
-    <MpFormDetails errorMessage={note.length > 12 ? "请将备注控制在 12 个字符以内。" : ""} extraMessage={`${note.length} / 12`}/>
-  </section>;
+  return (
+    <section>
+      <MpInput
+        aria-label="订单备注"
+        placeholder="订单备注"
+        value={note}
+        onValueChange={(value) => setNote(value ?? "")}
+      />
+      <MpFormDetails
+        errorMessage={note.length > 12 ? "请将备注控制在 12 个字符以内。" : ""}
+        extraMessage={`${note.length} / 12`}
+      />
+    </section>
+  );
 }
 ```
 

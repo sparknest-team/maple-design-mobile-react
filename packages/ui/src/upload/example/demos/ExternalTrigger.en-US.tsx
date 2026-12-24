@@ -1,40 +1,51 @@
-import { useRef, useState } from "react";
-import type { UploadFileItem, UploadInstance } from "@maple-design/ui-react/upload";
-import { enUS } from "@maple-design/ui-react/locale";
+import { useRef, useState } from 'react'
+import type { UploadFileItem, UploadInstance } from '@maple-design/ui-react/upload'
+
+const initialFiles: UploadFileItem[] = [
+  {
+    uid: 'sample-image',
+    name: 'landscape.svg',
+    type: 'image/svg+xml',
+    url:
+      'data:image/svg+xml,' +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160"><rect width="240" height="160" fill="#e0e7ff"/><circle cx="180" cy="42" r="20" fill="#fbbf24"/><path d="M0 160L80 50L150 140L190 90L240 160Z" fill="#6750a4"/></svg>',
+      ),
+    status: 'success',
+    percent: 100,
+  },
+]
 
 export default function ExternalTrigger() {
-  return <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}><UploaderExample /></MpLocaleProvider>;
-}
+  const [files, setFiles] = useState<UploadFileItem[]>(initialFiles)
+  const uploaderRef = useRef<UploadInstance>(null)
+  const [position, setPosition] = useState('before')
 
-function UploaderExample() {
-  const [after, setAfter] = useState(false);
-  const [files, setFiles] = useState<UploadFileItem[]>([{
-    uid: "sample", name: "landscape.svg", type: "image/svg+xml", status: "success", percent: 100,
-    url: "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80"><rect width="120" height="80" fill="skyblue"/><path d="M0 80L42 22L100 80Z" fill="seagreen"/></svg>'),
-  }]);
-  const uploader = useRef<UploadInstance>(null);
-  const choose = <MpButton variant="outline" onClick={() => void uploader.current?.chooseFile()}>Choose expense attachments</MpButton>;
   return (
-    <MpSpace direction="column" size={12}>
-      <MpForm layout="vertical" size="sm">
+    <MpSpace direction="column">
+      <MpForm>
         <MpFormItem label="Button position">
           <MpRadioGroup
+            value={position}
             aria-label="Button position"
-            variant="enclosed"
-            size="sm"
-            value={after ? "after" : "before"}
-            options={[
-              { label: "Before the list", value: "before" },
-              { label: "After the list", value: "after" },
-            ]}
-            onValueChange={next => setAfter(next === "after")}
-          />
+            onValueChange={(next) => setPosition(String(next ?? 'before'))}
+          >
+            <MpRadio value="before">Before the list</MpRadio>
+            <MpRadio value="after">After the list</MpRadio>
+          </MpRadioGroup>
         </MpFormItem>
       </MpForm>
-      {!after && choose}
-      <MpUpload ref={uploader} aria-label="Expense attachments" listType="picture" value={files} onChange={setFiles}
-        showUploadButton={false} autoUpload={false} multiple />
-      {after && choose}
+      {position === 'before' && <MpButton onClick={() => void uploaderRef.current?.chooseFile()}>Choose files</MpButton>}
+      <MpUpload
+        ref={uploaderRef}
+        key="files"
+        value={files}
+        onValueChange={setFiles}
+        listType="picture"
+        multiple
+        showUploadButton={false}
+      />
+      {position === 'after' && <MpButton onClick={() => void uploaderRef.current?.chooseFile()}>Choose files</MpButton>}
     </MpSpace>
-  );
+  )
 }

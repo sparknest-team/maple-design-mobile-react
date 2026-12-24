@@ -49,4 +49,4 @@ export default function DeliveryEditor() {
 
 在必填字段上配置组件的 `emptyValues`，可以将未勾选的 `false` 或未分配的 `0` 视为空。表单仍保留原始模型值。
 
-[查看完整示例](../example/demos/ChoiceRequiredValues.zh-CN.tsx)
+[查看完整示例](../example/demos/StringValue.zh-CN.tsx)

@@ -1,27 +1,67 @@
 import { useState } from "react";
+import type { TabsIndicatorPosition } from "@maple-design/ui-react/tabs";
+
+const orientations = ["horizontal", "vertical"] as const;
+const positions: TabsIndicatorPosition[] = ["normal", "reverse"];
 
 export default function Position() {
-  const [vertical, setVertical] = useState(false);
-  const [reverse, setReverse] = useState(false);
-  const [contentFirst, setContentFirst] = useState(false);
-  const nav = <MpTabs.TabsNavs key="navigation" aria-label="Delivery progress">
-    <MpTabs.TabNav name="overview" title="Overview" />
-    <MpTabs.TabNav name="tracking" title="Tracking" />
-  </MpTabs.TabsNavs>;
-  const items = <MpTabs.TabsItems key="content">
-    <MpTabs.TabItem name="overview">The order is confirmed.</MpTabs.TabItem>
-    <MpTabs.TabItem name="tracking">The parcel has left the warehouse.</MpTabs.TabItem>
-  </MpTabs.TabsItems>;
+  const [orientation, setOrientation] = useState<(typeof orientations)[number]>("horizontal");
+  const [indicatorPosition, setIndicatorPosition] = useState<TabsIndicatorPosition>("normal");
+  const [componentOrder, setComponentOrder] = useState<"nav-first" | "items-first">("nav-first");
+
+  const navs = (
+    <MpTabsNavs key="navs" aria-label="Direction example">
+      <MpTabNav name="first" title="First" />
+      <MpTabNav name="second" title="Second" />
+      <MpTabNav name="third" title="Third" />
+    </MpTabsNavs>
+  );
+
+  const items = (
+    <MpTabsItems key="items">
+      <MpTabItem name="first">First panel</MpTabItem>
+      <MpTabItem name="second">Second panel</MpTabItem>
+      <MpTabItem name="third">Third panel</MpTabItem>
+    </MpTabsItems>
+  );
+
   return (
-    <section>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-        <MpCheckbox checked={vertical} onValueChange={next => setVertical(next === true)}>Vertical navigation</MpCheckbox>
-        <MpCheckbox checked={reverse} onValueChange={next => setReverse(next === true)}>Reverse indicator position</MpCheckbox>
-        <MpCheckbox checked={contentFirst} onValueChange={next => setContentFirst(next === true)}>Place content before navigation</MpCheckbox>
+    <>
+      <div style={{ display: "grid", gap: 12, marginBottom: 16 }}>
+        <div style={{ display: "grid", gap: 12 }}>
+          <span style={{ fontSize: 13, opacity: 0.7 }}>Orientation</span>
+          <MpRadioGroup
+            aria-label="Orientation"
+            value={orientation}
+            options={[...orientations]}
+            onValueChange={next => setOrientation(next as (typeof orientations)[number])}
+          />
+        </div>
+        <div style={{ display: "grid", gap: 12 }}>
+          <span style={{ fontSize: 13, opacity: 0.7 }}>Indicator</span>
+          <MpRadioGroup
+            aria-label="Indicator"
+            value={indicatorPosition}
+            options={positions}
+            onValueChange={next => setIndicatorPosition(next as TabsIndicatorPosition)}
+          />
+        </div>
+        <div style={{ display: "grid", gap: 12 }}>
+          <span style={{ fontSize: 13, opacity: 0.7 }}>Component order</span>
+          <MpRadioGroup
+            aria-label="Component order"
+            value={componentOrder}
+            options={[
+              { label: "TabsNavs → TabsItems", value: "nav-first" },
+              { label: "TabsItems → TabsNavs", value: "items-first" },
+            ]}
+            onValueChange={next => setComponentOrder(next as "nav-first" | "items-first")}
+          />
+        </div>
       </div>
-      <MpTabs orientation={vertical ? "vertical" : "horizontal"} indicatorPosition={reverse ? "reverse" : "normal"}>
-        {contentFirst ? [items, nav] : [nav, items]}
+      <MpTabs orientation={orientation} indicatorPosition={indicatorPosition} defaultValue="first">
+        {componentOrder === "items-first" ? [items, navs] : [navs, items]}
       </MpTabs>
-    </section>
+    </>
   );
 }

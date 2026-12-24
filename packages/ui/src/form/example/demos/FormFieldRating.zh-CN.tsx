@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { zhCN } from "@maple-design/ui-react/locale";
 import type { SliderModelValue } from "@maple-design/ui-react/slider";
 
@@ -10,13 +10,29 @@ const presentations = [
 
 type Model = { progress: SliderModelValue; score: number | null };
 
+const outputStyle: CSSProperties = {
+  boxSizing: "border-box",
+  width: "100%",
+  maxHeight: 240,
+  margin: 0,
+  padding: 12,
+  overflow: "auto",
+  whiteSpace: "pre-wrap",
+  overflowWrap: "anywhere",
+  borderRadius: 6,
+  background: "var(--mp-color-fill-1)",
+  color: "var(--mp-color-text-2)",
+  fontSize: 12,
+  lineHeight: 1.6,
+};
+
 export default function FormFieldRating() {
   const [editMode, setEditMode] = useState<EditMode>("popup");
   const [model, setModel] = useState<Model>({ progress: 40, score: 4 });
 
   return (
     <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}>
-      <section aria-label="进度和评分">
+      <section aria-label="进度和评分" style={{ display: "grid", gap: 16 }}>
         <MpForm.Item layout="vertical" label="字段展示方式">
           <MpRadioGroup aria-label="字段展示方式" options={presentations}
             variant="enclosed" size="sm" value={editMode} editMode="direct"
@@ -32,7 +48,7 @@ export default function FormFieldRating() {
             <MpRate value={model.score} onValueChange={score => setModel(previous => ({ ...previous, score }))}/>
           </MpForm.Item>
         </MpForm>
-        <pre aria-label="当前模型">{JSON.stringify(model, null, 2)}</pre>
+        <pre aria-label="当前模型" style={outputStyle}>{JSON.stringify(model, null, 2)}</pre>
       </section>
     </MpLocaleProvider>
   );

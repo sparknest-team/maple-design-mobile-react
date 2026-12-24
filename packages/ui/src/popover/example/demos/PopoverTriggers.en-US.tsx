@@ -10,14 +10,14 @@ export default function PopoverTriggers() {
         <MpRadioGroup aria-label="trigger" value={trigger} options={[...modes]}
           onValueChange={value => setTrigger(value as typeof trigger)} variant="enclosed" size="sm" />
       </MpFormItem>
-      <MpPopover trigger={trigger} popupStyle={{ marginTop: 15 }} content={
+      <MpPopover trigger={trigger} content={
         <>
           <MpCell>Item</MpCell>
           <MpCell>Item</MpCell>
           <MpCell>Item</MpCell>
         </>
       }>
-        <MpButton status="primary">Trigger</MpButton>
+        <MpButton status="primary" style={{ marginTop: 15 }}>Trigger</MpButton>
       </MpPopover>
     </>
   );

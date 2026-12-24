@@ -11,10 +11,10 @@ export default function RangeGrouping() {
 
   return (
     <div style={{ display: "grid", justifyItems: "start", gap: 12, maxWidth: "100%" }}>
-      <MpRadio.Group
+      <MpRadioGroup
         variant="enclosed"
         size="sm"
-        aria-label="时间范围分组"
+        aria-label="起止选择模式"
         value={grouping}
         options={[
           { label: "按起止", value: "endpoint" },

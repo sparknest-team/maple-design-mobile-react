@@ -20,7 +20,7 @@ export default function DateRangePickerEndpointLock() {
         <MpCheckbox editMode="direct" checked={lockEnd} onValueChange={next => setLockEnd(next === true)}>
           Lock end
         </MpCheckbox>
-        <MpButton size="sm" variant="outline" onClick={() => setValue(["2026-09-18", "2026-09-22"])}>
+        <MpButton htmlType="button" onClick={() => setValue(["2026-09-18", "2026-09-22"])}>
           External range 18~22
         </MpButton>
       </MpSpace>

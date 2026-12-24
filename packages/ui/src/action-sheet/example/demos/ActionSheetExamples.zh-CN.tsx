@@ -11,32 +11,31 @@ const colors = ["var(--mp-color-success)", "var(--mp-color-warning)", "var(--mp-
 const disabledActions = actions.map((action, index) => ({ ...action, disabled: index === 2 }));
 const coloredActions = actions.map((action, index) => ({ ...action, color: colors[index] }));
 
-function notify(action: { name: string }) {
+function handleSelect(action: { name: string }) {
   Message("您选择的是:" + action.name);
 }
 
-type Mode = "basic" | "title" | "disabled" | "keepOpen" | "colors";
-
 export default function ActionSheetExamples() {
-  const [mode, setMode] = useState<Mode>("basic");
   const [open, setOpen] = useState(false);
-  function show(next: Mode) {
-    setMode(next);
-    setOpen(true);
-  }
+  const [show1, setShow1] = useState(false);
+  const [show2, setShow2] = useState(false);
+  const [show3, setShow3] = useState(false);
+  const [show4, setShow4] = useState(false);
+
   return (
     <>
       <MpSpace direction="column" size={["3vmin", "4vmin"]}>
-        <MpButton status="warning" block onClick={() => show("basic")}>基本使用</MpButton>
-        <MpButton status="warning" block onClick={() => show("title")}>修改标题</MpButton>
-        <MpButton status="warning" block onClick={() => show("disabled")}>禁用选项</MpButton>
-        <MpButton status="warning" block onClick={() => show("keepOpen")}>禁用点击选项时关闭动作面板</MpButton>
-        <MpButton status="warning" block onClick={() => show("colors")}>自定义选项样式</MpButton>
+        <MpButton status="warning" block onClick={() => setOpen(true)}>基本使用</MpButton>
+        <MpButton status="warning" block onClick={() => setShow1(true)}>修改标题</MpButton>
+        <MpButton status="warning" block onClick={() => setShow2(true)}>禁用选项</MpButton>
+        <MpButton status="warning" block onClick={() => setShow3(true)}>禁用点击选项时关闭动作面板</MpButton>
+        <MpButton status="warning" block onClick={() => setShow4(true)}>自定义选项样式</MpButton>
       </MpSpace>
-      <MpActionSheet open={open} onOpenChange={setOpen}
-        title={mode === "title" ? "选择一个你喜欢的吧" : undefined}
-        actions={mode === "disabled" ? disabledActions : mode === "colors" ? coloredActions : actions}
-        closeOnClickAction={mode !== "keepOpen"} onSelect={notify} />
+      <MpActionSheet open={open} onOpenChange={setOpen} actions={actions} onSelect={handleSelect} />
+      <MpActionSheet open={show1} onOpenChange={setShow1} title="选择一个你喜欢的吧" actions={actions} onSelect={handleSelect} />
+      <MpActionSheet open={show2} onOpenChange={setShow2} actions={disabledActions} onSelect={handleSelect} />
+      <MpActionSheet open={show3} onOpenChange={setShow3} closeOnClickAction={false} actions={actions} onSelect={handleSelect} />
+      <MpActionSheet open={show4} onOpenChange={setShow4} actions={coloredActions} onSelect={handleSelect} />
     </>
   );
 }

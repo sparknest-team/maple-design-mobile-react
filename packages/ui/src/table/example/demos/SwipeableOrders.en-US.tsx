@@ -32,12 +32,12 @@ export default function SwipeableOrders() {
   return (
     <>
       <MpTabs defaultValue="sales" swipeable>
-        <MpTabs.TabPane name="sales" title="Sales">
+        <MpTabPane name="sales" title="Sales">
           <MpTable columns={columns} data={data} pagination={false} />
-        </MpTabs.TabPane>
-        <MpTabs.TabPane name="stores" title="Stores">
+        </MpTabPane>
+        <MpTabPane name="stores" title="Stores">
           A01 · B02
-        </MpTabs.TabPane>
+        </MpTabPane>
       </MpTabs>
       {selected && <p role="status">Selected store · {selected}</p>}
     </>

@@ -1,61 +1,54 @@
+用于补充说明按钮、图标或被截断的文字。默认同时响应鼠标悬停和键盘聚焦；需要承载可操作内容时使用 Popover。
+
 ## 基础示例
 
-### 基础用法
-
-悬停或通过键盘聚焦以阅读描述。
+### 基本使用
 
 <demo src="../example/demos/TooltipDemo.zh-CN.tsx"></demo>
 
 ## 外观与状态
 
-### 外观配置对照
+### 外观配置对比
 
-选择状态或尺寸作为对比维度，保持另一项设置一致。
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。可切换其他配置检查组合效果；输入类预览共享一个值。
+
+<details>
+<summary>配置说明与使用限制</summary>
+
+#### 尺寸
+
+只实现 `md` 和 `xs` 两档，默认 `md`。
+
+#### 外观组合
+
+适用于悬浮时的补充说明。调整状态、尺寸，用相同数据观察变化。内容保持一致，便于比较不同设置的实际效果。
+
+</details>
 
 <demo src="../example/demos/TooltipAppearance.zh-CN.tsx"></demo>
 
 ## 布局与排列
 
-### 提示方位
-
-选择星形按钮的十二种提示方位之一。
+### 位置、偏移与触发
 
 <demo src="../example/demos/TooltipPlacement.zh-CN.tsx"></demo>
 
-### 偏移量
-
-将提示水平移动 64px，竖直移动 −10px。
-
 <demo src="../example/demos/TooltipOffset.zh-CN.tsx"></demo>
-
-### 触发方式
-
-切换同一按钮的点击和悬停触发方式。
 
 <demo src="../example/demos/TooltipTriggers.zh-CN.tsx"></demo>
 
 ## 内容与展示
 
-### 自定义内容
-
-在提示浮层中显示实心星形图标。
+### 内容、主题与颜色
 
 <demo src="../example/demos/TooltipContent.zh-CN.tsx"></demo>
 
-### 自定义颜色
-
-设置提示的背景色和文字色。
+使用 Portal 挂载弹层时，变量需放在实际 popup 的作用域中（例如通过 `popupStyle`）；触发按钮上的变量不会自动继承到浮层。
 
 <demo src="../example/demos/TooltipCustomColors.zh-CN.tsx"></demo>
 
-### 事件记录
-
-打开再关闭提示，观察四个生命周期通知。
+### 事件与禁用
 
 <demo src="../example/demos/TooltipEvents.zh-CN.tsx"></demo>
-
-### 禁用提示
-
-禁用的提示保持隐藏。
 
 <demo src="../example/demos/TooltipDisabled.zh-CN.tsx"></demo>

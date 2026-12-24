@@ -1,8 +1,14 @@
+Style binding is performed when the pointer hovers the target element, and the current hovering state can also be obtained through a callback function, with selective enablement on desktop or mobile.
+
 ## Basic examples
 
 ### Style Binding
 
-The style binding is performed when the pointer hovers over the bound element, and canceled when the pointer leaves.
+The style binding is performed when the pointer hovers over the bound element, and canceled when the pointer leaves the element.
+
+Object styles override only the supplied properties. Leaving or disabling restores their original inline values and `!important` priorities; changing the `desktop` / `mobile` device filter removes old listeners.
+
+`HoverOverlay` opacity transitions respect `prefers-reduced-motion: reduce` and are disabled when reduced motion is requested.
 
 <demo src="../example/demos/HoverStyleBinding.en-US.tsx"></demo>
 
@@ -10,26 +16,26 @@ The style binding is performed when the pointer hovers over the bound element, a
 
 ### Function Binding
 
-The function is triggered when the pointer hovers and leaves, and carries the current hover state.
+The callback function is triggered when the pointer enters and leaves, carrying the current hover state.
 
 <demo src="../example/demos/HoverFunctionBinding.en-US.tsx"></demo>
 
-## Additional examples
+### Selectively Enable For Different Devices
 
-### Hover and focus
+Considering the differences in `hover` effects across platforms, pass the `device` prop to enable hover bindings only on a specific device class.
 
-Hover with the pointer and focus with the keyboard to see the two overlay states.
+Only enabled on desktop:
 
-<demo src="../example/demos/HoverDemo.en-US.tsx"></demo>
+```tsx
+<MpHover device="desktop" value={{ color: "#fff" }}>
+  {(ref) => <MpPaper ref={ref}>HOVER</MpPaper>}
+</MpHover>
+```
 
-### Replace a hover target
+Only enabled on mobile:
 
-Hover over the preview and use the replacement button to switch the target. The hover state follows the current preview.
-
-<demo src="../example/demos/HoverLifecycle.en-US.tsx"></demo>
-
-### Override related CSS properties
-
-Hover over the preview to apply both padding and paddingLeft. Change the base inset, then move the pointer away to see the new base style.
-
-<demo src="../example/demos/HoverStyleOverrides.en-US.tsx"></demo>
+```tsx
+<MpHover device="mobile" value={{ color: "#fff" }}>
+  {(ref) => <MpPaper ref={ref}>HOVER</MpPaper>}
+</MpHover>
+```

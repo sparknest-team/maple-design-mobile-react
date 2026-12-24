@@ -1,49 +1,43 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import type { RowAlign, RowJustify } from "@maple-design/ui-react/row";
 
-const tile = { padding: 8, background: "color-mix(in srgb, currentColor 9%, transparent)" };
+const justifies = ["start", "center", "end", "space-around", "space-between"] as const;
+const aligns = ["start", "center", "end", "stretch"] as const;
+
+const cellStyle: CSSProperties = {
+  boxSizing: "border-box",
+  padding: 12,
+  minWidth: 0,
+  borderRadius: 4,
+  background: "var(--mp-color-primary)",
+  color: "var(--mp-color-white)",
+  textAlign: "center",
+  overflowWrap: "anywhere",
+};
 
 export default function RowAlignment() {
-  const [justify, setJustify] = useState<RowJustify>("start");
-  const [align, setAlign] = useState<RowAlign>("start");
+  const [justify, setJustify] = useState<RowJustify>("space-between");
+  const [align, setAlign] = useState<RowAlign>("center");
+
   return (
-    <section>
-      <MpSpace direction="column" size={8} style={{ marginBottom: 8 }}>
-        <MpRadio.Group
-          variant="enclosed"
-          size="sm"
-          aria-label="Justification"
-          value={justify}
-          options={[
-            { label: "Start", value: "start" },
-            { label: "Center", value: "center" },
-            { label: "Space between", value: "space-between" },
-          ]}
-          onValueChange={next => {
-            if (next === "start" || next === "center" || next === "space-between") setJustify(next);
-          }}
-        />
-        <MpRadio.Group
-          variant="enclosed"
-          size="sm"
-          aria-label="Alignment"
-          value={align}
-          options={[
-            { label: "Start", value: "start" },
-            { label: "Center", value: "center" },
-            { label: "End", value: "end" },
-            { label: "Stretch", value: "stretch" },
-          ]}
-          onValueChange={next => {
-            if (next === "start" || next === "center" || next === "end" || next === "stretch") setAlign(next);
-          }}
-        />
-      </MpSpace>
-      <MpRow gutter={0} justify={justify} align={align} role="group" aria-label="Row alignment preview"
-        style={{ minHeight: 110, border: "1px solid currentColor" }}>
-        <MpCol span={6}><div style={tile}>Inbound</div></MpCol>
-        <MpCol span={6}><div style={{ ...tile, minHeight: 60 }}>Outbound</div></MpCol>
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <MpRadioGroup value={justify} aria-label="Horizontal alignment" onValueChange={value => value && setJustify(value as RowJustify)}>
+        {justifies.map(value => (
+          <MpRadio key={value} value={value}>{value}</MpRadio>
+        ))}
+      </MpRadioGroup>
+      <MpRadioGroup value={align} aria-label="Vertical alignment" onValueChange={value => value && setAlign(value as RowAlign)}>
+        {aligns.map(value => (
+          <MpRadio key={value} value={value}>{value}</MpRadio>
+        ))}
+      </MpRadioGroup>
+      <MpRow justify={justify} align={align}>
+        {[1, 2, 3].map(i => (
+          <MpCol key={i} span={6}>
+            <div style={{ ...cellStyle, minHeight: `${36 + i * 24}px`, height: "100%" }}>{i}</div>
+          </MpCol>
+        ))}
       </MpRow>
-    </section>
+    </div>
   );
 }

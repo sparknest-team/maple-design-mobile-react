@@ -9,7 +9,7 @@ export default function PickerLimit() {
   const [time, setTime] = useState("10:30:40");
 
   return (
-    <MpSpace direction="column" size={12} style={{ width: "100%" }}>
+    <section className="wheel-boundary-demo" style={{ display: "grid", gap: 12, width: "100%" }}>
       <p style={{ margin: 0 }}>滚轮模式：可选范围 10:30:38–18:40:22（包含边界），并叠加禁用规则。</p>
       <MpTimePicker
         value={time}
@@ -22,6 +22,6 @@ export default function PickerLimit() {
         disabledSeconds={disabledSeconds}
       />
       <p role="status" style={{ margin: 0 }}>模型：{time}</p>
-    </MpSpace>
+    </section>
   );
 }

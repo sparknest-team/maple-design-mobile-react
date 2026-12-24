@@ -12,17 +12,16 @@ export default function DeliveryCities() {
   const [dialog, setDialog] = useState(false);
   return (
     <div>
-      <label>
-        <input type="checkbox" checked={dialog} onChange={event => setDialog(event.target.checked)} />
+      <MpCheckbox checked={dialog} onValueChange={next => setDialog(next === true)}>
         在弹层中编辑
-      </label>
+      </MpCheckbox>
       <MpInputTag aria-label="配送城市" placeholder="搜索或添加城市" hint={false}
         editMode={dialog ? "popup" : "direct"} value={cities} onValueChange={setCities}
         inputValue={query} onInputValueChange={setQuery} clearable uniqueValue
         options={[{ isGroup: true, label: "华东", options: ["上海", "杭州", "苏州"] }]} />
-      <button type="button" onMouseDown={event => event.preventDefault()} onClick={() => setQuery("杭州")}>
+      <MpButton onMouseDown={event => event.preventDefault()} onClick={() => setQuery("杭州")}>
         搜索杭州
-      </button>
+      </MpButton>
     </div>
   );
 }

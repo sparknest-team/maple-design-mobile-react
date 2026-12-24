@@ -4,7 +4,7 @@
 
 ## 选择与显示附件
 
-使用 `value` 和 `onValueChange` 管理受控文件列表，或使用 `defaultValue` 设置初始列表。每个文件用稳定的 `uid` 标识。`autoUpload={false}` 允许先选择附件，再通过实例的 `submit()` 开始上传。[完整报销附件示例](../example/demos/UploadDemo.zh-CN.tsx)
+使用 `value` 和 `onValueChange` 管理受控文件列表，或使用 `defaultValue` 设置初始列表。每个文件用稳定的 `uid` 标识。`autoUpload={false}` 允许先选择附件，再通过实例的 `submit()` 开始上传。[手动上传示例](../example/demos/Manual.zh-CN.tsx)
 
 `triggerPosition="before"` 将选择按钮放在列表之前，默认位置为 `"after"`。顺序也适用于键盘导航。`elevation={true}` 为选择按钮和默认文件项设置 2 级阴影，也可以传入数值。`ripple={false}` 可关闭选择按钮的按压效果。
 
@@ -18,7 +18,7 @@
 
 ## 弹层编辑
 
-设置 `editMode="popup"` 后，选择、移除和清空附件都先更新草稿。确认后才触发模型更新，取消会保留原附件。文件准备期间仍可取消。若要延后网络上传，请设置 `autoUpload={false}`。[完整报销材料示例](../example/demos/UploadEditorDemo.zh-CN.tsx)
+设置 `editMode="popup"` 后，选择、移除和清空附件都先更新草稿。确认后才触发模型更新，取消会保留原附件。文件准备期间仍可取消。若要延后网络上传，请设置 `autoUpload={false}`。[查看完整示例](examples.zh-CN.md)
 
 图片预览组优先使用清单内每张图片的 `thumbnailUrl`，省略时使用 `url`。当清单中没有可组成预览组的图片时，调用 `preview(file)` 会显示该文件的 `url`。
 
@@ -38,7 +38,7 @@ React 19.2 的 `Activity` 隐藏上传区时中止进行中的请求。恢复显
 
 ## 选择和拖放文件
 
-从文件选择器或拖放获取的文件先按 `accept` 筛选。`beforeAdd` 只收到通过筛选的文件。回调异步失败时，`onRejected` 同时报告原始文件类型拒绝和此次 `beforeAdd` 拒绝。使用 `addFiles` 提交的文件仍可在 `beforeAdd` 中转换，转换后的文件再按 `accept` 验证。 [报销附件示例](../example/demos/InvoiceIntake.zh-CN.tsx)
+从文件选择器或拖放获取的文件先按 `accept` 筛选。`beforeAdd` 只收到通过筛选的文件。回调异步失败时，`onRejected` 同时报告原始文件类型拒绝和此次 `beforeAdd` 拒绝。使用 `addFiles` 提交的文件仍可在 `beforeAdd` 中转换，转换后的文件再按 `accept` 验证。 [文件校验示例](../example/demos/Validation.zh-CN.tsx)
 
 查看[完整示例](examples.zh-CN.md)，包括文件选择、替换、预览、受控队列和确认。
 

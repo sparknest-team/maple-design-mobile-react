@@ -83,7 +83,7 @@ export default function AsyncSelection() {
     <p aria-live="polite">{loading ? "Loading. Remove the options before completion to cancel this request." : "Loading preserves the current selection and keyboard focus."}</p>
     <MpRadio.Group editMode="direct" value={value} onValueChange={setValue} options={options}
       onChange={() => setChanges(count => count + 1)} />
-    <p>User changes：{changes}</p>
+    <p>User changes: {changes}</p>
     <p role="status">Applied: {applied} · Ignored: {ignored} · Pending: {pending}</p>
   </MpSpace>;
 }

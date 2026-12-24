@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { zhCN } from "@maple-design/ui-react/locale";
 import type { SelectOption } from "@maple-design/ui-react/select";
 import type { AutoCompleteEntry } from "@maple-design/ui-react/auto-complete";
@@ -47,13 +47,29 @@ type Model = {
   person: string;
 };
 
+const outputStyle: CSSProperties = {
+  boxSizing: "border-box",
+  width: "100%",
+  maxHeight: 240,
+  margin: 0,
+  padding: 12,
+  overflow: "auto",
+  whiteSpace: "pre-wrap",
+  overflowWrap: "anywhere",
+  borderRadius: 6,
+  background: "var(--mp-color-fill-1)",
+  color: "var(--mp-color-text-2)",
+  fontSize: 12,
+  lineHeight: 1.6,
+};
+
 export default function FormFieldSelection() {
   const [editMode, setEditMode] = useState<EditMode>("popup");
   const [model, setModel] = useState<Model>({ device: "laptop", devices: ["laptop", "phone"], keyword: "研发", person: "lin" });
 
   return (
     <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}>
-      <section aria-label="选择和自动补全">
+      <section aria-label="选择和自动补全" style={{ display: "grid", gap: 16 }}>
         <MpForm.Item layout="vertical" label="字段展示方式">
           <MpRadioGroup aria-label="字段展示方式" options={presentations}
             variant="enclosed" size="sm" value={editMode} editMode="direct"
@@ -79,7 +95,7 @@ export default function FormFieldSelection() {
               value={model.person} onValueChange={person => setModel(previous => ({ ...previous, person: typeof person === "string" ? person : "" }))}/>
           </MpForm.Item>
         </MpForm>
-        <pre aria-label="当前模型">{JSON.stringify(model, null, 2)}</pre>
+        <pre aria-label="当前模型" style={outputStyle}>{JSON.stringify(model, null, 2)}</pre>
       </section>
     </MpLocaleProvider>
   );

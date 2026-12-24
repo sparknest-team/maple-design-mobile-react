@@ -1,57 +1,49 @@
+提供了函数和组件两种调用方式。同时支持级联模式，可以处理多级联动。
+
 ## 基础示例
 
 ### 单列选择
 
-<demo src="../example/demos/ChooseDeliverySlot.zh-CN.tsx"></demo>
+列按阅读顺序排列，选中标记位于逻辑终点；上下键、滚轮、禁用项和数据顺序保持原有语义。
+
+<demo src="../example/demos/SinglePicker.zh-CN.tsx"></demo>
 
 ## 选择模式与选项
 
 ### 多列选择
 
-<demo src="../example/demos/IndependentDeliveryColumns.zh-CN.tsx"></demo>
+<demo src="../example/demos/MultiplePicker.zh-CN.tsx"></demo>
 
 ### 级联选择
 
-<demo src="../example/demos/CascadingDepots.zh-CN.tsx"></demo>
+<demo src="../example/demos/CascadePicker.zh-CN.tsx"></demo>
 
 ### 地区选择
 
-<demo src="../example/demos/DeliveryRegionDemo.zh-CN.tsx"></demo>
+<demo src="../example/demos/AreaPicker.zh-CN.tsx"></demo>
 
 ### 显示列数
 
-<demo src="../example/demos/VisibleDeliveryColumns.zh-CN.tsx"></demo>
+<demo src="../example/demos/ColumnsCount.zh-CN.tsx"></demo>
 
 ### 显示文字与保存值
 
-<demo src="../example/demos/SavedDeliveryCodes.zh-CN.tsx"></demo>
+<demo src="../example/demos/ValueMapping.zh-CN.tsx"></demo>
 
 ## 交互与调用方式
 
 ### 禁用选择器
 
-<demo src="../example/demos/DisabledDeliveryWheel.zh-CN.tsx"></demo>
+勾选时无法通过点击、触摸或键盘改变选择；解除禁用后继续使用原模型值。
+
+<demo src="../example/demos/DisabledPicker.zh-CN.tsx"></demo>
 
 ### 双向绑定
 
-<demo src="../example/demos/BindDeliveryTime.zh-CN.tsx"></demo>
+<demo src="../example/demos/TwoWayBinding.zh-CN.tsx"></demo>
 
 ### 函数调用
 
-<demo src="../example/demos/OpenDeliveryPicker.zh-CN.tsx"></demo>
+函数调用的通知回调不控制任务完成。服务的选择或关闭结果独立于回调异常结算，关闭完成时仍会清理所属宿主。异常继续通过调用方或宿主错误通道传递；回调返回 Promise 不控制 loading 或关闭。
 
-### 配送时段联动
-
-<demo src="../example/demos/PickerDemo.zh-CN.tsx"></demo>
-
-### 受控弹层与自定义工具栏
-
-滚动时间轮可修改候选值。点击保存前，勾标仍显示上次保存的时段。放弃修改或按 Escape 会保留已保存值。
-
-<demo src="../example/demos/ConfirmDeliverySlot.zh-CN.tsx"></demo>
-
-### 恢复已保存的选项
-
-将滚轮切换到加急配送，隐藏后再显示选择器。已保存的标准配送会重新成为滚轮选中项，选值请求次数保持原值。示例使用 React 19.2 的 Activity。
-
-<demo src="../example/demos/RestoreDeliveryPicker.zh-CN.tsx"></demo>
+<demo src="../example/demos/FunctionCall.zh-CN.tsx"></demo>

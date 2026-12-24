@@ -11,32 +11,31 @@ const colors = ["var(--mp-color-success)", "var(--mp-color-warning)", "var(--mp-
 const disabledActions = actions.map((action, index) => ({ ...action, disabled: index === 2 }));
 const coloredActions = actions.map((action, index) => ({ ...action, color: colors[index] }));
 
-function notify(action: { name: string }) {
+function handleSelect(action: { name: string }) {
   Message("Selected: " + action.name);
 }
 
-type Mode = "basic" | "title" | "disabled" | "keepOpen" | "colors";
-
 export default function ActionSheetExamples() {
-  const [mode, setMode] = useState<Mode>("basic");
   const [open, setOpen] = useState(false);
-  function show(next: Mode) {
-    setMode(next);
-    setOpen(true);
-  }
+  const [show1, setShow1] = useState(false);
+  const [show2, setShow2] = useState(false);
+  const [show3, setShow3] = useState(false);
+  const [show4, setShow4] = useState(false);
+
   return (
     <>
       <MpSpace direction="column" size={["3vmin", "4vmin"]}>
-        <MpButton status="warning" block onClick={() => show("basic")}>Open sheet</MpButton>
-        <MpButton status="warning" block onClick={() => show("title")}>Custom title</MpButton>
-        <MpButton status="warning" block onClick={() => show("disabled")}>Disabled item</MpButton>
-        <MpButton status="warning" block onClick={() => show("keepOpen")}>Keep the sheet open after selecting</MpButton>
-        <MpButton status="warning" block onClick={() => show("colors")}>Custom item styles</MpButton>
+        <MpButton status="warning" block onClick={() => setOpen(true)}>Open sheet</MpButton>
+        <MpButton status="warning" block onClick={() => setShow1(true)}>Custom title</MpButton>
+        <MpButton status="warning" block onClick={() => setShow2(true)}>Disabled item</MpButton>
+        <MpButton status="warning" block onClick={() => setShow3(true)}>Keep the sheet open after selecting</MpButton>
+        <MpButton status="warning" block onClick={() => setShow4(true)}>Custom item styles</MpButton>
       </MpSpace>
-      <MpActionSheet open={open} onOpenChange={setOpen}
-        title={mode === "title" ? "Choose an item" : undefined}
-        actions={mode === "disabled" ? disabledActions : mode === "colors" ? coloredActions : actions}
-        closeOnClickAction={mode !== "keepOpen"} onSelect={notify} />
+      <MpActionSheet open={open} onOpenChange={setOpen} actions={actions} onSelect={handleSelect} />
+      <MpActionSheet open={show1} onOpenChange={setShow1} title="Choose an item" actions={actions} onSelect={handleSelect} />
+      <MpActionSheet open={show2} onOpenChange={setShow2} actions={disabledActions} onSelect={handleSelect} />
+      <MpActionSheet open={show3} onOpenChange={setShow3} closeOnClickAction={false} actions={actions} onSelect={handleSelect} />
+      <MpActionSheet open={show4} onOpenChange={setShow4} actions={coloredActions} onSelect={handleSelect} />
     </>
   );
 }

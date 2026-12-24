@@ -23,12 +23,11 @@ export default function TextareaEventLog() {
       />
       <MpTextarea
         variant="filled"
-        placeholder="Filled notes"
+        placeholder="Filled input"
         rows={2}
       />
       <p style={{ margin: 0 }}>
-        Enter inserts a newline. Blur commits the change. Clear the field to
-        inspect its notifications.
+        Enter inserts a newline; blur commits; clearing notifies each semantic once.
       </p>
       <output>{events.join(" → ") || "Waiting for interaction"}</output>
     </div>

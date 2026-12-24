@@ -11,6 +11,6 @@ export default function NativeControls() {
       <MpRadio value="sms">SMS</MpRadio>
       <MpRadio value="readonly" readOnly>Readonly</MpRadio>
     </MpRadio.Group>
-    <p style={{ margin: 0 }}>Current value：{value}</p>
+    <p style={{ margin: 0 }}>Current value: {value}</p>
   </section>;
 }

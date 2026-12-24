@@ -1,23 +1,31 @@
 import { useState } from "react";
-import { enUS } from "@maple-design/ui-react/locale";
+import type { MenuValue } from "@maple-design/ui-react/menu";
 
-const options = [
-  { value: "csv", label: "CSV" },
-  { value: "pdf", label: "PDF" },
-  { value: "tsv", label: "TSV", disabled: true },
+const selectionOptions = [
+  { label: "Edit", value: "edit" },
+  { label: "Copy", value: "copy" },
+  { label: "Remove", value: "delete" },
 ];
 
 export default function SelectedFileFormat() {
-  const [last, setLast] = useState("");
+  const [active, setActive] = useState<MenuValue>("edit");
+  const [selectedLabel, setSelectedLabel] = useState("Edit");
+
   return (
-    <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
-      <div>
-        <MpMenu defaultValue="csv" options={options} hideOnSelect={false}
-          onSelect={value => setLast(String(value))}>
-          <MpButton>Pick export format</MpButton>
-        </MpMenu>
-        <output aria-live="polite">{last}</output>
-      </div>
-    </MpLocaleProvider>
+    <MpSpace direction="column">
+      <MpMenu
+        modelValue={active}
+        onModelValueChange={setActive}
+        options={selectionOptions}
+        onSelect={(_value, option) => {
+          setSelectedLabel(String(option.label ?? ""));
+        }}
+      >
+        <MpButton>{selectedLabel || "Select an action"}</MpButton>
+      </MpMenu>
+      <span>
+        Current value: {String(active || "-")}, Recently selected: {selectedLabel || "-"}
+      </span>
+    </MpSpace>
   );
 }

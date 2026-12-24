@@ -9,24 +9,24 @@ export default function BadgeVisibility() {
         <MpSwitch
           value={show}
           onValueChange={(value) => setShow(value === true)}
-          aria-label="Show badge"
+          aria-label="显示徽标"
         />
         <MpButton onClick={() => setContent((value) => value + 1)}>
-          Add
+          增加
         </MpButton>
         <MpButton onClick={() => setContent((value) => Math.max(0, value - 1))}>
-          Subtract
+          减少
         </MpButton>
       </MpSpace>
-      <MpBadge content={0} show={show} showZero description="show-zero true" />
+      <MpBadge content={0} show={show} showZero description="showZero 开启" />
       <MpBadge
         content={0}
         show={show}
         showZero={false}
-        description="show-zero false"
+        description="showZero 关闭"
       />
-      <MpBadge content={content} show={show} description="Messages" />
-      <MpBadge content={content} show={show} dot description="Activity" />
+      <MpBadge content={content} show={show} description="消息" />
+      <MpBadge content={content} show={show} dot description="动态" />
     </MpSpace>
   );
 }

@@ -11,14 +11,14 @@ export default function DeliverySheet() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)}>View delivery instructions</button>
+      <MpButton onClick={() => setOpen(true)}>View delivery instructions</MpButton>
       <MpPopup open={open} onOpenChange={setOpen} placement="bottom" swipeToClose
         safeAreaInsetBottom aria-label="Delivery instructions">
         {({ close }) => (
           <section style={{ padding: 20 }}>
             <h2 data-popup-swipe-handle="">Delivery instructions</h2>
             <p>Show your pickup code at the north gate.</p>
-            <button type="button" onClick={() => void close()}>Got it</button>
+            <MpButton onClick={() => void close()}>Got it</MpButton>
           </section>
         )}
       </MpPopup>

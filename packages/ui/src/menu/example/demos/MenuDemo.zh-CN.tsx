@@ -1,13 +1,25 @@
-import { useState } from "react";
+import type { MenuOptionData } from "@maple-design/ui-react/menu";
 
-export default function ExportMenu() {
-  const [format, setFormat] = useState("CSV");
-  return <section>
-    <MpMenu modelValue={format} options={[
-      {label:"CSV", value:"CSV"}, {label:"PDF", value:"PDF"}
-    ]} onSelect={value => setFormat(String(value))}>
-      <MpButton size="sm">导出格式</MpButton>
+const actionOptions: MenuOptionData[] = [
+  { label: "编辑", value: "edit" },
+  { label: "复制", value: "copy" },
+  { type: "divider" },
+  { label: "删除", value: "delete" },
+];
+
+export default function MenuDemo() {
+  return (
+    <MpMenu options={actionOptions}>
+      <MpButton
+        variant="tonal"
+        elevation={false}
+        aria-label="更多操作"
+        icon={
+          <MpIcon>
+            <MIconMore />
+          </MpIcon>
+        }
+      />
     </MpMenu>
-    <output>已选格式 {format}</output>
-  </section>;
+  );
 }

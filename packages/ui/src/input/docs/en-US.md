@@ -8,7 +8,7 @@
 - [Native input attributes](../example/native-attributes.en-US.tsx)
 - [Custom clear icon](../example/custom-clear-icon.en-US.tsx)
 
-`emptyValues` defines which model values are empty and overrides the Form.Item and Form settings. Required validation uses this list for direct input and popup confirmation. `emptyValue` picks the model value written on clear. [Required input and custom empty values](../example/required-empty.en-US.tsx)
+`emptyValues` defines which model values are empty and overrides the Form.Item and Form settings. Required validation uses this list for direct input and popup confirmation. `emptyValue` picks the model value written on clear.
 
 [Async validation feedback](../example/form-feedback.en-US.tsx)
 
@@ -75,7 +75,7 @@ export default function EmptyKeyword() {
       </MpForm.Item>
     </MpForm>
     <MpInput aria-label="Edit keyword in popup" editMode="popup" value={keyword} onValueChange={setKeyword} clearable emptyValue={null} />
-    <button type="button" onClick={() => setKeyword("Pickup")}>Restore initial value</button>
+    <MpButton onClick={() => setKeyword("Pickup")}>Restore initial value</MpButton>
     <p>Current model <output>{JSON.stringify(keyword)}</output></p>
   </section></MpLocaleProvider>;
 }
@@ -97,7 +97,7 @@ export default function EditName() {
   const [name, setName] = useState<string | null>("Sam");
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
-      <button type="button" onClick={() => editor.current?.select()}>Select name</button>
+      <MpButton onClick={() => editor.current?.select()}>Select name</MpButton>
       <MpForm>
         <MpForm.Item label="Name">
           <MpInput instanceRef={editor} clearable emptyValue={null} editMode="popup" value={name} onChange={setName} />
@@ -145,7 +145,7 @@ export default function AccessPhrase() {
         <MpInput.Password aria-label="Access phrase" defaultValue="demo-pass" defaultVisibility />
       </MpInput.Group>
     </MpForm>
-    <button type="button" onClick={() => setReading(!reading)}>{reading ? "Return to editing" : "View read mode"}</button>
+    <MpButton onClick={() => setReading(!reading)}>{reading ? "Return to editing" : "View read mode"}</MpButton>
   </>;
 }
 ```

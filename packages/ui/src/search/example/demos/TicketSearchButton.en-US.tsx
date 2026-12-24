@@ -1,16 +1,42 @@
 import { useState } from "react";
-import { enUS } from "@maple-design/ui-react/locale";
+import type { SearchResult } from "@maple-design/ui-react/search";
 
 export default function TicketSearchButton() {
-  const [submitted, setSubmitted] = useState("");
+  const [searchButtonValue, setSearchButtonValue] = useState<string | null>("");
+  const [menuHistoryValue, setMenuHistoryValue] = useState<string | null>("");
+  const [menuRecentSearches, setMenuRecentSearches] = useState([
+    "Device name",
+    "Order number",
+    "Operator",
+  ]);
+
+  function handleMenuHistorySearch(result: SearchResult) {
+    setMenuRecentSearches(result.recentSearches);
+  }
+
   return (
-    <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
-      <div>
-        <MpSearch label="Ticket records" searchButton buttonText="Find tickets"
-          buttonProps={{ variant: "outline" }}
-          onSearch={result => setSubmitted(result.modelValue ?? "")} />
-        <output aria-live="polite">{submitted || "—"}</output>
-      </div>
-    </MpLocaleProvider>
+    <>
+      <MpSearch
+        value={searchButtonValue}
+        onValueChange={setSearchButtonValue}
+        placeholder="Search"
+        showAction
+        actionType="search"
+        actionText="Search"
+        aria-label="Search"
+      />
+      <MpSearch
+        value={menuHistoryValue}
+        onValueChange={setMenuHistoryValue}
+        placeholder="Search"
+        recentSearches={menuRecentSearches}
+        editMode="direct"
+        showAction
+        actionType="search"
+        actionText="Search"
+        aria-label="Search with history"
+        onSearch={handleMenuHistorySearch}
+      />
+    </>
   );
 }

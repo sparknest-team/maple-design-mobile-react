@@ -9,7 +9,7 @@ export default function DeliveryTag() {
   const [visible, setVisible] = useState(true);
   return (
     <section>
-      <button type="button" onClick={() => setVisible(shown => !shown)}>显示或隐藏标签</button>
+      <MpButton onClick={() => setVisible(shown => !shown)}>显示或隐藏标签</MpButton>
       <MpTag show={visible} onShowChange={setVisible} closable checkable defaultValue={false}>
         加急配送
       </MpTag>

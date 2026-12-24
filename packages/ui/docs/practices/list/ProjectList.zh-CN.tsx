@@ -6,114 +6,107 @@ interface StationItem {
   name: string;
   region: string;
   owner: string;
-  status: "online" | "maintenance";
+  status: "运行中" | "维护中" | "建设中";
 }
 
 const initialItems: StationItem[] = [
-  { id: "ST-101", name: "上海虹桥枢纽超充站", region: "华东电网", owner: "孟帅", status: "online" },
-  { id: "ST-102", name: "深圳南山科技园换电站", region: "华南电网", owner: "林悦", status: "online" },
-  { id: "ST-103", name: "北京亦庄重卡补能港", region: "华北电网", owner: "周凯", status: "maintenance" },
+  { id: "ST-201", name: "上海虹桥枢纽换电站", region: "华东", owner: "孟帅", status: "运行中" },
+  { id: "ST-202", name: "苏州工业园超充站", region: "华东", owner: "吴甲明", status: "维护中" },
+  { id: "ST-203", name: "深圳湾科技园换电站", region: "华南", owner: "陈琳", status: "运行中" },
+  { id: "ST-204", name: "广州琶洲会展超充站", region: "华南", owner: "孟帅", status: "建设中" },
 ];
 
 export default function ProjectList({ detailHref }: { detailHref?: (id: string) => string } = {}) {
-  const [items, setItems] = useState(initialItems);
   const [keyword, setKeyword] = useState("");
-  const [status, setStatus] = useState<"all" | "online" | "maintenance">("all");
-  const [editing, setEditing] = useState<StationItem | null>(null);
+  const [activeTab, setActiveTab] = useState("all");
+  const [createOpen, setCreateOpen] = useState(false);
+  const [draft, setDraft] = useState({ name: "", region: "华东", owner: "孟帅" });
+  const [items, setItems] = useState(initialItems);
 
-  const visible = useMemo(
+  const filtered = useMemo(
     () =>
       items.filter((item) => {
-        const kw = keyword.trim().toLowerCase();
-        if (kw && !item.name.toLowerCase().includes(kw) && !item.id.toLowerCase().includes(kw)) return false;
-        if (status !== "all" && item.status !== status) return false;
-        return true;
+        const kw = keyword.trim();
+        const hitKw = !kw || item.name.includes(kw) || item.id.includes(kw) || item.owner.includes(kw);
+        const hitTab = activeTab === "all" || item.status === activeTab;
+        return hitKw && hitTab;
       }),
-    [items, keyword, status],
+    [items, keyword, activeTab],
   );
 
-  function saveEdit() {
-    if (!editing || !editing.name.trim()) return;
-    setItems((prev) => {
-      const exists = prev.some((row) => row.id === editing.id);
-      return exists ? prev.map((row) => (row.id === editing.id ? editing : row)) : [editing, ...prev];
-    });
-    setEditing(null);
-    Message.success("场站资料已更新");
+  function createStation() {
+    if (!draft.name.trim()) {
+      Message.warning("请填写场站名称");
+      return;
+    }
+    setItems((prev) => [
+      {
+        id: `ST-${201 + prev.length}`,
+        name: draft.name.trim(),
+        region: draft.region,
+        owner: draft.owner,
+        status: "建设中",
+      },
+      ...prev,
+    ]);
+    setDraft((prev) => ({ ...prev, name: "" }));
+    setCreateOpen(false);
+    Message.success("已新建场站");
+  }
+
+  function archiveItem(id: string) {
+    setItems((prev) => prev.filter((i) => i.id !== id));
+    Message.info(`已归档 ${id}`);
   }
 
   return (
     <MpSpace direction="column" block size="md">
       <MpCard>
         <MpPageHeader
-          title="场站资产移动检索"
-          footer={
-            <MpButton
-              size="sm"
-              status="primary"
-              variant="default"
-              onClick={() =>
-                setEditing({
-                  id: `ST-${104 + items.length}`,
-                  name: "",
-                  region: "华东电网",
-                  owner: "孟帅",
-                  status: "online",
-                })
-              }
-            >
+          title="场站移动台账列表"
+          showBack={false}
+          extra={
+            <MpButton size="sm" status="primary" variant="default" onClick={() => setCreateOpen(true)}>
               新建场站
             </MpButton>
           }
         >
-          支持关键词即时过滤、左滑归档与底部半屏弹层原位编辑
+          支持关键词检索、状态标签切换与左滑卡片快捷归档
         </MpPageHeader>
       </MpCard>
 
       <MpSearch
         aria-label="搜索场站"
         value={keyword}
-        placeholder="搜索场站名称或编号"
-        clearable
+        placeholder="搜索站名、编号或负责人"
         onValueChange={(val) => setKeyword(val ?? "")}
       />
 
-      <MpRadioGroup
-        aria-label="运行状态筛选"
-        editMode="direct"
-        variant="enclosed"
-        size="sm"
-        value={status}
-        options={[
-          { label: "全部场站", value: "all" },
-          { label: "在网运行", value: "online" },
-          { label: "维护锁止", value: "maintenance" },
-        ]}
-        onValueChange={(val) => setStatus(val as typeof status)}
-      />
+      <MpTabs
+        value={activeTab}
+        tabListAriaLabel="场站状态"
+        hideContent
+        onValueChange={(val) => setActiveTab(String(val))}
+      >
+        <MpTabPane name="all" title="全部" />
+        <MpTabPane name="运行中" title="运行中" />
+        <MpTabPane name="维护中" title="维护中" />
+        <MpTabPane name="建设中" title="建设中" />
+      </MpTabs>
 
-      {visible.length === 0 ? (
-        <MpCard>
-          <MpEmpty description="未找到匹配的场站记录">
-            <MpButton size="sm" variant="outline" onClick={() => { setKeyword(""); setStatus("all"); }}>
-              清空筛选条件
-            </MpButton>
-          </MpEmpty>
-        </MpCard>
+      {filtered.length === 0 ? (
+        <MpEmpty description="没有匹配的场站记录" />
       ) : (
         <MpSpace direction="column" block size="sm">
-          {visible.map((item) => (
+          {filtered.map((item) => (
             <MpSwipeCell
               key={item.id}
+              name={item.id}
               right={
                 <MpButton
                   status="danger"
-                  variant="default"
                   style={{ height: "100%", borderRadius: 0 }}
-                  onClick={() => {
-                    setItems((prev) => prev.filter((row) => row.id !== item.id));
-                    Message.success(`已归档 ${item.name}`);
-                  }}
+                  onClick={() => archiveItem(item.id)}
                 >
                   归档
                 </MpButton>
@@ -121,23 +114,21 @@ export default function ProjectList({ detailHref }: { detailHref?: (id: string) 
             >
               <MpCard
                 title={item.name}
-                subtitle={`${item.id} · ${item.region} · 负责人：${item.owner}`}
+                subtitle={`${item.id} · ${item.region} · 负责人 ${item.owner}`}
                 titleAction={
-                  <MpTag size="sm" color={item.status === "online" ? "green" : "orange"}>
-                    {item.status === "online" ? "在网运行" : "维护锁止"}
+                  <MpTag
+                    color={item.status === "运行中" ? "green" : item.status === "维护中" ? "orange" : "blue"}
+                    size="sm"
+                  >
+                    {item.status}
                   </MpTag>
                 }
                 footer={
-                  <MpSpace align="center">
-                    {detailHref && (
-                      <a className="ds-md-link" data-docs-link href={detailHref(item.id)}>
-                        查看档案
-                      </a>
-                    )}
-                    <MpButton size="sm" variant="outline" onClick={() => setEditing({ ...item })}>
-                      编辑
-                    </MpButton>
-                  </MpSpace>
+                  detailHref ? (
+                    <MpLink data-docs-link href={detailHref(item.id)} status="primary" size="sm">
+                      查看详情
+                    </MpLink>
+                  ) : undefined
                 }
               />
             </MpSwipeCell>
@@ -145,56 +136,46 @@ export default function ProjectList({ detailHref }: { detailHref?: (id: string) 
         </MpSpace>
       )}
 
-      <MpPopup open={!!editing} placement="bottom" onOpenChange={(open) => !open && setEditing(null)}>
-        {editing && (
-          <MpCard
-            title={`编辑场站 · ${editing.id}`}
-            footer={
-              <MpSpace direction="column" block size="xs">
-                <MpButton status="primary" variant="default" block onClick={saveEdit}>
-                  保存场站资料
-                </MpButton>
-                <MpButton variant="outline" block onClick={() => setEditing(null)}>
-                  取消
-                </MpButton>
-              </MpSpace>
-            }
-          >
-            <MpForm layout="horizontal" labelColFlex="5rem" itemDivider>
-              <MpFormItem label="场站名称" required>
-                <MpInput
-                  aria-label="场站名称"
-                  variant="standard"
-                  value={editing.name}
-                  placeholder="请输入场站名称"
-                  onValueChange={(val) => setEditing({ ...editing, name: val ?? "" })}
-                />
-              </MpFormItem>
-              <MpFormItem label="负责人">
-                <MpInput
-                  aria-label="负责人"
-                  variant="standard"
-                  value={editing.owner}
-                  onValueChange={(val) => setEditing({ ...editing, owner: val ?? "" })}
-                />
-              </MpFormItem>
-              <MpFormItem label="运行状态">
-                <MpRadioGroup
-                  aria-label="弹层运行状态"
-                  editMode="direct"
-                  variant="enclosed"
-                  size="sm"
-                  value={editing.status}
-                  options={[
-                    { label: "在网运行", value: "online" },
-                    { label: "维护锁止", value: "maintenance" },
-                  ]}
-                  onValueChange={(val) => setEditing({ ...editing, status: val as StationItem["status"] })}
-                />
-              </MpFormItem>
-            </MpForm>
-          </MpCard>
-        )}
+      <MpPopup open={createOpen} placement="bottom" onOpenChange={setCreateOpen}>
+        <MpCard
+          title="快速新建场站"
+          footer={
+            <MpSpace direction="column" block size="xs">
+              <MpButton status="primary" variant="default" block onClick={createStation}>
+                保存场站
+              </MpButton>
+              <MpButton variant="outline" block onClick={() => setCreateOpen(false)}>
+                取消
+              </MpButton>
+            </MpSpace>
+          }
+        >
+          <MpForm model={draft} layout="horizontal" labelColFlex="4.8rem" itemDivider>
+            <MpFormItem label="场站名称" required>
+              <MpInput
+                aria-label="场站名称"
+                value={draft.name}
+                variant="standard"
+                placeholder="请输入场站名称"
+                onValueChange={(val) => setDraft({ ...draft, name: val ?? "" })}
+              />
+            </MpFormItem>
+            <MpFormItem label="所属片区">
+              <MpRadioGroup
+                aria-label="所属片区"
+                editMode="direct"
+                value={draft.region}
+                variant="enclosed"
+                size="sm"
+                options={[
+                  { label: "华东", value: "华东" },
+                  { label: "华南", value: "华南" },
+                ]}
+                onValueChange={(val) => setDraft({ ...draft, region: String(val ?? "华东") })}
+              />
+            </MpFormItem>
+          </MpForm>
+        </MpCard>
       </MpPopup>
     </MpSpace>
   );

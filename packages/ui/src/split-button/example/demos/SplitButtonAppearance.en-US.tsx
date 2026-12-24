@@ -42,7 +42,8 @@ export default function SplitButtonAppearance() {
         </MpFormItem>
       </MpForm>
       <p style={{ margin: 0 }}>
-        Compare one dimension while keeping the other settings and content identical.
+        Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+        value.
       </p>
       <MpRadioGroup
         value={compareAxis}

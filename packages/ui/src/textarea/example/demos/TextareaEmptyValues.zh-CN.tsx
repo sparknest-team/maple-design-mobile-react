@@ -26,7 +26,7 @@ export default function TextareaEmptyValues() {
         emptyValue={emptyValue}
         emptyValues={emptyValues}
         clearable
-        aria-label="直接编辑文本"
+        aria-label="Direct text"
         placeholder="直接编辑"
       />
       <MpTextarea
@@ -36,11 +36,11 @@ export default function TextareaEmptyValues() {
         emptyValue={emptyValue}
         emptyValues={emptyValues}
         clearable
-        aria-label="延迟编辑文本"
-        placeholder="延迟编辑"
+        aria-label="Deferred text"
+        placeholder="确认后保存"
       />
-      <p>切换清空值再清空；延迟编辑确认后回写。</p>
-      <pre>{JSON.stringify({ direct, deferred })}</pre>
+      <p>先切换清空值再清空；延迟编辑确认后回写。</p>
+      <pre style={{ maxWidth: "100%", overflowX: "auto" }}>{JSON.stringify({ direct, deferred })}</pre>
     </MpSpace>
   );
 }

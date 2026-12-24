@@ -2,9 +2,9 @@
 
 Pass the available heights in pixels through `anchors`. On release the panel settles at the nearest height. The default stops are 100px and 60% of the owner window's height.
 
-[Complete controlled example](../example/demos/FloatingPanelDemo.en-US.tsx)
+[Basic usage example](../example/demos/PanelAnchors.en-US.tsx)
 
-Drag the handle up to 300px and back down to 100px. The [consecutive gestures example](../example/demos/FloatingPanelConsecutiveGestures.en-US.tsx) shows both settled heights.
+Drag the handle up or down; on release, the panel snaps to the target anchor height.
 
 Set `defaultValue` for the initial uncontrolled height. With `value`, the parent controls the height and can accept a proposal in `onValueChange`. Releasing at a different stop calls `onValueChange`, `onChange`, and `onHeightChange` in that order with the proposed height. Canceling the gesture discards the draft.
 

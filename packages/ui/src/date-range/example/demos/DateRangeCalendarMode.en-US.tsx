@@ -41,7 +41,10 @@ export default function DateRangeCalendarMode() {
           <MpSwitch editMode="direct" aria-label="Hide year column" value={hideYear} onValueChange={next => setHideYear(next === true)} />
         </MpSpace>
       )}
-      <p>Use interactiveMode to switch among the three calendar views and column wheels; enable time to compare date-time ranges while preserving selections.</p>
+      <p>
+        Use <code>interactiveMode</code> to switch among the three calendar views and column wheels; enable time to
+        compare date-time ranges while preserving selections.
+      </p>
       <MpDateRange
         editMode="popup"
         aria-label="Date range"

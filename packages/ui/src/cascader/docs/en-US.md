@@ -4,7 +4,7 @@
 
 Use `Cascader` to choose a delivery region and then a site. With `pathMode`, `onChange` receives an array containing both values. Multiple selection requires confirmation by default. Render `CascaderPanel` to keep the options visible.
 
-[Complete delivery region example](../example/demos/CascaderDemo.en-US.tsx)
+[Region path selection example](../example/demos/SelectionModes.en-US.tsx)
 
 The second field searches as you type. Press Arrow Down to highlight a matching site, then Enter to select its full path. The third field starts with two delivery stops. Use the remove button on a tag to remove just that stop.
 
@@ -40,8 +40,8 @@ A committed path can arrive before its options. Loading the device tree resolves
 
 [Lazy loading, retries and stale callbacks](../example/demos/load-more.en-US.tsx)
 
-[Open a cascader menu from a custom button](../example/demos/CascaderInlineMenu.en-US.tsx)
+[Standalone selection panel](../example/demos/PanelReview.en-US.tsx)
 
 ## Search with an input method
 
-The search value and remote request are published after composition ends. [View the complete example](../example/demos/SearchComposition.en-US.tsx)
+The search value and remote request are published after composition ends.

@@ -1,8 +1,20 @@
+Replacing or clearing the popup reference, or unmounting the component, removes the old window scroll listeners.
+
+After closing or unbinding, pending positioning and scroll-close tasks do not affect a popup opened later.
+
+`mouseEnterDelay` / `mouseLeaveDelay` are interaction delays, separate from CSS enter/leave duration. Cancel, replacement, Activity hiding and unmount invalidate dequeued commits; retained requests cannot schedule while inactive or disposed. Reactivation accepts new requests without replaying old delays. Controlled `open` remains caller-owned.
+
+Clicking another independent reference closes the previous top layer before opening the new one. Nested popups remain inside their parent. Controlled `open` state only receives a close request; the owner may reject it.
+
+### Introduction
+
+A style-agnostic floating-layer primitive for interaction, positioning, portal mounting, stacking and open state. Prefer Tooltip, Popover or Menu for end-user features; use Trigger directly when building another floating component.
+
 ## Basic examples
 
 ### Basic usage
 
-Switch between click and context menu to compare element and pointer anchoring.
+Set theme variables on the container that receives the popup.
 
 <demo src="../example/demos/TriggerDemo.en-US.tsx"></demo>
 
@@ -10,7 +22,7 @@ Switch between click and context menu to compare element and pointer anchoring.
 
 ### Placement and arrow
 
-Choose placement and arrow, and inspect start and end in RTL.
+`placement` is the preferred side; `autoFitPosition` defaults to `true` and can change the final side. It is not a position coordinate. `top-start` describes anchor placement and alignment, whereas `top-left` is a container corner. Top/bottom `start` and `end` mirror with reading direction; `left`/`right` remain physical, and vertical `start`/`end` remain top/bottom.
 
 <demo src="../example/demos/TriggerPlacement.en-US.tsx"></demo>
 
@@ -18,26 +30,14 @@ Choose placement and arrow, and inspect start and end in RTL.
 
 ### Controlled state and offset
 
-Choose whether to accept close requests and use the instance to close the popup.
+`popupOffset` moves outward on the placement main axis. `popupTranslate` adds a screen-axis x/y translation.
+
+The demo accepts requests through `open` and `onOpenChange` and displays the parent's value. External controls update that value; Enter/Space activates the trigger button, while Escape and outside clicks request closing.
+
+For a popup in a closed shadow root, an outside click is delivered after the browser dispatches the event. Setting `clickOutsideToClose` to `false` before delivery keeps the popup open.
+
+The instance retains `allowClose()` for existing callers. Dismissal follows the current trigger and close settings.
+
+Built-in CSS transitions follow `prefers-reduced-motion: reduce`. Removing transitions does not change final visibility, selected/expanded state or event semantics. Applications control custom animations inside content.
 
 <demo src="../example/demos/TriggerControlled.en-US.tsx"></demo>
-
-## Additional examples
-
-### Observe a reference size change
-
-Change the reference width. The popup follows the new width and the counter records the size notification.
-
-<demo src="../example/demos/TriggerReferenceResize.en-US.tsx"></demo>
-
-### Keep focus when moving a popup
-
-Focus Edit note to open the popup. Edit the text and press Alt+Down Arrow to move it between containers. Focus and the draft stay in place. Focus Leave the editor to close the popup.
-
-<demo src="../example/demos/TriggerFocusMove.en-US.tsx"></demo>
-
-### Switch and focus the reference
-
-Read and focus the new reference in the same event handler that updates it. Resetting restores the original trigger element.
-
-<demo src="../example/demos/TriggerRetarget.en-US.tsx"></demo>

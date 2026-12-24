@@ -13,6 +13,7 @@ export default function RejectedClose() {
         submit twice.
       </p>
       <MpDateRange
+        editMode="popup"
         aria-label="Select date range"
         value={value}
         open={open}

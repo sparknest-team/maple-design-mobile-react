@@ -30,7 +30,6 @@ vi.mock("../ComponentApi", () => ({
   hasComponentApi: () => false,
 }));
 vi.mock("../InputPage", () => ({ default: () => null }));
-vi.mock("../LayoutPage", () => ({ default: () => null }));
 
 const previousScroll = Object.getOwnPropertyDescriptor(Element.prototype, "scrollIntoView");
 afterEach(() => {

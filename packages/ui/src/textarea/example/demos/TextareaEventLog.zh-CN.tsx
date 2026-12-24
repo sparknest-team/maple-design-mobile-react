@@ -27,7 +27,7 @@ export default function TextareaEventLog() {
         rows={2}
       />
       <p style={{ margin: 0 }}>
-        Enter 保持换行；失焦提交变更；清空后可查看事件顺序。
+        Enter 保持换行；失焦提交 onCommit；清空完整通知一次。
       </p>
       <output>{events.join(" → ") || "等待操作"}</output>
     </div>

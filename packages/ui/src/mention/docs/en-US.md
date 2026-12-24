@@ -25,10 +25,10 @@ The MentionInstance ref exposes `focus()`, `blur()` and asynchronous `refresh()`
 
 - [Mention a teammate in an update](../example/demos/MentionDemo.en-US.tsx)
 
-Changing the field to read-only aborts the current request. When editing resumes, the active query can load fresh results. [Read-only search example](../example/demos/ReadOnlySearch.en-US.tsx)
+Changing the field to read-only aborts the current request. When editing resumes, the active query can load fresh results.
 
-During editing, native `name`, `form`, `required`, `aria-invalid` and `aria-errormessage` apply to the underlying field. Mention manages the expansion state and IDs that link the suggestion list to the field. Call `preventDefault()` in `onKeyDown` to cancel suggestion handling for that keystroke. [Native form submission example](../example/demos/MentionForm.en-US.tsx)
+During editing, native `name`, `form`, `required`, `aria-invalid` and `aria-errormessage` apply to the underlying field. Mention manages the expansion state and IDs that link the suggestion list to the field. Call `preventDefault()` in `onKeyDown` to cancel suggestion handling for that keystroke.
 
-Type `@al`, move focus to Retry search, then click. `refresh()` retries the last query while the suggestions stay closed. [Retry example](../example/demos/RefreshClosedSearch.en-US.tsx)
+Calling `refresh()` after suggestions close retries the last query while keeping the suggestions closed.
 
 [API reference](api.en-US.md)

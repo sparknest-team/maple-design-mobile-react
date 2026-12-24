@@ -6,7 +6,7 @@ import { useState } from "react";
 export default function DeliveryHistory() {
   const [reverse, setReverse] = useState(false);
   return <section>
-    <label><input type="checkbox" checked={reverse} onChange={event => setReverse(event.target.checked)}/>Newest first</label>
+    <MpCheckbox checked={reverse} onValueChange={next => setReverse(next === true)}>Newest first</MpCheckbox>
     <MpTimeline aria-label="Delivery history" reverse={reverse} pending="Awaiting delivery">
       <MpTimeline.Item label="09:00">Order confirmed</MpTimeline.Item>
       <MpTimeline.Item label="11:30">Parcel dispatched</MpTimeline.Item>

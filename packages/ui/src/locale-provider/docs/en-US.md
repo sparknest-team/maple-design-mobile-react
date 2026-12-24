@@ -8,7 +8,7 @@ import { useState } from "react";
 export default function DeliverySettings() {
   const [alternate, setAlternate] = useState(false);
   return <section>
-    <button type="button" onClick={() => setAlternate(value => !value)}>Change message</button>
+    <MpButton onClick={() => setAlternate(value => !value)}>Change message</MpButton>
     <MpLocaleProvider locale="en-US" messages={{ "en-US": { "common.close": alternate ? "Dismiss notice" : "Close notice" } }}>
       <MpAlert closable>Delivery notifications</MpAlert>
     </MpLocaleProvider>

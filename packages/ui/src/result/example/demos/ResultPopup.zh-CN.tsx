@@ -8,7 +8,6 @@ export default function ResultPopup() {
   const [empty, setEmpty] = useState(false);
   return (
     <>
-      {" "}
       <MpSpace direction="column" size="lg">
         <MpButton status="success" block onClick={() => setSuccess(true)}>
           成功
@@ -124,7 +123,7 @@ export default function ResultPopup() {
             </MpButton>
           }
         />
-      </MpPopup>{" "}
+      </MpPopup>
     </>
   );
 }

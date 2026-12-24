@@ -1,16 +1,12 @@
-# Field Shift Execution
+# Inspection scheduling
 
-Complements the desktop `Scheduler` planning canvas with an engineer-focused mobile shift execution list featuring touch safety checklists and **`MpSignature` handwritten sign-off**.
+Mobile shift execution list for field inspectors: switch daily shifts, complete station checklists, and sign off handovers with handwritten `Signature`.
 
-## Recommended Component Combination
+## Recommended components
 
-| Responsibility | Components | Notes |
-| --- | --- | --- |
-| Shift day toggle | `MpRadioGroup` (`variant="enclosed"`) | Switches cleanly between today's active shifts and tomorrow's preview |
-| Shift execution cards | `MpCard` + `MpTag` + `MpButton` | Surfaces time window, target station, and inspection type clearly |
-| Checklist & signature | `MpPopup` + `MpCheckbox` + `MpSignature` | Requires all safety checks and a handwritten signature before archiving |
+- **Shift date switcher**: `RadioGroup` + `Card` + `Tag`
+- **Checklist and sign-off sheet**: `Popup` + `Checkbox` + `Signature`
 
-## Layout & Interaction Best Practices
+## Use the example in your app
 
-1. **Complementary desktop vs. mobile roles**: Plan multi-crew calendars on desktop; execute sequential checklists and capture signatures on mobile.
-2. **Enforce compliance gates**: Require every safety checkbox and signature stroke before marking an on-site inspection complete.
+Standalone React component built with `@maple-design/ui-react`.

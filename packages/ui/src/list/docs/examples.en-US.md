@@ -1,12 +1,14 @@
+A presentational list. Compose it with `InfiniteScroll` for pagination.
+
 ## Basic examples
 
-### Basic usage
+### basic usage
 
 <demo src="../example/demos/ListBasic.en-US.tsx"></demo>
 
 ## Appearance and states
 
-### Loading and empty states
+### states
 
 <demo src="../example/demos/ListStates.en-US.tsx"></demo>
 
@@ -18,9 +20,13 @@
 
 ### Virtual navigation
 
+The demo uses `Space direction="column"` to place controls above a full-width list. `estimatedSize` estimates unmeasured rows; application rows do not need a fixed height.
+
+Navigation uses rendered row bounds when available and updates virtual padding after measurement. Programmatic scroll events preserve the current alignment while rendering rows; a different native scroll position, a new command, data replacement, deactivation or disposal cancels its deferred correction. `auto` leaves a fully visible row and the rendered window unchanged. Observed root size changes update measurements where `ResizeObserver` is available; arbitrary layout changes are not continuously tracked.
+
 <demo src="../example/demos/virtual-navigation.en-US.tsx"></demo>
 
-### Manual rendering
+### manual usage
 
 <demo src="../example/demos/ListManual.en-US.tsx"></demo>
 
@@ -28,6 +34,8 @@
 
 ### Lifecycle
 
-This example uses React 19.2 Activity to hide and show the list. Restore the original scroll position or issue a new command as the list becomes visible.
+On React `Activity` reactivation, the virtual list restores its last recorded vertical and horizontal scroll positions within the current scrollable range. A new scroll command issued during reactivation takes precedence.
 
 <demo src="../example/demos/ListLifecycle.en-US.tsx"></demo>
+
+`scrollIntoView` forwards options to the internal VirtualList `scrollTo` only in virtual mode; it is not a direct native DOM `scrollIntoView` or a local motion timer.

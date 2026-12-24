@@ -2,9 +2,9 @@
 
 聚焦轮播区域后，按左右方向键切换站点，按 Home 或 End 跳到首站或末站。
 
-[行程预览](../example/demos/CarouselDemo.zh-CN.tsx)
+[键盘控制](../example/demos/KeyboardImages.zh-CN.tsx)
 
-[海岸站点](../example/demos/CarouselGalleryDemo.zh-CN.tsx)
+[多图同屏](../example/demos/MultipleSlides.zh-CN.tsx)
 
 使用对象形式的 `autoPlay` 时，焦点位于轮播内或指针悬停都会暂停播放。设置 `hoverToPause: false` 可以在悬停时继续播放。React Activity 隐藏并恢复轮播后，自动播放会重新计时。
 

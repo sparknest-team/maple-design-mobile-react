@@ -6,14 +6,18 @@ import { type CountToInstance } from "@maple-design/ui-react/count-to";
 
 export default function TicketCount() {
   const counter = useRef<CountToInstance>(null);
-  return <section>
-    <MpCountTo ref={counter} from={10} to={80} duration={1200} autoStart={false}>
-      {({value}) => <span>票数 {value}</span>}
-    </MpCountTo>
-    <button type="button" onClick={() => counter.current?.start()}>开始或继续</button>
-    <button type="button" onClick={() => counter.current?.pause()}>暂停</button>
-    <button type="button" onClick={() => counter.current?.reset()}>重置</button>
-  </section>;
+  return (
+    <section>
+      <MpCountTo ref={counter} from={10} to={80} duration={1200} autoStart={false}>
+        {({ value }) => <span>票数 {value}</span>}
+      </MpCountTo>
+      <MpSpace wrap>
+        <MpButton onClick={() => counter.current?.start()}>开始或继续</MpButton>
+        <MpButton onClick={() => counter.current?.pause()}>暂停</MpButton>
+        <MpButton onClick={() => counter.current?.reset()}>重置</MpButton>
+      </MpSpace>
+    </section>
+  );
 }
 ```
 

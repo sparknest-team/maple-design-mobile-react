@@ -1,9 +1,9 @@
 import { useState } from "react";
 import type { SelectProps } from "@maple-design/ui-react/select";
 const options = [
-  { value: "beijing", label: "北京" },
-  { value: "shanghai", label: "上海" },
-  { value: "guangzhou", label: "广州" },
+  { value: "beijing", label: "北京 / Beijing" },
+  { value: "shanghai", label: "上海 / Shanghai" },
+  { value: "guangzhou", label: "广州 / Guangzhou" },
 ];
 export default function LoadingIndicator() {
   const [busy, setBusy] = useState(true);
@@ -52,10 +52,7 @@ export default function LoadingIndicator() {
         </MpFormItem>
       </MpForm>
       <p>
-        {" "}
-        加载时保留选择，暂停选择、清空和移除；搜索仍可输入，关闭加载后恢复。Loading
-        pauses selection, clearing and removal while search remains
-        editable.{" "}
+        加载时保留选择，暂停选择、清空和移除；搜索仍可输入，关闭加载后恢复。
       </p>
     </MpSpace>
   );

@@ -4,7 +4,7 @@ Import `Upload` and `uploadProps` from `@maple-design/ui-react/upload` or from t
 
 ## Choosing and displaying attachments
 
-Use `value` with `onValueChange` to control the file list, or pass `defaultValue` to initialize it. Each file has a stable `uid`. Set `autoUpload={false}` to let users choose files before calling the instance method `submit()`. [Complete expense attachment example](../example/demos/UploadDemo.en-US.tsx)
+Use `value` with `onValueChange` to control the file list, or pass `defaultValue` to initialize it. Each file has a stable `uid`. Set `autoUpload={false}` to let users choose files before calling the instance method `submit()`. [Manual upload example](../example/demos/Manual.en-US.tsx)
 
 Use `triggerPosition="before"` to place the chooser before the list. The default is `"after"`. Keyboard navigation follows this order. Set `elevation={true}` for level 2 elevation on the chooser and default file items, or pass a numeric level. Set `ripple={false}` to turn off the chooser's press effect.
 
@@ -18,7 +18,7 @@ Call `Upload.setPropsDefaults({ maxFiles: 3, triggerPosition: "before" })` at ap
 
 ## Editing attachments in a popup
 
-With `editMode="popup"`, selecting, removing and clearing attachments updates the draft. Confirm publishes the file list. Cancel keeps the saved attachments and is available while files are being prepared. Set `autoUpload={false}` to defer network uploads. [Complete expense document example](../example/demos/UploadEditorDemo.en-US.tsx)
+With `editMode="popup"`, selecting, removing and clearing attachments updates the draft. Confirm publishes the file list. Cancel keeps the saved attachments and is available while files are being prepared. Set `autoUpload={false}` to defer network uploads. [View all examples](examples.en-US.md)
 
 The image gallery uses each listed image’s `thumbnailUrl` when available and falls back to its `url`. When the list has no gallery images, calling `preview(file)` displays that file’s `url`.
 
@@ -38,7 +38,7 @@ Hiding the upload with `Activity` in React 19.2 aborts in-flight requests. Inter
 
 ## Choosing and dropping files
 
-The file chooser and drop zone filter files with `accept` before calling `beforeAdd`. If the async hook fails, `onRejected` reports both the initial file-type rejections and the hook rejections. Files submitted through `addFiles` can still be converted by `beforeAdd` before `accept` is applied. [Expense attachment example](../example/demos/InvoiceIntake.en-US.tsx)
+The file chooser and drop zone filter files with `accept` before calling `beforeAdd`. If the async hook fails, `onRejected` reports both the initial file-type rejections and the hook rejections. Files submitted through `addFiles` can still be converted by `beforeAdd` before `accept` is applied. [File validation example](../example/demos/Validation.en-US.tsx)
 
 See [all examples](examples.en-US.md) for file selection, replacement, preview, controlled queues and confirmation.
 

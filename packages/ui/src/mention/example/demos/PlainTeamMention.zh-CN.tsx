@@ -1,19 +1,27 @@
 import { useState } from "react";
 
-const people = [
-  { value: "lin", label: "陈琳" },
-  { value: "ada", label: "艾达" },
-  { value: "bob", label: "鲍勃" },
-];
+const options = ["Bytedance", "Bytedesign", "Bytenumner"];
 
 export default function PlainTeamMention() {
-  const [message, setMessage] = useState<string | null>("");
+  const [value, setValue] = useState<string | null>("");
+  const [text, setText] = useState<string | null>("");
   return (
-    <div>
-      <MpMention aria-label="值班交接" options={people}
-        placeholder="输入 @ 查找同事"
-        value={message} onValueChange={setMessage} />
-      <output aria-live="polite">{message}</output>
-    </div>
+    <MpSpace direction="column" size="lg" style={{ width: "100%" }}>
+      <MpMention
+        value={value}
+        onValueChange={setValue}
+        options={options}
+        placeholder="输入内容，键入 @ 提及"
+        aria-label="单行提及输入"
+      />
+      <MpMention
+        value={text}
+        onValueChange={setText}
+        options={options}
+        type="textarea"
+        placeholder="输入内容，键入 @ 提及"
+        aria-label="多行提及输入"
+      />
+    </MpSpace>
   );
 }

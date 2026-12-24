@@ -1,31 +1,15 @@
-import { useRef, useState } from "react";
-import type { MenuInstance } from "@maple-design/ui-react/menu";
-
-const actions = [
-  { value: "copy", label: "复制链接" },
-  { value: "archive", label: "归档" },
-];
-
 export default function FileMenuFooter() {
-  const menu = useRef<MenuInstance>(null);
-  const saved = useRef<MenuInstance | null>(null);
-  const [open, setOpen] = useState<boolean | null>(null);
-  const readStatus = () => setOpen(saved.current?.computedOpen ?? null);
   return (
-    <div>
-      <MpButton size="sm" onClick={() => { saved.current = menu.current; }}>保存菜单实例</MpButton>
-      <MpButton size="sm" onClick={readStatus}>读取菜单状态</MpButton>
-      <MpMenu ref={menu} options={actions} footer={
-        <div style={{ padding: 8 }}>
-          <MpButton size="xs" onClick={() => { menu.current?.close(); menu.current?.focusReference(); }}>
-            关闭操作菜单
-          </MpButton>
-          <MpButton size="xs" onClick={readStatus}>在菜单内读取状态</MpButton>
-        </div>
-      }>
-        <MpButton>文件操作</MpButton>
-      </MpMenu>
-      <output aria-live="polite">{open === null ? "尚未读取" : open ? "菜单已打开" : "菜单已关闭"}</output>
-    </div>
+    <MpMenu
+      content={
+        <>
+          <MpMenuOption label="Option 1" />
+          <MpMenuOption label="Option 2" />
+        </>
+      }
+      footer={<div style={{ padding: "8px 12px" }}>自定义页脚</div>}
+    >
+      <MpButton>页脚</MpButton>
+    </MpMenu>
   );
 }

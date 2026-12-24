@@ -42,7 +42,7 @@ export default function SplitButtonAppearance() {
         </MpFormItem>
       </MpForm>
       <p style={{ margin: 0 }}>
-        选择一个对比维度；其他配置和内容保持一致。
+        选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。
       </p>
       <MpRadioGroup
         value={compareAxis}

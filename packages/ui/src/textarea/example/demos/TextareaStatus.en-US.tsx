@@ -5,7 +5,7 @@ export default function DemoTextareaStatus() {
         <MpTextarea value="Readonly" readOnly rows={3} />
         <MpTextarea value="Disabled" disabled rows={3} />
       </MpSpace>
-      <div />
+      <div style={{ height: 40 }} />
     </>
   );
 }

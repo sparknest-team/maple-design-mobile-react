@@ -13,15 +13,14 @@ export default function ShipmentProgress() {
   const [type, setType] = useState<StepsType>("default");
   return (
     <>
-      <label>
-        Step appearance
-        <select value={type} onChange={event => setType(event.target.value as StepsType)}>
-          <option value="default">Default</option>
-          <option value="arrow">Arrow</option>
-          <option value="dot">Dot</option>
-          <option value="navigation">Navigation</option>
-        </select>
-      </label>
+      <MpFormItem label="Step appearance">
+        <MpSelect aria-label="Step appearance" clearable={false} value={type} onValueChange={value => setType(value as StepsType)}>
+          <MpOption value="default">Default</MpOption>
+          <MpOption value="arrow">Arrow</MpOption>
+          <MpOption value="dot">Dot</MpOption>
+          <MpOption value="navigation">Navigation</MpOption>
+        </MpSelect>
+      </MpFormItem>
       <MpSteps type={type} aria-label="Shipment progress" modelValue={current} changeable onValueChange={setCurrent}>
         <MpSteps.Step title="Received" />
         <MpSteps.Step title="Packing" />

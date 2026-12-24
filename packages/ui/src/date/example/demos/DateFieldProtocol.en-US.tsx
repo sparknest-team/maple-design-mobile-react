@@ -13,17 +13,17 @@ export default function DateFieldProtocol() {
   const [timeRange, setTimeRange] = useState<TimeRangeModelValue>(["23:00", "01:00"]);
 
   return (
-    <MpSpace direction="column" size="md">
-      <p>Tapping the end value opens the range editor on the end side. Switching endpoints inside the popup edits the draft and writes back only on confirmation.</p>
-      <MpSpace align="center">
-        <span>Disable fields</span>
-        <MpSwitch
-          editMode="direct"
-          aria-label="Disable fields"
-          value={disabled}
-          onValueChange={next => setDisabled(next === true)}
-        />
-      </MpSpace>
+    <MpSpace direction="column">
+      <p>
+        Range fields: tap the right input to edit the end. Switching sides only changes the draft; Confirm commits it.
+      </p>
+      <span>Disable fields</span>
+      <MpSwitch
+        editMode="direct"
+        aria-label="Disable fields"
+        value={disabled}
+        onValueChange={next => setDisabled(next === true)}
+      />
       <MpDate
         editMode="popup"
         aria-label="Date"
@@ -36,12 +36,11 @@ export default function DateFieldProtocol() {
       <MpDateRange
         editMode="popup"
         aria-label="Date range"
-        rangeGrouping="endpoint"
         value={dateRange}
         onValueChange={setDateRange}
         disabled={disabled}
         clearable
-        placeholder={["Start date", "End date"]}
+        placeholder="Date range"
       />
       <MpTime
         editMode="popup"
@@ -62,10 +61,10 @@ export default function DateFieldProtocol() {
         disabled={disabled}
         clearable
         showNextDay
-        placeholder={["Start time", "End time"]}
+        placeholder="Time range"
       />
-      <p>Date: <output>{String(date || "None")}</output>; Date range: <output>{JSON.stringify(dateRange)}</output></p>
-      <p>Time: <output>{String(time || "None")}</output>; Time range: <output>{JSON.stringify(timeRange)}</output></p>
+      <p>Date: {String(date || "Empty")}; Date range: {JSON.stringify(dateRange)}</p>
+      <p>Time: {String(time || "Empty")}; Time range: {JSON.stringify(timeRange)}</p>
     </MpSpace>
   );
 }
