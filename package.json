@@ -32,7 +32,9 @@
     "lint:check": "node scripts/quality/lint.mjs --max-warnings 0",
     "lint:fix": "node scripts/quality/lint.mjs --fix",
     "check:docs-structure": "node --test scripts/quality/docs-structure-check.test.mjs && node scripts/quality/docs-structure-check.mjs",
-    "sync:docs-manifest": "node scripts/sync-docs-manifest.mjs"
+    "sync:docs-manifest": "node scripts/sync-docs-manifest.mjs",
+    "hooks:install": "node scripts/git-hooks.mjs install",
+    "prepare": "node scripts/git-hooks.mjs install"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^1.0.1",
