@@ -6,7 +6,12 @@
 import "@maple-design/ui-react/utilities/style";
 
 const statuses = ["primary", "success", "warning", "danger", "info"];
-const levels = [1, 2, 3, 4];
+const roleGroups = [
+  { kind: "content", roles: ["content-primary", "content-secondary", "content-tertiary", "content-decorative"] },
+  { kind: "fill", roles: ["surface-muted", "fill-subtle", "fill-default", "fill-strong"] },
+  { kind: "border", roles: ["border-subtle", "border-default", "border-emphasis", "border-strong"] },
+  { kind: "surface", roles: ["surface-page", "surface-default", "surface-raised"] },
+];
 
 export default function ColorExample() {
   return (
@@ -17,13 +22,13 @@ export default function ColorExample() {
           <span key={status} className={`mp-${status} mp-bg-${status}`} style={{ padding: 8 }}>mp-{status}</span>
         ))}
       </div>
-      <h3>Text, fill, border and background</h3>
-      {["text", "fill", "color-border", "bg"].map(kind => (
+      <h3>Text, fill, border and surface</h3>
+      {roleGroups.map(({ kind, roles }) => (
         <div key={kind} style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          {(kind === "bg" ? [0, 1, 2] : levels).map(level => {
-            const name = `mp-${kind}-${level}`;
+          {roles.map(role => {
+            const name = `mp-${role}`;
             return <span key={name} className={name} style={{
-              padding: 8, border: kind === "color-border" ? "2px solid" : undefined,
+              padding: 8, border: kind === "border" ? "2px solid" : undefined,
             }}>{name}</span>;
           })}
         </div>

@@ -1,10 +1,12 @@
 Maple semantic utility **class names always carry the `mp-` prefix**, and CSS variables use `--mp-*`, with no unprefixed aliases.
 
-Import the utility stylesheet (theme CSS variables must also be loaded):
+Already included when importing `@maple-design/ui-react/style`; for on-demand setups, import once in your app entry (**this entry automatically loads `--mp-*` theme CSS variables and elevation styles; no extra variable file is required**):
 
 ```ts
 import "@maple-design/ui-react/utilities/style";
 ```
+
+For full atomic layout and spacing utilities (`mp-flex`, `mp-p-16`, etc.), pair with `@maple-design/preset-unocss-react` or `@maple-design/preset-tailwindcss-react`.
 
 ### Corner radius and component shape boundaries
 

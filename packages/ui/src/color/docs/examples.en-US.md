@@ -1,20 +1,17 @@
-Semantic color utilities use the `mp-` prefix and map to `--mp-*` CSS variables.
-
-Import:
+Built-in semantic color utilities carry the `mp-` prefix and map 1:1 to `--mp-sys-color-*` tokens. Already included when importing `@maple-design/ui-react/style`; for on-demand setups, import once in your app entry (includes `--mp-*` theme variables automatically):
 
 ```ts
 import "@maple-design/ui-react/utilities/style";
 ```
 
-| Class | Variable |
+| Class | CSS Variable |
 | --- | --- |
-| `mp-primary` / `mp-success` / `mp-warning` / `mp-danger` / `mp-info` | `var(--mp-{hue}-6)` |
-| `mp-*-hover` / `mp-*-pressed` / `mp-*-disabled` | scale 5 / 7 / 3 |
-| `mp-bg-primary` etc. | `var(--mp-{hue}-1)` |
-| `mp-content-primary` … `mp-content-decorative` | `var(--mp-color-text-*)` |
-| `mp-surface-muted` … `mp-fill-strong` | `var(--mp-color-fill-*)` |
-| `mp-border-subtle` … `mp-border-strong` | `var(--mp-color-border-*)` |
-| `mp-surface-default` / `mp-surface-page` / `mp-surface-raised` | background levels |
+| `mp-content-primary` … `mp-content-decorative`, `mp-content-disabled` | `var(--mp-sys-color-content-primary)` … `var(--mp-sys-color-content-disabled)` |
+| `mp-content-on-dark` / `mp-content-on-bright` | `var(--mp-sys-color-content-on-dark)` / `var(--mp-sys-color-content-on-bright)` |
+| `mp-surface-page` / `mp-surface-default` / `mp-surface-raised` / `mp-surface-elevated` / `mp-surface-overlay` / `mp-surface-muted` / `mp-surface-disabled` | `var(--mp-sys-color-surface-*)` |
+| `mp-fill-subtle` / `mp-fill-default` / `mp-fill-strong` | `var(--mp-sys-color-fill-*)` |
+| `mp-border-subtle` / `mp-border-default` / `mp-border-emphasis` / `mp-border-strong` | `var(--mp-sys-color-border-*)` |
+| `mp-primary` / `mp-success` / `mp-warning` / `mp-danger` / `mp-info` | `var(--mp-{hue}-6)` (with `-hover` / `-pressed` / `-disabled`) |
 
 ## Basic examples
 
