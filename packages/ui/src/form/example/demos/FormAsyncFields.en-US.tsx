@@ -15,8 +15,8 @@ const outputStyle: CSSProperties = {
   whiteSpace: "pre-wrap",
   overflowWrap: "anywhere",
   borderRadius: 6,
-  background: "var(--mp-color-fill-1)",
-  color: "var(--mp-color-text-2)",
+  background: "var(--mp-sys-color-surface-muted)",
+  color: "var(--mp-sys-color-content-secondary)",
   fontSize: 12,
   lineHeight: 1.6,
 };

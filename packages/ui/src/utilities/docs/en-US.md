@@ -25,18 +25,18 @@ export default function UtilitiesExample() {
       ))}
       {[0, 1, 2].map(level => <p key={level} className={`mp-bg-${level}`}>mp-bg-{level}</p>)}
       <h3>Spacing</h3>
-      <div className="mp-fill-2" style={{ display: "flow-root" }}>
+      <div className="mp-fill-subtle" style={{ display: "flow-root" }}>
         <div className="mp-bg-primary" style={{ marginTop: 16, paddingInline: 8 }}>16px / 8px</div>
         <div className="mp-bg-primary" style={{ padding: 16 }}>16px</div>
         <div className="mp-bg-primary" style={{ margin: "8px 24px" }}>8px / 24px</div>
       </div>
       <h3>Flex layout</h3>
-      <div className="mp-fill-1" style={{ display: "flex", justifyContent: "space-between", padding: 8 }}>
+      <div className="mp-surface-muted" style={{ display: "flex", justifyContent: "space-between", padding: 8 }}>
         <span>Start</span><span>space-between</span><span className="mp-primary">End</span>
       </div>
       <h3>Corner radius</h3>
       {[4, 6, 8].map(radius => (
-        <p key={radius} className="mp-bg-1" style={{ padding: 8, borderRadius: radius }}>{radius}px</p>
+        <p key={radius} className="mp-surface-page" style={{ padding: 8, borderRadius: radius }}>{radius}px</p>
       ))}
     </section>
   );

@@ -12,8 +12,8 @@ export default function IconAppearance() {
       <section style={{ minWidth: 0, maxWidth: "100%" }}>
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>图标颜色</h4>
         <MpSpace wrap align="center" size={24}>
-          <MpIcon size={28} color="var(--mp-color-primary)"><MIconCheckCircle /></MpIcon>
-          <MpIcon size={28} color="var(--mp-color-success)"><MIconCheckCircle /></MpIcon>
+          <MpIcon size={28} color="var(--mp-sys-color-action-primary)"><MIconCheckCircle /></MpIcon>
+          <MpIcon size={28} color="var(--mp-sys-color-status-success)"><MIconCheckCircle /></MpIcon>
         </MpSpace>
       </section>
     </div>

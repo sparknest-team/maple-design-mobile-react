@@ -11,7 +11,7 @@ export default function FabDrag() {
         onValueChange={(value) => setDrag(value === true)}
       />
       <span style={{ marginLeft: 8 }}>Drag: {String(drag)}</span>
-      <p style={{ margin: "8px 0", color: "var(--mp-color-text-3)", fontSize: 13 }}>
+      <p style={{ margin: "8px 0", color: "var(--mp-sys-color-content-tertiary)", fontSize: 13 }}>
         Enable dragging inside the preview on touch screens. Disable to stop dragging.
       </p>
       <div
@@ -19,7 +19,7 @@ export default function FabDrag() {
           position: "relative",
           minHeight: 240,
           overflow: "hidden",
-          border: "1px dashed var(--mp-color-border-2)",
+          border: "1px dashed var(--mp-sys-color-border-default)",
           borderRadius: 8,
           boxSizing: "content-box",
         }}

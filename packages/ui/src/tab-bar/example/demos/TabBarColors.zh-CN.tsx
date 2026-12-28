@@ -7,7 +7,7 @@ export default function TabBarColors() {
       aria-label="应用导航"
       value={active}
       onValueChange={setActive}
-      activeColor="var(--mp-color-warning)"
+      activeColor="var(--mp-sys-color-status-warning)"
     >
       <MpTabBar.Item
         label="首页"

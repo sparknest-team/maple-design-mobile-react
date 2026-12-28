@@ -1,8 +1,8 @@
 export default function AvatarColors() {
   return (
     <MpSpace align="center" size={16} wrap>
-      <MpAvatar color="var(--mp-color-warning)">火</MpAvatar>
-      <MpAvatar color="var(--mp-color-danger)">Cedar</MpAvatar>
+      <MpAvatar color="var(--mp-sys-color-status-warning)">火</MpAvatar>
+      <MpAvatar color="var(--mp-sys-color-status-danger)">Cedar</MpAvatar>
       <MpAvatar color="#00bebe">CD</MpAvatar>
       <MpAvatar color="#7b61ff" shape="square">
         A

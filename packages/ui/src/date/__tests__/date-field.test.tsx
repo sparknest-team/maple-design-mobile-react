@@ -367,7 +367,7 @@ it("merges inner calendar appearance and limits touch navigation to eligible hor
     fireEvent.touchStart(page, { touches: [{ clientX: 100, clientY: 100 }] });
     fireEvent.touchEnd(page, { touches: [], changedTouches: [{ clientX: 100 + dx, clientY: 100 + dy }] });
   };
-  expect(page.style.getPropertyValue("--mp-date-calendar-selected-background-color")).toBe("teal");
+  expect(page.style.getPropertyValue("--mp-date-calendar-background-color-selected")).toBe("teal");
   swipe(-60, 0);
   expect(navigate).not.toHaveBeenCalled();
   view.rerender(field(true));

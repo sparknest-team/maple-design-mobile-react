@@ -12,7 +12,7 @@ export default function StatisticAffixes() {
         value={12.8}
         precision={1}
         suffix="%"
-        valueStyle={{ color: "var(--mp-color-success)" }}
+        valueStyle={{ color: "var(--mp-sys-color-status-success)" }}
         prefix={<>▲</>}
       />
       <MpStatistic
@@ -20,7 +20,7 @@ export default function StatisticAffixes() {
         value={3.2}
         precision={1}
         suffix="%"
-        valueStyle={{ color: "var(--mp-color-danger)" }}
+        valueStyle={{ color: "var(--mp-sys-color-status-danger)" }}
         prefix={<>▼</>}
       />
     </MpSpace>

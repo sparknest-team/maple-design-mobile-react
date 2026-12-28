@@ -322,7 +322,7 @@ export function CalendarMonths(
       data-rendered-months={count}
       style={
         props.color
-          ? ({ "--mp-date-calendar-selected-background-color": props.color } as CSSProperties)
+          ? ({ "--mp-date-calendar-background-color-selected": props.color } as CSSProperties)
           : undefined
       }
     >

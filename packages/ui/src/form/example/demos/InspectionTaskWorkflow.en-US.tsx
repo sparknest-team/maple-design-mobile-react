@@ -16,7 +16,7 @@ const titleRule = (value: unknown) => (typeof value === "string" && !!value.trim
 const stepBaseStyle: CSSProperties = {
   padding: "8px 12px",
   borderRadius: 8,
-  background: "var(--mp-color-fill-1)",
+  background: "var(--mp-sys-color-surface-muted)",
 };
 
 const activeStepStyle: CSSProperties = {

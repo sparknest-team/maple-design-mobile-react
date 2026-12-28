@@ -77,7 +77,7 @@ const SliderComponent = forwardRef<SliderInstance, SliderProps>(function Slider(
     },
   }), []);
   const styles = {
-    "--mp-slider-active-color": activeColor,
+    "--mp-slider-color-active": activeColor,
     "--mp-slider-track-color": trackColor,
     "--mp-slider-thumb-color": thumbColor,
     "--mp-slider-tooltip-background-color": labelColor,

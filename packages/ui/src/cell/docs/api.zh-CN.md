@@ -72,10 +72,10 @@ import {
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-cell-border-color` | `var(--mp-color-border-2)` | `border-bottom` |
+| `--mp-cell-border-color` | `var(--mp-sys-color-border-default)` | `border-bottom` |
 | `--mp-cell-border-left` | `16px` | `left` |
 | `--mp-cell-border-right` | `16px` | `right` |
-| `--mp-cell-color` | `var(--mp-color-text)` | `color` |
+| `--mp-cell-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-cell-description-color` | `rgba(0, 0, 0, 0.6)` | `color` |
 | `--mp-cell-description-font-size` | `var(--mp-font-size-sm)` | `font-size` |
 | `--mp-cell-description-margin-top` | `4px` | `margin-top` |
@@ -91,7 +91,7 @@ import {
 
 ```css
 .component-theme {
-  --mp-cell-border-color: var(--mp-color-border-2);
+  --mp-cell-border-color: var(--mp-sys-color-border-default);
 }
 ```
 

@@ -6,7 +6,7 @@ export default function Footer() {
     <>
       <MpButton status="warning" block style={{ marginBottom: 11 }} onClick={() => setOpen(true)}>Custom slot</MpButton>
       <MpDialog open={open} onOpenChange={setOpen} aria-label="Custom slot"
-        title={<MIconInfoCircleFill style={{ color: "var(--mp-color-primary)" }} />}
+        title={<MIconInfoCircleFill style={{ color: "var(--mp-sys-color-action-primary)" }} />}
         footer={({ close, cancel, confirm }) => (
           <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, padding: "0 12px 12px" }}>
             <MpButton variant="text" onClick={() => close()}>Close</MpButton>

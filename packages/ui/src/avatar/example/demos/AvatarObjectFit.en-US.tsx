@@ -1,6 +1,6 @@
 const fits = ["fill", "contain", "cover", "none", "scale-down"] as const;
 const labelStyle = {
-  color: "var(--mp-color-text-3)",
+  color: "var(--mp-sys-color-content-tertiary)",
   fontSize: "var(--mp-font-size-sm)",
 };
 export default function AvatarObjectFit() {

@@ -7,7 +7,7 @@ export default function TabBarColors() {
       aria-label="Application navigation"
       value={active}
       onValueChange={setActive}
-      activeColor="var(--mp-color-warning)"
+      activeColor="var(--mp-sys-color-status-warning)"
     >
       <MpTabBar.Item
         label="Home"

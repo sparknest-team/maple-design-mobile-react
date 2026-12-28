@@ -11,7 +11,7 @@ export default function Presentation() {
           src="https://maple.show/vue/cat.jpg"
           alt="猫"
         />
-        <span style={{ color: "var(--mp-color-text-3)", fontSize: 12 }}>
+        <span style={{ color: "var(--mp-sys-color-content-tertiary)", fontSize: 12 }}>
           160×100 · left top
         </span>
       </MpSpace>
@@ -25,7 +25,7 @@ export default function Presentation() {
           src="https://maple.show/vue/cat.jpg"
           alt="猫"
         />
-        <span style={{ color: "var(--mp-color-text-3)", fontSize: 12 }}>
+        <span style={{ color: "var(--mp-sys-color-content-tertiary)", fontSize: 12 }}>
           radius 12
         </span>
       </MpSpace>
@@ -39,7 +39,7 @@ export default function Presentation() {
           src="https://maple.show/vue/cat.jpg"
           alt="猫"
         />
-        <span style={{ color: "var(--mp-color-text-3)", fontSize: 12 }}>
+        <span style={{ color: "var(--mp-sys-color-content-tertiary)", fontSize: 12 }}>
           radius 50%
         </span>
       </MpSpace>

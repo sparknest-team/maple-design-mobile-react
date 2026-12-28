@@ -15,7 +15,7 @@ export default function StatisticTabular() {
       <p
         style={{
           margin: "0 0 12px",
-          color: "var(--mp-color-text-3)",
+          color: "var(--mp-sys-color-content-tertiary)",
           fontSize: "var(--mp-font-size-sm)",
           lineHeight: 1.5,
         }}

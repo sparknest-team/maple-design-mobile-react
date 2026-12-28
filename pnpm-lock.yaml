@@ -15,8 +15,8 @@ importers:
         specifier: ^3.0.3
         version: 3.1.0
       '@sparknest/design-tokens-react':
-        specifier: ^1.1.4
-        version: 1.1.4
+        specifier: ^1.2.0
+        version: 1.2.0
       '@testing-library/dom':
         specifier: 10.4.0
         version: 10.4.0
@@ -72,8 +72,8 @@ importers:
   packages/cli:
     dependencies:
       '@sparknest/ui-build-react':
-        specifier: ^1.1.4
-        version: 1.1.4(typescript@7.1.0-beta)
+        specifier: ^1.2.0
+        version: 1.2.0(typescript@7.1.0-beta)
 
   packages/icons:
     dependencies:
@@ -131,8 +131,8 @@ importers:
         specifier: workspace:*
         version: link:../use
       '@sparknest/ui-doc-preview-react':
-        specifier: ^1.1.4
-        version: 1.1.4(react@19.2.0)
+        specifier: ^1.2.0
+        version: 1.2.0(react@19.2.0)
       shiki:
         specifier: 4.6.0
         version: 4.6.0
@@ -792,19 +792,19 @@ packages:
   '@shikijs/vscode-textmate@10.1.0':
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
 
-  '@sparknest/design-tokens-react@1.1.4':
-    resolution: {integrity: sha512-iJ4CqWXRI0ppFWBL18SF2zV1Raajq5TnuYkuuYcVRem7wr3BJEHowQCYEDB/aoFS1t6HYtWmZgvCaWgK63BFFw==}
+  '@sparknest/design-tokens-react@1.2.0':
+    resolution: {integrity: sha512-KU6I+90Xk6kdWmth3ONAYp1argY2ROhhg0rr4ZciXjXG8ZjyFVhDjTinkbfbaSBuhNIgfU7XBMxpj02Dqx/xaQ==}
     engines: {node: '>=20'}
     hasBin: true
 
-  '@sparknest/ui-build-react@1.1.4':
-    resolution: {integrity: sha512-82aDc4ZlJ+svczJlpgTiTn/BX/VvqfeFRcA3fnFdf92J3DikKjQW2qU/RJZnOIVZxN92vgpleWTmT9235EzhCQ==}
+  '@sparknest/ui-build-react@1.2.0':
+    resolution: {integrity: sha512-TUvWhngtM12m04g/m5VyHM7OjV1T/bZbd1W207D57CZ/mcbbOW2z6RPcvz2j6+azyOmlh5viy+e88fqujSn4ag==}
     engines: {node: '>=26.13.1'}
     peerDependencies:
       typescript: '>=7.1.0-beta'
 
-  '@sparknest/ui-doc-preview-react@1.1.4':
-    resolution: {integrity: sha512-QuBCvsaX7qOTin1p8jfaPvmGB7c4TpS6fkKZ/jHAwNkcSaq976BIpr1GpQQ842lLnrXEF4JRveqnu8N7pkZZlQ==}
+  '@sparknest/ui-doc-preview-react@1.2.0':
+    resolution: {integrity: sha512-N/PtJuSSP6rcX9lRQBajndJmNLGldy4b3uo3RpGSu5TfLPMA+sgnWU2/+7PRYnQRczo3K/h9fIjxaO6HLWUTYw==}
     engines: {node: '>=26.13.1'}
     peerDependencies:
       react: ^18.3.1 || ^19.0.0
@@ -2949,9 +2949,9 @@ snapshots:
 
   '@shikijs/vscode-textmate@10.1.0': {}
 
-  '@sparknest/design-tokens-react@1.1.4': {}
+  '@sparknest/design-tokens-react@1.2.0': {}
 
-  '@sparknest/ui-build-react@1.1.4(typescript@7.1.0-beta)':
+  '@sparknest/ui-build-react@1.2.0(typescript@7.1.0-beta)':
     dependencies:
       less: 4.2.2
       tsdown: 0.23.7(typescript@7.1.0-beta)
@@ -2972,7 +2972,7 @@ snapshots:
       - unrun
       - vue-tsc
 
-  '@sparknest/ui-doc-preview-react@1.1.4(react@19.2.0)':
+  '@sparknest/ui-doc-preview-react@1.2.0(react@19.2.0)':
     dependencies:
       prism-react-renderer: 2.4.1(react@19.2.0)
       react: 19.2.0

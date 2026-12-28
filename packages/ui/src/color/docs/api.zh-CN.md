@@ -16,7 +16,7 @@
 | `mp-bg-warning` | 应用警告状态语义背景色。 |
 | `mp-bg-danger` | 应用危险状态语义背景色。 |
 | `mp-bg-info` | 应用信息状态语义背景色。 |
-| `mp-text-1` | 应用当前主题的一级文字色阶。 |
-| `mp-fill-1` | 应用当前主题的一级填充色阶。 |
-| `mp-color-border-1` | 应用当前主题的一级边框色阶。 |
-| `mp-bg-0` | 应用当前主题的零级表面背景色阶。 |
+| `mp-content-primary` | 应用当前主题的一级文字色阶。 |
+| `mp-surface-muted` | 应用当前主题的一级填充色阶。 |
+| `mp-border-subtle` | 应用当前主题的一级边框色阶。 |
+| `mp-surface-default` | 应用当前主题的零级表面背景色阶。 |

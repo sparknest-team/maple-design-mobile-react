@@ -6,7 +6,7 @@ export default function DragAxis() {
         height: 180,
         boxSizing: "content-box",
         overflow: "hidden",
-        border: "1px dashed var(--mp-color-border-2)",
+        border: "1px dashed var(--mp-sys-color-border-default)",
         borderRadius: 8,
       }}
     >

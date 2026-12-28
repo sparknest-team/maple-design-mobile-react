@@ -11,7 +11,7 @@ export default function RateHalfPoint() {
         icon="heart-fill"
         halfIcon="heart-half-full"
         emptyIcon="heart"
-        color="var(--mp-color-danger)"
+        color="var(--mp-sys-color-status-danger)"
         allowHalf
         style={{ marginTop: 4 }}
       />

@@ -157,7 +157,7 @@ it("opens a catalog component with the requested locale and section", async () =
 
 it.each([
   ["context", "Context"],
-  ["themes", "Themes"],
+  ["themes", "Theme customization"],
 ])("opens the registered %s examples in the localized catalog", (route, name) => {
   const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   try {
@@ -267,7 +267,7 @@ it("keeps the localized quickstart path when switching languages and follows the
     expect(localStorage.getItem("maple-react-docs-language")).toBe("zh-CN");
     expect(screen.getByRole("heading", { level: 1, name: "开始使用" })).toBeTruthy();
 
-    const link = screen.getByRole("link", { name: "样式与主题" });
+    const link = screen.getByRole("link", { name: "设计变量" });
     expect(link.getAttribute("href")).toBe("/preview/zh-CN/guide/style/");
     fireEvent.click(link);
     expect(window.location.pathname).toBe("/preview/zh-CN/guide/style/");

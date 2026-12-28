@@ -103,9 +103,9 @@ export type SliderModelValue = SliderValue | [] | null
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-slider-active-color` | `var(--mp-sys-color-accent)` | `background` |
+| `--mp-slider-color-active` | `var(--mp-sys-color-accent)` | `background` |
 | `--mp-slider-control-height` | `var(--mp-sys-control-height-md)` | `height`, `min-height`, `padding-bottom`, `padding-inline-end`, `width` |
-| `--mp-slider-disabled-color` | `var(--mp-sys-color-content-disabled)` | `background`, `border-color` |
+| `--mp-slider-color-disabled` | `var(--mp-sys-color-content-disabled)` | `background`, `border-color` |
 | `--mp-slider-error-color` | `var(--mp-sys-color-content-danger)` | 组件样式 |
 | `--mp-slider-font-size` | `var(--mp-sys-font-size-sm)` | `font-size` |
 | `--mp-slider-gap` | `var(--mp-sys-space-4)` | `bottom`, `gap`, `left`, `padding` |
@@ -136,7 +136,7 @@ export type SliderModelValue = SliderValue | [] | null
 
 ```css
 .component-theme {
-  --mp-slider-active-color: var(--mp-sys-color-accent);
+  --mp-slider-color-active: var(--mp-sys-color-accent);
 }
 ```
 

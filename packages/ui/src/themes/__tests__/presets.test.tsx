@@ -6,7 +6,7 @@ it("exposes each brand in both color schemes", () => {
     expect(Themes[brand].light["--mp-color-scheme"]).toBe("light");
     expect(Themes[brand].dark["--mp-color-scheme"]).toBe("dark");
   }
-  expect(Themes.default.dark["--mp-color-primary"]).not.toBe(Themes.firefly.dark["--mp-color-primary"]);
+  expect(Themes.default.dark["--mp-sys-color-action-primary"]).not.toBe(Themes.firefly.dark["--mp-sys-color-action-primary"]);
 });
 
 it("uses tertiary violet for Firefly selection, hover and focus while keeping yellow primary actions", () => {
@@ -19,10 +19,10 @@ it("uses tertiary violet for Firefly selection, hover and focus while keeping ye
   expect(dark["--mp-sys-color-state-selected"]).toBe("#322D49");
   expect(light["--mp-checkbox-control-color-checked"]).toBe("rgb(207, 199, 255)");
   expect(light["--mp-radio-control-color-checked"]).toBe("rgb(129, 108, 224)");
-  expect(light["--mp-switch-track-active-background-color"]).toBe("rgb(182, 168, 251)");
+  expect(light["--mp-switch-track-background-color-active"]).toBe("rgb(182, 168, 251)");
   expect(dark["--mp-checkbox-control-color-checked"]).toBe("#CFC7FF");
   expect(dark["--mp-radio-control-color-checked"]).toBe("#CFC7FF");
-  expect(dark["--mp-switch-track-active-background-color"]).toBe("#B6A8FB");
+  expect(dark["--mp-switch-track-background-color-active"]).toBe("#B6A8FB");
   expect(light["--mp-radio-status-primary-color"]).toBe("var(--mp-sys-color-action-primary)");
   expect(light["--mp-radio-status-secondary-color"]).toBe("rgba(23, 34, 75, 1)");
   expect(light["--mp-radio-status-tertiary-color"]).toBe("rgb(154, 137, 235)");

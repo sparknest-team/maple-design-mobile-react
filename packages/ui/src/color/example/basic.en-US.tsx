@@ -9,7 +9,7 @@ const rowStyle: CSSProperties = { display: "flex", flexWrap: "wrap", alignItems:
 export default function ColorExample() {
   return (
     <section aria-label="Semantic colors" style={{ padding: 16 }}>
-      <div className="mp-text-1" style={{ marginBottom: 8 }}>Status</div>
+      <div className="mp-content-primary" style={{ marginBottom: 8 }}>Status</div>
       <div style={rowStyle}>
         {statuses.map(status => (
           <div key={status} className={`mp-${status} mp-bg-${status}`} style={chipStyle}>
@@ -18,7 +18,7 @@ export default function ColorExample() {
         ))}
       </div>
 
-      <div className="mp-text-1" style={{ marginTop: 24, marginBottom: 8 }}>Text / Fill / Border / Bg</div>
+      <div className="mp-content-primary" style={{ marginTop: 24, marginBottom: 8 }}>Text / Fill / Border / Bg</div>
       <div style={rowStyle}>
         {levels.map(level => (
           <div key={`t-${level}`} className={`mp-text-${level}`}>mp-text-{level}</div>
@@ -44,7 +44,7 @@ export default function ColorExample() {
         {[0, 1, 2].map(level => (
           <div
             key={`b-${level}`}
-            className={`mp-bg-${level} mp-color-border-2`}
+            className={`mp-bg-${level} mp-border-default`}
             style={{ ...chipStyle, borderWidth: 1, borderStyle: "solid" }}
           >
             mp-bg-{level}

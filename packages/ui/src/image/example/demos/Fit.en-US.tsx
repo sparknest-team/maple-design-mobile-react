@@ -13,7 +13,7 @@ export default function Fit() {
             src="https://maple.show/vue/cat.jpg"
             alt="Cat"
           />
-          <span style={{ color: "var(--mp-color-text-3)", fontSize: 12 }}>
+          <span style={{ color: "var(--mp-sys-color-content-tertiary)", fontSize: 12 }}>
             {fit}
           </span>
         </MpSpace>

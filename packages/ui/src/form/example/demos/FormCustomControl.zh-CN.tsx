@@ -28,9 +28,9 @@ function CustomConfirmField({
         cursor: mergedDisabled || mergedReadonly ? "not-allowed" : "pointer",
         color:
           mergedDisabled || mergedReadonly
-            ? "var(--mp-color-text-disabled)"
+            ? "var(--mp-sys-color-content-disabled)"
             : mergedStatus === "danger"
-              ? "var(--mp-color-danger)"
+              ? "var(--mp-sys-color-status-danger)"
               : undefined,
       }}
     >

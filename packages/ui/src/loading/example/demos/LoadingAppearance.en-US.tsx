@@ -15,11 +15,11 @@ export default function LoadingAppearance() {
       <section data-comparison-scene="color" style={{ minWidth: 0, maxWidth: "100%" }}>
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>Color</h4>
         <MpSpace align="center" justify="space-between">
-          <MpLoading color="var(--mp-color-info)" />
-          <MpLoading type="cube" color="var(--mp-color-success)" />
-          <MpLoading type="wave" color="var(--mp-color-warning)" />
-          <MpLoading type="rect" color="var(--mp-color-danger)" />
-          <MpLoading type="disappear" color="var(--mp-color-text-disabled)" />
+          <MpLoading color="var(--mp-sys-color-status-info)" />
+          <MpLoading type="cube" color="var(--mp-sys-color-status-success)" />
+          <MpLoading type="wave" color="var(--mp-sys-color-status-warning)" />
+          <MpLoading type="rect" color="var(--mp-sys-color-status-danger)" />
+          <MpLoading type="disappear" color="var(--mp-sys-color-content-disabled)" />
         </MpSpace>
       </section>
       <section data-comparison-scene="type" style={{ minWidth: 0, maxWidth: "100%" }}>

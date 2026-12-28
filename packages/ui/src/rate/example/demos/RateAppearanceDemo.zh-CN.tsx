@@ -7,8 +7,8 @@ export default function RateAppearanceDemo() {
       onValueChange={setScore}
       icon={MIconHeartFill}
       emptyIcon={MIconHeart}
-      color="var(--mp-color-danger)"
-      emptyColor="var(--mp-color-danger)"
+      color="var(--mp-sys-color-status-danger)"
+      emptyColor="var(--mp-sys-color-status-danger)"
     />
   );
 }

@@ -90,12 +90,12 @@ export type ListItemInstance = HTMLDivElement
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-list-background-color` | `var(--mp-color-bg-1)` | `background` |
+| `--mp-list-background-color` | `var(--mp-sys-color-surface-page)` | `background` |
 | `--mp-list-border-color` | `var(--mp-sys-surface-card-border-color)` | `border`, `border-bottom`, `border-top` |
-| `--mp-list-border-radius` | `var(--mp-sys-surface-card-radius)` | `border-radius` |
+| `--mp-list-border-radius` | `var(--mp-sys-surface-card-border-radius)` | `border-radius` |
 | `--mp-list-border-width` | `var(--mp-sys-surface-card-border-width)` | `border`, `border-bottom`, `border-top` |
 | `--mp-list-box-shadow` | `var(--mp-sys-surface-card-shadow)` | `box-shadow` |
-| `--mp-list-empty-color` | `var(--mp-color-text-3)` | `color` |
+| `--mp-list-empty-color` | `var(--mp-sys-color-content-tertiary)` | `color` |
 | `--mp-list-empty-padding` | `24px 16px` | `padding` |
 | `--mp-list-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
 | `--mp-list-font-size-header` | `var(--mp-sys-font-size-md)` | `font-size` |
@@ -123,8 +123,8 @@ export type ListItemInstance = HTMLDivElement
 | `--mp-list-size-sm-padding-vertical-footer` | `12px` | `padding` |
 | `--mp-list-size-sm-padding-vertical-header` | `12px` | `padding` |
 | `--mp-list-size-sm-padding-vertical-item` | `8px` | `padding` |
-| `--mp-list-text-color` | `var(--mp-color-text-1)` | `color` |
-| `--mp-list-text-color-header` | `var(--mp-color-text-1)` | `color` |
+| `--mp-list-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-list-text-color-header` | `var(--mp-sys-color-content-primary)` | `color` |
 
 </div>
 
@@ -132,7 +132,7 @@ export type ListItemInstance = HTMLDivElement
 
 ```css
 .component-theme {
-  --mp-list-background-color: var(--mp-color-bg-1);
+  --mp-list-background-color: var(--mp-sys-color-surface-page);
 }
 ```
 

@@ -5,7 +5,7 @@ export default function FabCustomTrigger() {
         position: "relative",
         minHeight: 210,
         overflow: "hidden",
-        border: "1px dashed var(--mp-color-border-2)",
+        border: "1px dashed var(--mp-sys-color-border-default)",
         borderRadius: 8,
         boxSizing: "content-box",
       }}

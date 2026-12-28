@@ -14,7 +14,7 @@ export default function StatisticExtra() {
         showGroupSeparator
         extra={
           <>
-            <span style={{ color: "var(--mp-color-success)" }}>
+            <span style={{ color: "var(--mp-sys-color-status-success)" }}>
               Compared with last week +8.4%
             </span>
           </>

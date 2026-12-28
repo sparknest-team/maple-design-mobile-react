@@ -44,7 +44,7 @@ test('discover tools, standalone TSX demos, 11 mobile practices, and theme gener
     const demo = await call('get_demo', { component: 'select', locale, source: multiSource })
     assert.match(demo.content[0].text, /@maple-design\/ui-react\/select/)
     const themes = await call('get_component', { component: 'themes', locale })
-    assert.ok(themes.content[0].text.includes('--mp-sys-popup-radius'))
+    assert.ok(themes.content[0].text.includes('--mp-sys-popup-border-radius'))
     assert.ok(themes.content[0].text.includes('--mp-internal-*'))
   }
 

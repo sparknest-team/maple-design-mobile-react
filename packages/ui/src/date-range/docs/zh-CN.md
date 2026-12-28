@@ -52,7 +52,7 @@
 
 有值时，开始日期和结束日期都可以打开弹窗。用 Enter、空格或下方向键打开，按 Escape 后焦点回到原来的端点。端点分组默认先编辑开始日期，在面板内选择结束日期即可切换。只读端点仍可聚焦，禁用端点会跳过。清空操作位于弹窗内，确认后才更改字段值。
 
-按端点分组时，可用 `--mp-date-range-picker-summary-touch-height` 调整起止摘要按钮的最小高度，用 `--mp-date-range-picker-summary-active-background-color` 指定当前端点的背景色。
+按端点分组时，可用 `--mp-date-range-picker-summary-touch-height` 调整起止摘要按钮的最小高度，用 `--mp-date-range-picker-summary-background-color-active` 指定当前端点的背景色。
 
 按端点编辑日期和时间时，`--mp-date-range-picker-quick-time-width` 控制日历旁半小时时间栏的宽度。滚轮列标题可通过 `--mp-date-range-picker-column-label-height`、`--mp-date-range-picker-column-label-font-size` 和 `--mp-date-range-picker-column-label-color` 定制。
 

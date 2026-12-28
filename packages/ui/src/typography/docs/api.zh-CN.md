@@ -8,10 +8,10 @@
 
 | 类名 | 对应主题变量 | 用途 |
 | --- | --- | --- |
-| `mp-text-1` | `--mp-color-text-1` | 主要正文与标题文字颜色。 |
-| `mp-text-2` | `--mp-color-text-2` | 次要正文与常规说明文字颜色。 |
-| `mp-text-3` | `--mp-color-text-3` | 辅助信息与次级提示文字颜色。 |
-| `mp-text-4` | `--mp-color-text-4` | 弱化占位或禁用态文字颜色。 |
+| `mp-content-primary` | `--mp-sys-color-content-primary` | 主要正文与标题文字颜色。 |
+| `mp-content-secondary` | `--mp-sys-color-content-secondary` | 次要正文与常规说明文字颜色。 |
+| `mp-content-tertiary` | `--mp-sys-color-content-tertiary` | 辅助信息与次级提示文字颜色。 |
+| `mp-content-decorative` | `--mp-sys-color-content-decorative` | 弱化占位或禁用态文字颜色。 |
 
 ### 字号 CSS 变量
 

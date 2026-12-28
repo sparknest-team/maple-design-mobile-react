@@ -13,7 +13,7 @@ const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 
 export default function PaletteExample() {
   return (
-    <div style={{ boxSizing: "border-box", width: "100%", padding: "16px 16px 24px", color: "var(--mp-color-text-1)" }}>
+    <div style={{ boxSizing: "border-box", width: "100%", padding: "16px 16px 24px", color: "var(--mp-sys-color-content-primary)" }}>
       <h2 style={{ margin: "8px 0 16px", fontSize: 18, fontWeight: 600, lineHeight: 1.4 }}>色阶 1–10</h2>
       {hues.map(hue => (
         <div
@@ -22,10 +22,10 @@ export default function PaletteExample() {
             marginBottom: 20,
             overflow: "hidden",
             borderRadius: 8,
-            background: "var(--mp-color-bg-2)",
+            background: "var(--mp-sys-color-surface-default)",
           }}
         >
-          <div style={{ padding: "10px 12px", fontSize: 14, fontWeight: 500, lineHeight: "20px", color: "var(--mp-color-text-2)" }}>
+          <div style={{ padding: "10px 12px", fontSize: 14, fontWeight: 500, lineHeight: "20px", color: "var(--mp-sys-color-content-secondary)" }}>
             {hue.label}
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))" }}>

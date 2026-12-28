@@ -25,10 +25,7 @@
     color: var(--mp-field-placeholder-text-color, var(--mp-sys-color-content-tertiary));
   }
   &__read {
-    --mp-internal-field-presentation-read-height: var(
-      --mp-field-size-md-height,
-      var(--mp-sys-control-height-sm, 48px)
-    );
+    --mp-internal-field-presentation-read-height: var(--mp-field-size-md-height, var(--mp-sys-control-height-sm, 48px));
     --mp-internal-field-presentation-read-font-size: var(--mp-field-size-md-font-size, 16px);
 
     box-sizing: border-box;
@@ -195,7 +192,7 @@
 }
 
 .mp-field-presentation__clear {
-  --mp-button-default-foreground-color: var(--mp-color-text-3);
+  --mp-button-default-foreground-color: var(--mp-sys-color-content-tertiary);
 }
 .mp-field-presentation__footer > .mp-button:not(.mp-field-presentation__clear) {
   flex: 1;
