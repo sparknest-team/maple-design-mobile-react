@@ -301,7 +301,10 @@
   }
 
   &:disabled {
-    color: var(--mp-tabs-title-text-color-disabled, var(--mp-sys-color-content-disabled, var(--mp-sys-color-content-tertiary)));
+    color: var(
+      --mp-tabs-title-text-color-disabled,
+      var(--mp-sys-color-content-disabled, var(--mp-sys-color-content-tertiary))
+    );
     cursor: not-allowed;
   }
 }

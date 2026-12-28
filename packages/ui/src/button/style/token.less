@@ -4,16 +4,28 @@
   --mp-button-border-radius: var(--mp-sys-control-border-radius);
   --mp-button-content-gap: var(--mp-sys-space-3);
   --mp-button-danger-color: var(--mp-sys-color-status-danger);
-  --mp-button-danger-color-disabled: color-mix(in srgb, var(--mp-button-danger-color) 42%, var(--mp-sys-color-surface-default));
+  --mp-button-danger-color-disabled: color-mix(
+    in srgb,
+    var(--mp-button-danger-color) 42%,
+    var(--mp-sys-color-surface-default)
+  );
   --mp-button-danger-foreground-color: var(--mp-button-danger-color);
   --mp-button-danger-standard-text-color: var(--mp-button-danger-foreground-color);
-  --mp-button-danger-tonal-color: color-mix(in srgb, var(--mp-button-danger-foreground-color) var(--mp-sys-recipe-tonal-mix), transparent);
+  --mp-button-danger-tonal-color: color-mix(
+    in srgb,
+    var(--mp-button-danger-foreground-color) var(--mp-sys-recipe-tonal-mix),
+    transparent
+  );
   --mp-button-default-color: var(--mp-sys-color-status-default);
   --mp-button-default-foreground-color: var(--mp-sys-color-content-primary);
   --mp-button-default-standard-text-color: var(--mp-button-default-foreground-color);
   --mp-button-default-state-layer-color: var(--mp-sys-color-content-on-default);
   --mp-button-default-text-color: var(--mp-sys-color-content-on-default);
-  --mp-button-default-tonal-color: color-mix(in srgb, var(--mp-button-default-foreground-color) var(--mp-sys-recipe-tonal-neutral-default), transparent);
+  --mp-button-default-tonal-color: color-mix(
+    in srgb,
+    var(--mp-button-default-foreground-color) var(--mp-sys-recipe-tonal-neutral-default),
+    transparent
+  );
   --mp-button-color-disabled: var(--mp-sys-color-fill-subtle);
   --mp-button-disabled-solid-text-color: var(--mp-sys-color-content-on-dark);
   --mp-button-text-color-disabled: var(--mp-sys-color-content-disabled);
@@ -22,10 +34,18 @@
   --mp-button-focus-ring-offset: var(--mp-sys-focus-ring-offset);
   --mp-button-focus-ring-width: var(--mp-sys-focus-ring-width);
   --mp-button-info-color: var(--mp-sys-color-status-info);
-  --mp-button-info-color-disabled: color-mix(in srgb, var(--mp-button-info-color) 42%, var(--mp-sys-color-surface-default));
+  --mp-button-info-color-disabled: color-mix(
+    in srgb,
+    var(--mp-button-info-color) 42%,
+    var(--mp-sys-color-surface-default)
+  );
   --mp-button-info-foreground-color: var(--mp-button-info-color);
   --mp-button-info-standard-text-color: var(--mp-button-info-foreground-color);
-  --mp-button-info-tonal-color: color-mix(in srgb, var(--mp-button-info-foreground-color) var(--mp-sys-recipe-tonal-mix), transparent);
+  --mp-button-info-tonal-color: color-mix(
+    in srgb,
+    var(--mp-button-info-foreground-color) var(--mp-sys-recipe-tonal-mix),
+    transparent
+  );
   --mp-button-lg-height: var(--mp-sys-control-height-lg);
   --mp-button-lg-padding: 0 var(--mp-sys-space-7);
   --mp-button-loading-duration: 1s;
@@ -35,15 +55,27 @@
   --mp-button-plain-state-opacity-active: var(--mp-sys-state-plain-opacity-active);
   --mp-button-plain-state-opacity-hover: var(--mp-sys-state-plain-opacity-hover);
   --mp-button-primary-color: var(--mp-sys-color-action-primary);
-  --mp-button-primary-color-disabled: color-mix(in srgb, var(--mp-button-primary-color) 42%, var(--mp-sys-color-surface-default));
+  --mp-button-primary-color-disabled: color-mix(
+    in srgb,
+    var(--mp-button-primary-color) 42%,
+    var(--mp-sys-color-surface-default)
+  );
   --mp-button-primary-foreground-color: var(--mp-button-primary-color);
   --mp-button-primary-standard-text-color: var(--mp-button-primary-foreground-color);
   --mp-button-primary-state-layer-color: var(--mp-button-solid-state-layer-color);
-  --mp-button-primary-tonal-color: color-mix(in srgb, var(--mp-button-primary-foreground-color) var(--mp-sys-recipe-tonal-mix), transparent);
+  --mp-button-primary-tonal-color: color-mix(
+    in srgb,
+    var(--mp-button-primary-foreground-color) var(--mp-sys-recipe-tonal-mix),
+    transparent
+  );
   --mp-button-secondary-color: var(--mp-sys-color-status-secondary);
   --mp-button-secondary-foreground-color: var(--mp-sys-color-content-secondary);
   --mp-button-secondary-standard-text-color: var(--mp-button-secondary-foreground-color);
-  --mp-button-secondary-tonal-color: color-mix(in srgb, var(--mp-button-secondary-foreground-color) var(--mp-sys-recipe-tonal-neutral-secondary), transparent);
+  --mp-button-secondary-tonal-color: color-mix(
+    in srgb,
+    var(--mp-button-secondary-foreground-color) var(--mp-sys-recipe-tonal-neutral-secondary),
+    transparent
+  );
   --mp-button-sm-height: calc(var(--mp-sys-control-height-xs) - 4px);
   --mp-button-sm-padding: 0 var(--mp-sys-space-5);
   --mp-button-solid-state-layer-color: var(--mp-sys-color-content-on-dark);
@@ -53,21 +85,41 @@
   --mp-button-state-opacity-active: var(--mp-sys-state-opacity-active);
   --mp-button-state-opacity-hover: var(--mp-sys-state-opacity-hover);
   --mp-button-success-color: var(--mp-sys-color-status-success);
-  --mp-button-success-color-disabled: color-mix(in srgb, var(--mp-button-success-color) 42%, var(--mp-sys-color-surface-default));
+  --mp-button-success-color-disabled: color-mix(
+    in srgb,
+    var(--mp-button-success-color) 42%,
+    var(--mp-sys-color-surface-default)
+  );
   --mp-button-success-foreground-color: var(--mp-button-success-color);
   --mp-button-success-standard-text-color: var(--mp-button-success-foreground-color);
-  --mp-button-success-tonal-color: color-mix(in srgb, var(--mp-button-success-foreground-color) var(--mp-sys-recipe-tonal-mix), transparent);
+  --mp-button-success-tonal-color: color-mix(
+    in srgb,
+    var(--mp-button-success-foreground-color) var(--mp-sys-recipe-tonal-mix),
+    transparent
+  );
   --mp-button-tertiary-color: var(--mp-sys-color-status-tertiary);
   --mp-button-tertiary-foreground-color: var(--mp-sys-color-content-tertiary);
   --mp-button-tertiary-standard-text-color: var(--mp-button-tertiary-foreground-color);
   --mp-button-tertiary-state-layer-color: var(--mp-sys-color-content-on-bright);
   --mp-button-tertiary-text-color: var(--mp-sys-color-content-on-tertiary);
-  --mp-button-tertiary-tonal-color: color-mix(in srgb, var(--mp-button-tertiary-foreground-color) var(--mp-sys-recipe-tonal-neutral-tertiary), transparent);
+  --mp-button-tertiary-tonal-color: color-mix(
+    in srgb,
+    var(--mp-button-tertiary-foreground-color) var(--mp-sys-recipe-tonal-neutral-tertiary),
+    transparent
+  );
   --mp-button-warning-color: var(--mp-sys-color-status-warning);
-  --mp-button-warning-color-disabled: color-mix(in srgb, var(--mp-button-warning-color) 42%, var(--mp-sys-color-surface-default));
+  --mp-button-warning-color-disabled: color-mix(
+    in srgb,
+    var(--mp-button-warning-color) 42%,
+    var(--mp-sys-color-surface-default)
+  );
   --mp-button-warning-foreground-color: var(--mp-button-warning-color);
   --mp-button-warning-standard-text-color: var(--mp-button-warning-foreground-color);
-  --mp-button-warning-tonal-color: color-mix(in srgb, var(--mp-button-warning-foreground-color) var(--mp-sys-recipe-tonal-mix), transparent);
+  --mp-button-warning-tonal-color: color-mix(
+    in srgb,
+    var(--mp-button-warning-foreground-color) var(--mp-sys-recipe-tonal-mix),
+    transparent
+  );
   --mp-button-xl-height: calc(var(--mp-sys-control-height-xl) + 4px);
   --mp-button-xl-padding: 0 var(--mp-sys-space-8);
   --mp-button-xs-height: calc(var(--mp-sys-control-height-xs) - 12px);

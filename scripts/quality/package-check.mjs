@@ -201,7 +201,7 @@ for (const component of ["input", "textarea"]) {
 }
 const css = await readFile(path.join(folder, "es/style.css"), "utf8");
 const utilitiesCss = await readFile(path.join(folder, "es/utilities/style.css"), "utf8");
-for (const selector of [".mp-primary", ".mp-bg-info", ".mp-text-4", ".mp-fill-2", ".mp-color-border-3", ".mp-bg-0"]) {
+for (const selector of [".mp-primary", ".mp-bg-info", ".mp-content-decorative", ".mp-fill-subtle", ".mp-border-emphasis", ".mp-surface-default"]) {
   if (!css.includes(selector + " {") || !utilitiesCss.includes(selector + " {"))
     throw new Error("Missing semantic utility in full or standalone stylesheet: " + selector);
 }

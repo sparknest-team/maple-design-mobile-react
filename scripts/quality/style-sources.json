@@ -1,6 +1,6 @@
 {
   "sourceRepository": "loca-spirit/maple-design-mobile",
-  "sourceCommit": "5b823cb782b47b857ec029c6251bf39bf9712a01",
+  "sourceCommit": "9afecf294db11c6ca7372de457ded05d27d3e2c1",
   "note": "1:1 mirror of packages/ui/src/**/*.{less,css} from maple-design-mobile. Build and check:styles read this React repository exclusively; sync via pnpm sync:styles.",
   "files": [
     {
@@ -73,7 +73,7 @@
     },
     {
       "path": "_components/temporal-panel/style/index.less",
-      "sha256": "bb84e2f9e469a54951ab49b7cbe9f4256ebef1eab0bb839e2e7529b5af0966d2"
+      "sha256": "74a5636017a173d5201db33c562c18d72bec3a966d72ae7b0319b1331f87abb1"
     },
     {
       "path": "_components/temporal-panel/style/paired-time-wheel.less",
@@ -117,7 +117,7 @@
     },
     {
       "path": "alert/style/token.less",
-      "sha256": "f9e55d79e3771ac95590040fb1d9441b2c6f88e2500fd303091ddef9b8b7f588"
+      "sha256": "62a354392543535f0afdb743a7aedb7e1aa2c64796b16d31e0aab1fb7b2d7155"
     },
     {
       "path": "auto-complete/style/index.less",
@@ -153,7 +153,7 @@
     },
     {
       "path": "badge/style/token.less",
-      "sha256": "31ea998d31560b1944634de7f86e9d9c56a76199fab2b511f7ca31670542b2b9"
+      "sha256": "da5551a257c93b0039bf7b896ae7a18f5aa345c60304e338e26a14b85c59735c"
     },
     {
       "path": "breadcrumb/style/breadcrumb-item.less",
@@ -189,7 +189,7 @@
     },
     {
       "path": "button/style/token.less",
-      "sha256": "b50d3f3f80f258b36f643d9298990632c3312ea3d69905851ddf05fbe5321c98"
+      "sha256": "201ade824a24cd6fe8f4b39987f2db90aa3c51224efeb066f44de440b29c66d3"
     },
     {
       "path": "card/style/card.less",
@@ -245,7 +245,7 @@
     },
     {
       "path": "checkbox/style/token.less",
-      "sha256": "12d4761a9b1b438e567f4ba20777943f3ffd6a317e5930fbe08dd37bad7da04d"
+      "sha256": "3ac24a7ef4f76d3bb5b46a508888d0ddd3e30a8fabe1116e721cbd5ece6efc9c"
     },
     {
       "path": "code/style/code.less",
@@ -333,7 +333,7 @@
     },
     {
       "path": "date/style/index.less",
-      "sha256": "07ca56615c579638d7701e61b772a06dd6757cfa2a020f351f568c7dd01c9bd7"
+      "sha256": "a0b40fa2bd39b4c6b787b5c4c38acbd0dbeaa387c74f10b15451325f8df67090"
     },
     {
       "path": "date/style/token.less",
@@ -421,7 +421,7 @@
     },
     {
       "path": "field-decorator/style/token.less",
-      "sha256": "bc9484ff68644fd8645db4eef66e2b3128da9cac2e2f8aa2aecfec99b5083a1c"
+      "sha256": "7725c65987e57f8cc019eb66428fdff33ec81543b28d93cb84aa45a5f984924a"
     },
     {
       "path": "floating-panel/style/floating-panel.less",
@@ -677,7 +677,7 @@
     },
     {
       "path": "message/style/token.less",
-      "sha256": "e3e490ae7869b1cb60a987d2764e4d351a1dc53dfeda88fd90fb1110771bcd18"
+      "sha256": "eb7de065a828b0cdcca0986e6d2855011e3c1f506e8e5632ffd48f782c55204d"
     },
     {
       "path": "nav-menu/style/index.less",
@@ -697,7 +697,7 @@
     },
     {
       "path": "notice-bar/style/token.less",
-      "sha256": "a7f29fd70270904831bf02053029ed0eb82a1de1caaef428d56e3328c45f17e4"
+      "sha256": "c8211db57ea29d50ae435a88aaa610c48c6ccfc5550d0a89914199a918dd9b03"
     },
     {
       "path": "number-keyboard/style/index.less",
@@ -789,7 +789,7 @@
     },
     {
       "path": "picker/style/token.less",
-      "sha256": "aa2b8b4561582627b99db7277b62a9151c0b718fd8b96b6e5661a9da601f9c52"
+      "sha256": "bf2171aa59f2ec98dffa30ecbc911315da9f5caa10a35389125a1d4420c8335b"
     },
     {
       "path": "popover/style/implementation.less",
@@ -945,7 +945,7 @@
     },
     {
       "path": "section/style/token.less",
-      "sha256": "959c6728818736f598795e7954c8c67e9edf4ba7cdd1a99bde01df44e633b42b"
+      "sha256": "ef6627c9e8a87ac0161de5284f905efe2269932afaff056fc802c7a5c1c18097"
     },
     {
       "path": "select/style/index.less",
@@ -981,7 +981,7 @@
     },
     {
       "path": "skeleton/style/token.less",
-      "sha256": "8da4e2c1f1a23a0768b1ee496b54fba1131e73e0ea2ada5d2a76fb1796bdc24f"
+      "sha256": "6f537de1f397e0ad2f8235444d728f86f87f0a9e62928672aae0715d1c033436"
     },
     {
       "path": "slider/style/index.less",
@@ -1053,7 +1053,7 @@
     },
     {
       "path": "steps/style/token.less",
-      "sha256": "c53ef4dacc087a224b7b1f88bcd1113575f20e1904fb6500bdbe48830e2779a9"
+      "sha256": "68d01fe99381a91dbfdf0e8f5bbf97e42511cf6a67f6a283348d9ef230dc305a"
     },
     {
       "path": "style/color/colors.less",
@@ -1081,7 +1081,7 @@
     },
     {
       "path": "style/theme/css-variables.less",
-      "sha256": "f9b6b2a8582a92bafe6d5e85e8201711ad6d22011ecf27b5a97888d89e9050fb"
+      "sha256": "e72352f7c307f30fe8c8b00420f4e6d1abccc8da374ba3f59137998f4d6ebf93"
     },
     {
       "path": "style/theme/local-scope.less",
@@ -1089,7 +1089,7 @@
     },
     {
       "path": "style/theme/system.less",
-      "sha256": "c0d5508df2d19eca374cb885b8018feb03a20e29d8436446ffbbf0b82ccdeae4"
+      "sha256": "6a269da7f2b7e233d730be2cce73678bd19e003fd76270c922b170ae58425126"
     },
     {
       "path": "swipe-cell/style/index.less",
@@ -1129,7 +1129,7 @@
     },
     {
       "path": "tab-bar/style/token.less",
-      "sha256": "c8c51df0dd0681e846b6510a8f73c1d9f5c418e0b7b5420a48a90c7895035dfd"
+      "sha256": "84ed454e2c102d9964e20721ba6490e09da08a31729eb7fefeaadf032b097cb2"
     },
     {
       "path": "table/style/index.less",
@@ -1161,7 +1161,7 @@
     },
     {
       "path": "tag/style/token.less",
-      "sha256": "9f18e6632e49b90d2c5977da7091e37f8594f89258dbba8655ac767836e45f9d"
+      "sha256": "455ed99364bc05a58a9467f334bce7ea7d8930a70c026118d64f4d07c8199728"
     },
     {
       "path": "textarea/style/index.less",

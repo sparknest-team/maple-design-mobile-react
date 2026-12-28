@@ -101,7 +101,11 @@
   /* Neutral hover background feedback for list items, menu options, and subtle controls. */
   --mp-sys-color-state-hover: var(--mp-sys-color-fill-subtle);
   /* Selected item highlight background tinted with the accent color. */
-  --mp-sys-color-state-selected: color-mix(in srgb, var(--mp-sys-color-accent) 12%, var(--mp-sys-color-surface-default));
+  --mp-sys-color-state-selected: color-mix(
+    in srgb,
+    var(--mp-sys-color-accent) 12%,
+    var(--mp-sys-color-surface-default)
+  );
   /* Color-mix percentage for tonal variant status fills. */
   --mp-sys-recipe-tonal-mix: 12%;
   /* Color-mix percentage for tonal default neutral fills. */
@@ -149,9 +153,10 @@
   /* Base border width (1px) shared across controls and containers. */
   --mp-sys-border-width: 1px;
   /* Small elevation shadow for subtle raised elements. */
-  --mp-sys-shadow-sm: 0 2px 1px -1px rgba(0, 0, 0, 0.14), 0 1px 1px 0 rgba(0, 0, 0, 0.10), 0 1px 3px 0 rgba(0, 0, 0, 0.08);
+  --mp-sys-shadow-sm:
+    0 2px 1px -1px rgba(0, 0, 0, 0.14), 0 1px 1px 0 rgba(0, 0, 0, 0.1), 0 1px 3px 0 rgba(0, 0, 0, 0.08);
   /* Medium elevation shadow for dropdowns, popovers, and floating panels. */
-  --mp-sys-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.10), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
+  --mp-sys-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.1), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
   /* Large elevation shadow for dialogs, drawers, and high-elevation overlays. */
   --mp-sys-shadow-lg: 0 12px 28px -4px rgba(0, 0, 0, 0.14), 0 4px 12px -4px rgba(0, 0, 0, 0.08);
   /* Optional backdrop-filter (e.g., blur) applied to floating popup panels. */
@@ -261,7 +266,11 @@
   --mp-sys-color-status-tertiary: var(--mp-gray-2);
   --mp-sys-color-content-on-default: var(--mp-sys-color-content-on-bright);
   --mp-sys-color-content-on-tertiary: var(--mp-sys-color-content-primary);
-  --mp-sys-color-state-selected: color-mix(in srgb, var(--mp-sys-color-accent) 20%, var(--mp-sys-color-surface-default));
+  --mp-sys-color-state-selected: color-mix(
+    in srgb,
+    var(--mp-sys-color-accent) 20%,
+    var(--mp-sys-color-surface-default)
+  );
   --mp-sys-recipe-tonal-mix: 18%;
   --mp-sys-recipe-tonal-neutral-default: 12%;
   --mp-sys-recipe-tonal-neutral-secondary: 8%;
