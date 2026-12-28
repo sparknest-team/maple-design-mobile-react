@@ -1,6 +1,6 @@
 {
   "sourceRepository": "loca-spirit/maple-design-mobile",
-  "sourceCommit": "9afecf294db11c6ca7372de457ded05d27d3e2c1",
+  "sourceCommit": "ced812916bad3d18fa17e24d3cb7b3919bca7142",
   "note": "1:1 mirror of packages/ui/src/**/*.{less,css} from maple-design-mobile. Build and check:styles read this React repository exclusively; sync via pnpm sync:styles.",
   "files": [
     {
@@ -1261,7 +1261,7 @@
     },
     {
       "path": "utilities/style/utilities.less",
-      "sha256": "bde8d8eabb909c2dbedadc540585ae94b9d347599e3fb1c630e5a4dcb5f33be5"
+      "sha256": "5f7a0691369f1ee7c13e179b72f81919f4f8ae451d04616600a679a0b115a5f7"
     },
     {
       "path": "verification-code/style/index.less",
