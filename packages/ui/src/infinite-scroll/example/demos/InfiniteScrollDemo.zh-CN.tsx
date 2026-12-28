@@ -32,7 +32,7 @@ export default function InfiniteScrollDemo() {
 
   const items = Array.from({ length: count }, (_, index) => `列表项 ${index + 1}`);
   return (
-    <div ref={setScroller} role="region" aria-label="滚动列表" tabIndex={0} style={{ height: 280, overflowY: "auto", background: "var(--mp-color-bg-1)" }}>
+    <div ref={setScroller} role="region" aria-label="滚动列表" tabIndex={0} style={{ height: 280, overflowY: "auto", background: "var(--mp-sys-color-surface-page)" }}>
       <MpInfiniteScroll status={status} target={scroller ?? undefined} onStatusChange={setStatus} onLoad={load} bottomOffset={24}>
         {items.map(item => <MpCell key={item}>{item}</MpCell>)}
       </MpInfiniteScroll>

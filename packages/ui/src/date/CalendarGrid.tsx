@@ -387,7 +387,7 @@ export function CalendarGrid(
       style={
         {
           touchAction: props.touchable === false ? undefined : "pan-y pinch-zoom",
-          "--mp-date-calendar-selected-background-color": props.color,
+          "--mp-date-calendar-background-color-selected": props.color,
         } as CSSProperties
       }
       onTouchStart={(event) => {

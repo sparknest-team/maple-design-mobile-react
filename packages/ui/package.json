@@ -2443,16 +2443,16 @@
     "react-dom": "^18.3.1 || ^19.0.0"
   },
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 5180",
-    "build:doc": "vite build && node ../../scripts/quality/check-doc-direction.mjs",
-    "preview": "vite preview --host 127.0.0.1 --port 5180",
+    "dev": "vite --configLoader native --host 127.0.0.1 --port 5180",
+    "build:doc": "vite build --configLoader native && node ../../scripts/quality/check-doc-direction.mjs",
+    "preview": "vite preview --configLoader native --host 127.0.0.1 --port 5180",
     "build:lib": "node ../cli/src/build.mjs"
   },
   "devDependencies": {
     "@maple-design/icons-react": "workspace:*",
     "@maple-design/shared-react": "workspace:*",
     "@maple-design/use-react": "workspace:*",
-    "@sparknest/ui-doc-preview-react": "^1.1.4",
+    "@sparknest/ui-doc-preview-react": "^1.2.0",
     "shiki": "4.6.0"
   },
   "dependencies": {

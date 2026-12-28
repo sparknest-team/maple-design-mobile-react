@@ -11,7 +11,7 @@ export default function FabDrag() {
         onValueChange={(value) => setDrag(value === true)}
       />
       <span style={{ marginLeft: 8 }}>拖拽: {String(drag)}</span>
-      <p style={{ margin: "8px 0", color: "var(--mp-color-text-3)", fontSize: 13 }}>
+      <p style={{ margin: "8px 0", color: "var(--mp-sys-color-content-tertiary)", fontSize: 13 }}>
         开启后可用触摸在预览区内拖动按钮；关闭后停止拖动。
       </p>
       <div
@@ -19,7 +19,7 @@ export default function FabDrag() {
           position: "relative",
           minHeight: 240,
           overflow: "hidden",
-          border: "1px dashed var(--mp-color-border-2)",
+          border: "1px dashed var(--mp-sys-color-border-default)",
           borderRadius: 8,
           boxSizing: "content-box",
         }}

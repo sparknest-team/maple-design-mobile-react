@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 const labelStyle = {
-  color: "var(--mp-color-text-3)",
+  color: "var(--mp-sys-color-content-tertiary)",
   fontSize: "var(--mp-font-size-sm)",
 };
 

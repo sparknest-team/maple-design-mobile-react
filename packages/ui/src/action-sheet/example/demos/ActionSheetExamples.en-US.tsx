@@ -7,7 +7,7 @@ const actions = [
   { name: "Item 02", icon: "notebook" },
   { name: "Item 03", icon: "wifi" },
 ];
-const colors = ["var(--mp-color-success)", "var(--mp-color-warning)", "var(--mp-color-info)"];
+const colors = ["var(--mp-sys-color-status-success)", "var(--mp-sys-color-status-warning)", "var(--mp-sys-color-status-info)"];
 const disabledActions = actions.map((action, index) => ({ ...action, disabled: index === 2 }));
 const coloredActions = actions.map((action, index) => ({ ...action, color: colors[index] }));
 

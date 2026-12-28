@@ -24,7 +24,7 @@ export default function IndexBarBasic() {
             height: 520,
             overflowY: "auto",
             overscrollBehavior: "contain",
-            border: "1px solid var(--mp-color-border-2)",
+            border: "1px solid var(--mp-sys-color-border-default)",
             borderRadius: 8,
           }}
         >

@@ -6,7 +6,7 @@ const cellStyle: CSSProperties = {
   padding: 12,
   minWidth: 0,
   borderRadius: 4,
-  background: "var(--mp-color-primary)",
+  background: "var(--mp-sys-color-action-primary)",
   color: "var(--mp-color-white)",
   textAlign: "center",
   overflowWrap: "anywhere",

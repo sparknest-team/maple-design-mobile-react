@@ -7,7 +7,7 @@ export default function PopupContainer() {
         height: 220,
         padding: 16,
         overflow: "hidden",
-        background: "var(--mp-color-fill-2)",
+        background: "var(--mp-sys-color-fill-subtle)",
       }}
     >
       <MpImage

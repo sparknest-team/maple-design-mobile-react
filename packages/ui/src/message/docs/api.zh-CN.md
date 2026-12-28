@@ -107,7 +107,7 @@ import {
 | --- | --- | --- |
 | `--mp-message-action-margin` | `0 8px` | `margin` |
 | `--mp-message-backdrop-filter` | `var(--mp-sys-backdrop-filter-popup)` | `backdrop-filter` |
-| `--mp-message-border-radius` | `var(--mp-sys-popup-radius)` | `border-radius` |
+| `--mp-message-border-radius` | `var(--mp-sys-popup-border-radius)` | `border-radius` |
 | `--mp-message-border-width` | `var(--mp-sys-popup-border-width)` | 组件样式 |
 | `--mp-message-box-shadow` | `var(--mp-sys-popup-shadow)` | `box-shadow` |
 | `--mp-message-close-border-radius` | `50%` | `border-radius` |
@@ -225,7 +225,7 @@ import {
 
 ```css
 .component-theme {
-  --mp-message-border-radius: var(--mp-sys-popup-radius);
+  --mp-message-border-radius: var(--mp-sys-popup-border-radius);
 }
 ```
 

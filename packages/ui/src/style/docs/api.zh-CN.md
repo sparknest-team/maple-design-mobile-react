@@ -8,12 +8,12 @@
 
 | 工具类 | 说明 |
 | --- | --- |
-| `mp-text-1` | 一级主要文本颜色工具类。 |
-| `mp-text-2` | 二级次要文本颜色工具类。 |
-| `mp-text-3` | 三级辅助说明文本颜色工具类。 |
-| `mp-text-4` | 四级占位或禁用级文本颜色工具类。 |
-| `mp-bg-1` | 一级基础页面或容器表面背景工具类。 |
-| `mp-bg-2` | 二级分组或次级卡片表面背景工具类。 |
+| `mp-content-primary` | 一级主要文本颜色工具类。 |
+| `mp-content-secondary` | 二级次要文本颜色工具类。 |
+| `mp-content-tertiary` | 三级辅助说明文本颜色工具类。 |
+| `mp-content-decorative` | 四级占位或禁用级文本颜色工具类。 |
+| `mp-surface-page` | 一级基础页面或容器表面背景工具类。 |
+| `mp-surface-raised` | 二级分组或次级卡片表面背景工具类。 |
 | `mp-elevation--0` | 无阴影（第 `0` 级）海拔样式，最高支持至 `mp-elevation--24`。 |
 
 ### 系统排版 CSS 变量

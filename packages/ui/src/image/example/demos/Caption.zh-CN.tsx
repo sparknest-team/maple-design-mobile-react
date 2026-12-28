@@ -67,7 +67,7 @@ export default function Caption() {
                   padding: "2px 8px",
                   color: "currentColor",
                   fontSize: 12,
-                  background: "var(--mp-color-fill-2)",
+                  background: "var(--mp-sys-color-fill-subtle)",
                   borderRadius: 10,
                 }}
               >

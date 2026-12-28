@@ -15,7 +15,7 @@ export default function ErrorState() {
               justifyContent: "center",
               width: "100%",
               height: "100%",
-              color: "var(--mp-color-text-3)",
+              color: "var(--mp-sys-color-content-tertiary)",
               fontSize: 12,
             }}
           >

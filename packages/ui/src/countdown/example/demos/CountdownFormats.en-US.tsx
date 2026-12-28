@@ -3,7 +3,7 @@ const heading = { margin: "0 0 12px", fontSize: 14, fontWeight: 600, lineHeight:
 const block = {
   display: "inline-flex", alignItems: "center", justifyContent: "center",
   width: 30, height: 30, borderRadius: "50%", padding: 18, boxSizing: "content-box" as const,
-  color: "var(--mp-color-white)", background: "var(--mp-color-primary)",
+  color: "var(--mp-color-white)", background: "var(--mp-sys-color-action-primary)",
 };
 const colon = { margin: "0 5px", fontSize: 18, fontWeight: 500 };
 

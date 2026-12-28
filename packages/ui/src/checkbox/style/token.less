@@ -33,11 +33,15 @@
   --mp-checkbox-status-warning-text-color: var(--mp-sys-color-content-on-warning);
   --mp-checkbox-control-border-width: var(--mp-sys-border-width);
   --mp-checkbox-control-background-color: var(--mp-sys-color-surface-default);
-  --mp-checkbox-segment-border-radius: var(--mp-sys-control-radius);
-  --mp-checkbox-outline-border-radius: var(--mp-sys-control-radius);
+  --mp-checkbox-segment-border-radius: var(--mp-sys-control-border-radius);
+  --mp-checkbox-outline-border-radius: var(--mp-sys-control-border-radius);
   --mp-internal-checkbox-action-border-radius: 50%;
   --mp-internal-checkbox-background-color: var(--mp-checkbox-control-background-color);
-  --mp-internal-checkbox-background-color-disabled: color-mix( in srgb, var(--mp-sys-color-surface-muted) 82%, var(--mp-sys-color-content-disabled) );
+  --mp-internal-checkbox-background-color-disabled: color-mix(
+    in srgb,
+    var(--mp-sys-color-surface-muted) 82%,
+    var(--mp-sys-color-content-disabled)
+  );
   --mp-internal-checkbox-border-radius: var(--mp-checkbox-control-border-radius);
   --mp-internal-checkbox-border-width: var(--mp-checkbox-control-border-width);
   --mp-internal-checkbox-focus-width: 2px;

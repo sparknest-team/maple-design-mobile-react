@@ -6,7 +6,7 @@ const boxBaseStyle: CSSProperties = {
   alignItems: "center",
   justifyContent: "center",
   color: "#fff",
-  background: "var(--mp-color-primary)",
+  background: "var(--mp-sys-color-action-primary)",
   borderRadius: 4,
   fontSize: 12,
 };
@@ -14,7 +14,7 @@ const boxBaseStyle: CSSProperties = {
 export default function AtomicUsageDemo() {
   return (
     <div className="mp-px-16 mp-py-16" style={{ padding: 16 }}>
-      <div className="mp-text-3 mp-mb-8" style={{ marginBottom: 8 }}>Flex · 间距 · 省略</div>
+      <div className="mp-content-tertiary mp-mb-8" style={{ marginBottom: 8 }}>Flex · 间距 · 省略</div>
       <div
         className="mp-flex mp-items-center mp-justify-between mp-gap-8 mp-rounded-md"
         style={{
@@ -23,7 +23,7 @@ export default function AtomicUsageDemo() {
           justifyContent: "space-between",
           gap: 8,
           borderRadius: 6,
-          background: "var(--mp-color-primary)",
+          background: "var(--mp-sys-color-action-primary)",
           padding: "8px 12px",
         }}
       >
@@ -42,7 +42,7 @@ export default function AtomicUsageDemo() {
         </span>
       </div>
 
-      <div className="mp-text-3 mp-mt-24 mp-mb-8" style={{ marginTop: 24, marginBottom: 8 }}>尺寸 · 1 = 1px</div>
+      <div className="mp-content-tertiary mp-mt-24 mp-mb-8" style={{ marginTop: 24, marginBottom: 8 }}>尺寸 · 1 = 1px</div>
       <div className="mp-flex mp-items-end mp-gap-8" style={{ display: "flex", alignItems: "flex-end", gap: 8 }}>
         {([24, 40, 56] as const).map(size => (
           <div key={size} className={`mp-h-${size} mp-w-${size}`} style={{ ...boxBaseStyle, width: size, height: size }}>
@@ -51,7 +51,7 @@ export default function AtomicUsageDemo() {
         ))}
       </div>
 
-      <div className="mp-text-3 mp-mt-24 mp-mb-8" style={{ marginTop: 24, marginBottom: 8 }}>line-clamp-2</div>
+      <div className="mp-content-tertiary mp-mt-24 mp-mb-8" style={{ marginTop: 24, marginBottom: 8 }}>line-clamp-2</div>
       <div
         className="mp-line-clamp-2 mp-rounded-md mp-bg-info mp-p-12"
         style={{

@@ -8,12 +8,12 @@ Use `ThemeProvider` to scope light mode, dark mode or CSS variable overrides to 
 
 | Utility | Description |
 | --- | --- |
-| `mp-text-1` | Primary content text color utility. |
-| `mp-text-2` | Secondary content text color utility. |
-| `mp-text-3` | Tertiary supporting text color utility. |
-| `mp-text-4` | Quaternary subtle or disabled text color utility. |
-| `mp-bg-1` | Primary surface background utility. |
-| `mp-bg-2` | Secondary elevated or grouped surface background utility. |
+| `mp-content-primary` | Primary content text color utility. |
+| `mp-content-secondary` | Secondary content text color utility. |
+| `mp-content-tertiary` | Tertiary supporting text color utility. |
+| `mp-content-decorative` | Quaternary subtle or disabled text color utility. |
+| `mp-surface-page` | Primary surface background utility. |
+| `mp-surface-raised` | Secondary elevated or grouped surface background utility. |
 | `mp-elevation--0` | Zero-shadow elevation utility (levels up to `mp-elevation--24` are available). |
 
 ### System Typography CSS Variables

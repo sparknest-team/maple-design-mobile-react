@@ -14,7 +14,7 @@ export default function FabDemo() {
         position: "relative",
         minHeight: 250,
         overflow: "hidden",
-        border: "1px dashed var(--mp-color-border-2)",
+        border: "1px dashed var(--mp-sys-color-border-default)",
         borderRadius: 8,
         padding: 16,
         boxSizing: "border-box",
@@ -24,7 +24,7 @@ export default function FabDemo() {
         style={{
           maxWidth: "calc(100% - 72px)",
           margin: 0,
-          color: "var(--mp-color-text-3)",
+          color: "var(--mp-sys-color-content-tertiary)",
           fontSize: 13,
           lineHeight: 1.5,
         }}

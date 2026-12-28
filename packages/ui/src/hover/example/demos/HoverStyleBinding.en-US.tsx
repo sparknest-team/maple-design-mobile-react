@@ -1,6 +1,6 @@
 export default function HoverStyleBinding() {
   return (
-    <MpHover value={{ color: "var(--mp-color-white)", background: "var(--mp-color-primary)" }}>
+    <MpHover value={{ color: "var(--mp-color-white)", background: "var(--mp-sys-color-action-primary)" }}>
       {ref => (
         <MpPaper
           ref={ref}

@@ -201,7 +201,7 @@ for (const component of ["input", "textarea"]) {
 }
 const css = await readFile(path.join(folder, "es/style.css"), "utf8");
 const utilitiesCss = await readFile(path.join(folder, "es/utilities/style.css"), "utf8");
-for (const selector of [".mp-primary", ".mp-bg-info", ".mp-text-4", ".mp-fill-2", ".mp-color-border-3", ".mp-bg-0"]) {
+for (const selector of [".mp-primary", ".mp-bg-info", ".mp-content-decorative", ".mp-fill-subtle", ".mp-border-emphasis", ".mp-surface-default"]) {
   if (!css.includes(selector + " {") || !utilitiesCss.includes(selector + " {"))
     throw new Error("Missing semantic utility in full or standalone stylesheet: " + selector);
 }
@@ -233,10 +233,10 @@ const dateThemes = {
   date: [...toolbarTokens, "picker-body-height", "picker-body-padding", "picker-font-size", "picker-min-width",
     "picker-header-arrow-filter", "picker-header-padding", "picker-main-color", "picker-wheel-font-size", "input-trigger-padding", "picker-panel-border", "picker-panel-border-radius", "picker-panel-preferred-width",
     "picker-popover-max-height", "picker-actions-padding", "picker-range-preview-background-color",
-    "picker-range-preview-outline", "picker-range-disabled-background-color", ...["height", "padding", "hint-font-size", "year-margin-bottom", "year-min-height",
+    "picker-range-preview-outline", "picker-range-background-color-disabled", ...["height", "padding", "hint-font-size", "year-margin-bottom", "year-min-height",
     "year-font-size", "year-font-weight", "date-height", "date-font-size", "date-range-font-size", "date-font-weight",
     "date-justify-content"].map(suffix => "picker-title-" + suffix)],
-  "date-range": [...toolbarTokens, ...["background-color", "border-radius", "summary-background-color", "summary-active-background-color",
+  "date-range": [...toolbarTokens, ...["background-color", "border-radius", "summary-background-color", "summary-background-color-active",
     "summary-touch-height", "value-date-font-size", "values-font-weight", "column-label-height",
     "column-label-color", "column-label-font-size"].map(suffix => "picker-" + suffix)],
 };

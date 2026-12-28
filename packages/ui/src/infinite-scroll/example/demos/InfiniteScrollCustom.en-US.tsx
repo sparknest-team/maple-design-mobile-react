@@ -32,7 +32,7 @@ export default function InfiniteScrollCustom() {
 
   const items = Array.from({ length: count }, (_, index) => `List item ${index + 1}`);
   return (
-    <div ref={setScroller} role="region" aria-label="Scrollable list" tabIndex={0} style={{ height: 280, overflowY: "auto", background: "var(--mp-color-bg-1)" }}>
+    <div ref={setScroller} role="region" aria-label="Scrollable list" tabIndex={0} style={{ height: 280, overflowY: "auto", background: "var(--mp-sys-color-surface-page)" }}>
       <MpInfiniteScroll status={status} target={scroller ?? undefined} onStatusChange={setStatus} onLoad={load} bottomOffset="2rem"
         loading="Loading more" finished="All content loaded">
         {items.map(item => <MpCell key={item}>{item}</MpCell>)}

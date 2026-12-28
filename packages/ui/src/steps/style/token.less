@@ -18,7 +18,7 @@
   --mp-steps-arrow-item-title-font-weight-active: 500;
   --mp-steps-arrow-size-md-title-padding-left: 16px;
   --mp-steps-arrow-size-sm-title-padding-left: 20px;
-  --mp-steps-changeable-hover-text-color: var(--mp-sys-color-content-brand);
+  --mp-steps-changeable-text-color-hover: var(--mp-sys-color-content-brand);
   --mp-steps-circle-horizontal-item-description-margin-top: 2px;
   --mp-steps-circle-item-background-color-error: var(--mp-sys-color-content-danger);
   --mp-steps-circle-item-background-color-finish: var(--mp-sys-color-state-selected);
@@ -67,7 +67,9 @@
   --mp-steps-dot-item-description-color-wait: var(--mp-sys-color-content-secondary);
   --mp-steps-dot-item-icon-border-radius: 50%;
   --mp-steps-dot-item-icon-gap: 4px;
-  --mp-steps-dot-item-icon-margin-left: calc( (var(--mp-steps-label-vertical-content-width) - var(--mp-steps-dot-item-icon-size)) / 2 );
+  --mp-steps-dot-item-icon-margin-left: calc(
+    (var(--mp-steps-label-vertical-content-width) - var(--mp-steps-dot-item-icon-size)) / 2
+  );
   --mp-steps-dot-item-icon-size: 8px;
   --mp-steps-dot-item-icon-size-active: 10px;
   --mp-steps-dot-item-tail-color-error: var(--mp-sys-color-content-danger);
@@ -81,7 +83,10 @@
   --mp-steps-dot-item-title-font-weight-active: 500;
   --mp-steps-dot-vertical-item-description-margin-top: 4px;
   --mp-steps-dot-vertical-item-dot-margin-top: 8px;
-  --mp-steps-dot-vertical-item-dot-margin-top-active: calc( var(--mp-steps-dot-vertical-item-dot-margin-top) - (var(--mp-steps-dot-item-icon-size-active) - var(--mp-steps-dot-item-icon-size)) );
+  --mp-steps-dot-vertical-item-dot-margin-top-active: calc(
+    var(--mp-steps-dot-vertical-item-dot-margin-top) -
+      (var(--mp-steps-dot-item-icon-size-active) - var(--mp-steps-dot-item-icon-size))
+  );
   --mp-steps-dot-vertical-item-icon-margin-right: 16px;
   --mp-steps-dot-vertical-tail-padding-bottom: 2px;
   --mp-steps-dot-vertical-tail-padding-top-extra: 4px;
@@ -105,13 +110,17 @@
   --mp-steps-size-md-arrow: 72px;
   --mp-steps-size-md-description-font-size: var(--mp-font-size-sm);
   --mp-steps-size-md-icon-font-size: 16px;
-  --mp-steps-size-md-item-icon-margin-left: calc( (var(--mp-steps-label-vertical-content-width) - var(--mp-steps-size-md)) / 2 );
+  --mp-steps-size-md-item-icon-margin-left: calc(
+    (var(--mp-steps-label-vertical-content-width) - var(--mp-steps-size-md)) / 2
+  );
   --mp-steps-size-md-title-font-size: var(--mp-font-size-lg);
   --mp-steps-size-sm: 24px;
   --mp-steps-size-sm-arrow: 40px;
   --mp-steps-size-sm-description-font-size: var(--mp-font-size-sm);
   --mp-steps-size-sm-icon-font-size: var(--mp-sys-font-size-md);
-  --mp-steps-size-sm-item-icon-margin-left: calc( (var(--mp-steps-label-vertical-content-width) - var(--mp-steps-size-sm)) / 2 );
+  --mp-steps-size-sm-item-icon-margin-left: calc(
+    (var(--mp-steps-label-vertical-content-width) - var(--mp-steps-size-sm)) / 2
+  );
   --mp-steps-size-sm-title-font-size: var(--mp-sys-font-size-md);
   --mp-steps-transition-duration-1: 0.1s;
   --mp-steps-transition-timing-function-linear: cubic-bezier(0, 0, 1, 1);

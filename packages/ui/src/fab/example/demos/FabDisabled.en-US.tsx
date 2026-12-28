@@ -15,7 +15,7 @@ export default function FabDisabled() {
           position: "relative",
           minHeight: 180,
           overflow: "hidden",
-          border: "1px dashed var(--mp-color-border-2)",
+          border: "1px dashed var(--mp-sys-color-border-default)",
           borderRadius: 8,
           marginTop: 16,
           boxSizing: "content-box",

@@ -9,21 +9,21 @@ export default function AtomicUsageDemo() {
   const title = "仓库冷却系统滤芯与配件补货配送单";
   return (
     <section aria-label="紧凑配送列表行">
-      <div className="mp-fill-1" style={{
+      <div className="mp-surface-muted" style={{
         display: "flex",
         alignItems: "center",
         gap: "var(--mp-sys-space-4)",
         padding: "var(--mp-sys-space-4)",
         maxWidth: 260,
       }}>
-        <span className="mp-text-1" title={title} style={{
+        <span className="mp-content-primary" title={title} style={{
           flex: 1,
           minWidth: 0,
           whiteSpace: "nowrap",
           overflow: "hidden",
           textOverflow: "ellipsis",
         }}>{title}</span>
-        <span className="mp-text-2" style={{ flexShrink: 0 }}>运输中</span>
+        <span className="mp-content-secondary" style={{ flexShrink: 0 }}>运输中</span>
       </div>
     </section>
   );

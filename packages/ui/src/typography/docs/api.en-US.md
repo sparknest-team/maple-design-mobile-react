@@ -8,10 +8,10 @@ Each utility class reads its corresponding `--mp-color-text-*` theme variable:
 
 | Class | Theme Variable | Use |
 | --- | --- | --- |
-| `mp-text-1` | `--mp-color-text-1` | Primary heading and body text color. |
-| `mp-text-2` | `--mp-color-text-2` | Secondary body and label text color. |
-| `mp-text-3` | `--mp-color-text-3` | Tertiary supporting caption color. |
-| `mp-text-4` | `--mp-color-text-4` | Muted placeholder or disabled text color. |
+| `mp-content-primary` | `--mp-sys-color-content-primary` | Primary heading and body text color. |
+| `mp-content-secondary` | `--mp-sys-color-content-secondary` | Secondary body and label text color. |
+| `mp-content-tertiary` | `--mp-sys-color-content-tertiary` | Tertiary supporting caption color. |
+| `mp-content-decorative` | `--mp-sys-color-content-decorative` | Muted placeholder or disabled text color. |
 
 ### Font Size CSS Variables
 

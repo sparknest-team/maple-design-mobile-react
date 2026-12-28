@@ -2,12 +2,12 @@ import "@maple-design/ui-react/utilities/style";
 import { useEffect, useState, type CSSProperties } from "react";
 
 const bgItems: Array<{ cls: string; style: CSSProperties }> = [
-  { cls: "mp-bg-body", style: { background: "var(--mp-color-body)", color: "var(--mp-color-text-1)" } },
-  { cls: "mp-bg-primary", style: { background: "var(--mp-color-primary)", color: "#fff" } },
-  { cls: "mp-bg-info", style: { background: "var(--mp-color-info)", color: "#fff" } },
-  { cls: "mp-bg-success", style: { background: "var(--mp-color-success)", color: "#fff" } },
-  { cls: "mp-bg-warning", style: { background: "var(--mp-color-warning)", color: "#fff" } },
-  { cls: "mp-bg-danger", style: { background: "var(--mp-color-danger)", color: "#fff" } },
+  { cls: "mp-bg-body", style: { background: "var(--mp-sys-color-surface-page)", color: "var(--mp-sys-color-content-primary)" } },
+  { cls: "mp-bg-primary", style: { background: "var(--mp-sys-color-action-primary)", color: "#fff" } },
+  { cls: "mp-bg-info", style: { background: "var(--mp-sys-color-status-info)", color: "#fff" } },
+  { cls: "mp-bg-success", style: { background: "var(--mp-sys-color-status-success)", color: "#fff" } },
+  { cls: "mp-bg-warning", style: { background: "var(--mp-sys-color-status-warning)", color: "#fff" } },
+  { cls: "mp-bg-danger", style: { background: "var(--mp-sys-color-status-danger)", color: "#fff" } },
 ];
 
 const fonts = [
@@ -33,11 +33,11 @@ function resolveBreakpoint(w: number) {
 }
 
 function resolveBannerBackground(bp: string) {
-  if (bp === "xl") return "var(--mp-color-success)";
-  if (bp === "lg") return "var(--mp-color-danger)";
-  if (bp === "md") return "var(--mp-color-warning)";
-  if (bp === "sm") return "var(--mp-color-info)";
-  return "var(--mp-color-primary)";
+  if (bp === "xl") return "var(--mp-sys-color-status-success)";
+  if (bp === "lg") return "var(--mp-sys-color-status-danger)";
+  if (bp === "md") return "var(--mp-sys-color-status-warning)";
+  if (bp === "sm") return "var(--mp-sys-color-status-info)";
+  return "var(--mp-sys-color-action-primary)";
 }
 
 export default function AtomicCssDemo() {
@@ -61,15 +61,15 @@ export default function AtomicCssDemo() {
           gap: 12,
           marginBottom: 24,
           padding: 16,
-          border: "1px solid var(--mp-color-border-2)",
+          border: "1px solid var(--mp-sys-color-border-default)",
           borderRadius: 8,
-          background: "var(--mp-color-body)",
+          background: "var(--mp-sys-color-surface-page)",
         }}
       >
         <div style={{ color: "var(--mp-sys-color-content-primary)", fontSize: "var(--mp-font-size-lg)", fontWeight: 600 }}>
           First standalone card
         </div>
-        <div style={{ color: "var(--mp-color-text-3)" }}>Combine utility classes to lay out the example.</div>
+        <div style={{ color: "var(--mp-sys-color-content-tertiary)" }}>Combine utility classes to lay out the example.</div>
         <div
           style={{
             display: "flex",
@@ -78,18 +78,18 @@ export default function AtomicCssDemo() {
             gap: 8,
             padding: 12,
             borderRadius: 6,
-            background: "var(--mp-color-fill-2)",
+            background: "var(--mp-sys-color-fill-subtle)",
           }}
         >
-          <code style={{ color: "var(--mp-color-text-2)", fontSize: 11 }}>mp-flex mp-items-center mp-gap-8</code>
-          <span style={{ color: "var(--mp-color-success)" }}>Success</span>
+          <code style={{ color: "var(--mp-sys-color-content-secondary)", fontSize: 11 }}>mp-flex mp-items-center mp-gap-8</code>
+          <span style={{ color: "var(--mp-sys-color-status-success)" }}>Success</span>
         </div>
         <MpButton ripple={false} status="primary">
           mp-bg-primary · hover:mp-opacity-80
         </MpButton>
       </div>
 
-      <div className="mp-text-3" style={{ marginBottom: 4 }}>Preset color (equivalent preview)</div>
+      <div className="mp-content-tertiary" style={{ marginBottom: 4 }}>Preset color (equivalent preview)</div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
         {bgItems.map(item => (
           <div
@@ -100,7 +100,7 @@ export default function AtomicCssDemo() {
               borderRadius: 4,
               textAlign: "center",
               fontSize: 11,
-              border: "1px solid var(--mp-color-border-2)",
+              border: "1px solid var(--mp-sys-color-border-default)",
               ...item.style,
             }}
           >
@@ -109,20 +109,20 @@ export default function AtomicCssDemo() {
         ))}
       </div>
 
-      <div className="mp-text-3" style={{ marginTop: 24, marginBottom: 4 }}>Preset font size</div>
+      <div className="mp-content-tertiary" style={{ marginTop: 24, marginBottom: 4 }}>Preset font size</div>
       {fonts.map(f => (
-        <div key={f.className} style={{ color: "var(--mp-color-text-1)", marginBottom: 4, fontSize: f.size }}>
-          <code style={{ fontSize: 11, color: "var(--mp-color-text-3)" }}>{f.className}</code>
+        <div key={f.className} style={{ color: "var(--mp-sys-color-content-primary)", marginBottom: 4, fontSize: f.size }}>
+          <code style={{ fontSize: 11, color: "var(--mp-sys-color-content-tertiary)" }}>{f.className}</code>
         </div>
       ))}
 
-      <div className="mp-text-3" style={{ marginTop: 24, marginBottom: 4 }}>Numeric spacing · 1 = 1px</div>
+      <div className="mp-content-tertiary" style={{ marginTop: 24, marginBottom: 4 }}>Numeric spacing · 1 = 1px</div>
       <div style={{ display: "grid", gap: 12 }}>
         {spacingItems.map(item => (
           <div key={item.label} style={{ display: "grid", gridTemplateColumns: "minmax(140px, 1fr) 1.4fr", alignItems: "center", gap: 12 }}>
             <code>{item.label}</code>
-            <div style={{ background: "var(--mp-color-fill-2)", borderRadius: 4 }}>
-              <div className={item.cls} style={{ width: "fit-content", color: "#fff", background: "var(--mp-color-primary)", padding: item.padding }}>
+            <div style={{ background: "var(--mp-sys-color-fill-subtle)", borderRadius: 4 }}>
+              <div className={item.cls} style={{ width: "fit-content", color: "#fff", background: "var(--mp-sys-color-action-primary)", padding: item.padding }}>
                 Content
               </div>
             </div>
@@ -130,13 +130,13 @@ export default function AtomicCssDemo() {
         ))}
       </div>
 
-      <div className="mp-text-3" style={{ marginTop: 24, marginBottom: 4 }}>Breakpoint · Active {active}</div>
+      <div className="mp-content-tertiary" style={{ marginTop: 24, marginBottom: 4 }}>Breakpoint · Active {active}</div>
       <div style={{ padding: 12, borderRadius: 4, color: "#fff", background: resolveBannerBackground(active) }}>
         mp-bg-primary · sm:info · md:warning · lg:danger · xl:success
       </div>
 
-      <div className="mp-text-3" style={{ marginTop: 24, marginBottom: 4 }}>Group</div>
-      <div style={{ padding: 12, borderRadius: 8, background: "var(--mp-color-body)", border: "1px solid var(--mp-color-border-2)" }}>
+      <div className="mp-content-tertiary" style={{ marginTop: 24, marginBottom: 4 }}>Group</div>
+      <div style={{ padding: 12, borderRadius: 8, background: "var(--mp-sys-color-surface-page)", border: "1px solid var(--mp-sys-color-border-default)" }}>
         <span style={{ color: "var(--mp-sys-color-content-primary)" }}>mp-text-primary</span>
         <div
           style={{
@@ -144,7 +144,7 @@ export default function AtomicCssDemo() {
             padding: 10,
             borderRadius: 4,
             color: "#fff",
-            background: "var(--mp-color-primary)",
+            background: "var(--mp-sys-color-action-primary)",
             fontSize: "var(--mp-font-size-md)",
           }}
         >

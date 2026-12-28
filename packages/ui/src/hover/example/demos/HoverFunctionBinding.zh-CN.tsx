@@ -33,7 +33,7 @@ export default function HoverFunctionBinding() {
               inset: 0,
               transition: "all 0.3s",
               color: "var(--mp-color-white)",
-              backgroundColor: "var(--mp-color-primary)",
+              backgroundColor: "var(--mp-sys-color-action-primary)",
               fontSize: 40,
               transform: `translateY(${translateY})`,
             }}

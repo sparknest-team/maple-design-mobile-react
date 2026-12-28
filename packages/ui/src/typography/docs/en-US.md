@@ -1,3 +1,3 @@
 # Text hierarchy
 
-Use `mp-text-1` through `mp-text-4` to express text hierarchy. These colors follow the current theme.
+Use `mp-content-primary` through `mp-content-decorative` to express text hierarchy. These colors follow the current theme.
