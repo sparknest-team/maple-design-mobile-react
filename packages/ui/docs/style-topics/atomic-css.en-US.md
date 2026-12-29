@@ -154,18 +154,55 @@ Read it from left to right: `mp-` is the Maple prefix; `flex` controls layout; `
 
 ### Theme-Bound Class Catalog
 
-- **Colors**: `mp-bg-body`, `mp-bg-primary`, `mp-text-primary`, `mp-border-primary`, `mp-text-success` …
-- **Font sizes**: `mp-text-xs`, `mp-text-sm`, `mp-text-md`, `mp-text-lg` (`--mp-font-size-*`)
-- **Spacing / Size**: values map directly to pixels (`1 = 1px`), such as `mp-p-8` (8px), `mp-h-10` (10px), `mp-w-full` (100%)
-- **Overflow**: `mp-overflow-hidden`, `mp-truncate`, `mp-line-clamp-2`
-- **Breakpoints**: `sm:` `md:` `lg:` `xl:` (768 / 992 / 1200 / 1920, breakpoint prefix itself is unprefixed)
+Full category cheat sheets (Flex / Spacing / Size / Overflow / Rounded, etc.) live on [Common Patterns](/en-US/guide/style/atomic-usage/). Below are the preset mappings bound to Maple tokens.
+
+#### Colors
+
+| Theme key | CSS Variable | Common Classes |
+| --- | --- | --- |
+| `body` | `--mp-sys-color-surface-page` | `mp-bg-body` |
+| `primary` | `--mp-sys-color-action-primary` | `mp-bg-primary` `mp-text-primary` `mp-border-primary` |
+| `info` | `--mp-sys-color-status-info` | `mp-bg-info` `mp-text-info` `mp-border-info` |
+| `success` | `--mp-sys-color-status-success` | `mp-bg-success` `mp-text-success` `mp-border-success` |
+| `warning` | `--mp-sys-color-status-warning` | `mp-bg-warning` `mp-text-warning` `mp-border-warning` |
+| `danger` | `--mp-sys-color-status-danger` | `mp-bg-danger` `mp-text-danger` `mp-border-danger` |
+| `disabled` | `--mp-sys-color-surface-disabled` | `mp-bg-disabled` `mp-text-disabled` |
+
+#### Font sizes
+
+| Scale | CSS Variable | UnoCSS / Tailwind Class |
+| --- | --- | --- |
+| xs | `--mp-font-size-xs` | `mp-text-xs` |
+| sm | `--mp-font-size-sm` | `mp-text-sm` |
+| md | `--mp-font-size-md` | `mp-text-md` |
+| lg | `--mp-font-size-lg` | `mp-text-lg` |
+
+Do not confuse font-size classes with built-in semantic text foreground classes (`mp-content-primary` … `mp-content-decorative`).
+
+#### Spacing
+
+Numeric spacing and dimensions map directly to pixels (`1 = 1px`). For example, `mp-h-10` is `10px`; use `mp-w-full` / `mp-h-full` or `mp-w-1/2` for percentages.
+
+| Kind | Examples |
+| --- | --- |
+| margin | `mp-m-16` `mp-mt-16` `mp-mx-8` `mp-my-24` |
+| padding | `mp-p-16` `mp-pt-16` `mp-px-8` `mp-py-24` |
+| gap | `mp-gap-8` `mp-gap-x-16` `mp-gap-y-24` |
+| auto | `mp-m-auto` `mp-ml-auto` |
+| width / height | `mp-w-10` `mp-h-10` `mp-w-full` `mp-h-auto` `mp-w-1/2` |
+
+#### Breakpoints
+
+`sm` 768px / `md` 992px / `lg` 1200px / `xl` 1920px (the breakpoint prefix itself is unprefixed, such as `sm:mp-bg-info`).
+
+#### Combined example
 
 ```tsx
 export function ResponsiveBanner() {
   return (
     <div className="mp-bg-body mp-content-primary mp-text-md">
       <span className="mp-text-primary">primary</span>
-      <div className="mp-bg-primary sm:mp-bg-info md:mp-bg-warning">maple</div>
+      <div className="mp-bg-primary mp-text-lg sm:mp-bg-info md:mp-bg-warning">maple</div>
     </div>
   );
 }
