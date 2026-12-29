@@ -32,13 +32,13 @@ const topics: Record<
   }
 > = {
   utilities: {
-    heading: { "zh-CN": "总览 Utilities", "en-US": "Utilities Overview" },
+    heading: { "zh-CN": "工具类总览", "en-US": "Utilities Overview" },
     reference: { "zh-CN": utilitiesChinese, "en-US": utilitiesEnglish },
     demo: "../src/utilities/example/basic",
     exampleAnchor: "utilities",
   },
   color: {
-    heading: { "zh-CN": "颜色 Color", "en-US": "Color" },
+    heading: { "zh-CN": "颜色工具类", "en-US": "Color Utilities" },
     reference: { "zh-CN": colorChinese, "en-US": colorEnglish },
     demo: "../src/color/example/basic",
   },
@@ -58,12 +58,12 @@ const topics: Record<
     demo: "../src/style/example/basic",
   },
   "atomic-css": {
-    heading: { "zh-CN": "原子化 CSS", "en-US": "Atomic CSS" },
+    heading: { "zh-CN": "原子化配置", "en-US": "Atomic CSS Setup" },
     reference: { "zh-CN": atomicCssChinese, "en-US": atomicCssEnglish },
     demo: "../src/atomic-css/example/basic",
   },
   "atomic-usage": {
-    heading: { "zh-CN": "常用写法", "en-US": "Common Patterns" },
+    heading: { "zh-CN": "常用写法", "en-US": "Common Utilities" },
     reference: { "zh-CN": atomicUsageChinese, "en-US": atomicUsageEnglish },
     demo: "../src/atomic-usage/example/basic",
   },

@@ -1,64 +1,22 @@
-Maple React provides two complementary utility layers:
+Maple provides official **UnoCSS** and **Tailwind CSS** presets that map layout, numeric spacing (`1 = 1px`), border radius, font sizes, and breakpoints to the `mp-` prefix and `--mp-*` theme CSS variables.
 
-| Layer | Package / Entry | When to use |
-| --- | --- | --- |
-| Built-in semantic utilities `mp-*` | `@maple-design/ui-react/utilities/style` | Use semantic colors and elevation without UnoCSS / Tailwind |
-| UnoCSS / Tailwind presets | `@maple-design/preset-unocss-react` / `@maple-design/preset-tailwindcss-react` | Full atomic layout, spacing, font-size, and responsive system with the `mp-` prefix |
+- **Choose one generator**: UnoCSS and Tailwind CSS generate identical class names (such as `mp-flex`, `mp-p-16`, `mp-gap-8`, `mp-bg-primary`). Enable one per app.
+- **Automatic theme sync**: Dark mode and `ThemeProvider` updates only switch `--mp-*` CSS variables; class names stay unchanged.
+- **Without UnoCSS / Tailwind**: Maple also ships built-in semantic utilities for text hierarchy, surface levels, borders, and elevation (such as `mp-content-primary` and `mp-surface-muted`); see [Utilities Overview](/en-US/guide/style/utilities/).
 
-Presets are build-time generator configs rather than runtime components. The interactive example below previews the visual tokens, while UnoCSS or Tailwind CSS scans and emits atomic classes on demand in your app. Both engines share identical class names (`mp-flex`, `mp-p-16`, `mp-text-md`, `mp-bg-primary`)—enable one generator per project. For a daily class cheat sheet, see [Common Patterns](/en-US/guide/style/atomic-usage/).
-
-> **Tailwind `prefix` boundary**: Because Tailwind's `prefix` is global, a single Tailwind instance cannot load Cedar (`c-`) and Maple (`mp-`) presets simultaneously; choose the preset matching your target platform. Desktop Cedar provides `@cedar-design/preset-unocss-react` and `@cedar-design/preset-tailwindcss-react`.
-
-### Starter example
-
-Configure either UnoCSS or Tailwind—the `className` utilities inside JSX are identical:
-
-```tsx
-import { Button } from "@maple-design/ui-react/button";
-import "@maple-design/ui-react/button/style";
-import "@maple-design/ui-react/utilities/style";
-
-export function StarterAtomicCard() {
-  return (
-    <div className="mp-flex mp-max-w-md mp-flex-col mp-gap-12 mp-rounded-lg mp-border mp-border-solid mp-border-gray-200 mp-bg-body mp-p-16">
-      <h3 className="mp-m-0 mp-text-lg mp-text-primary">My first atomic card</h3>
-      <p className="mp-m-0 mp-text-sm">Compose small utilities instead of authoring one-off CSS.</p>
-
-      <div className="mp-flex mp-items-center mp-justify-between mp-gap-8 mp-rounded-md mp-bg-gray-100 mp-p-12">
-        <code>mp-flex mp-items-center mp-gap-8</code>
-        <span className="mp-text-success">Success</span>
-      </div>
-
-      <Button className="mp-rounded-md mp-border-0 mp-bg-primary mp-px-16 mp-py-8 mp-text-white hover:mp-opacity-80">
-        Save
-      </Button>
-    </div>
-  );
-}
-```
-
-Reading left to right: `mp-` is the Maple prefix; `flex` controls layout; `p / px / py / gap` set pixel spacing; `bg / text / border` apply theme colors; `rounded` sets corner radius; `hover:` applies interaction state variants.
-
-### Built-in utilities vs. generator presets
-
-| Capability | Examples | Notes |
-| --- | --- | --- |
-| Preset theme colors | `mp-bg-primary`, `mp-text-success` | Generated via UnoCSS or Tailwind preset |
-| Preset font sizes | `mp-text-xs` … `mp-text-lg` | Bound to `--mp-font-size-*` |
-| Preset breakpoints | `sm:`, `md:`, `lg:`, `xl:` | `768 / 992 / 1200 / 1920px` |
-| Built-in Utilities | `mp-content-primary`, `mp-surface-muted`, `mp-elevation--4` | Shipped directly in `@maple-design/ui-react/utilities/style` |
+Daily class cheat sheet: [Common Patterns](/en-US/guide/style/atomic-usage/).
 
 ---
 
-## UnoCSS setup (Recommended for Vite)
+### UnoCSS (Recommended for Vite)
 
-### 1. Install
+#### 1. Install
 
-```sh
+```shell
 pnpm add -D unocss @maple-design/preset-unocss-react
 ```
 
-### 2. Configure
+#### 2. Configure
 
 Create `uno.config.ts` and register the Vite plugin in `vite.config.ts`:
 
@@ -83,16 +41,17 @@ export default defineConfig({
 });
 ```
 
-Optional overrides: `presetMaple({ colors, fontSize, breakpoints })`.
+Optional: `presetMaple({ colors, fontSize, breakpoints })`. Pass `false` to disable a group.
 
-### 3. Import styles in app entry
+#### 3. Import Styles in App Entry
 
-Import Maple's theme variables and UnoCSS's virtual stylesheet in `src/main.tsx`:
+Import UnoCSS's virtual stylesheet in `main.tsx` alongside Maple's theme CSS variables:
 
 ```ts
-// src/main.tsx
-// 1. Load --mp-* theme variables and built-in semantic utilities (or '@maple-design/ui-react/style' for full import):
-import "@maple-design/ui-react/utilities/style";
+// main.tsx
+// 1. Load --mp-* theme variables (choose one matching your component import mode):
+import "@maple-design/ui-react/style"; // Full import already includes all variables and built-in utilities
+// import "@maple-design/ui-react/utilities/style"; // On-demand import: loads --mp-* variables + semantic utilities only
 
 // 2. Load UnoCSS generated atomic utilities (enables mp-flex, mp-p-16, etc.)
 import "virtual:uno.css";
@@ -100,15 +59,15 @@ import "virtual:uno.css";
 
 ---
 
-## Tailwind CSS setup
+### Tailwind CSS
 
-### 1. Install
+#### 1. Install
 
-```sh
+```shell
 pnpm add -D tailwindcss @maple-design/preset-tailwindcss-react
 ```
 
-### 2. Configure & import (Tailwind v3)
+#### 2. Configure & Import (Tailwind v3)
 
 ```js
 // tailwind.config.js
@@ -120,20 +79,22 @@ export default {
 };
 ```
 
+Add Tailwind directives to your global stylesheet (e.g. `src/style.css`) and import it with Maple's theme styles in `main.tsx`:
+
 ```css
-/* src/styles.css */
+/* src/style.css */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 ```
 
 ```ts
-// src/main.tsx
-import "@maple-design/ui-react/utilities/style"; // Or '@maple-design/ui-react/style' for full import
-import "./styles.css";
+// main.tsx
+import "@maple-design/ui-react/style"; // Or "@maple-design/ui-react/utilities/style" for on-demand setups
+import "./style.css";
 ```
 
-### 2. Configure & import (Tailwind v4)
+#### 2. Configure & Import (Tailwind v4)
 
 ```js
 // tailwind.config.js
@@ -145,64 +106,75 @@ export default {
 ```
 
 ```css
-/* src/styles.css */
+/* src/style.css */
 @import "tailwindcss";
 @config "../tailwind.config.js";
 ```
 
-Import `@maple-design/ui-react/utilities/style` (or `@maple-design/ui-react/style`) and `./styles.css` in `src/main.tsx`. In Tailwind v4, the prefix uses colon syntax (`mp:p-4`, `mp:bg-primary`, `mp:sm:p-4`), and v3 `corePlugins` shadow exclusions do not apply.
+Import Maple's theme styles and `./style.css` in `main.tsx`. In Tailwind v4, the prefix uses variant syntax (`mp:p-4`, `mp:bg-primary`, `mp:sm:p-4`), and v3 `corePlugins` shadow exclusions do not apply.
 
 ---
 
-## Theme-bound class catalog
+### Starter Example
 
-See [Common Patterns](/en-US/guide/style/atomic-usage/) for the complete Flex, spacing, sizing, overflow, and corner-radius cheat sheet. Below are the preset mappings wired directly to Maple CSS tokens:
+Once either generator is configured, compose `mp-*` utilities directly in component JSX:
 
-### Colors
+```tsx
+import { Button } from "@maple-design/ui-react";
 
-| Theme Key | CSS Token | Common classes |
-| --- | --- | --- |
-| `body` | `--mp-sys-color-surface-page` | `mp-bg-body` |
-| `primary` | `--mp-sys-color-action-primary` | `mp-bg-primary`, `mp-text-primary`, `mp-border-primary` |
-| `info` | `--mp-sys-color-status-info` | `mp-bg-info`, `mp-text-info` |
-| `success` | `--mp-sys-color-status-success` | `mp-bg-success`, `mp-text-success` |
-| `warning` | `--mp-sys-color-status-warning` | `mp-bg-warning`, `mp-text-warning` |
-| `danger` | `--mp-sys-color-status-danger` | `mp-bg-danger`, `mp-text-danger`, `mp-border-danger` |
-| `disabled` | `--mp-sys-color-surface-disabled` | `mp-bg-disabled`, `mp-text-disabled` |
+export function FirstAtomicCard() {
+  return (
+    <div className="mp-flex mp-max-w-md mp-flex-col mp-gap-12 mp-rounded-lg mp-border mp-border-solid mp-border-gray-200 mp-bg-body mp-p-16">
+      <h3 className="mp-m-0 mp-text-lg mp-text-primary">My first atomic card</h3>
+      <p className="mp-m-0 mp-text-sm">Combine small utilities instead of writing component CSS.</p>
 
-### Font sizes
+      <div className="mp-flex mp-items-center mp-justify-between mp-gap-8 mp-rounded-md mp-bg-gray-100 mp-p-12">
+        <code>mp-flex mp-items-center mp-gap-8</code>
+        <span className="mp-text-success">Success</span>
+      </div>
 
-| Step | CSS Token | UnoCSS / Tailwind class |
-| --- | --- | --- |
-| `xs` | `--mp-font-size-xs` | `mp-text-xs` |
-| `sm` | `--mp-font-size-sm` | `mp-text-sm` |
-| `md` | `--mp-font-size-md` | `mp-text-md` |
-| `lg` | `--mp-font-size-lg` | `mp-text-lg` |
+      <Button className="mp-rounded-md mp-border-0 mp-bg-primary mp-px-16 mp-py-8 mp-text-white hover:mp-opacity-80">
+        Save
+      </Button>
+    </div>
+  );
+}
+```
 
-Do not confuse font-size classes with built-in semantic text colors (`mp-content-primary` … `mp-content-decorative`).
+Read it from left to right: `mp-` is the Maple prefix; `flex` controls layout; `p/px/py/gap` control spacing; `bg/text/border` control colors; `rounded` controls radius; and `hover:` is a state variant.
 
-### Pixel spacing & dimensions (`1 = 1px`)
+### Division with Built-in Semantic Utilities
 
-Numeric spacing and width/height values map directly to pixels (`1 = 1px`): `mp-p-16` equals `16px` and `mp-h-44` equals `44px`. Use `mp-w-full`, `mp-h-full`, or fractions like `mp-w-1/2` for percentages.
+| Layer | Package / Entry | Scope | Examples |
+| --- | --- | --- | --- |
+| **UnoCSS / Tailwind Preset** | `@maple-design/preset-unocss-react` or `@maple-design/preset-tailwindcss-react` | Layout, spacing, sizing, border radius, breakpoints, theme action/status colors & font sizes | `mp-flex`, `mp-p-16`, `mp-bg-primary`, `mp-text-md`, `sm:mp-flex` |
+| **Built-in Semantic Utilities** | `@maple-design/ui-react/utilities/style` (included in full `style`) | Design-system text hierarchy, surface levels, neutral fills, semantic borders, and elevation | `mp-content-primary`, `mp-surface-muted`, `mp-fill-subtle`, `mp-border-default` |
 
-| Kind | Examples |
-| --- | --- |
-| `margin` | `mp-m-16`, `mp-mt-16`, `mp-mx-8`, `mp-my-24`, `mp-m-auto`, `mp-ml-auto` |
-| `padding` | `mp-p-16`, `mp-pt-16`, `mp-px-8`, `mp-py-24` |
-| `gap` | `mp-gap-8`, `mp-gap-x-16`, `mp-gap-y-24` |
-| `width / height` | `mp-w-10`, `mp-h-10`, `mp-w-full`, `mp-h-auto`, `mp-w-1/2` |
+---
 
-### Responsive breakpoints
+### Theme-Bound Class Catalog
 
-`sm: 768px` / `md: 992px` / `lg: 1200px` / `xl: 1920px` (for example `sm:mp-bg-info`, `md:mp-p-24`).
+- **Colors**: `mp-bg-body`, `mp-bg-primary`, `mp-text-primary`, `mp-border-primary`, `mp-text-success` …
+- **Font sizes**: `mp-text-xs`, `mp-text-sm`, `mp-text-md`, `mp-text-lg` (`--mp-font-size-*`)
+- **Spacing / Size**: values map directly to pixels (`1 = 1px`), such as `mp-p-8` (8px), `mp-h-10` (10px), `mp-w-full` (100%)
+- **Overflow**: `mp-overflow-hidden`, `mp-truncate`, `mp-line-clamp-2`
+- **Breakpoints**: `sm:` `md:` `lg:` `xl:` (768 / 992 / 1200 / 1920, breakpoint prefix itself is unprefixed)
 
 ```tsx
 export function ResponsiveBanner() {
   return (
     <div className="mp-bg-body mp-content-primary mp-text-md">
       <span className="mp-text-primary">primary</span>
-      <div className="mp-bg-primary mp-text-lg sm:mp-bg-info md:mp-bg-warning">maple</div>
+      <div className="mp-bg-primary sm:mp-bg-info md:mp-bg-warning">maple</div>
     </div>
   );
 }
 ```
+
+---
+
+### Notes & Cross-Platform Usage
+
+- **Static class scanning**: Do not dynamically interpolate class names like `` `mp-bg-${status}` ``; UnoCSS and Tailwind only extract complete literal class strings.
+- **Single generator**: Use either UnoCSS or Tailwind CSS per app, never both together.
+- **Cedar (Web desktop)**: Cedar provides `@cedar-design/preset-unocss-react` and `@cedar-design/preset-tailwindcss-react` (prefix `c-`). Because Tailwind's `prefix` is global and both presets share theme keys, load only the preset for the target app rather than merging Cedar and Maple presets in one generator instance.

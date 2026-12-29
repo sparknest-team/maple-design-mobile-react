@@ -1,64 +1,22 @@
-Maple React 提供两套互补的工具类能力：
+Maple 提供官方的 **UnoCSS** 与 **Tailwind CSS** 预设（Preset），将通用布局、数值间距（`1 = 1px`）、圆角、字号和响应式断点统一挂载到 `mp-` 前缀与 `--mp-*` 主题 CSS 变量上。
 
-| 能力 | 包 / 入口 | 何时使用 |
-| --- | --- | --- |
-| 固定语义工具类 `mp-*` | `@maple-design/ui-react/utilities/style` | 不接入 UnoCSS / Tailwind 时直接使用内置颜色与海拔类 |
-| UnoCSS / Tailwind 预设 | `@maple-design/preset-unocss-react` / `@maple-design/preset-tailwindcss-react` | 需要带 `mp-` 前缀的完整布局、间距、字号与响应式原子类体系 |
+- **二选一接入**：UnoCSS 与 Tailwind CSS 生成相同的类名（如 `mp-flex`、`mp-p-16`、`mp-gap-8`、`mp-bg-primary`），项目中任选其一即可。
+- **自动跟随主题**：暗色模式与 `ThemeProvider` 切换只改 `--mp-*` CSS 变量，组件类名无需变动。
+- **如果不接入 UnoCSS / Tailwind**：组件库自身也内置了语义文字、容器表面、描边与海拔等固定语义工具类（如 `mp-content-primary`、`mp-surface-muted`），详见 [工具类总览](/zh-CN/guide/style/utilities/)。
 
-Preset 是构建期配置而非运行时组件。下方交互示例使用等价 CSS 变量演示视觉效果；业务工程中真实原子类由 UnoCSS 或 Tailwind CSS 按需扫描生成。两套引擎生成的类名完全一致（如 `mp-flex`、`mp-p-16`、`mp-text-md`、`mp-bg-primary`），项目中二选一启用即可。日常分类速查见 [常用写法](/zh-CN/guide/style/atomic-usage/)。
-
-> **Tailwind `prefix` 边界**：Tailwind 的 `prefix` 属于全局配置，同一个 Tailwind 实例不能同时挂载 Cedar（`c-`）与 Maple（`mp-`）两个预设，请按当前应用端侧选择其一。桌面端 Cedar 对应 `@cedar-design/preset-unocss-react` 与 `@cedar-design/preset-tailwindcss-react`。
-
-### 新手示例
-
-UnoCSS 与 Tailwind **二选一配置**，但 JSX 组件内的 `className` 写法完全一致。可复制下面这张卡片并按需调整类名：
-
-```tsx
-import { Button } from "@maple-design/ui-react/button";
-import "@maple-design/ui-react/button/style";
-import "@maple-design/ui-react/utilities/style";
-
-export function StarterAtomicCard() {
-  return (
-    <div className="mp-flex mp-max-w-md mp-flex-col mp-gap-12 mp-rounded-lg mp-border mp-border-solid mp-border-gray-200 mp-bg-body mp-p-16">
-      <h3 className="mp-m-0 mp-text-lg mp-text-primary">第一张原子化卡片</h3>
-      <p className="mp-m-0 mp-text-sm">组合小类完成布局，无需额外编写组件私有样式。</p>
-
-      <div className="mp-flex mp-items-center mp-justify-between mp-gap-8 mp-rounded-md mp-bg-gray-100 mp-p-12">
-        <code>mp-flex mp-items-center mp-gap-8</code>
-        <span className="mp-text-success">Success</span>
-      </div>
-
-      <Button className="mp-rounded-md mp-border-0 mp-bg-primary mp-px-16 mp-py-8 mp-text-white hover:mp-opacity-80">
-        保存
-      </Button>
-    </div>
-  );
-}
-```
-
-读法：`mp-` 为 Maple 前缀；`flex` 控制布局；`p / px / py / gap` 控制像素间距；`bg / text / border` 控制主题色；`rounded` 控制圆角；`hover:` 为交互变体。
-
-### 与固定工具类的分工
-
-| 能力 | 类名示例 | 说明 |
-| --- | --- | --- |
-| Preset 主题色 | `mp-bg-primary`、`mp-text-success` | 需配置 UnoCSS 或 Tailwind 预设 |
-| Preset 字号 | `mp-text-xs` … `mp-text-lg` | 关联 `--mp-font-size-*` |
-| Preset 响应式断点 | `sm:`、`md:`、`lg:`、`xl:` | 断点宽度 `768 / 992 / 1200 / 1920` |
-| 固定 Utilities | `mp-content-primary`、`mp-surface-muted`、`mp-elevation--4` | 随 `@maple-design/ui-react/utilities/style` 开箱提供 |
+日常类名分类速查见 [常用写法](/zh-CN/guide/style/atomic-usage/)。
 
 ---
 
-## UnoCSS 配置（Vite 项目推荐）
+### UnoCSS（Vite 项目推荐）
 
-### 1. 安装依赖
+#### 1. 安装依赖
 
-```sh
+```shell
 pnpm add -D unocss @maple-design/preset-unocss-react
 ```
 
-### 2. 构建配置
+#### 2. 构建配置
 
 新建 `uno.config.ts` 并在 `vite.config.ts` 中注册插件：
 
@@ -83,16 +41,17 @@ export default defineConfig({
 });
 ```
 
-可选自定义覆盖：`presetMaple({ colors, fontSize, breakpoints })`。
+可选参数：`presetMaple({ colors, fontSize, breakpoints })`，设为 `false` 可关闭对应映射。
 
-### 3. 入口引入样式
+#### 3. 入口引入样式
 
-在 `src/main.tsx` 中引入 Maple 主题变量样式与 UnoCSS 虚拟样式表：
+在 `main.tsx` 中引入 UnoCSS 虚拟样式表，并确保已加载 Maple 主题变量：
 
 ```ts
-// src/main.tsx
-// 1. 加载 --mp-* 主题变量与内置语义类（完整引入项目可改用 '@maple-design/ui-react/style'）：
-import "@maple-design/ui-react/utilities/style";
+// main.tsx
+// 1. 加载 --mp-* 主题变量（按项目的组件引入方式二选一）：
+import "@maple-design/ui-react/style"; // 完整引入项目已包含全部变量与内置工具类
+// import "@maple-design/ui-react/utilities/style"; // 按需引入项目推荐：仅加载 --mp-* 主题变量与内置语义工具类
 
 // 2. 加载 UnoCSS 生成的原子类样式（mp-flex / mp-p-16 等由此生效）
 import "virtual:uno.css";
@@ -100,15 +59,15 @@ import "virtual:uno.css";
 
 ---
 
-## Tailwind CSS 配置
+### Tailwind CSS
 
-### 1. 安装依赖
+#### 1. 安装依赖
 
-```sh
+```shell
 pnpm add -D tailwindcss @maple-design/preset-tailwindcss-react
 ```
 
-### 2. 配置与样式入口（Tailwind v3）
+#### 2. 配置与样式入口（Tailwind v3）
 
 ```js
 // tailwind.config.js
@@ -120,20 +79,22 @@ export default {
 };
 ```
 
+在全局样式文件（如 `src/style.css`）中添加 Tailwind 指令，并在 `main.tsx` 中与 Maple 主题样式一同引入：
+
 ```css
-/* src/styles.css */
+/* src/style.css */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 ```
 
 ```ts
-// src/main.tsx
-import "@maple-design/ui-react/utilities/style"; // 完整引入项目可改用 '@maple-design/ui-react/style'
-import "./styles.css";
+// main.tsx
+import "@maple-design/ui-react/style"; // 按需引入项目可改用 "@maple-design/ui-react/utilities/style"
+import "./style.css";
 ```
 
-### 2. 配置与样式入口（Tailwind v4）
+#### 2. 配置与样式入口（Tailwind v4）
 
 ```js
 // tailwind.config.js
@@ -145,56 +106,96 @@ export default {
 ```
 
 ```css
-/* src/styles.css */
+/* src/style.css */
 @import "tailwindcss";
 @config "../tailwind.config.js";
 ```
 
-在 `src/main.tsx` 中同样引入 `@maple-design/ui-react/utilities/style`（或 `@maple-design/ui-react/style`）与 `./styles.css`。Tailwind v4 中前缀以冒号分隔：`mp:p-4`、`mp:bg-primary`、`mp:sm:p-4`（v4 不应用 v3 的 `corePlugins` 阴影屏蔽配置）。
+在 `main.tsx` 中同样引入 Maple 主题样式与 `./style.css`。Tailwind v4 下前缀为变体写法，如 `mp:p-4`、`mp:bg-primary`、`mp:sm:p-4`（v4 不支持 v3 的 `corePlugins` 屏蔽规则，默认阴影工具类仍可生成）。
 
 ---
 
-## 与主题绑定的类名目录
+### 快速上手示例
 
-完整日常速查（Flex / 间距 / 尺寸 / 溢出 / 圆角等）见 [常用写法](/zh-CN/guide/style/atomic-usage/)。以下列出预设直接绑定到 Maple Token 的核心项：
+配好上述任一引擎后，即可直接在组件 JSX 中组合 `mp-*` 类名：
 
-### 颜色
+```tsx
+import { Button } from "@maple-design/ui-react";
 
-| Theme Key | 关联 CSS 变量 | 常用类名 |
+export function FirstAtomicCard() {
+  return (
+    <div className="mp-flex mp-max-w-md mp-flex-col mp-gap-12 mp-rounded-lg mp-border mp-border-solid mp-border-gray-200 mp-bg-body mp-p-16">
+      <h3 className="mp-m-0 mp-text-lg mp-text-primary">第一张原子化卡片</h3>
+      <p className="mp-m-0 mp-text-sm">组合小类完成布局，不需要另外写组件样式。</p>
+
+      <div className="mp-flex mp-items-center mp-justify-between mp-gap-8 mp-rounded-md mp-bg-gray-100 mp-p-12">
+        <code>mp-flex mp-items-center mp-gap-8</code>
+        <span className="mp-text-success">Success</span>
+      </div>
+
+      <Button className="mp-rounded-md mp-border-0 mp-bg-primary mp-px-16 mp-py-8 mp-text-white hover:mp-opacity-80">
+        保存
+      </Button>
+    </div>
+  );
+}
+```
+
+读法：`mp-` 是 Maple 前缀；`flex` 是布局；`p/px/py/gap` 是间距；`bg/text/border` 是颜色；`rounded` 是圆角；`hover:` 是交互状态。预览区使用等价 CSS 变量展示效果，真实项目中由 UnoCSS / Tailwind 按需生成。
+
+### 与内置语义工具类的分工
+
+| 来源 | 入口 / 包 | 负责范围 | 示例 |
+| --- | --- | --- | --- |
+| **UnoCSS / Tailwind Preset** | `@maple-design/preset-unocss-react` 或 `@maple-design/preset-tailwindcss-react` | 布局、间距、宽高、圆角、响应式断点，以及主题功能色与字号 | `mp-flex`、`mp-p-16`、`mp-bg-primary`、`mp-text-md`、`sm:mp-flex` |
+| **内置语义 Utilities** | `@maple-design/ui-react/utilities/style`（全量 `style` 已含） | 设计系统语义前景、表面层级、中性填充、语义描边与海拔 | `mp-content-primary`、`mp-surface-muted`、`mp-fill-subtle`、`mp-border-default` |
+
+---
+
+### 用法一览（与主题绑定的类）
+
+完整分类（Flex / 间距 / 尺寸 / 溢出 / 圆角等）见 [常用写法](/zh-CN/guide/style/atomic-usage/)。下面列出 Preset 映射到 Maple Token 的部分。
+
+#### 颜色
+
+| Theme key | CSS 变量 | 常用类 |
 | --- | --- | --- |
 | `body` | `--mp-sys-color-surface-page` | `mp-bg-body` |
-| `primary` | `--mp-sys-color-action-primary` | `mp-bg-primary`、`mp-text-primary`、`mp-border-primary` |
-| `info` | `--mp-sys-color-status-info` | `mp-bg-info`、`mp-text-info` |
-| `success` | `--mp-sys-color-status-success` | `mp-bg-success`、`mp-text-success` |
-| `warning` | `--mp-sys-color-status-warning` | `mp-bg-warning`、`mp-text-warning` |
-| `danger` | `--mp-sys-color-status-danger` | `mp-bg-danger`、`mp-text-danger`、`mp-border-danger` |
-| `disabled` | `--mp-sys-color-surface-disabled` | `mp-bg-disabled`、`mp-text-disabled` |
+| `primary` | `--mp-sys-color-action-primary` | `mp-bg-primary` `mp-text-primary` `mp-border-primary` |
+| `info` | `--mp-sys-color-status-info` | `mp-bg-info` `mp-text-info` `mp-border-info` |
+| `success` | `--mp-sys-color-status-success` | `mp-bg-success` `mp-text-success` `mp-border-success` |
+| `warning` | `--mp-sys-color-status-warning` | `mp-bg-warning` `mp-text-warning` `mp-border-warning` |
+| `danger` | `--mp-sys-color-status-danger` | `mp-bg-danger` `mp-text-danger` `mp-border-danger` |
+| `disabled` | `--mp-sys-color-surface-disabled` | `mp-bg-disabled` `mp-text-disabled` |
 
-### 字号
+#### 字号
 
-| 档位 | CSS 变量 | UnoCSS / Tailwind 类名 |
+| 档位 | CSS 变量 | Uno / Tailwind 类名 |
 | --- | --- | --- |
-| `xs` | `--mp-font-size-xs` | `mp-text-xs` |
-| `sm` | `--mp-font-size-sm` | `mp-text-sm` |
-| `md` | `--mp-font-size-md` | `mp-text-md` |
-| `lg` | `--mp-font-size-lg` | `mp-text-lg` |
+| xs | `--mp-font-size-xs` | `mp-text-xs` |
+| sm | `--mp-font-size-sm` | `mp-text-sm` |
+| md | `--mp-font-size-md` | `mp-text-md` |
+| lg | `--mp-font-size-lg` | `mp-text-lg` |
 
-请勿与固定工具类的语义文字色 `mp-content-primary` … `mp-content-decorative` 混淆。
+不要与内置语义工具类的文字前景类（`mp-content-primary` … `mp-content-decorative`）混淆。
 
-### 像素间距与宽高（`1 = 1px`）
+#### 间距
 
-间距与尺寸数值直接映射像素（`1 = 1px`），如 `mp-p-16` 为 `16px`、`mp-h-44` 为 `44px`；百分比使用 `mp-w-full` / `mp-h-full` 或分数 `mp-w-1/2`。
+间距与宽高数值直接对应像素，`1 = 1px`。例如 `mp-h-10` 为 10px；百分比用 `mp-w-full` / `mp-h-full` 或 `mp-w-1/2`。
 
 | 类型 | 示例 |
 | --- | --- |
-| `margin` | `mp-m-16`、`mp-mt-16`、`mp-mx-8`、`mp-my-24`、`mp-m-auto`、`mp-ml-auto` |
-| `padding` | `mp-p-16`、`mp-pt-16`、`mp-px-8`、`mp-py-24` |
-| `gap` | `mp-gap-8`、`mp-gap-x-16`、`mp-gap-y-24` |
-| `width / height` | `mp-w-10`、`mp-h-10`、`mp-w-full`、`mp-h-auto`、`mp-w-1/2` |
+| margin | `mp-m-16` `mp-mt-16` `mp-mx-8` `mp-my-24` |
+| padding | `mp-p-16` `mp-pt-16` `mp-px-8` `mp-py-24` |
+| gap | `mp-gap-8` `mp-gap-x-16` `mp-gap-y-24` |
+| auto | `mp-m-auto` `mp-ml-auto` |
+| width / height | `mp-w-10` `mp-h-10` `mp-w-full` `mp-h-auto` `mp-w-1/2` |
 
-### 响应式断点
+#### 断点
 
-`sm: 768px` / `md: 992px` / `lg: 1200px` / `xl: 1920px`，例如 `sm:mp-bg-info`、`md:mp-p-24`。
+`sm` 768px / `md` 992px / `lg` 1200px / `xl` 1920px（断点前缀本身不加 `mp-`，如 `sm:mp-bg-info`）。
+
+#### 组合示例
 
 ```tsx
 export function ResponsiveBanner() {
@@ -206,3 +207,11 @@ export function ResponsiveBanner() {
   );
 }
 ```
+
+---
+
+### 注意事项与跨端说明
+
+- **类名静态扫描**：不要写 `` `mp-bg-${status}` `` 动态拼接；UnoCSS / Tailwind 只扫描源码中完整出现的类名字符串。
+- **单一生成器**：同一应用内 UnoCSS 与 Tailwind CSS 二选一，不要同时启用。
+- **与 Cedar（桌面端）的关系**：Cedar 对应预设包为 `@cedar-design/preset-unocss-react` 与 `@cedar-design/preset-tailwindcss-react`（前缀 `c-`）。由于 Tailwind 的 `prefix` 为全局配置且两端共用同名 theme key，请按具体应用只加载当前端对应的一个 Preset，不要在同一个 UnoCSS / Tailwind 实例中混装两套 Preset。

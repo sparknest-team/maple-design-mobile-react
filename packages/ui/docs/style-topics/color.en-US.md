@@ -1,19 +1,22 @@
-Semantic color utility classes carry the `mp-` prefix (desktop Cedar uses `c-*`) and map directly to `--mp-*` and `--mp-sys-color-*` tokens. For raw 1–10 color scales, see [Palette](/en-US/guide/style/palette/).
+Built-in semantic color utilities carry the `mp-` prefix (`c-` on Cedar) and map 1:1 to `--mp-sys-color-*` tokens without requiring UnoCSS or Tailwind. For full palette scales, see [Palette](/en-US/guide/style/palette/).
 
-### Import
+### How to Import
+
+Already included when importing `@maple-design/ui-react/style`; for on-demand setups, import once in `main.tsx` (includes `--mp-*` theme variables automatically):
 
 ```ts
+// main.tsx
 import "@maple-design/ui-react/utilities/style";
 ```
 
-### Class-to-token reference
+### Class Rules
 
-| Class | Token mapping | Intended use |
+| Class | CSS Variable | Description |
 | --- | --- | --- |
-| `mp-primary` / `mp-success` / `mp-warning` / `mp-danger` / `mp-info` | `var(--mp-{hue}-6)` | Functional status and brand text colors |
-| `mp-*-hover` / `mp-*-pressed` / `mp-*-disabled` | `var(--mp-{hue}-5 / 7 / 3)` | Hover, active press, and disabled steps |
-| `mp-bg-primary` / `mp-bg-success` / `mp-bg-warning` / `mp-bg-danger` / `mp-bg-info` | `var(--mp-{hue}-1)` | Soft tinted status backgrounds |
-| `mp-content-primary` … `mp-content-decorative` / `mp-content-disabled` | `var(--mp-sys-color-content-*)` | Primary, secondary, tertiary, decorative, and disabled foregrounds |
-| `mp-surface-muted` / `mp-fill-subtle` / `mp-fill-default` / `mp-fill-strong` | `var(--mp-sys-color-surface-muted)` / `var(--mp-sys-color-fill-*)` | Muted containers and three-step neutral fills |
-| `mp-border-subtle` / `mp-border-default` / `mp-border-emphasis` / `mp-border-strong` | `var(--mp-sys-color-border-*)` | Four semantic border color tiers (pair with border width/style) |
-| `mp-surface-page` / `mp-surface-default` / `mp-surface-raised` / `mp-surface-elevated` / `mp-surface-overlay` | `var(--mp-sys-color-surface-*)` | Page canvas, card surfaces, and elevated floating tiers |
+| `mp-content-primary` … `mp-content-decorative`, `mp-content-disabled` | `var(--mp-sys-color-content-primary)` … `var(--mp-sys-color-content-disabled)` | Text and icon foreground hierarchy |
+| `mp-content-on-dark` / `mp-content-on-bright` | `var(--mp-sys-color-content-on-dark)` / `var(--mp-sys-color-content-on-bright)` | Contrast foreground on dark / bright fills |
+| `mp-surface-page` / `mp-surface-default` / `mp-surface-raised` / `mp-surface-elevated` / `mp-surface-overlay` / `mp-surface-muted` / `mp-surface-disabled` | `var(--mp-sys-color-surface-*)` | Page canvas and container surface backgrounds |
+| `mp-fill-subtle` / `mp-fill-default` / `mp-fill-strong` | `var(--mp-sys-color-fill-*)` | Neutral fill levels |
+| `mp-border-subtle` / `mp-border-default` / `mp-border-emphasis` / `mp-border-strong` | `var(--mp-sys-color-border-*)` | Semantic border colors (pair with border width and style) |
+| `mp-primary` / `mp-success` / `mp-warning` / `mp-danger` / `mp-info` | `var(--mp-{hue}-6)` | Status foreground colors (with `-hover` / `-pressed` / `-disabled`) |
+| `mp-bg-transparent` | `transparent` | Transparent background |

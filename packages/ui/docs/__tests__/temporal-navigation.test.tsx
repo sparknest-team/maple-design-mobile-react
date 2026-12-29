@@ -87,8 +87,8 @@ it.each([
 it.each([
   ["#guide/style", "海拔 Elevation"],
   ["#components/style", "海拔 Elevation"],
-  ["#guide/style/utilities", "总览 Utilities"],
-  ["#components/utilities", "总览 Utilities"],
+  ["#guide/style/utilities", "工具类总览"],
+  ["#components/utilities", "工具类总览"],
 ] as const)("opens %s under Getting started as a dedicated page", (hash, heading) => {
   const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   try {
@@ -197,7 +197,7 @@ it("does not emit a new localized route for the deferred map", () => {
 it.each([
   ["/en-US/guide/style/", "Elevation", "Getting started"],
   ["/zh-CN/guide/style/", "海拔 Elevation", "开始使用"],
-  ["/preview/zh-CN/guide/style/utilities/index.html", "总览 Utilities", "开始使用"],
+  ["/preview/zh-CN/guide/style/utilities/index.html", "工具类总览", "开始使用"],
   ["/en-US/guide/style/utilities/", "Utilities Overview", "Getting started"],
 ])("opens the dedicated elevation and utilities pages from %s", (url, heading, navigation) => {
   const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
@@ -223,19 +223,22 @@ it("keeps the localized utilities link when switching languages", () => {
     expect(window.location.pathname).toBe("/preview/zh-CN/guide/style/utilities/");
     expect(window.location.search).toBe("?preview=1");
     expect(window.location.hash).toBe("#utilities");
-    expect(screen.getByRole("heading", { level: 1, name: "总览 Utilities" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "工具类总览" })).toBeTruthy();
   } finally {
     top.mockRestore();
   }
 });
 
 it.each([
-  ["/en-US/guide/style/color/", "Color", "Getting started"],
+  ["/zh-CN/guide/style/color/", "颜色工具类", "开始使用"],
+  ["/en-US/guide/style/color/", "Color Utilities", "Getting started"],
   ["/preview/zh-CN/guide/style/typography/", "字体排版 Typography", "开始使用"],
   ["/en-US/guide/style/palette/", "Palette", "Getting started"],
   ["/preview/zh-CN/guide/style/elevation/", "海拔 Elevation", "开始使用"],
-  ["/en-US/guide/style/atomic-css/", "Atomic CSS", "Getting started"],
+  ["/zh-CN/guide/style/atomic-css/", "原子化配置", "开始使用"],
+  ["/en-US/guide/style/atomic-css/", "Atomic CSS Setup", "Getting started"],
   ["/preview/zh-CN/guide/style/atomic-usage/", "常用写法", "开始使用"],
+  ["/en-US/guide/style/atomic-usage/", "Common Utilities", "Getting started"],
   ["/zh-CN/guide/style/alignment/", "容器与表单对齐", "开始使用"],
   ["/en-US/guide/style/alignment/", "Container & Form Alignment", "Getting started"],
 ])("opens a style topic from %s under Getting started", (url, heading, navigation) => {
@@ -496,7 +499,7 @@ it("renders chrome-free .maple-mobile-screen when embedded inside MobilePreview 
     expect(document.querySelector(".maple-mobile-screen")).toBeTruthy();
     expect(document.querySelector(".site-header")).toBeNull();
     expect(document.querySelector(".component-sidebar")).toBeNull();
-    expect(screen.getByRole("heading", { level: 1, name: "总览 Utilities" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "工具类总览" })).toBeTruthy();
   } finally {
     if (originalParent) Object.defineProperty(window, "parent", originalParent);
     top.mockRestore();

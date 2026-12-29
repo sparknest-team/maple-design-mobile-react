@@ -1,11 +1,12 @@
-日常原子类名速查表。UnoCSS / Tailwind 预设安装与主题变量映射见 [原子化 CSS](/zh-CN/guide/style/atomic-css/)。
+日常 `mp-*` 原子类名分类速查。UnoCSS / Tailwind 预设安装与主题变量映射见 [原子化配置](/zh-CN/guide/style/atomic-css/)。
 
-- 类名一律带 `mp-` 前缀，不提供无前缀别名
-- 数值间距 / 宽高遵循 `1 = 1px`，如 `mp-p-8` 为 `8px`、`mp-h-40` 为 `40px`
-- 交互状态写在前缀前面：`hover:mp-opacity-80`、`focus:mp-border-primary`
-- 响应式断点本身不加 `mp-`：`sm:mp-flex`、`md:mp-p-24`
+- **统一前缀**：类名一律带 `mp-` 前缀，不提供无前缀别名
+- **像素刻度**：数值间距与宽高遵循 `1 = 1px`，如 `mp-p-8` 为 `8px`、`mp-h-40` 为 `40px`
+- **交互状态**：状态变体写在前面，如 `hover:mp-opacity-80`、`focus:mp-border-primary`
+- **响应式断点**：断点本身不加 `mp-`，如 `sm:mp-flex`、`md:mp-p-24`
+- **静态扫描**：请勿编写 `` `mp-bg-${status}` `` 动态拼接；UnoCSS 与 Tailwind 只扫描源码中完整出现的字面量类名
 
-UnoCSS 与 Tailwind **类名完全相同**，工程内二选一配置即可。
+UnoCSS 与 Tailwind **类名完全相同**，项目中二选一配置即可。
 
 ### 布局 Layout
 
@@ -16,12 +17,12 @@ UnoCSS 与 Tailwind **类名完全相同**，工程内二选一配置即可。
 | 主轴对齐 | `mp-justify-start` `mp-justify-center` `mp-justify-between` `mp-justify-end` |
 | 交叉轴对齐 | `mp-items-start` `mp-items-center` `mp-items-stretch` `mp-items-end` |
 | 伸缩比例 | `mp-flex-1` `mp-flex-none` `mp-shrink-0` `mp-grow` |
-| Grid 网格 | `mp-grid-cols-2` `mp-grid-cols-3` `mp-col-span-2` |
+| Grid 网格 | `mp-grid-cols-2` `mp-grid-cols-3` `mp-grid-cols-4` `mp-col-span-2` |
 
 ```tsx
 <div className="mp-flex mp-items-center mp-justify-between mp-gap-8">
-  <span>左</span>
-  <span>右</span>
+  <span>左侧标题</span>
+  <span>右侧操作</span>
 </div>
 ```
 
@@ -39,9 +40,9 @@ UnoCSS 与 Tailwind **类名完全相同**，工程内二选一配置即可。
 
 | 类型 | 常用类 |
 | --- | --- |
-| `margin` | `mp-m-16` `mp-mt-8` `mp-mx-16` `mp-my-8` `mp-m-auto` `mp-ml-auto` |
+| `margin` | `mp-m-0` `mp-m-16` `mp-mt-8` `mp-mx-16` `mp-my-8` `mp-m-auto` `mp-ml-auto` |
 | `padding` | `mp-p-16` `mp-px-12` `mp-py-8` `mp-pt-24` |
-| `gap` | `mp-gap-8` `mp-gap-x-16` `mp-gap-y-12` |
+| `gap` | `mp-gap-8` `mp-gap-12` `mp-gap-x-16` `mp-gap-y-12` |
 
 方向缩写：`t` 上 / `r` 右 / `b` 下 / `l` 左 / `x` 左右 / `y` 上下。
 
@@ -62,8 +63,15 @@ UnoCSS 与 Tailwind **类名完全相同**，工程内二选一配置即可。
 | --- | --- |
 | `overflow` | `mp-overflow-hidden` `mp-overflow-auto` `mp-overflow-scroll` `mp-overflow-visible` |
 | 单轴溢出 | `mp-overflow-x-auto` `mp-overflow-y-auto` `mp-overflow-x-hidden` |
-| 单行省略 | `mp-truncate` |
+| 单行省略 | `mp-truncate`（弹性子项内需搭配 `mp-min-w-0` 防止撑破容器） |
 | 多行省略 | `mp-line-clamp-1` `mp-line-clamp-2` `mp-line-clamp-3` |
+
+```tsx
+<div className="mp-flex mp-items-center mp-justify-between mp-gap-12">
+  <span className="mp-min-w-0 mp-flex-1 mp-truncate">很长很长会自动单行省略而不挤压右侧状态的标题文本</span>
+  <span className="mp-shrink-0">进行中</span>
+</div>
+```
 
 ### 排版 Typography
 
@@ -76,19 +84,19 @@ UnoCSS 与 Tailwind **类名完全相同**，工程内二选一配置即可。
 | 空白折叠 | `mp-whitespace-nowrap` `mp-whitespace-pre-wrap` |
 | 换行控制 | `mp-break-words` `mp-break-all` |
 
-请勿与固定工具类的语义文字色 `mp-content-primary` … `mp-content-decorative` 混淆。
+请勿与内置语义工具类的文字前景类（`mp-content-primary` … `mp-content-decorative`）混淆。
 
 ### 颜色 Color
 
-主题色原子类只修改对应属性；设置边框颜色时需与边框宽度类组合使用。
+主题色原子类只修改对应属性；设置边框颜色时需与边框宽度和线型类一起使用。
 
 | 用途 | 常用类 |
 | --- | --- |
-| 背景色 | `mp-bg-body` `mp-bg-primary` `mp-bg-success` `mp-bg-warning` `mp-bg-danger` `mp-bg-info` `mp-bg-disabled` |
+| 背景色 | `mp-bg-body` `mp-bg-surface` `mp-bg-surface-raised` `mp-bg-surface-muted` `mp-bg-primary` `mp-bg-success` `mp-bg-warning` `mp-bg-danger` `mp-bg-info` `mp-bg-disabled` |
 | 文字色 | `mp-text-primary` `mp-text-success` `mp-text-white` |
 | 边框色 | `mp-border-primary` `mp-border-danger` |
 
-语义层级色（`mp-content-primary`、`mp-fill-subtle`、`mp-border-default`、`mp-surface-page`）见 [颜色 Color](/zh-CN/guide/style/color/)；原始色阶变量见 [色板 Palette](/zh-CN/guide/style/palette/)。
+内置语义层级色（`mp-content-primary`、`mp-fill-subtle`、`mp-border-default`、`mp-surface-page`）见 [颜色工具类](/zh-CN/guide/style/color/)；原始色阶变量见 [色板](/zh-CN/guide/style/palette/)。
 
 ```tsx
 <div className="mp-border mp-border-solid mp-border-primary">primary border</div>
@@ -106,7 +114,8 @@ UnoCSS 与 Tailwind **类名完全相同**，工程内二选一配置即可。
 
 | 常用类 | 说明 |
 | --- | --- |
-| `mp-rounded-none` `mp-rounded-sm` `mp-rounded-md` `mp-rounded-lg` `mp-rounded-xl` `mp-rounded-full` | UnoCSS / Tailwind 标准圆角档位 |
+| `mp-rounded-none` `mp-rounded-sm` `mp-rounded-md` `mp-rounded-lg` `mp-rounded-xl` `mp-rounded-full` | 标准圆角档位（`sm / md / lg` 映射 `--mp-sys-radius-*`） |
+| `mp-rounded-pill` `mp-rounded-card` `mp-rounded-control` `mp-rounded-popup` | 设计系统语义圆角档位 |
 | `mp-rounded-t-md` `mp-rounded-l-lg` | 单侧圆角 |
 
 ### 状态与断点 Variants
@@ -116,13 +125,13 @@ UnoCSS 与 Tailwind **类名完全相同**，工程内二选一配置即可。
 | 交互状态 | `hover:mp-opacity-80` `focus:mp-border-primary` `active:mp-opacity-70` `disabled:mp-opacity-40` |
 | 响应式断点 | `sm:mp-flex` `md:mp-p-24` `lg:mp-grid-cols-3` `xl:mp-max-w-screen` |
 
-断点宽度：`sm` 768 / `md` 992 / `lg` 1200 / `xl` 1920。请勿动态拼接类名（如 `` `mp-bg-${status}` ``），静态扫描器仅提取源码中完整出现的字面量类名。
+断点宽度：`sm` 768px / `md` 992px / `lg` 1200px / `xl` 1920px。
 
 ### 其他能力索引
 
 | 能力 | 查阅章节 |
 | --- | --- |
-| 海拔阴影 | [海拔 Elevation](/zh-CN/guide/style/)（预设默认屏蔽 `mp-shadow-*`） |
-| 语义颜色层级 | [颜色 Color](/zh-CN/guide/style/color/) |
-| 1–10 色阶变量 | [色板 Palette](/zh-CN/guide/style/palette/) |
-| 构建器安装与配置 | [原子化 CSS](/zh-CN/guide/style/atomic-css/) |
+| 海拔阴影 | [阴影与层级](/zh-CN/guide/style/)（Preset 默认屏蔽 `mp-shadow-*`） |
+| 语义颜色层级 | [颜色工具类](/zh-CN/guide/style/color/) |
+| 1–10 色阶变量 | [色板](/zh-CN/guide/style/palette/) |
+| 构建器安装与配置 | [原子化配置](/zh-CN/guide/style/atomic-css/) |
