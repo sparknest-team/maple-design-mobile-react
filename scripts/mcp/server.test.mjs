@@ -69,6 +69,11 @@ test('discover tools, standalone TSX demos, 11 mobile practices, and theme gener
     assert.ok(form.content.some((block) => block.text.includes('ProjectApplication.' + locale + '.tsx')))
   }
 
+  const generated = JSON.parse((await call('generate_theme_from_seed', { primary: '#2563eb' })).content[0].text)
+  assert.ok('--mp-sys-color-surface-elevated' in generated)
+  assert.ok('--mp-sys-recipe-standard-background-mix' in generated)
+  assert.ok(!('--mp-color-bg-1' in generated))
+
   const snapshot = await buildSnapshot(fileURLToPath(new URL('../../packages/ui/src', import.meta.url)), '0.4.1')
   assert.ok(snapshot.byteLength > 0)
 })
