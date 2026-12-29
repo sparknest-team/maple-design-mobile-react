@@ -1,5 +1,11 @@
 # @maple-design/ui-react
 
+## 0.5.1
+
+### Patch Changes
+
+- [#27](https://github.com/sparknest-team/maple-design-mobile-react/pull/27) [`239bf2d`](https://github.com/sparknest-team/maple-design-mobile-react/commit/239bf2da17eefc249f216ab817a53982b89b8ace) Thanks [@sparknest-team](https://github.com/sparknest-team)! - docs(ui): add mainstream bundler on-demand configuration (Vite, Rsbuild, Rspack, Webpack 5, Rollup, Next.js) and platform compatibility / Webpack 4 integration guide
+
 ## 0.5.0
 
 ### Minor Changes
