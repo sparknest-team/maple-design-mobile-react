@@ -1,5 +1,7 @@
 # Utility classes
 
+The built-in semantic utility entry `@maple-design/ui-react/utilities/style` bundles `--mp-*` theme variables and elevation styles automatically (also included in full `@maple-design/ui-react/style`); full atomic layout and spacing classes are provided by `@maple-design/preset-unocss-react` or `@maple-design/preset-tailwindcss-react`.
+
 ## Corner radius and component shape boundaries
 
 - **Custom layout containers**: Use atomic radius utilities or System radius tokens (`--mp-sys-radius-sm / md / lg / pill`).
@@ -12,6 +14,8 @@
 import "@maple-design/ui-react/utilities/style";
 
 const statuses = ["primary", "success", "warning", "danger", "info"];
+const contentRoles = ["content-primary", "content-secondary", "content-tertiary", "content-decorative"];
+const surfaceRoles = ["surface-page", "surface-default", "surface-raised", "surface-muted"];
 
 export default function UtilitiesExample() {
   return (
@@ -20,10 +24,10 @@ export default function UtilitiesExample() {
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         {statuses.map(status => <span key={status} className={`mp-${status} mp-bg-${status}`}>mp-{status}</span>)}
       </div>
-      {[1, 2, 3, 4].map(level => (
-        <p key={level} className={`mp-text-${level} mp-fill-${level}`}>mp-text-{level} · mp-fill-{level}</p>
+      {contentRoles.map(role => (
+        <p key={role} className={`mp-${role} mp-fill-subtle`}>mp-{role} · mp-fill-subtle</p>
       ))}
-      {[0, 1, 2].map(level => <p key={level} className={`mp-bg-${level}`}>mp-bg-{level}</p>)}
+      {surfaceRoles.map(role => <p key={role} className={`mp-${role}`}>mp-{role}</p>)}
       <h3>Spacing</h3>
       <div className="mp-fill-subtle" style={{ display: "flow-root" }}>
         <div className="mp-bg-primary" style={{ marginTop: 16, paddingInline: 8 }}>16px / 8px</div>

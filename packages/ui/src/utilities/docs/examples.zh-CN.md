@@ -1,10 +1,12 @@
 Maple 语义工具类的**类名统一带库前缀** `mp-`，CSS 变量前缀为 `--mp-*`，避免混用撞名，不提供无前缀别名。
 
-引入工具样式（需已加载主题变量）：
+全量引入 `@maple-design/ui-react/style` 时已自动包含；按需引入项目可在入口导入一次（**该入口已自动加载 `--mp-*` 主题变量与海拔样式，无需额外引入其他变量文件**）：
 
 ```ts
 import "@maple-design/ui-react/utilities/style";
 ```
+
+需要 `mp-flex`、`mp-p-16` 等完整布局与间距原子类时，请配合 `@maple-design/preset-unocss-react` 或 `@maple-design/preset-tailwindcss-react` 使用。
 
 ### 圆角与组件几何职责边界
 

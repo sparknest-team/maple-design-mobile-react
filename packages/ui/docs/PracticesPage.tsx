@@ -342,7 +342,11 @@ const examples: Record<string, { category: PracticeCategory; "en-US": LocaleExam
 function renderInline(text: string): ReactNode[] {
   return text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map((part, index) => {
     if (part.startsWith("`") && part.endsWith("`")) {
-      return <code key={index}>{part.slice(1, -1)}</code>;
+      return (
+        <code key={index} className="ds-md-code">
+          {part.slice(1, -1)}
+        </code>
+      );
     }
     if (part.startsWith("**") && part.endsWith("**")) {
       return <strong key={index}>{part.slice(2, -2)}</strong>;
@@ -529,7 +533,7 @@ export function PracticesPage({ english, route }: { english: boolean; route: str
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {item.components.map((comp) => (
-                    <code key={comp} style={{ fontSize: 12 }}>
+                    <code key={comp} className="ds-md-code" style={{ fontSize: 12 }}>
                       {comp}
                     </code>
                   ))}

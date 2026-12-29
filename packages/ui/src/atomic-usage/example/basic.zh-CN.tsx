@@ -57,6 +57,8 @@ export default function AtomicUsageDemo() {
         style={{
           borderRadius: 6,
           padding: 12,
+          background: "var(--mp-sys-color-status-info)",
+          color: "#fff",
           display: "-webkit-box",
           WebkitLineClamp: 2,
           WebkitBoxOrient: "vertical",

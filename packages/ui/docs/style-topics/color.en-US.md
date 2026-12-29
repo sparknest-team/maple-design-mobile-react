@@ -1,7 +1,22 @@
-## Theme colors
+Built-in semantic color utilities carry the `mp-` prefix (`c-` on Cedar) and map 1:1 to `--mp-sys-color-*` tokens without requiring UnoCSS or Tailwind. For full palette scales, see [Palette](/en-US/guide/style/palette/).
 
-Import `@maple-design/ui-react/style` in your application entry. Use `mp-content-primary` for primary text and `mp-content-secondary` for supporting copy. Use `mp-surface-page` and `mp-surface-raised` to distinguish adjacent surfaces.
+### How to Import
 
-Use `mp-border-default` to set the border color. The element also needs a border width and line style. The example adds a solid outline to the delivery card.
+Already included when importing `@maple-design/ui-react/style`; for on-demand setups, import once in `main.tsx` (includes `--mp-*` theme variables automatically):
 
-The utilities read color variables from their surrounding theme. Use `ThemeProvider` to preview light and dark styles within the same page.
+```ts
+// main.tsx
+import "@maple-design/ui-react/utilities/style";
+```
+
+### Class Rules
+
+| Class | CSS Variable | Description |
+| --- | --- | --- |
+| `mp-content-primary` … `mp-content-decorative`, `mp-content-disabled` | `var(--mp-sys-color-content-primary)` … `var(--mp-sys-color-content-disabled)` | Text and icon foreground hierarchy |
+| `mp-content-on-dark` / `mp-content-on-bright` | `var(--mp-sys-color-content-on-dark)` / `var(--mp-sys-color-content-on-bright)` | Contrast foreground on dark / bright fills |
+| `mp-surface-page` / `mp-surface-default` / `mp-surface-raised` / `mp-surface-elevated` / `mp-surface-overlay` / `mp-surface-muted` / `mp-surface-disabled` | `var(--mp-sys-color-surface-*)` | Page canvas and container surface backgrounds |
+| `mp-fill-subtle` / `mp-fill-default` / `mp-fill-strong` | `var(--mp-sys-color-fill-*)` | Neutral fill levels |
+| `mp-border-subtle` / `mp-border-default` / `mp-border-emphasis` / `mp-border-strong` | `var(--mp-sys-color-border-*)` | Semantic border colors (pair with border width and style) |
+| `mp-primary` / `mp-success` / `mp-warning` / `mp-danger` / `mp-info` | `var(--mp-{hue}-6)` | Status foreground colors (with `-hover` / `-pressed` / `-disabled`) |
+| `mp-bg-transparent` | `transparent` | Transparent background |

@@ -1,73 +1,78 @@
-## Install the library
+Start with an existing React 18 / 19 + Vite project and render your first button with explicit subpath imports. See [Import On Demand](/en-US/guide/import-on-demand/) for automatic on-demand imports across bundlers.
 
-### Build a local package
+## 1. Install
 
-Check out the private `sparknest-team/design-ui-react` tools repository next to the library repository. From the library repository root, run `pnpm --dir ../design-ui-react install` to prepare the build and preview tools.
-
-From the library repository root, run `pnpm install` and `pnpm build:lib`. Then run `cd packages/ui` and `pnpm pack` to create the installable archive.
-
-### Add it to a React project
-
-For an app using React and React DOM 18.3.1 or 19, run `pnpm add /path/to/maple-design-ui-react-0.1.0-alpha.0.tgz` in the app directory. Replace the example path with the archive created by `pnpm pack`.
-
-### Configure auto-imports
-
-Pack the resolver in the repository root, then install the development dependencies in your app.
+Ensure `react` and `react-dom` (**18.3.1+** or **19.x**) are installed, then add the UI and icon packages:
 
 ```sh
-pnpm --dir packages/resolver pack
+# pnpm
+pnpm add @maple-design/ui-react @maple-design/icons-react
+
+# npm
+npm install @maple-design/ui-react @maple-design/icons-react
+
+# yarn
+yarn add @maple-design/ui-react @maple-design/icons-react
 ```
 
-```sh
-pnpm add -D /path/to/maple-design-resolver-react-0.1.0-alpha.0.tgz unplugin-auto-import@^21
+## 2. Render your first component
+
+Import `Button` and its stylesheet in `App.tsx`:
+
+```tsx
+import { Button } from "@maple-design/ui-react/button";
+import "@maple-design/ui-react/button/style";
+
+export default function App() {
+  return <Button status="primary">Confirm</Button>;
+}
 ```
 
-**Vite** — add the plugin to your Vite config.
+The component style entry includes the required foundation CSS variables automatically. Run your development server to inspect the button.
+
+### Optional global reset
+
+Component stylesheets do not reset page elements or override `body` typography and margins. To opt in to the bundled `normalize.css` baseline, import it explicitly in your application entry:
 
 ```ts
+import "@maple-design/ui-react/reset.css";
+```
+
+Configure fonts, page backgrounds, and global box sizing in your application.
+
+## 3. Automatic on-demand imports (optional)
+
+Install `@maple-design/resolver-react` with `unplugin-auto-import` to use `Mp`-prefixed components directly in JSX across Vite, Rsbuild, Rspack, Webpack 5, and Rollup:
+
+```sh
+pnpm add -D @maple-design/resolver-react unplugin-auto-import
+```
+
+```ts
+// vite.config.ts
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import AutoImport from "unplugin-auto-import/vite";
 import { MapleResolver } from "@maple-design/resolver-react";
 
 export default defineConfig({
-  plugins: [react(), AutoImport({ resolvers: [MapleResolver()], dts: false })],
+  plugins: [
+    react(),
+    AutoImport({ resolvers: [MapleResolver()], dts: false }),
+  ],
 });
 ```
 
-**Webpack 5** — add the plugin to your Webpack config.
-
-```js
-import AutoImport from "unplugin-auto-import/webpack";
-import { MapleResolver } from "@maple-design/resolver-react";
-
-export default {
-  plugins: [AutoImport({ resolvers: [MapleResolver()], dts: false })],
-};
-```
-
-**Rsbuild** — register the Rspack plugin through Rsbuild.
-
-```ts
-import { defineConfig } from "@rsbuild/core";
-import { pluginReact } from "@rsbuild/plugin-react";
-import AutoImport from "unplugin-auto-import/rspack";
-import { MapleResolver } from "@maple-design/resolver-react";
-
-export default defineConfig({
-  plugins: [pluginReact()],
-  tools: {
-    rspack: { plugins: [AutoImport({ resolvers: [MapleResolver()], dts: false })] },
-  },
-});
-```
-
-## TypeScript and JSX
-
-Enable the bundled declarations in a file covered by your tsconfig, such as `src/env.d.ts`.
+Reference the bundled global declarations in a file included by `tsconfig.json` (for example `src/env.d.ts`):
 
 ```ts
 /// <reference types="@maple-design/resolver-react/globals" />
+/// <reference types="@maple-design/resolver-react/icons" />
 ```
 
-Use the component directly in a page.
+## Next steps
+
+- [Import On Demand](/en-US/guide/import-on-demand/): configure automatic imports, standalone icons, imperative services, or full stylesheets.
+- [Platforms and compatibility](/en-US/guide/platform/): review Cedar vs. Maple positioning, React 18/19 SSR, and dual ESM/CJS outputs.
+- [Defaults and global configuration](/en-US/guide/configuration/): customize global component defaults, overlay z-index, and ripple behavior.
+- [Theme Customization](/en-US/themes/): switch built-in brand presets, dark mode, or scoped CSS variables.

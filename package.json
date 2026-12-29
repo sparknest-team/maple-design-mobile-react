@@ -31,7 +31,7 @@
     "check:packages": "node --test scripts/quality/package-boundary-check.test.mjs && node scripts/quality/package-boundary-check.mjs",
     "lint:check": "node scripts/quality/lint.mjs --max-warnings 0",
     "lint:fix": "node scripts/quality/lint.mjs --fix",
-    "check:docs-structure": "node --test scripts/quality/docs-structure-check.test.mjs && node scripts/quality/docs-structure-check.mjs",
+    "check:docs-structure": "node --test scripts/quality/docs-structure-check.test.mjs && node scripts/quality/docs-structure-check.mjs && node scripts/quality/style-guide-parity-check.mjs",
     "sync:docs-manifest": "node scripts/sync-docs-manifest.mjs",
     "hooks:install": "node scripts/git-hooks.mjs install",
     "prepare": "node scripts/git-hooks.mjs install"

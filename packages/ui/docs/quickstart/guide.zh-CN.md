@@ -1,73 +1,78 @@
-## 安装组件库
+本页以已有的 React 18 / 19 + Vite 项目为起点，先通过显式导入渲染第一个按钮组件。自动按需引入与多构建工具配置详见[按需引入](/zh-CN/guide/import-on-demand/)。
 
-### 生成本地安装包
+## 1. 安装
 
-先将私有工具仓库 `sparknest-team/design-ui-react` 克隆到组件库仓库的同级目录。在组件库仓库根目录运行 `pnpm --dir ../design-ui-react install`，准备构建和文档预览工具。
-
-在组件库仓库根目录依次运行 `pnpm install` 和 `pnpm build:lib`。运行 `cd packages/ui` 进入组件包目录，再运行 `pnpm pack` 生成安装包。
-
-### 添加到 React 项目
-
-在使用 React 和 React DOM 18.3.1 或 19 的项目目录运行 `pnpm add /path/to/maple-design-ui-react-0.1.0-alpha.0.tgz`。将示例路径替换成 `pnpm pack` 输出的实际安装包路径。
-
-### 配置自动导入
-
-在仓库根目录打包 Resolver，然后在应用目录安装开发依赖。
+确保项目已安装 `react` 与 `react-dom`（支持 **18.3.1+** 与 **19.x**），然后安装核心组件包与图标包：
 
 ```sh
-pnpm --dir packages/resolver pack
+# pnpm
+pnpm add @maple-design/ui-react @maple-design/icons-react
+
+# npm
+npm install @maple-design/ui-react @maple-design/icons-react
+
+# yarn
+yarn add @maple-design/ui-react @maple-design/icons-react
 ```
 
-```sh
-pnpm add -D /path/to/maple-design-resolver-react-0.1.0-alpha.0.tgz unplugin-auto-import@^21
+## 2. 使用第一个组件
+
+在 `App.tsx` 中按公开子路径导入 `Button` 及其样式：
+
+```tsx
+import { Button } from "@maple-design/ui-react/button";
+import "@maple-design/ui-react/button/style";
+
+export default function App() {
+  return <Button status="primary">确认</Button>;
+}
 ```
 
-**Vite** · 在 `vite.config.ts` 中加入插件：
+组件样式入口会自动带入所需的基础 CSS 变量。启动项目的开发命令即可看到渲染效果。
+
+### 可选的全局重置
+
+组件样式默认不会重置宿主页面元素，也不会篡改 `body` 字号或外边距。需要内置的 `normalize.css` 基线重置时，可在应用入口显式引入：
 
 ```ts
+import "@maple-design/ui-react/reset.css";
+```
+
+页面字体、底色与全局盒模型由业务应用自行管理。
+
+## 3. 自动按需引入（可选）
+
+安装官方 `@maple-design/resolver-react` 与 `unplugin-auto-import` 后，可免手写导入直接在 JSX 中使用带 `Mp` 前缀的组件（支持 Vite、Rsbuild、Rspack、Webpack 5 与 Rollup）：
+
+```sh
+pnpm add -D @maple-design/resolver-react unplugin-auto-import
+```
+
+```ts
+// vite.config.ts
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import AutoImport from "unplugin-auto-import/vite";
 import { MapleResolver } from "@maple-design/resolver-react";
 
 export default defineConfig({
-  plugins: [react(), AutoImport({ resolvers: [MapleResolver()], dts: false })],
+  plugins: [
+    react(),
+    AutoImport({ resolvers: [MapleResolver()], dts: false }),
+  ],
 });
 ```
 
-**Webpack 5** · 在 `webpack.config.mjs` 的 `plugins` 中加入：
-
-```js
-import AutoImport from "unplugin-auto-import/webpack";
-import { MapleResolver } from "@maple-design/resolver-react";
-
-export default {
-  plugins: [AutoImport({ resolvers: [MapleResolver()], dts: false })],
-};
-```
-
-**Rsbuild** · 通过 `tools.rspack.plugins` 接入：
-
-```ts
-import { defineConfig } from "@rsbuild/core";
-import { pluginReact } from "@rsbuild/plugin-react";
-import AutoImport from "unplugin-auto-import/rspack";
-import { MapleResolver } from "@maple-design/resolver-react";
-
-export default defineConfig({
-  plugins: [pluginReact()],
-  tools: {
-    rspack: { plugins: [AutoImport({ resolvers: [MapleResolver()], dts: false })] },
-  },
-});
-```
-
-## TypeScript 与页面用法
-
-在项目已纳入 tsconfig 的 `src/env.d.ts` 里启用随包提供的声明：
+在纳入 `tsconfig.json` `include` 的全局声明文件（如 `src/env.d.ts`）中启用类型提示：
 
 ```ts
 /// <reference types="@maple-design/resolver-react/globals" />
+/// <reference types="@maple-design/resolver-react/icons" />
 ```
 
-现在页面可以直接写：
+## 下一步
+
+- [按需引入](/zh-CN/guide/import-on-demand/)：配置自动导入、独立图标、函数式组件或全量样式。
+- [平台选择与兼容性](/zh-CN/guide/platform/)：了解 Cedar 与 Maple 的跨端分工、React 18/19 SSR 与构建产物规范。
+- [默认值与全局配置](/zh-CN/guide/configuration/)：统一设置组件默认属性、浮层起始层级与水波纹开关。
+- [主题定制](/zh-CN/themes/)：切换默认与 Firefly 品牌主题、暗色模式或局部覆盖 CSS 变量。

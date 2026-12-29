@@ -1,5 +1,7 @@
 # 工具类
 
+内置语义工具类入口 `@maple-design/ui-react/utilities/style` 已自带 `--mp-*` 主题变量与海拔样式（全量 `@maple-design/ui-react/style` 亦已包含）；完整布局与间距原子类由 `@maple-design/preset-unocss-react` 或 `@maple-design/preset-tailwindcss-react` 提供。
+
 ## 圆角与组件几何职责边界
 
 - **自定义布局节点**：使用圆角原子类或 System 圆角变量（`--mp-sys-radius-sm / md / lg / pill`）。
@@ -12,6 +14,8 @@
 import "@maple-design/ui-react/utilities/style";
 
 const statuses = ["primary", "success", "warning", "danger", "info"];
+const contentRoles = ["content-primary", "content-secondary", "content-tertiary", "content-decorative"];
+const surfaceRoles = ["surface-page", "surface-default", "surface-raised", "surface-muted"];
 
 export default function UtilitiesExample() {
   return (
@@ -20,10 +24,10 @@ export default function UtilitiesExample() {
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         {statuses.map(status => <span key={status} className={`mp-${status} mp-bg-${status}`}>mp-{status}</span>)}
       </div>
-      {[1, 2, 3, 4].map(level => (
-        <p key={level} className={`mp-text-${level} mp-fill-${level}`}>mp-text-{level} · mp-fill-{level}</p>
+      {contentRoles.map(role => (
+        <p key={role} className={`mp-${role} mp-fill-subtle`}>mp-{role} · mp-fill-subtle</p>
       ))}
-      {[0, 1, 2].map(level => <p key={level} className={`mp-bg-${level}`}>mp-bg-{level}</p>)}
+      {surfaceRoles.map(role => <p key={role} className={`mp-${role}`}>mp-{role}</p>)}
       <h3>间距</h3>
       <div className="mp-fill-subtle" style={{ display: "flow-root" }}>
         <div className="mp-bg-primary" style={{ marginTop: 16, paddingInline: 8 }}>16px / 8px</div>

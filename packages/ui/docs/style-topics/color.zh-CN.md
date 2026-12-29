@@ -1,7 +1,22 @@
-## 主题颜色
+内置语义颜色工具类统一带 `mp-` 前缀（Cedar 为 `c-`），与 `--mp-sys-color-*` 语义 Token 一一对应，无需接入 UnoCSS / Tailwind 即可使用。完整色阶见 [色板](/zh-CN/guide/style/palette/)。
 
-在应用入口导入 `@maple-design/ui-react/style`。给页面文字使用 `mp-content-primary`，辅助说明使用 `mp-content-secondary`。用 `mp-surface-page` 和 `mp-surface-raised` 区分相邻表面。
+### 引入方式
 
-`mp-border-default` 用于设置边框颜色。容器还需要有边框宽度和线型，颜色才会显示。示例用一条实线勾勒配送卡片。
+完整引入 `@maple-design/ui-react/style` 时已自动包含；按需引入项目可在 `main.tsx` 中导入一次（已自带 `--mp-*` 主题变量）：
 
-工具类读取所在区域的颜色变量。用 `ThemeProvider` 在同一页面预览局部亮色和暗色效果。
+```ts
+// main.tsx
+import "@maple-design/ui-react/utilities/style";
+```
+
+### 类名规则
+
+| 类名 | 对应 CSS 变量 | 说明 |
+| --- | --- | --- |
+| `mp-content-primary` … `mp-content-decorative`、`mp-content-disabled` | `var(--mp-sys-color-content-primary)` … `var(--mp-sys-color-content-disabled)` | 文字与图标前景层级 |
+| `mp-content-on-dark` / `mp-content-on-bright` | `var(--mp-sys-color-content-on-dark)` / `var(--mp-sys-color-content-on-bright)` | 深底 / 亮底反白或对比前景 |
+| `mp-surface-page` / `mp-surface-default` / `mp-surface-raised` / `mp-surface-elevated` / `mp-surface-overlay` / `mp-surface-muted` / `mp-surface-disabled` | `var(--mp-sys-color-surface-*)` | 页面画布与容器表面底色 |
+| `mp-fill-subtle` / `mp-fill-default` / `mp-fill-strong` | `var(--mp-sys-color-fill-*)` | 中性填充底色 |
+| `mp-border-subtle` / `mp-border-default` / `mp-border-emphasis` / `mp-border-strong` | `var(--mp-sys-color-border-*)` | 语义边框颜色（需配合边框宽度与线型） |
+| `mp-primary` / `mp-success` / `mp-warning` / `mp-danger` / `mp-info` | `var(--mp-{hue}-6)` | 状态色前景（含 `-hover` / `-pressed` / `-disabled` 态） |
+| `mp-bg-transparent` | `transparent` | 透明背景 |

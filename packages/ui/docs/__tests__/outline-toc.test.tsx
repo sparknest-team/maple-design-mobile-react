@@ -49,3 +49,23 @@ it("renders nested English API subheadings, Types, behavioral chapters, and CSS 
   expect(document.getElementById("cell-css-variables")?.textContent).toBe("CSS Variables");
   expect(screen.getAllByText("--mp-cell-border-color").length).toBeGreaterThanOrEqual(1);
 });
+
+it("renders ::: tip, warning, and danger Markdown admonition containers with matching classes", () => {
+  const markdown = [
+    "## Guidelines",
+    "",
+    "::: warning Important Notice",
+    "Prefer public `--mp-sys-*` tokens over internal registers.",
+    ":::",
+    "",
+    "::: danger Prohibited",
+    "Do not override `--mp-internal-*` tokens.",
+    ":::",
+  ].join("\n");
+
+  const { container } = render(<ComponentApi page="tokens" english reference={markdown} />);
+  const warning = container.querySelector(".ds-container.ds-container--warning");
+  const danger = container.querySelector(".ds-container.ds-container--danger");
+  expect(warning?.querySelector(".ds-container__title")?.textContent).toBe("Important Notice");
+  expect(danger?.querySelector(".ds-container__title")?.textContent).toBe("Prohibited");
+});

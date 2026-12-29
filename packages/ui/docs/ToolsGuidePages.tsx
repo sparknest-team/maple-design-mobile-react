@@ -1,8 +1,11 @@
 import { Fragment, type ReactNode } from "react";
 import packageInfo from "../package.json" with { type: "json" };
+import { highlightCode } from "./ComponentApi";
 import {
+  designResourcesGuideRoute,
   docsAssetHref,
   docsHref,
+  extensionGuideRoute,
   mcpGuideRoute,
   referenceGuideRoute,
   skillsGuideRoute,
@@ -20,26 +23,57 @@ import toolsEnglish from "./tools/tools.en-US.md?raw";
 import toolsChinese from "./tools/tools.zh-CN.md?raw";
 import llmsEnglish from "./tools/llms.en-US.md?raw";
 import llmsChinese from "./tools/llms.zh-CN.md?raw";
+import extensionEnglish from "./tools/extension.en-US.md?raw";
+import extensionChinese from "./tools/extension.zh-CN.md?raw";
+import designResourcesEnglish from "./tools/design-resources.en-US.md?raw";
+import designResourcesChinese from "./tools/design-resources.zh-CN.md?raw";
 
 export type ToolsPageId =
   | "tools"
   | typeof mcpGuideRoute
   | typeof skillsGuideRoute
   | typeof toolsReferenceGuideRoute
-  | typeof referenceGuideRoute;
+  | typeof referenceGuideRoute
+  | typeof extensionGuideRoute
+  | typeof designResourcesGuideRoute;
 
-export const toolsNavItems: ReadonlyArray<{
+export interface ToolsNavItem {
   route: string;
   pageId: ToolsPageId;
   zh: string;
   en: string;
+}
+
+export const toolsNavGroups: ReadonlyArray<{
+  id: string;
+  zh: string;
+  en: string;
+  items: ReadonlyArray<ToolsNavItem>;
 }> = [
-  { route: toolsRoute, pageId: "tools", zh: "AI 快速开始", en: "AI quick start" },
-  { route: mcpGuideRoute, pageId: mcpGuideRoute, zh: "MCP 接入", en: "MCP setup" },
-  { route: skillsGuideRoute, pageId: skillsGuideRoute, zh: "Skill 与团队规则", en: "Skills and team rules" },
-  { route: toolsReferenceGuideRoute, pageId: toolsReferenceGuideRoute, zh: "工具和内容参考", en: "Tools and content reference" },
-  { route: referenceGuideRoute, pageId: referenceGuideRoute, zh: "LLM 文档", en: "LLM documentation" },
+  {
+    id: "ai-tools",
+    zh: "AI 与工具",
+    en: "AI and tools",
+    items: [
+      { route: toolsRoute, pageId: "tools", zh: "AI 快速开始", en: "AI quick start" },
+      { route: mcpGuideRoute, pageId: mcpGuideRoute, zh: "MCP 接入", en: "MCP setup" },
+      { route: skillsGuideRoute, pageId: skillsGuideRoute, zh: "Skill 与团队规则", en: "Skills and team rules" },
+      { route: toolsReferenceGuideRoute, pageId: toolsReferenceGuideRoute, zh: "工具和内容参考", en: "Tools and content reference" },
+      { route: referenceGuideRoute, pageId: referenceGuideRoute, zh: "LLM 文档", en: "LLM documentation" },
+    ],
+  },
+  {
+    id: "platform-tools",
+    zh: "平台工具",
+    en: "Platform tools",
+    items: [
+      { route: extensionGuideRoute, pageId: extensionGuideRoute, zh: "VSCode 插件", en: "VSCode Extension" },
+      { route: designResourcesGuideRoute, pageId: designResourcesGuideRoute, zh: "设计资源", en: "Design Resources" },
+    ],
+  },
 ];
+
+export const toolsNavItems: ReadonlyArray<ToolsNavItem> = toolsNavGroups.flatMap(group => group.items);
 
 const guides: Record<ToolsPageId, { "zh-CN": string; "en-US": string; prefix: string }> = {
   tools: { "zh-CN": aiChinese, "en-US": aiEnglish, prefix: "ai" },
@@ -47,11 +81,13 @@ const guides: Record<ToolsPageId, { "zh-CN": string; "en-US": string; prefix: st
   [skillsGuideRoute]: { "zh-CN": skillsChinese, "en-US": skillsEnglish, prefix: "skills" },
   [toolsReferenceGuideRoute]: { "zh-CN": toolsChinese, "en-US": toolsEnglish, prefix: "tools" },
   [referenceGuideRoute]: { "zh-CN": llmsChinese, "en-US": llmsEnglish, prefix: "llms" },
+  [extensionGuideRoute]: { "zh-CN": extensionChinese, "en-US": extensionEnglish, prefix: "extension" },
+  [designResourcesGuideRoute]: { "zh-CN": designResourcesChinese, "en-US": designResourcesEnglish, prefix: "design-resources" },
 };
 
 type MarkdownBlock =
   | { kind: "heading"; level: 1 | 2 | 3; id?: string; text: string }
-  | { kind: "code"; code: string }
+  | { kind: "code"; lang: string; code: string }
   | { kind: "blockquote"; text: string }
   | { kind: "list"; items: string[] }
   | { kind: "table"; headers: string[]; rows: string[][] }
@@ -114,15 +150,18 @@ function parseMarkdown(raw: string, prefix: string): MarkdownBlock[] {
       continue;
     }
 
-    if (trimmed.startsWith("```")) {
+    const fenceMatch = /^(`{3,})([\w-]*)/.exec(trimmed);
+    if (fenceMatch) {
+      const fence = fenceMatch[1];
+      const lang = fenceMatch[2] || "ts";
       const codeLines: string[] = [];
       index += 1;
-      while (index < lines.length && !lines[index].trim().startsWith("```")) {
+      while (index < lines.length && !lines[index].trim().startsWith(fence)) {
         codeLines.push(lines[index]);
         index += 1;
       }
       if (index < lines.length) index += 1;
-      blocks.push({ kind: "code", code: codeLines.join("\n") });
+      blocks.push({ kind: "code", lang, code: codeLines.join("\n") });
       continue;
     }
 
@@ -339,12 +378,12 @@ export function ToolsGuideView({ page, english }: { page: ToolsPageId; english: 
           case "code":
             return (
               <pre key={`code-${index}`} className="ds-md-pre" dir="ltr">
-                <code>{block.code}</code>
+                <code>{highlightCode(block.code, block.lang)}</code>
               </pre>
             );
           case "blockquote":
             return (
-              <blockquote key={`quote-${index}`} className="ds-md-blockquote">
+              <blockquote key={`quote-${index}`} className="ds-md-blockquote ds-container">
                 <p>{renderInline(block.text, language, `quote-${index}`)}</p>
               </blockquote>
             );
