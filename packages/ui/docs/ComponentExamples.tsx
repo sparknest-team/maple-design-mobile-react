@@ -12,6 +12,12 @@ import navigation from "./component-navigation.json";
 import { DemoSource } from "@sparknest/ui-doc-preview-react";
 import { LocaleProvider } from "@maple-design/ui-react/locale-provider";
 import { enUS, zhCN } from "@maple-design/ui-react/locale";
+import themesGuideEn from "./themes/guide.en-US.md?raw";
+import themesGuideZh from "./themes/guide.zh-CN.md?raw";
+
+function themesGuideReference(english: boolean) {
+  return english ? themesGuideEn : themesGuideZh;
+}
 
 const demos = import.meta.glob<{ default: ComponentType }>("../src/*/example/**/*.{zh-CN,en-US}.tsx");
 const sources = import.meta.glob<string>("../src/*/example/**/*.{zh-CN,en-US}.tsx", { query: "?raw", import: "default" });
@@ -191,6 +197,7 @@ export function ExampleChapters({id, english}: {id: string; english: boolean}) {
 }
 
 function componentTitle(id: string, english: boolean) {
+  if (id === "themes") return english ? "Theme Customization" : "主题定制";
   const pascal = componentLinks.find(link => link.route === "components/" + id)?.name ?? id;
   if (english) return pascal;
   const nav = navigation.components.find(item => item.id === id);
@@ -200,9 +207,10 @@ function componentTitle(id: string, english: boolean) {
 
 export function ComponentExamples({route, english}: {route: string; english: boolean}) {
   const id = route.slice("components/".length);
-  return <main className="ds-md-doc" lang={english ? "en-US" : "zh-CN"}>
+  const customRef = id === "themes" ? themesGuideReference(english) : undefined;
+  return <main id={id} className="ds-md-doc" lang={english ? "en-US" : "zh-CN"}>
     <h1 className="ds-md-heading ds-md-h1">{componentTitle(id, english)}</h1>
     <ExampleChapters id={id} english={english} />
-    <ComponentApi page={id} english={english} />
+    <ComponentApi page={id} english={english} reference={customRef} />
   </main>;
 }

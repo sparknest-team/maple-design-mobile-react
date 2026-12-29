@@ -19,10 +19,7 @@ export function QuickstartOutline({ english, activeId }: { english: boolean; act
         reference={english ? englishGuide : chineseGuide}
       />
       <a href="#quickstart-example" className={activeId === "quickstart-example" ? "active" : undefined}>
-        {english ? "Example" : "示例"}
-      </a>
-      <a href="#quickstart-local-docs" className={activeId === "quickstart-local-docs" ? "active" : undefined}>
-        {english ? "Run the documentation locally" : "在本地运行文档站"}
+        {english ? "Interactive example" : "交互示例"}
       </a>
     </>
   );
@@ -34,18 +31,22 @@ export default function QuickstartPage({ english, componentHome }: { english: bo
 
   return (
     <main className="ds-md-doc" lang={locale}>
-      <h1 className="ds-md-heading ds-md-h1">{english ? "Getting started" : "开始使用"}</h1>
+      <h1 className="ds-md-heading ds-md-h1">{english ? "Quick start" : "快速开始"}</h1>
       <ComponentApi page="quickstart" english={english} reference={english ? englishGuide : chineseGuide} />
+      <h2 id="quickstart-example" className="ds-md-heading ds-md-h2">
+        {english ? "Interactive example" : "交互示例"}
+      </h2>
       <section className="example-card">
-        <h2 id="quickstart-example" className="ds-md-heading ds-md-h2">{english ? "Example" : "示例"}</h2>
-        <Demo />
+        <div className="docs-demo-content">
+          <Demo />
+        </div>
         <DemoSource locale={locale} source={english ? englishSource : chineseSource} collapsible />
       </section>
-      <h2 id="quickstart-local-docs" className="ds-md-heading ds-md-h2">{english ? "Run the documentation locally" : "在本地运行文档站"}</h2>
-      <p>{english ? "From the library repository root, run pnpm dev after installing dependencies and building the package." : "在组件库仓库根目录安装依赖并构建组件包后，运行 pnpm dev。"}</p>
-      <ul>
-        <li><a className="guide-link" data-docs-link href={docsHref(componentHome, locale)}>{english ? "Browse components" : "浏览组件"}</a></li>
-      </ul>
+      <p>
+        <a className="guide-link" data-docs-link href={docsHref(componentHome, locale)}>
+          {english ? "Browse all components →" : "浏览全部组件 →"}
+        </a>
+      </p>
     </main>
   );
 }

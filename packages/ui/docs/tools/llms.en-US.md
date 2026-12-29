@@ -39,7 +39,7 @@ If the tool cannot access the web, save the files you need as `.txt` or `.md` an
 
 | Language | Documentation index | Full documentation |
 | --- | --- | --- |
-| 中文 | [https://maple.show/react/llms.zh-CN.txt](https://maple.show/react/llms.zh-CN.txt) | [https://maple.show/react/llms-full.zh-CN.txt](https://maple.show/react/llms-full.zh-CN.txt) |
+| Chinese (`zh-CN`) | [https://maple.show/react/llms.zh-CN.txt](https://maple.show/react/llms.zh-CN.txt) | [https://maple.show/react/llms-full.zh-CN.txt](https://maple.show/react/llms-full.zh-CN.txt) |
 | English | [https://maple.show/react/llms.en-US.txt](https://maple.show/react/llms.en-US.txt) | [https://maple.show/react/llms-full.en-US.txt](https://maple.show/react/llms-full.en-US.txt) |
 
 Language-specific files include authored component APIs, mobile business scenario guides and standalone TSX examples in that language.

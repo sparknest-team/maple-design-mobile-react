@@ -24,7 +24,8 @@ vi.mock("../ComponentExamples", () => ({
   LocalizedExample: () => null,
   ExampleChapters: ({ id }: { id: string }) => <section id={id + "-picker"}>Picker examples</section>,
 }));
-vi.mock("../ComponentApi", () => ({
+vi.mock("../ComponentApi", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../ComponentApi")>()),
   ComponentApi: () => null,
   ComponentApiOutline: () => null,
   hasComponentApi: () => false,
@@ -39,6 +40,29 @@ afterEach(() => {
   document.documentElement.lang = "";
   if (previousScroll) Object.defineProperty(Element.prototype, "scrollIntoView", previousScroll);
   else Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+});
+
+it.each([
+  ["/zh-CN/", "zh-CN", "CEDAR × MAPLE · 双端同构", "快速开始"],
+  ["/en-US/", "en-US", "CEDAR × MAPLE · DUAL-PLATFORM", "Get Started"],
+] as const)("renders the full-width Landing page at %s without sidebar or active tab", (url, language, eyebrow, cta) => {
+  const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  try {
+    window.history.replaceState(null, "", url);
+    render(<Docs />);
+    expect(document.documentElement.lang).toBe(language);
+    expect(document.querySelector(".layout.layout--no-sidebar")).toBeTruthy();
+    expect(document.querySelector(".component-sidebar")).toBeNull();
+    expect(screen.getByText(eyebrow)).toBeTruthy();
+    expect(screen.getByRole("navigation", { name: language === "en-US" ? "Main navigation" : "主导航" })
+      .querySelector('[aria-current="page"]')).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: cta }));
+    expect(window.location.pathname).toBe(`/${language}/guide/quickstart/`);
+    expect(screen.getByRole("heading", { level: 1, name: language === "en-US" ? "Quick start" : "快速开始" })).toBeTruthy();
+  } finally {
+    top.mockRestore();
+  }
 });
 
 it.each([
@@ -61,24 +85,18 @@ it.each([
 });
 
 it.each([
-  ["#guide/style", false],
-  ["#components/style", false],
-  ["#guide/style/utilities", true],
-  ["#components/utilities", true],
-] as const)("opens %s under Getting started", (hash, utilities) => {
+  ["#guide/style", "海拔 Elevation"],
+  ["#components/style", "海拔 Elevation"],
+  ["#guide/style/utilities", "总览 Utilities"],
+  ["#components/utilities", "总览 Utilities"],
+] as const)("opens %s under Getting started as a dedicated page", (hash, heading) => {
   const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-  const scrolled: string[] = [];
-  Object.defineProperty(Element.prototype, "scrollIntoView", {
-    configurable: true,
-    value(this: Element) { scrolled.push(this.id); },
-  });
   try {
     window.history.replaceState(null, "", hash);
     render(<Docs />);
-    expect(screen.getByRole("heading", { level: 1, name: "样式与主题" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: heading })).toBeTruthy();
     expect(screen.getByRole("link", { name: "开始使用" }).getAttribute("aria-current")).toBe("page");
-    expect(scrolled).toEqual(utilities ? ["utilities"] : []);
-    expect(top.mock.calls).toEqual(utilities ? [] : [[0, 0]]);
+    expect(top).toHaveBeenCalledWith(0, 0);
   } finally {
     top.mockRestore();
   }
@@ -127,18 +145,18 @@ it("preserves the deployment prefix and existing hash navigation on localized pa
 
 it("keeps an explicit documentation language when another tab changes its preference", () => {
   const path = "/preview/en-US/components/date-range/?preview=1#daterangepicker";
-  Object.defineProperty(Element.prototype, "scrollIntoView", {configurable:true, value:vi.fn()});
+  Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value: vi.fn() });
   window.history.replaceState(null, "", path);
   localStorage.setItem("maple-react-docs-language", "zh-CN");
   render(<Docs />);
 
   expect(localStorage.getItem("maple-react-docs-language")).toBe("zh-CN");
   act(() => window.dispatchEvent(new StorageEvent("storage", {
-    key:"maple-react-docs-language", newValue:"zh-CN",
+    key: "maple-react-docs-language", newValue: "zh-CN",
   })));
   expect(window.location.pathname + window.location.search + window.location.hash).toBe(path);
   expect(document.documentElement.lang).toBe("en-US");
-  expect(screen.getByRole("heading", {level:1, name:"DateRange"})).toBeTruthy();
+  expect(screen.getByRole("heading", { level: 1, name: "DateRange" })).toBeTruthy();
 });
 
 it("opens a catalog component with the requested locale and section", async () => {
@@ -157,7 +175,7 @@ it("opens a catalog component with the requested locale and section", async () =
 
 it.each([
   ["context", "Context"],
-  ["themes", "Theme customization"],
+  ["themes", "Theme Customization"],
 ])("opens the registered %s examples in the localized catalog", (route, name) => {
   const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   try {
@@ -177,22 +195,18 @@ it("does not emit a new localized route for the deferred map", () => {
 });
 
 it.each([
-  ["/en-US/guide/style/", "Styles and themes", "Getting started", false],
-  ["/preview/zh-CN/guide/style/utilities/index.html", "样式与主题", "开始使用", true],
-])("opens the localized style guide from %s", (url, heading, navigation, utilities) => {
+  ["/en-US/guide/style/", "Elevation", "Getting started"],
+  ["/zh-CN/guide/style/", "海拔 Elevation", "开始使用"],
+  ["/preview/zh-CN/guide/style/utilities/index.html", "总览 Utilities", "开始使用"],
+  ["/en-US/guide/style/utilities/", "Utilities Overview", "Getting started"],
+])("opens the dedicated elevation and utilities pages from %s", (url, heading, navigation) => {
   const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-  const scrolled: string[] = [];
-  Object.defineProperty(Element.prototype, "scrollIntoView", {
-    configurable: true,
-    value(this: Element) { scrolled.push(this.id); },
-  });
   try {
     window.history.replaceState(null, "", url);
     render(<Docs />);
     expect(screen.getByRole("heading", { level: 1, name: heading })).toBeTruthy();
     expect(screen.getByRole("link", { name: navigation }).getAttribute("aria-current")).toBe("page");
-    expect(scrolled).toEqual(utilities ? ["utilities"] : []);
-    expect(top.mock.calls).toEqual(utilities ? [] : [[0, 0]]);
+    expect(top).toHaveBeenCalledWith(0, 0);
   } finally {
     top.mockRestore();
   }
@@ -209,21 +223,21 @@ it("keeps the localized utilities link when switching languages", () => {
     expect(window.location.pathname).toBe("/preview/zh-CN/guide/style/utilities/");
     expect(window.location.search).toBe("?preview=1");
     expect(window.location.hash).toBe("#utilities");
-    expect(screen.getByRole("heading", { level: 1, name: "样式与主题" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "总览 Utilities" })).toBeTruthy();
   } finally {
     top.mockRestore();
   }
 });
 
 it.each([
-  ["/en-US/guide/style/color/", "Color utilities", "Getting started"],
-  ["/preview/zh-CN/guide/style/typography/", "排版样式", "开始使用"],
-  ["/en-US/guide/style/palette/", "Color palette", "Getting started"],
-  ["/preview/zh-CN/guide/style/elevation/", "阴影层级", "开始使用"],
+  ["/en-US/guide/style/color/", "Color", "Getting started"],
+  ["/preview/zh-CN/guide/style/typography/", "字体排版 Typography", "开始使用"],
+  ["/en-US/guide/style/palette/", "Palette", "Getting started"],
+  ["/preview/zh-CN/guide/style/elevation/", "海拔 Elevation", "开始使用"],
   ["/en-US/guide/style/atomic-css/", "Atomic CSS", "Getting started"],
-  ["/preview/zh-CN/guide/style/atomic-usage/", "常用原子样式", "开始使用"],
+  ["/preview/zh-CN/guide/style/atomic-usage/", "常用写法", "开始使用"],
   ["/zh-CN/guide/style/alignment/", "容器与表单对齐", "开始使用"],
-  ["/en-US/guide/style/alignment/", "Container and form alignment", "Getting started"],
+  ["/en-US/guide/style/alignment/", "Container & Form Alignment", "Getting started"],
 ])("opens a style topic from %s under Getting started", (url, heading, navigation) => {
   const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   try {
@@ -238,16 +252,46 @@ it.each([
 });
 
 it.each([
-  ["#start", "开始使用", "zh-CN"],
-  ["/zh-CN/guide/quickstart/", "开始使用", "zh-CN"],
-  ["/preview/en-US/guide/quickstart/index.html", "Getting started", "en-US"],
-])("opens the quickstart from %s", (url, heading, language) => {
+  ["/zh-CN/guide/design-tokens/", "Design Token 与 CSS 变量"],
+  ["/en-US/guide/design-tokens/", "Design Tokens and CSS Variables"],
+  ["/zh-CN/guide/", "基本介绍"],
+  ["/en-US/guide/", "Introduction"],
+  ["/zh-CN/guide/platform/", "平台选择与兼容性"],
+  ["/en-US/guide/import-on-demand/", "Import on demand"],
+  ["/zh-CN/guide/configuration/", "默认值与全局配置"],
+  ["/en-US/guide/controlled-uncontrolled/", "Controlled, uncontrolled, and clear values"],
+  ["/zh-CN/guide/empty-values/", "空值识别、清空输出与阅读空文案"],
+  ["/en-US/guide/zod-validation/", "Zod Validation"],
+  ["/zh-CN/guide/browser-adaptation/", "浏览器适配"],
+  ["/en-US/guide/server-side-rendering/", "Server-Side Rendering"],
+  ["/zh-CN/changelog/", "变更记录"],
+  ["/en-US/showcase/", "Features and scenarios"],
+  ["/zh-CN/showcase/strengths/", "体系特色"],
+  ["/en-US/showcase/components/", "Component comparisons"],
+  ["/zh-CN/guide/extension/", "VSCode 插件"],
+  ["/en-US/guide/design-resources/", "Design Resources"],
+])("resolves new parity route %s with its expected H1", (url, heading) => {
   const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   try {
     window.history.replaceState(null, "", url);
     render(<Docs />);
     expect(screen.getByRole("heading", { level: 1, name: heading })).toBeTruthy();
-    expect(screen.getByRole("link", { name: heading }).getAttribute("aria-current")).toBe("page");
+  } finally {
+    top.mockRestore();
+  }
+});
+
+it.each([
+  ["#start", "快速开始", "开始使用", "zh-CN"],
+  ["/zh-CN/guide/quickstart/", "快速开始", "开始使用", "zh-CN"],
+  ["/preview/en-US/guide/quickstart/index.html", "Quick start", "Getting started", "en-US"],
+])("opens the quickstart from %s", (url, heading, navLabel, language) => {
+  const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  try {
+    window.history.replaceState(null, "", url);
+    render(<Docs />);
+    expect(screen.getByRole("heading", { level: 1, name: heading })).toBeTruthy();
+    expect(screen.getByRole("link", { name: navLabel }).getAttribute("aria-current")).toBe("page");
     expect(screen.getByRole("main").getAttribute("lang")).toBe(language);
     expect(top).toHaveBeenCalledWith(0, 0);
   } finally {
@@ -255,7 +299,7 @@ it.each([
   }
 });
 
-it("keeps the localized quickstart path when switching languages and follows the canonical style guide path", () => {
+it("keeps the localized quickstart path when switching languages and follows the dedicated design-tokens route", () => {
   const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   try {
     window.history.replaceState(null, "", "/preview/en-US/guide/quickstart/?preview=1");
@@ -265,13 +309,13 @@ it("keeps the localized quickstart path when switching languages and follows the
     expect(window.location.pathname).toBe("/preview/zh-CN/guide/quickstart/");
     expect(window.location.search).toBe("?preview=1");
     expect(localStorage.getItem("maple-react-docs-language")).toBe("zh-CN");
-    expect(screen.getByRole("heading", { level: 1, name: "开始使用" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "快速开始" })).toBeTruthy();
 
     const link = screen.getByRole("link", { name: "设计变量" });
-    expect(link.getAttribute("href")).toBe("/preview/zh-CN/guide/style/");
+    expect(link.getAttribute("href")).toBe("/preview/zh-CN/guide/design-tokens/");
     fireEvent.click(link);
-    expect(window.location.pathname).toBe("/preview/zh-CN/guide/style/");
-    expect(screen.getByRole("heading", { level: 1, name: "样式与主题" })).toBeTruthy();
+    expect(window.location.pathname).toBe("/preview/zh-CN/guide/design-tokens/");
+    expect(screen.getByRole("heading", { level: 1, name: "Design Token 与 CSS 变量" })).toBeTruthy();
   } finally {
     top.mockRestore();
   }
@@ -282,7 +326,7 @@ it("opens the localized internationalization guide and preserves the locale when
   try {
     window.history.replaceState(null, "", "/preview/en-US/guide/i18n/index.html");
     render(<Docs />);
-    expect(screen.getByRole("heading", { level: 1, name: "Internationalization" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "Locale" })).toBeTruthy();
     expect(screen.getByRole("navigation", { name: "Main navigation" }).querySelector('[aria-current="page"]')?.textContent).toBe("Getting started");
     expect(screen.getByRole("main").getAttribute("lang")).toBe("en-US");
 
@@ -294,7 +338,7 @@ it("opens the localized internationalization guide and preserves the locale when
       window.history.pushState(null, "", "#start");
       window.dispatchEvent(new HashChangeEvent("hashchange"));
     });
-    expect(screen.getByRole("heading", { level: 1, name: "开始使用" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "快速开始" })).toBeTruthy();
 
     const guideLink = screen.getByRole("link", { name: "国际化" });
     act(() => {
@@ -308,11 +352,12 @@ it("opens the localized internationalization guide and preserves the locale when
   }
 });
 
-it("links to the localized document pages under the deployment prefix", () => {
+it("links to the localized document pages under the deployment prefix and links Brand to Landing", () => {
   const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   try {
     window.history.replaceState(null, "", "/preview/en-US/components/date-range/index.html");
     render(<Docs />);
+    expect(screen.getByRole("link", { name: "Maple Design Mobile React" }).getAttribute("href")).toBe("/preview/en-US/");
     const header = screen.getByRole("navigation", { name: "Main navigation" });
     expect(header.querySelector('a[href="/preview/en-US/guide/quickstart/"]')?.textContent).toBe("Getting started");
     expect(header.querySelector('a[href="/preview/en-US/components/button/"]')?.textContent).toBe("Components");
@@ -357,7 +402,7 @@ it.each([
   }
 });
 
-it("links the AI guide across MCP setup, skills, tools reference, and localized LLM documentation", () => {
+it("links the AI guide across MCP setup, skills, tools reference, platform tools, and localized LLM documentation", () => {
   const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   try {
     window.history.replaceState(null, "", "/preview/en-US/guide/ai/");
@@ -380,7 +425,11 @@ it("links the AI guide across MCP setup, skills, tools reference, and localized 
     expect(screen.getByRole("heading", { level: 1, name: "Tools and content reference" })).toBeTruthy();
 
     const sidebar = screen.getByRole("navigation", { name: "AI and tools navigation" });
-    fireEvent.click(sidebar.querySelector('a[href="/preview/en-US/guide/llms/"]')!);
+    fireEvent.click(sidebar.querySelector('a[href="/preview/en-US/guide/extension/"]')!);
+    expect(window.location.pathname).toBe("/preview/en-US/guide/extension/");
+    expect(screen.getByRole("heading", { level: 1, name: "VSCode Extension" })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("navigation", { name: "AI and tools navigation" }).querySelector('a[href="/preview/en-US/guide/llms/"]')!);
     expect(window.location.pathname).toBe("/preview/en-US/guide/llms/");
     expect(screen.getByRole("heading", { level: 1, name: "LLM documentation" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "https://maple.show/react/llms.txt" }).getAttribute("href"))
@@ -405,7 +454,7 @@ it("links the AI guide across MCP setup, skills, tools reference, and localized 
   }
 });
 
-it("renders the Getting started left sidebar across quickstart, style topics, themes, and practices", () => {
+it("renders the Getting started left sidebar across quickstart, style topics, themes, showcase, and practices", () => {
   const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   try {
     window.history.replaceState(null, "", "/preview/zh-CN/guide/quickstart/");
@@ -423,11 +472,33 @@ it("renders the Getting started left sidebar across quickstart, style topics, th
     expect(screen.getByRole("navigation", { name: "开始使用导航" }).querySelector('a[aria-current="page"]')?.textContent)
       .toBe("主题定制");
 
+    fireEvent.click(screen.getByRole("navigation", { name: "开始使用导航" }).querySelector('a[href="/preview/zh-CN/showcase/"]')!);
+    expect(window.location.pathname).toBe("/preview/zh-CN/showcase/");
+    expect(screen.getByRole("navigation", { name: "开始使用导航" }).querySelector('a[aria-current="page"]')?.textContent)
+      .toBe("全部能力与场景");
+
     fireEvent.click(screen.getByRole("navigation", { name: "开始使用导航" }).querySelector('a[href="/preview/zh-CN/practices/dashboard/"]')!);
     expect(window.location.pathname).toBe("/preview/zh-CN/practices/dashboard/");
     expect(screen.getByRole("navigation", { name: "开始使用导航" }).querySelector('a[aria-current="page"]')?.textContent)
-      .toBe("移动工作台看板");
+      .toBe("工作台看板");
   } finally {
+    top.mockRestore();
+  }
+});
+
+it("renders chrome-free .maple-mobile-screen when embedded inside MobilePreview iframe", () => {
+  const originalParent = Object.getOwnPropertyDescriptor(window, "parent");
+  const top = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  try {
+    Object.defineProperty(window, "parent", { configurable: true, value: {} });
+    window.history.replaceState(null, "", "/zh-CN/guide/style/utilities/");
+    render(<Docs />);
+    expect(document.querySelector(".maple-mobile-screen")).toBeTruthy();
+    expect(document.querySelector(".site-header")).toBeNull();
+    expect(document.querySelector(".component-sidebar")).toBeNull();
+    expect(screen.getByRole("heading", { level: 1, name: "总览 Utilities" })).toBeTruthy();
+  } finally {
+    if (originalParent) Object.defineProperty(window, "parent", originalParent);
     top.mockRestore();
   }
 });

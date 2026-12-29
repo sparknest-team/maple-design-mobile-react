@@ -6,26 +6,69 @@ export const localizedComponentPages = navigation.components
   .map(({ id }) => id)
   .filter(id => id !== "map");
 
-export const i18nGuideRoute = "guide/i18n";
+export const landingRoute = "";
+export const homeGuideRoute = "guide";
 export const quickstartRoute = "guide/quickstart";
 export const importOnDemandGuideRoute = "guide/import-on-demand";
 export const platformGuideRoute = "guide/platform";
+export const configurationGuideRoute = "guide/configuration";
+export const controlledGuideRoute = "guide/controlled-uncontrolled";
+export const emptyValuesGuideRoute = "guide/empty-values";
+export const i18nGuideRoute = "guide/i18n";
+export const zodValidationGuideRoute = "guide/zod-validation";
+export const designTokensGuideRoute = "guide/design-tokens";
+export const browserAdaptationGuideRoute = "guide/browser-adaptation";
+export const ssrGuideRoute = "guide/server-side-rendering";
+export const changelogRoute = "changelog";
+
 export const toolsRoute = "guide/ai";
 export const referenceGuideRoute = "guide/llms";
 export const mcpGuideRoute = "guide/mcp";
 export const skillsGuideRoute = "guide/skills";
 export const toolsReferenceGuideRoute = "guide/tools";
+export const extensionGuideRoute = "guide/extension";
+export const designResourcesGuideRoute = "guide/design-resources";
 export const toolsGuideRoutes = [
   toolsRoute,
   mcpGuideRoute,
   skillsGuideRoute,
   toolsReferenceGuideRoute,
   referenceGuideRoute,
+  extensionGuideRoute,
+  designResourcesGuideRoute,
 ] as const;
 
 export function isToolsGuideRoute(route: string) {
   return (toolsGuideRoutes as readonly string[]).includes(route);
 }
+
+export const showcaseRoute = "showcase";
+export const showcaseStrengthsRoute = "showcase/strengths";
+export const showcaseCrossPlatformRoute = "showcase/cross-platform";
+export const showcaseFormsRoute = "showcase/forms";
+export const showcaseThemesRoute = "showcase/themes";
+export const showcaseAsyncRoute = "showcase/async-selection";
+export const showcaseLoadingRoute = "showcase/loading";
+export const showcaseDataRoute = "showcase/data-workbench";
+export const showcaseTouchRoute = "showcase/touch";
+export const showcaseComponentsRoute = "showcase/components";
+export const showcaseRoutes = [
+  showcaseRoute,
+  showcaseStrengthsRoute,
+  showcaseCrossPlatformRoute,
+  showcaseFormsRoute,
+  showcaseThemesRoute,
+  showcaseAsyncRoute,
+  showcaseLoadingRoute,
+  showcaseDataRoute,
+  showcaseTouchRoute,
+  showcaseComponentsRoute,
+] as const;
+
+export function isShowcaseRoute(route: string) {
+  return (showcaseRoutes as readonly string[]).includes(route);
+}
+
 export const practicesRoute = "practices";
 export const dashboardPracticeRoute = "practices/dashboard";
 export const listPracticeRoute = "practices/list";
@@ -55,12 +98,36 @@ export const practicePages = [
 export function isPracticeRoute(route: string) {
   return route === practicesRoute || practicePages.some(page => page.route === route);
 }
-const themesRoute = "themes";
+
+export const themesRoute = "themes";
 export const styleGuideRoute = "guide/style";
 export const styleUtilitiesRoute = styleGuideRoute + "/utilities";
 export const styleTopics = ["color", "palette", "typography", "elevation", "atomic-css", "atomic-usage", "alignment"] as const;
 export type StyleTopic = typeof styleTopics[number];
-export const localizedGuidePages = [quickstartRoute, importOnDemandGuideRoute, platformGuideRoute, i18nGuideRoute, ...toolsGuideRoutes, practicesRoute, ...practicePages.map(page => page.route), themesRoute, styleGuideRoute, styleUtilitiesRoute, ...styleTopics.map(topic => styleGuideRoute + "/" + topic)];
+
+export const localizedGuidePages = [
+  homeGuideRoute,
+  quickstartRoute,
+  importOnDemandGuideRoute,
+  platformGuideRoute,
+  configurationGuideRoute,
+  controlledGuideRoute,
+  emptyValuesGuideRoute,
+  i18nGuideRoute,
+  zodValidationGuideRoute,
+  designTokensGuideRoute,
+  browserAdaptationGuideRoute,
+  ssrGuideRoute,
+  changelogRoute,
+  ...showcaseRoutes,
+  ...toolsGuideRoutes,
+  practicesRoute,
+  ...practicePages.map(page => page.route),
+  themesRoute,
+  styleGuideRoute,
+  styleUtilitiesRoute,
+  ...styleTopics.map(topic => styleGuideRoute + "/" + topic),
+];
 
 export function styleGuideSection(hash: string) {
   if (hash === styleGuideRoute || hash === "components/style") return "style";
@@ -68,7 +135,8 @@ export function styleGuideSection(hash: string) {
   return styleTopics.find(topic => hash === styleGuideRoute + "/" + topic);
 }
 
-const localizedDocsPath = /\/(zh-CN|en-US)\/((?:components\/[^/]+|guide\/[\w-]+(?:\/[\w-]+)?|practices(?:\/[\w-]+)?|themes))(\/(?:index\.html)?)?$/;
+const localizedDocsPath =
+  /\/(zh-CN|en-US)\/((?:components\/[^/]+|guide(?:\/[\w-]+(?:\/[\w-]+)?)?|practices(?:\/[\w-]+)?|showcase(?:\/[\w-]+)?|themes|changelog))(\/(?:index\.html)?)?$/;
 const localizedDocsRoot = /\/(zh-CN|en-US)(\/(?:index\.html)?)?$/;
 
 function isPublishedPage(page: string) {
@@ -86,6 +154,9 @@ export function docsHref(
   language: (typeof docLanguages)[number],
   pathname = window.location.pathname,
 ) {
+  if (route === "" || route === "landing") {
+    return docsAssetHref(language + "/", pathname);
+  }
   const page = route === "components/themes" ? themesRoute : route;
   if (!isPublishedPage(page)) return "#" + route;
   return docsAssetHref(language + "/" + page + "/", pathname);
@@ -108,8 +179,11 @@ export function localizeDocsPath(
   if (localizedDocsRoot.test(pathname)) {
     return pathname.replace(localizedDocsRoot, `/${language}$2`);
   }
-  if (route && isPublishedPage(route)) {
-    return docsHref(route, language, pathname);
+  if (route && route !== "landing") {
+    const page = route === "components/themes" ? themesRoute : route;
+    if (isPublishedPage(page)) {
+      return docsHref(page, language, pathname);
+    }
   }
   return docsAssetHref(language + "/", pathname);
 }
@@ -126,7 +200,7 @@ export function readDocsLocation({ pathname, hash }: Pick<Location, "pathname" |
   const page = path === themesRoute ? "components/themes" : path;
 
   if (!route) return { hash: page, language };
-  if (route.includes("/") || ["start", "tools"].includes(route)) {
+  if (route.includes("/") || ["start", "tools", "landing"].includes(route)) {
     return { hash: route, language };
   }
   if (localizedGuidePages.includes(page)) {

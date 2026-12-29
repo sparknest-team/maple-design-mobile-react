@@ -20,6 +20,9 @@ export type DocFlowBlock =
   | { kind: "ol"; items: string[] }
   | { kind: "table"; headers: string[]; rows: string[][] }
   | { kind: "details"; summary: string; children: DocFlowBlock[] }
+  | { kind: "container"; variant: "tip" | "warning" | "danger" | "info"; title?: string; children: DocFlowBlock[] }
+  | { kind: "image"; alt: string; src: string }
+  | { kind: "hr" }
   | { kind: "demo"; src: string }
   | { kind: "paragraph"; text: string };
 
@@ -133,7 +136,7 @@ export function apiText(text: string): ReactNode[] {
   return nodes;
 }
 
-function highlightCode(code: string, lang: string): ReactNode[] {
+export function highlightCode(code: string, lang: string): ReactNode[] {
   const isStyle = /^(?:css|less|scss)$/i.test(lang);
   const tokenRegex = isStyle
     ? /(\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(--[\w-]+|[\w-]+(?=\s*:))|(\.[\w-]+)|(\b[\w-]+(?=\())|(\b\d+(?:\.\d+)?(?:px|rem|em|vh|vw|dvh|s|ms|%)?)|([{}();:,])/g
@@ -303,6 +306,49 @@ function parseFlowLines(lines: string[], options: ParseFlowOptions = {}): DocFlo
       continue;
     }
 
+    const containerAdmonition = /^:::\s*(tip|warning|danger|info)(?:\s+(.*))?$/i.exec(trimmed);
+    if (containerAdmonition) {
+      const variant = containerAdmonition[1].toLowerCase() as "tip" | "warning" | "danger" | "info";
+      const title = containerAdmonition[2]?.trim() || undefined;
+      index += 1;
+      const innerLines: string[] = [];
+      let depth = 1;
+      while (index < lines.length) {
+        const innerTrimmed = lines[index].trim();
+        if (/^:::\s*(?:details|tip|warning|danger|info)\b/i.test(innerTrimmed)) {
+          depth += 1;
+        } else if (innerTrimmed === ":::") {
+          depth -= 1;
+          if (depth === 0) {
+            index += 1;
+            break;
+          }
+        }
+        innerLines.push(lines[index]);
+        index += 1;
+      }
+      blocks.push({
+        kind: "container",
+        variant,
+        title,
+        children: parseFlowLines(innerLines, options),
+      });
+      continue;
+    }
+
+    if (/^(?:-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+      blocks.push({ kind: "hr" });
+      index += 1;
+      continue;
+    }
+
+    const imageMatch = /^!\[([^\]]*)\]\(([^)]+)\)$/.exec(trimmed);
+    if (imageMatch) {
+      blocks.push({ kind: "image", alt: imageMatch[1], src: imageMatch[2] });
+      index += 1;
+      continue;
+    }
+
     const headingMatch = /^(#{2,4})\s+(.+)$/.exec(trimmed);
     if (headingMatch) {
       const level = headingMatch[1].length as 2 | 3 | 4;
@@ -372,7 +418,10 @@ function parseFlowLines(lines: string[], options: ParseFlowOptions = {}): DocFlo
       !/^<\/?div\b[^>]*>$/i.test(lines[index].trim()) &&
       !/^<\/?details\b/i.test(lines[index].trim()) &&
       !/^<summary\b/i.test(lines[index].trim()) &&
-      !/^:::\s*details\b/i.test(lines[index].trim()) &&
+      !/^:::\s*(?:details|tip|warning|danger|info)\b/i.test(lines[index].trim()) &&
+      lines[index].trim() !== ":::" &&
+      !/^(?:-{3,}|\*{3,}|_{3,})$/.test(lines[index].trim()) &&
+      !/^!\[([^\]]*)\]\(([^)]+)\)$/.test(lines[index].trim()) &&
       !(options.allowDemos && /^<demo\s+src=/i.test(lines[index].trim())) &&
       !/^(`{3,}|~{3,})/.test(lines[index].trim()) &&
       !/^#{2,4}\s+/.test(lines[index].trim()) &&
@@ -556,6 +605,28 @@ export function renderDocFlowBlock(block: Exclude<DocFlowBlock, { kind: "demo" }
         )}
       </details>
     );
+  }
+  if (block.kind === "container") {
+    const className =
+      block.variant === "warning"
+        ? "ds-container ds-container--warning"
+        : block.variant === "danger"
+          ? "ds-container ds-container--danger"
+          : "ds-container";
+    return (
+      <div key={`cnt-${blockKey}`} className={className}>
+        {block.title && <p className="ds-container__title">{apiText(block.title)}</p>}
+        {block.children.map((child, childIndex) =>
+          child.kind === "demo" ? null : renderDocFlowBlock(child, `${blockKey}-${childIndex}`),
+        )}
+      </div>
+    );
+  }
+  if (block.kind === "image") {
+    return <img key={`img-${blockKey}`} className="ds-md-img" src={block.src} alt={block.alt} loading="lazy" />;
+  }
+  if (block.kind === "hr") {
+    return <hr key={`hr-${blockKey}`} className="ds-md-hr" />;
   }
   if (block.kind === "paragraph") {
     return <p key={`p-${blockKey}`}>{apiText(block.text)}</p>;
