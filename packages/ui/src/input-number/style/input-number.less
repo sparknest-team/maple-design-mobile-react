@@ -37,7 +37,9 @@
     &:hover:not(.mp-field-decorator--disabled):not(.mp-field-decorator--readonly) {
       z-index: 2;
     }
-    &:is(.mp-field-decorator--focus, :focus-within):not(.mp-field-decorator--disabled):not(.mp-field-decorator--readonly) {
+    &:is(.mp-field-decorator--focus, :focus-within):not(.mp-field-decorator--disabled):not(
+        .mp-field-decorator--readonly
+      ) {
       z-index: 3;
     }
   }
