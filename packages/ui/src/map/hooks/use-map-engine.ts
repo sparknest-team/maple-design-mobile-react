@@ -157,6 +157,8 @@ export function useMapEngine(options: UseMapEngineOptions) {
 
   useEffect(() => {
     let cancelled = false;
+    const locateTask = locateTaskRef.current;
+    const cancelGeocode = latest.current.cancelGeocode;
     const unsubs: Unsubscribe[] = [];
     let localMap: CoreMapInstance | undefined;
 
@@ -330,8 +332,8 @@ export function useMapEngine(options: UseMapEngineOptions) {
     void run();
     return () => {
       cancelled = true;
-      locateTaskRef.current.cancel(false);
-      latest.current.cancelGeocode(false);
+      locateTask.cancel(false);
+      cancelGeocode(false);
       for (const off of unsubs) off();
       controlsPluginRef.current = undefined;
       if (localMap) {

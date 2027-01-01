@@ -250,9 +250,12 @@ const MapSelectControl = forwardRef<MapSelectInstance, MapSelectProps>(function 
     st.onOpenChange?.(next);
   }, [latest]);
 
+  const { cancel: cancelGeocode } = geocode;
+  const { commitLocal } = valueState;
+
   useEffect(() => {
-    if (sheetOpen) geocode.cancel(true);
-  }, [sheetOpen, geocode.cancel]);
+    if (sheetOpen) cancelGeocode(true);
+  }, [sheetOpen, cancelGeocode]);
 
   const wasOpenRef = useRef(sheetOpen);
   useEffect(() => {
@@ -328,10 +331,10 @@ const MapSelectControl = forwardRef<MapSelectInstance, MapSelectProps>(function 
   }), [valueState.currentValue, effectiveDisplayValue, readText, alias]);
 
   const commitUserValue = useCallback((nextValue: MapValue | null, scopedValue: MapValue, fullValue: MapValue) => {
-    valueState.commitLocal(nextValue);
+    commitLocal(nextValue);
     latest.current.onChange?.(nextValue === null ? null : scopedValue, fullValue);
     latest.current.settings.notify?.("change");
-  }, [valueState.commitLocal, latest]);
+  }, [commitLocal, latest]);
 
   const handleConfirm = async (): Promise<boolean> => {
     if (isBlocked || sheetGeocoding || commitPending || isMapValueEmpty(draftRef.current, alias)) return false;

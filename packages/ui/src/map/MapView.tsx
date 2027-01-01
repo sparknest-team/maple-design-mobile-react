@@ -244,7 +244,6 @@ const MapViewControl = forwardRef<MapInstance, MapProps>(function MapView(
     onLocateError,
     onFullscreenChange,
   });
-  engineHolderRef.current = engine;
 
   const searchState = useMapSearch({
     alias,
@@ -264,7 +263,11 @@ const MapViewControl = forwardRef<MapInstance, MapProps>(function MapView(
     onSearch,
     onError: error => reportError(error, "search"),
   });
-  searchHolderRef.current = searchState;
+
+  useEffect(() => {
+    engineHolderRef.current = engine;
+    searchHolderRef.current = searchState;
+  });
 
   useEffect(() => {
     if (!valueState.isControlled) return;
