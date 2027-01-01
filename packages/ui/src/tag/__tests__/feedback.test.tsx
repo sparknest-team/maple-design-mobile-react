@@ -9,7 +9,6 @@ afterEach(cleanup);
 it.each([false,true])("publishes current check proposals in a keyboard and click batch (controlled=%s)", controlled => {
   const events:Array<[string,boolean,string?]> = [];
   render(<Tag checkable value={controlled ? true : undefined}
-    onValueChange={checked=>events.push(["value",checked])}
     onChange={checked=>events.push(["change",checked])}
     onCheck={(checked,event)=>events.push(["check",checked,event.type])}>Draft</Tag>);
   const tag=screen.getByRole("checkbox");
@@ -19,8 +18,8 @@ it.each([false,true])("publishes current check proposals in a keyboard and click
   });
   const second=!controlled;
   expect(events).toEqual([
-    ["value",false],["change",false],["check",false,"click"],
-    ["value",second],["change",second],["check",second,"click"],
+    ["change",false],["check",false,"click"],
+    ["change",second],["check",second,"click"],
   ]);
   expect(tag.getAttribute("aria-checked")).toBe("true");
 });

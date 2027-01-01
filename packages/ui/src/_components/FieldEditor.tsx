@@ -2,7 +2,8 @@
 import { componentSizes, type ComponentSize } from "../utils/constants";
 import { IconTrashCan } from "@maple-design/icons-react/icon-trash-can";
 import { IconRight } from "@maple-design/icons-react/icon-right";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { fieldDefaults } from "../locale/defaults/field";
+import { useI18n } from "../locale/runtime";
 import { fieldsetDisablesControl, useFieldsetDisabled } from "../_utils/use-fieldset-disabled";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import {
@@ -128,7 +129,7 @@ export function FieldEditor<V extends EditorValue>({ intent = "select", panelTit
   id, publish, publishSelection, publishCandidate, confirmOnlyWhenChanged, confirmOncePerSelection, publishShortcut, renderField, normalize, initializeDraft, copyValue, clear, onStageClear, clearDisabled, allowInvalidImmediateClear, focusFieldAfterClear, showReferenceClear, referenceFeedback, referenceLoading, equal = sameEditorValue, valid, showAuxiliaryActions, showAuxiliaryFeedback, resetControlOnClose, guardControlEvents }: FieldEditorProps<V>) {
   const [value,setValue] = useState(suppliedValue);
   if (!equal(value,suppliedValue)) setValue(suppliedValue);
-  const { t } = useI18n();
+  const { t } = useI18n(fieldDefaults);
   const [localOpen, setLocalOpen] = useState(options.defaultOpen ?? false);
   const [trigger, setTrigger] = useState<HTMLElement | null>(null);
   const bindTrigger = useCallback((element: HTMLElement | null) => {

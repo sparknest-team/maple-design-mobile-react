@@ -14,8 +14,8 @@ export default function SelectedFileFormat() {
   return (
     <MpSpace direction="column">
       <MpMenu
-        modelValue={active}
-        onModelValueChange={setActive}
+        value={active}
+        onChange={setActive}
         options={selectionOptions}
         onSelect={(_value, option) => {
           setSelectedLabel(String(option.label ?? ""));

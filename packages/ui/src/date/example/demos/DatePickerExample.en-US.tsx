@@ -6,5 +6,5 @@ type CalendarSelection = CalendarDay | CalendarDay[];
 export default function DatePickerExample() {
   const [date, setDate] = useState<CalendarSelection>("2021-04-08");
 
-  return <MpDatePicker value={date} onValueChange={setDate} />;
+  return <MpDatePicker value={date} onChange={setDate} />;
 }

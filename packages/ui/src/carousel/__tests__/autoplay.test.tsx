@@ -16,7 +16,7 @@ it('honors numeric intervals during hover and stops on the last non-looping slid
   expect(change).not.toHaveBeenCalled()
   tick(1)
   tick(900)
-  expect(change.mock.calls).toEqual([[2, 1, false]])
+  expect(change.mock.calls).toEqual([[1, 0, false]])
 })
 
 it('pauses on hover and focus and resumes after a full interval', () => {
@@ -33,19 +33,19 @@ it('pauses on hover and focus and resumes after a full interval', () => {
   tick(79)
   expect(change).not.toHaveBeenCalled()
   tick(1)
-  expect(change.mock.calls).toEqual([[2,1,false]])
+  expect(change.mock.calls).toEqual([[1,0,false]])
 })
 
 it('restarts the controlled timer after manual and declined automatic proposals', () => {
   const change = vi.fn()
-  const view = render(<Carousel value={1} autoPlay={100} onChange={change}>{slides}</Carousel>)
+  const view = render(<Carousel value={0} autoPlay={100} onChange={change}>{slides}</Carousel>)
   tick(80)
   fireEvent.click(screen.getByRole('button', { name: '下一页' }))
   tick(99)
-  expect(change.mock.calls).toEqual([[2,1,true]])
+  expect(change.mock.calls).toEqual([[1,0,true]])
   tick(1)
   tick(100)
-  expect(change.mock.calls).toEqual([[2,1,true],[2,1,false],[2,1,false]])
+  expect(change.mock.calls).toEqual([[1,0,true],[1,0,false],[1,0,false]])
   view.unmount()
   tick(200)
   expect(change).toHaveBeenCalledTimes(3)
@@ -61,7 +61,7 @@ it('suspends under a hidden ancestor and resumes when it becomes visible', async
   tick(99)
   expect(change).not.toHaveBeenCalled()
   tick(1)
-  expect(change.mock.calls).toEqual([[2,1,false]])
+  expect(change.mock.calls).toEqual([[1,0,false]])
 })
 
 it("observes visibility across a shadow boundary and starts a fresh interval on reveal", async () => {
@@ -79,7 +79,7 @@ it("observes visibility across a shadow boundary and starts a fresh interval on 
     tick(99)
     expect(change).not.toHaveBeenCalled()
     tick(1)
-    expect(change.mock.calls).toEqual([[2,1,false]])
+    expect(change.mock.calls).toEqual([[1,0,false]])
   } finally {
     view.unmount()
     shell.remove()
@@ -111,7 +111,7 @@ it("moves autoplay to the destination document and its visibility lifecycle", as
     tick(99)
     expect(change).not.toHaveBeenCalled()
     tick(1)
-    expect(change.mock.calls).toEqual([[2,1,false]])
+    expect(change.mock.calls).toEqual([[1,0,false]])
   } finally {
     view.unmount()
     timer.mockRestore()
@@ -137,7 +137,7 @@ it.each(["hover", "focus"])("resumes after Activity hides a carousel paused by %
   tick(79)
   expect(change).not.toHaveBeenCalled()
   tick(1)
-  expect(change.mock.calls).toEqual([[2, 1, false]])
+  expect(change.mock.calls).toEqual([[1, 0, false]])
   view.unmount()
   tick(160)
   expect(change).toHaveBeenCalledOnce()
@@ -166,17 +166,17 @@ it("consumes an autoplay timer before notifying callbacks that can deliver it ag
   const schedule = vi.spyOn(window, "setTimeout")
   let deliver: (() => void) | undefined
   let reentered = false
-  const valueChange = vi.fn(() => {
+  const valueChange = vi.fn((_v?: unknown) => {
     if (reentered) return
     reentered = true
     deliver?.()
   })
   try {
-    render(<Carousel value={1} autoPlay={100} onValueChange={valueChange}>{slides}</Carousel>)
+    render(<Carousel value={0} autoPlay={100} onChange={valueChange}>{slides}</Carousel>)
     deliver = schedule.mock.calls.find(([, delay]) => delay === 100)?.[0] as (() => void) | undefined
     expect(deliver).toBeTypeOf("function")
     act(() => deliver?.())
-    expect(valueChange.mock.calls).toEqual([[2]])
+    expect(valueChange.mock.calls.map(([v]) => v)).toEqual([1])
   } finally {
     schedule.mockRestore()
   }

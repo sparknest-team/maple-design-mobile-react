@@ -24,7 +24,7 @@ export default function States() {
     <MpSpace direction="column">
       <MpForm>
         <MpFormItem label="State">
-          <MpRadioGroup value={state} aria-label="State" onValueChange={(next) => setState(String(next ?? 'editable'))}>
+          <MpRadioGroup value={state} aria-label="State" onChange={(next) => setState(String(next ?? 'editable'))}>
             <MpRadio value="editable">Editable</MpRadio>
             <MpRadio value="readonly">Readonly</MpRadio>
             <MpRadio value="disabled">Disabled</MpRadio>
@@ -34,7 +34,7 @@ export default function States() {
       </MpForm>
       <MpUpload
         value={files}
-        onValueChange={setFiles}
+        onChange={setFiles}
         listType="picture"
         accept="image/*"
         multiple

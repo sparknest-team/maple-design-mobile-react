@@ -5,7 +5,7 @@ export default function SearchShapes() {
   return (
     <MpSearch
       value={squareValue}
-      onValueChange={setSquareValue}
+      onChange={setSquareValue}
       placeholder="Search"
       shape="rounded"
       aria-label="Search"

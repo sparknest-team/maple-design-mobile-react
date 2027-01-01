@@ -1,7 +1,8 @@
 import { useCallback, useState } from "react";
-import type { CascaderLoader, CascaderOption } from "@maple-design/ui-react/cascader";
+import type { CascaderOption, CascaderProps } from "@maple-design/ui-react/cascader";
 
-type Done = Parameters<CascaderLoader>[1];
+type LoadMore = NonNullable<CascaderProps["loadMore"]>;
+type Done = Parameters<LoadMore>[1];
 const roots = (): CascaderOption[] => [{ value: "root", label: "Remote group", isLeaf: false }];
 
 export default function LoadMore() {
@@ -9,7 +10,7 @@ export default function LoadMore() {
   const [pending, setPending] = useState<Done[]>([]);
   const [stale, setStale] = useState<Done[]>([]);
   const [status, setStatus] = useState("Expand Remote group, then settle below");
-  const loadMore = useCallback<CascaderLoader>((_, done) => {
+  const loadMore = useCallback<LoadMore>((_, done) => {
     setPending(requests => [...requests, done]);
   }, []);
   function settle(success: boolean) {

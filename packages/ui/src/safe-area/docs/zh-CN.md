@@ -9,7 +9,7 @@ export default function DeliverySafeArea() {
   const [consume, setConsume] = useState(true);
   return (
     <section>
-      <MpCheckbox checked={consume} onValueChange={next => setConsume(next === true)}>在外层消费底部安全区</MpCheckbox>
+      <MpCheckbox checked={consume} onChange={next => setConsume(next === true)}>在外层消费底部安全区</MpCheckbox>
       <MpSafeArea tag="section" edges={["bottom"]} insets={{ bottom: 34 }} consume={consume}>
         <p>配送详情</p>
         <MpSafeArea tag="footer" edges={["bottom"]}>确认配送</MpSafeArea>

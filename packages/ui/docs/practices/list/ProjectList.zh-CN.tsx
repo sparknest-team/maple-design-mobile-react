@@ -79,14 +79,14 @@ export default function ProjectList({ detailHref }: { detailHref?: (id: string) 
         aria-label="搜索场站"
         value={keyword}
         placeholder="搜索站名、编号或负责人"
-        onValueChange={(val) => setKeyword(val ?? "")}
+        onChange={(val) => setKeyword(val ?? "")}
       />
 
       <MpTabs
         value={activeTab}
         tabListAriaLabel="场站状态"
         hideContent
-        onValueChange={(val) => setActiveTab(String(val))}
+        onChange={(val) => setActiveTab(String(val))}
       >
         <MpTabPane name="all" title="全部" />
         <MpTabPane name="运行中" title="运行中" />
@@ -157,7 +157,7 @@ export default function ProjectList({ detailHref }: { detailHref?: (id: string) 
                 value={draft.name}
                 variant="standard"
                 placeholder="请输入场站名称"
-                onValueChange={(val) => setDraft({ ...draft, name: val ?? "" })}
+                onChange={(val) => setDraft({ ...draft, name: val ?? "" })}
               />
             </MpFormItem>
             <MpFormItem label="所属片区">
@@ -171,7 +171,7 @@ export default function ProjectList({ detailHref }: { detailHref?: (id: string) 
                   { label: "华东", value: "华东" },
                   { label: "华南", value: "华南" },
                 ]}
-                onValueChange={(val) => setDraft({ ...draft, region: String(val ?? "华东") })}
+                onChange={(val) => setDraft({ ...draft, region: String(val ?? "华东") })}
               />
             </MpFormItem>
           </MpForm>

@@ -65,7 +65,7 @@ it.each([false, true])("selects all eligible rows on the accepted page in the sa
   const view = render(<Table ref={ref} columns={[{dataIndex:"name",title:"Name"}]}
     data={[{key:"a",name:"First"},{key:"b",name:"Second"},{key:"c",name:"Third",disabled:true},
       {key:"d",name:"Fourth"}]}
-    pagination={controlled ? {modelValue:1,pageSize:1} : {defaultPageSize:1}}
+    pagination={controlled ? {value:1,pageSize:1} : {defaultPageSize:1}}
     rowSelection={{}} defaultSelectedKeys={["retained"]} onSelectedKeysChange={changed}
     renderPagination={({onChange,onPageSizeChange}) => <button onClick={() => {
       onChange(2);
@@ -287,7 +287,7 @@ it("runs retained instance commands against the current rows, columns and callba
       columns={[{dataIndex:field, title:field,
         filterable:{filters:[], filter:() => true}, sortable:{sortDirections:["ascend"]}}]}
       data={latest ? [{key:"x"}, {key:"y"}] : [{key:"a"}, {key:"b"}]}
-      pagination={{modelValue: latest ? 2 : 1, pageSize:1}}
+      pagination={{value: latest ? 2 : 1, pageSize:1}}
       rowSelection={{type:"checkbox"}} selectedKeys={[latest ? "keep" : "old"]}
       expandedKeys={[latest ? "persist" : "old"]}
       onSelectionChange={latest ? selection : oldSelection}
@@ -380,7 +380,7 @@ it.each([false, true])("reports effective pagination during consecutive requests
   const page = vi.fn(), size = vi.fn();
   const rows = Array.from({ length: 8 }, (_, index) => ({ key: String(index), label: "Row " + index }));
   const view = render(<Table data={rows} columns={[{ dataIndex: "label", title: "Label" }]}
-    pagination={controlled ? {modelValue: 1, pageSize: 2} : {defaultPageSize: 2}}
+    pagination={controlled ? {value: 1, pageSize: 2} : {defaultPageSize: 2}}
     onChange={change} onPageChange={page} onPageSizeChange={size}
     renderPagination={scope => <button onClick={() => {
       scope.onChange(2);
@@ -445,7 +445,7 @@ it("pages local rows and displays a server page without applying its offset a se
   expect(change).toHaveBeenCalledWith(2);
   expect(view.queryByText("North")).toBeNull();
   view.rerender(<Table rowKey="id" columns={columns} data={[records[0]]}
-    pagination={{modelValue:7,pageSize:1,total:20}}/>);
+    pagination={{value:7,pageSize:1,total:20}}/>);
   expect(view.getByText("North")).toBeTruthy();
 });
 
@@ -769,7 +769,7 @@ it.each(["size first", "page first", "controlled"] as const)("keeps built-in pag
   const records = Array.from({ length: 105 }, (_, index) => ({ key: String(index), label: "Parcel " + (index + 1) }));
   const view = render(<Table data={records} columns={[{ dataIndex: "label", title: "Parcel" }]}
     pagination={{ showPageSize: true, pageSizeOptions: [10, 20], responsive: false, defaultValue: 4,
-      ...(mode === "controlled" && { modelValue: 4, pageSize: 10 }),
+      ...(mode === "controlled" && { value: 4, pageSize: 10 }),
       onChange: page => events.push("page-" + page),
       onPageSizeChange: size => events.push("size-" + size),
     }} />);
@@ -826,7 +826,7 @@ it.each([false, true])("carries onlyCurrent selection into actions on the accept
       { key: "a", name: "First" }, { key: "b", name: "Second" },
       { key: "c", name: "Third" }, { key: "d", name: "Fourth" },
     ]}
-    pagination={controlled ? { modelValue: 1, pageSize: 2 } : { defaultPageSize: 2 }}
+    pagination={controlled ? { value: 1, pageSize: 2 } : { defaultPageSize: 2 }}
     rowSelection={{ onlyCurrent: true, showCheckedAll: true }} defaultSelectedKeys={["a"]}
     onSelectionChange={change} onSelectedKeysChange={update}
     renderPagination={scope => <button onClick={() => {

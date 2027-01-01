@@ -1,12 +1,12 @@
 import { useState } from "react";
-import type { PeopleSelectOptionsLoader, PeopleSelectValue } from "@maple-design/ui-react/people-select";
+import type { PeopleSelectProps, PeopleSelectValue } from "@maple-design/ui-react/people-select";
 
 const people = Array.from({ length: 20 }, (_, index) => {
   const number = String(index + 1).padStart(2, "0");
   return { value: `demo-${number}`, label: `Test person ${number} (demo-${number})` };
 });
 
-const loadPeople: PeopleSelectOptionsLoader = async (query, { signal }) => {
+const loadPeople: Extract<PeopleSelectProps["options"], (...args: never[]) => unknown> = async (query, { signal }) => {
   const keyword = query.trim().toLowerCase();
   if (!keyword) {
     return [];
@@ -35,7 +35,7 @@ export default function PopupSearch() {
           <p style={{ margin: 0 }}>Type &ldquo;Test&rdquo; to find 20 sample people.</p>
           <MpPeopleSelect
             value={personId}
-            onValueChange={setPersonId}
+            onChange={setPersonId}
             editMode="direct"
             options={loadPeople}
             searchDelay={0}
@@ -44,7 +44,7 @@ export default function PopupSearch() {
           />
           <MpTextarea
             value={reason}
-            onValueChange={(next) => setReason(next ?? "")}
+            onChange={(next) => setReason(next ?? "")}
             editMode="direct"
             rows={3}
             aria-label="Reason for reassignment"

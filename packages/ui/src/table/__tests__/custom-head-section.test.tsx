@@ -1,6 +1,8 @@
 import { cleanup, fireEvent, render as renderTable, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import Table, { type TableColumnData, type TableHeadRenderer } from "../index";
+import Table, { type TableColumnData, type TableProps } from "../index";
+
+type HeadRenderer = NonNullable<TableProps["renderHead"]>;
 
 afterEach(() => {
   cleanup();
@@ -11,11 +13,11 @@ const data = Array.from({ length: 30 }, (_, index) => ({ key: String(index), uni
 const columns: TableColumnData[] = [
   { title: "Inventory", children: [{ title: "Units", dataIndex: "units", sortable: { sortDirections: ["ascend"] } }] },
 ];
-const renderHead: TableHeadRenderer = props => <thead {...props} data-inventory-head="" />;
+const renderHead: HeadRenderer = props => <thead {...props} data-inventory-head="" />;
 
 it("customizes only the visible header and keeps sorting and same-table references when toggled", () => {
   const render = vi.fn(renderHead);
-  const draw = (head?: TableHeadRenderer, showHeader = true) => <Table data={data} columns={columns}
+  const draw = (head?: HeadRenderer, showHeader = true) => <Table data={data} columns={columns}
     height={60} stickyHeader pagination={false} showHeader={showHeader}
     virtualListProps={{ height: 60, estimatedSize: 30, fixedSize: true, buffer: 0 }} renderHead={head} />;
   const view = renderTable(draw(render));
@@ -45,8 +47,8 @@ it("remeasures a replacement head before locating the virtual row window", () =>
   vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
     return DOMRect.fromRect({ height: this.hasAttribute("data-tall-header") ? 60 : 0 });
   });
-  const taller: TableHeadRenderer = props => <thead {...props} data-tall-header="" />;
-  const draw = (head?: TableHeadRenderer) => <Table data={data} columns={columns} pagination={false}
+  const taller: HeadRenderer = props => <thead {...props} data-tall-header="" />;
+  const draw = (head?: HeadRenderer) => <Table data={data} columns={columns} pagination={false}
     virtualListProps={{ height: 60, estimatedSize: 30, fixedSize: true, buffer: 0 }} renderHead={head} />;
   const view = renderTable(draw());
   const viewport = view.container.querySelector(".mp-table-body")!;

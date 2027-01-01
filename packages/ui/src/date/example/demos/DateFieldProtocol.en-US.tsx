@@ -22,13 +22,13 @@ export default function DateFieldProtocol() {
         editMode="direct"
         aria-label="Disable fields"
         value={disabled}
-        onValueChange={next => setDisabled(next === true)}
+        onChange={next => setDisabled(next === true)}
       />
       <MpDate
         editMode="popup"
         aria-label="Date"
         value={date}
-        onValueChange={setDate}
+        onChange={setDate}
         disabled={disabled}
         clearable
         placeholder="Date"
@@ -37,7 +37,7 @@ export default function DateFieldProtocol() {
         editMode="popup"
         aria-label="Date range"
         value={dateRange}
-        onValueChange={setDateRange}
+        onChange={setDateRange}
         disabled={disabled}
         clearable
         placeholder="Date range"
@@ -46,7 +46,7 @@ export default function DateFieldProtocol() {
         editMode="popup"
         aria-label="Time"
         value={time}
-        onValueChange={setTime}
+        onChange={setTime}
         format="HH:mm"
         disabled={disabled}
         clearable
@@ -56,7 +56,7 @@ export default function DateFieldProtocol() {
         editMode="popup"
         aria-label="Time range"
         value={timeRange}
-        onValueChange={setTimeRange}
+        onChange={setTimeRange}
         format="HH:mm"
         disabled={disabled}
         clearable

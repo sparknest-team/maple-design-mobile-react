@@ -27,14 +27,17 @@ export default {
   tsconfig: "tsconfig.release.json",
   modules: [
     'lazy', 'context', 'themes', 'themes/dark',
-    'themes/firefly-light', 'locale', 'highlighter-provider', 'locale-provider',
+    'themes/firefly-light', 'locale',
+    'locale/zh-cn', 'locale/en-us', 'locale/zh-tw', 'locale/zh-hk', 'locale/ja-jp', 'locale/fa-ir',
+    'highlighter-provider', 'locale-provider',
     'grid/utils', 'cascader/presentations', 'table/features/filter', 'table/features/filter/client',
     'table/features/sort', 'table/features/sort/client',
   ],
-  components: ['people-select', 'table', 'upload', 'time-range', 'time', 'nav-menu', 'select', 'auto-complete', 'mention', 'search', 'dialog', 'message', 'index-bar', 'carousel', 'cascader', 'picker', 'fab', 'floating-panel', 'drag', 'swipe-cell', 'field-decorator', 'code', 'date', 'date-range', 'signature', 'pull-refresh', 'tab-bar', 'tabs', 'number-keyboard', 'action-sheet', 'popup', 'cell', 'image', 'overlay', 'hover', 'ripple', 'grid', 'icon', 'rate', 'radio', 'checkbox', 'ellipsis', 'collapse', 'affix', 'infinite-scroll', 'theme-provider', 'back-top', 'section', 'page-header', 'split-button', 'menu', 'breadcrumb', 'countdown', 'statistic', 'count-to', 'card', 'timeline', 'progress-group', 'progress', 'result', 'link', 'form-details', 'form', 'switch', 'trigger', 'tooltip', 'popover', 'avatar', 'loading', 'empty', 'tag', 'verification-code', 'watermark', 'list', 'textarea', 'input-tag', 'input-number', 'slider', 'steps', 'pagination', 'loading-bar', 'notice-bar', 'alert', 'button', 'input', 'badge', 'space', 'divider', 'skeleton', 'paper', 'row', 'col', 'safe-area'],
+  components: ['map', 'people-select', 'table', 'upload', 'time-range', 'time', 'nav-menu', 'select', 'auto-complete', 'mention', 'search', 'dialog', 'message', 'index-bar', 'carousel', 'cascader', 'picker', 'fab', 'floating-panel', 'drag', 'swipe-cell', 'field-decorator', 'code', 'date', 'date-range', 'signature', 'pull-refresh', 'tab-bar', 'tabs', 'number-keyboard', 'action-sheet', 'popup', 'cell', 'image', 'overlay', 'hover', 'ripple', 'grid', 'icon', 'rate', 'radio', 'checkbox', 'ellipsis', 'collapse', 'affix', 'infinite-scroll', 'theme-provider', 'back-top', 'section', 'page-header', 'split-button', 'menu', 'breadcrumb', 'countdown', 'statistic', 'count-to', 'card', 'timeline', 'progress-group', 'progress', 'result', 'link', 'form-details', 'form', 'switch', 'trigger', 'tooltip', 'popover', 'avatar', 'loading', 'empty', 'tag', 'verification-code', 'watermark', 'list', 'textarea', 'input-tag', 'input-number', 'slider', 'steps', 'pagination', 'loading-bar', 'notice-bar', 'alert', 'button', 'input', 'badge', 'space', 'divider', 'skeleton', 'paper', 'row', 'col', 'safe-area'],
   bundledDependencies: [/^@maple-design\/icons-react(?:\/|$)/, 'decimal.js', /^dayjs(?:\/|$)/, '@maple-design/shared-react', '@maple-design/use-react'],
   styleImports: {
     utilities: ['../../style/index.less', './index.less'],
+    map: [...foundation, '../../field-decorator/style/index.less', '../../dialog/style/index.less', '../../popup/style/index.less', '../../input/style/index.less', '../../textarea/style/index.less', '../../button/style/index.less', './index.less'],
     'people-select': [...foundation, ...fieldPresentation, ...selectionField, '../../field-decorator/style/index.less', '../../input/style/index.less', '../../empty/style/index.less', '../../trigger/style/index.less', '../../button/style/index.less', '../../picker/style/index.less', '../../popup/style/index.less', '../../select/style/index.less', './index.less'],
     table: [...foundation, '../../hover/style/index.less', '../../ripple/style/index.less', '../../button/style/index.less', '../../checkbox/style/index.less', '../../radio/style/index.less', '../../empty/style/index.less', '../../trigger/style/index.less', '../../_components/selection-scrollbar/style/index.less', '../../tooltip/style/index.less', '../../ellipsis/style/index.less', '../../field-decorator/style/index.less', '../../input/style/index.less', '../../pagination/style/index.less', './index.less'],
     "nav-menu": [...foundation, "../../overlay/style/index.less", "./index.less"],
@@ -140,5 +143,6 @@ export default {
     '../cascader/style/index.less',
     '../swipe-cell/style/index.less',
     '../date-range/style/index.less',
+    '../map/style/index.less',
   ],
 }

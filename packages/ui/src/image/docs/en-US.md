@@ -54,7 +54,7 @@ export default function TrailMaps() {
       <MpButton aria-expanded={open} onClick={() => setOpen(true)}>Open trail maps</MpButton>
       <MpButton onClick={() => MpImage.preview({ src: maps[1], previewedImgProps: { alt: "Lake trail" } })}>Preview the lake map</MpButton>
       <MpImagePreviewGroup images={maps} open={open} onOpenChange={setOpen} loop
-        indicator={({ imageNumber, length }) => <span className="mp-image-preview__indicator" dir="ltr">{imageNumber} / {length}</span>}
+        indicator={({ index, length }) => <span className="mp-image-preview__indicator" dir="ltr">{index + 1} / {length}</span>}
       />
     </>
   );
@@ -88,14 +88,20 @@ export default function FabricSample() {
 }
 ```
 
+## Dynamic presigned URLs and download guards
+
+For private object storage (OSS / S3 / MinIO temporary presigned URLs), keep `src` and `previewSrc` as plain strings. An initial short-lived URL renders immediately with zero extra requests, resolved preview URLs are reused across repeated close/reopen cycles, and a single automatic `resolveUrl` refresh runs only if loading fails (such as an expired 403 signature); omitting initial `src` (`fileKey`-only records) resolves URLs on demand by `action` (`"thumbnail"`, `"preview"`, or `"download"`, deferring thumbnails until `IntersectionObserver` enters the viewport when `lazy` is enabled).
+
+For the preview toolbar's built-in download button, `beforeDownload` supports async `Promise` permission checks or custom `fetch + Blob` / hybrid `JSBridge` handoff (returning `false` cancels built-in `<a>` download and suppresses `onDownload`, while automatically locking the button against duplicate clicks while pending). Completed built-in downloads emit the pure post-action `onDownload` callback for lossless analytics. Note that browsers ignore `<a download>` on cross-origin image URLs without `Content-Disposition: attachment`; use `beforeDownload` (`fetch -> Blob -> return false`) when saving cross-origin images locally.
+
 ## State and instance methods
 
 | Entry | Usage |
 | --- | --- |
-| Image | Use `previewSrc` for a separate high-resolution source and `fallbackSrc` when the thumbnail fails. A ref exposes `showPreview()`. |
-| ImagePreview | Use `open` with `onOpenChange` for controlled visibility or `defaultOpen` for local state. The ref exposes open, close, reset, zoomTo, zoomIn, zoomOut, rotateLeft, rotateRight and toggleFullscreen. |
-| ImagePreviewGroup | Supply `images` or register nested Image components. The first image is number 1. Use `value` with `onChange(next, previous)` for controlled selection. Its ref also provides prev, next and to. |
-| Image.preview | Accepts a URL, URL array or options object. It returns a handle in the browser. Opening another preview retires the previous handle. The service exposes close, setDefaultOptions and resetDefaultOptions. |
+| Image | Use `previewSrc` for a separate high-resolution source, `fallbackSrc` when the thumbnail fails, and `resolveUrl` / `beforeDownload` / `onDownload` for presigned URLs and download guards (automatically bridged to hosted previews). A ref exposes `showPreview()`. |
+| ImagePreview | Use `open` with `onOpenChange` for controlled visibility or `defaultOpen` for local state; supports `resolveUrl`, `beforeDownload`, and `onDownload`. The ref exposes open, close, reset, zoomTo, zoomIn, zoomOut, rotateLeft, rotateRight and toggleFullscreen. |
+| ImagePreviewGroup | Supply `images` or register nested Image components. The first image is at index 0; `actions` / `extra` slots and `resolveUrl` / `beforeDownload` / `onDownload` receive the 0-based `index`. Use `value` with `onChange(next, previous)` for controlled selection. Its ref also provides prev, next and to. |
+| Image.preview | Accepts a URL, URL array or options object (adapting `index: 0` for single-image `resolveUrl` / `beforeDownload` / `onDownload`). It returns a handle in the browser. Opening another preview retires the previous handle. The service exposes close, setDefaultOptions and resetDefaultOptions. |
 
 See [all image examples](examples.en-US.md) for thumbnail state, preview controls, groups, and lifecycle.
 

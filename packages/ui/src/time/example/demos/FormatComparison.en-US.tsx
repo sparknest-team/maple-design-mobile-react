@@ -12,14 +12,14 @@ export default function FormatComparison() {
       <section style={{ minWidth: 0, maxWidth: "100%" }}>
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>24-Hour Format</h4>
         <MpSpace direction="column" size="lg">
-          <MpTime value={time24} onValueChange={setTime24} format="HH:mm" placeholder="24-hour format" clearable />
+          <MpTime value={time24} onChange={setTime24} format="HH:mm" placeholder="24-hour format" clearable />
         </MpSpace>
       </section>
 
       <section style={{ minWidth: 0, maxWidth: "100%" }}>
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>Show Seconds</h4>
         <MpSpace direction="column" size="lg">
-          <MpTime value={timeWithSeconds} onValueChange={setTimeWithSeconds} format="HH:mm:ss" placeholder="Includes seconds" clearable />
+          <MpTime value={timeWithSeconds} onChange={setTimeWithSeconds} format="HH:mm:ss" placeholder="Includes seconds" clearable />
         </MpSpace>
       </section>
 
@@ -27,16 +27,16 @@ export default function FormatComparison() {
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>AM/PM and midnight/noon</h4>
         <MpSpace direction="column" size={12} style={{ width: "100%" }}>
           <p style={{ margin: 0 }}>12 AM is midnight; 12 PM is noon. Fields and the panel stay in sync.</p>
-          <MpTime value={midnight} onValueChange={setMidnight} use12Hours style={{ width: "100%", maxWidth: 360 }} />
+          <MpTime value={midnight} onChange={setMidnight} use12Hours style={{ width: "100%", maxWidth: 360 }} />
           <MpTime
             value={noon}
-            onValueChange={next => {
+            onChange={next => {
               if (typeof next === "string") setNoon(next);
             }}
             use12Hours
             style={{ width: "100%", maxWidth: 360 }}
           />
-          <MpTimePicker value={noon} onValueChange={setNoon} use12Hours />
+          <MpTimePicker value={noon} onChange={setNoon} use12Hours />
           <span>Model: {String(midnight ?? "")}</span>
         </MpSpace>
       </section>

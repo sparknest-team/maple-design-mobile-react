@@ -33,9 +33,9 @@ export default function ThemesDemo() {
             { label: "Default", value: "default" },
             { label: "Firefly", value: "firefly" },
           ]}
-          onValueChange={next => setFamily(next === "firefly" ? "firefly" : "default")}
+          onChange={next => setFamily(next === "firefly" ? "firefly" : "default")}
         />
-        <MpCheckbox checked={dark} onValueChange={next => setDark(next === true)}>
+        <MpCheckbox checked={dark} onChange={next => setDark(next === true)}>
           Dark mode
         </MpCheckbox>
       </MpSpace>
@@ -66,7 +66,7 @@ export default function ThemesDemo() {
               aria-label="Contact"
               placeholder="Enter a name"
               clearable
-              onValueChange={next => setModel(prev => ({ ...prev, name: next ?? "" }))}
+              onChange={next => setModel(prev => ({ ...prev, name: next ?? "" }))}
             />
           </MpFormItem>
           <MpFormItem field="city" label="City">
@@ -74,13 +74,13 @@ export default function ThemesDemo() {
               value={model.city}
               options={cities}
               aria-label="City"
-              onValueChange={next => setModel(prev => ({ ...prev, city: typeof next === "string" ? next : "shanghai" }))}
+              onChange={next => setModel(prev => ({ ...prev, city: typeof next === "string" ? next : "shanghai" }))}
             />
           </MpFormItem>
           <MpFormItem field="service" label="Project">
             <MpRadioGroup
               value={model.service}
-              onValueChange={next => setModel(prev => ({ ...prev, service: next === "visit" ? "visit" : "test-drive" }))}
+              onChange={next => setModel(prev => ({ ...prev, service: next === "visit" ? "visit" : "test-drive" }))}
             >
               <MpRadio value="test-drive">Test drive</MpRadio>
               <MpRadio value="visit">In-store experience</MpRadio>
@@ -91,7 +91,7 @@ export default function ThemesDemo() {
               value={model.note}
               aria-label="Notes"
               placeholder="Other requirements"
-              onValueChange={next => setModel(prev => ({ ...prev, note: next ?? "" }))}
+              onChange={next => setModel(prev => ({ ...prev, note: next ?? "" }))}
             />
           </MpFormItem>
           <MpFormItem field="notice" label="Appointment reminder">

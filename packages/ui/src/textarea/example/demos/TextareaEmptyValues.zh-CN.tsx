@@ -21,7 +21,7 @@ export default function TextareaEmptyValues() {
       <p role="status">empty-value: {JSON.stringify(emptyValue)}</p>
       <MpTextarea
         value={direct}
-        onValueChange={setDirect}
+        onChange={setDirect}
         editMode="direct"
         emptyValue={emptyValue}
         emptyValues={emptyValues}
@@ -31,7 +31,7 @@ export default function TextareaEmptyValues() {
       />
       <MpTextarea
         value={deferred}
-        onValueChange={setDeferred}
+        onChange={setDeferred}
         editMode="popup"
         emptyValue={emptyValue}
         emptyValues={emptyValues}

@@ -27,7 +27,7 @@ export default function SplitButtonAppearance() {
             clearable={false}
             options={statuses.map(item => ({ label: item, value: item }))}
             aria-label="status"
-            onValueChange={next => setStatus((next ?? "default") as Status)}
+            onChange={next => setStatus((next ?? "default") as Status)}
           />
         </MpFormItem>
         <MpFormItem layout="vertical" size="sm" label="size">
@@ -37,7 +37,7 @@ export default function SplitButtonAppearance() {
             options={sizes.map(item => ({ label: item, value: item }))}
             variant="enclosed"
             size="sm"
-            onValueChange={next => setSize((next ?? "md") as Size)}
+            onChange={next => setSize((next ?? "md") as Size)}
           />
         </MpFormItem>
       </MpForm>
@@ -48,7 +48,7 @@ export default function SplitButtonAppearance() {
         value={compareAxis}
         aria-label="对比配置"
         options={compareFields.map(field => ({ label: field.name, value: field.name }))}
-        onValueChange={next => setCompareAxis(next === "size" ? "size" : "status")}
+        onChange={next => setCompareAxis(next === "size" ? "size" : "status")}
       />
       <div
         style={{

@@ -18,7 +18,7 @@ export default function SelectEmptyValues() {
         <MpFormItem field="status" label="Status">
           <MpSelect
             value={status}
-            onValueChange={setStatus}
+            onChange={setStatus}
             options={options}
             editMode="direct"
             clearable
@@ -36,7 +36,7 @@ export default function SelectEmptyValues() {
         <MpFormItem label="Multiple: clear to []">
           <MpSelect
             value={multiple}
-            onValueChange={setMultiple}
+            onChange={setMultiple}
             options={options}
             editMode="direct"
             multiple
@@ -48,7 +48,7 @@ export default function SelectEmptyValues() {
         <MpFormItem label="Single: clear to undefined">
           <MpSelect
             value={optional}
-            onValueChange={setOptional}
+            onChange={setOptional}
             options={options}
             editMode="direct"
             clearable

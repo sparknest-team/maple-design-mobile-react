@@ -10,7 +10,7 @@ export default function DeliveryUpdates() {
   return (
     <label>
       Delivery updates
-      <MpSwitch value={enabled} onValueChange={next => setEnabled(next === true)}
+      <MpSwitch value={enabled} onChange={next => setEnabled(next === true)}
         aria-label="Delivery updates" checkedText="Enabled" uncheckedText="Disabled" />
     </label>
   );
@@ -29,7 +29,7 @@ export default function DeliveryEditor() {
     <section>
       <MpSwitch aria-label="Delivery updates" editMode="popup" clearable emptyValue={null}
         emptyText="Not set" checkedValue="Enabled" uncheckedValue="Disabled"
-        value={setting} onValueChange={setSetting} />
+        value={setting} onChange={setSetting} />
       <p>Current setting</p>
       <MpSwitch readPretty aria-label="Current setting" emptyText="Not set" value={setting} />
     </section>

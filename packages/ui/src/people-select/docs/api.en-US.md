@@ -13,7 +13,7 @@ Consecutive choices accumulate in uncontrolled mode, while the supplied `value` 
 | `multiple` | Enables selecting multiple people. | `boolean` | `false` |
 | `emptyValue` | Value or factory used when clearing the selection. | `PeopleSelectValue \| (() => PeopleSelectValue)` | `undefined` |
 | `emptyValues` | Values treated as unselected empty state, overriding `Form.Item` and `Form`. | `readonly unknown[]` | - |
-| `options` | Array of person records (`value`, `label`, `avatar`, `mobile`, `disabled`) or an async `(query, { signal })` loader. | `readonly PeopleSelectOption[] \| PeopleSelectOptionsLoader` | `undefined` |
+| `options` | Array of person records (`value`, `label`, `avatar`, `mobile`, `disabled`) or an async `(query, { signal })` loader. | `readonly PeopleSelectOption[] \| ((query: string, context: { signal: AbortSignal }) => readonly PeopleSelectOption[] \| Promise<readonly PeopleSelectOption[]>)` | `undefined` |
 | `filterable` | Enables entering a search query. | `boolean` | `true` |
 | `filterOption` | Controls local filtering; remote loaders filter their own results by default. | `boolean \| ((query: string, option: SelectOptionData) => boolean)` | - |
 | `caseSensitive` | Enables case-sensitive local matching. | `boolean` | `false` |
@@ -21,8 +21,6 @@ Consecutive choices accumulate in uncontrolled mode, while the supplied `value` 
 | `searchDelay` | Debounce delay in milliseconds for search notifications and directory loaders. | `number` | `500` |
 | `fallbackOption` | Fallback behavior when a selected ID is absent from the loaded directory; pass a callback to construct a fallback person record. | `boolean \| ((value: string) => PeopleSelectOption)` | `true` |
 | `label` | Static fallback label for an unresolved single selection. | `string` | - |
-| `defaultText` | Fallback placeholder text when empty in label or read mode. | `string` | `'-'` |
-| `isLabel` | Renders the person display directly without an editable field control. | `boolean` | `false` |
 | `showAvatar` | Displays each person's avatar image when available. | `boolean` | `true` |
 | `showPhone` | Shows the phone call action button on person items. | `boolean` | `false` |
 | `showChat` | Shows the chat action button on person items. | `boolean` | `false` |
@@ -51,7 +49,7 @@ In addition to the render props below, `PeopleSelect` supports `Select`'s `prefi
 | `renderOption` | `(person: PeopleSelectOption) => ReactNode` | Customizes each candidate person row. |
 | `renderLabel` | `(person: PeopleSelectOption) => ReactNode` | Customizes each selected person label. |
 | `renderActions` | `(scope: { person: PeopleSelectOption; disabled: boolean }) => ReactNode` | Customizes contact action controls rendered next to a person. |
-| `renderRead` | `(scope: PeopleSelectReadSlotProps) => ReactNode` | Customizes read-pretty or `isLabel` rendering with `{ value, person, people, text }`. |
+| `renderRead` | `(scope: PeopleSelectReadSlotProps) => ReactNode` | Customizes read-pretty rendering with `{ value, person, people, text }`. |
 
 ### PeopleSelect Events
 
@@ -59,7 +57,6 @@ In addition to the render props below, `PeopleSelect` supports `Select`'s `prefi
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: PeopleSelectValue) => void` | Fired with the updated value when selection commits. |
 | `onChange` | `(value: PeopleSelectValue) => void` | Fired with the updated value on selection changes. |
 | `onOpenChange` | `(open: boolean) => void` | Fired when dropdown or popup visibility changes. |
 | `onSearch` | `(query: string) => void` | Fired after the search debounce delay. |
@@ -89,10 +86,8 @@ import {
   type PeopleSelectFallbackOption,
   type PeopleSelectInstance,
   type PeopleSelectOption,
-  type PeopleSelectOptionsLoader,
   type PeopleSelectProps,
   type PeopleSelectReadSlotProps,
-  type PeopleSelectRenderActions,
   type PeopleSelectSlots,
   type PeopleSelectValue,
 } from '@maple-design/ui-react'
@@ -100,10 +95,8 @@ import {
 
 ```ts
 export type PeopleSelectValue = string | string[] | null
-export type PeopleSelectOptionsLoader = OptionsLoader<PeopleSelectOption>
 export type PeopleSelectAction = (person: PeopleSelectOption) => void | Promise<unknown>
 export type PeopleSelectFallbackOption = boolean | ((value: string) => PeopleSelectOption)
-export type PeopleSelectRenderActions = (scope: PeopleSelectActionSlotProps) => ReactNode
 ```
 
 ## CSS Variables

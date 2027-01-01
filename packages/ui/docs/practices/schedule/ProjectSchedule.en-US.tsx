@@ -103,7 +103,7 @@ export default function ProjectSchedule() {
           { label: "Today (Dec 21)", value: "today" },
           { label: "Tomorrow (Dec 22)", value: "tomorrow" },
         ]}
-        onValueChange={(val) => setDayTab(val as typeof dayTab)}
+        onChange={(val) => setDayTab(val as typeof dayTab)}
       />
 
       <MpSpace direction="column" block size="sm">
@@ -155,7 +155,7 @@ export default function ProjectSchedule() {
                   <MpCheckbox
                     checked={chk.checked}
                     disabled={activeShift.done}
-                    onValueChange={(val) => toggleCheck(idx, Boolean(val))}
+                    onChange={(val) => toggleCheck(idx, Boolean(val))}
                   >
                     {chk.label}
                   </MpCheckbox>

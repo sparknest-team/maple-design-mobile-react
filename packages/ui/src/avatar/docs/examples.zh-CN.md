@@ -80,11 +80,11 @@
 
 `objectFit` 控制图片在头像区域内的填充方式。
 
-<demo src="../example/demos/AvatarObjectFit.zh-CN.tsx"></demo>
+<demo src="../example/demos/ObjectFit.zh-CN.tsx"></demo>
 
 ### 加载与回退
 
-`lazy` 开启懒加载，`loading` 指定加载中占位图。失败时可用 `error` 占位图，或使用 `errorContent` 自定义回退内容。
+`lazy` 开启懒加载，`loading` 指定加载中占位图。失败时可用 `error` 占位图，或使用 `errorContent` 自定义回退内容；私有对象存储动态签名头像还可配合 `resolveUrl` 实现无初始 `imageUrl` 按需解析（结合 `lazy` 视口观察）及 403 签名过期单次自动重签重试。
 
 <demo src="../example/demos/ProfileImageFallbackDemo.zh-CN.tsx"></demo>
 

@@ -46,14 +46,13 @@ A native form reset discards pending IME composition input. In direct editing, i
 | --- | --- | --- |
 | `prefix` | `ReactNode` | Leading field content. |
 | `suffix` | `ReactNode` | Trailing field content. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Customizes the clear button control. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Customizes the clear button control. |
 | `renderRead` | `(value: string \| null, text: string) => ReactNode` | Customizes the `readPretty` view. |
 
 ### Textarea Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | Fired with the updated value whenever the model changes. |
 | `onChange` | `(value: string \| null, event: SyntheticEvent<HTMLElement>) => void` | Fired with the component value and synthetic event on edits. |
 | `onCommit` | `(value: string \| null, event: SyntheticEvent<HTMLElement>) => void` | Fired with the committed value and synthetic event on commit. |
 | `onInput` | `(event: FormEvent<HTMLTextAreaElement>) => void` | React callback for the native `<textarea>` input event. |

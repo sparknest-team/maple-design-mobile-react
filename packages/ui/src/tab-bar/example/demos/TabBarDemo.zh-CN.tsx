@@ -3,7 +3,7 @@ import { useState } from "react";
 export default function TabBarDemo() {
   const [active, setActive] = useState<string | number>(0);
   return (
-    <MpTabBar aria-label="应用导航" value={active} onValueChange={setActive} variant="pill">
+    <MpTabBar aria-label="应用导航" value={active} onChange={setActive} variant="pill">
       <MpTabBar.Item
         label="首页"
         renderIcon={

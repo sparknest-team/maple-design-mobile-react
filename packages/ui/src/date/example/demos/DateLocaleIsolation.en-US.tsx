@@ -15,7 +15,7 @@ export default function DateLocaleIsolation() {
       <MpDate
         aria-label="Month-name model"
         value={monthModel}
-        onValueChange={setMonthModel}
+        onChange={setMonthModel}
         valueFormat="YYYY MMMM DD"
         format="YYYY MMMM DD"
       />
@@ -23,7 +23,7 @@ export default function DateLocaleIsolation() {
       <MpDate
         aria-label="Numeric model"
         value={numericModel}
-        onValueChange={setNumericModel}
+        onChange={setNumericModel}
         format="YYYY MMMM DD"
       />
       <p>Numeric model: {String(numericModel ?? "")}</p>

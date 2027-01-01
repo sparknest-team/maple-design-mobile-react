@@ -213,6 +213,11 @@
       "name": "PeopleSelect 人员选择"
     },
     {
+      "id": "map",
+      "group": "data-entry",
+      "name": "Map 地图"
+    },
+    {
       "id": "cascader",
       "group": "data-entry",
       "name": "Cascader 级联选择器"

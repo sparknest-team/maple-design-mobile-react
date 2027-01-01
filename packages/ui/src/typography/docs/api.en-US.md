@@ -15,7 +15,7 @@ Each utility class reads its corresponding `--mp-color-text-*` theme variable:
 
 ### Font Size CSS Variables
 
-Reference the library type scale with CSS `var()`:
+Use the library type scale with CSS `var()`:
 
 | Variable | Default | Use |
 | --- | --- | --- |

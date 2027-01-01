@@ -4,11 +4,14 @@ Import `Avatar` and `AvatarGroup` from `@maple-design/ui-react/avatar` and the s
 
 ### Avatar Props
 
-Without `imageUrl`, pass initials or a custom graphic via `children`. With `imageUrl`, `Avatar` displays the `loading` image (or `children` / a built-in placeholder) while loading, and falls back to `errorContent` (or the `error` image / built-in fallback icon) on failure.
+Without `imageUrl` or `resolveUrl`, pass initials or a custom graphic via `children`. With `imageUrl` or `resolveUrl`, `Avatar` displays the `loading` image (or `children` / a built-in placeholder) while loading, and falls back to `errorContent` (or the `error` image / built-in fallback icon) on failure.
+
+For private object storage (OSS / S3 / MinIO presigned avatar URLs), keep `imageUrl` as a plain string: when an initial short-lived `imageUrl` is present, `Avatar` renders it immediately with zero extra requests and runs a single automatic `resolveUrl({ src })` refresh retry on `<img onError>` (such as 403 expiration) before transitioning to the error fallback and `onError`; when `imageUrl` is omitted (`fileKey`-only records) and `resolveUrl` is provided, `Avatar` renders its loading placeholder and resolves `{ src: undefined }` on mount (or once `IntersectionObserver` enters the viewport when `lazy` is `true`).
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
 | `imageUrl` | Primary image source URL. Changing the URL starts a fresh loading cycle. | `string` | - |
+| `resolveUrl` | Resolves or refreshes a dynamic presigned avatar URL on demand (respecting `lazy` via `IntersectionObserver` when `imageUrl` is omitted) and retries once on 403 load failure. | `(context: { src?: string }) => string \| undefined \| Promise<string \| undefined>` | - |
 | `alt` | Alternative text for the image. | `string` | `""` |
 | `objectFit` | CSS `object-fit` mode for rendered images. | `"fill" \| "contain" \| "cover" \| "none" \| "scale-down"` | `"cover"` |
 | `lazy` | Defers fetching offscreen images using native lazy loading. | `boolean` | `false` |
@@ -80,10 +83,8 @@ import {
   type AvatarGroupInstance,
   type AvatarGroupProps,
   type AvatarInstance,
-  type AvatarObjectFit,
   type AvatarProps,
   type AvatarShape,
-  type AvatarTriggerType,
 } from '@maple-design/ui-react'
 ```
 

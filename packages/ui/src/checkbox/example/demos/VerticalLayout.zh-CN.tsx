@@ -4,7 +4,7 @@ import type { CheckboxValue } from "@maple-design/ui-react/checkbox";
 export default function VerticalLayout() {
   const [value, setValue] = useState<CheckboxValue[] | null>([]);
   return <>
-    <MpCheckbox.Group orientation="vertical" value={value} onValueChange={setValue}>
+    <MpCheckbox.Group orientation="vertical" value={value} onChange={setValue}>
       <MpCheckbox value={0}>吃饭</MpCheckbox>
       <MpCheckbox value={1}>睡觉</MpCheckbox>
     </MpCheckbox.Group>

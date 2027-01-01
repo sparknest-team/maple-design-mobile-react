@@ -4,17 +4,35 @@ import {
   forwardRef,
   useCallback,
   useContext,
+  useEffect,
   useId,
   useImperativeHandle,
   useRef,
   useState,
   type ImgHTMLAttributes,
   type ReactNode,
+  type SyntheticEvent,
 } from "react";
-import { ImageGroupContext } from "./group-state";
+import {
+  ImageGroupContext,
+  type ImageBeforeDownload,
+  type ImageDownloadContext,
+  type ImageResolveUrl,
+  type ImageResolveUrlContext,
+  type ImageUrlAction,
+} from "./group-state";
 import { useRippleRef } from "../ripple";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { imageDefaults } from "../locale/defaults/image";
+import { useI18n } from "../locale/runtime";
 import { DefaultLoader, ErrorIcon } from "./thumbnail-platform";
+
+export type {
+  ImageUrlAction,
+  ImageResolveUrlContext,
+  ImageResolveUrl,
+  ImageDownloadContext,
+  ImageBeforeDownload,
+};
 
 export type ImageFit = "fill" | "contain" | "cover" | "none" | "scale-down";
 export interface ImageSlots {
@@ -27,6 +45,10 @@ export interface ImageSlots {
 }
 export interface ImageInstance {
   showPreview: () => void;
+}
+export interface ThumbnailPreviewState {
+  resolvedSrc?: string;
+  isError: boolean;
 }
 export interface ThumbnailProps
   extends
@@ -48,10 +70,20 @@ export interface ThumbnailProps
   ripple?: boolean;
   block?: boolean;
   previewDisabled?: boolean;
-  previewContent?: ReactNode;
+  resolveUrl?: ImageResolveUrl;
+  beforeDownload?: ImageBeforeDownload;
+  onDownload?: (context: ImageDownloadContext) => void;
+  previewContent?: ReactNode | ((state: ThumbnailPreviewState) => ReactNode);
   onPreviewRequest?: () => void;
 }
 const base = "mp-image";
+function invokeResolver<T>(fn: () => T | Promise<T>): Promise<T> {
+  try {
+    return Promise.resolve(fn());
+  } catch (err) {
+    return Promise.reject(err);
+  }
+}
 function size(value: number | string | undefined) {
   if (
     typeof value === "number" ||
@@ -113,6 +145,9 @@ export const ImageThumbnail = forwardRef<ImageInstance, ThumbnailProps>(
       ripple = false,
       block = true,
       previewDisabled = false,
+      resolveUrl,
+      beforeDownload,
+      onDownload,
       previewContent,
       onPreviewRequest,
       extra,
@@ -133,17 +168,40 @@ export const ImageThumbnail = forwardRef<ImageInstance, ThumbnailProps>(
       "loading",
     );
     const [fallback, setFallback] = useState(false);
-    const [request, setRequest] = useState({ src, fallbackSrc, lazy });
+    const [resolvedThumbSrc, setResolvedThumbSrc] = useState<
+      string | undefined
+    >(undefined);
+    const retriedRef = useRef(false);
+    const cycleRef = useRef(0);
+    const [request, setRequest] = useState({
+      src,
+      fallbackSrc,
+      lazy,
+      resolveUrl,
+      cycle: 0,
+    });
     if (
       request.src !== src ||
       request.fallbackSrc !== fallbackSrc ||
-      request.lazy !== lazy
+      request.lazy !== lazy ||
+      request.resolveUrl !== resolveUrl
     ) {
-      setRequest({ src, fallbackSrc, lazy });
+      setRequest({
+        src,
+        fallbackSrc,
+        lazy,
+        resolveUrl,
+        cycle: request.cycle + 1,
+      });
+      setResolvedThumbSrc(undefined);
       setFallback(false);
       setStatus("loading");
     }
-    const displaySrc = fallback ? fallbackSrc : src;
+    useLayoutEffect(() => {
+      cycleRef.current = request.cycle;
+      retriedRef.current = false;
+    }, [request.cycle]);
+    const displaySrc = fallback ? fallbackSrc : (resolvedThumbSrc ?? src);
     const image = useRef<HTMLImageElement>(null);
     const rippleRef = useRippleRef<HTMLDivElement>({ disabled: !ripple });
     const host = useRef<HTMLDivElement>(null),
@@ -155,29 +213,150 @@ export const ImageThumbnail = forwardRef<ImageInstance, ThumbnailProps>(
       },
       [rippleRef],
     );
+
+    const latestCallbacks = useRef({
+      fallbackSrc,
+      imgOnError: imgProps?.onError,
+      onError,
+    });
+    useLayoutEffect(() => {
+      latestCallbacks.current = {
+        fallbackSrc,
+        imgOnError: imgProps?.onError,
+        onError,
+      };
+    });
+
+    useEffect(() => {
+      if (src || !resolveUrl) return;
+      let cancelled = false;
+      const cycle = cycleRef.current;
+      const runResolve = () => {
+        invokeResolver(() =>
+          resolveUrl({
+            src: undefined,
+            action: "thumbnail",
+          }),
+        )
+          .then(
+            (nextUrl) => {
+              if (cancelled || cycleRef.current !== cycle) return;
+              if (typeof nextUrl === "string" && nextUrl.length > 0) {
+                setResolvedThumbSrc(nextUrl);
+                setStatus("loading");
+              } else if (latestCallbacks.current.fallbackSrc) {
+                setFallback(true);
+                setStatus("loading");
+              } else {
+                setStatus("error");
+                const evt = {
+                  type: "error",
+                  target: image.current,
+                  currentTarget: image.current,
+                  nativeEvent: new Event("error"),
+                } as unknown as SyntheticEvent<HTMLImageElement>;
+                latestCallbacks.current.imgOnError?.(evt);
+                latestCallbacks.current.onError?.(evt);
+              }
+            },
+            () => {
+              if (cancelled || cycleRef.current !== cycle) return;
+              if (latestCallbacks.current.fallbackSrc) {
+                setFallback(true);
+                setStatus("loading");
+              } else {
+                setStatus("error");
+                const evt = {
+                  type: "error",
+                  target: image.current,
+                  currentTarget: image.current,
+                  nativeEvent: new Event("error"),
+                } as unknown as SyntheticEvent<HTMLImageElement>;
+                latestCallbacks.current.imgOnError?.(evt);
+                latestCallbacks.current.onError?.(evt);
+              }
+            },
+          );
+      };
+      if (lazy) {
+        const node = host.current;
+        const win =
+          node?.ownerDocument.defaultView ??
+          (typeof window !== "undefined" ? window : undefined);
+        const IO =
+          win?.IntersectionObserver ??
+          (typeof IntersectionObserver !== "undefined"
+            ? IntersectionObserver
+            : undefined);
+        if (IO && node) {
+          const observer = new IO((entries) => {
+            if (
+              entries.some(
+                (entry) => entry.isIntersecting || entry.intersectionRatio > 0,
+              )
+            ) {
+              observer.disconnect();
+              runResolve();
+            }
+          });
+          observer.observe(node);
+          return () => {
+            cancelled = true;
+            observer.disconnect();
+          };
+        }
+      }
+      runResolve();
+      return () => {
+        cancelled = true;
+      };
+    }, [src, lazy, resolveUrl]);
+
     const group = useContext(ImageGroupContext),
       register = group?.register;
-    const url = previewSrc || src || "";
+    const url = previewSrc || resolvedThumbSrc || src || "";
+    const handlersRef = useRef({ resolveUrl, beforeDownload, onDownload });
+    useLayoutEffect(() => {
+      handlersRef.current = { resolveUrl, beforeDownload, onDownload };
+    });
     useLayoutEffect(() => {
       if (register && !previewDisabled && host.current)
-        return register({ id, url, element: host.current });
+        return register({
+          id,
+          url,
+          element: host.current,
+          get resolveUrl() {
+            return handlersRef.current.resolveUrl;
+          },
+          get beforeDownload() {
+            return handlersRef.current.beforeDownload;
+          },
+          get onDownload() {
+            return handlersRef.current.onDownload;
+          },
+        });
     }, [register, id, url, previewDisabled]);
     const requestPreview = useCallback(() => {
       if (group) group.preview(id);
       else onPreviewRequest?.();
     }, [group, id, onPreviewRequest]);
     const held = useRef(false);
+    const isError = status === "error";
     const canPreview =
       !previewDisabled &&
-      !!(previewSrc || src) &&
-      status !== "error" &&
+      !isError &&
+      Boolean(previewSrc || resolvedThumbSrc || src || resolveUrl) &&
       Boolean(group || onPreviewRequest) &&
       !group?.dataMode;
     useLayoutEffect(() => {
       held.current = false;
     }, [canPreview, src]);
     useLayoutEffect(() => {
-      if (image.current?.complete && image.current.naturalWidth > 0)
+      if (
+        displaySrc &&
+        image.current?.complete &&
+        image.current.naturalWidth > 0
+      )
         setStatus("loaded");
     }, [request, displaySrc]);
     useImperativeHandle(
@@ -192,7 +371,7 @@ export const ImageThumbnail = forwardRef<ImageInstance, ThumbnailProps>(
     const merged = { ...attrs, ...imgProps };
     const resolvedAlt =
       alt ?? imgProps?.alt ?? description ?? loadDescription ?? "";
-    const { t } = useI18n();
+    const { t } = useI18n(imageDefaults);
     const previewLabel = t("image.preview", "预览图片");
     const accessibleName =
       merged["aria-label"] ??
@@ -206,6 +385,10 @@ export const ImageThumbnail = forwardRef<ImageInstance, ThumbnailProps>(
       (hideFooter === "never" || (!hideFooter && status === "loaded")) ? (
         <ImageFooter {...{ title, description, extra, footerClass }} />
       ) : null;
+    const renderedPreview =
+      typeof previewContent === "function"
+        ? previewContent({ resolvedSrc: resolvedThumbSrc, isError })
+        : previewContent;
     return (
       <div
         ref={rootRef}
@@ -230,7 +413,13 @@ export const ImageThumbnail = forwardRef<ImageInstance, ThumbnailProps>(
           <img
             {...merged}
             ref={image}
-            key={JSON.stringify([src, fallbackSrc, lazy, fallback])}
+            key={JSON.stringify([
+              src,
+              resolvedThumbSrc,
+              fallbackSrc,
+              lazy,
+              fallback,
+            ])}
             className={[base + "__image", imgProps?.className]
               .filter(Boolean)
               .join(" ")}
@@ -248,7 +437,52 @@ export const ImageThumbnail = forwardRef<ImageInstance, ThumbnailProps>(
               onLoad?.(e);
             }}
             onError={(e) => {
-              if (!fallback && fallbackSrc && fallbackSrc !== src) {
+              const currentSrc = displaySrc;
+              if (!fallback && resolveUrl && !retriedRef.current) {
+                retriedRef.current = true;
+                const cycle = cycleRef.current;
+                setStatus("loading");
+                invokeResolver(() =>
+                  resolveUrl({
+                    src: currentSrc,
+                    action: "thumbnail",
+                  }),
+                ).then(
+                    (nextUrl) => {
+                      if (cycleRef.current !== cycle) return;
+                      if (
+                        typeof nextUrl === "string" &&
+                        nextUrl.length > 0 &&
+                        nextUrl !== currentSrc
+                      ) {
+                        setResolvedThumbSrc(nextUrl);
+                        setStatus("loading");
+                        return;
+                      }
+                      if (fallbackSrc && fallbackSrc !== currentSrc) {
+                        setFallback(true);
+                        setStatus("loading");
+                      } else {
+                        setStatus("error");
+                      }
+                      latestCallbacks.current.imgOnError?.(e);
+                      latestCallbacks.current.onError?.(e);
+                    },
+                    () => {
+                      if (cycleRef.current !== cycle) return;
+                      if (fallbackSrc && fallbackSrc !== currentSrc) {
+                        setFallback(true);
+                        setStatus("loading");
+                      } else {
+                        setStatus("error");
+                      }
+                      latestCallbacks.current.imgOnError?.(e);
+                      latestCallbacks.current.onError?.(e);
+                    },
+                  );
+                return;
+              }
+              if (!fallback && fallbackSrc && fallbackSrc !== currentSrc) {
                 setFallback(true);
                 setStatus("loading");
               } else setStatus("error");
@@ -325,7 +559,7 @@ export const ImageThumbnail = forwardRef<ImageInstance, ThumbnailProps>(
           {footerPosition === "inner" && footer}
         </div>
         {footerPosition === "outer" && footer}
-        {previewContent}
+        {renderedPreview}
       </div>
     );
   },

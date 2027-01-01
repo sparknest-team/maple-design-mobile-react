@@ -1,6 +1,6 @@
 ## API
 
-从 `@maple-design/ui-react/row` 导入 `Row` 及类型 `RowProps`、`RowGutter`、`RowAlign`、`RowJustify`、`RowInstance`，从 `@maple-design/ui-react/row/style` 导入样式。
+从 `@maple-design/ui-react/row` 导入 `Row` 及类型 `RowProps`、`RowGutter`、`RowInstance`，从 `@maple-design/ui-react/row/style` 导入样式。
 
 ### Row Props
 
@@ -29,10 +29,8 @@
 ```ts
 import {
   Row,
-  type RowAlign,
   type RowGutter,
   type RowInstance,
-  type RowJustify,
   type RowProps,
 } from '@maple-design/ui-react'
 ```

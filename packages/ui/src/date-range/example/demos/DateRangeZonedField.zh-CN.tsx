@@ -38,7 +38,7 @@ export default function DateRangeZonedField() {
       <p style={{ margin: 0, lineHeight: 1.6 }}>原有日期范围：检查整月日历和底部确认区，面板不应被限制为半屏。</p>
       <MpDateRange
         value={days}
-        onValueChange={setDays}
+        onChange={setDays}
         aria-label="普通日期范围"
         interactiveMode={mode}
         timeZone={zone}
@@ -54,7 +54,7 @@ export default function DateRangeZonedField() {
           size="sm"
           options={["Asia/Shanghai", "America/New_York", "UTC", "Australia/Lord_Howe"]}
           value={zone}
-          onValueChange={next => {
+          onChange={next => {
             if (typeof next === "string") setZone(next);
           }}
         />
@@ -70,7 +70,7 @@ export default function DateRangeZonedField() {
             { label: "单行周日历", value: "line" },
           ]}
           value={mode}
-          onValueChange={next => {
+          onChange={next => {
             if (next === "page" || next === "scroll" || next === "line") setMode(next);
           }}
         />
@@ -87,7 +87,7 @@ export default function DateRangeZonedField() {
             { label: "两端锁定", value: "both" },
           ]}
           value={lock}
-          onValueChange={next => {
+          onChange={next => {
             if (next === "none" || next === "start" || next === "end" || next === "both") setLock(next);
           }}
         />
@@ -116,7 +116,7 @@ export default function DateRangeZonedField() {
       </MpSpace>
       <MpDateRange
         value={range}
-        onValueChange={setRange}
+        onChange={setRange}
         aria-label="跨时区行程"
         valueFormat="timestamp"
         showTime

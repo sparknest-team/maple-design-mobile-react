@@ -3,7 +3,8 @@ import { useId, useState, type MouseEvent, type ReactNode } from "react";
 import { IconTrashCan } from "@maple-design/icons-react/icon-trash-can";
 import { createPortal } from "react-dom";
 import { Button } from "../button";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { fieldDefaults } from "../locale/defaults/field";
+import { useI18n } from "../locale/runtime";
 import { Popup, type PopupProps } from "../popup";
 
 interface SelectedItem {
@@ -33,7 +34,7 @@ export function SelectedOptions<Item extends SelectedItem>({
 }: SelectedOptionsProps<Item>) {
   const [open, setOpen] = useState(false);
   const id = useId();
-  const { t } = useI18n();
+  const { t } = useI18n(fieldDefaults);
   const count = (t("fieldPresentation.selectionCount") ?? "{count}").replace("{count}", String(items.length)) +
     (limit ? ` / ${limit}` : "");
   return <>

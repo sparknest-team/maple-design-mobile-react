@@ -2,7 +2,7 @@
 
 从 `@maple-design/ui-react/date-range` 导入 `DateRange`、`DateRangePicker` 及其属性类型（`DateRangeProps`、`DateRangePickerProps`、`DateRangeInstance`），从 `@maple-design/ui-react/date-range/style` 导入组件样式。
 
-字段只要显式传入 `value` 属性就进入受控模式（即使值为 `undefined`）；非受控用法省略 `value` 并设置 `defaultValue`。
+传入已定义的 `value`（`value !== undefined`，受控空值可用 `null`）即进入受控模式；非受控用法省略 `value` 并设置 `defaultValue`。
 
 同时设置 `rangeGrouping="endpoint"` 和 `showTime` 时，未选日期的空端点只显示「选择开始」或「选择结束」，为当前端点选定日期后底部按钮才显示该端点的时间；在 `part` 模式下日历底部按钮显示起止时间（无可显示时间时显示「选择时间」），进入时间视图后底部按钮显示对应日期，点击可保留选值并返回日历。弹层模式下，若结束时间早于开始时间，底部操作区上方会显示提示，修正范围后即可确认。
 
@@ -62,7 +62,7 @@
 | `renderSeparator` | `() => ReactNode` | 自定义起止端点之间的分隔节点，优先级高于 `separator`。 |
 | `renderSelected` | `() => ReactNode` | 自定义字段内已选范围的展示内容。 |
 | `renderSuffixIcon` | `(scope: { focus: boolean; popupOpen: boolean }) => ReactNode` | 自定义尾部日历/展开图标。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空图标按钮，需透传 `scope.buttonProps`。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义清空图标按钮，需透传 `scope.buttonProps`。 |
 | `renderRead` | `(scope: { value: DateSelection; text: string }) => ReactNode` | 自定义 `readPretty` 阅读态渲染。 |
 | `prefix` | `ReactNode` | 直输字段前置装饰节点。 |
 | `suffix` | `ReactNode` | 直输字段后置装饰节点。 |
@@ -73,7 +73,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: DateSelection) => void` | 已提交范围模型值更新时触发。 |
 | `onChange` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | 已提交范围值变化时触发。 |
 | `onSelect` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | 草稿端点选择变化时触发。 |
 | `onOpenChange` | `(open: boolean) => void` | 编辑层展开或关闭请求时触发。 |
@@ -133,11 +132,9 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: DateSelection) => void` | 已提交范围模型更新时触发。 |
 | `onChange` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | 已提交范围值变化时触发。 |
 | `onSelect` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | 范围草稿选择变动时触发。 |
 | `onConfirm` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | 有效范围确认提交时触发。 |
-| `onPickerValueUpdate` | `(value: DateSelection) => void` | 日历视口翻页时首先触发，报告拟展示视口日期。 |
 | `onPickerValueChange` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | 日历视口切换时触发，提供日期对象与显示文本。 |
 | `onSelectShortcut` | `(shortcut: DateShortcut) => void` | 成功激活某个有效快捷项时触发。 |
 
@@ -168,7 +165,7 @@ import {
   type DateRangeType,
   type DateRules,
   type DateSide,
-  type DateSuffixIconScope,
+  type DateSuffixIconSlotProps,
   type DateValue,
   type DateValueOptions,
   type DateWheelOptions,

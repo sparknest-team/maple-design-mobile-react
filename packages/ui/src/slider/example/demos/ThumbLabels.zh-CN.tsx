@@ -12,7 +12,7 @@ export default function ThumbLabels() {
   return <div style={{ ...sectionStyle, display: "grid", gap: 24 }}>
     <section style={sectionStyle} data-comparison-scene="custom-btn">
       <h4 style={headingStyle}>自定义拇指</h4>
-      <MpSlider value={pair} onValueChange={setPair} range activeColor="#52af77"
+      <MpSlider value={pair} onChange={setPair} range activeColor="#52af77"
         renderButton={({ currentValue }) => <div style={{
           boxSizing: "content-box", width: 24, height: 24, border: "1px solid #52af77",
           color: "#52af77", margin: "0 -12px", display: "flex", alignItems: "center",
@@ -21,9 +21,9 @@ export default function ThumbLabels() {
     </section>
     <section style={sectionStyle} data-comparison-scene="show-label">
       <h4 style={headingStyle}>提示</h4>
-      <MpSlider value={hidden} onValueChange={setHidden} showTooltip={false} />
-      <MpSlider value={automatic} onValueChange={setAutomatic} />
-      <MpSlider value={always} onValueChange={setAlways} showTooltip="always" />
+      <MpSlider value={hidden} onChange={setHidden} showTooltip={false} />
+      <MpSlider value={automatic} onChange={setAutomatic} />
+      <MpSlider value={always} onChange={setAlways} showTooltip="always" />
     </section>
   </div>;
 }

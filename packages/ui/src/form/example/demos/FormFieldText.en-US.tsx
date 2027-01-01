@@ -42,24 +42,24 @@ export default function FormFieldText() {
         <MpForm.Item layout="vertical" label="Field presentation">
           <MpRadioGroup aria-label="Field presentation" options={presentations}
             variant="enclosed" size="sm" value={editMode} editMode="direct"
-            onValueChange={mode => {
+            onChange={mode => {
               if (mode === "direct" || mode === "popup") setEditMode(mode);
             }}/>
         </MpForm.Item>
         <MpForm model={model} editMode={editMode}>
           <MpForm.Item field="name" label="Single-line text">
-            <MpInput value={model.name} onValueChange={name => setModel(previous => ({ ...previous, name }))}/>
+            <MpInput value={model.name} onChange={name => setModel(previous => ({ ...previous, name }))}/>
           </MpForm.Item>
           <MpForm.Item field="notes" label="Multiline text">
-            <MpTextarea value={model.notes} onValueChange={notes => setModel(previous => ({ ...previous, notes }))}/>
+            <MpTextarea value={model.notes} onChange={notes => setModel(previous => ({ ...previous, notes }))}/>
           </MpForm.Item>
           <MpForm.Item field="count" label="Quantity">
             <MpInputNumber min={0} max={100} value={model.count}
-              onValueChange={count => setModel(previous => ({ ...previous, count }))}/>
+              onChange={count => setModel(previous => ({ ...previous, count }))}/>
           </MpForm.Item>
           <MpForm.Item field="code" label="Verification code">
             <MpVerificationCode aria-label="Six-digit verification code" length={6} value={model.code}
-              onValueChange={code => setModel(previous => ({ ...previous, code }))}/>
+              onChange={code => setModel(previous => ({ ...previous, code }))}/>
           </MpForm.Item>
         </MpForm>
         <pre aria-label="Current model" style={outputStyle}>{JSON.stringify(model, null, 2)}</pre>

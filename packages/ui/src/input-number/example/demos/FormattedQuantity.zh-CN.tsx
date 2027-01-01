@@ -8,7 +8,7 @@ export default function FormattedQuantity() {
   return (
     <MpInputNumber
       value={value}
-      onValueChange={setValue}
+      onChange={setValue}
       formatter={formatter}
       parser={parser}
       clearable

@@ -14,7 +14,7 @@ export default function EmptyMarkers() {
         <MpFormItem field="quantity" label="Quantity">
           <MpInputNumber
             value={model.quantity}
-            onValueChange={setQuantity}
+            onChange={setQuantity}
             editMode="direct"
             clearable
             emptyValues={[null, undefined, -1]}
@@ -34,7 +34,7 @@ export default function EmptyMarkers() {
         <MpFormItem label="Clear restores valid zero">
           <MpInputNumber
             value={restored}
-            onValueChange={setRestored}
+            onChange={setRestored}
             editMode="direct"
             clearable
             emptyValue={0}

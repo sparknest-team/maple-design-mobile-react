@@ -22,7 +22,7 @@ export default function StepsAppearance() {
             size="sm"
             options={[...statuses]}
             value={status}
-            onValueChange={(value) => setStatus(value as typeof status)}
+            onChange={(value) => setStatus(value as typeof status)}
           />
         </MpFormItem>
         <MpFormItem layout="vertical" size="sm" label="size">
@@ -32,7 +32,7 @@ export default function StepsAppearance() {
             size="sm"
             options={[...sizes]}
             value={size}
-            onValueChange={(next) => setSize(next as typeof size)}
+            onChange={(next) => setSize(next as typeof size)}
           />
         </MpFormItem>
       </MpForm>
@@ -44,7 +44,7 @@ export default function StepsAppearance() {
         aria-label="Compare configuration"
         options={["status", "size"]}
         value={axis}
-        onValueChange={(next) => setAxis(String(next))}
+        onChange={(next) => setAxis(String(next))}
       />
       <div
         style={{
@@ -73,7 +73,7 @@ export default function StepsAppearance() {
               </code>
             </p>
             <MpSteps
-              modelValue={2}
+              value={1}
               contentPlacement="bottom"
               status={sample.status}
               size={sample.size}

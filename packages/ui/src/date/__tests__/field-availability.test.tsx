@@ -41,15 +41,15 @@ it("keeps a partially disabled range open until both endpoints are disabled", ()
 it("asks a controlled date panel to close once and respects the owner's state", () => {
   const onOpenChange = vi.fn(), otherHandler = vi.fn(), change = vi.fn();
   const view = render(<DateField editMode="direct" open value="2026-12-01"
-    onOpenChange={onOpenChange} onValueChange={change} />);
+    onOpenChange={onOpenChange} onChange={change} />);
   view.rerender(<DateField editMode="direct" open disabled value="2026-12-01"
-    onOpenChange={onOpenChange} onValueChange={change} />);
+    onOpenChange={onOpenChange} onChange={change} />);
   expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false);
   view.rerender(<DateField editMode="direct" open disabled value="2026-12-01"
-    onOpenChange={otherHandler} onValueChange={change} />);
+    onOpenChange={otherHandler} onChange={change} />);
   expect(otherHandler).not.toHaveBeenCalled();
   view.rerender(<DateField editMode="direct" open value="2026-12-01"
-    onOpenChange={otherHandler} onValueChange={change} />);
+    onOpenChange={otherHandler} onChange={change} />);
   expect(view.getByRole("dialog")).toBeTruthy();
   expect(change).not.toHaveBeenCalled();
 });
@@ -58,7 +58,7 @@ it("asks a controlled date panel to close once and respects the owner's state", 
 it("discards the direct date calendar draft when its native fieldset becomes disabled", async () => {
   const open = vi.fn(), update = vi.fn();
   const view = render(<fieldset><DateField editMode="direct" aria-label="Travel date"
-    defaultValue="2026-12-02" onOpenChange={open} onValueChange={update} /></fieldset>);
+    defaultValue="2026-12-02" onOpenChange={open} onChange={update} /></fieldset>);
   const group = view.container.querySelector("fieldset")!;
   const input = view.getByRole("combobox", { name: "Travel date" }) as HTMLInputElement;
   fireEvent.keyDown(input, { key: "ArrowDown" });
@@ -82,7 +82,7 @@ it("discards the direct date calendar draft when its native fieldset becomes dis
   fireEvent.keyDown(input, { key: "ArrowDown" });
   fireEvent.click(within(view.getByRole("dialog")).getByRole("button", { name: "2026-12-04" }));
   fireEvent.click(within(view.getByRole("dialog")).getByRole("button", { name: "确认" }));
-  expect(update).toHaveBeenCalledExactlyOnceWith("2026-12-04");
+  expect(update.mock.calls.map(([v]) => v)).toEqual(["2026-12-04"]);
 });
 
 it("discards the direct date range text draft without disabling the first legend", async () => {
@@ -91,7 +91,7 @@ it("discards the direct date range text draft without disabling the first legend
     <legend><DateField editMode="direct" aria-label="Legend date" defaultValue="2026-12-02"
       onOpenChange={legendOpen} /></legend>
     <DateRange editMode="direct" aria-label="Range" defaultValue={["2026-12-02", "2026-12-05"]}
-      onValueChange={update} onOpenChange={open} />
+      onChange={update} onOpenChange={open} />
   </fieldset>);
   const group = view.container.querySelector("fieldset")!;
   const input = view.getAllByRole("combobox", { name: "Range" })[0] as HTMLInputElement;

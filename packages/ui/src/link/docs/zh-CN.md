@@ -8,7 +8,7 @@ import { useState } from "react";
 export default function GuideLink() {
   const [enabled, setEnabled] = useState(true);
   return <MpSpace direction="column" align="flex-start">
-    <MpCheckbox checked={enabled} onValueChange={next => setEnabled(next === true)}>启用指南链接</MpCheckbox>
+    <MpCheckbox checked={enabled} onChange={next => setEnabled(next === true)}>启用指南链接</MpCheckbox>
     <MpLink href="https://zh-hans.react.dev/learn" target="_blank" rel="noopener noreferrer"
       icon disabled={!enabled} status="primary" underline="hover">React 指南</MpLink>
   </MpSpace>;

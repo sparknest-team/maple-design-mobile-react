@@ -19,7 +19,7 @@ export default function RippleCounter() {
   const slowRef = useRippleRef<HTMLDivElement>({ disabled });
   return (
     <div>
-      <MpCheckbox checked={disabled} onValueChange={(next) => setDisabled(next === true)}>
+      <MpCheckbox checked={disabled} onChange={(next) => setDisabled(next === true)}>
         Disable this ripple
       </MpCheckbox>
       <MpRipple color="#4278cc" disabled={disabled}>

@@ -11,10 +11,10 @@ export default function DateRangeInteractionStates() {
   return (
     <MpSpace direction="column" size={16}>
       <MpSpace wrap>
-        <MpCheckbox editMode="direct" checked={readonly} onValueChange={next => setReadonly(next === true)}>
+        <MpCheckbox editMode="direct" checked={readonly} onChange={next => setReadonly(next === true)}>
           readonly
         </MpCheckbox>
-        <MpCheckbox editMode="direct" checked={danger} onValueChange={next => setDanger(next === true)}>
+        <MpCheckbox editMode="direct" checked={danger} onChange={next => setDanger(next === true)}>
           danger
         </MpCheckbox>
       </MpSpace>
@@ -22,7 +22,7 @@ export default function DateRangeInteractionStates() {
         aria-label="交互状态对比"
         editMode="popup"
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         valueFormat="YYYY-MM-DD"
         readOnly={readonly}
         status={danger ? "danger" : undefined}

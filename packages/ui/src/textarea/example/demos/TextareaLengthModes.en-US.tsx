@@ -9,7 +9,7 @@ export default function DemoTextareaLengthModes() {
       </p>
       <MpTextarea
         value={limitedValue}
-        onValueChange={(next) => setLimitedValue(next ?? "")}
+        onChange={(next) => setLimitedValue(next ?? "")}
         clearable
         maxLength={100}
         showWordLimit

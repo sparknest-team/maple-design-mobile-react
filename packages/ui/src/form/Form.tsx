@@ -2,7 +2,8 @@
 import { IconQuestionCircle } from "@maple-design/icons-react/icon-question-circle";
 import { formProps, formItemProps } from "./props";
 import { observeValidation } from "./observe-validation";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { miscDefaults } from "../locale/defaults/misc";
+import { useI18n } from "../locale/runtime";
 import { useNativeLabel } from "./use-native-label";
 import { focusExplicitSlider } from "./focus-explicit-label";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
@@ -203,7 +204,7 @@ const ItemRoot = forwardRef<FormItemInstance, FormItemProps>(function FormItem({
   const readModel = form?.readModel;
   const textLabel = typeof label === "string" ? label : "";
   const empties = emptyValues ?? parent.emptyValues;
-  const requiredMessage = useI18n().t("form.required", "#{field}不能为空");
+  const requiredMessage = useI18n(miscDefaults).t("form.required", "#{field}不能为空");
   const fieldEmptyValues = useRef(new Set<() => readonly unknown[] | undefined>());
   const registerEmptyValues = useCallback((read: () => readonly unknown[] | undefined) => {
     fieldEmptyValues.current.add(read);
@@ -457,7 +458,7 @@ const FormRoot = forwardRef<FormInstance, FormProps>(function Form({
   labelAlign, contentAlign, labelColProps, wrapperColProps, labelColStyle, wrapperColStyle, labelColFlex,
   id, autoLabelWidth, itemDivider, className, children, model, scrollToError, scrollToErrorOffsetY, onModelChange, rules, onReset, onSubmit, onSubmitSuccess, onSubmitFailed, ...attrs
 }, ref) {
-  const editingMessage = useI18n().t("form.editing", "请先完成当前字段编辑");
+  const editingMessage = useI18n(miscDefaults).t("form.editing", "请先完成当前字段编辑");
   const submitCallbacks = useRef({ onSubmit, onSubmitSuccess, onSubmitFailed });
   useInsertionEffect(() => {
     submitCallbacks.current = { onSubmit, onSubmitSuccess, onSubmitFailed };

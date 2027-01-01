@@ -55,7 +55,7 @@ export default function IconCatalog() {
         clearable
         suffix={<MIconSearch style={{ marginLeft: 6 }} />}
         style={{ width: "auto", margin: "6px 8px 22px" }}
-        onValueChange={value => setQuery(value ?? "")}
+        onChange={value => setQuery(value ?? "")}
       />
       {!buckets.size && <p style={{ margin: "0 8px" }}>没有匹配的图标。</p>}
       {groups.map(([group]) => {

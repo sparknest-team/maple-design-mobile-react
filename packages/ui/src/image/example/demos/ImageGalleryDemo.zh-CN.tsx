@@ -5,7 +5,7 @@ const images = [
 ];
 export default function ImageGalleryDemo() {
   const [open, setOpen] = useState(false);
-  const [current, setCurrent] = useState(2);
+  const [current, setCurrent] = useState(1);
   return (
     <MpSpace direction="column" size={16}>
       <p>默认在 body 全屏预览；切换缓存图片不重复等待加载。</p>
@@ -16,7 +16,7 @@ export default function ImageGalleryDemo() {
         open={open}
         onOpenChange={setOpen}
         value={current}
-        onValueChange={setCurrent}
+        onChange={setCurrent}
         images={images}
         loop={false}
         previewedImgProps={{ alt: "猫" }}

@@ -15,7 +15,7 @@ export default function OverlayDemo() {
           aria-label="Basic usage"
           editMode="direct"
           value={basic}
-          onValueChange={(value) => setBasic(value === true)}
+          onChange={(value) => setBasic(value === true)}
         />
         <MpCard
           ref={setBasicHost}
@@ -27,7 +27,7 @@ export default function OverlayDemo() {
           aria-label="Advanced configuration"
           editMode="direct"
           value={configured}
-          onValueChange={(value) => setConfigured(value === true)}
+          onChange={(value) => setConfigured(value === true)}
         />
         <MpCard
           ref={setConfiguredHost}

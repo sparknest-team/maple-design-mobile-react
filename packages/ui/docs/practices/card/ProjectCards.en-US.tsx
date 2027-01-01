@@ -66,7 +66,7 @@ export default function ProjectCards({ detailHref }: { detailHref?: (id: string)
         aria-label="Search terminals"
         value={keyword}
         placeholder="Search terminal name or ID"
-        onValueChange={(val) => setKeyword(val ?? "")}
+        onChange={(val) => setKeyword(val ?? "")}
       />
 
       <MpRadioGroup
@@ -79,7 +79,7 @@ export default function ProjectCards({ detailHref }: { detailHref?: (id: string)
           { label: "Starred", value: "star" },
           { label: "High load", value: "High load" },
         ]}
-        onValueChange={(val) => setFilter(String(val ?? "all"))}
+        onChange={(val) => setFilter(String(val ?? "all"))}
       />
 
       {filtered.length === 0 ? (

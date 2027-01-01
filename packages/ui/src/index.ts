@@ -11,10 +11,9 @@ export type {
   ButtonLoadingMode,
   ButtonGroupProps,
   ButtonGroupInstance,
-  LoadingType,
 } from "./button";
 export { componentSizes, controlShapes, buttonShapes, semanticStatuses } from "./utils/constants";
-export type { ComponentSize, ControlShape, SemanticStatus } from "./utils/constants";
+export type { ComponentSize, SemanticStatus } from "./utils/constants";
 
 export {
   Input,
@@ -34,6 +33,7 @@ export type {
   InputType,
   InputVariant,
   InputMaxLength,
+  InputClearIconSlotProps,
   InputEmits, InputSlots, InputExpose, InputGroupSlots,
   InputPasswordEmits, InputPasswordSlots, InputPasswordExpose,
 } from "./input";
@@ -146,6 +146,7 @@ export * from "./nav-menu";
 export * from "./table";
 
 export * from "./people-select";
+export * from "./map";
 export { _LoadingComponent, loadingProps } from "./loading";
 export { _ThemesComponent } from "./themes";
 

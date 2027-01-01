@@ -20,7 +20,7 @@ export default function WheelLimits() {
       </MpButton>
       <MpTime
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         format="HH:mm:ss"
         min="10:30:38"
         max="11:30:02"

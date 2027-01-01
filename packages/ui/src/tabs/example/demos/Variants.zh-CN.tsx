@@ -17,7 +17,7 @@ export default function Variants() {
             aria-label="样式变体"
             value={variant}
             options={variants}
-            onValueChange={next => setVariant(next as TabsVariant)}
+            onChange={next => setVariant(next as TabsVariant)}
           />
         </div>
         <div style={{ display: "grid", gap: 8 }}>
@@ -26,7 +26,7 @@ export default function Variants() {
             aria-label="尺寸"
             value={size}
             options={[...sizes]}
-            onValueChange={next => setSize(next as (typeof sizes)[number])}
+            onChange={next => setSize(next as (typeof sizes)[number])}
           />
         </div>
       </div>

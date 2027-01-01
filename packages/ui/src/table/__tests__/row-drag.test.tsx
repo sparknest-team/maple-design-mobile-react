@@ -48,7 +48,7 @@ const data = ["North","East","West","South"].map(name=>({key:name,name}));
 it("previews a move on page two and reports both the page and full order without mutating the owner", () => {
   const change = vi.fn();
   const view = render(<Table data={data} columns={columns} draggable={{}} onChange={change}
-    pagination={{modelValue:2,pageSize:2}}/>);
+    pagination={{value:2,pageSize:2}}/>);
   const source=view.getByText("West").closest("tr")!, target=view.getByText("South").closest("tr")!;
   fireEvent.dragStart(source);
   fireEvent.dragEnter(target);

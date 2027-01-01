@@ -24,7 +24,7 @@ export default function SelectMenuLifecycle() {
       <div hidden={!active} style={{ display: active ? "contents" : "none" }}>
         <MpSelect
           value={value}
-          onValueChange={setValue}
+          onChange={setValue}
           open={active && open}
           onOpenChange={(next) => {
             if (active) setOpen(next);

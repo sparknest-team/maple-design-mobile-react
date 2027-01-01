@@ -2,7 +2,8 @@
 import dayjs from "dayjs";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import type { Month } from "../locale/types";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { dateDefaults } from "../locale/defaults/date";
+import { useI18n } from "../locale/runtime";
 import {
   parseDateValue,
   resolveDateClock,
@@ -48,7 +49,7 @@ export interface DateWheelProps extends DateRules {
 }
 
 export function DateWheel(props: DateWheelProps) {
-  const { t, message } = useI18n();
+  const { t, message } = useI18n(dateDefaults);
   const monthsDict = message("datePickerMonthDict");
   const [now] = useState(() => new Date());
   const [timeView, setTime] = useState(false);
@@ -426,7 +427,7 @@ export interface PeriodMultipleWheelProps {
 }
 
 export function PeriodMultipleWheel(props: PeriodMultipleWheelProps) {
-  const { t, message } = useI18n();
+  const { t, message } = useI18n(dateDefaults);
   const monthsDict = message("datePickerMonthDict");
   const pad = (n: number) => String(n).padStart(2, "0");
   const parseAnchor = (raw?: string) => {

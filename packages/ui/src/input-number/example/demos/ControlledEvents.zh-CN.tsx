@@ -18,7 +18,7 @@ export default function ControlledEvents() {
           clearable
           modelEvent="input"
           onInput={(next) => log("input", next)}
-          onValueChange={(next) => {
+          onChange={(next) => {
             setValue(next);
             log("update", next);
           }}
@@ -30,7 +30,7 @@ export default function ControlledEvents() {
         固定受控值，父组件不接受更新
         <MpInputNumber
           value={5}
-          onValueChange={(next) => log("rejected", next)}
+          onChange={(next) => log("rejected", next)}
         />
       </label>
       <p>

@@ -2,7 +2,7 @@
 
 Import `Date`, `DatePicker`, and their types (`DateProps`, `DatePickerProps`, `DateInstance`) from `@maple-design/ui-react/date`. Import `@maple-design/ui-react/date/style` for component styles.
 
-Supplying the `value` prop on the field opts into controlled mode even when its value is `undefined`; omit `value` and pass `defaultValue` for uncontrolled usage. When `showTime` is enabled, changing only the date in the calendar or wheel preserves the existing hours, minutes, seconds, and milliseconds.
+Supplying a defined `value` (`value !== undefined`; use `null` for an empty controlled value) opts the field into controlled mode; omit `value` and pass `defaultValue` for uncontrolled usage. When `showTime` is enabled, changing only the date in the calendar or wheel preserves the existing hours, minutes, seconds, and milliseconds.
 
 ### Date Props
 
@@ -56,7 +56,7 @@ In direct mode, disabling an ancestor native `fieldset` closes the calendar popu
 | --- | --- | --- |
 | `renderSelected` | `() => ReactNode` | Custom renderer for the selected value summary inside the field. |
 | `renderSuffixIcon` | `(scope: { focus: boolean; popupOpen: boolean }) => ReactNode` | Custom trailing trigger icon renderer. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom clear button renderer; forward `scope.buttonProps`. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Custom clear button renderer; forward `scope.buttonProps`. |
 | `renderRead` | `(scope: { value: DateSelection; text: string }) => ReactNode` | Custom renderer for `readPretty` presentation. |
 | `prefix` | `ReactNode` | Leading adornment on the direct field. |
 | `suffix` | `ReactNode` | Trailing adornment on the direct field. |
@@ -67,7 +67,6 @@ Cancelling the popup editor discards trailing queued date-selection, shortcut, a
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: DateSelection) => void` | Fired when the committed model value updates. |
 | `onChange` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | Fired when the committed value changes, along with parsed `Date` objects and formatted strings. |
 | `onSelect` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | Fired when a draft selection or typed candidate is chosen. |
 | `onOpenChange` | `(open: boolean) => void` | Fired when the editor requests to open or close. |
@@ -131,11 +130,9 @@ Month pages, scrolling months, and the week line support arrow-key focus navigat
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: DateSelection) => void` | Fired when the committed value updates. |
 | `onChange` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | Fired when the committed value changes. |
 | `onSelect` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | Fired on draft selection; unmounting the picker synchronously inside `onSelect` cancels the uncommitted selection. |
 | `onConfirm` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | Fired when a valid selection is confirmed. |
-| `onPickerValueUpdate` | `(value: DateSelection) => void` | Fired first during viewport navigation with the proposed viewport date. |
 | `onPickerValueChange` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | Fired on viewport navigation with parsed dates and display text. |
 | `onSelectShortcut` | `(shortcut: DateShortcut) => void` | Fired when a valid shortcut is selected. |
 
@@ -167,7 +164,7 @@ import {
   type DateShortcut,
   type DateShortcutsPosition,
   type DateSide,
-  type DateSuffixIconScope,
+  type DateSuffixIconSlotProps,
   type DateType,
   type DateValue,
   type DateValueOptions,

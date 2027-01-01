@@ -116,7 +116,7 @@ export default function InspectionTaskWorkflow() {
             <MpInput
               editMode="direct"
               value={task.title}
-              onValueChange={(title) => setTask((previous) => ({ ...previous, title: title ?? "" }))}
+              onChange={(title) => setTask((previous) => ({ ...previous, title: title ?? "" }))}
             />
           </MpForm.Item>
           <MpForm.Item field="department" label="负责部门">
@@ -124,7 +124,7 @@ export default function InspectionTaskWorkflow() {
               editMode="popup"
               options={departments}
               value={task.department}
-              onValueChange={(department) => {
+              onChange={(department) => {
                 if (typeof department === "string") setTask((previous) => ({ ...previous, department }));
               }}
             />
@@ -134,7 +134,7 @@ export default function InspectionTaskWorkflow() {
               editMode="popup"
               options={priorities}
               value={task.priority}
-              onValueChange={(priority) => {
+              onChange={(priority) => {
                 if (typeof priority === "string") setTask((previous) => ({ ...previous, priority }));
               }}
             />
@@ -162,7 +162,7 @@ export default function InspectionTaskWorkflow() {
               {priorities.find((option) => option.value === task.priority)?.label}
             </dd>
           </dl>
-          <MpCheckbox checked={failNext} disabled={busy} onValueChange={(value) => setFailNext(value === true)}>
+          <MpCheckbox checked={failNext} disabled={busy} onChange={(value) => setFailNext(value === true)}>
             模拟下次保存失败
           </MpCheckbox>
           <MpSpace wrap>

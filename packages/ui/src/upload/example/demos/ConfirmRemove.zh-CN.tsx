@@ -49,7 +49,7 @@ export default function ConfirmRemove() {
     <>
       <MpUpload
         value={files}
-        onValueChange={setFiles}
+        onChange={setFiles}
         listType="picture"
         accept="image/*"
         multiple

@@ -2,12 +2,16 @@ import type { TriggerProps } from "../trigger";
 import type { DatePickerProps, DateRangePickerProps } from "./DatePicker";
 
 const fieldOwned = [
-  'modelValue',
   'value',
+  'modelValue',
   'defaultValue',
   'emptyValue',
   'open',
+  'visible',
+  'popupVisible',
   'defaultOpen',
+  'defaultVisible',
+  'defaultPopupVisible',
   'disabled',
   'readonly',
   'readOnly',

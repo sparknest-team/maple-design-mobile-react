@@ -6,7 +6,7 @@ export default function TabBarColors() {
     <MpTabBar
       aria-label="Application navigation"
       value={active}
-      onValueChange={setActive}
+      onChange={setActive}
       activeColor="var(--mp-sys-color-status-warning)"
     >
       <MpTabBar.Item

@@ -59,6 +59,7 @@ const componentAliases = [
   ["loading-bar", "LoadingBar"],
   ["locale", "Locale"],
   ["locale-provider", "LocaleProvider"],
+  ["map", "Map MapSelect"],
   ["mention", "Mention"],
   ["menu", "Menu MenuOption"],
   ["message", "Message"],
@@ -408,7 +409,7 @@ try {
     'root.Breadcrumb.setPropsDefaults({maxCount: 4}); root.Breadcrumb.Item.setPropsDefaults({separator: "/"});',
     'root.Radio.setPropsDefaults({disabled: false}); root.Radio.Group.setPropsDefaults({orientation: "vertical"});',
     `import { Carousel, type CarouselSlots, type CarouselItemSlots, type CarouselEmits } from "${pkg.name}/carousel";`,
-    'export const carouselRendering: CarouselSlots = {renderIndicator:({slideNumber,length})=>slideNumber+"/"+length};',
+    'export const carouselRendering: CarouselSlots = {renderIndicator:({index,length})=>(index+1)+"/"+length};',
     'export const carouselContent: CarouselItemSlots = {children:"Route"};',
     'export const carouselEvents: CarouselEmits = {onChange:(current,previous,manual)=>{void [current,previous,manual];}};',
     'Carousel.setPropsDefaults({autoPlay:{interval:4000,hoverToPause:true}});',
@@ -439,6 +440,9 @@ try {
     'root.Search.setPropsDefaults({ fields: searchProps.fields.default(), editMode: searchProps.editMode.default, variant: searchProps.variant.default });',
     `import { peopleSelectProps } from "${pkg.name}/people-select";`,
     'root.PeopleSelect.setPropsDefaults({ defaultValue: peopleSelectProps.defaultValue.default({ multiple: true }), searchFields: peopleSelectProps.searchFields.default() });',
+    `import { mapProps, mapSelectProps } from "${pkg.name}/map";`,
+    'root.Map.setPropsDefaults({ vendor: mapProps.vendor.default, showTips: false });',
+    'root.MapSelect.setPropsDefaults({ showName: mapSelectProps.showName.default, clearable: true });',
     `import { localeProviderProps, type LocaleProviderInstance } from "${pkg.name}/locale-provider";`,
     'export const providerRef = (node: LocaleProviderInstance | null) => node?.getAttribute("dir");',
     'root.LocaleProvider.setPropsDefaults({ locale: localeProviderProps.locale.default });',
@@ -534,6 +538,11 @@ try {
     'export const peopleContent: PeopleSelectSlots = { renderOption: person => person.label, renderRead: ({ people, text }) => people?.length ?? text, renderActions: ({ person, disabled }) => disabled ? null : person.mobile, renderLabel: person => person.label } satisfies root.PeopleSelectSlots;',
     'export const peoplePropsForConsumer: root.PeopleSelectProps = { ...peopleEvents, ...peopleContent };',
     'export function refreshPeople(instance: PeopleSelectExpose): Promise<void> { const api: root.PeopleSelectExpose = instance; api.focus(); api.blur(); return api.refresh(); }',
+    `import type { MapEmits, MapExpose, MapSelectEmits, MapSelectExpose, MapSelectSlots } from "${pkg.name}/map";`,
+    'export const mapEvents: root.MapEmits = { onInit(initial, completed) { void initial; void completed; }, onMoveEnd({ lng, lat }) { void lng; void lat; } } satisfies MapEmits;',
+    'export const mapSelectEvents: root.MapSelectEmits = { ...mapEvents, onClear() {}, onOpenChange(open) { void open; } } satisfies MapSelectEmits;',
+    'export const mapSelectSlots: MapSelectSlots = { renderRead: ({ text }) => text } satisfies root.MapSelectSlots;',
+    'export function checkMapExpose(m: MapExpose, s: MapSelectExpose): void { const rm: root.MapExpose = m; const rs: root.MapSelectExpose = s; void rm.getMap(); rs.focus(); }',
     `import type { SliderEmits, SliderSlots } from "${pkg.name}/slider";`,
     'export const sliderEvents: root.SliderEmits = { onStart() {}, onChange(value) { void value; }, onEnd(value) { void value; } } satisfies SliderEmits;',
     'export const sliderContent: SliderSlots = { renderRead: (_value, text) => text, renderButton: ({ currentValue, index }) => index + ": " + currentValue } satisfies root.SliderSlots;',
@@ -682,6 +691,11 @@ try {
   await mkdir(path.join(consumer, "node_modules/@types"), { recursive: true });
   for (const peer of ["react", "react-dom", "@types/react", "@types/react-dom"]) {
     await symlink(path.join(peerModules, peer), path.join(consumer, "node_modules", peer), "dir");
+  }
+  for (const dependency of Object.keys(pkg.dependencies ?? {})) {
+    const target = path.join(consumer, "node_modules", dependency);
+    await mkdir(path.dirname(target), { recursive: true });
+    await symlink(path.join(folder, "node_modules", dependency), target, "dir");
   }
   // Shiki is installed by applications that use the optional highlighting example.
   await symlink(path.join(folder, "node_modules/shiki"), path.join(consumer, "node_modules/shiki"), "dir");
@@ -1331,9 +1345,9 @@ try {
       const steps = await load(${JSON.stringify(pkg.name + "/steps")});
       if (ui.Steps !== steps.default || steps.default.Step !== ui.Step)
         throw new Error("Steps component identities differ across entries");
-      const stepMarkup = renderToString(React.createElement(ui.Steps, {modelValue:2},
+      const stepMarkup = renderToString(React.createElement(ui.Steps, {modelValue:1},
         React.createElement(steps.Step,{title:"Packing"}),React.createElement(ui.Steps.Step,{title:"Shipped"})));
-      if (!stepMarkup.includes('aria-current="step"') || !stepMarkup.includes('data-step-index="2"') || !stepMarkup.includes("Shipped"))
+      if (!stepMarkup.includes('aria-current="step"') || !stepMarkup.includes('data-step-index="1"') || !stepMarkup.includes("Shipped"))
         throw new Error("Packed Steps SSR failed");
       const actions = await load(${JSON.stringify(pkg.name + "/action-sheet")});
       const actionHtml = renderToString(React.createElement(actions.ActionSheet,{defaultOpen:true,popupContainer:false,title:"Sharing",actions:[{name:"Copy link"}]}));
@@ -1746,11 +1760,11 @@ try {
           root.peopleSelectProps.defaultValue.default() !== "" ||
           root.peopleSelectProps.defaultValue.default({multiple:true}) === root.peopleSelectProps.defaultValue.default({multiple:true}))
         throw new Error("PeopleSelect defaults or export identity mismatch");
-      root.PeopleSelect.setPropsDefaults({ multiple: true, isLabel: true });
+      root.PeopleSelect.setPropsDefaults({ multiple: true, readPretty: true });
       try {
         const markup = renderToString(React.createElement(peopleMeta.default, { renderRead: ({value}) => JSON.stringify(value) }));
-        if (markup !== "[]") throw new Error("PeopleSelect multiple default failed");
-      } finally { root.PeopleSelect.setPropsDefaults({ multiple: undefined, isLabel: undefined }); }
+        if (!markup.includes("[]")) throw new Error("PeopleSelect multiple default failed");
+      } finally { root.PeopleSelect.setPropsDefaults({ multiple: undefined, readPretty: undefined }); }
       const emptyEntry = await load(${JSON.stringify(pkg.name + "/empty")});
       const loadingEntry = await load(${JSON.stringify(pkg.name + "/loading")});
       if (root.emptyProps !== emptyEntry.emptyProps || root.loadingProps !== loadingEntry.loadingProps ||
@@ -1918,8 +1932,11 @@ try {
         !popupMarkup.includes('aria-haspopup="dialog"') || !directMarkup.includes('role="combobox"') ||
         !directMarkup.includes('value="Harbor"')) throw new Error("AutoComplete SSR or export mismatch");
       const peopleModule = api === rootESM ? await import("${pkg.name}/people-select") : require("${pkg.name}/people-select");
-      const peopleHtml = renderToString(React.createElement(peopleModule.default,{isLabel:true,value:"lin",options:[{value:"lin",label:"Duty owner"}]}));
+      const peopleHtml = renderToString(React.createElement(peopleModule.default,{readPretty:true,value:"lin",options:[{value:"lin",label:"Duty owner"}]}));
       if(api.PeopleSelect !== peopleModule.default || !peopleHtml.includes("Duty owner")) throw Error("PeopleSelect packed entry or SSR");
+      const mapModule = api === rootESM ? await import("${pkg.name}/map") : require("${pkg.name}/map");
+      const mapHtml = renderToString(React.createElement(mapModule.default,{value:{address:"Warehouse"}}));
+      if(api.Map !== mapModule.default || api.Map.Select !== mapModule.MapSelect || api.mapProps !== mapModule.mapProps || api.mapSelectProps !== mapModule.mapSelectProps || !mapHtml.includes("Warehouse")) throw Error("Map packed entry or SSR");
       const selectModule = api === rootESM ? await import("${pkg.name}/select") : require("${pkg.name}/select");
       if(api.selectProps!==selectModule.selectProps) throw Error("Select property export mismatch");
       api.Select.setPropsDefaults({ editMode:"direct", size:"sm" });

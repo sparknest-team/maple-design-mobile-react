@@ -13,7 +13,7 @@ export default function DateMultiple() {
         aria-label="多选日期"
         multiple
         value={multiple}
-        onValueChange={setMultiple}
+        onChange={setMultiple}
         placeholder="多选日期"
         clearable
       />

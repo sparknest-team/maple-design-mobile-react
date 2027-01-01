@@ -22,7 +22,7 @@ it.each([
     editMode="direct" modelEvent="input" aria-label="Shipment quantity"
     value={changed && action === "replace" ? 8 : 2}
     readOnly={changed && action === "lock"} {...{[callback]: transform}}
-    onValueChange={change} onInput={input} onCommit={commit} />;
+    onChange={change} onInput={input} onCommit={commit} />;
   const view = render(draw(false));
   fireEvent.change(screen.getByRole("spinbutton", {name: "Shipment quantity"}), {target: {value: "11"}});
   expect(transform).toHaveBeenCalledWith("11");
@@ -129,7 +129,7 @@ it.each(["fieldset", "readOnly"] as const)("discards a composition interrupted b
   const change = vi.fn(), parser = vi.fn((text: string) => text);
   const draw = (locked: boolean) => <fieldset disabled={locked && lock === "fieldset"}>
     <InputNumber defaultValue={5} modelEvent="input" readOnly={locked && lock === "readOnly"}
-      parser={parser} onValueChange={change} />
+      parser={parser} onChange={change} />
   </fieldset>;
   const view = render(draw(false));
   const input = screen.getByRole<HTMLInputElement>("spinbutton");
@@ -149,7 +149,7 @@ it.each(["fieldset", "readOnly"] as const)("discards a composition interrupted b
 
   fireEvent.input(input, {target: {value: "18"}, inputType: "insertText"});
   expect(input.value).toBe("18");
-  expect(change).toHaveBeenCalledExactlyOnceWith(18);
+  expect(change.mock.calls.map(([v]) => v)).toEqual([18]);
 });
 
 it("parses a composed numeral once across repeated trailing input events", () => {

@@ -27,12 +27,11 @@ A pull gesture tracks its initiating touch contact; other contacts ending or can
 
 ### PullRefresh Events
 
-A triggered pull invokes `onValueChange(true)` and `onChange(true)` in order before firing `onRefresh()`.
+A triggered pull invokes `onChange(true)` and `onChange(true)` in order before firing `onRefresh()`.
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(loading: boolean) => void` | First callback invoked when a pull triggers loading or loading resets. |
-| `onChange` | `(loading: boolean) => void` | Invoked after `onValueChange` and before `onRefresh` when loading changes. |
+| `onChange` | `(loading: boolean) => void` | Invoked and before `onRefresh` when loading changes. |
 | `onRefresh` | `() => void` | Reports a triggered pull gesture; in controlled mode, set `value` to `true` to accept it and `false` once finished. |
 
 ### PullRefresh Methods

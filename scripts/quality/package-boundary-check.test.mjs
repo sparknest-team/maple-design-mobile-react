@@ -17,6 +17,7 @@ function fixture(t, change = {}) {
 }
 test('public and private names identify their framework', () => {
   validatePackageName(`@cedar-design/ui-${framework}`, 'fixture')
+  validateDependency('@sparknest/map-core', 'fixture')
   assert.throws(() => validatePackageName('@cedar-design/ui', 'fixture'), /must identify/)
   assert.throws(() => validateDependency(`@cedar-design/ui-${other}`, 'fixture'), /internal dependency/)
   assert.throws(() => validateDependency(other, 'fixture'), /cross-framework/)
@@ -97,4 +98,28 @@ test('rejects syntax damage left by directory-name replacements', t => {
   const {root,put}=fixture(t)
   put('packages/ui/src/index.mjs', "const pkg = source.'ui';")
   assert.throws(() => auditPackages(root), /source syntax error/)
+})
+
+test('forbids component sources from importing locale barrel or non-default language packs', t => {
+  const { root, put } = fixture(t)
+  put('packages/ui/src/index.ts', "export * from './locale'\n")
+  put('packages/ui/src/locale/index.ts', "import enUS from './en-US'\nexport { enUS }\n")
+  put('packages/ui/src/empty/example/Demo.tsx', "import { enUS } from '@maple-design/ui-react/locale'\nexport default enUS\n")
+  put('packages/ui/src/empty/__tests__/empty.test.tsx', "import { enUS } from '../../locale'\nexport default enUS\n")
+  put('packages/ui/src/empty/Empty.tsx', "import { useI18n } from '../locale/runtime'\nimport { emptyDefaults } from '../locale/defaults/empty'\nimport type { Message } from '../locale/types'\nexport function Empty(): Message | unknown { return useI18n(emptyDefaults) }\n")
+  assert.equal(auditPackages(root).packages, 2)
+
+  put('packages/ui/src/locale-provider/LocaleProvider.tsx', "import { useCurrentMessage } from '../locale'\nexport default useCurrentMessage\n")
+  assert.throws(() => auditPackages(root), /must not import the locale barrel/)
+
+  put('packages/ui/src/locale-provider/LocaleProvider.tsx', "import enUS from '../locale/en-US'\nexport default enUS\n")
+  assert.throws(() => auditPackages(root), /must not import non-default locale pack/)
+
+  for (const lang of ['fa-IR', 'ja-JP', 'zh-TW', 'zh-HK', 'en-us']) {
+    put('packages/ui/src/locale-provider/LocaleProvider.tsx', `import pack from '../locale/${lang}'\nexport default pack\n`)
+    assert.throws(() => auditPackages(root), /must not import non-default locale pack/)
+  }
+
+  put('packages/ui/src/locale-provider/LocaleProvider.tsx', "import zhCN from '../locale/zh-CN'\nexport default zhCN\n")
+  assert.throws(() => auditPackages(root), /must not import full zh-CN locale pack/)
 })

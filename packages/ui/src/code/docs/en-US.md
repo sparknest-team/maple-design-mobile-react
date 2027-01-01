@@ -19,7 +19,7 @@ export default function DeliverySnippet() {
   return (
     <MpHighlighterProvider tag="section" highlighter={enabled ? highlighter : undefined}>
       <MpSpace direction="column" size="sm">
-        <MpCheckbox checked={enabled} onValueChange={value => setEnabled(value === true)}>Highlight keywords</MpCheckbox>
+        <MpCheckbox checked={enabled} onChange={value => setEnabled(value === true)}>Highlight keywords</MpCheckbox>
         <MpCode language="javascript" code={'const status = "<Delivered>";'} />
       </MpSpace>
     </MpHighlighterProvider>

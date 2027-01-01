@@ -1,6 +1,6 @@
 ## API
 
-Import `Switch`, `SwitchProps`, `SwitchValue`, `SwitchInstance` and `SwitchBeforeChange` from `@maple-design/ui-react/switch`. The component stylesheet is `@maple-design/ui-react/switch/style`.
+Import `Switch`, `SwitchProps`, `SwitchValue` and `SwitchInstance` from `@maple-design/ui-react/switch`. The component stylesheet is `@maple-design/ui-react/switch/style`.
 
 ### Switch Props
 
@@ -24,7 +24,7 @@ Calling `event.preventDefault()` inside `onClick` cancels the state change for p
 | `disabled` | Disables activation and focus. | `boolean` | `undefined` |
 | `readOnly` | Allows focus and `onClick` notifications while blocking value changes. | `boolean` | `undefined` |
 | `loading` | Displays a spinner in the handle (replacing handle icons) and blocks activation. | `boolean` | `false` |
-| `beforeChange` | Guard receiving `({ value, previousValue }, done, { signal, event })`; return a boolean or Promise, or call `done`. `false` or rejection cancels the toggle, and repeat activations are blocked while pending. | `SwitchBeforeChange` | - |
+| `beforeChange` | Guard receiving `({ value, previousValue }, done, { signal, event })`; return a boolean or Promise, or call `done`. `false` or rejection cancels the toggle, and repeat activations are blocked while pending. | `SwitchProps['beforeChange']` | - |
 | `editMode` | Direct inline switch or deferred popup editing mode. | `'direct' \| 'popup'` | `'direct'` |
 | `open` | Controlled visibility of the deferred popup editor. | `boolean` | `undefined` |
 | `defaultOpen` | Initial visibility of the deferred popup editor. | `boolean` | `false` |
@@ -50,13 +50,12 @@ Track text is hidden in the `'line'` variant and `'sm'` size, and `loading` repl
 
 ### Switch Events
 
-An allowed pointer or keyboard activation notifies `onClick` first; once accepted, `onValueChange` runs followed by `onChange`.
+An allowed pointer or keyboard activation notifies `onClick` first; once accepted, `onChange` runs followed by `onChange`.
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
 | `onClick` | `(event: MouseEvent<HTMLButtonElement> \| KeyboardEvent<HTMLButtonElement>) => void` | Invoked first on click, Enter or Space; call `event.preventDefault()` to cancel toggling. |
-| `onValueChange` | `(value: SwitchValue \| null) => void` | Invoked first when the toggled value is accepted. |
-| `onChange` | `(value: SwitchValue \| null, event: Event) => void` | Invoked after `onValueChange` with the accepted value and originating native event. |
+| `onChange` | `(value: SwitchValue \| null, event: Event) => void` | Invoked with the accepted value and originating native event. |
 | `onFocus` | `(event: FocusEvent<HTMLButtonElement>) => void` | Fired when the switch button gains focus. |
 | `onBlur` | `(event: FocusEvent<HTMLButtonElement>) => void` | Fired when the switch button loses focus. |
 | `onOpenChange` | `(open: boolean) => void` | Fired when the deferred popup editor requests a visibility change. |
@@ -70,7 +69,6 @@ An allowed pointer or keyboard activation notifies `onClick` first; once accepte
 ```ts
 import {
   Switch,
-  type SwitchBeforeChange,
   type SwitchInstance,
   type SwitchProps,
   type SwitchShape,
@@ -83,7 +81,7 @@ import {
 ```ts
 export type SwitchValue = string | number | boolean
 export type SwitchSize = "sm" | "md" | "lg"
-export type SwitchShape = ControlShape
+export type SwitchShape = "default" | "round"
 export type SwitchVariant = "default" | "outline" | "tonal" | "line"
 export type SwitchInstance = HTMLButtonElement
 ```

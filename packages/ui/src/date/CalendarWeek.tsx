@@ -1,14 +1,15 @@
 "use client";
 import { IconChevronRight } from "@maple-design/icons-react/icon-chevron-right";
 import { IconChevronLeft } from "@maple-design/icons-react/icon-chevron-left";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { dateDefaults } from "../locale/defaults/date";
+import { useI18n } from "../locale/runtime";
 import { moveCalendarFocus } from "./calendar-keyboard";
 import {
   useCalendarViewport,
   type CalendarViewportProps,
 } from "./use-calendar-viewport";
 export function CalendarWeek(props: CalendarViewportProps) {
-  const { t } = useI18n();
+  const { t } = useI18n(dateDefaults);
   const { anchor, readAnchor, hasMin, hasMax, minimum, maximum, navigate, renderDay } =
     useCalendarViewport(props);
   const start = anchor.subtract(

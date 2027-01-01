@@ -4,11 +4,18 @@
 
 ### Image Props
 
+针对私有对象存储（OSS / S3 / MinIO 临时签名 URL）与移动端下载管控场景，`Image`、`ImagePreview`、`ImagePreviewGroup` 与 `previewImage` 遵循统一的动态地址解析与异步守卫分离准则：
+
+- **纯净地址字段与 `resolveUrl` 按需换签**：`src` 与 `previewSrc` 保持纯字符串。已提供初始短期签名 `src` 时首屏直出（零额外请求），组件在存活及预览弹窗反复开关期间自动复用已解析地址（命中浏览器图片缓存），仅在图片加载失败（如签名 403 过期）时调用 `resolveUrl({ src, action })` 自动单次刷新重试；未传初始 `src`（业务模型仅保存 `fileKey`）时在挂载阶段（开启 `lazy` 时待 `IntersectionObserver` 进入视口后）按需解析 `action: "thumbnail"`，并在打开大图预览或触发下载时分别以 `"preview"`、`"download"` 实时换签。
+- **`beforeDownload` 前置异步守卫与 `onDownload` 纯事后通知分离**：点击工具栏内置下载按钮时，等待 `resolveUrl` 与 `beforeDownload` 返回的 `Promise` 期间自动禁用锁定下载按钮防止重复点击；`beforeDownload` 返回 `false` 或 Promise reject 表示否决或已由业务通过 `fetch + Blob` / App `JSBridge` 自定义接管保存，组件终止内置 `<a>` 下载且不触发 `onDownload`（避免埋点误报）；返回 `true` 或 `undefined` 时继续执行内置下载并触发纯通知回调 `onDownload` 供状态同步与无损数据埋点。注意：由于浏览器安全策略对未返回 `Content-Disposition: attachment` 响应头的跨域图片地址会忽略 `<a download>` 属性（内置下载会自动附加 `target="_blank"` 避免覆盖当前页面），跨域 OSS / 流式下载场景建议在 `beforeDownload` 中使用 `fetch` 拉取 `Blob` 触发本地保存并返回 `false`。
+
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `src` | 缩略图图片地址。 | `string` | - |
-| `previewSrc` | 打开大图预览时使用的高清图片地址；未传时回退使用 `src`。 | `string` | - |
-| `fallbackSrc` | 缩略图加载失败时的替代回退图片地址。 | `string` | - |
+| `src` | 缩略图图片地址。未传但提供了 `resolveUrl` 时按需动态解析。 | `string` | - |
+| `previewSrc` | 打开大图预览时使用的高清图片地址；未传时依次回退使用已解析缩略图地址或 `src`。 | `string` | - |
+| `fallbackSrc` | 缩略图加载（及 `resolveUrl` 单次刷新重试）失败时的替代回退图片地址。 | `string` | - |
+| `resolveUrl` | 按需获取或 403 过期单次刷新图片地址，通过 `context.action` 区分 `"thumbnail"`、`"preview"` 与 `"download"` 场景，并自动桥接至内嵌单图预览或所属 `ImagePreviewGroup`。 | `(context: { src?: string; action: 'thumbnail' \| 'preview' \| 'download' }) => string \| undefined \| Promise<string \| undefined>` | - |
+| `beforeDownload` | 预览工具栏触发内置下载前的异步守卫；等待期间自动锁定下载按钮，返回 `false` 或 reject 时中止内置下载（可在此处接管 Blob / JSBridge 下载）且不触发 `onDownload`。 | `(context: { url: string \| undefined }) => boolean \| void \| Promise<boolean \| void>` | - |
 | `alt` | 图片无障碍替代文本。 | `string` | - |
 | `width` | 图片容器宽度。 | `string \| number` | - |
 | `height` | 图片容器高度。 | `string \| number` | - |
@@ -50,7 +57,8 @@
 | --- | --- | --- |
 | `onOpenChange` | `(open: boolean) => void` | 单图预览请求打开或关闭时触发。 |
 | `onLoad` | `(event: SyntheticEvent<HTMLImageElement>) => void` | 缩略图加载成功时触发。 |
-| `onError` | `(event: SyntheticEvent<HTMLImageElement>) => void` | 缩略图加载失败时触发。 |
+| `onError` | `(event: SyntheticEvent<HTMLImageElement>) => void` | 缩略图加载失败（含 `resolveUrl` 刷新重试仍失败）时触发。 |
+| `onDownload` | `(context: { url: string \| undefined }) => void` | 内置下载动作完成触发后的纯通知回调，携带最终下载的 `{ url }`，专供业务状态同步与无损埋点（若 `beforeDownload` 返回 `false` 或失败则不触发）。 |
 
 ### Image Methods
 
@@ -64,7 +72,9 @@
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `src` | 预览图片地址。 | `string` | - |
+| `src` | 预览图片地址；未传但提供了 `resolveUrl` 时在打开预览时动态解析。 | `string` | - |
+| `resolveUrl` | 打开预览（`action: "preview"`，同一图源反复开关自动复用已解析地址）、预览图 403 过期单次重试或点击下载（`action: "download"`）时按需解析/刷新地址。 | `(context: { src?: string; action: 'preview' \| 'download' }) => string \| undefined \| Promise<string \| undefined>` | - |
+| `beforeDownload` | 点击工具栏下载按钮前的异步守卫；Promise 等待期间自动禁用下载按钮防重，返回 `false` 或 reject 时终止内置下载且不触发 `onDownload`。 | `(context: { url: string \| undefined }) => boolean \| void \| Promise<boolean \| void>` | - |
 | `open` | 受控控制预览层显隐。 | `boolean` | - |
 | `defaultOpen` | 非受控初始显隐状态。 | `boolean` | `false` |
 | `popupContainer` | 预览弹层挂载目标容器。 | `string \| HTMLElement \| false` | `"body"` |
@@ -107,6 +117,7 @@
 | `onClosed` | `() => void` | 关闭过渡结束时触发。 |
 | `onKeyEscape` | `(event: KeyboardEvent) => void` | 按下 `Escape` 键时触发。 |
 | `onLongPress` | `() => void` | 移动端长按预览图片时触发。 |
+| `onDownload` | `(context: { url: string \| undefined }) => void` | 工具栏内置下载触发后的纯通知事件，携带实际下载的 `{ url }` 供无损埋点。 |
 
 ### ImagePreview Methods
 
@@ -126,34 +137,36 @@
 
 ### ImagePreviewGroup Props
 
-`ImagePreviewGroup` 继承 `ImagePreview` 的缩放、工具栏与弹层交互属性，图片序号从 `1` 开始编号。当 `images` 图源列表更新导致受控 `value` 越界时，预览会自动就近展示最接近的可用图片，并请求将序号更新至该位置。
+`ImagePreviewGroup` 继承 `ImagePreview` 的缩放、工具栏与弹层交互属性，图片索引从 `0` 开始计数。当 `images` 图源列表更新导致受控 `value` 越界时，预览会自动就近展示最接近的可用图片，并请求将索引更新至该位置。
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `images` | 显式传入的多图地址列表；省略时按组内挂载的 `Image` 缩略图自动收集注册。 | `readonly string[]` | - |
-| `value` | 受控当前预览图序号（从 `1` 开始）。 | `number` | - |
-| `defaultValue` | 非受控初始预览图序号（从 `1` 开始）。 | `number` | `1` |
+| `images` | 显式传入的多图地址列表；省略时按组内挂载的 `Image` 缩略图自动收集注册（并优先复用子 `Image` 注册的 `resolveUrl` / `beforeDownload` / `onDownload`，未提供时回退使用组级配置）。 | `readonly string[]` | - |
+| `value` | 受控当前预览图索引（从 `0` 开始）。 | `number` | - |
+| `defaultValue` | 非受控初始预览图索引（从 `0` 开始）。 | `number` | `0` |
 | `loop` | 首尾切图是否循环衔接。 | `boolean` | `false` |
+| `resolveUrl` | 按当前 0 基索引 `index` 与 `action`（`"preview"` / `"download"`）动态换签或 403 加载报错单次刷新预览图/下载链接（同一图源组反复开关自动复用已解析预览地址）。 | `(context: { src?: string; index: number; action: 'preview' \| 'download' }) => string \| undefined \| Promise<string \| undefined>` | - |
+| `beforeDownload` | 组级下载前置异步守卫，接收 `{ url, index }`；等待期间自动防重锁定，返回 `false` 或 reject 时终止内置下载且不触发 `onDownload`。 | `(context: { url: string \| undefined; index: number }) => boolean \| void \| Promise<boolean \| void>` | - |
 
 ### ImagePreviewGroup Slots
 
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
 | `children` | `ReactNode` | 组内联动注册的 `Image` 缩略图及布局节点。 |
-| `indicator` | `(info: { imageNumber: number; length: number }) => ReactNode` | 自定义页码指示器，接收当前 1 基图号与总张数。 |
-| `actions` | `(info: { url: string \| undefined }) => ReactNode` | 自定义工具栏操作内容，接收当前图片 `url`。 |
-| `extra` | `(info: { url: string \| undefined }) => ReactNode` | 自定义附加内容，接收当前图片 `url`。 |
+| `indicator` | `(info: { index: number; length: number }) => ReactNode` | 自定义页码指示器，接收当前 0 基索引 `index` 与总张数 `length`。 |
+| `actions` | `(info: { url: string \| undefined; index: number }) => ReactNode` | 自定义工具栏操作内容，接收当前已解析图片 `url` 与 0 基索引 `index`。 |
+| `extra` | `(info: { url: string \| undefined; index: number }) => ReactNode` | 自定义附加内容，接收当前已解析图片 `url` 与 0 基索引 `index`。 |
 
 ### ImagePreviewGroup Events
 
-切图请求触发时先调用 `onValueChange(next)`，再调用 `onChange(next, previous)`；在受控 `value` 尚未被父组件更新的连续切图请求中，`previous` 跟踪上一次请求的序号。
+切图请求触发时先调用 `onChange(next)`，再调用 `onChange(next, previous)`；在受控 `value` 尚未被父组件更新的连续切图请求中，`previous` 跟踪上一次请求的索引。
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(imageNumber: number) => void` | 当前预览图序号变化时触发。 |
-| `onChange` | `(imageNumber: number, previousImageNumber: number) => void` | 切换图片时触发，接收新图号与上一张图号。 |
+| `onChange` | `(index: number, previousIndex: number) => void` | 切换图片时触发，接收新索引与上一张索引。 |
 | `onOpenChange` | `(open: boolean) => void` | 预览组弹层开关请求变化时触发。 |
-| `onLongPress` | `(imageNumber: number) => void` | 长按某张预览图时触发，接收当前 1 基图号。 |
+| `onLongPress` | `(index: number) => void` | 长按某张预览图时触发，接收当前 0 基索引。 |
+| `onDownload` | `(context: { url: string \| undefined; index: number }) => void` | 工具栏内置下载触发后的纯通知事件，携带 `{ url, index }` 供业务埋点。 |
 
 ### ImagePreviewGroup Methods
 
@@ -161,16 +174,16 @@
 
 | 方法 | 参数 / 返回值 | 说明 |
 | --- | --- | --- |
-| `open` | `(imageNumber?: number) => void` | 打开预览组，并可选直接定位到指定 1 基图号。 |
+| `open` | `(index?: number) => void` | 打开预览组，并可选直接定位到指定 0 基索引。 |
 | `prev` | `() => void` | 切换到上一张图片。 |
 | `next` | `() => void` | 切换到下一张图片。 |
-| `to` | `(imageNumber: number) => void` | 跳转到指定 1 基图号。 |
+| `to` | `(index: number) => void` | 跳转到指定 0 基索引。 |
 
 ### Image Service
 
 | 方法 | 参数 / 返回值 | 说明 |
 | --- | --- | --- |
-| `previewImage` | `(options?: ImagePreviewOptions \| string \| readonly string[]) => ImagePreviewExpose \| undefined` | 在浏览器中命令式打开单图或多图预览（支持传图片地址、地址数组或含 `src` / `images` 及切图回调的配置对象），返回 `ImagePreviewGroupInstance` 句柄以编程控制当前预览。 |
+| `previewImage` | `(options?: ImagePreviewOptions \| string \| readonly string[]) => ImagePreviewExpose \| undefined` | 在浏览器中命令式打开单图或多图预览（支持传图片地址、地址数组或含 `src` / `images`、`resolveUrl`、`beforeDownload`、`onDownload` 及切图回调的配置对象；单图模式下自动将 `index` 适配为 `0`），返回 `ImagePreviewGroupInstance` 句柄以编程控制当前预览。 |
 | `Image.preview` | `(options?: ImagePreviewOptions \| string \| readonly string[]) => ImagePreviewExpose \| undefined` | 同 `previewImage(options)`。 |
 
 ## Types
@@ -184,9 +197,7 @@ import {
   ImagePreviewGroup,
   ImagePreviewAction,
   Image,
-  type ImageFit,
   type ImageInstance,
-  type ImageInteraction,
   type ImagePreviewActionInstance,
   type ImagePreviewActionName,
   type ImagePreviewActionProps,
@@ -207,10 +218,8 @@ import {
 ```
 
 ```ts
-export type ImageInteraction = "auto" | "touch" | "desktop"
 export type ImagePreviewActionName = | "prev" | "next" | "fullScreen" | "rotateLeft" | "rotateRight" | "originalSize" | "zoomOut" | "zoomIn" | "download" | "close"
 export type ImagePreviewActionInstance = HTMLButtonElement
-export type ImageFit = "fill" | "contain" | "cover" | "none" | "scale-down"
 export type ImagePreviewUserOptions = ImagePreviewOptions | string | readonly string[]
 ```
 

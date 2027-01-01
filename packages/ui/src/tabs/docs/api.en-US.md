@@ -6,6 +6,8 @@ Import `Tabs`, `TabPane`, `TabNav`, `TabsNavs`, `TabItem`, `TabsItems` and their
 
 A disabled native `fieldset` prevents tab activation and editing and discards any touch swipe that finishes while disabled. When `swipeable` is enabled, a horizontal swipe completed by the initiating touch contact selects the next enabled tab in that direction. `Tabs`'s `ref` (typed as `TabsInstance`) points to the root `HTMLDivElement`.
 
+For unsaved-draft prompts, async permission checks, or confirmation dialogs before leaving the active tab, use the pre-switch guard `beforeChange(name, previousName)` separately from pure post-switch `onChange` notifications: without `beforeChange`, switching stays completely synchronous; when `beforeChange` returns a `Promise`, the root `.mp-tabs` sets `aria-busy="true"`, ignores duplicate requests targeting the same pending tab, lets a newer target supersede an older pending request, and cancels pending requests on controlled `value` / `beforeChange` changes or unmount. Returning `false` or rejecting aborts the switch without updating uncontrolled state or firing `onChange`, keeping analytics accurate.
+
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
 | `value` | Controlled active tab `name`. | `string \| number` | `undefined` |
@@ -29,6 +31,7 @@ A disabled native `fieldset` prevents tab activation and editing and discards an
 | `animation` | Enables panel slide transitions. | `boolean` | `false` |
 | `swipeable` | Enables horizontal touch swipe navigation across panels. | `boolean` | `false` |
 | `flush` | Removes default panel content padding (can be overridden per panel). | `boolean` | `false` |
+| `beforeChange` | Sync or async guard run before switching tabs with `(name, previousName)`; sets `aria-busy="true"` and deduplicates same-target clicks while pending, and aborts switching (suppressing `onChange`) when returning `false` or rejecting. | `(name: TabsName, previousName: TabsName \| undefined) => boolean \| void \| Promise<boolean \| void>` | - |
 | `tabClass` | Class name applied to every tab button. | `string` | - |
 | `tabStyle` | Inline style applied to every tab button. | `CSSProperties` | - |
 | `itemClass` | Class name applied to every tab panel. | `string` | - |
@@ -44,12 +47,11 @@ A disabled native `fieldset` prevents tab activation and editing and discards an
 
 ### Tabs Events
 
-Activating a tab invokes `onValueChange` with the proposed tab name before `onChange`.
+Activating a tab invokes `onChange` with the proposed tab name before `onChange`.
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(name: string \| number) => void` | First callback invoked with the proposed active tab name. |
-| `onChange` | `(name: string \| number) => void` | Invoked after `onValueChange` when the active tab changes. |
+| `onChange` | `(name: string \| number) => void` | Invoked when the active tab changes. |
 | `onTabClick` | `(name: string \| number, event: Event) => void` | Invoked with the tab name and native event when a tab is clicked. |
 | `onAdd` | `(event: Event) => void` | Invoked when the add-tab button is activated. |
 | `onDelete` | `(name: string \| number, event: Event) => void` | Invoked when closing or deleting a tab in `editable` mode. |
@@ -114,9 +116,7 @@ import {
   type TabPaneInstance,
   type TabPaneProps,
   type TabPaneSlots,
-  type TabsActivationMode,
   type TabsEmits,
-  type TabsIndicatorPosition,
   type TabsInstance,
   type TabsItemsInstance,
   type TabsItemsProps,
@@ -127,9 +127,7 @@ import {
   type TabsNavsProps,
   type TabsNavsSlots,
   type TabsProps,
-  type TabsScrollPosition,
   type TabsSlots,
-  type TabsTrigger,
   type TabsVariant,
 } from '@maple-design/ui-react'
 ```
@@ -137,10 +135,6 @@ import {
 ```ts
 export type TabsName = string | number
 export type TabsVariant = "line" | "card" | "outline" | "plain" | "capsule" | "enclosed"
-export type TabsTrigger = "click" | "hover"
-export type TabsIndicatorPosition = "normal" | "reverse"
-export type TabsScrollPosition = "start" | "end" | "center" | "auto" | number
-export type TabsActivationMode = "manual" | "automatic"
 export type TabPaneSlots = TabNavSlots
 export type TabItemSlots = TabsSlots
 export type TabsItemsSlots = TabsSlots

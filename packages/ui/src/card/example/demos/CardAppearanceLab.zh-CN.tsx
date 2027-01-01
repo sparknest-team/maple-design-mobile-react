@@ -37,7 +37,7 @@ export default function CardAppearanceLab() {
             ]}
             variant="enclosed"
             size="sm"
-            onValueChange={(next) => {
+            onChange={(next) => {
               if (next === "default" || next === "outline" || next === "tonal") {
                 setAppearance((prev) => ({ ...prev, variant: next }));
               }
@@ -57,7 +57,7 @@ export default function CardAppearanceLab() {
             ]}
             variant="enclosed"
             size="sm"
-            onValueChange={(next) => {
+            onChange={(next) => {
               if (next === "xs" || next === "sm" || next === "md" || next === "lg" || next === "xl") {
                 setAppearance((prev) => ({ ...prev, size: next }));
               }
@@ -73,7 +73,7 @@ export default function CardAppearanceLab() {
               { label: "2", value: 2 },
               { label: "6", value: 6 },
             ]}
-            onValueChange={(next) => {
+            onChange={(next) => {
               if (typeof next === "number") {
                 setAppearance((prev) => ({ ...prev, elevation: next }));
               }
@@ -88,7 +88,7 @@ export default function CardAppearanceLab() {
         value={compareAxis}
         aria-label="对比配置"
         options={compareFields.map((field) => ({ label: field.name, value: field.name }))}
-        onValueChange={(next) => {
+        onChange={(next) => {
           if (next === "variant" || next === "size" || next === "elevation") {
             setCompareAxis(next);
           }

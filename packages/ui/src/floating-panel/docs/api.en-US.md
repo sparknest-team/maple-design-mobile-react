@@ -26,11 +26,10 @@ In uncontrolled mode, each subsequent drag gesture starts from the snap height s
 
 ### FloatingPanel Events
 
-When the settled snap height changes, callbacks fire in the order `onValueChange` -> `onChange` -> `onHeightChange`.
+When the settled snap height changes, callbacks fire in the order `onChange` -> `onChange` -> `onHeightChange`.
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(height: number) => void` | Fired when the settled snap height changes. |
 | `onChange` | `(height: number) => void` | Fired when the settled snap height changes. |
 | `onHeightChange` | `(height: number) => void` | Fired when the settled snap height changes. |
 

@@ -20,7 +20,6 @@ export interface InputTagInstance {
 }
 export interface InputTagProps extends Omit<TagFieldProps,"ref"|"inlineCandidates"|"localModel"|"onResolveOptions">, EditorOptions<InputTagValue> {
   ref?: Ref<InputTagInstance>;
-  onValueChange?: (value: InputTagValue) => void;
   readPretty?: boolean;
   emptyText?: string;
   renderRead?: (scope: {value: InputTagValue; text: string}) => ReactNode;
@@ -38,7 +37,7 @@ function matchingLabels(items: readonly InputTagItem[], options: readonly InputT
   return records;
 }
 
-const InputTagComponent = forwardRef<InputTagInstance, InputTagProps>(function InputTag({value,defaultValue,multiple=true,onValueChange,onChange,editMode,readPretty,renderRead,emptyText,
+const InputTagComponent = forwardRef<InputTagInstance, InputTagProps>(function InputTag({value,defaultValue,multiple=true,onChange,editMode,readPretty,renderRead,emptyText,
   open,defaultOpen,onOpenChange,popupContainer,beforeCommit,onSelect,...props}, ref) {
   const form = useContext(FormFieldContext);
   const inputGroup = useContext(InputGroupContext);
@@ -74,9 +73,8 @@ const InputTagComponent = forwardRef<InputTagInstance, InputTagProps>(function I
   }, [items,props.fieldNames]);
   const cachedOptions = new Map([...props.cachedOptions ?? [],...labels]);
   function publish(next:InputTagValue,event:Event) {
-    if (value === undefined) setLocal(next);
-    onValueChange?.(Array.isArray(next) ? next.slice() : next);
-    onChange?.(next,event);
+    if (value === undefined) setLocal(Array.isArray(next) ? [...next] : next);
+    onChange?.(Array.isArray(next) ? [...next] : next,event);
   }
   const common = {...props,...group,id,multiple,cachedOptions,emptyValues:configuredEmpty,
     onResolveOptions: rememberResolvedOptions,

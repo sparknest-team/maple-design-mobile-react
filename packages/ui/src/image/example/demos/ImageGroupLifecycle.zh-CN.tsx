@@ -1,7 +1,7 @@
 import { Activity, useState } from "react";
 export default function ImageGroupLifecycle() {
   const [open, setOpen] = useState(false);
-  const [current, setCurrent] = useState(1);
+  const [current, setCurrent] = useState(0);
   const [active, setActive] = useState(true);
   const [loop, setLoop] = useState(true);
   const [images, setImages] = useState([
@@ -29,7 +29,7 @@ export default function ImageGroupLifecycle() {
           open={open}
           onOpenChange={setOpen}
           value={current}
-          onValueChange={setCurrent}
+          onChange={setCurrent}
           images={images}
           loop={loop}
           previewedImgProps={{ alt: "猫" }}

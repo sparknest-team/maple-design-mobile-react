@@ -19,15 +19,13 @@ it("merges synchronous controlled mutations, then respects the owner's replaceme
   expect(change).toHaveBeenCalledTimes(2);
 });
 
-it("suppresses obsolete change notifications after a reentrant reset and keeps the default immutable",()=>{
+it("treats value={undefined} as uncontrolled and keeps defaultValue immutable",()=>{
   const original=[make("a")],change=vi.fn();
-  const {result}=renderHook(()=>useUploadQueue({defaultValue:original,onChange:change,onValueChange:items=>{
-    if(items.length)result.current.reset();
-  }}));
+  const {result}=renderHook(()=>useUploadQueue({value:undefined,defaultValue:original,onChange:change}));
   act(()=>result.current.patch("a",{status:"success",percent:100}));
-  expect(change.mock.calls).toEqual([[[],undefined]]);
-  expect(result.current.getFiles()).toEqual([]);
+  expect(result.current.getFiles()[0]?.status).toBe("success");
   expect(original).toEqual([make("a")]);
+  expect(change).toHaveBeenCalledOnce();
 });
 
 it("clears one status and keeps untouched items in order",()=>{

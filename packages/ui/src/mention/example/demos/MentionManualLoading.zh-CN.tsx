@@ -45,7 +45,7 @@ export default function MentionManualLoading() {
       <MpSwitch
         value={loading}
         aria-label="业务加载状态"
-        onValueChange={(next) => setLoading(next === true)}
+        onChange={(next) => setLoading(next === true)}
       />
       <MpMention
         editMode="direct"

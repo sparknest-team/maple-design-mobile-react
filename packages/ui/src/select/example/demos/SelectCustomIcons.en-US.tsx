@@ -13,7 +13,7 @@ function IconSelect({
   return (
     <MpSelect
       value={value}
-      onValueChange={(next) => setValue(typeof next === "string" ? next : "")}
+      onChange={(next) => setValue(typeof next === "string" ? next : "")}
       variant="outline"
       placeholder={placeholder}
       aria-label={placeholder}

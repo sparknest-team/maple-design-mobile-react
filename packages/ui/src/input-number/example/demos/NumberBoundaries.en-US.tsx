@@ -12,7 +12,7 @@ export default function NumberBoundaries() {
         <span>Scientific step: 1e-7</span>
         <MpInputNumber
           value={tiny}
-          onValueChange={setTiny}
+          onChange={setTiny}
           step={1e-7}
           precision={0}
         />
@@ -22,7 +22,7 @@ export default function NumberBoundaries() {
         <span>Start empty, maximum -1</span>
         <MpInputNumber
           value={negative}
-          onValueChange={setNegative}
+          onChange={setNegative}
           max={-1}
           clearable
         />
@@ -34,7 +34,7 @@ export default function NumberBoundaries() {
         <span>Boundary first: maximum 0.15, precision 1</span>
         <MpInputNumber
           value={bounded}
-          onValueChange={setBounded}
+          onChange={setBounded}
           min={0}
           max={0.15}
           step={0.1}
@@ -48,7 +48,7 @@ export default function NumberBoundaries() {
         <span>Formatted display, numeric value</span>
         <MpInputNumber
           value={amount}
-          onValueChange={setAmount}
+          onChange={setAmount}
           formatter={formatter}
           parser={parser}
           modelEvent="input"

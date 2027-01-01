@@ -31,7 +31,7 @@ Reduced-motion system preferences (`prefers-reduced-motion`) disable marquee ani
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onClose` | `(event: MouseEvent<HTMLButtonElement>) => void` | Fired with the close-button click event when dismissed. |
+| `onClose` | `(event: MouseEvent<HTMLElement>) => void` | Fired with the close-button click event when dismissed. |
 | `onReplay` | `() => void` | Fired after each marquee animation cycle finishes. |
 
 ### NoticeBar Methods

@@ -33,7 +33,7 @@ export default function ControlSizes() {
       <MpSpace wrap size={12}>
         <MpRadioGroup
           value={size}
-          onValueChange={(next) => {
+          onChange={(next) => {
             const selection = sizes.find((item) => item === next);
             if (selection) setSize(selection);
           }}
@@ -48,7 +48,7 @@ export default function ControlSizes() {
         </MpRadioGroup>
         <MpRadioGroup
           value={variant}
-          onValueChange={(next) => {
+          onChange={(next) => {
             const selection = variants.find((item) => item === next);
             if (selection) setVariant(selection);
           }}
@@ -65,21 +65,21 @@ export default function ControlSizes() {
       <MpSpace wrap>
         <MpCheckbox
           checked={disabled}
-          onValueChange={(next) => setDisabled(next === true)}
+          onChange={(next) => setDisabled(next === true)}
           editMode="direct"
         >
           Disabled / Disabled comparison
         </MpCheckbox>
         <MpCheckbox
           checked={readonly}
-          onValueChange={(next) => setReadonly(next === true)}
+          onChange={(next) => setReadonly(next === true)}
           editMode="direct"
         >
           Readonly / Read-only comparison
         </MpCheckbox>
         <MpCheckbox
           checked={error}
-          onValueChange={(next) => setError(next === true)}
+          onChange={(next) => setError(next === true)}
           editMode="direct"
         >
           Error / Error comparison

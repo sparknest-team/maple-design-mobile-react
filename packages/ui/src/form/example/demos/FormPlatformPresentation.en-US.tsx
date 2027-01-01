@@ -41,7 +41,7 @@ export default function FormPlatformPresentation() {
             value={model.title}
             editMode="direct"
             placeholder="Enter task name"
-            onValueChange={(v) => setModel((prev) => ({ ...prev, title: v ?? "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, title: v ?? "" }))}
           />
         </MpFormItem>
         <MpFormItem label="Responsible department" field="department">
@@ -50,7 +50,7 @@ export default function FormPlatformPresentation() {
             options={departments}
             editMode="popup"
             placeholder="Select department"
-            onValueChange={(v) =>
+            onChange={(v) =>
               setModel((prev) => ({ ...prev, department: typeof v === "string" ? v : "" }))
             }
           />
@@ -61,7 +61,7 @@ export default function FormPlatformPresentation() {
             valueFormat="YYYY-MM-DD"
             editMode="popup"
             placeholder="Select date"
-            onValueChange={(v) => setModel((prev) => ({ ...prev, date: v }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, date: v }))}
           />
         </MpFormItem>
         <MpFormItem label="Execution time" field="time">
@@ -70,7 +70,7 @@ export default function FormPlatformPresentation() {
             format="HH:mm"
             editMode="popup"
             placeholder="Select time"
-            onValueChange={(v) => setModel((prev) => ({ ...prev, time: v }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, time: v }))}
           />
         </MpFormItem>
       </MpForm>

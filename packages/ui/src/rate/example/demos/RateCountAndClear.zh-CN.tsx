@@ -11,7 +11,7 @@ export default function RateCountAndClear() {
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>可清空</h4>
         <MpRate
           value={clearableScore}
-          onValueChange={setClearableScore}
+          onChange={setClearableScore}
           clearable
           allowHalf
         />
@@ -21,7 +21,7 @@ export default function RateCountAndClear() {
         data-comparison-scene="custom-total-rating"
       >
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>自定义评分总数</h4>
-        <MpRate value={score} onValueChange={setScore} count={8} />
+        <MpRate value={score} onChange={setScore} count={8} />
       </section>
     </div>
   );

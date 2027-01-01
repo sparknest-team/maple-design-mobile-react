@@ -16,7 +16,7 @@ export default function ButtonLoadingGallery() {
             options={[...modes]}
             variant="enclosed"
             aria-label="Loading mode"
-            onValueChange={(next) => {
+            onChange={(next) => {
               const selected = modes.find((item) => item === next);
               if (selected) setMode(selected);
             }}
@@ -29,7 +29,7 @@ export default function ButtonLoadingGallery() {
             options={[...sizes]}
             variant="enclosed"
             aria-label="Loading size"
-            onValueChange={(next) => {
+            onChange={(next) => {
               const selected = sizes.find((item) => item === next);
               if (selected) setSize(selected);
             }}
@@ -38,7 +38,7 @@ export default function ButtonLoadingGallery() {
       </MpForm>
       <MpCheckbox
         checked={stacked}
-        onValueChange={(next) => setStacked(next === true)}
+        onChange={(next) => setStacked(next === true)}
       >
         Stack image and text (stacked)
       </MpCheckbox>

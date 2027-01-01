@@ -29,7 +29,7 @@ export function UncontrolledInputDemo() {
         key={instanceKey}
         defaultValue={seed}
         editMode="direct"
-        onValueChange={(next) => setLastCandidate(next)}
+        onChange={(next) => setLastCandidate(next)}
       />
       <p>初始值变量：{seed}</p>
       <p>最近一次更新通知：{JSON.stringify(lastCandidate)}</p>
@@ -43,11 +43,11 @@ export function UncontrolledInputDemo() {
 | 操作步骤 | 输入框显示文字 | 父组件 `seed` | 原因 |
 | --- | --- | --- | --- |
 | 首次挂载 | 杭州 | 杭州 | 组件读取首次 `defaultValue` 初始化内部 state |
-| 用户全选改为“苏州” | 苏州 | 杭州 | 组件内部保存新值；`onValueChange` 只观察不回写 `value` |
+| 用户全选改为“苏州” | 苏州 | 杭州 | 组件内部保存新值；`onChange` 只观察不回写 `value` |
 | 点击“只修改 defaultValue” | **仍为苏州** | 北京 | `defaultValue` 仅用于初始化，后续变化不覆盖用户输入 |
 | 点击“更新 key 重新挂载” | 北京 | 北京 | 全新实例重新读取当前 `defaultValue` |
 
-只监听 `onValueChange`（或 `onChange`）而不传 `value` 属于“非受控 + 事件监听”。当业务需要随时由代码重置或改写当前值时，请使用受控模式。
+只监听 `onChange`而不传 `value` 属于“非受控 + 事件监听”。当业务需要随时由代码重置或改写当前值时，请使用受控模式。
 
 ## 3. 受控且接受更新：父组件保存并回传 `value`
 
@@ -61,7 +61,7 @@ export function ControlledAcceptDemo() {
 
   return (
     <div>
-      <Input value={text} editMode="direct" onValueChange={setText} clearable />
+      <Input value={text} editMode="direct" onChange={setText} clearable />
       <p>父组件状态：{JSON.stringify(text)}</p>
       <Button onClick={() => setText("C")}>父组件主动设为 C</Button>
     </div>
@@ -73,7 +73,7 @@ export function ControlledAcceptDemo() {
 
 ```text
 父组件 state text = "A" → 通过 value="A" 传给 Input
-用户输入 "B" → Input 调用 onValueChange("B") 提出候选值
+用户输入 "B" → Input 调用 onChange("B") 提出候选值
 父组件调用 setText("B") 触发重渲染 → 传入 value="B" → Input 最终显示 "B"
 ```
 
@@ -97,13 +97,13 @@ export function ConditionalSwitchDemo() {
     <div>
       <Checkbox
         checked={allowUpdate}
-        onCheckedChange={(next) => setAllowUpdate(Boolean(next))}
+        onChange={(next) => setAllowUpdate(Boolean(next))}
       >
         允许父组件采纳更新
       </Checkbox>
       <Switch
         value={enabled}
-        onValueChange={(next) => {
+        onChange={(next) => {
           const boolNext = Boolean(next);
           setRequested(boolNext);
           if (allowUpdate) {
@@ -119,7 +119,7 @@ export function ConditionalSwitchDemo() {
 }
 ```
 
-未勾选复选框时点击 `Switch`，`onValueChange` 会收到 `true` 候选值，但父组件未调用 `setEnabled(true)`，本轮渲染后 `Switch` 依然保持关闭。提示：真正希望禁止用户交互时请使用 `disabled` 或 `readonly`（具备完整的无障碍与焦点约定），拒绝回写专门用于权限拦截、二次确认或格式过滤。
+未勾选复选框时点击 `Switch`，`onChange` 会收到 `true` 候选值，但父组件未调用 `setEnabled(true)`，本轮渲染后 `Switch` 依然保持关闭。提示：真正希望禁止用户交互时请使用 `disabled` 或 `readonly`（具备完整的无障碍与焦点约定），拒绝回写专门用于权限拦截、二次确认或格式过滤。
 
 ## 5. 受控判定规则与 `emptyValue` 的协作
 
@@ -164,7 +164,7 @@ export function NormalizedNumberField() {
       emptyValue={null}
       editMode="direct"
       clearable
-      onValueChange={(next) => setQuantity(next ?? null)}
+      onChange={(next) => setQuantity(next ?? null)}
     />
   );
 }
@@ -176,9 +176,9 @@ export function NormalizedNumberField() {
 
 在移动端带有展开面板的组件（如 `Select`、`Date`、`Time`、`Cascader`、`Popup`）中，业务值与面板显隐各自独立判定受控状态：
 
-- **业务值**：`value` + `onValueChange`（非受控初值用 `defaultValue`）
+- **业务值**：`value` + `onChange`（非受控初值用 `defaultValue`）
 - **面板开合**：`open` + `onOpenChange`（非受控初值用 `defaultOpen`）
-- **弹层草稿（`editMode="popup"`）**：移动端底部弹层打开期间，用户在滚轮或列表中的切换首先更新**弹层草稿（draft）**；点击“确认”才触发 `onValueChange` 提交给父组件，点击“取消”或遮罩关闭则丢弃草稿，父组件 `value` 不受污染。
+- **弹层草稿（`editMode="popup"`）**：移动端底部弹层打开期间，用户在滚轮或列表中的切换首先更新**弹层草稿（draft）**；点击“确认”才触发 `onChange` 提交给父组件，点击“取消”或遮罩关闭则丢弃草稿，父组件 `value` 不受污染。
 
 ```tsx
 import { useState } from "react";
@@ -191,7 +191,7 @@ export function DualControlledSelect() {
   return (
     <Select
       value={city}
-      onValueChange={setCity}
+      onChange={setCity}
       open={open}
       onOpenChange={setOpen}
       emptyValue={null}
@@ -220,7 +220,7 @@ export function DualControlledSelect() {
 
 1. **分清目标状态**：当前观察的是已提交的 `value`、弹层 `open`，还是尚未确认的弹层 `draft`？
 2. **检查真实传入值**：打印当次渲染传给组件的 `value` 是否变成了 `undefined`（不要只看 `useState<number | null>()` 的 TypeScript 类型标注）。
-3. **核对回写回调**：`onValueChange` / `onOpenChange` 是否确实调用了 `setState`，有做 `next ?? null` 归一化还是被条件分支跳过了？
+3. **核对回写回调**：`onChange` / `onOpenChange` 是否确实调用了 `setState`，有做 `next ?? null` 归一化还是被条件分支跳过了？
 4. **区分空输入路径**：候选空值来自点击清空按钮、键盘 Backspace 删光、弹层确认，还是 `Form` `reset`？
 5. **检查 `emptyValue` 形态**：是省略、`null`、字符串字面量，还是 `() => undefined` 工厂？
 6. **确认异步守卫**：是否配置了 `beforeClose` 或处于中文输入法（IME）组合输入未落词阶段？

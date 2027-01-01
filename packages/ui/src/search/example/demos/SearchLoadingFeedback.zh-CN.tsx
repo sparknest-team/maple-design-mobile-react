@@ -5,7 +5,7 @@ export default function SearchLoadingFeedback() {
   return (
     <MpSearch
       value={disabledValue}
-      onValueChange={setDisabledValue}
+      onChange={setDisabledValue}
       placeholder="搜索"
       disabled
       aria-label="搜索"

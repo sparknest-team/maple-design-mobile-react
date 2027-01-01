@@ -18,7 +18,7 @@ export default function GroupDeclarations() {
   return <div style={{ ...sectionStyle, display: "grid", gap: 24 }}>
     <section style={sectionStyle} data-comparison-scene="checkbox-group">
       <h4 style={headingStyle}>复选框组</h4>
-      <MpCheckbox.Group ref={group} value={selected} onValueChange={setSelected}>
+      <MpCheckbox.Group ref={group} value={selected} onChange={setSelected}>
         <MpCheckbox value={0}>吃饭</MpCheckbox>
         <MpCheckbox value={1}>睡觉</MpCheckbox>
       </MpCheckbox.Group>
@@ -31,7 +31,7 @@ export default function GroupDeclarations() {
     </section>
     <section style={sectionStyle} data-comparison-scene="checkbox-group-options">
       <h4 style={headingStyle}>选项式 API</h4>
-      <MpCheckbox.Group value={optionValues} onValueChange={setOptionValues} options={options} />
+      <MpCheckbox.Group value={optionValues} onChange={setOptionValues} options={options} />
       <div style={{ marginTop: 10 }}>当前的值: {JSON.stringify(optionValues)}</div>
     </section>
   </div>;

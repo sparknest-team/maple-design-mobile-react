@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { UploadFileItem, UploadListType, UploadTriggerPosition } from '@maple-design/ui-react/upload'
+import type { UploadFileItem, UploadProps } from '@maple-design/ui-react/upload'
 
 const initialFiles: UploadFileItem[] = [
   {
@@ -18,8 +18,8 @@ const initialFiles: UploadFileItem[] = [
 
 export default function TriggerPosition() {
   const [files, setFiles] = useState<UploadFileItem[]>(initialFiles)
-  const [listType, setListType] = useState<UploadListType>('picture')
-  const [triggerPosition, setTriggerPosition] = useState<UploadTriggerPosition>('after')
+  const [listType, setListType] = useState<NonNullable<UploadProps['listType']>>('picture')
+  const [triggerPosition, setTriggerPosition] = useState<NonNullable<UploadProps['triggerPosition']>>('after')
 
   return (
     <MpSpace className="upload-trigger-position-demo" direction="column">
@@ -28,7 +28,7 @@ export default function TriggerPosition() {
           <MpRadioGroup
             value={triggerPosition}
             aria-label="Trigger position"
-            onValueChange={(next) => {
+            onChange={(next) => {
               if (next === 'before' || next === 'after') {
                 setTriggerPosition(next)
               }
@@ -42,7 +42,7 @@ export default function TriggerPosition() {
           <MpRadioGroup
             value={listType}
             aria-label="List type"
-            onValueChange={(next) => {
+            onChange={(next) => {
               if (next === 'text' || next === 'picture' || next === 'picture-card') {
                 setListType(next)
               }
@@ -56,7 +56,7 @@ export default function TriggerPosition() {
       </MpForm>
       <MpUpload
         value={files}
-        onValueChange={setFiles}
+        onChange={setFiles}
         triggerPosition={triggerPosition}
         listType={listType}
         accept="image/*"

@@ -18,19 +18,18 @@ import { flushSync } from "react-dom";
 afterEach(cleanup);
 
 it("drops the pending commit if the owner removes the picker during onSelect", () => {
-  const model = vi.fn(), change = vi.fn(), confirm = vi.fn();
+  const change = vi.fn(), confirm = vi.fn();
   const select = vi.fn();
   function Owner() {
     const [visible, setVisible] = useState(true);
     return visible ? <DatePicker defaultValue="2026-04-10" defaultPickerValue="2026-04-10"
-      disableConfirm onValueChange={model} onChange={change} onConfirm={confirm}
+      disableConfirm onChange={change} onConfirm={confirm}
       onSelect={value => { select(value); flushSync(() => setVisible(false)); }} /> : <p>Picker removed</p>;
   }
   render(<Owner />);
   fireEvent.click(screen.getByRole("button", { name:"2026-04-11" }));
   expect(select).toHaveBeenCalledExactlyOnceWith("2026-04-11");
   expect(screen.getByText("Picker removed")).toBeTruthy();
-  expect(model).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   expect(confirm).not.toHaveBeenCalled();
 });
@@ -176,13 +175,12 @@ it("keeps the viewport after a select callback confirms Now synchronously", () =
 
 it("waits for controlled navigation and publishes a manually confirmed day in order", () => {
   const events: string[] = [];
-  const onPickerValueUpdate = vi.fn(), onPickerValueChange = vi.fn();
+  const onPickerValueChange = vi.fn();
   const calendar = (month: string) =>
     english(
       <DatePicker
         interactiveMode="page"
         pickerValue={month}
-        onPickerValueUpdate={onPickerValueUpdate}
         onPickerValueChange={onPickerValueChange}
         disableConfirm={false}
         onSelect={(v) => events.push("select " + v)}
@@ -192,9 +190,7 @@ it("waits for controlled navigation and publishes a manually confirmed day in or
     );
   const { rerender } = render(calendar("2026-12-01"));
   fireEvent.click(button(enUS.datePickerNextMonth));
-  expect(onPickerValueUpdate).toHaveBeenCalledExactlyOnceWith("2027-01-01");
   expect(onPickerValueChange.mock.calls[0]?.[0]).toBe("2027-01-01");
-  expect(onPickerValueUpdate).toHaveBeenCalledBefore(onPickerValueChange);
   expect(button("2026-12")).toBeTruthy();
   rerender(calendar("2027-01-01"));
   expect(button("2027-01")).toBeTruthy();
@@ -1550,7 +1546,7 @@ it.each([
 ] as const)("advances the $mode viewport for each arrow click in one batch", ({ mode, label, expected }) => {
   const update = vi.fn(), change = vi.fn();
   render(english(<DatePicker interactiveMode={mode} dayStartOfWeek={1}
-    defaultPickerValue="2026-12-09" onPickerValueUpdate={update} onChange={change} />));
+    defaultPickerValue="2026-12-09" onPickerValueChange={update} onChange={change} />));
   const next = button(label);
   act(() => {
     fireEvent.click(next);
@@ -1710,20 +1706,19 @@ it("shows reversed range feedback via Message and confirms a replacement shortcu
 });
 
 it.each(["model", "confirmation"] as const)("honors a synchronous %s change from onSelect before committing", mode => {
-  const update = vi.fn(), change = vi.fn(), confirm = vi.fn();
+  const change = vi.fn(), confirm = vi.fn();
   const initial = "2026-04-10", proposed = "2026-04-11", replacement = "2026-04-12";
   function Owner() {
     const [updated, setUpdated] = useState(false);
     return <DatePicker
       value={updated && mode === "model" ? replacement : initial}
       pickerValue={initial} disableConfirm={!(updated && mode === "confirmation")}
-      onValueChange={update} onChange={change} onConfirm={confirm}
+      onChange={change} onConfirm={confirm}
       onSelect={() => flushSync(() => setUpdated(true))} />;
   }
   render(<Owner />);
   const date = (name: string) => screen.getByRole("button", { name });
   fireEvent.click(date(proposed));
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   expect(confirm).not.toHaveBeenCalled();
   const active = mode === "model" ? replacement : proposed;
@@ -1732,7 +1727,7 @@ it.each(["model", "confirmation"] as const)("honors a synchronous %s change from
   expect(Boolean(save)).toBe(mode === "confirmation");
   if (save) fireEvent.click(save);
   const expected = mode === "confirmation" ? [proposed] : [];
-  expect(update.mock.calls.map(([value]) => value)).toEqual(expected);
+  expect(change.mock.calls.map(([value]) => value)).toEqual(expected);
   expect(change.mock.calls.map(([value]) => value)).toEqual(expected);
   expect(confirm.mock.calls.map(([value]) => value)).toEqual(expected);
 });

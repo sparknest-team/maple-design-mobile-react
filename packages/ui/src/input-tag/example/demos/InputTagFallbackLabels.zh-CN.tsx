@@ -14,7 +14,7 @@ export default function InputTagFallbackLabels() {
       <MpInputTag
         aria-label="原始值反显"
         value={urls}
-        onValueChange={setUrls}
+        onChange={setUrls}
         fallbackOption={(value) => ({ value, label: titles[String(value)] ?? String(value) })}
       />
       <div>

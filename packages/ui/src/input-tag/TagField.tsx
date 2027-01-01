@@ -11,7 +11,8 @@ import { InputFeedback } from "../input/InputFeedback";
 import { useInputGroup } from "../input/context";
 import { cloneEditorValue, sameEditorSnapshot } from "../_components/clone-editor-value";
 import { FieldClearButton } from "../_components/FieldClearButton";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { commonDefaults } from "../locale/defaults/common";
+import { useI18n } from "../locale/runtime";
 import type { InputProps } from "../input/props";
 import { Trigger } from "../trigger";
 import { SelectedTags, selectedTags, tagItems, type InputTagData, type TagLabels, type InputTagOption, type InputTagValue, type TagValue } from "./SelectedTags";
@@ -60,7 +61,7 @@ export const TagField = forwardRef<HTMLInputElement, TagFieldProps & { canIntera
   inlineCandidates,canInteract,localModel=value === undefined,id,size,variant,status,hint,prefix,suffix,loadingMode,placeholder,clearable,renderClearIcon,emptyValue,emptyValues,onClear,...attrs}, ref) {
   const { settings, controlId } = useFormField(id);
   const { describe } = useFormErrorDescription();
-  const { t } = useI18n();
+  const { t } = useI18n(commonDefaults);
   const group = useInputGroup({size,variant,status,hint,disabled:disabledProp,readOnly:readOnlyProp});
   const merged = {...group, hint: group.hint ?? true};
   const {disabled,readOnly} = merged;

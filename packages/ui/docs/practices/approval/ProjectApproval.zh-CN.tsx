@@ -18,7 +18,7 @@ const initialOrders: ApprovalOrder[] = [
     applicant: "陈琳 · 场站运营组",
     detail: "0.45 → 0.38 元/kWh",
     status: "待审批",
-    step: 2,
+    step: 1,
     comment: "",
   },
   {
@@ -27,7 +27,7 @@ const initialOrders: ApprovalOrder[] = [
     applicant: "吴甲明 · 现场排障组",
     detail: "申领 4 套液冷终端组件",
     status: "待审批",
-    step: 2,
+    step: 1,
     comment: "",
   },
   {
@@ -36,7 +36,7 @@ const initialOrders: ApprovalOrder[] = [
     applicant: "孟帅 · 平台架构组",
     detail: "角色 occ:viewer",
     status: "已通过",
-    step: 3,
+    step: 2,
     comment: "同意授权",
   },
 ];
@@ -75,7 +75,7 @@ export default function ProjectApproval() {
           ? {
               ...o,
               status: nextStatus,
-              step: pass ? 3 : 2,
+              step: pass ? 2 : 1,
               comment: nextComment,
             }
           : o,
@@ -93,7 +93,7 @@ export default function ProjectApproval() {
         </MpPageHeader>
       </MpCard>
 
-      <MpTabs value={tab} tabListAriaLabel="审批状态" hideContent onValueChange={(val) => setTab(String(val))}>
+      <MpTabs value={tab} tabListAriaLabel="审批状态" hideContent onChange={(val) => setTab(String(val))}>
         <MpTabPane name="pending" title="待我审批" />
         <MpTabPane name="done" title="我已处理" />
       </MpTabs>
@@ -155,7 +155,7 @@ export default function ProjectApproval() {
             <MpSpace direction="column" block size="sm">
               <MpSteps
                 orientation="vertical"
-                modelValue={current.step}
+                value={current.step}
                 status={
                   current.status === "已通过" ? "finish" : current.status === "已驳回" ? "error" : "process"
                 }
@@ -173,7 +173,7 @@ export default function ProjectApproval() {
                   aria-label="审批意见"
                   value={remark}
                   placeholder="填写审批意见（驳回必填）"
-                  onValueChange={(val) => setRemark(val ?? "")}
+                  onChange={(val) => setRemark(val ?? "")}
                 />
               )}
             </MpSpace>

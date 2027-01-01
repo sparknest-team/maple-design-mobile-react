@@ -13,7 +13,7 @@ export default function DateModelFormats() {
         editMode="popup"
         aria-label="时间戳日期"
         value={timestamp}
-        onValueChange={setTimestamp}
+        onChange={setTimestamp}
         valueFormat="timestamp"
         format="DD/MM/YYYY"
       />
@@ -22,7 +22,7 @@ export default function DateModelFormats() {
         editMode="popup"
         aria-label="Date 对象日期"
         value={objectValue}
-        onValueChange={setObjectValue}
+        onChange={setObjectValue}
         valueFormat="Date"
         format="YYYY年MM月DD日"
       />

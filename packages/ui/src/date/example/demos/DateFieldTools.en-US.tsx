@@ -38,12 +38,10 @@ export default function DateFieldTools() {
         format="DD/MM/YYYY HH:mm:ss"
         valueFormat="YYYY-MM-DD HH:mm:ss"
         value={selected}
-        onValueChange={value => setSelected(String(value ?? ""))}
+        onChange={value => setSelected(String(value ?? ""))}
         datePickerProps={{ pickerValue: viewport, shortcuts }}
-        onPickerValueUpdate={value => {
+        onPickerValueChange={(value, _dates, texts) => {
           if (typeof value === "string") setViewport(value);
-        }}
-        onPickerValueChange={(_value, _dates, texts) => {
           setNotice(String(texts));
         }}
         onSelectShortcut={shortcut => setShortcutNotice(String(shortcut.label))}

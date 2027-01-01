@@ -12,7 +12,7 @@ Disabling an ancestor native `fieldset` closes the direct menu (including menus 
 | --- | --- | --- | --- |
 | `value` | Controlled selection (single value, path array, or array of values/paths; supports strings, numbers, or records keyed by `fieldNames.value`). | `CascaderModel \| null` | - |
 | `defaultValue` | Initial uncontrolled value (`[]` when `multiple`, `undefined` when single `pathMode`, otherwise `""`). | `CascaderModel \| null` | `""` / `[]` |
-| `options` | Nested option tree or a root loader `(query, { signal })`. Records support `label`, `value`, `children`, `disabled`, `isLeaf`, `render`, and `tagProps`. | `readonly CascaderOption[] \| CascaderOptionsLoader` | `[]` |
+| `options` | Nested option tree or a root loader `(query, { signal })`. Records support `label`, `value`, `children`, `disabled`, `isLeaf`, `render`, and `tagProps`. | `readonly CascaderOption[] \| ((query: string, context: { signal: AbortSignal }) => readonly CascaderOption[] \| Promise<readonly CascaderOption[]>)` | `[]` |
 | `fieldNames` | Maps custom keys for `label`, `value`, `children`, `disabled`, `isLeaf`, `render`, and `tagProps`. | `CascaderFieldNames` | - |
 | `pathMode` | Stores an array from root to target selection (or an array of paths when `multiple` is `true`). | `boolean` | `false` |
 | `multiple` | Enables multiple selection. | `boolean` | `false` |
@@ -76,7 +76,7 @@ Disabling an ancestor native `fieldset` closes the direct menu (including menus 
 | `prefix` | `ReactNode` | Leading adornment inside the field. |
 | `suffix` | `ReactNode` | Trailing adornment inside the field. |
 | `loadingIcon` | `ReactNode` | Custom inline loading icon. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom clear button renderer; forward `scope.buttonProps`. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Custom clear button renderer; forward `scope.buttonProps`. |
 | `renderArrowIcon` | `(scope: { focus: boolean; menuOpen: boolean }) => ReactNode` | Custom dropdown arrow icon renderer. |
 | `renderSearchIcon` | `() => ReactNode` | Custom search icon renderer. |
 
@@ -84,7 +84,6 @@ Disabling an ancestor native `fieldset` closes the direct menu (including menus 
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: FieldValue) => void` | Fired when the committed value updates. In direct mode, if a selection callback closes and reopens the menu, the new menu stays open with its own search query. |
 | `onChange` | `(value: FieldValue) => void` | Fired when the committed value updates. |
 | `onOpenChange` | `(open: boolean) => void` | Fired when the menu or popup editor requests a visibility change. |
 | `onInputValueChange` | `(value: string) => void` | Fired when the search input text changes. |
@@ -134,7 +133,6 @@ Use `CascaderPanel` or `Cascader.CascaderPanel` for standalone inline column ren
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: CascaderModel) => void` | Fired directly when the panel selection updates. |
 | `onChange` | `(value: CascaderModel) => void` | Fired directly when the panel selection updates. |
 
 ### CascaderPanel Methods
@@ -153,11 +151,9 @@ import {
   type CascaderExpose,
   type CascaderFieldNames,
   type CascaderInstance,
-  type CascaderLoader,
   type CascaderModel,
   type CascaderOption,
   type CascaderOptionInfo,
-  type CascaderOptionsLoader,
   type CascaderPanelInstance,
   type CascaderPanelProps,
   type CascaderProps,
@@ -173,8 +169,6 @@ export type CascaderPanelInstance = HTMLDivElement
 export type CascaderEditMode = NonNullable<CascaderProps["editMode"]>
 export type CascaderValue = string | number | Record<string, unknown>
 export type CascaderFieldNames = Partial<Record<"label"|"value"|"disabled"|"isLeaf"|"children"|"render"|"tagProps",string>>
-export type CascaderLoader = (option: CascaderOption, done: Done) => void
-export type CascaderOptionsLoader = OptionsLoader<CascaderOption>
 export type CascaderModel = CascaderValue | Choice[]
 ```
 

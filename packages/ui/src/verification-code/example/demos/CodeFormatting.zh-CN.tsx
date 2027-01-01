@@ -9,7 +9,7 @@ export default function CodeFormatting() {
       <p>可粘贴 ab-12-cd；从当前格开始写入。</p>
       <MpVerificationCode
         value={code}
-        onValueChange={setCode}
+        onChange={setCode}
         type="alphanumeric"
         pasteTransform={transform}
         formatter={(char) => char.toUpperCase()}

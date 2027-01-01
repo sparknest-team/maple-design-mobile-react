@@ -20,22 +20,22 @@ export default function DateRangeGrouping() {
           { label: "按起止", value: "endpoint" },
           { label: "共用日历", value: "part" },
         ]}
-        onValueChange={next => {
+        onChange={next => {
           if (next === "endpoint" || next === "part") setGrouping(next);
         }}
       />
-      <MpCheckbox editMode="direct" checked={withTime} onValueChange={next => setWithTime(next === true)}>
+      <MpCheckbox editMode="direct" checked={withTime} onChange={next => setWithTime(next === true)}>
         包含时间
       </MpCheckbox>
       {withTime ? (
         <>
-          <MpDateRange editMode="popup" aria-label="日期时间范围字段" value={datesWithTime} onValueChange={setDatesWithTime} rangeGrouping={grouping} showTime />
-          <MpDateRangePicker value={datesWithTime} onValueChange={setDatesWithTime} rangeGrouping={grouping} showTime />
+          <MpDateRange editMode="popup" aria-label="日期时间范围字段" value={datesWithTime} onChange={setDatesWithTime} rangeGrouping={grouping} showTime />
+          <MpDateRangePicker value={datesWithTime} onChange={setDatesWithTime} rangeGrouping={grouping} showTime />
         </>
       ) : (
         <>
-          <MpDateRange editMode="popup" aria-label="日期范围字段" value={dates} onValueChange={setDates} rangeGrouping={grouping} />
-          <MpDateRangePicker value={dates} onValueChange={setDates} rangeGrouping={grouping} />
+          <MpDateRange editMode="popup" aria-label="日期范围字段" value={dates} onChange={setDates} rangeGrouping={grouping} />
+          <MpDateRangePicker value={dates} onChange={setDates} rangeGrouping={grouping} />
         </>
       )}
     </div>

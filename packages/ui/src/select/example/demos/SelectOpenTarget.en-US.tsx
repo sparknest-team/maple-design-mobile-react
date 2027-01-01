@@ -8,7 +8,7 @@ export default function SelectOpenTarget() {
     <MpSpace direction="column" align="stretch">
       <MpRadioGroup
         value={target}
-        onValueChange={(next) => setTarget(next === "field" ? "field" : "icon")}
+        onChange={(next) => setTarget(next === "field" ? "field" : "icon")}
         options={[
           { label: "Whole field", value: "field" },
           { label: "Icon only", value: "icon" },
@@ -17,14 +17,14 @@ export default function SelectOpenTarget() {
       <label>
         <MpSwitch
           value={editable}
-          onValueChange={(next) => setEditable(next === true)}
+          onChange={(next) => setEditable(next === true)}
         />{" "}
         Allow editing / Search
       </label>
       <MpFormItem layout="vertical" hideLabel>
         <MpSelect
           value={value}
-          onValueChange={(next) =>
+          onChange={(next) =>
             setValue(typeof next === "string" ? next : "")
           }
           editMode="direct"

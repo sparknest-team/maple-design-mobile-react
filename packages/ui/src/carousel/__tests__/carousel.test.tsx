@@ -5,7 +5,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { Carousel, type CarouselInstance } from '../index'
 
 afterEach(cleanup)
-it('uses one-based selection for buttons, keyboard and instance calls across fragments', () => {
+it('uses zero-based selection for buttons, keyboard and instance calls across fragments', () => {
   const ref = createRef<CarouselInstance>()
   const changed = vi.fn()
   render(<Carousel ref={ref} loop={false} keyboard onChange={changed}>
@@ -20,9 +20,9 @@ it('uses one-based selection for buttons, keyboard and instance calls across fra
   fireEvent.keyDown(screen.getByRole('region'), { key: 'End' })
   expect(screen.getByRole('group').textContent).toBe('C')
   expect(screen.getByRole('button', { name: '下一页' }).hasAttribute('disabled')).toBe(true)
-  act(() => ref.current!.to(1, { event: false }))
+  act(() => ref.current!.to(0, { event: false }))
   expect(screen.getByRole('textbox')).toBeTruthy()
-  expect(changed.mock.calls).toEqual([[2,1,true],[3,2,true]])
+  expect(changed.mock.calls).toEqual([[1,0,true],[2,1,true]])
 })
 
 it("leaves input alone while suspended and navigates the current slides through a saved instance after reveal", () => {
@@ -42,16 +42,16 @@ it("leaves input alone while suspended and navigates the current slides through 
   expect(fireEvent.keyDown(host, { key: "ArrowRight" })).toBe(true)
   expect(fireEvent.wheel(viewport, { deltaY: 100 })).toBe(true)
   expect(fireEvent.dragStart(viewport)).toBe(true)
-  act(() => { saved.to(3); saved.resize() })
+  act(() => { saved.to(2); saved.resize() })
   expect(changed).not.toHaveBeenCalled()
 
   view.rerender(tree("visible", ["C", "B"]))
   expect(screen.getByRole("group").textContent).toBe("C")
-  act(() => saved.to(3))
+  act(() => saved.to(2))
   expect(screen.getByRole("group").textContent).toBe("B")
   expect(fireEvent.keyDown(host, { key: "Home" })).toBe(false)
   expect(screen.getByRole("group").textContent).toBe("C")
-  expect(changed.mock.calls).toEqual([[2, 1, true], [1, 2, true]])
+  expect(changed.mock.calls).toEqual([[1, 0, true], [0, 1, true]])
 })
 
 it('hands focus to the carousel when a focused slide becomes hidden or is removed', () => {
@@ -61,25 +61,25 @@ it('hands focus to the carousel when a focused slide becomes hidden or is remove
       <Carousel.Item key="b"><input aria-label="B" /></Carousel.Item>
     </Carousel>
   </>
-  const view = render(slides(1))
+  const view = render(slides(0))
   const host = screen.getByRole('region')
   act(() => screen.getByRole('textbox', { name: 'A' }).focus())
-  view.rerender(slides(2))
+  view.rerender(slides(1))
   expect(document.activeElement).toBe(host)
   const outside = screen.getByRole('button', { name: 'Outside' })
   act(() => outside.focus())
-  view.rerender(slides(1))
+  view.rerender(slides(0))
   expect(document.activeElement).toBe(outside)
   act(() => screen.getByRole('textbox', { name: 'A' }).focus())
-  view.rerender(slides(1, false))
+  view.rerender(slides(0, false))
   expect(document.activeElement).toBe(host)
 })
 
 it('passes live scope and actions to custom controls and retains default arrow fallbacks', () => {
   render(<Carousel indicator={false} showArrow="hover" arrowClass="custom-arrow" height="160" moveSpeed={-2}
     renderNext={({ next }) => <button onClick={() => next()}>Advance</button>}
-    renderIndicator={({ slideNumber, length, hovering, to }) =>
-      <button onClick={() => to(1)}>{slideNumber}/{length} {hovering ? 'over' : 'out'}</button>}>
+    renderIndicator={({ index, length, hovering, to }) =>
+      <button onClick={() => to(0)}>{index + 1}/{length} {hovering ? 'over' : 'out'}</button>}>
     <Carousel.Item>A</Carousel.Item><Carousel.Item>B</Carousel.Item>
   </Carousel>)
   const host = screen.getByRole('region')
@@ -95,17 +95,16 @@ it('passes live scope and actions to custom controls and retains default arrow f
 
 it("uses the current slides, loop setting and listeners from previously saved instance methods", () => {
   const ref = createRef<CarouselInstance>()
-  const original = vi.fn(), changed = vi.fn(), proposed = vi.fn()
+  const original = vi.fn(), changed = vi.fn()
   const items = ["A", "B", "C"].map(text => <Carousel.Item key={text}>{text}</Carousel.Item>)
   const view = render(<Carousel ref={ref} loop onChange={original}>{items.slice(0, 2)}</Carousel>)
   const { next, prev, to } = ref.current!
-  view.rerender(<Carousel ref={ref} value={2} loop={false} onChange={changed} onValueChange={proposed}>{items}</Carousel>)
-  act(() => { next(); to(3, {event:false}); prev({isManual:false}) })
+  view.rerender(<Carousel ref={ref} value={1} loop={false} onChange={changed}>{items}</Carousel>)
+  act(() => { next(); to(2, {event:false}); prev({isManual:false}) })
   expect(screen.getByRole("group").textContent).toBe("B")
-  expect(proposed.mock.calls).toEqual([[3], [3], [1]])
-  expect(changed.mock.calls).toEqual([[3, 2, true], [1, 2, false]])
+  expect(changed.mock.calls).toEqual([[2, 1, true], [0, 1, false]])
   expect(original).not.toHaveBeenCalled()
-  view.rerender(<Carousel ref={ref} value={3} loop={false} onChange={changed}>{items}</Carousel>)
+  view.rerender(<Carousel ref={ref} value={2} loop={false} onChange={changed}>{items}</Carousel>)
   act(next)
   expect(changed).toHaveBeenCalledTimes(2)
   view.unmount()
@@ -120,13 +119,13 @@ it('preserves the item ref and input value across controlled slide changes', () 
     <Carousel.Item ref={item}><input defaultValue="Draft"/></Carousel.Item>
     <Carousel.Item>Review</Carousel.Item>
   </Carousel>
-  const view = render(slides(1))
+  const view = render(slides(0))
   const first = item.current!
   const input = first.querySelector('input')!
   fireEvent.change(input, {target:{value:'Edited'}})
-  view.rerender(slides(2))
-  expect(first.hasAttribute('inert')).toBe(true)
   view.rerender(slides(1))
+  expect(first.hasAttribute('inert')).toBe(true)
+  view.rerender(slides(0))
   expect(first.hasAttribute('inert')).toBe(false)
   expect(item.current).toBe(first)
   expect(input.value).toBe('Edited')
@@ -175,7 +174,7 @@ it("keeps keyboard navigation and hover controls scoped to the physical carousel
     act(() => carousel.focus());
     expect(screen.getByRole("button", { name: "Next carousel slide" })).toBeTruthy();
     fireEvent.keyDown(carousel, { key: "ArrowRight" });
-    expect(change.mock.calls).toEqual([[2, 1, true]]);
+    expect(change.mock.calls).toEqual([[1, 0, true]]);
   } finally {
     view.unmount();
     overlay.remove();

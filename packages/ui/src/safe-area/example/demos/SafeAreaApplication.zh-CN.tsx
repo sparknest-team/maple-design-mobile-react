@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { FormInstance } from "@maple-design/ui-react/form";
 import type { InputVariant } from "@maple-design/ui-react/input";
 import type { UploadFileItem } from "@maple-design/ui-react/upload";
-import type { PopupBeforeClose } from "@maple-design/ui-react/popup";
+import type { PopupProps } from "@maple-design/ui-react/popup";
 import { type SafeAreaInsets } from "@maple-design/ui-react/safe-area";
 import { zhCN } from "@maple-design/ui-react/locale";
 
@@ -243,7 +243,7 @@ function ApplicationPreview() {
       measurements.right === effectiveInsets.right,
   );
 
-  const beforeClose: PopupBeforeClose = async ({ reason }, _done, { signal }) => {
+  const beforeClose: PopupProps["beforeClose"] = async ({ reason }, _done, { signal }) => {
     setGuardMessage(`正在检查：${reason}`);
     await new Promise<void>(resolve => {
       const finish = () => {
@@ -307,13 +307,13 @@ function ApplicationPreview() {
                 { label: "工具栏展开（小视口）", value: "small" },
                 { label: "工具栏收起（大视口）", value: "large" },
               ]}
-              onValueChange={value => setViewportHeightMode(value === "large" ? "large" : "small")}
+              onChange={value => setViewportHeightMode(value === "large" ? "large" : "small")}
             />
           )}
           <p style={{ margin: 0 }}>
             切换 Duo 预设会同时更新视口和四边模拟值。尺寸参考 Safari 27.1 的 CSS 视口，安全区是独立的压力测试值，不代表对应姿态的实测值。
           </p>
-          <MpCheckbox checked={nativeSize} onValueChange={next => setNativeSize(next === true)}>
+          <MpCheckbox checked={nativeSize} onChange={next => setNativeSize(next === true)}>
             原尺寸查看（可横向滚动）
           </MpCheckbox>
           <p style={{ margin: 0 }}>
@@ -331,7 +331,7 @@ function ApplicationPreview() {
                     min={0}
                     max={120}
                     value={insets[side]}
-                    onValueChange={next =>
+                    onChange={next =>
                       setInsets(current => ({ ...current, [side]: Math.max(0, Math.min(120, Number(next) || 0)) }))
                     }
                   />
@@ -359,9 +359,9 @@ function ApplicationPreview() {
           <MpCollapseItem title="更多表单选项（状态、日期、上传与关闭行为）" name="details">
             <MpSpace direction="column" size={12} align="stretch">
               <MpSpace wrap>
-                <MpCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>禁用表单</MpCheckbox>
-                <MpCheckbox checked={readOnly} onValueChange={next => setReadOnly(next === true)}>只读表单</MpCheckbox>
-                <MpCheckbox checked={readPretty} onValueChange={next => setReadPretty(next === true)}>纯阅读</MpCheckbox>
+                <MpCheckbox checked={disabled} onChange={next => setDisabled(next === true)}>禁用表单</MpCheckbox>
+                <MpCheckbox checked={readOnly} onChange={next => setReadOnly(next === true)}>只读表单</MpCheckbox>
+                <MpCheckbox checked={readPretty} onChange={next => setReadPretty(next === true)}>纯阅读</MpCheckbox>
               </MpSpace>
               <MpForm layout="vertical" size="sm">
                 <MpFormItem label="表单字段变体">
@@ -375,7 +375,7 @@ function ApplicationPreview() {
                       { label: "filled 填充", value: "filled" },
                       { label: "standard 下划线", value: "standard" },
                     ]}
-                    onValueChange={next => next && setFieldVariant(next as InputVariant)}
+                    onChange={next => next && setFieldVariant(next as InputVariant)}
                   />
                 </MpFormItem>
                 <MpFormItem label="表单控件尺寸">
@@ -385,7 +385,7 @@ function ApplicationPreview() {
                     size="sm"
                     value={fieldSize}
                     options={(["xs", "sm", "md", "lg", "xl"] as const).map(value => ({ label: value, value }))}
-                    onValueChange={next => next && setFieldSize(next as typeof fieldSize)}
+                    onChange={next => next && setFieldSize(next as typeof fieldSize)}
                   />
                 </MpFormItem>
                 <MpFormItem label="字段编辑方式">
@@ -398,7 +398,7 @@ function ApplicationPreview() {
                       { label: "直接编辑", value: "direct" },
                       { label: "弹层确认后保存", value: "popup" },
                     ]}
-                    onValueChange={next => setEditMode(next === "popup" ? "popup" : "direct")}
+                    onChange={next => setEditMode(next === "popup" ? "popup" : "direct")}
                   />
                 </MpFormItem>
                 <MpFormItem label="关闭检查结果">
@@ -411,7 +411,7 @@ function ApplicationPreview() {
                       { label: "延迟后允许", value: "allow" },
                       { label: "延迟后拒绝", value: "reject" },
                     ]}
-                    onValueChange={next => setGuardMode(next === "reject" ? "reject" : "allow")}
+                    onChange={next => setGuardMode(next === "reject" ? "reject" : "allow")}
                   />
                 </MpFormItem>
               </MpForm>
@@ -493,7 +493,7 @@ function ApplicationPreview() {
                   >
                     <MpInput
                       value={String(model.name ?? "")}
-                      onValueChange={value => update("name", value)}
+                      onChange={value => update("name", value)}
                       variant={fieldVariant}
                       popupContainer={previewRoot ?? false}
                       aria-label="联系人"
@@ -504,7 +504,7 @@ function ApplicationPreview() {
                   <MpFormItem field="phone" label="手机号码" help="仅用于本次预约联系">
                     <MpInput
                       value={String(model.phone ?? "")}
-                      onValueChange={value => update("phone", value)}
+                      onChange={value => update("phone", value)}
                       variant={fieldVariant}
                       popupContainer={previewRoot ?? false}
                       aria-label="手机号码"
@@ -514,7 +514,7 @@ function ApplicationPreview() {
                   <MpFormItem field="city" label="预约城市">
                     <MpSelect
                       value={String(model.city ?? "")}
-                      onValueChange={value => update("city", value)}
+                      onChange={value => update("city", value)}
                       variant={fieldVariant}
                       popupContainer={previewRoot ?? false}
                       options={cities}
@@ -525,7 +525,7 @@ function ApplicationPreview() {
                   <MpFormItem field="location" label="体验中心">
                     <MpCascader
                       value={(model.location ?? []) as string[]}
-                      onValueChange={value => update("location", value)}
+                      onChange={value => update("location", value)}
                       variant={fieldVariant}
                       popupContainer={previewRoot ?? false}
                       options={locations}
@@ -537,7 +537,7 @@ function ApplicationPreview() {
                   <MpFormItem field="date" label="预约日期">
                     <MpDate
                       value={String(model.date ?? "")}
-                      onValueChange={value => update("date", value)}
+                      onChange={value => update("date", value)}
                       popupContainer={previewRoot ?? false}
                       variant={fieldVariant}
                       aria-label="预约日期"
@@ -546,7 +546,7 @@ function ApplicationPreview() {
                   <MpFormItem field="range" label="行程起止">
                     <MpDateRange
                       value={(model.range ?? []) as string[]}
-                      onValueChange={value => update("range", value)}
+                      onChange={value => update("range", value)}
                       popupContainer={previewRoot ?? false}
                       variant={fieldVariant}
                       aria-label="行程起止"
@@ -555,7 +555,7 @@ function ApplicationPreview() {
                   <MpFormItem field="time" label="预约时间" help="09:00–18:00，每 15 分钟一档">
                     <MpTime
                       value={String(model.time ?? "")}
-                      onValueChange={value => update("time", value)}
+                      onChange={value => update("time", value)}
                       popupContainer={previewRoot ?? false}
                       variant={fieldVariant}
                       min="09:00:00"
@@ -567,7 +567,7 @@ function ApplicationPreview() {
                   <MpFormItem field="passengers" label="同行人数">
                     <MpInputNumber
                       value={Number(model.passengers ?? 2)}
-                      onValueChange={value => update("passengers", Number(value) || 1)}
+                      onChange={value => update("passengers", Number(value) || 1)}
                       variant={fieldVariant}
                       popupContainer={previewRoot ?? false}
                       min={1}
@@ -578,7 +578,7 @@ function ApplicationPreview() {
                   <MpFormItem field="service" label="体验项目">
                     <MpRadioGroup
                       value={String(model.service ?? "test-drive")}
-                      onValueChange={value => update("service", value)}
+                      onChange={value => update("service", value)}
                       popupContainer={previewRoot ?? false}
                     >
                       <MpRadio value="test-drive">试驾体验</MpRadio>
@@ -588,7 +588,7 @@ function ApplicationPreview() {
                   <MpFormItem field="features" label="感兴趣的服务">
                     <MpCheckboxGroup
                       value={(model.features ?? []) as string[]}
-                      onValueChange={value => update("features", value)}
+                      onChange={value => update("features", value)}
                       popupContainer={previewRoot ?? false}
                     >
                       <MpCheckbox value="charging">补能服务</MpCheckbox>
@@ -598,7 +598,7 @@ function ApplicationPreview() {
                   <MpFormItem field="notice" label="接收预约提醒">
                     <MpSwitch
                       value={Boolean(model.notice)}
-                      onValueChange={value => update("notice", Boolean(value))}
+                      onChange={value => update("notice", Boolean(value))}
                       popupContainer={previewRoot ?? false}
                       aria-label="接收预约提醒"
                     />
@@ -606,7 +606,7 @@ function ApplicationPreview() {
                   <MpFormItem field="note" label="其他需求">
                     <MpTextarea
                       value={String(model.note ?? "")}
-                      onValueChange={value => update("note", value)}
+                      onChange={value => update("note", value)}
                       variant={fieldVariant}
                       popupContainer={previewRoot ?? false}
                       aria-label="其他需求"

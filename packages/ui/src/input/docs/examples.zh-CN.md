@@ -101,11 +101,11 @@ FormItem 的 `feedback` 配合 `validateStatus` 显示校验反馈。有外置 F
 
 ### 默认值与双向绑定
 
-`value` 是受控值；父级提供的值优先，包括空字符串。`defaultValue` 是非受控初始值，仅在组件创建时读取；之后由组件内部保存用户输入。修改 `defaultValue` 不会重置现有文字，重新挂载才会重新读取，也不会在初始化时触发 `onValueChange` 或写入父级表单。
+`value` 是受控值；父级提供的值优先，包括空字符串。`defaultValue` 是非受控初始值，仅在组件创建时读取；之后由组件内部保存用户输入。修改 `defaultValue` 不会重置现有文字，重新挂载才会重新读取，也不会在初始化时触发 `onChange` 或写入父级表单。
 
-`modelModifiers={{ trim: true }}` 会在输入时使 `onValueChange` 去除首尾空白；`onInput` 仍通知经过长度归一化的原始文本。非受控输入可在编辑时保留空白，提交时归一化本地显示；提交不重复发布已通知的同一个模型值。受控显示始终由父级最终值决定，`onCommit` 仍表示提交。
+`modelModifiers={{ trim: true }}` 会在输入时使 `onChange` 去除首尾空白；`onInput` 仍通知经过长度归一化的原始文本。非受控输入可在编辑时保留空白，提交时归一化本地显示；提交不重复发布已通知的同一个模型值。受控显示始终由父级最终值决定，`onCommit` 仍表示提交。
 
-需要表单默认值时，直接初始化绑定字段，例如 `const [text, setText] = useState("北京")`，然后使用 `<MpInput value={text} onValueChange={setText} />`。
+需要表单默认值时，直接初始化绑定字段，例如 `const [text, setText] = useState("北京")`，然后使用 `<MpInput value={text} onChange={setText} />`。
 
 <demo src="../example/default-value.zh-CN.tsx"></demo>
 
@@ -136,7 +136,7 @@ FormItem 的 `feedback` 配合 `validateStatus` 显示校验反馈。有外置 F
 
 ### 主体与事件契约
 
-输入按 `input → onValueChange` 通知；清空按 `clear → input → onValueChange → onCommit` 通知，各一次，Form 对应语义也各接收一次。只读、禁用和组合输入期间禁止清空。受控提议被拒绝后恢复原生内容，包括不支持光标 API 的输入类型。
+输入按 `input → onChange` 通知；清空按 `clear → input → onChange → onCommit` 通知，各一次，Form 对应语义也各接收一次。只读、禁用和组合输入期间禁止清空。受控提议被拒绝后恢复原生内容，包括不支持光标 API 的输入类型。
 
 <demo src="../example/events.zh-CN.tsx"></demo>
 

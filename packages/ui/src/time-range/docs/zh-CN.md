@@ -22,11 +22,11 @@
 
 启用 `clearable` 后，`emptyValue` 可以传入函数。每次点击清空时才调用它。弹窗中点击取消会保留原值，点击确认才提交清空后的值。
 
-受控字段和独立面板都可以用 `onValueChange(value)` 接收提交值。需要本地日期对象时可用 `onChange`。同时提供两个回调时，值更新先触发；取消弹层草稿不会提交。
+受控字段和独立面板都可以用 `onChange(value)` 接收提交值。需要本地日期对象时可用 `onChange`。同时提供两个回调时，值更新先触发；取消弹层草稿不会提交。
 
 设置 rangeGrouping="endpoint" 可分别编辑起点和终点，showNextDay 可标记跨午夜的时段。给表单字段设置 name 后，通过 FormData.getAll 依次取得两个端点。
 
-在直接编辑模式下，`openTriggerTarget="icon"` 将鼠标打开面板的区域限定为触发图标。键盘用户仍可在输入框中按向下方向键打开面板。默认的 `"field"` 模式也支持选中文字进行复制。 [完整打开区域示例](../example/demos/OpenTriggerTarget.zh-CN.tsx)
+在直接编辑模式下，`openTriggerTarget="icon"` 将鼠标打开面板的区域限定为触发图标。键盘用户仍可在输入框中按向下方向键打开面板。默认的 `"field"` 模式也支持选中文字进行复制。 [完整打开区域示例](../example/demos/TriggerTarget.zh-CN.tsx)
 
 输入框使用默认的面板选值方式时，可按回车或按下再松开空格打开面板。面板打开时，Tab 和 Shift+Tab 关闭面板并继续原生焦点导航。启用 `inputEditable` 后，空格用于输入文本，回车可提交已编辑的时间。
 
@@ -48,7 +48,7 @@ export default function ServiceWindow() {
   const [window, setWindow] = useState<TimeRangeModelValue>(["22:00", "02:00"]);
   const [savedHours, setSavedHours] = useState("");
   return <div>
-    <MpTimeRange aria-label="跨午夜服务时段" value={window} onValueChange={setWindow}
+    <MpTimeRange aria-label="跨午夜服务时段" value={window} onChange={setWindow}
       clearable emptyValue={() => []} rangeGrouping="endpoint" format="HH:mm" step={{minute: 30}} showNextDay showNowButton={false}/>
     <MpForm onSubmit={(_result, event) => {
       const hours = new FormData(event.currentTarget).getAll("openingHours");

@@ -5,7 +5,7 @@ afterEach(cleanup);
 it("keeps the unsubmitted jumper text while the full layout has no jumper", () => {
   const changes: number[] = [];
   const pager = (simple: boolean, page = 4) => <Pagination
-    total={125} modelValue={page} responsive={false} simple={simple}
+    total={125} value={page} responsive={false} simple={simple}
     onChange={value => changes.push(value)}
   />;
   const view = render(pager(true));
@@ -53,8 +53,8 @@ it("keeps the first visible record in range after changing the configured page s
   }));
   const events: string[] = [];
   render(<Pagination total={200} pageSizeOptions={[10,20,50]}
-    onModelValueChange={page => events.push("model-"+page)} onChange={page => events.push("page-"+page)}
-    onPageSizeUpdate={size => events.push("size-model-"+size)} onPageSizeChange={size => events.push("size-"+size)}/>);
+    onChange={page => events.push("page-"+page)}
+    onPageSizeChange={size => events.push("size-"+size)}/>);
   const current = () => screen.getByRole("button", {current:"page"}).textContent;
   expect(current()).toBe("3");
   const options = screen.getByRole("combobox");
@@ -62,10 +62,10 @@ it("keeps the first visible record in range after changing the configured page s
   fireEvent.keyDown(options, {key:"End"});
   fireEvent.keyDown(options, {key:"Enter"});
   expect(current()).toBe("1");
-  expect(events).toEqual(["size-model-50", "size-50", "model-1", "page-1"]);
+  expect(events).toEqual(["size-50", "page-1"]);
   fireEvent.click(screen.getByRole("button", {name:"下一页"}));
   expect(current()).toBe("2");
-  expect(events).toEqual(["size-model-50", "size-50", "model-1", "page-1", "model-2", "page-2"]);
+  expect(events).toEqual(["size-50", "page-1", "page-2"]);
 });
 
 it.each([NaN, Infinity, -Infinity])("uses the default pagination elevation for %s", elevation => {

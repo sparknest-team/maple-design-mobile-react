@@ -1,6 +1,6 @@
 # AutoComplete 自动补全
 
-可用 `onValueChange(value)` 更新受控值。直接输入时，它先于 `onChange` 触发；使用弹层编辑时，只有确认后的值才会传给父组件。
+可用 `onChange(value)` 更新受控值。直接输入时，它先于 `onChange` 触发；使用弹层编辑时，只有确认后的值才会传给父组件。
 
 输入框接受自由文本和候选项。组件、类型和样式可分别从 `@maple-design/ui-react/auto-complete` 和 `@maple-design/ui-react/auto-complete/style` 导入。
 

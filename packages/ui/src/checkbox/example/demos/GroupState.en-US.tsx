@@ -19,14 +19,14 @@ export default function GroupState() {
       </div>
       <div>
         <p>Controlled: parent accepts updates {JSON.stringify(accepted)}</p>
-        <MpCheckbox.Group value={accepted} onValueChange={setAccepted} options={options} readOnly={readOnly} />
+        <MpCheckbox.Group value={accepted} onChange={setAccepted} options={options} readOnly={readOnly} />
         <MpButton size="sm" onClick={() => setReadOnly((prev) => !prev)}>
           {readOnly ? "Unlock" : "Read only"}
         </MpButton>
       </div>
       <div>
         <p>Parent rejects updates; proposals only {JSON.stringify(proposed)}</p>
-        <MpCheckbox.Group value={[]} onValueChange={setProposed} options={options} />
+        <MpCheckbox.Group value={[]} onChange={setProposed} options={options} />
       </div>
     </MpSpace>
   );

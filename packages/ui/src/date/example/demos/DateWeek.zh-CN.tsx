@@ -6,5 +6,5 @@ type CalendarSelection = CalendarDay | CalendarDay[];
 export default function DateWeek() {
   const [value, setValue] = useState<CalendarSelection>();
 
-  return <MpDate editMode="popup" aria-label="选择周" type="week" value={value} onValueChange={setValue} placeholder="选择周" clearable />;
+  return <MpDate editMode="popup" aria-label="选择周" type="week" value={value} onChange={setValue} placeholder="选择周" clearable />;
 }

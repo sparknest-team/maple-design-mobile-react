@@ -45,28 +45,45 @@ const ImageBase = forwardRef<ImageInstance, ImageProps>(function Image(
     if (open === undefined) setLocal(value);
     onOpenChange?.(value);
   }
-  const url = thumbnail.previewSrc || thumbnail.src;
   return (
     <ImageThumbnail
       {...thumbnail}
       ref={ref}
       onPreviewRequest={() => request(true)}
-      previewContent={
-        !group && !thumbnail.previewDisabled && url ? (
+      previewContent={({ resolvedSrc, isError }) => {
+        const previewUrl =
+          thumbnail.previewSrc || resolvedSrc || thumbnail.src;
+        const canRenderPreview =
+          !group &&
+          !thumbnail.previewDisabled &&
+          !isError &&
+          Boolean(previewUrl || thumbnail.resolveUrl);
+        if (!canRenderPreview) return null;
+        return (
           <ImagePreview
             {...previewProps}
-            src={url}
+            src={previewUrl}
             open={shown}
+            resolveUrl={thumbnail.resolveUrl ?? previewProps?.resolveUrl}
+            beforeDownload={
+              thumbnail.beforeDownload ?? previewProps?.beforeDownload
+            }
+            onDownload={(ctx) => {
+              thumbnail.onDownload?.(ctx);
+              previewProps?.onDownload?.(ctx);
+            }}
             onOpenChange={(value) => {
               request(value);
               previewProps?.onOpenChange?.(value);
             }}
             popupContainer={popupContainer ?? previewProps?.popupContainer}
-            previewedImgProps={previewedImgProps}
+            previewedImgProps={
+              previewedImgProps ?? previewProps?.previewedImgProps
+            }
             actions={previewActions ?? previewProps?.actions}
           />
-        ) : null
-      }
+        );
+      }}
     />
   );
 });

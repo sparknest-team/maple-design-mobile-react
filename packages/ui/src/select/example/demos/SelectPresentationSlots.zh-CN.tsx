@@ -14,20 +14,20 @@ export default function SelectPresentationSlots() {
       <MpSpace>
         <MpCheckbox
           checked={selectedSlot}
-          onValueChange={(next) => setSelectedSlot(next === true)}
+          onChange={(next) => setSelectedSlot(next === true)}
         >
           自定义已选区
         </MpCheckbox>
         <MpCheckbox
           checked={triggerSlot}
-          onValueChange={(next) => setTriggerSlot(next === true)}
+          onChange={(next) => setTriggerSlot(next === true)}
         >
           自定义触发器
         </MpCheckbox>
       </MpSpace>
       <MpSelect
         value={value}
-        onValueChange={(next) =>
+        onChange={(next) =>
           setValue(Array.isArray(next) ? next.map(String) : [])
         }
         options={options}

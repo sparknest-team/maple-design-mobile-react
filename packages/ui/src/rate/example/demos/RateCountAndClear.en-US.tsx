@@ -11,7 +11,7 @@ export default function RateCountAndClear() {
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>Can Be Cleared</h4>
         <MpRate
           value={clearableScore}
-          onValueChange={setClearableScore}
+          onChange={setClearableScore}
           clearable
           allowHalf
         />
@@ -23,7 +23,7 @@ export default function RateCountAndClear() {
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>
           Customize Total Rating
         </h4>
-        <MpRate value={score} onValueChange={setScore} count={8} />
+        <MpRate value={score} onChange={setScore} count={8} />
       </section>
     </div>
   );

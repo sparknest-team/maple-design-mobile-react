@@ -64,7 +64,7 @@ export default function FormSubmitInputs() {
             id={id}
             value={model.name}
             editMode="direct"
-            onValueChange={(v) => setModel({ name: v ?? "" })}
+            onChange={(v) => setModel({ name: v ?? "" })}
           />
         </MpFormItem>
         <MpSpace wrap>

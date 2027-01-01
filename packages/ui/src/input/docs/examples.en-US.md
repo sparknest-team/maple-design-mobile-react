@@ -101,11 +101,11 @@ Explicit child props override group defaults, including `false`. Nested groups i
 
 ### Default value and v-model
 
-`value` is the controlled value. It takes precedence, including an empty string. `defaultValue` initializes uncontrolled state only when the component is created; subsequent user input is stored internally. Changing `defaultValue` does not reset existing text. Remounting reads it again. Initialization emits no `onValueChange` and does not write to a parent form.
+`value` is the controlled value. It takes precedence, including an empty string. `defaultValue` initializes uncontrolled state only when the component is created; subsequent user input is stored internally. Changing `defaultValue` does not reset existing text. Remounting reads it again. Initialization emits no `onChange` and does not write to a parent form.
 
-`modelModifiers={{ trim: true }}` trims `onValueChange` during input, while `onInput` reports the original text after length normalization. An uncontrolled editor may retain surrounding whitespace while editing and normalizes its local display on commit; committing does not repeat the same model proposal already reported. Controlled display follows the final parent value, and `onCommit` still denotes a commit.
+`modelModifiers={{ trim: true }}` trims `onChange` during input, while `onInput` reports the original text after length normalization. An uncontrolled editor may retain surrounding whitespace while editing and normalizes its local display on commit; committing does not repeat the same model proposal already reported. Controlled display follows the final parent value, and `onCommit` still denotes a commit.
 
-For a form default, initialize the bound field, for example `const [text, setText] = useState("Beijing")`, then use `<MpInput value={text} onValueChange={setText} />`.
+For a form default, initialize the bound field, for example `const [text, setText] = useState("Beijing")`, then use `<MpInput value={text} onChange={setText} />`.
 
 <demo src="../example/default-value.en-US.tsx"></demo>
 
@@ -136,7 +136,7 @@ Use this example for single-line form inputs. Adjust disabled, read-only, error 
 
 ### Body and event contract
 
-Input notifies `input → onValueChange`. Clearing notifies `clear → input → onValueChange → onCommit` once each, with one corresponding Form notification. Clearing is blocked while readonly, disabled or composing. Rejected controlled proposals restore the native content, including input types without cursor APIs.
+Input notifies `input → onChange`. Clearing notifies `clear → input → onChange → onCommit` once each, with one corresponding Form notification. Clearing is blocked while readonly, disabled or composing. Rejected controlled proposals restore the native content, including input types without cursor APIs.
 
 <demo src="../example/events.en-US.tsx"></demo>
 

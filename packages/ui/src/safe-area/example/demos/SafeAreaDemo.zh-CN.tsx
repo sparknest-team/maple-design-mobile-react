@@ -22,10 +22,10 @@ export default function SafeAreaDemo() {
             min={0}
             max={80}
             value={bottom}
-            onValueChange={value => setBottom(Math.max(0, Math.min(80, Number(value) || 0)))}
+            onChange={value => setBottom(Math.max(0, Math.min(80, Number(value) || 0)))}
           />
         </label>
-        <MpCheckbox checked={consume} onValueChange={next => setConsume(next === true)}>
+        <MpCheckbox checked={consume} onChange={next => setConsume(next === true)}>
           避免嵌套重复留白
         </MpCheckbox>
       </div>

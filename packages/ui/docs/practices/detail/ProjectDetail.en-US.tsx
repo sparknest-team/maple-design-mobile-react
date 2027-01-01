@@ -19,7 +19,7 @@ const initialLogs = [
 ];
 
 export default function ProjectDetail({ listHref }: { listHref?: string } = {}) {
-  const [step, setStep] = useState(2);
+  const [step, setStep] = useState(1);
   const [checks, setChecks] = useState(initialChecks);
   const [logs, setLogs] = useState(initialLogs);
 
@@ -38,8 +38,8 @@ export default function ProjectDetail({ listHref }: { listHref?: string } = {}) 
       Message.warning("Complete all on-site safety checklist items first");
       return;
     }
-    if (step < 3) {
-      setStep(3);
+    if (step < 2) {
+      setStep(2);
       setLogs((prev) => [{ time: "Just now", text: "On-site sign-off confirmed; battery pack shelved" }, ...prev]);
       Message.success("Inbound sign-off completed");
     }
@@ -52,8 +52,8 @@ export default function ProjectDetail({ listHref }: { listHref?: string } = {}) 
           title="Cross-Depot Battery Transfer Detail"
           showBack={false}
           extra={
-            <MpTag color={step === 3 ? "green" : "brand"} size="sm">
-              {step === 3 ? "Signed & Shelved" : "Pending Check"}
+            <MpTag color={step === 2 ? "green" : "brand"} size="sm">
+              {step === 2 ? "Signed & Shelved" : "Pending Check"}
             </MpTag>
           }
           footer={
@@ -70,7 +70,7 @@ export default function ProjectDetail({ listHref }: { listHref?: string } = {}) 
 
       <MpSection title="Transfer Lifecycle Stages">
         <MpCard>
-          <MpSteps orientation="vertical" modelValue={step} status={step === 3 ? "finish" : "process"}>
+          <MpSteps orientation="vertical" value={step} status={step === 2 ? "finish" : "process"}>
             <MpStep description="Shanghai Jiading Depot completed outbound scan and loading">
               Order Created & Outbound Recheck
             </MpStep>
@@ -98,7 +98,7 @@ export default function ProjectDetail({ listHref }: { listHref?: string } = {}) 
           <MpTabPane name="checks" title="On-Site Safety Checklist">
             {checks.map((item) => (
               <MpCell key={item.id} border>
-                <MpCheckbox checked={item.done} onValueChange={(v) => toggleItem(item.id, Boolean(v))}>
+                <MpCheckbox checked={item.done} onChange={(v) => toggleItem(item.id, Boolean(v))}>
                   {item.label}
                 </MpCheckbox>
               </MpCell>
@@ -117,8 +117,8 @@ export default function ProjectDetail({ listHref }: { listHref?: string } = {}) 
       </MpCard>
 
       <MpSafeArea edges={["bottom"]}>
-        <MpButton status="primary" variant="default" block disabled={step >= 3} onClick={advance}>
-          {step >= 3 ? "Station Inbound Sign-off Completed" : "Confirm Checks & Sign Off Inbound"}
+        <MpButton status="primary" variant="default" block disabled={step >= 2} onClick={advance}>
+          {step >= 2 ? "Station Inbound Sign-off Completed" : "Confirm Checks & Sign Off Inbound"}
         </MpButton>
       </MpSafeArea>
     </MpSpace>

@@ -16,7 +16,7 @@ it.each(["replace", "lock", "unmount"] as const)("discards a direct numeric clea
     editMode="direct" aria-label="Shipment quantity" clearable emptyValue={emptyValue}
     value={changed && action === "replace" ? 8 : 2} readOnly={changed && action === "lock"}
     onClear={() => events.push("clear")} onInput={() => events.push("input")}
-    onValueChange={() => events.push("value")} onCommit={() => events.push("commit")} />;
+    onChange={() => events.push("value")} onCommit={() => events.push("commit")} />;
   const view = render(draw(false));
   fireEvent.click(screen.getByRole("button", {name: "清空"}));
   expect(events).toEqual([]);
@@ -31,7 +31,6 @@ it("waits for clear approval and publishes clear, input, model and commit in ord
     beforeCommit={(_payload,done) => { approve = done; }}
     renderClearIcon={({buttonProps}) => <button {...buttonProps}>Erase</button>}
     onClear={() => events.push("clear")} onInput={(n,text) => events.push(["input",n,text])}
-    onValueChange={n => events.push(["value",n])}
     onChange={n => events.push(["change",n])} onCommit={n => events.push(["commit",n])}/>);
   const field = screen.getByRole("spinbutton") as HTMLInputElement;
   fireEvent.click(screen.getByText("Erase"));
@@ -44,7 +43,7 @@ it("waits for clear approval and publishes clear, input, model and commit in ord
   fireEvent.click(screen.getByText("Erase"));
   await act(async () => approve?.());
   expect(field.value).toBe("");
-  expect(events).toEqual(["clear",["input",null,""],["value",null],["change",null],["commit",null]]);
+  expect(events).toEqual(["clear",["input",null,""],["change",null],["commit",null]]);
 });
 it("validates the cleared model and connects the error to the spinbutton", async () => {
   function Example() {

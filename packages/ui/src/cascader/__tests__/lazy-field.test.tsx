@@ -1,13 +1,15 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { Cascader, type CascaderLoader } from "../index";
+import { Cascader, type CascaderProps } from "../index";
+
+type LoadMore = NonNullable<CascaderProps["loadMore"]>;
 
 afterEach(cleanup);
 const options = [{value:"e", label:"East"}];
 const site = {value:"p", label:"Port", isLeaf:true};
 
 it.each(["direct", "popup"] as const)("retains resolved path labels and cached children across %s selection sessions", mode => {
-  const load = vi.fn<CascaderLoader>((_, done) => done([site]));
+  const load = vi.fn<LoadMore>((_, done) => done([site]));
   render(<Cascader editMode={mode} pathMode options={options} loadMore={load} defaultOpen />);
   fireEvent.click(screen.getByRole("menuitem", {name:"East"}));
   fireEvent.click(screen.getByRole("menuitemradio", {name:"Port"}));
@@ -20,7 +22,7 @@ it.each(["direct", "popup"] as const)("retains resolved path labels and cached c
 });
 
 it("invalidates children and labels when the same path is supplied by a new source", () => {
-  const load = vi.fn<CascaderLoader>();
+  const load = vi.fn<LoadMore>();
   const props = {editMode:"direct" as const, multiple:true, defaultOpen:true, options, loadMore:load};
   const view = render(<Cascader {...props} />);
   fireEvent.click(screen.getByText("East"));

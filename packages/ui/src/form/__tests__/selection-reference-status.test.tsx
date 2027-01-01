@@ -53,7 +53,7 @@ it.each(cases)("marks the $name icon reference busy only while confirmation is p
   const change = vi.fn();
   render(<LocaleProvider locale="en-US" messages={{"en-US":enUS}}>
     <Field editMode="popup" openTriggerTarget="icon" aria-label="Delivery route" needConfirm
-      defaultValue="north" options={options} beforeCommit={beforeCommit} onValueChange={change} />
+      defaultValue="north" options={options} beforeCommit={beforeCommit} onChange={change} />
   </LocaleProvider>);
   const trigger = screen.getByRole<HTMLButtonElement>("button", { name: "Delivery route" });
   const reference = trigger.closest(".mp-field-presentation__reference--icon")!;
@@ -74,6 +74,6 @@ it.each(cases)("marks the $name icon reference busy only while confirmation is p
   fireEvent.click(confirm);
   await act(async () => finish(true));
   await waitFor(() => expect(screen.queryByRole("dialog", { name: "Delivery route" })).toBeNull());
-  expect(change).toHaveBeenCalledExactlyOnceWith("east");
+  expect(change.mock.calls.map(([v]) => v)).toEqual(["east"]);
   expect(reference.hasAttribute("aria-busy")).toBe(false);
 });

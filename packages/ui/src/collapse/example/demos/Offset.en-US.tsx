@@ -9,7 +9,7 @@ export default function Offset() {
       <MpButton onClick={() => setOffset(prev => !prev)}>
         {offset ? "Hide offset" : "Show offset"}
       </MpButton>
-      <MpCollapse value={activeNames} onValueChange={setActiveNames} offset={offset}>
+      <MpCollapse value={activeNames} onChange={setActiveNames} offset={offset}>
         <MpCollapse.Item title="Beijing Toutiao Technology Co., Ltd." name="1">
           <div>Beijing Toutiao Technology Co., Ltd.</div>
         </MpCollapse.Item>

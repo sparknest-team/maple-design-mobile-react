@@ -6,12 +6,12 @@ export default function DemoBasic() {
     <MpSpace direction="column" size={[12, 0]}>
       <MpInput
         value={basicValue}
-        onValueChange={(next) => setBasicValue(next ?? "")}
+        onChange={(next) => setBasicValue(next ?? "")}
         placeholder="请输入内容"
       />
       <MpInput
         value={clearableValue}
-        onValueChange={(next) => setClearableValue(next ?? "")}
+        onChange={(next) => setClearableValue(next ?? "")}
         clearable
         placeholder="可清除文本"
       />

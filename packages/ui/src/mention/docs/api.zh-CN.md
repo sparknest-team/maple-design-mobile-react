@@ -46,13 +46,12 @@
 | `renderRead` | `(scope: { value: string \| null; text: string }) => ReactNode` | 自定义 `readPretty` 阅读态展示内容。 |
 | `leading` | `ReactNode` | 字段前置装饰内容。 |
 | `suffix` | `ReactNode` | 字段后置装饰内容。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空按钮渲染函数，需透传 `scope.buttonProps`。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义清空按钮渲染函数，需透传 `scope.buttonProps`。 |
 
 ### Mention Events
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | 提及文本更新或清空后触发。 |
 | `onChange` | `(value: string \| null) => void` | 提及文本更新或清空后触发。 |
 | `onSearch` | `(text: string, prefix: string) => void` | 触发提及查询时调用，传入当前查询词与命中的前缀符。 |
 | `onSelect` | `(value: string \| number) => void` | 选中并插入某个提及候选项时触发，接收候选值。 |

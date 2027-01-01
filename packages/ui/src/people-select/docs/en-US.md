@@ -1,8 +1,8 @@
 # PeopleSelect
 
-Use a person ID or an ordered array of IDs as the selection. Supply candidates through options. Use isLabel for read mode and fallbackOption to resolve names and avatars for missing candidates.
+Use a person ID or an ordered array of IDs as the selection. Supply candidates through options. Use `readPretty` for read mode and `fallbackOption` to resolve names and avatars for missing candidates.
 
-An overlay keeps multiple selections as a draft until confirmation. The editor retains the names of draft selections as new search results arrive. Set `fallbackOption={false}` to omit fallback options in the editor. The closed reference displays `defaultText` for each unmatched ID in selection order.
+An overlay keeps multiple selections as a draft until confirmation. The editor retains the names of draft selections as new search results arrive. Set `fallbackOption={false}` to omit fallback options in the editor. The closed reference displays `emptyText` (default `'-'`) for each unmatched ID in selection order.
 
 ## Review owners
 
@@ -15,8 +15,8 @@ const people = [{ value: "lin", label: "Lin Chen" }, { value: "ada", label: "Ada
 export default function ReviewOwners() {
   const [owners, setOwners] = useState<PeopleSelectValue>(["lin"]);
   return <>
-    <MpPeopleSelect aria-label="Review owners" multiple clearable options={people} value={owners} onValueChange={setOwners} />
-    <MpPeopleSelect isLabel multiple options={people} value={owners} />
+    <MpPeopleSelect aria-label="Review owners" multiple clearable options={people} value={owners} onChange={setOwners} />
+    <MpPeopleSelect readPretty multiple options={people} value={owners} />
   </>;
 }
 ```
@@ -27,13 +27,13 @@ Replacing the loader cancels the previous request and starts the new directory w
 
 ```tsx
 import { useState } from "react";
-import type { PeopleSelectOptionsLoader } from "@maple-design/ui-react/people-select";
+import type { PeopleSelectProps } from "@maple-design/ui-react/people-select";
 
 const directories = [
   [{ value: "lin", label: "Lin Chen" }],
   [{ value: "ada", label: "Ada" }],
 ];
-const loaders: PeopleSelectOptionsLoader[] = directories.map(people =>
+const loaders: Extract<PeopleSelectProps["options"], (...args: never[]) => unknown>[] = directories.map(people =>
   async (query, { signal }) => {
     signal.throwIfAborted();
     return people.filter(person => person.label.toLowerCase().includes(query.toLowerCase()));

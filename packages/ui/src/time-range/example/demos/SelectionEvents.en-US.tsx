@@ -18,13 +18,12 @@ export default function SelectionEvents() {
 
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%" }}>
-      <MpCheckbox checked={readOnly} onValueChange={v => setReadOnly(v === true)}>Read-only: focus allowed, edits blocked</MpCheckbox>
-      <MpCheckbox checked={disabled} onValueChange={v => setDisabled(v === true)}>Disabled: focus released, edits blocked</MpCheckbox>
-      <MpCheckbox checked={immediate} onValueChange={v => setImmediate(v === true)}>Commit immediately on selection</MpCheckbox>
+      <MpCheckbox checked={readOnly} onChange={v => setReadOnly(v === true)}>Read-only: focus allowed, edits blocked</MpCheckbox>
+      <MpCheckbox checked={disabled} onChange={v => setDisabled(v === true)}>Disabled: focus released, edits blocked</MpCheckbox>
+      <MpCheckbox checked={immediate} onChange={v => setImmediate(v === true)}>Commit immediately on selection</MpCheckbox>
       <p style={{ margin: 0 }}>Select records drafts. Change records commits. Cancel leaves the model unchanged. Clear returns undefined.</p>
       <MpTimeRange
         value={value}
-        onValueChange={setValue}
         editMode="direct"
         format="HH:mm"
         clearable
@@ -32,7 +31,10 @@ export default function SelectionEvents() {
         disabled={disabled}
         disableConfirm={immediate}
         onSelect={(next, dates) => record("select", next, dates)}
-        onChange={(next, dates) => record("change", next, dates)}
+        onChange={(next, dates) => {
+          setValue(next);
+          record("change", next, dates);
+        }}
         onClear={() => record("clear")}
         onClick={() => record("click")}
         onOpenChange={open => record("open-change", open)}

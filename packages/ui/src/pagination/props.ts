@@ -6,7 +6,7 @@ export const paginationProps = {
     required: true,
     validator: (value: number) => Number.isSafeInteger(value) && value >= 0,
   },
-  modelValue: { type: Number, validator: positive },
+  value: { type: Number, validator: positive },
   defaultValue: { type: Number, default: 1, validator: positive },
   pageSize: { type: Number, validator: positive },
   defaultPageSize: { type: Number, default: 10, validator: positive },

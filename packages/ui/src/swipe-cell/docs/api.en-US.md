@@ -1,6 +1,6 @@
 ## API
 
-Import `SwipeCell` along with `SwipeCellProps`, `SwipeCellSide`, `SwipeCellPosition`, `SwipeCellBeforeCloseArgs` and `SwipeCellInstance` from `@maple-design/ui-react/swipe-cell`. Load `@maple-design/ui-react/swipe-cell/style` for on-demand styles.
+Import `SwipeCell` along with `SwipeCellProps`, `SwipeCellSide`, `SwipeCellPosition` and `SwipeCellInstance` from `@maple-design/ui-react/swipe-cell`. Load `@maple-design/ui-react/swipe-cell/style` for on-demand styles.
 
 ### SwipeCell Props
 
@@ -14,7 +14,7 @@ The touch contact that initiates a swipe owns its completion; ending or cancelli
 | `loading` | Suspends opening and closing while `true`. | `boolean` | `false` |
 | `disabled` | Inhibits horizontal swipe gestures. | `boolean` | `false` |
 | `stopPropagation` | Stops bubbling of handled horizontal touchmove events. | `boolean` | `false` |
-| `beforeClose` | Close guard receiving `{ name, position, event }`; return `false` or a Promise resolving to `false` to prevent closing. | `(args: SwipeCellBeforeCloseArgs) => boolean \| void \| Promise<boolean \| void>` | - |
+| `beforeClose` | Close guard receiving `{ name, position, event }`; return `false` or a Promise resolving to `false` to prevent closing. | `(args: { name: string \| number; position: SwipeCellPosition; event?: Event }) => boolean \| void \| Promise<boolean \| void>` | - |
 
 ### SwipeCell Slots
 
@@ -49,7 +49,6 @@ The touch contact that initiates a swipe owns its completion; ending or cancelli
 ```ts
 import {
   SwipeCell,
-  type SwipeCellBeforeCloseArgs,
   type SwipeCellInstance,
   type SwipeCellPosition,
   type SwipeCellProps,

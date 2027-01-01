@@ -22,7 +22,7 @@ export default function Imperative() {
         status="primary"
         size="sm"
         onClick={() => {
-          handle.current = previewImage({ images, value: 1 });
+          handle.current = previewImage({ images, value: 0 });
         }}
       >
         Preview multiple images

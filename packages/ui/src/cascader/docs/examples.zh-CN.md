@@ -64,7 +64,7 @@
 
 在 Shadow DOM 中使用搜索时，可设置 `popupContainer={false}` 让弹层与输入框位于同一个根中，保留 `aria-controls` 与单选搜索的 `aria-activedescendant` 关联。
 
-<demo src="../example/demos/OpenTriggerTarget.zh-CN.tsx"></demo>
+<demo src="../example/demos/TriggerTarget.zh-CN.tsx"></demo>
 
 ## 异步加载与回显
 

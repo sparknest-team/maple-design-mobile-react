@@ -46,12 +46,11 @@ During consecutive interactions, uncontrolled mode builds on the latest local sc
 
 ### Rate Events
 
-When the score changes, `onValueChange` runs before `onChange`.
+When the score changes, `onChange` runs before `onChange`.
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: number \| null) => void` | First callback fired when the rating value updates. |
-| `onChange` | `(value: number \| null) => void` | Fired after `onValueChange` when the rating value commits. |
+| `onChange` | `(value: number \| null) => void` | Fired when the rating value commits. |
 | `onHoverChange` | `(value: number \| null) => void` | Reports the pointer preview score during hover (or `0` when leaving). |
 | `onOpenChange` | `(open: boolean) => void` | Fired when the deferred popup editor requests a visibility change. |
 

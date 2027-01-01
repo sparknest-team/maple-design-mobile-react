@@ -52,7 +52,7 @@ it.each(["direct", "popup"] as const)("keeps custom actions independent of %s se
   const action = vi.fn(), change = vi.fn();
   render(<Cascader editMode={editMode} filterable defaultOpen inputValue="port" options={options}
     searchOptionOnlyLabel renderOption={node => <><span>{node.label}</span><button onClick={action}>Details for {node.label}</button></>}
-    onValueChange={change} />);
+    onChange={change} />);
   const details = screen.getByRole("button", {name: "Details for Port"});
   fireEvent.click(details);
   expect(action).toHaveBeenCalledOnce();

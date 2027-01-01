@@ -6,7 +6,8 @@ import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { Children, Fragment, cloneElement, createContext, createElement, forwardRef, isValidElement, useContext, useEffect, useId, useState,
   type AnchorHTMLAttributes, type HTMLAttributes, type MouseEvent, type PointerEvent, type ReactElement, type ReactNode } from "react";
 import { Menu, type MenuProps } from "../menu";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { breadcrumbDefaults } from "../locale/defaults/breadcrumb";
+import { useI18n } from "../locale/runtime";
 
 export interface BreadcrumbRoute { label: string; path: string; children?: BreadcrumbRoute[] }
 export interface BreadcrumbMoreIconSlotProps { omittedItems: BreadcrumbRoute[]; count: number; start: number; end: number }
@@ -49,7 +50,7 @@ const BreadcrumbItemControl = forwardRef<BreadcrumbItemInstance,BreadcrumbItemPr
   index,separator,droplist,dropdownContent,dropdownProps = {},onSelect,href,children,id,onClick,className,
   onPointerDown,onPointerUp,onPointerCancel,onLostPointerCapture,onKeyDown,...attrs
 },ref) {
-  const context = useContext(Position), uid = useId(), {t} = useI18n();
+  const context = useContext(Position), uid = useId(), {t} = useI18n(breadcrumbDefaults);
   const [open,setOpen] = useState(false), [pressed,setPressed] = useState(false);
   const more = !!context?.more, last = !!context && (index ?? context.index) === context.total-1;
   const dropdown = !more && (!!droplist?.length || dropdownContent != null), split = dropdown && !!href;
@@ -59,7 +60,7 @@ const BreadcrumbItemControl = forwardRef<BreadcrumbItemInstance,BreadcrumbItemPr
     ...attrs,ref,id:split ? linkId : id,href:link ? href : undefined,type:interactive && !link ? "button" : undefined,
     className:[part("content"),pressed && base+"--pressed",className].filter(Boolean).join(" "),
     "aria-current":attrs["aria-current"] ?? (last ? "page" : undefined),
-    "aria-label":attrs["aria-label"] ?? (more ? t("breadcrumb.ellipsis","Omitted breadcrumb items") : undefined),
+    "aria-label":attrs["aria-label"] ?? (more ? t("breadcrumb.ellipsis") : undefined),
     onClick:more || !onClick ? undefined : (event: MouseEvent<HTMLElement>) => {
       if (event.nativeEvent.composedPath().includes(event.currentTarget)) onClick(event);
     },
@@ -84,7 +85,7 @@ const BreadcrumbItemControl = forwardRef<BreadcrumbItemInstance,BreadcrumbItemPr
 const BreadcrumbRoot = forwardRef<BreadcrumbInstance,BreadcrumbProps>(function Breadcrumb({
   maxCount=0,routes,separator="/",itemRender,moreIcon,onSelect,children,className,...attrs
 },ref) {
-  const {t} = useI18n();
+  const {t} = useI18n(breadcrumbDefaults);
   useEffect(() => {
     if (isDevelopment && !breadcrumbProps.maxCount.validator(maxCount)) console.warn(`[Breadcrumb] Invalid maxCount: ${maxCount}`);
   }, [maxCount]);

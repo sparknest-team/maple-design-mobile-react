@@ -1,9 +1,11 @@
 import {Activity,createRef} from "react";
 import {act,cleanup,fireEvent,render,within} from "@testing-library/react";
 import {afterEach,expect,it,vi} from "vitest";
-import Upload,{type UploadFileItem,type UploadInstance,type UploadRequestOptions} from "..";
+import Upload,{type UploadFileItem,type UploadInstance,type UploadProps} from "..";
 
 afterEach(()=>{cleanup();vi.unstubAllGlobals();});
+
+type RequestFn = NonNullable<UploadProps["request"]>;
 
 const attachment:UploadFileItem={
   uid:"dispatch",
@@ -14,14 +16,14 @@ const attachment:UploadFileItem={
 };
 
 it("clears a paused guard on resume and ignores its late reply before a fresh retry",async()=>{
-  const ref=createRef<UploadInstance>(),send=vi.fn();
+  const ref=createRef<UploadInstance>(),send=vi.fn<RequestFn>(async()=>({ok:true}));
   let allow!: (result:boolean)=>void;
   const beforeUpload=vi.fn()
     .mockImplementationOnce(()=>new Promise<boolean>(resolve=>{allow=resolve;}))
     .mockReturnValue(true);
   function view(mode:"visible"|"hidden"){
     return <Activity mode={mode}><Upload ref={ref} defaultValue={[attachment]} aria-label="Dispatch"
-      autoUpload={false} beforeUpload={beforeUpload} customRequest={send}/></Activity>;
+      autoUpload={false} beforeUpload={beforeUpload} request={send}/></Activity>;
   }
   const mounted=render(view("visible"));
   let pending!:Promise<void>;
@@ -39,29 +41,33 @@ it("clears a paused guard on resume and ignores its late reply before a fresh re
 
 it("aborts a hidden request, restores a retryable row and ignores its stale callbacks",async()=>{
   const ref=createRef<UploadInstance>(),abort=vi.fn(),completed=vi.fn();
-  const requests:UploadRequestOptions[]=[];
-  function customRequest(options:UploadRequestOptions){
-    requests.push(options);
-    return {abort};
-  }
+  const resolvers:Array<(value:Record<string, unknown> | void)=>void>=[];
+  const request:RequestFn=(_file,{signal})=>new Promise((resolve,reject)=>{
+    resolvers.push(resolve);
+    signal.addEventListener("abort",()=>{
+      abort();
+      reject(new DOMException("Aborted","AbortError"));
+    },{once:true});
+  });
   function view(mode:"visible"|"hidden"){
     return <Activity mode={mode}><Upload ref={ref} defaultValue={[attachment]} aria-label="Dispatch"
-      autoUpload={false} customRequest={customRequest} onSuccess={completed}/></Activity>;
+      autoUpload={false} request={request} onSuccess={completed}/></Activity>;
   }
   const mounted=render(view("visible"));
-  await act(()=>ref.current!.submit());
+  await act(async()=>{void ref.current!.submit();await Promise.resolve();await Promise.resolve();});
   expect(ref.current!.getFiles()[0].status).toBe("uploading");
-  mounted.rerender(view("hidden"));
+  await act(async()=>{mounted.rerender(view("hidden"));});
   expect(abort).toHaveBeenCalledOnce();
   mounted.rerender(view("visible"));
   expect(ref.current!.getFiles()[0]).toMatchObject({status:"canceled",percent:0});
-  await act(()=>ref.current!.retry(attachment));
-  expect(requests).toHaveLength(2);
-  await act(async()=>requests[0].onSuccess("stale"));
+  let retryPending!:Promise<void>;
+  await act(async()=>{retryPending=ref.current!.retry(attachment);await Promise.resolve();await Promise.resolve();});
+  expect(resolvers).toHaveLength(2);
+  await act(async()=>resolvers[0]!({stale:true}));
   expect(ref.current!.getFiles()[0].status).toBe("uploading");
   expect(completed).not.toHaveBeenCalled();
-  await act(async()=>requests[1].onSuccess("new response"));
-  expect(ref.current!.getFiles()[0]).toMatchObject({status:"success",response:"new response"});
+  await act(async()=>{resolvers[1]!({result:"new response"});await retryPending;});
+  expect(ref.current!.getFiles()[0]).toMatchObject({status:"success",response:{result:"new response"}});
   expect(completed).toHaveBeenCalledOnce();
 });
 
@@ -69,12 +75,15 @@ it("preserves an owner update made while the upload is hidden",async()=>{
   const ref=createRef<UploadInstance>(),abort=vi.fn(),changed=vi.fn();
   const sending={...attachment,status:"uploading" as const};
   const completed={...attachment,status:"success" as const,percent:100};
+  const request:RequestFn=(_file,{signal})=>new Promise(()=>{
+    signal.addEventListener("abort",abort,{once:true});
+  });
   function view(mode:"visible"|"hidden",item:UploadFileItem){
     return <Activity mode={mode}><Upload ref={ref} value={[item]} autoUpload={false}
-      customRequest={()=>({abort})} onValueChange={changed}/></Activity>;
+      request={request} onChange={changed}/></Activity>;
   }
   const mounted=render(view("visible",sending));
-  await act(()=>ref.current!.submit(sending));
+  await act(async()=>{void ref.current!.submit(sending);await Promise.resolve();await Promise.resolve();});
   changed.mockClear();
   mounted.rerender(view("hidden",sending));
   expect(abort).toHaveBeenCalledOnce();

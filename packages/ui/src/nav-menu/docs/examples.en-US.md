@@ -50,4 +50,4 @@ Item values, open state, events, render contexts and `select/close/setOpen` meth
 | Theme | theme override | Global theme; no theme prop |
 | Tree-only methods | showOption / scrollTo / setCollapsed | — |
 
-Each library exports `NavMenuPopupLayout` with its supported values. Maple's `NavMenuMode` is horizontal only; `optionsMode` supports both orientations. Entry `children` replaces the entry's inner content. Maple renders it inside a native button: use non-interactive text/icons and place forms and action buttons in `renderContent`.
+Each library types `NavMenuItemProps['popupLayout']` with its supported values. Maple's `NavMenuProps['mode']` is horizontal only; `optionsMode` supports both orientations. Entry `children` replaces the entry's inner content. Maple renders it inside a native button: use non-interactive text/icons and place forms and action buttons in `renderContent`.

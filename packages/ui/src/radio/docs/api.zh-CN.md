@@ -8,8 +8,8 @@
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `modelValue` | 独立单选框的受控模型值；与 `value` 相等时呈选中状态。 | `RadioValue \| null` | `undefined` |
-| `defaultValue` | 独立单选框的非受控初始模型值。 | `RadioValue \| null` | `null` |
+| `checked` | 独立单选框的受控选中状态（传布尔值，或传入与 `value` 比较的选项值）。 | `RadioValue \| null` | `undefined` |
+| `defaultChecked` | 独立单选框的非受控初始选中状态。 | `RadioValue \| null` | `null` |
 | `value` | 当前单选框代表的选项值（支持 `string \| number \| boolean`）。 | `RadioValue` | `true` |
 | `variant` | 外观变体：普通单选图标、胶囊分段（capsule）、围合分段（enclosed）或紧贴线框按钮（outline）。 | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` |
 | `size` | 分段控件尺寸（`xs`–`xl`）；未设置时继承分组或表单 | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `undefined` |
@@ -48,8 +48,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: RadioValue \| null) => void` | 模型值更新时触发，先于 `onChange` 调用。 |
-| `onChange` | `(value: RadioValue \| null, event?: Event) => void` | 选中状态提交变更时触发，在 `onValueChange` 之后调用并附带可用原生事件。 |
+| `onChange` | `(value: RadioValue \| null, event?: Event) => void` | 选中状态提交变更时触发并附带可用原生事件。 |
 | `onOpenChange` | `(open: boolean) => void` | 延迟编辑弹层显隐请求变化时触发。 |
 | `onClick` | `(event: MouseEvent<HTMLInputElement>) => void` | 原生单选输入框点击回调。 |
 | `onFocus` | `(event: FocusEvent<HTMLInputElement>) => void` | 原生单选输入框聚焦回调。 |
@@ -108,8 +107,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: RadioValue \| null) => void` | 组选中值更新时首先触发。 |
-| `onChange` | `(value: RadioValue \| null, event?: Event) => void` | 组选中值变更通知，在 `onValueChange` 之后触发并携带可用原生事件。 |
+| `onChange` | `(value: RadioValue \| null, event?: Event) => void` | 组选中值变更通知并携带可用原生事件。 |
 | `onLoadError` | `(reason: unknown) => void` | 异步 `options` 加载函数失败时触发。 |
 | `onOpenChange` | `(open: boolean) => void` | 延迟编辑弹层显隐状态变化时触发。 |
 | `onKeyDown` | `(event: KeyboardEvent<HTMLDivElement>) => void` | 组容器按键回调；调用 `event.preventDefault()` 可阻止内置方向键、Home 和 End 导航。 |

@@ -16,9 +16,9 @@ it("deduplicates finite anchors, retains tie order, and validates animation dura
 it("applies resisted overflow and snaps on release while honoring a rejected controlled proposal", () => {
   FloatingPanel.setPropsDefaults({anchors:[100,300]});
   onTestFinished(() => FloatingPanel.setPropsDefaults({anchors:undefined}));
-  const value = vi.fn(), change = vi.fn(), height = vi.fn();
+  const change = vi.fn(), height = vi.fn();
   const {getByText} = render(<FloatingPanel popupContainer={false} value={100}
-    onValueChange={value} onChange={change} onHeightChange={height} header="Move" />);
+    onChange={change} onHeightChange={height} header="Move" />);
   const panel = getByText("Move");
   fireEvent.touchStart(panel,{touches:touches(300)});
   expect(document.documentElement.classList.contains("mp--lock")).toBe(true);
@@ -26,10 +26,8 @@ it("applies resisted overflow and snaps on release while honoring a rejected con
   expect(panel.style.transform).toContain("310px");
   fireEvent.touchEnd(panel,{touches:[]});
   expect(panel.style.transform).toContain("100px");
-  expect(value).toHaveBeenCalledExactlyOnceWith(300);
   expect(change.mock.calls).toEqual([[300]]);
   expect(height.mock.calls).toEqual([[300]]);
-  expect(value.mock.invocationCallOrder[0]).toBeLessThan(change.mock.invocationCallOrder[0]);
   expect(change.mock.invocationCallOrder[0]).toBeLessThan(height.mock.invocationCallOrder[0]);
   expect(document.documentElement.classList.contains("mp--lock")).toBe(false);
 });
@@ -37,7 +35,6 @@ it("applies resisted overflow and snaps on release while honoring a rejected con
 it.each([false, true])("handles consecutive gestures in one batch (controlled=%s)", controlled => {
   const events: [string, number][] = [];
   const {getByText} = render(<FloatingPanel popupContainer={false} anchors={[100,300]} value={controlled ? 100 : undefined}
-    onValueChange={value => events.push(["value",value])}
     onChange={value => events.push(["change",value])}
     onHeightChange={value => events.push(["height",value])}
     header={<button>Grab</button>} />);
@@ -51,16 +48,16 @@ it.each([false, true])("handles consecutive gestures in one batch (controlled=%s
     drag(250,50);
     drag(50,250);
   });
-  const expansion: [string, number][] = [["value",300],["change",300],["height",300]];
-  const collapse: [string, number][] = [["value",100],["change",100],["height",100]];
+  const expansion: [string, number][] = [["change",300],["height",300]];
+  const collapse: [string, number][] = [["change",100],["height",100]];
   expect(events).toEqual(controlled ? expansion : [...expansion,...collapse]);
   expect(header.parentElement?.style.transform).toContain("100px");
   expect(document.documentElement.classList.contains("mp--lock")).toBe(false);
 });
 
 it("cancels an active draft on anchor change and ignores content starts when locked to the header", () => {
-  const change = vi.fn(), value = vi.fn();
-  const view = (top:number) => <FloatingPanel popupContainer={false} contentDraggable={false} onChange={change} onValueChange={value}
+  const change = vi.fn();
+  const view = (top:number) => <FloatingPanel popupContainer={false} contentDraggable={false} onChange={change}
     anchors={[100,top]} header={<button>Grab</button>}>Notes</FloatingPanel>;
   const {getByText,rerender} = render(view(300));
   const body = getByText("Notes"), header = getByText("Grab"), panel = header.parentElement!;
@@ -71,12 +68,11 @@ it("cancels an active draft on anchor change and ignores content starts when loc
   rerender(view(240));
   fireEvent.touchEnd(header,{touches:[]});
   expect(change).not.toHaveBeenCalled();
-  expect(value).not.toHaveBeenCalled();
   fireEvent.touchStart(header,{touches:touches(240)});
   fireEvent.touchMove(header,{touches:touches(100)});
   fireEvent.touchEnd(header,{touches:[]});
   expect(panel.style.transform).toContain("240px");
-  expect(value).toHaveBeenCalledExactlyOnceWith(240);
+  expect(change).toHaveBeenCalledExactlyOnceWith(240);
 });
 
 it.each([0, -12])("scrolls when expanded, consumes bottom overflow, and collapses from scrollTop %s", scrollTop => {

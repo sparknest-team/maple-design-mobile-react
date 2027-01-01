@@ -5,12 +5,13 @@ import { useRef, useState } from "react";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { notifyService } from "../_utils/notify-service";
 import { Button } from "../button";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { peopleSelectDefaults } from "../locale/defaults/people-select";
+import { useI18n } from "../locale/runtime";
 import type { PeopleSelectOption, PeopleSelectProps } from "./props";
 
 type PersonProps = Pick<PeopleSelectProps, "showAvatar" | "showPhone" | "showChat" | "call" | "chat" | "onActionError" | "renderActions" | "disabled">;
 export function Person({ person, showAvatar, showPhone, showChat, call, chat, disabled, renderActions, onActionError }: PersonProps & { person: PeopleSelectOption }) {
-  const { t } = useI18n();
+  const { t } = useI18n(peopleSelectDefaults);
   const active = useRef(new Set<string>());
   const [pending, setPending] = useState<ReadonlySet<string>>(() => new Set());
   const errorHandler = useRef(onActionError);

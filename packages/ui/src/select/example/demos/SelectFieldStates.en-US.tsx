@@ -15,26 +15,26 @@ export default function SelectFieldStates() {
       <MpSpace wrap>
         <MpCheckbox
           checked={disabled}
-          onValueChange={(next) => setDisabled(next === true)}
+          onChange={(next) => setDisabled(next === true)}
         >
           disabled
         </MpCheckbox>
         <MpCheckbox
           checked={readOnly}
-          onValueChange={(next) => setReadOnly(next === true)}
+          onChange={(next) => setReadOnly(next === true)}
         >
           readonly
         </MpCheckbox>
         <MpCheckbox
           checked={error}
-          onValueChange={(next) => setError(next === true)}
+          onChange={(next) => setError(next === true)}
         >
           danger
         </MpCheckbox>
       </MpSpace>
       <MpSelect
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         options={options}
         clearable
         disabled={disabled}

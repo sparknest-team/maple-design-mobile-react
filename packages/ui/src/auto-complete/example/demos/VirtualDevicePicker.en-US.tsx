@@ -10,7 +10,7 @@ export default function VirtualDevicePicker() {
   return (
     <MpAutoComplete
       value={value}
-      onValueChange={setValue}
+      onChange={setValue}
       options={options}
       shouldOpen={() => true}
       virtualListProps={{ height: 180 }}

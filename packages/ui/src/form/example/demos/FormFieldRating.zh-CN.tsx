@@ -36,16 +36,16 @@ export default function FormFieldRating() {
         <MpForm.Item layout="vertical" label="字段展示方式">
           <MpRadioGroup aria-label="字段展示方式" options={presentations}
             variant="enclosed" size="sm" value={editMode} editMode="direct"
-            onValueChange={mode => {
+            onChange={mode => {
               if (mode === "direct" || mode === "popup") setEditMode(mode);
             }}/>
         </MpForm.Item>
         <MpForm model={model} editMode={editMode}>
           <MpForm.Item field="progress" label="进度">
-            <MpSlider value={model.progress} onValueChange={progress => setModel(previous => ({ ...previous, progress }))}/>
+            <MpSlider value={model.progress} onChange={progress => setModel(previous => ({ ...previous, progress }))}/>
           </MpForm.Item>
           <MpForm.Item field="score" label="评分">
-            <MpRate value={model.score} onValueChange={score => setModel(previous => ({ ...previous, score }))}/>
+            <MpRate value={model.score} onChange={score => setModel(previous => ({ ...previous, score }))}/>
           </MpForm.Item>
         </MpForm>
         <pre aria-label="当前模型" style={outputStyle}>{JSON.stringify(model, null, 2)}</pre>

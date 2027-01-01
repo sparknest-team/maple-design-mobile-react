@@ -16,7 +16,7 @@ export default function InputTagAppearanceStates() {
             value={size}
             variant="enclosed"
             aria-label="Tag input size"
-            onValueChange={(value) => setSize((value ?? "md") as TagInputSize)}
+            onChange={(value) => setSize((value ?? "md") as TagInputSize)}
           >
             {sizes.map((item) => (
               <MpRadio key={item} value={item}>

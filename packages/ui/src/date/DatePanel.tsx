@@ -1,5 +1,4 @@
 "use client";
-import { cloneEditorValue } from "../_components/clone-editor-value";
 import type { CalendarSummaryRenderers } from "./calendar-summary";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import {
@@ -17,7 +16,8 @@ import { createPortal } from "react-dom";
 import { FieldEditorOutlets } from "../_components/field-editor-outlets";
 import { Message, type MessageReturn } from "../message";
 import { elevationClass } from "../utils/constants";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { dateDefaults } from "../locale/defaults/date";
+import { useI18n } from "../locale/runtime";
 import { scopeDateOptions } from "./date-locale";
 import { CalendarPanelContent } from "./CalendarPanelContent";
 import {
@@ -83,7 +83,6 @@ export interface DatePanelOptions
   shortcuts?: readonly DateShortcut[];
   shortcutsPosition?: DateShortcutsPosition;
   previewShortcut?: boolean;
-  onPickerValueUpdate?: (value: DateSelection) => void;
   onPickerValueChange?: WheelEvent;
   onSelectShortcut?: (shortcut: DateShortcut) => void;
   readonly?: boolean;
@@ -91,7 +90,6 @@ export interface DatePanelOptions
   disableConfirm?: boolean;
   showNowButton?: boolean;
   onSelect?: WheelEvent;
-  onValueChange?: (value: DateSelection) => void;
   onChange?: WheelEvent;
   onConfirm?: WheelEvent;
   renderExtra?: () => ReactNode;
@@ -109,9 +107,10 @@ export function DatePanel(
     popupContainer?: string | HTMLElement | false;
     canInteract?: () => boolean;
     initialEndpoint?: 0 | 1;
+    controlledValue?: boolean;
   },
 ) {
-  const { language, t } = useI18n();
+  const { language, t } = useI18n(dateDefaults);
   const outlets = useContext(FieldEditorOutlets);
   const host = props.hosted ? outlets : undefined;
   const options = scopeDateOptions(props, language, props.dayStartOfWeek ?? 0);
@@ -142,7 +141,7 @@ export function DatePanel(
         options.interactiveMode === "picker" &&
         (!options.range || (props.rangePanel && props.rangeGrouping === "endpoint"))));
   const [local, setLocal] = useState<DateSelection>(() => options.defaultValue);
-  const controlled = Object.hasOwn(options, "value"),
+  const controlled = props.controlledValue ?? options.value !== undefined,
     value = controlled ? options.value : local;
   const locks = Array.isArray(options.disabled) ? options.disabled : undefined;
   const blocked =
@@ -180,7 +179,6 @@ export function DatePanel(
     onSelect: (v) => emit(options.onSelect, v),
     onCommit: (v) => {
       if (!controlled) setLocal(v);
-      options.onValueChange?.(cloneEditorValue(v));
       emit(options.onChange, v);
     },
     onConfirm: (v) => {
@@ -223,7 +221,6 @@ export function DatePanel(
     select: selectForConfirmation,
     onShortcut: (s) => options.onSelectShortcut?.(s),
     onNavigate: (value) => {
-      options.onPickerValueUpdate?.(cloneEditorValue(value));
       emit(options.onPickerValueChange, value);
     },
   });

@@ -1,4 +1,5 @@
 "use client";
+import { useControlledWarning } from "../_utils/use-controlled-warning";
 import type { FieldEditorHandle } from "../_components/FieldEditor";
 import { orientationProp } from "../_utils/orientation-prop";
 import { fieldEditModeProp } from "../_components/field-edit-mode";
@@ -93,7 +94,6 @@ export interface CheckboxProps
   uncheckedColor?: string;
   ripple?: boolean;
   ariaLabel?: string;
-  onValueChange?: (checked: Model) => void;
   onChange?: (checked: Model, event?: Event) => void;
 }
 export interface CheckboxGroupSlots {
@@ -124,7 +124,6 @@ export interface CheckboxGroupProps
   options?: ChoiceOptions;
   fieldNames?: ChoiceFieldNames;
   onLoadError?: (error: unknown) => void;
-  onValueChange?: (value: CheckboxValue[] | null) => void;
   onChange?: (value: CheckboxValue[] | null, event?: Event) => void;
 }
 const presentationProps = {
@@ -730,9 +729,16 @@ const PresentedCheckbox = forwardRef<CheckboxInstance, CheckboxProps>(
       resolved,
     );
     const [isolate] = useState(Boolean(control.uninjectGroupContext));
-    const { checked, defaultChecked = false, onChange, onValueChange, ...rest } = { ...control, uninjectGroupContext: isolate };
+    const { checked, defaultChecked = false, onChange, ...rest } = { ...control, uninjectGroupContext: isolate };
     const group = useContext(Context),
       form = useContext(FormFieldContext);
+    useControlledWarning({
+      component: "Checkbox",
+      controlled: (!group || isolate) && checked !== undefined,
+      hasOnChange: Boolean(onChange),
+      interactive: !(rest.disabled ?? form.disabled) && !(rest.readOnly ?? form.readOnly) && !(presentation.readPretty ?? form.readPretty),
+      propName: "checked",
+    });
     useFieldEmptyValues(form, presentation.emptyValues, !group || isolate);
     const presented =
       (!group || isolate) &&
@@ -743,7 +749,6 @@ const PresentedCheckbox = forwardRef<CheckboxInstance, CheckboxProps>(
       checked,
       defaultChecked,
       onChange,
-      onValueChange,
     );
     const editor = useRef<FieldEditorHandle>(null);
     const inner = useRef<CheckboxInstance>(null);
@@ -819,7 +824,6 @@ const PresentedGroup = forwardRef<
     value,
     defaultValue = [],
     onChange,
-    onValueChange,
     options,
     onLoadError,
     fieldNames,
@@ -836,7 +840,6 @@ const PresentedGroup = forwardRef<
     value,
     defaultValue,
     onChange,
-    onValueChange,
   );
   const locked = rest.disabled ?? form.disabled,
     readonly = rest.readOnly ?? form.readOnly;

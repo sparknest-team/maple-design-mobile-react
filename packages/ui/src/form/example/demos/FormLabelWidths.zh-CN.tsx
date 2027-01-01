@@ -21,14 +21,14 @@ export default function FormLabelWidths() {
         options={choices}
         aria-label="标签宽度方案"
         editMode="direct"
-        onValueChange={(v) => {
+        onChange={(v) => {
           if (v === "auto" || v === "columns" || v === "fixed") setMode(v);
         }}
       />
       <p style={{ margin: 0, overflowWrap: "anywhere" }}>
         切换标签宽度方案，输入数据保持不变。栅格在 576px 以下上下排列；固定标签为 6rem，联系方式一项覆盖为 8rem。
       </p>
-      <MpCheckbox checked={showExtra} editMode="direct" onValueChange={(v) => setShowExtra(v === true)}>
+      <MpCheckbox checked={showExtra} editMode="direct" onChange={(v) => setShowExtra(v === true)}>
         显示额外字段
       </MpCheckbox>
       <MpFormItem layout="vertical" label="修改最长标签">
@@ -36,7 +36,7 @@ export default function FormLabelWidths() {
           value={customLabel}
           editMode="direct"
           placeholder="联系方式"
-          onValueChange={(v) => setCustomLabel(v ?? "")}
+          onChange={(v) => setCustomLabel(v ?? "")}
         />
       </MpFormItem>
       <MpForm
@@ -51,13 +51,13 @@ export default function FormLabelWidths() {
         <MpFormItem field="name" label="姓名">
           <MpInput
             value={model.name}
-            onValueChange={(v) => setModel((prev) => ({ ...prev, name: v ?? "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, name: v ?? "" }))}
           />
         </MpFormItem>
         <MpFormItem field="department" label="部门">
           <MpInput
             value={model.department}
-            onValueChange={(v) => setModel((prev) => ({ ...prev, department: v ?? "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, department: v ?? "" }))}
           />
         </MpFormItem>
         {showExtra && (
@@ -68,7 +68,7 @@ export default function FormLabelWidths() {
           >
             <MpInput
               value={model.contact}
-              onValueChange={(v) => setModel((prev) => ({ ...prev, contact: v ?? "" }))}
+              onChange={(v) => setModel((prev) => ({ ...prev, contact: v ?? "" }))}
             />
           </MpFormItem>
         )}

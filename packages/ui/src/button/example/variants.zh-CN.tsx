@@ -31,7 +31,7 @@ export default function ButtonVariants() {
             options={[...variants]}
             variant="enclosed"
             aria-label="按钮变体"
-            onValueChange={(next) => {
+            onChange={(next) => {
               const selected = variants.find((item) => item === next);
               if (selected) setVariant(selected);
             }}
@@ -43,7 +43,7 @@ export default function ButtonVariants() {
             options={[...sizes]}
             variant="enclosed"
             aria-label="按钮尺寸"
-            onValueChange={(next) => {
+            onChange={(next) => {
               const selected = sizes.find((item) => item === next);
               if (selected) setSize(selected);
             }}
@@ -55,7 +55,7 @@ export default function ButtonVariants() {
             options={backgrounds}
             value={background}
             aria-label="按钮背景"
-            onValueChange={(next) => {
+            onChange={(next) => {
               if (typeof next === "string") setBackground(next);
             }}
           />

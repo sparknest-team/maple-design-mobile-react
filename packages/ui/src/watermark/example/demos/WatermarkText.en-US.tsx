@@ -9,14 +9,14 @@ export default function WatermarkText() {
     <section>
       <MpCheckbox
         checked={dark}
-        onValueChange={(next) => setDark(next === true)}
+        onChange={(next) => setDark(next === true)}
         editMode="direct"
       >
         Dark surface
       </MpCheckbox>
       <MpCheckbox
         checked={shown}
-        onValueChange={(next) => setShown(next === true)}
+        onChange={(next) => setShown(next === true)}
         editMode="direct"
       >
         Show watermark
@@ -25,7 +25,7 @@ export default function WatermarkText() {
         Watermark text
         <MpInput
           value={content}
-          onValueChange={(next) => setContent(next ?? "")}
+          onChange={(next) => setContent(next ?? "")}
           editMode="direct"
         />
       </label>

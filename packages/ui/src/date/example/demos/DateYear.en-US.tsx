@@ -6,5 +6,5 @@ type CalendarSelection = CalendarDay | CalendarDay[];
 export default function DateYear() {
   const [value, setValue] = useState<CalendarSelection>();
 
-  return <MpDate editMode="popup" aria-label="Select year" type="year" value={value} onValueChange={setValue} placeholder="Select year" clearable />;
+  return <MpDate editMode="popup" aria-label="Select year" type="year" value={value} onChange={setValue} placeholder="Select year" clearable />;
 }

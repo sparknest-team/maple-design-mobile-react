@@ -4,7 +4,7 @@
 
 ### 基础用法
 
-选择一个或多个本地文件，列表会随添加和删除更新。未配置 `action` / `customRequest` 时仅读取文件，不发送请求。
+选择一个或多个本地文件，列表会随添加和删除更新。未配置 `request` 时仅读取文件，保持 `ready` 状态不发送请求。
 
 <demo src="../example/demos/Basic.zh-CN.tsx"></demo>
 
@@ -60,7 +60,7 @@
 
 ### 图片与视频预览
 
-预置图片可直接预览；选择本地视频后点击缩略图播放。关闭预览开关可禁止内置预览。
+预置图片可直接预览（列表缩略图优先使用 `thumbnailUrl`，大图查看器优先使用原图 `url` 并支持通过 `previewProps` 定制工具栏）；选择本地视频后点击缩略图播放（视频仅在提供 `thumbnailUrl` 封面时在卡片内渲染图片，且不会混入图片预览组）。关闭预览开关可禁止内置预览；私有存储附件可通过 `resolveUrl`、`beforePreview`、`beforeDownload` 与 `onDownload` 构成按需换签、异步拦截接管与事后埋点闭环。
 
 <demo src="../example/demos/Media.zh-CN.tsx"></demo>
 

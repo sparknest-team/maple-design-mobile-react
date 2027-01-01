@@ -54,9 +54,9 @@ export default function DatePanelTools() {
         showTime
         disableConfirm={false}
         value={selected}
-        onValueChange={value => setSelected(String(value ?? ""))}
+        onChange={value => setSelected(String(value ?? ""))}
         pickerValue={viewport}
-        onPickerValueUpdate={value => {
+        onPickerValueChange={value => {
           if (typeof value === "string") setViewport(value);
         }}
         shortcuts={shortcuts}
@@ -71,7 +71,7 @@ export default function DatePanelTools() {
           { label: "依次选择起止", value: "part" },
           { label: "分别编辑起止", value: "endpoint" },
         ]}
-        onValueChange={next => {
+        onChange={next => {
           if (next === "part" || next === "endpoint") setGrouping(next);
         }}
       />

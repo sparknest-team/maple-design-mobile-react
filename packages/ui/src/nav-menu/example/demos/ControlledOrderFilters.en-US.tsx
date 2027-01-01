@@ -26,7 +26,7 @@ export default function ControlledOrderFilters() {
           onOpenChange={next => {
             if (accepted) setOpen(next);
           }}
-          onValueChange={next => {
+          onChange={next => {
             if (accepted) setValue(next);
           }}
         />

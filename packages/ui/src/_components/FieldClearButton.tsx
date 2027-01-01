@@ -1,17 +1,17 @@
-import type { InputProps, InputClearIconScope } from "../input/props";
+import type { InputProps, InputClearIconSlotProps } from "../input/props";
 
 interface FieldClearButtonProps {
   label: string;
   renderIcon?: InputProps["renderClearIcon"];
-  onClear: InputClearIconScope["clear"];
+  onClear: InputClearIconSlotProps["clear"];
 }
 
 export function FieldClearButton({ label, renderIcon, onClear }: FieldClearButtonProps) {
-  const clear: InputClearIconScope["clear"] = event => {
+  const clear: InputClearIconSlotProps["clear"] = event => {
     event.stopPropagation();
     onClear(event);
   };
-  const buttonProps: InputClearIconScope["buttonProps"] = {
+  const buttonProps: InputClearIconSlotProps["buttonProps"] = {
     type: "button",
     className: "mp-field-decorator__clear-btn",
     "aria-label": label,

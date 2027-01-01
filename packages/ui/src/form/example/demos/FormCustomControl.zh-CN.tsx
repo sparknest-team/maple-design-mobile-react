@@ -73,10 +73,10 @@ export default function FormCustomControl() {
   return (
     <MpSpace direction="column" align="stretch" size={12}>
       <MpSpace wrap>
-        <MpCheckbox checked={disabled} editMode="direct" onValueChange={(v) => setDisabled(v === true)}>
+        <MpCheckbox checked={disabled} editMode="direct" onChange={(v) => setDisabled(v === true)}>
           禁用表单
         </MpCheckbox>
-        <MpCheckbox checked={readOnly} editMode="direct" onValueChange={(v) => setReadOnly(v === true)}>
+        <MpCheckbox checked={readOnly} editMode="direct" onChange={(v) => setReadOnly(v === true)}>
           只读字段
         </MpCheckbox>
       </MpSpace>

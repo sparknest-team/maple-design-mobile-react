@@ -7,9 +7,9 @@ export default function KeyboardInputs() {
   const [volume, setVolume] = useState<SliderModelValue>(30);
   const [pair, setPair] = useState<SliderModelValue>([20, 80]);
   return <MpSpace direction="column" size="32px" style={{ padding: "24px 12px" }}>
-    <MpSlider value={volume} onValueChange={setVolume} step={5} marks={marks}
+    <MpSlider value={volume} onChange={setVolume} step={5} marks={marks}
       showTicks showInput aria-label="音量" />
-    <MpSlider value={pair} onValueChange={setPair} range showInput ariaLabel={["最小值", "最大值"]}
+    <MpSlider value={pair} onChange={setPair} range showInput ariaLabel={["最小值", "最大值"]}
       formatTooltip={value => value + "%"} />
   </MpSpace>;
 }

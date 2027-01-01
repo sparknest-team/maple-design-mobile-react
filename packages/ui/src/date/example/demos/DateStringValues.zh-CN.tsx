@@ -14,7 +14,7 @@ export default function DateStringValues() {
         editMode="popup"
         aria-label="日期字符串"
         value={date}
-        onValueChange={setDate}
+        onChange={setDate}
         format="YYYY-MM-DD"
         valueFormat="YYYY-MM-DD"
       />
@@ -24,7 +24,7 @@ export default function DateStringValues() {
         aria-label="月份字符串"
         type="month"
         value={month}
-        onValueChange={setMonth}
+        onChange={setMonth}
         format="YYYY-MM"
         valueFormat="YYYY-MM"
       />
@@ -33,7 +33,7 @@ export default function DateStringValues() {
         editMode="popup"
         aria-label="月日范围字符串数组"
         value={range}
-        onValueChange={setRange}
+        onChange={setRange}
         format="MM-DD"
         valueFormat="MM-DD"
       />

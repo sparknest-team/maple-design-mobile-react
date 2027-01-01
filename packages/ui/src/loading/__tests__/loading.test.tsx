@@ -85,3 +85,30 @@ it("allows clicks on portaled tip content outside the overlay while blocking the
     host.remove();
   }
 });
+
+it("locks documentElement during fullscreen loading when page scrolling lives on html", () => {
+  const root = document.documentElement;
+  const rootStyle = root.style.cssText;
+  const host = document.createElement("div");
+  document.body.append(host);
+  root.style.cssText = "overflow-x: hidden; overflow-y: auto;";
+  try {
+    const view = render(
+      <>
+        <LoadingOverlay host={host} loading fullscreen tip="First" />
+        <LoadingOverlay host={host} loading fullscreen tip="Second" />
+      </>,
+    );
+    expect(root.style.overflow).toBe("hidden");
+    expect(document.body.classList.contains("mp-loading-parent--hidden")).toBe(true);
+    view.rerender(<LoadingOverlay host={host} loading fullscreen tip="First" />);
+    expect(root.style.overflow).toBe("hidden");
+    view.unmount();
+    expect(root.style.overflowX).toBe("hidden");
+    expect(root.style.overflowY).toBe("auto");
+    expect(document.body.classList.contains("mp-loading-parent--hidden")).toBe(false);
+  } finally {
+    host.remove();
+    root.style.cssText = rootStyle;
+  }
+});

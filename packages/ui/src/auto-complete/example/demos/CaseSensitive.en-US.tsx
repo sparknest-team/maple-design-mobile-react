@@ -10,7 +10,7 @@ export default function CaseSensitive() {
     <MpSpace direction="column" size="md">
       <MpAutoComplete
         value={looseValue}
-        onValueChange={setLooseValue}
+        onChange={setLooseValue}
         options={options}
         placeholder="Default: type ar"
         style={{ width: "100%", maxWidth: "320px" }}
@@ -18,7 +18,7 @@ export default function CaseSensitive() {
       />
       <MpAutoComplete
         value={caseSensitiveValue}
-        onValueChange={setCaseSensitiveValue}
+        onChange={setCaseSensitiveValue}
         options={options}
         caseSensitive
         placeholder="Case-sensitive: type Ar"

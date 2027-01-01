@@ -9,20 +9,20 @@ export default function InteractionStates() {
   return (
     <MpSpace direction="column" size={16}>
       <MpSpace wrap>
-        <MpCheckbox checked={disabled} onValueChange={(next) => setDisabled(next === true)}>
+        <MpCheckbox checked={disabled} onChange={(next) => setDisabled(next === true)}>
           disabled
         </MpCheckbox>
-        <MpCheckbox checked={readOnly} onValueChange={(next) => setReadOnly(next === true)}>
+        <MpCheckbox checked={readOnly} onChange={(next) => setReadOnly(next === true)}>
           readonly
         </MpCheckbox>
-        <MpCheckbox checked={danger} onValueChange={(next) => setDanger(next === true)}>
+        <MpCheckbox checked={danger} onChange={(next) => setDanger(next === true)}>
           danger
         </MpCheckbox>
       </MpSpace>
       <MpRadio
-        modelValue={value}
+        checked={value}
         value="design"
-        onValueChange={setValue}
+        onChange={setValue}
         disabled={disabled}
         readOnly={readOnly}
         status={danger ? "danger" : undefined}

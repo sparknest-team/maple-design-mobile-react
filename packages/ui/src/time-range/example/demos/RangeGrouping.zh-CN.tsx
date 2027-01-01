@@ -20,12 +20,12 @@ export default function RangeGrouping() {
           { label: "按起止", value: "endpoint" },
           { label: "双组时间列", value: "part" },
         ]}
-        onValueChange={next => {
+        onChange={next => {
           if (next === "endpoint" || next === "part") setGrouping(next);
         }}
       />
-      <MpTimeRange value={times} onValueChange={handleChange} rangeGrouping={grouping} />
-      <MpTimeRangePicker value={times} onValueChange={setTimes} rangeGrouping={grouping} />
+      <MpTimeRange value={times} onChange={handleChange} rangeGrouping={grouping} />
+      <MpTimeRangePicker value={times} onChange={setTimes} rangeGrouping={grouping} />
     </div>
   );
 }

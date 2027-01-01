@@ -7,7 +7,7 @@ export default function KeywordSearch() {
     <>
       <MpSearch
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         label="Address"
         placeholder="Search"
         onSearch={(result) => setSubmitted(result.modelValue ?? "")}

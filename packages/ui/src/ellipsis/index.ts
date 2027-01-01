@@ -1,2 +1,8 @@
-export * from "./Ellipsis";
-export { Ellipsis as default, Ellipsis as _EllipsisComponent } from "./Ellipsis";
+export {
+  Ellipsis,
+  Ellipsis as default,
+  Ellipsis as _EllipsisComponent,
+  ellipsisProps,
+  type EllipsisInstance,
+  type EllipsisProps,
+} from "./Ellipsis";

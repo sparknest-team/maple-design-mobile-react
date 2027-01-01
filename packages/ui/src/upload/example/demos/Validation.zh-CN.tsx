@@ -20,7 +20,7 @@ export default function Validation() {
       <p>最多选择 3 张图片，每张不超过 2 MiB；达到数量上限后，可删除一张再添加。</p>
       <MpUpload
         value={files}
-        onValueChange={setFiles}
+        onChange={setFiles}
         listType="picture"
         accept="image/*"
         multiple

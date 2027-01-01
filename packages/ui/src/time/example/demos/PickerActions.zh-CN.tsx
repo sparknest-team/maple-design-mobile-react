@@ -7,7 +7,7 @@ export default function PickerActions() {
     <MpSpace direction="column" size={12} style={{ width: "100%" }}>
       <MpTimePicker
         value={time}
-        onValueChange={setTime}
+        onChange={setTime}
         format="HH:mm"
         renderActions={({ confirm, canConfirm, selectNow, nowDisabled }) => (
           <>

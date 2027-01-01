@@ -1,13 +1,15 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { Cascader, type CascaderOption, type CascaderOptionsLoader } from "../index";
+import { Cascader, type CascaderOption, type CascaderProps } from "../index";
+
+type RemoteOptions = Extract<CascaderProps["options"], (...args: never[]) => unknown>;
 
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 
 it("aborts the previous query as soon as typing starts and accepts only the latest server options", async () => {
   vi.useFakeTimers();
   const finish: ((items: CascaderOption[]) => void)[] = [];
-  const load = vi.fn<CascaderOptionsLoader>(() => new Promise(resolve => finish.push(resolve)));
+  const load = vi.fn<RemoteOptions>(() => new Promise(resolve => finish.push(resolve)));
   const error = vi.fn(), change = vi.fn();
   render(<Cascader defaultOpen filterable options={load} onLoadError={error} onChange={change} searchDelay={50} />);
   const input = screen.getByRole("searchbox");
@@ -26,7 +28,7 @@ it("aborts the previous query as soon as typing starts and accepts only the late
 
 it("ignores a replaced loader's rejection and reports only current failures", async () => {
   let reject!: (reason: Error) => void;
-  const load = vi.fn<CascaderOptionsLoader>(() => new Promise((_, fail) => { reject = fail; }));
+  const load = vi.fn<RemoteOptions>(() => new Promise((_, fail) => { reject = fail; }));
   const error = vi.fn();
   const view = render(<Cascader defaultOpen options={load} onLoadError={error} />);
   view.rerender(<Cascader defaultOpen options={[{value:"Local"}]} onLoadError={error} />);
@@ -41,7 +43,7 @@ it("ignores a replaced loader's rejection and reports only current failures", as
 
 it("allows Escape during a pending remote search and cancels deferred dispatch", async () => {
   vi.useFakeTimers();
-  const load = vi.fn<CascaderOptionsLoader>(async () => []);
+  const load = vi.fn<RemoteOptions>(async () => []);
   await act(async () => { render(<Cascader defaultOpen filterable options={load} />); });
   fireEvent.change(screen.getByRole("searchbox"), {target:{value:"future"}});
   fireEvent.keyDown(screen.getByRole("dialog"), {key:"Escape"});

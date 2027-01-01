@@ -13,7 +13,7 @@ export default function PickerLimit() {
       <p style={{ margin: 0 }}>Wheel mode: 10:30:38–18:40:22 inclusive, combined with disabled rules.</p>
       <MpTimePicker
         value={time}
-        onValueChange={setTime}
+        onChange={setTime}
         format="HH:mm:ss"
         min="10:30:38"
         max="18:40:22"

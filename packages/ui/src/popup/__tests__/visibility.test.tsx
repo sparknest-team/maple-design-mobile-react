@@ -1,10 +1,12 @@
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
+import type { PopupProps } from "../index";
 import {
   usePopupVisibility,
-  type PopupBeforeClose,
   type PopupVisibilityProps,
 } from "../use-popup-visibility";
+
+type CloseGuard = NonNullable<PopupProps["beforeClose"]>;
 
 afterEach(cleanup);
 
@@ -25,7 +27,7 @@ it("keeps an unguarded controlled popup visible until its owner accepts the chan
 
 it("deduplicates callbacks and passes the original swipe event only after permission", async () => {
   let finish!: () => void;
-  const guard = vi.fn<PopupBeforeClose>((_, done) => {
+  const guard = vi.fn<CloseGuard>((_, done) => {
     finish = done;
   });
   const onSwipeClose = vi.fn();
@@ -74,7 +76,7 @@ it("repairs rejected model changes and reports errors with the close reason", as
 
 it("aborts stale callbacks on reopen, configuration changes, and unmount", async () => {
   let signal!: AbortSignal;
-  const guard: PopupBeforeClose = (_, __, context) => {
+  const guard: CloseGuard = (_, __, context) => {
     signal = context.signal;
   };
   const onOpenChange = vi.fn();

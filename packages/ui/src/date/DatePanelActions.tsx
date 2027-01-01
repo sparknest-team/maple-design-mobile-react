@@ -1,7 +1,8 @@
 "use client";
 import type { ReactNode } from "react";
 import { Button } from "../button";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { dateDefaults } from "../locale/defaults/date";
+import { useI18n } from "../locale/runtime";
 export interface DateActionScope {
   confirm: () => void;
   disabled: boolean;
@@ -40,7 +41,7 @@ export function DatePanelModeSwitch({
   onSelectCustom?: () => void;
   onSelectEndpoint?: (index: 0 | 1) => void;
 }) {
-  const { t } = useI18n();
+  const { t } = useI18n(dateDefaults);
   const quickLabel = t("dateQuick.tab") || "快捷";
   const customLabel = t("dateQuick.custom") || "自定义";
   const startLabel = t("fieldPresentation.rangeStart") || "开始";
@@ -100,7 +101,7 @@ export function DatePanelModeSwitch({
   );
 }
 export function DatePanelActions(props: ActionProps) {
-  const { t } = useI18n();
+  const { t } = useI18n(dateDefaults);
   if (!props.showNow && !props.showConfirm && !props.children) return null;
   return (
     <div className="mp-date-panel-actions">

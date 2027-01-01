@@ -4,12 +4,12 @@
 
 ### Carousel Props
 
-使用 `Carousel.Item` 声明各个轮播项，页码从 `1` 开始计数。当当前文档或包含 Shadow DOM 宿主在内的外层容器隐藏时，`autoPlay` 会自动暂停，并在恢复可见后重新开始新一轮计时；运行时布局参数发生变化会自动取消正在进行的手势拖动。
+使用 `Carousel.Item` 声明各个轮播项，索引从 `0` 开始计数。当当前文档或包含 Shadow DOM 宿主在内的外层容器隐藏时，`autoPlay` 会自动暂停，并在恢复可见后重新开始新一轮计时；运行时布局参数发生变化会自动取消正在进行的手势拖动。
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `value` | 受控当前激活页码（从 `1` 开始）。 | `number` | - |
-| `defaultValue` | 非受控初始激活页码（从 `1` 开始）。 | `number` | `1` |
+| `value` | 受控当前激活项索引（从 `0` 开始）。 | `number` | - |
+| `defaultValue` | 非受控初始激活项索引（从 `0` 开始）。 | `number` | `0` |
 | `loop` | 是否开启首尾循环衔接轮播。 | `boolean` | `true` |
 | `autoPlay` | 自动播放配置：可传布尔值、毫秒间隔数字，或包含 `interval` 与 `hoverToPause` 的配置对象。 | `boolean \| number \| { interval?: number; hoverToPause?: boolean }` | `false` |
 | `orientation` | 轮播滑动轴向。 | `"horizontal" \| "vertical"` | `"horizontal"` |
@@ -37,7 +37,7 @@
 
 ### Carousel Slots
 
-`CarouselSlotProps` 包含实例导航方法（`next`、`prev`、`to`、`resize`）以及当前状态 `{ slideNumber, length, hovering }`。
+`CarouselSlotProps` 包含实例导航方法（`next`、`prev`、`to`、`resize`）以及当前状态 `{ index, length, hovering }`。
 
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
@@ -50,8 +50,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: number) => void` | 激活页码变化时触发，接收从 `1` 开始的新页码。 |
-| `onChange` | `(slideNumber: number, previousSlideNumber: number, isManual: boolean) => void` | 页码切换时触发，依次接收新页码、上一页码及是否由用户交互手动触发。 |
+| `onChange` | `(index: number, previousIndex: number, isManual: boolean) => void` | 切换时触发，依次接收新索引、上一项索引及是否由用户交互手动触发。 |
 
 ### Carousel Methods
 
@@ -61,7 +60,7 @@
 | --- | --- | --- |
 | `next` | `(options?: CarouselToOptions) => void` | 切换到下一页。 |
 | `prev` | `(options?: CarouselToOptions) => void` | 切换到上一页。 |
-| `to` | `(slideNumber: number, options?: CarouselToOptions) => void` | 跳转到指定页码（`slideNumber` 从 `1` 开始）。 |
+| `to` | `(index: number, options?: CarouselToOptions) => void` | 跳转到指定索引（`index` 从 `0` 开始）。 |
 | `resize` | `() => void` | 容器尺寸变动后手动重新测量并更新轮播布局。 |
 
 ### CarouselItem Props
@@ -74,14 +73,11 @@
 import {
   Carousel,
   CarouselItem,
-  type CarouselArrowType,
   type CarouselAutoPlayConfig,
   type CarouselChangeData,
-  type CarouselEffect,
   type CarouselEmits,
   type CarouselExpose,
   type CarouselIndicatorPosition,
-  type CarouselIndicatorType,
   type CarouselInstance,
   type CarouselItemInstance,
   type CarouselItemProps,
@@ -91,7 +87,6 @@ import {
   type CarouselSlotProps,
   type CarouselSlots,
   type CarouselToOptions,
-  type CarouselTriggerEvent,
 } from '@maple-design/ui-react'
 ```
 

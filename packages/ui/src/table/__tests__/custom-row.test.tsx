@@ -1,6 +1,8 @@
 import { cleanup, fireEvent, render, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import Table, { type TableRowRenderer } from "../index";
+import Table, { type TableProps } from "../index";
+
+type RowRenderer = NonNullable<TableProps["renderRow"]>;
 
 afterEach(cleanup);
 
@@ -9,7 +11,7 @@ const columns = [{ title: "Depot", dataIndex: "label", slotName: "label" }, { ti
 
 it("customizes data, nested and summary rows while retaining events and selection", () => {
   const base = { ...rows[0], children: [{ ...rows[1], expand: "Open on Tuesdays" }] };
-  const renderRow = vi.fn<TableRowRenderer>(({ record, rowIndex, props }) => <tr {...props} data-depot={record.label} data-position={rowIndex} />);
+  const renderRow = vi.fn<RowRenderer>(({ record, rowIndex, props }) => <tr {...props} data-depot={record.label} data-position={rowIndex} />);
   const onRowClick = vi.fn();
   const view = render(<Table data={[base]} columns={columns} expandable={{}} defaultExpandedKeys={["0", "1"]}
     rowSelection={{}} pagination={false} summary={() => [{ key: "summary", label: "Inventory", count: 5 }]}
@@ -28,8 +30,8 @@ it("customizes data, nested and summary rows while retaining events and selectio
 });
 
 it("preserves a virtual row and its fields when a custom renderer is inserted and removed", () => {
-  const renderRow: TableRowRenderer = ({ props }) => <tr {...props} data-custom-row="" />;
-  const draw = (row?: TableRowRenderer) => <Table data={rows} columns={columns} pagination={false}
+  const renderRow: RowRenderer = ({ props }) => <tr {...props} data-custom-row="" />;
+  const draw = (row?: RowRenderer) => <Table data={rows} columns={columns} pagination={false}
     virtualListProps={{ height: 60, estimatedSize: 30, fixedSize: true, buffer: 0 }} renderRow={row}
     cellSlots={{ label: ({ record }) => <input aria-label={String(record.label)} /> }} />;
   const view = render(draw());

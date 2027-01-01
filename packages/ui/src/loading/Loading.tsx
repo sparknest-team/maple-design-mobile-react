@@ -2,7 +2,8 @@
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { loadingProps } from "./props";
 import { forwardRef } from "react";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { loadingDefaults as loadingLocaleDefaults } from "../locale/defaults/loading";
+import { useI18n } from "../locale/runtime";
 
 import { LoadingGraphic } from "./LoadingGraphic";
 import type { LoadingInstance, LoadingProps } from "./props";
@@ -13,7 +14,7 @@ const LoadingControl = forwardRef<LoadingInstance, LoadingProps>(function Loadin
   type = "circle", size = "md", radius, loading = false, tip, hideIcon, icon, color,
   children, className, ...attrs
 }, ref) {
-  const { t } = useI18n();
+  const { t } = useI18n(loadingLocaleDefaults);
   const custom = icon;
   const wrapped = children != null;
   const hasTip = tip != null && tip !== "" && tip !== false;

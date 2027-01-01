@@ -61,26 +61,26 @@ it.each([
   const beforeCommit = vi.fn<NonNullable<DateRangeProps["beforeCommit"]>>(
     () => new Promise<boolean>(resolve => { approve = resolve; }),
   );
-  const onValueChange = vi.fn(), onChange = vi.fn(), onClear = vi.fn();
-  render(field({ emptyValue, beforeCommit, onValueChange, onChange, onClear }));
+  const onChange = vi.fn(), onClear = vi.fn();
+  render(field({ emptyValue, beforeCommit, onChange, onClear }));
 
   clearReference();
   expect(onClear).toHaveBeenCalledOnce();
   expect(screen.getByText("2026-10-19")).toBeTruthy();
-  expect(onValueChange).not.toHaveBeenCalled();
+  expect(onChange).not.toHaveBeenCalled();
   expect(beforeCommit).not.toHaveBeenCalled();
   fireEvent.click(editorButton("确认"));
   expect(beforeCommit.mock.calls[0]?.[0]).toEqual({ value: expected, previousValue: initial });
   expect(onChange).not.toHaveBeenCalled();
   await act(async () => approve(true));
-  expect(onValueChange).toHaveBeenCalledExactlyOnceWith(expected);
   expect(onChange).toHaveBeenCalledOnce();
+  expect(onChange.mock.calls[0]?.[0]).toEqual(expected);
   expect(screen.queryByRole("dialog")).toBeNull();
 });
 
 it("preserves the range on cancel or guard rejection", async () => {
-  const beforeCommit = vi.fn(() => false), onValueChange = vi.fn();
-  render(field({ emptyValue: null, beforeCommit, onValueChange }));
+  const beforeCommit = vi.fn(() => false), onChange = vi.fn();
+  render(field({ emptyValue: null, beforeCommit, onChange }));
   clearReference();
   fireEvent.click(editorButton("关闭"));
   expect(beforeCommit).not.toHaveBeenCalled();
@@ -90,13 +90,13 @@ it("preserves the range on cancel or guard rejection", async () => {
   clearReference();
   await act(async () => fireEvent.click(editorButton("确认")));
   expect(beforeCommit).toHaveBeenCalledOnce();
-  expect(onValueChange).not.toHaveBeenCalled();
+  expect(onChange).not.toHaveBeenCalled();
   expect(screen.getByRole("dialog")).toBeTruthy();
 });
 
 it("discards the pending clear when controlled opening is rejected", async () => {
-  const onOpenChange = vi.fn(), beforeCommit = vi.fn(), onValueChange = vi.fn();
-  const options = { emptyValue: null, onOpenChange, beforeCommit, onValueChange };
+  const onOpenChange = vi.fn(), beforeCommit = vi.fn(), onChange = vi.fn();
+  const options = { emptyValue: null, onOpenChange, beforeCommit, onChange };
   const view = render(field({ ...options, open: false }));
   clearReference();
   expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(true);
@@ -105,7 +105,7 @@ it("discards the pending clear when controlled opening is rejected", async () =>
   view.rerender(field({ ...options, open: true }));
   await act(async () => fireEvent.click(editorButton("确认")));
   expect(beforeCommit).not.toHaveBeenCalled();
-  expect(onValueChange).not.toHaveBeenCalled();
+  expect(onChange).not.toHaveBeenCalled();
 });
 
 it.each([

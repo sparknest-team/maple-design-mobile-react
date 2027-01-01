@@ -6,7 +6,7 @@ export default function PaginationDemo() {
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <div style={{ display: "grid", gap: 16, minWidth: 0 }}>
-        <MpPagination total={50} modelValue={page} onChange={setPage} />
+        <MpPagination total={50} value={page} onChange={setPage} />
         <span>Current: {page}</span>
       </div>
     </MpLocaleProvider>

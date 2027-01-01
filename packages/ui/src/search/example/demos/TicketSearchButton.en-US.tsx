@@ -18,7 +18,7 @@ export default function TicketSearchButton() {
     <>
       <MpSearch
         value={searchButtonValue}
-        onValueChange={setSearchButtonValue}
+        onChange={setSearchButtonValue}
         placeholder="Search"
         showAction
         actionType="search"
@@ -27,7 +27,7 @@ export default function TicketSearchButton() {
       />
       <MpSearch
         value={menuHistoryValue}
-        onValueChange={setMenuHistoryValue}
+        onChange={setMenuHistoryValue}
         placeholder="Search"
         recentSearches={menuRecentSearches}
         editMode="direct"

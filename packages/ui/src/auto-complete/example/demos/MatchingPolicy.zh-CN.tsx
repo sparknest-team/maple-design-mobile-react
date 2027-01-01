@@ -10,19 +10,19 @@ export default function MatchingPolicy() {
     <MpSpace direction="column" size="md">
       <MpCheckbox
         checked={allowEmpty}
-        onValueChange={(next) => setAllowEmpty(Boolean(next))}
+        onChange={(next) => setAllowEmpty(Boolean(next))}
       >
         允许空输入展开
       </MpCheckbox>
       <MpCheckbox
         checked={filter}
-        onValueChange={(next) => setFilter(Boolean(next))}
+        onChange={(next) => setFilter(Boolean(next))}
       >
         按输入过滤候选
       </MpCheckbox>
       <MpAutoComplete
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         options={options}
         filterOption={filter}
         shouldOpen={shouldOpen}

@@ -12,7 +12,7 @@ import { panelAnchors, nearestPanelAnchor, panelDuration } from "./normalize";
 import { floatingPanelProps, type FloatingPanelProps, type FloatingPanelInstance } from "./props";
 
 const PanelControl = forwardRef<FloatingPanelInstance, FloatingPanelProps>(function FloatingPanel({ value, defaultValue = 100, anchors: supplied, contentDraggable = true,
-  elevation = true, popupContainer, safeArea, header, duration, children, onValueChange, onChange, onHeightChange,
+  elevation = true, popupContainer, safeArea, header, duration, children, onChange, onHeightChange,
   className, style, dir, ...attrs }, ref) {
   const [node, setNode] = useState<HTMLDivElement | null>(null);
   const [origin, setOrigin] = useState<HTMLSpanElement | null>(null);
@@ -27,8 +27,8 @@ const PanelControl = forwardRef<FloatingPanelInstance, FloatingPanelProps>(funct
   const anchor = nearestPanelAnchor(value ?? local, anchors);
   const max = Math.max(...anchors), min = Math.min(...anchors);
   const anchorKey = anchors.join(",");
-  const latest = useRef({anchors,onValueChange,onChange,onHeightChange});
-  useLayoutEffect(() => { latest.current = {anchors,onValueChange,onChange,onHeightChange}; });
+  const latest = useRef({anchors,onChange,onHeightChange});
+  useLayoutEffect(() => { latest.current = {anchors,onChange,onHeightChange}; });
   useLayoutEffect(() => {
     if (!node) return;
     let settledAnchor = anchor;
@@ -70,7 +70,7 @@ const PanelControl = forwardRef<FloatingPanelInstance, FloatingPanelProps>(funct
       }
       function end(e: TouchEvent) {
         if (!session || Array.from(e.touches).some(t => t.identifier === session!.id)) return;
-        const {anchors, onValueChange, onChange, onHeightChange} = latest.current;
+        const {anchors, onChange, onHeightChange} = latest.current;
         const next = nearestPanelAnchor(session.height, anchors);
         cancel();
         if (next === settledAnchor) return;
@@ -78,7 +78,6 @@ const PanelControl = forwardRef<FloatingPanelInstance, FloatingPanelProps>(funct
           settledAnchor = next;
           setLocal(next);
         }
-        onValueChange?.(next);
         onChange?.(next);
         onHeightChange?.(next);
       }

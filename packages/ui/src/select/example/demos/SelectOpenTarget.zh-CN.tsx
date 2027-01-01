@@ -8,7 +8,7 @@ export default function SelectOpenTarget() {
     <MpSpace direction="column" align="stretch">
       <MpRadioGroup
         value={target}
-        onValueChange={(next) => setTarget(next === "field" ? "field" : "icon")}
+        onChange={(next) => setTarget(next === "field" ? "field" : "icon")}
         options={[
           { label: "整个字段", value: "field" },
           { label: "仅右侧图标", value: "icon" },
@@ -17,14 +17,14 @@ export default function SelectOpenTarget() {
       <label>
         <MpSwitch
           value={editable}
-          onValueChange={(next) => setEditable(next === true)}
+          onChange={(next) => setEditable(next === true)}
         />{" "}
         允许编辑 / 搜索
       </label>
       <MpFormItem layout="vertical" hideLabel>
         <MpSelect
           value={value}
-          onValueChange={(next) =>
+          onChange={(next) =>
             setValue(typeof next === "string" ? next : "")
           }
           editMode="direct"

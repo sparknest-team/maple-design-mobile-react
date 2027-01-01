@@ -13,7 +13,7 @@ export default function OrderNote() {
         aria-label="Order note"
         placeholder="Order note"
         value={note}
-        onValueChange={(value) => setNote(value ?? "")}
+        onChange={(value) => setNote(value ?? "")}
       />
       <MpFormDetails
         errorMessage={note.length > 12 ? "Use at most 12 characters." : ""}

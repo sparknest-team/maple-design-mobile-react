@@ -1,7 +1,8 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import { Tag, type TagProps } from "../tag";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { commonDefaults } from "../locale/defaults/common";
+import { useI18n } from "../locale/runtime";
 
 export type TagValue = string | number;
 export interface InputTagData {
@@ -106,7 +107,7 @@ interface SelectedTagsProps {
   onRemove: (index:number, event:Event) => void;
 }
 export function SelectedTags({tags,blocked,maxTagCount = 0,tagNowrap,renderLabel,onRemove}: SelectedTagsProps) {
-  const {t} = useI18n();
+  const {t} = useI18n(commonDefaults);
   const [previous,setPrevious] = useState<Keys>(()=>reconcile({serial:0,entries:[]},tags));
   let keys = previous;
   if (tags.length !== keys.entries.length || tags.some((tag,i) => !Object.is(tag.item,keys.entries[i]?.item) || !Object.is(tag.value,keys.entries[i]?.value))) {

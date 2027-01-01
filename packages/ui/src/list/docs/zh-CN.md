@@ -19,7 +19,7 @@ export default function PickupList() {
   const [virtual, setVirtual] = useState(true);
   return (
     <div>
-      <MpCheckbox checked={virtual} onValueChange={(next) => setVirtual(next === true)}>
+      <MpCheckbox checked={virtual} onChange={(next) => setVirtual(next === true)}>
         虚拟滚动
       </MpCheckbox>
       <MpList

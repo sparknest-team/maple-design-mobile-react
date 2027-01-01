@@ -34,12 +34,11 @@
 
 ### Tag Events
 
-勾选状态变化时，依次触发 `onValueChange`、`onChange` 和 `onCheck`。
+勾选状态变化时，依次触发 `onChange` 和 `onCheck`。
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(checked: boolean) => void` | `checkable` 选中状态请求更新时首先触发。 |
-| `onChange` | `(checked: boolean) => void` | `checkable` 选中状态更新通知，在 `onValueChange` 之后触发。 |
+| `onChange` | `(checked: boolean) => void` | `checkable` 选中状态更新通知。 |
 | `onCheck` | `(checked: boolean, event: MouseEvent<HTMLSpanElement>) => void` | `checkable` 激活切换后最后触发，同时携带触发事件。 |
 | `onShowChange` | `(visible: boolean) => void` | 点击关闭控件时请求将可见状态设为 `false`。 |
 | `onClose` | `(event: MouseEvent<HTMLSpanElement>) => void` | 点击关闭控件时触发，携带点击事件。 |
@@ -67,7 +66,7 @@ import {
 ```ts
 export type TagColor = typeof TAG_COLORS[number]
 export type TagVariant = SurfaceVariant
-export type TagShape = ControlShape
+export type TagShape = "default" | "round"
 export type TagInstance = HTMLSpanElement
 ```
 

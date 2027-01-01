@@ -17,7 +17,7 @@ export default function FormVerticalLabel() {
         <MpInput
           value={formData.username}
           placeholder="Enter a value"
-          onValueChange={(v) => setFormData((prev) => ({ ...prev, username: v ?? "" }))}
+          onChange={(v) => setFormData((prev) => ({ ...prev, username: v ?? "" }))}
         />
       </MpFormItem>
       <MpFormItem
@@ -33,7 +33,7 @@ export default function FormVerticalLabel() {
           value={formData.password}
           type="password"
           placeholder="Enter a value"
-          onValueChange={(v) => setFormData((prev) => ({ ...prev, password: v ?? "" }))}
+          onChange={(v) => setFormData((prev) => ({ ...prev, password: v ?? "" }))}
         />
       </MpFormItem>
       <MpButton block status="primary" onClick={() => void formRef.current?.validate()}>

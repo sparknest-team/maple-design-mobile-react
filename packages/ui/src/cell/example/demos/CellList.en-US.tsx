@@ -25,7 +25,7 @@ export default function CellList() {
               aria-label={`Enable ${name}`}
               value={enabled[name] ?? false}
               onClick={(event) => event.stopPropagation()}
-              onValueChange={(next) => setEnabled((values) => ({ ...values, [name]: next === true }))}
+              onChange={(next) => setEnabled((values) => ({ ...values, [name]: next === true }))}
             />
           }
         >

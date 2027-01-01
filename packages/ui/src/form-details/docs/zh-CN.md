@@ -13,7 +13,7 @@ export default function OrderNote() {
         aria-label="订单备注"
         placeholder="订单备注"
         value={note}
-        onValueChange={(value) => setNote(value ?? "")}
+        onChange={(value) => setNote(value ?? "")}
       />
       <MpFormDetails
         errorMessage={note.length > 12 ? "请将备注控制在 12 个字符以内。" : ""}

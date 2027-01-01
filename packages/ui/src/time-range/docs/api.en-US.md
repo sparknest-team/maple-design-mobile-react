@@ -4,7 +4,7 @@ Import `TimeRange` (with `TimeRange.Picker`), `TimeRangePicker` and types `TimeR
 
 ### TimeRange Props
 
-Supplying the `value` prop opts the field into controlled mode even when its value is `undefined`; omit `value` and set `defaultValue` for uncontrolled usage. In direct mode, read-only inputs remain focusable, and focusing or clicking them preserves the panel's active endpoint; if an `emptyValue` factory or `onClear` callback synchronously replaces the value, disables the field or unmounts it, that clear is cancelled; a disabled native `fieldset` closes the direct time panel and discards uncommitted drafts (controls inside the first `legend` follow the native HTML exception); when viewport space is limited, the direct popup scrolls internally while keeping its bottom actions visible. Cancelling the popup editor stops pending wheel motion and discards uncommitted selections.
+Supplying a defined `value` (`value !== undefined`; use `null` for an empty controlled value) opts the field into controlled mode; omit `value` and set `defaultValue` for uncontrolled usage. In direct mode, read-only inputs remain focusable, and focusing or clicking them preserves the panel's active endpoint; if an `emptyValue` factory or `onClear` callback synchronously replaces the value, disables the field or unmounts it, that clear is cancelled; a disabled native `fieldset` closes the direct time panel and discards uncommitted drafts (controls inside the first `legend` follow the native HTML exception); when viewport space is limited, the direct popup scrolls internally while keeping its bottom actions visible. Cancelling the popup editor stops pending wheel motion and discards uncommitted selections.
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Supplying the `value` prop opts the field into controlled mode even when its val
 | `renderSeparator` | `() => ReactNode` | Customizes the separator node between start and end inputs. |
 | `renderSelected` | `() => ReactNode` | Customizes the selected range display inside the field. |
 | `renderSuffixIcon` | `(scope: TimeSuffixIconSlotProps) => ReactNode` | Customizes the trailing trigger icon. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Customizes the clear button icon. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Customizes the clear button icon. |
 | `renderRead` | `(scope: { value: TimeRangeModelValue; text: string }) => ReactNode` | Customizes formatted `readPretty` content. |
 | `renderExtra` | `() => ReactNode` | Customizes supplementary footer content inside the range panel. |
 | `renderActions` | `(actions: TimeRangePickerActions) => ReactNode` | Customizes panel action controls; use `actions.canConfirm` to disable unavailable confirmation. |
@@ -67,7 +67,6 @@ Supplying the `value` prop opts the field into controlled mode even when its val
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: TimeRangeModelValue) => void` | Fired when the committed time range updates. |
 | `onChange` | `(value: TimeRangeModelValue, dates: (Date \| undefined)[] \| undefined) => void` | Fired when the committed time range changes. |
 | `onSelect` | `(value: (string \| undefined)[], dates: (Date \| undefined)[]) => void` | Fired on draft wheel selection changes. |
 | `onClear` | `() => void` | Fired when the clear operation runs. |
@@ -84,7 +83,7 @@ Supplying the `value` prop opts the field into controlled mode even when its val
 
 ### TimeRangePicker Props
 
-Passing `value={undefined}` keeps standalone `TimeRangePicker` (`TimeRange.Picker`) in controlled mode with an empty model. Its `ref` (typed as `TimeRangePickerInstance`) points to the root `HTMLDivElement`.
+Standalone `TimeRangePicker` (`TimeRange.Picker`) enters controlled mode when `value !== undefined` (use `[]` or `null` for an empty controlled value). Its `ref` (typed as `TimeRangePickerInstance`) points to the root `HTMLDivElement`.
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
@@ -120,7 +119,6 @@ Passing `value={undefined}` keeps standalone `TimeRangePicker` (`TimeRange.Picke
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: string[]) => void` | Fired when a committed range update occurs. |
 | `onSelect` | `(value: (string \| undefined)[], dates: (Date \| undefined)[]) => void` | Fired on draft wheel selection. |
 | `onChange` | `(value: string[], dates: Date[]) => void` | Fired when the committed range changes. |
 | `onConfirm` | `(value: string[], dates: Date[]) => void` | Fired on valid confirmation. |

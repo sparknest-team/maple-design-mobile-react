@@ -59,6 +59,10 @@ export default function ProfileImageFallback() {
 }
 ```
 
+## 动态签名头像与 403 自动刷新
+
+当头像存储在私有 OSS / S3 存储桶时，传入 `resolveUrl` 可在不污染原始 `imageUrl` 字符串的前提下按需获取临时签名链接：已有初始短期 `imageUrl` 时首屏零额外请求直出，仅在签名过期报错时单次重签重试；未传 `imageUrl` 时先展示加载占位，并在挂载阶段（开启 `lazy` 时待进入视口后）自动解析地址。
+
 ## 默认属性
 
 通过包根或 avatar 子路径导入 `avatarProps`、`avatarGroupProps`。例如，`avatarProps.shape.validator("square")` 返回 true。使用 `Avatar.setPropsDefaults` 配置单头像默认值，使用 `Avatar.Group.setPropsDefaults` 配置头像组的形状、尺寸或显示数量。

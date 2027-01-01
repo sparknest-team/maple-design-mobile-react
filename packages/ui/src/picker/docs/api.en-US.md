@@ -47,8 +47,7 @@ Each `PickerColumnOption` record accepts `text`, `value` (falling back to its te
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onChange` | `(values: PickerValue[], indexes: number[], options: PickerColumnOption[]) => void` | Fired when wheel selection changes, before `onValueChange`. |
-| `onValueChange` | `(values: PickerValue[]) => void` | Fired with the candidate values array after wheel selection changes. |
+| `onChange` | `(values: PickerValue[], indexes: number[], options: PickerColumnOption[]) => void` | Fired when wheel selection changes, before `onChange`. |
 | `onConfirm` | `(values: PickerValue[], indexes: number[], options: PickerColumnOption[]) => void` | Fired with current wheel candidates when confirming via toolbar or `confirm()`. |
 | `onCancel` | `(values: PickerValue[], indexes: number[], options: PickerColumnOption[]) => void` | Fired with current wheel candidates when cancelling via toolbar or `cancel()`. |
 | `onOpenChange` | `(open: boolean) => void` | Fired when the dynamic popup requests to open or close. |

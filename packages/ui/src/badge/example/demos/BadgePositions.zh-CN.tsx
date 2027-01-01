@@ -25,7 +25,7 @@ export default function BadgePositions() {
         <MpButton onClick={() => setOffset(0)}>重置</MpButton>
         <MpSwitch
           value={dot}
-          onValueChange={(value) => setDot(value === true)}
+          onChange={(value) => setDot(value === true)}
           aria-label="切换圆点"
         />
       </MpSpace>

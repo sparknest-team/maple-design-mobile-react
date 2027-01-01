@@ -14,7 +14,7 @@ export default function DateTimeField() {
         editMode="popup"
         aria-label="Minute-precision date and time"
         value={minute}
-        onValueChange={setMinute}
+        onChange={setMinute}
         showTime
         timeFields={["hour", "minute"]}
         format="YYYY-MM-DD HH:mm"
@@ -27,7 +27,7 @@ export default function DateTimeField() {
         editMode="popup"
         aria-label="Second-precision date and time"
         value={second}
-        onValueChange={setSecond}
+        onChange={setSecond}
         showTime
         timeFields={["hour", "minute", "second"]}
         clearable

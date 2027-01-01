@@ -10,7 +10,7 @@ export default function CustomFields() {
   return (
     <MpAutoComplete
       value={value}
-      onValueChange={setValue}
+      onChange={setValue}
       options={options}
       fieldNames={{ value: "code", label: "name", disabled: "unavailable" }}
       placeholder="输入城市"

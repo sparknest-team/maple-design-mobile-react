@@ -1,5 +1,6 @@
 "use client";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { commonDefaults } from "../locale/defaults/common";
+import { useI18n } from "../locale/runtime";
 import { motionCompletion } from "../_utils/motion-duration";
 import { forwardRef, useCallback, useEffect, useRef, useState, type HTMLAttributes, type MouseEvent, type ReactNode } from "react";
 import { elevationClass } from "@maple-design/shared-react";
@@ -45,7 +46,7 @@ const AlertControl = forwardRef<AlertInstance, AlertProps>(function Alert({
   status = "info", variant = "standard", title, message, showIcon = true, closable, banner, center,
   elevation = false, icon, action, closeIcon, children, onClose, onClosed, color, className, style, ...attrs
 }, ref) {
-  const { t } = useI18n();
+  const { t } = useI18n(commonDefaults);
   const [phase, setPhase] = useState<"visible" | "leaving" | "closed">("visible");
   const closing = useRef(false);
   const notified = useRef(false);

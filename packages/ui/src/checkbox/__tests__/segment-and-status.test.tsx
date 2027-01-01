@@ -44,7 +44,7 @@ it("propagates variant, size and status in RadioGroup and CheckboxGroup with ite
         variant="enclosed"
         size="sm"
         status="warning"
-        onValueChange={onCheckboxChange}
+        onChange={onCheckboxChange}
       >
         <Checkbox value="day">日</Checkbox>
         <Checkbox value="week" status="info">周</Checkbox>
@@ -71,7 +71,7 @@ it("propagates variant, size and status in RadioGroup and CheckboxGroup with ite
   expect(checkboxes[1].className).toContain("mp-checkbox--status-info");
 
   fireEvent.click(checkboxes[1].querySelector("input")!);
-  expect(onCheckboxChange).toHaveBeenCalledWith(["day", "week"]);
+  expect(onCheckboxChange.mock.calls.map(([v]) => v)).toContainEqual(["day", "week"]);
 
   const sw = view.getByRole("switch", { name: "语义开关" });
   expect(sw.className).toContain("mp-switch--status-tertiary");

@@ -14,11 +14,11 @@ export default function DataChanges() {
       <div style={{ display: "grid", gap: 16, minWidth: 0 }}>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
           <MpSwitch aria-label="Auto adjust" editMode="direct" value={autoAdjust}
-            onValueChange={value => setAutoAdjust(value === true)} /> Auto adjust
+            onChange={value => setAutoAdjust(value === true)} /> Auto adjust
           <MpButton onClick={() => setTotal(25)}>Reduce total</MpButton>
           <MpButton onClick={reset}>Reset</MpButton>
         </div>
-        <MpPagination modelValue={page} onChange={setPage} total={total} autoAdjust={autoAdjust} showTotal showPageSize />
+        <MpPagination value={page} onChange={setPage} total={total} autoAdjust={autoAdjust} showTotal showPageSize />
         <span>Current: {page} · Total: {total}</span>
       </div>
     </MpLocaleProvider>

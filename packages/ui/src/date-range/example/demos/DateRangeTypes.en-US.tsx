@@ -13,7 +13,7 @@ export default function DateRangeTypes() {
         editMode="popup"
         aria-label="Year range"
         value={yearRange}
-        onValueChange={setYearRange}
+        onChange={setYearRange}
         type="year"
         placeholder="Select a year range"
         clearable
@@ -22,7 +22,7 @@ export default function DateRangeTypes() {
         editMode="popup"
         aria-label="Month range"
         value={monthRange}
-        onValueChange={setMonthRange}
+        onChange={setMonthRange}
         type="month"
         placeholder="Select a month range"
         clearable

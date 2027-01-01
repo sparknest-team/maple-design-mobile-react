@@ -26,18 +26,15 @@ export interface PeopleSelectReadSlotProps {
   people?: readonly PeopleSelectOption[];
   text: string;
 }
-export interface PeopleSelectProps extends Omit<SelectProps, "options" | "value" | "defaultValue" | "onValueChange" | "onChange" | "onLoadError" |
+export interface PeopleSelectProps extends Omit<SelectProps, "options" | "value" | "defaultValue" | "onChange" | "onLoadError" |
   "fallbackOption" | "renderRead" | "renderLabel" | "renderOption" | "fieldNames" | "creatable" | "emptyValue"> {
   options?: readonly PeopleSelectOption[] | PeopleSelectOptionsLoader;
   value?: PeopleSelectValue;
   defaultValue?: PeopleSelectValue;
   emptyValue?: PeopleSelectValue | (() => PeopleSelectValue);
-  onValueChange?: (value: PeopleSelectValue) => void;
   onChange?: (value: PeopleSelectValue) => void;
   onLoadError?: (error: unknown, source: "options") => void;
-  isLabel?: boolean;
   label?: string;
-  defaultText?: string;
   fallbackOption?: PeopleSelectFallbackOption;
   showAvatar?: boolean;
   showPhone?: boolean;
@@ -53,7 +50,7 @@ export interface PeopleSelectProps extends Omit<SelectProps, "options" | "value"
 
 export type PeopleSelectExpose = PeopleSelectInstance;
 export type PeopleSelectEmits = Pick<PeopleSelectProps,
-  "onValueChange" | "onChange" | "onOpenChange" | "onClear" | "onSearch" | "onLoadError" | "onActionError"
+  "onChange" | "onOpenChange" | "onClear" | "onSearch" | "onLoadError" | "onActionError"
 >;
 export type PeopleSelectSlots = Pick<PeopleSelectProps, keyof SelectSlots | "renderActions">;
 
@@ -89,11 +86,9 @@ export const peopleSelectProps = {
   searchFields: { type: Array, default: (): ["label"] => ["label"] },
   searchDelay: { type: Number, default: 500, validator: (delay: number) => Number.isFinite(delay) && delay >= 0 },
   name: { type: String },
-  defaultText: { type: String, default: "-" },
   multiple: { type: Boolean, default: false },
   value: { type: [String, Array], default: undefined },
   defaultValue: { type: [String, Array], default: ({ multiple = false } = {}): string | string[] => multiple ? [] : "" },
-  isLabel: { type: Boolean, default: false },
   clearable: { type: Boolean, default: false },
   label: { type: String, default: "" },
   placeholder: { type: String },

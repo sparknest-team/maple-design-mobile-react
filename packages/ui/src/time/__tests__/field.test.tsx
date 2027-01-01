@@ -174,20 +174,17 @@ it("keeps the selected draft after an async guard rejects and publishes only aft
 
 it("cancels clear without publishing and preserves a null sentinel when clear is confirmed", () => {
   const change = vi.fn();
-  const update = vi.fn();
-  const view = render(<Time defaultValue="07:30" format="HH:mm" clearable emptyValue={null} onValueChange={update} onChange={change}/>);
+  const view = render(<Time defaultValue="07:30" format="HH:mm" clearable emptyValue={null} onChange={change}/>);
   const reference = view.getByRole("button");
   fireEvent.click(reference);
   fireEvent.click(view.getByRole("button",{name:"清空"}));
   fireEvent.keyDown(view.getByRole("dialog"),{key:"Escape"});
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   expect(reference.textContent).toBe("07:30");
   fireEvent.click(reference);
   fireEvent.click(view.getByRole("button",{name:"清空"}));
   fireEvent.click(view.getByRole("button",{name:"确认"}));
   expect(change.mock.calls).toEqual([[null, undefined]]);
-  expect(update.mock.calls).toEqual([[null]]);
 });
 
 it("places the direct field name and description on the submitted input", () => {
@@ -222,7 +219,7 @@ it.each(["direct", "popup"] as const)("resolves the configured time only on clea
   const factory = vi.fn(() => "06:45");
   const changed = vi.fn();
   const view = render(<Time editMode={mode} format="HH:mm" defaultValue="08:30"
-    emptyValue={factory} clearable onValueChange={changed} />);
+    emptyValue={factory} clearable onChange={changed} />);
   if (mode === "popup") fireEvent.click(view.getByRole("button"));
   expect(factory).not.toHaveBeenCalled();
   fireEvent.click(view.getByRole("button", {name: "清空"}));
@@ -230,14 +227,14 @@ it.each(["direct", "popup"] as const)("resolves the configured time only on clea
   if (mode === "popup") {
     await act(async () => { fireEvent.click(view.getByRole("button", {name: "确认"})); });
   }
-  expect(changed.mock.calls).toEqual([["06:45"]]);
+  expect(changed.mock.calls.map(([v]) => v)).toEqual(["06:45"]);
 });
 
 it.each(["time", "range"] as const)("keeps the replacement %s value when the popup clear factory changes it synchronously", async kind => {
   const publish = vi.fn();
   function Owner() {
     const [replaced, setReplaced] = useState(false);
-    const common = { open: true, clearable: true, format: "HH:mm", onValueChange: publish };
+    const common = { open: true, clearable: true, format: "HH:mm", onChange: publish };
     return kind === "time" ? <Time {...common} value={replaced ? "12:00" : "09:00"}
       emptyValue={() => { flushSync(() => setReplaced(true)); return "06:45"; }} />
       : <TimeRange {...common} value={replaced ? ["12:00", "13:00"] : ["09:00", "10:00"]}

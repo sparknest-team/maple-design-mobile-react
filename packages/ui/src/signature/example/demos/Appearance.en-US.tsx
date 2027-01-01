@@ -23,7 +23,7 @@ export default function Appearance() {
             size="sm"
             options={[...lineWidths]}
             value={lineWidth}
-            onValueChange={(next) => setLineWidth(next as typeof lineWidth)}
+            onChange={(next) => setLineWidth(next as typeof lineWidth)}
           />
         </MpFormItem>
         <MpFormItem layout="vertical" size="sm" label="status">
@@ -33,7 +33,7 @@ export default function Appearance() {
             size="sm"
             options={[...statuses]}
             value={status}
-            onValueChange={(next) => setStatus(next as typeof status)}
+            onChange={(next) => setStatus(next as typeof status)}
           />
         </MpFormItem>
       </MpForm>
@@ -42,7 +42,7 @@ export default function Appearance() {
         aria-label="Compare configuration"
         options={["lineWidth", "status"]}
         value={axis}
-        onValueChange={(next) => setAxis(String(next))}
+        onChange={(next) => setAxis(String(next))}
       />
       <div
         style={{

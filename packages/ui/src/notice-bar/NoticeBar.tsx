@@ -11,7 +11,8 @@ import {
 } from "react";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { Icon } from "../icon";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { commonDefaults } from "../locale/defaults/common";
+import { useI18n } from "../locale/runtime";
 import { toNumber } from "@maple-design/shared-react";
 import { surfaceVariants, type SurfaceVariant } from "../utils/surface-variants";
 
@@ -34,7 +35,7 @@ export interface NoticeBarProps extends HTMLAttributes<HTMLDivElement> {
   delay?: number | string;
   action?: ReactNode;
   onReplay?: () => void;
-  onClose?: (event: MouseEvent<HTMLButtonElement>) => void;
+  onClose?: (event: MouseEvent<HTMLElement>) => void;
 }
 
 export const noticeBarProps = {
@@ -75,7 +76,7 @@ const NoticeBarControl = forwardRef<NoticeBarInstance, NoticeBarProps>(
     },
     ref,
   ) {
-    const { t } = useI18n();
+    const { t } = useI18n(commonDefaults);
     const [closed, setClosed] = useState(false);
     const [duration, setDuration] = useState(0);
     const content = useRef<HTMLDivElement>(null);
@@ -174,8 +175,9 @@ const NoticeBarControl = forwardRef<NoticeBarInstance, NoticeBarProps>(
         {(action != null || closable) && (
           <div className="mp-notice-bar__right">
             {action ?? (
-              <button
-                type="button"
+              <Icon
+                role="button"
+                tabIndex={0}
                 aria-label={t("common.close", "Close")}
                 className="mp-notice-bar__close"
                 onClick={(event) => {
@@ -184,11 +186,15 @@ const NoticeBarControl = forwardRef<NoticeBarInstance, NoticeBarProps>(
                     onClose?.(event);
                   }
                 }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    event.currentTarget.click();
+                  }
+                }}
               >
-                <Icon aria-hidden="true">
-                  <IconClose />
-                </Icon>
-              </button>
+                <IconClose />
+              </Icon>
             )}
           </div>
         )}

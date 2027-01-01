@@ -42,24 +42,24 @@ export default function FormFieldText() {
         <MpForm.Item layout="vertical" label="字段展示方式">
           <MpRadioGroup aria-label="字段展示方式" options={presentations}
             variant="enclosed" size="sm" value={editMode} editMode="direct"
-            onValueChange={mode => {
+            onChange={mode => {
               if (mode === "direct" || mode === "popup") setEditMode(mode);
             }}/>
         </MpForm.Item>
         <MpForm model={model} editMode={editMode}>
           <MpForm.Item field="name" label="单行文本">
-            <MpInput value={model.name} onValueChange={name => setModel(previous => ({ ...previous, name }))}/>
+            <MpInput value={model.name} onChange={name => setModel(previous => ({ ...previous, name }))}/>
           </MpForm.Item>
           <MpForm.Item field="notes" label="多行文本">
-            <MpTextarea value={model.notes} onValueChange={notes => setModel(previous => ({ ...previous, notes }))}/>
+            <MpTextarea value={model.notes} onChange={notes => setModel(previous => ({ ...previous, notes }))}/>
           </MpForm.Item>
           <MpForm.Item field="count" label="数量">
             <MpInputNumber min={0} max={100} value={model.count}
-              onValueChange={count => setModel(previous => ({ ...previous, count }))}/>
+              onChange={count => setModel(previous => ({ ...previous, count }))}/>
           </MpForm.Item>
           <MpForm.Item field="code" label="验证码">
             <MpVerificationCode aria-label="六位验证码" length={6} value={model.code}
-              onValueChange={code => setModel(previous => ({ ...previous, code }))}/>
+              onChange={code => setModel(previous => ({ ...previous, code }))}/>
           </MpForm.Item>
         </MpForm>
         <pre aria-label="当前模型" style={outputStyle}>{JSON.stringify(model, null, 2)}</pre>

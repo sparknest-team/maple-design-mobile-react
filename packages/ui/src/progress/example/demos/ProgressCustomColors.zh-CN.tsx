@@ -7,7 +7,7 @@ export default function ProgressCustomColors() {
     <MpSpace direction="column" size="16px">
       <MpSwitch
         value={gradient}
-        onValueChange={(next) => setGradient(next === true)}
+        onChange={(next) => setGradient(next === true)}
         aria-label="渐变"
       />
       <MpProgress percent={65} color={color} bufferColor="#eee5ff" />

@@ -7,7 +7,7 @@ import type { AutoCompleteInstance, AutoCompleteProps } from "./AutoComplete";
 
 export type AutoCompleteExpose = AutoCompleteInstance;
 export type AutoCompleteTriggerOptions = SelectTriggerOptions;
-export type AutoCompleteEmits = Pick<AutoCompleteProps, "onKeyDown" | "onLoadError" | "onInput" | "onValueChange" | "onChange" |
+export type AutoCompleteEmits = Pick<AutoCompleteProps, "onKeyDown" | "onLoadError" | "onInput" | "onChange" |
   "onCommit" | "onSearch" | "onSelect" | "onClear" | "onFocus" | "onBlur" | "onOpenChange" |
   "onDropdownScroll" | "onDropdownReachBottom">;
 export type AutoCompleteSlots = Pick<AutoCompleteProps, "renderEmpty" | "renderOption" | "footer" |

@@ -97,8 +97,9 @@ export function FieldDecorator(props: Props) {
   const resolvedSize = props.size ?? "md";
   const resolvedVariant = props.variant ?? "outline";
   const hasHint = props.hint && !!props.placeholder;
+  const effectiveFocused = props.focused && !props.disabled && !props.readOnly;
   const floating =
-    hasHint && (props.focused || props.composing || props.filled);
+    hasHint && (effectiveFocused || props.composing || props.filled);
   const border = (state: boolean) => {
     const className = n(state ? "border-state" : "border");
     return resolvedVariant === "outline" && hasHint ? (
@@ -130,7 +131,7 @@ export function FieldDecorator(props: Props) {
         props.status && n(`--status-${props.status}`),
         props.disabled && n("--disabled"),
         props.readOnly && n("--readonly"),
-        props.focused && n("--focus"),
+        effectiveFocused && n("--focus"),
         hasHint && n("--hint"),
         props.hintCenter === false && n("--multiline"),
         floating && n("--floating"),

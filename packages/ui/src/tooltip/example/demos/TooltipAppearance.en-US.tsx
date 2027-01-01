@@ -21,7 +21,7 @@ export default function TooltipAppearance() {
             clearable={false}
             options={statuses.map(value => ({ label: value, value }))}
             value={status}
-            onValueChange={next => setStatus(next as typeof status)}
+            onChange={next => setStatus(next as typeof status)}
           />
         </MpFormItem>
         <MpFormItem layout="vertical" size="sm" label="size">
@@ -31,7 +31,7 @@ export default function TooltipAppearance() {
             size="sm"
             options={[...sizes]}
             value={size}
-            onValueChange={(next) => setSize(next as typeof size)}
+            onChange={(next) => setSize(next as typeof size)}
           />
         </MpFormItem>
       </MpForm>
@@ -43,7 +43,7 @@ export default function TooltipAppearance() {
         aria-label="Compare configuration"
         options={["status", "size"]}
         value={axis}
-        onValueChange={(next) => setAxis(String(next))}
+        onChange={(next) => setAxis(String(next))}
       />
       <div
         style={{

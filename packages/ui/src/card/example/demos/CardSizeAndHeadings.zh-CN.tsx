@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { CardHeadingLevel, CardSize } from "@maple-design/ui-react/card";
+import type { CardProps, CardSize } from "@maple-design/ui-react/card";
+
+type HeadingLevel = NonNullable<CardProps["headingLevel"]>;
 
 const sizes: readonly CardSize[] = ["xs", "sm", "md", "lg", "xl"];
-const levels: readonly CardHeadingLevel[] = [1, 2, 3, 4, 5, 6];
+const levels: readonly HeadingLevel[] = [1, 2, 3, 4, 5, 6];
 
 function formatMetrics(element: Element, gap: string) {
   const fontSize = getComputedStyle(element).fontSize;
@@ -11,7 +13,7 @@ function formatMetrics(element: Element, gap: string) {
 
 export default function CardSizeAndHeadings() {
   const [size, setSize] = useState<CardSize>("md");
-  const [level, setLevel] = useState<CardHeadingLevel | "default">("default");
+  const [level, setLevel] = useState<HeadingLevel | "default">("default");
   const [showDescription, setShowDescription] = useState(true);
   const [showContent, setShowContent] = useState(true);
   const preview = useRef<HTMLDivElement>(null);
@@ -37,7 +39,7 @@ export default function CardSizeAndHeadings() {
       <MpRadioGroup
         value={size}
         aria-label="卡片尺寸"
-        onValueChange={(next) => {
+        onChange={(next) => {
           if (sizes.includes(next as CardSize)) setSize(next as CardSize);
         }}
       >
@@ -51,9 +53,9 @@ export default function CardSizeAndHeadings() {
       <MpRadioGroup
         value={level}
         aria-label="标题层级"
-        onValueChange={(next) => {
-          if (next === "default" || levels.includes(next as CardHeadingLevel)) {
-            setLevel(next as CardHeadingLevel | "default");
+        onChange={(next) => {
+          if (next === "default" || levels.includes(next as HeadingLevel)) {
+            setLevel(next as HeadingLevel | "default");
           }
         }}
       >
@@ -64,10 +66,10 @@ export default function CardSizeAndHeadings() {
           </MpRadio>
         ))}
       </MpRadioGroup>
-      <MpCheckbox checked={showDescription} onValueChange={(next) => setShowDescription(next === true)}>
+      <MpCheckbox checked={showDescription} onChange={(next) => setShowDescription(next === true)}>
         显示描述
       </MpCheckbox>
-      <MpCheckbox checked={showContent} onValueChange={(next) => setShowContent(next === true)}>
+      <MpCheckbox checked={showContent} onChange={(next) => setShowContent(next === true)}>
         显示正文
       </MpCheckbox>
       <output>

@@ -49,7 +49,7 @@ export default function DateRangeFieldTools() {
           { label: "依次选择起止", value: "part" },
           { label: "分别编辑起止", value: "endpoint" },
         ]}
-        onValueChange={next => {
+        onChange={next => {
           if (next === "part" || next === "endpoint") setGrouping(next);
         }}
       />
@@ -62,11 +62,11 @@ export default function DateRangeFieldTools() {
         format="DD/MM/YYYY HH:mm:ss"
         valueFormat="YYYY-MM-DD HH:mm:ss"
         value={selected}
-        onValueChange={setSelected}
+        onChange={setSelected}
         pickerValue={viewport}
         shortcuts={shortcuts}
-        onPickerValueUpdate={navigate}
-        onPickerValueChange={(_value, _dates, texts) => {
+        onPickerValueChange={(value, _dates, texts) => {
+          navigate(value);
           setNotice(String(texts));
         }}
         onSelectShortcut={shortcut => setShortcutNotice(String(shortcut.label))}

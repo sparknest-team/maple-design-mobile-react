@@ -14,7 +14,7 @@ export default function ButtonForm() {
       >
         <MpInput
           value={value}
-          onValueChange={(next) => setValue(next ?? "")}
+          onChange={(next) => setValue(next ?? "")}
           aria-label="Example field"
           placeholder="Example field"
           style={{ width: "100%", maxWidth: 280 }}

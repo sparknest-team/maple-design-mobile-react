@@ -12,7 +12,7 @@ it.each([
 ] as const)('wraps and settles without replacing slides (%s, %s)', (dir, orientation, axis, sign) => {
   vi.useFakeTimers()
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0,0,200,200))
-  const { container } = render(<Carousel dir={dir} orientation={orientation} defaultValue={3} moveSpeed={150}>
+  const { container } = render(<Carousel dir={dir} orientation={orientation} defaultValue={2} moveSpeed={150}>
     <Carousel.Item><input aria-label="Draft" /></Carousel.Item>
     <Carousel.Item>B</Carousel.Item><Carousel.Item>C</Carousel.Item>
   </Carousel>)
@@ -37,7 +37,7 @@ it.each([
 
 it('snaps a wrap that cannot fit both viewports without duplicating slides', () => {
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0,0,200,200))
-  const { container } = render(<Carousel slidesPerView={2} defaultValue={2}>
+  const { container } = render(<Carousel slidesPerView={2} defaultValue={1}>
     <Carousel.Item>A</Carousel.Item><Carousel.Item>B</Carousel.Item>
   </Carousel>)
   fireEvent.click(screen.getByRole('button', { name: '下一页' }))
@@ -52,7 +52,7 @@ it("measures the current axis when calling a saved resize method", () => {
   bounds.mockReturnValue(new DOMRect(0, 0, 300, 120))
   const ref = createRef<CarouselInstance>()
   function gallery(orientation: "horizontal" | "vertical") {
-    return <Carousel orientation={orientation} ref={ref} defaultValue={2} loop={false}>
+    return <Carousel orientation={orientation} ref={ref} defaultValue={1} loop={false}>
       <Carousel.Item>A</Carousel.Item><Carousel.Item>B</Carousel.Item>
     </Carousel>
   }
@@ -70,7 +70,7 @@ it("remeasures on a window resize without ResizeObserver and detaches the listen
   try {
     const bounds = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect")
     bounds.mockReturnValue(new DOMRect(0, 0, 200, 100))
-    const view = render(<Carousel defaultValue={2} loop={false}>
+    const view = render(<Carousel defaultValue={1} loop={false}>
       <Carousel.Item>A</Carousel.Item><Carousel.Item>B</Carousel.Item>
     </Carousel>)
     const track = view.container.querySelector<HTMLElement>(".mp-carousel__track")!
@@ -92,7 +92,7 @@ it("remeasures when an ancestor is revealed or the owning document becomes visib
   try {
     const bounds = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect")
     bounds.mockReturnValue(new DOMRect(0, 0, 0, 0))
-    const view = render(<section hidden><Carousel defaultValue={2} loop={false}>
+    const view = render(<section hidden><Carousel defaultValue={1} loop={false}>
       <Carousel.Item>A</Carousel.Item><Carousel.Item>B</Carousel.Item>
     </Carousel></section>)
     const ancestor = view.container.querySelector("section")!
@@ -113,7 +113,7 @@ it("remeasures when an ancestor is revealed or the owning document becomes visib
 
 it("retains the latest geometry when measuring styles starts a newer resize", () => {
   const ref = createRef<CarouselInstance>()
-  const view = render(<Carousel ref={ref} defaultValue={2} loop={false}>
+  const view = render(<Carousel ref={ref} defaultValue={1} loop={false}>
     <Carousel.Item>A</Carousel.Item><Carousel.Item>B</Carousel.Item>
   </Carousel>)
   const track = view.container.querySelector<HTMLElement>(".mp-carousel__track")!
@@ -161,7 +161,7 @@ it.each([
   ["ltr", "vertical", "matrix(1, 0, 0, 1, 0, -420)"],
 ] as const)("keeps the outgoing slide in place during an interrupted %s %s loop", (dir, orientation, transform) => {
   vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 200, 200))
-  const view = render(<Carousel dir={dir} orientation={orientation} defaultValue={3} moveSpeed={150}>
+  const view = render(<Carousel dir={dir} orientation={orientation} defaultValue={2} moveSpeed={150}>
     <Carousel.Item>A</Carousel.Item><Carousel.Item>B</Carousel.Item><Carousel.Item>C</Carousel.Item>
   </Carousel>)
   const track = view.container.querySelector<HTMLElement>(".mp-carousel__track")!
@@ -180,7 +180,7 @@ it.each([
 it("settles the wrapped track at the configured CSS duration", () => {
   vi.useFakeTimers()
   vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 200, 200))
-  const view = render(<Carousel defaultValue={3} moveSpeed={NaN}>
+  const view = render(<Carousel defaultValue={2} moveSpeed={NaN}>
     <Carousel.Item>A</Carousel.Item><Carousel.Item>B</Carousel.Item><Carousel.Item>C</Carousel.Item>
   </Carousel>)
   const track = view.container.querySelector<HTMLElement>(".mp-carousel__track")!

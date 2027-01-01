@@ -70,22 +70,19 @@ it("starts the current query when the minimum search length is lowered while foc
   expect(loader.mock.calls[0][0]).toBe("a");
 });
 
-it.each(["direct", "popup"] as const)("publishes %s model updates before change", async editMode => {
-  const update = vi.fn(), change = vi.fn();
+it.each(["direct", "popup"] as const)("publishes %s model updates via onChange", async editMode => {
+  const change = vi.fn();
   render(<Mention type="textarea" aria-label="Message" value="Original" editMode={editMode}
-    onValueChange={update} onChange={change}/>);
+    onChange={change}/>);
   if (editMode !== "direct") fireEvent.click(screen.getByRole("button",{name:"Message"}));
   const input = await screen.findByRole("textbox");
   fireEvent.change(input, {target:{value:"Draft"}});
-  const expectedBefore = editMode === "direct" ? [["Draft"]] : [];
-  expect(update.mock.calls).toEqual(expectedBefore);
-  expect(change.mock.calls).toEqual(expectedBefore);
+  const expectedBefore = editMode === "direct" ? ["Draft"] : [];
+  expect(change.mock.calls.map(([v]) => v)).toEqual(expectedBefore);
   if (editMode !== "direct") {
     fireEvent.click(within(screen.getByRole("dialog")).getByRole("button",{name:/确定|确认|ok|confirm/i}));
   }
-  await waitFor(() => expect(update.mock.calls).toEqual([["Draft"]]));
-  expect(change.mock.calls).toEqual([["Draft"]]);
-  expect(update).toHaveBeenCalledBefore(change);
+  await waitFor(() => expect(change.mock.calls.map(([v]) => v)).toEqual(["Draft"]));
 });
 
 it.each(["input", "textarea"] as const)("exposes native form semantics and cancelable candidate selection in %s", type => {
@@ -101,7 +98,6 @@ it.each(["input", "textarea"] as const)("exposes native form semantics and cance
         if (event.key === "Enter" && preventSelection) event.preventDefault();
       }}
       onSelect={() => events.push("select")}
-      onValueChange={() => events.push("value")}
       onChange={() => events.push("change")} />
   </>);
   const form = screen.getByRole<HTMLFormElement>("form", { name: "Send message" });
@@ -125,7 +121,7 @@ it.each(["input", "textarea"] as const)("exposes native form semantics and cance
 
   preventSelection = false;
   fireEvent.keyDown(field, { key: "Enter" });
-  expect(events).toEqual(["select", "value", "change"]);
+  expect(events).toEqual(["select", "change"]);
   expect(new FormData(form).get("message")).toBe(field.value);
   expect(screen.queryByRole("listbox")).toBeNull();
 });

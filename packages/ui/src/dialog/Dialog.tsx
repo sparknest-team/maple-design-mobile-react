@@ -14,7 +14,8 @@ import { PopupParent } from '../trigger/popup-scope'
 import { useOverlayPhase } from '../overlay/phase'
 import { useLayerSurface } from '../utils/layer-surface'
 import { ModalScrollBranches, useModalFocus } from '../utils/modal-focus'
-import { useI18n } from '../locale-provider/LocaleProvider'
+import { dialogDefaults } from '../locale/defaults/dialog'
+import { useI18n } from '../locale/runtime'
 import { usePortalDirection } from '../locale-provider/direction'
 import { useDialogDrag } from './useDialogDrag'
 import { useDialogActions, type DialogAction, type DialogBeforeClose } from './useDialogActions'
@@ -136,7 +137,7 @@ const DialogControl = forwardRef<DialogInstance, DialogProps>(function Dialog({ 
     owner.defaultView?.addEventListener('popstate',route)
     return () => { owner.removeEventListener('keydown',key); owner.defaultView?.removeEventListener('hashchange',route); owner.defaultView?.removeEventListener('popstate',route) }
   }, [shown,owner,isOpen,isTop,escToClose,closeOnRouteChange,onKeyEscape,request])
-  const { t } = useI18n()
+  const { t } = useI18n(dialogDefaults)
   const titleId = useId()
   const showFooter = Boolean(footer && (confirmButton || cancelButton || typeof footer === 'function'))
   function button(kind: 'confirm' | 'cancel') {

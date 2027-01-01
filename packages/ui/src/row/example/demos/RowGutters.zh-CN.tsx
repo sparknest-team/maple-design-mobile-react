@@ -20,12 +20,12 @@ export default function RowGutters() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
-        <MpRadioGroup value={gap} onValueChange={value => setGap(Number(value ?? 16))}>
+        <MpRadioGroup value={gap} onChange={value => setGap(Number(value ?? 16))}>
           {[0, 8, 16, 24].map(value => (
             <MpRadio key={value} value={value}>{value}px</MpRadio>
           ))}
         </MpRadioGroup>
-        <MpSwitch value={vertical} aria-label="垂直间距" onValueChange={value => setVertical(Boolean(value))} />
+        <MpSwitch value={vertical} aria-label="垂直间距" onChange={value => setVertical(Boolean(value))} />
         <span>垂直间距</span>
       </div>
       <MpRow gutter={[gap, vertical ? gap : 0]}>

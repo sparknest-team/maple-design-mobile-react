@@ -28,7 +28,7 @@ export default function DateCalendarMode() {
             { label: "列式滚轮 (picker)", value: "picker" },
           ]}
           value={mode}
-          onValueChange={next => {
+          onChange={next => {
             if (next === "scroll" || next === "page" || next === "line" || next === "picker") setMode(next);
           }}
         />
@@ -39,7 +39,7 @@ export default function DateCalendarMode() {
           editMode="direct"
           aria-label="包含时间"
           value={showTime}
-          onValueChange={next => setShowTime(next === true)}
+          onChange={next => setShowTime(next === true)}
         />
         {mode === "picker" && (
           <>
@@ -48,7 +48,7 @@ export default function DateCalendarMode() {
               editMode="direct"
               aria-label="不选择年份"
               value={hideYear}
-              onValueChange={next => setHideYear(next === true)}
+              onChange={next => setHideYear(next === true)}
             />
           </>
         )}
@@ -67,7 +67,7 @@ export default function DateCalendarMode() {
         format={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
         valueFormat={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
         value={current}
-        onValueChange={setCurrent}
+        onChange={setCurrent}
         placeholder="点击打开日期面板"
         clearable
       />
@@ -79,7 +79,7 @@ export default function DateCalendarMode() {
         format={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
         valueFormat={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
         value={current}
-        onValueChange={setCurrent}
+        onChange={setCurrent}
         disableConfirm={false}
       />
     </MpSpace>

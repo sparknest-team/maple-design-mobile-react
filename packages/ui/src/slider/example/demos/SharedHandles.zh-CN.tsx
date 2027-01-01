@@ -4,10 +4,10 @@ import type { SliderModelValue } from "@maple-design/ui-react/slider";
 export default function SharedHandles() {
   const [value, setValue] = useState<SliderModelValue>(45);
   return <MpSpace direction="column" size="36px" style={{ padding: "32px 12px" }}>
-    <MpSlider value={value} onValueChange={setValue} showTooltip="always" aria-label="始终显示提示" />
-    <MpSlider value={value} onValueChange={setValue} showTooltip={false} aria-label="自定义尺寸"
+    <MpSlider value={value} onChange={setValue} showTooltip="always" aria-label="始终显示提示" />
+    <MpSlider value={value} onChange={setValue} showTooltip={false} aria-label="自定义尺寸"
       activeColor="#722ed1" thumbColor="#f4edff" trackHeight={8} thumbSize={24} />
-    <MpSlider value={value} onValueChange={setValue} aria-label="自定义滑块手柄"
+    <MpSlider value={value} onChange={setValue} aria-label="自定义滑块手柄"
       renderButton={({ currentValue }) => <span style={{
         display: "flex", alignItems: "center", justifyContent: "center", width: 28, height: 28,
         border: "1px solid currentColor", borderRadius: "50%", background: "white",

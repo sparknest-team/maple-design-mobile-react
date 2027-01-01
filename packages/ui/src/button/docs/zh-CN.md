@@ -60,7 +60,7 @@ export default function HandoverForm() {
   const [previewStatus, setPreviewStatus] = useState("");
   return <MpForm onSubmit={() => setSubmitted(location)}
     onReset={() => { setLocation("收货区"); setSubmitted(""); }}>
-    <MpInput aria-label="交接地点" value={location} onValueChange={value => setLocation(value ?? "")} />
+    <MpInput aria-label="交接地点" value={location} onChange={value => setLocation(value ?? "")} />
     <MpButton htmlType="submit">提交地点</MpButton>
     <MpButton htmlType="reset">重置地点</MpButton>
     <MpButton focusable={false}>跳过键盘聚焦</MpButton>
@@ -108,9 +108,9 @@ export default function GroupContent() {
 
   return <section style={{ display: "grid", justifyItems: "start", gap: 16 }}>
     <MpSpace wrap>
-      <MpCheckbox checked={stacked} onValueChange={next => setStacked(next === true)}>图标与文字上下排列</MpCheckbox>
-      <MpCheckbox checked={vertical} onValueChange={next => setVertical(next === true)}>纵向按钮组</MpCheckbox>
-      <MpCheckbox checked={loading} onValueChange={next => setLoading(next === true)}>保存按钮加载中</MpCheckbox>
+      <MpCheckbox checked={stacked} onChange={next => setStacked(next === true)}>图标与文字上下排列</MpCheckbox>
+      <MpCheckbox checked={vertical} onChange={next => setVertical(next === true)}>纵向按钮组</MpCheckbox>
+      <MpCheckbox checked={loading} onChange={next => setLoading(next === true)}>保存按钮加载中</MpCheckbox>
     </MpSpace>
     <MpButton.Group aria-label="保存或取消" status="primary" stacked={stacked} vertical={vertical}>
       <MpButton icon={<MIconCheck />} loading={loading}>保存</MpButton>
@@ -130,9 +130,9 @@ export default function ButtonFeedback() {
   const [elevation, setElevation] = useState(0);
 
   return <MpSpace direction="column" size={16}>
-    <MpCheckbox checked={ripple} onValueChange={next => setRipple(next === true)}>水波反馈</MpCheckbox>
+    <MpCheckbox checked={ripple} onChange={next => setRipple(next === true)}>水波反馈</MpCheckbox>
     <label>阴影层级 <MpInputNumber min={0} max={24} value={elevation}
-      onValueChange={value => setElevation(typeof value === "number" ? value : 0)} aria-label="按钮阴影层级" /> <output>{elevation}</output></label>
+      onChange={value => setElevation(typeof value === "number" ? value : 0)} aria-label="按钮阴影层级" /> <output>{elevation}</output></label>
     <MpButton variant="default" ripple={ripple} elevation={elevation}>点击比较反馈</MpButton>
   </MpSpace>;
 }

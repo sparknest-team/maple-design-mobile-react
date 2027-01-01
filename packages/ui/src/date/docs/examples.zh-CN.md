@@ -150,7 +150,6 @@
 
 | 事件 | 说明 | 参数 |
 | --- | --- | --- |
-| `onPickerValueUpdate` | 请求日历视口更新 | `value: Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` |
 | `onPickerValueChange` | 视口请求及展示通知 | `value, date(s), formatted text(s)` |
 | `onSelectShortcut` | 接受的原快捷项对象 | `shortcut: DateShortcut` |
 
@@ -198,7 +197,7 @@ import type { DatePopupOptions } from "@maple-design/ui-react/date";
 
 展开时，原生 combobox 通过 `aria-controls` 关联当前实例的命名弹层；关闭后同步更新状态并移除关联。`aria-label`、`aria-describedby` 可传递给原生控件。自定义 `renderSelected` 需自行保留可访问名称、键盘操作和状态关联。
 
-<demo src="../example/demos/OpenTriggerTarget.zh-CN.tsx"></demo>
+<demo src="../example/demos/TriggerTarget.zh-CN.tsx"></demo>
 
 ## DatePicker {#date-picker}
 
@@ -240,7 +239,7 @@ import type { DatePopupOptions } from "@maple-design/ui-react/date";
 
 Maple 导出 `DateShortcut`。快捷项包含 `label`、`value`（值或按需执行的函数）、可选 `format`（快捷值的输入格式）与 `disabled`；输出使用面板的 `valueFormat`。悬停或聚焦只预览，不提交；点击走普通日期选择的校验与确认流程。设置 `previewShortcut={false}` 仅关闭预览。传入非空 `shortcuts` 后，点击操作区的闪电按钮即可打开快捷面板。
 
-`pickerValue` 管理日历视口，不是选中值；`defaultPickerValue` 仅初始化读取。范围视口为两个日期。导航发出 `onPickerValueUpdate` 和 `onPickerValueChange(value, dates, texts)`，不触发 `onChange` 或 `onSelect`；受控更新不被接纳时保留原视口。`onSelectShortcut(shortcut)` 仅在快捷项通过校验并被接受后触发。移动端滚轮展示不提供日历月份导航。字段通过 `datePickerProps` 配置这些选项，转发上述三个事件。
+`pickerValue` 管理日历视口，不是选中值；`defaultPickerValue` 仅初始化读取。范围视口为两个日期。导航发出 `onPickerValueChange` 和 `onPickerValueChange(value, dates, texts)`，不触发 `onChange` 或 `onSelect`；受控更新不被接纳时保留原视口。`onSelectShortcut(shortcut)` 仅在快捷项通过校验并被接受后触发。移动端滚轮展示不提供日历月份导航。字段通过 `datePickerProps` 配置这些选项，转发上述三个事件。
 
 ### 当前日期与范围策略
 

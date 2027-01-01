@@ -39,7 +39,7 @@ export default function InputTagSearchCreate() {
       </p>
       <MpInputTag
         value={tags}
-        onValueChange={setTags}
+        onChange={setTags}
         options={searchPeople}
         minSearchLength={2}
         searchDelay={250}
@@ -58,7 +58,7 @@ export default function InputTagSearchCreate() {
       <p style={{ margin: 0 }}>单值模式：选择新账号替换旧值；无匹配时按回车保存输入。</p>
       <MpInputTag
         value={singleTag}
-        onValueChange={setSingleTag}
+        onChange={setSingleTag}
         multiple={false}
         options={searchPeople}
         minSearchLength={2}

@@ -8,10 +8,10 @@ export default function FormStateLab() {
   return (
     <MpSpace direction="column" align="stretch" size={16}>
       <MpSpace wrap>
-        <MpCheckbox checked={disabled} editMode="direct" onValueChange={(v) => setDisabled(v === true)}>
+        <MpCheckbox checked={disabled} editMode="direct" onChange={(v) => setDisabled(v === true)}>
           disabled
         </MpCheckbox>
-        <MpCheckbox checked={readOnly} editMode="direct" onValueChange={(v) => setReadOnly(v === true)}>
+        <MpCheckbox checked={readOnly} editMode="direct" onChange={(v) => setReadOnly(v === true)}>
           readOnly
         </MpCheckbox>
       </MpSpace>
@@ -20,7 +20,7 @@ export default function FormStateLab() {
           <MpInput
             value={formData.email}
             placeholder="Enter a value"
-            onValueChange={(v) => setFormData({ email: v ?? "" })}
+            onChange={(v) => setFormData({ email: v ?? "" })}
           />
         </MpFormItem>
       </MpForm>

@@ -1,3 +1,24 @@
-export * from "./Menu";
-export { Menu as default, Menu as _MenuComponent } from "./Menu";
-export { MenuOption as _MenuOptionComponent } from "./Menu";
+export {
+  Menu,
+  Menu as default,
+  Menu as _MenuComponent,
+  MenuOption,
+  MenuOption as _MenuOptionComponent,
+  menuProps,
+  menuOptionProps,
+  type MenuPlacement,
+  type MenuReference,
+  type MenuSize,
+  type MenuStrategy,
+  type MenuValue,
+  type MenuFieldNames,
+  type MenuContent,
+  type MenuOptionLabel,
+  type MenuOptionData,
+  type MenuSlots,
+  type MenuOptionSlots,
+  type MenuProps,
+  type MenuOptionProps,
+  type MenuInstance,
+  type MenuOptionInstance,
+} from "./Menu";

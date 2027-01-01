@@ -18,7 +18,7 @@ export default function FormDecoration() {
           id={`${demoId}-name`}
           value={model.name}
           placeholder="Enter a public name"
-          onValueChange={(v) => setModel((prev) => ({ ...prev, name: v ?? "" }))}
+          onChange={(v) => setModel((prev) => ({ ...prev, name: v ?? "" }))}
         />
       </MpFormItem>
       <MpFormItem
@@ -32,7 +32,7 @@ export default function FormDecoration() {
             value={model.notes}
             aria-labelledby={`${demoId}-notes-label`}
             placeholder="Custom content layout"
-            onValueChange={(v) => setModel((prev) => ({ ...prev, notes: v ?? "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, notes: v ?? "" }))}
           />
           <small>Use contentFlex=false to own the layout.</small>
         </div>

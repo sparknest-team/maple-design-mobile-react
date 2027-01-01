@@ -91,7 +91,7 @@ it("retires removals from a closed editor and keeps saved methods connected to t
   const change = vi.fn();
   let allowRemoval!: (allowed: boolean) => void;
   const beforeRemove = vi.fn(() => new Promise<boolean>(resolve => { allowRemoval = resolve; }));
-  const props = {editMode: "popup" as const, defaultValue: [first, second], ref, onValueChange: change};
+  const props = {editMode: "popup" as const, defaultValue: [first, second], ref, onChange: change};
   const view = render(<Upload {...props} open beforeRemove={beforeRemove}/>);
   const {remove, getFiles} = ref.current!;
   let pendingRemoval!: Promise<void>;
@@ -113,7 +113,7 @@ it("retires removals from a closed editor and keeps saved methods connected to t
   expect(getFiles()).toEqual([second]);
   expect(change).not.toHaveBeenCalled();
   await act(async () => fireEvent.click(within(view.getByRole("dialog")).getByRole("button", {name: "确认"})));
-  expect(change).toHaveBeenCalledExactlyOnceWith([second]);
+  expect(change).toHaveBeenCalledExactlyOnceWith([second], undefined);
 });
 
 it("a saved getFiles method reads the latest accepted list while the editor is closed", () => {
@@ -224,29 +224,32 @@ it.each([false, true])("rejects queued upload actions after cancellation (contro
   const beforeAdd = vi.fn((files:File[]) => files);
   const beforeRemove = vi.fn(() => true);
   const beforeUpload = vi.fn(() => true);
-  const transport = vi.fn();
+  const transport = vi.fn(async () => ({ ok: true }));
   const changed = vi.fn();
   const requested = vi.fn();
   const file = new File(["receipt"], "receipt.txt", {type:"text/plain"});
   const existing: UploadFileItem = {uid:"receipt", name:file.name, status:"ready", percent:0, file};
-  const choose = vi.fn<NonNullable<import("..").UploadProps["requestChoose"]>>();
+  let releaseChoose!: (allow: boolean) => void;
+  const choose = vi.fn<NonNullable<import("..").UploadProps["beforeChoose"]>>(
+    () => new Promise<boolean>(resolve => { releaseChoose = resolve; }),
+  );
   const view = render(<Upload ref={ref} editMode="popup" defaultOpen open={controlled ? true : undefined}
     aria-label="Receipts" defaultValue={[existing]} autoUpload={false} draggable resolveType="file"
     renderTrigger={() => <span>Attach file</span>}
-    beforeAdd={beforeAdd} beforeRemove={beforeRemove} beforeUpload={beforeUpload} customRequest={transport}
-    requestChoose={choose} onValueChange={changed} onOpenChange={requested}/>);
+    beforeAdd={beforeAdd} beforeRemove={beforeRemove} beforeUpload={beforeUpload} request={transport}
+    beforeChoose={choose} onChange={changed} onOpenChange={requested}/>);
   const panel = view.getByRole("dialog");
   const attach = within(panel).getByRole("button", {name:"Attach file"});
   const input = panel.querySelector('input[type="file"]') as HTMLInputElement;
   const nativeChoose = vi.spyOn(input, "click").mockImplementation(() => {});
   fireEvent.click(attach);
-  const released = choose.mock.calls[0][0];
+  const staleRelease = releaseChoose;
   choose.mockClear();
 
   await act(async () => {
     fireEvent.keyDown(panel, {key:"Escape"});
     fireEvent.click(attach);
-    void released();
+    staleRelease(true);
     fireEvent.change(input, {target:{files:[new File(["stale"],"stale.txt")]}});
     fireEvent.drop(attach, {dataTransfer:{files:[new File(["drop"],"drop.txt")]}});
     void ref.current!.remove(existing);
@@ -266,6 +269,7 @@ it.each([false, true])("rejects queued upload actions after cancellation (contro
   const current = view.getByRole("dialog");
   fireEvent.click(within(current).getByRole("button", {name:"Attach file"}));
   expect(choose).toHaveBeenCalledOnce();
+  await act(async () => { releaseChoose(true); });
   await act(async () => { await ref.current!.submit(existing); });
   expect(beforeUpload).toHaveBeenCalledOnce();
   expect(transport).toHaveBeenCalledOnce();

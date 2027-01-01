@@ -64,7 +64,7 @@ After opening, press Down to enter the options. Use Up and Down to move, Left an
 
 When using search in Shadow DOM, set `popupContainer={false}` to render the popup in the same root as the input for `aria-controls` and single-search `aria-activedescendant`.
 
-<demo src="../example/demos/OpenTriggerTarget.en-US.tsx"></demo>
+<demo src="../example/demos/TriggerTarget.en-US.tsx"></demo>
 
 ## Async loading and value resolution
 

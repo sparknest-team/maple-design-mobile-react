@@ -38,7 +38,7 @@ export default function DateRangeZonedField() {
       <p style={{ margin: 0, lineHeight: 1.6 }}>Existing date range: check the complete month and confirm action. The panel must not be limited to half the viewport.</p>
       <MpDateRange
         value={days}
-        onValueChange={setDays}
+        onChange={setDays}
         aria-label="Plain date range"
         interactiveMode={mode}
         timeZone={zone}
@@ -54,7 +54,7 @@ export default function DateRangeZonedField() {
           size="sm"
           options={["Asia/Shanghai", "America/New_York", "UTC", "Australia/Lord_Howe"]}
           value={zone}
-          onValueChange={next => {
+          onChange={next => {
             if (typeof next === "string") setZone(next);
           }}
         />
@@ -70,7 +70,7 @@ export default function DateRangeZonedField() {
             { label: "Week line", value: "line" },
           ]}
           value={mode}
-          onValueChange={next => {
+          onChange={next => {
             if (next === "page" || next === "scroll" || next === "line") setMode(next);
           }}
         />
@@ -87,7 +87,7 @@ export default function DateRangeZonedField() {
             { label: "Lock both", value: "both" },
           ]}
           value={lock}
-          onValueChange={next => {
+          onChange={next => {
             if (next === "none" || next === "start" || next === "end" || next === "both") setLock(next);
           }}
         />
@@ -116,7 +116,7 @@ export default function DateRangeZonedField() {
       </MpSpace>
       <MpDateRange
         value={range}
-        onValueChange={setRange}
+        onChange={setRange}
         aria-label="Zoned trip"
         valueFormat="timestamp"
         showTime

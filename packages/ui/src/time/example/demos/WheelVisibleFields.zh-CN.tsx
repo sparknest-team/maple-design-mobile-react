@@ -15,7 +15,7 @@ export default function WheelVisibleFields() {
       <MpFormItem layout="vertical" size="sm" label="滚轮可见字段">
         <MpRadioGroup
           value={preset}
-          onValueChange={next => setPreset(String(next ?? "hour-minute"))}
+          onChange={next => setPreset(String(next ?? "hour-minute"))}
           aria-label="滚轮可见字段"
           options={[
             { label: "时 / 分", value: "hour-minute" },
@@ -26,7 +26,7 @@ export default function WheelVisibleFields() {
           size="sm"
         />
       </MpFormItem>
-      <MpTime value={time} onValueChange={setTime} timeFields={fields} format="HH:mm:ss" />
+      <MpTime value={time} onChange={setTime} timeFields={fields} format="HH:mm:ss" />
       <p style={{ margin: 0 }}>隐藏字段保留原值： {String(time ?? "")}</p>
     </MpSpace>
   );

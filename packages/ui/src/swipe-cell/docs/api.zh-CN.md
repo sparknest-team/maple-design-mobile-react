@@ -1,6 +1,6 @@
 ## API
 
-从 `@maple-design/ui-react/swipe-cell` 导入 `SwipeCell` 及公开类型 `SwipeCellProps`、`SwipeCellSide`、`SwipeCellPosition`、`SwipeCellBeforeCloseArgs`、`SwipeCellInstance`。按需加载样式时导入 `@maple-design/ui-react/swipe-cell/style`。
+从 `@maple-design/ui-react/swipe-cell` 导入 `SwipeCell` 及公开类型 `SwipeCellProps`、`SwipeCellSide`、`SwipeCellPosition`、`SwipeCellInstance`。按需加载样式时导入 `@maple-design/ui-react/swipe-cell/style`。
 
 ### SwipeCell Props
 
@@ -14,7 +14,7 @@
 | `loading` | 加载期间暂停打开与关闭过渡操作。 | `boolean` | `false` |
 | `disabled` | 是否禁用横向滑动手势。 | `boolean` | `false` |
 | `stopPropagation` | 是否阻止已处理的横向触摸移动事件继续向上冒泡。 | `boolean` | `false` |
-| `beforeClose` | 关闭前拦截守卫，接收 `{ name, position, event }`；返回 `false` 或解析为 `false` 的 Promise 可拒绝关闭。 | `(args: SwipeCellBeforeCloseArgs) => boolean \| void \| Promise<boolean \| void>` | - |
+| `beforeClose` | 关闭前拦截守卫，接收 `{ name, position, event }`；返回 `false` 或解析为 `false` 的 Promise 可拒绝关闭。 | `(args: { name: string \| number; position: SwipeCellPosition; event?: Event }) => boolean \| void \| Promise<boolean \| void>` | - |
 
 ### SwipeCell Slots
 
@@ -49,7 +49,6 @@
 ```ts
 import {
   SwipeCell,
-  type SwipeCellBeforeCloseArgs,
   type SwipeCellInstance,
   type SwipeCellPosition,
   type SwipeCellProps,

@@ -35,7 +35,7 @@ export default function RegionMultiple() {
 
   return (
     <MpSpace direction="column" size="lg">
-      <MpCascader multiple pathMode showTags placeholder="级联多选" options={options} value={value} onValueChange={setValue} />
+      <MpCascader multiple pathMode showTags placeholder="级联多选" options={options} value={value} onChange={setValue} />
       <p role="status">已提交：{JSON.stringify(value)}</p>
     </MpSpace>
   );

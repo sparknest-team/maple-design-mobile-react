@@ -165,11 +165,10 @@ Edits in the popup update a draft. Confirm to update `value`, or cancel to keep 
 
 Pass a nonempty `shortcuts` array to the field or standalone picker. Tap the lightning button to open the presets, choose a range, then confirm.
 
-Listen for `onPickerValueUpdate` on the field and write the requested viewport back to `pickerValue`. Navigating leaves the selection intact.
+Listen for `onPickerValueChange` on the field and write the requested viewport back to `pickerValue`. Navigating leaves the selection intact.
 
 | Event | Description | Parameters |
 | --- | --- | --- |
-| `onPickerValueUpdate` | Request calendar viewport update | `value: DateSelection` |
 | `onPickerValueChange` | Viewport request and formatted payload | `value, date(s), formatted text(s)` |
 | `onSelectShortcut` | Accepted shortcut object | `shortcut: DateShortcut` |
 
@@ -197,7 +196,7 @@ Date headings, weekdays and action labels follow the local language settings. Wr
 
 ### Shortcuts and calendar viewport
 
-`DateRangePicker` also supports `shortcuts`, `previewShortcut` and `pickerValue` / `defaultPickerValue`. Range viewports have two dates; shortcuts cannot change locked endpoints and previews do not commit. Callbacks: `onPickerValueUpdate`, `onPickerValueChange(value, dates, texts)`, `onSelectShortcut(shortcut)`. See [Date](/en-US/components/date/) shortcuts. `DateRange` accepts these props and fires these callbacks directly.
+`DateRangePicker` also supports `shortcuts`, `previewShortcut` and `pickerValue` / `defaultPickerValue`. Range viewports have two dates; shortcuts cannot change locked endpoints and previews do not commit. Callbacks: `onPickerValueChange`, `onPickerValueChange(value, dates, texts)`, `onSelectShortcut(shortcut)`. See [Date](/en-US/components/date/) shortcuts. `DateRange` accepts these props and fires these callbacks directly.
 
 ### Current endpoint selection
 
@@ -219,7 +218,7 @@ import type { DateRangePopupOptions } from '@maple-design/ui-react/date-range'
 
 Use `openTriggerTarget` to control pointer opening independently. In `icon` mode, clicking, focusing and typing do not automatically open the panel. `inputEditable` still controls editing. The suffix button, explicit keyboard commands and controlled `open` can open it.
 
-<demo src="../example/demos/OpenTriggerTarget.en-US.tsx"></demo>
+<demo src="../example/demos/TriggerTarget.en-US.tsx"></demo>
 
 ### Clear within the edit draft
 

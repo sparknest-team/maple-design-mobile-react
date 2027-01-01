@@ -18,7 +18,6 @@ export interface CollapseProps extends Omit<HTMLAttributes<HTMLDivElement>, "def
   value?: CollapseActiveNames; defaultValue?: CollapseActiveNames; accordion?: boolean;
   showExpandIcon?: boolean; expandIconPosition?: CollapseExpandIconPosition;
   bordered?: boolean; divider?: boolean; offset?: boolean; destroyOnHide?: boolean; flush?: boolean;
-  onValueChange?: (names: CollapseActiveNames) => void;
   onChange?: (names: CollapseActiveNames, event: Event) => void;
 }
 export interface CollapseItemProps extends Omit<HTMLAttributes<HTMLDivElement>, "title">, CollapseItemSlots {
@@ -43,10 +42,10 @@ interface Group extends Pick<CollapseProps, "showExpandIcon" | "destroyOnHide" |
 const Context = createContext<Group | null>(null);
 const Root = forwardRef<CollapseInstance, CollapseProps>(function Collapse({
   value, defaultValue = [], accordion, showExpandIcon, expandIconPosition = "left", bordered = true, divider = true,
-  offset, destroyOnHide, flush, expandIcon, onValueChange, onChange, className, children, ...attrs
+  offset, destroyOnHide, flush, expandIcon, onChange, className, children, ...attrs
 }, ref) {
   const [internal, setInternal] = useState(() => [...defaultValue]);
-  const controlled = value != null;
+  const controlled = value !== undefined;
   const names = accordion ? (value ?? internal).slice(0,1) : value ?? internal;
   const items = useRef(new Map<CollapseName, () => boolean>());
   const register = useCallback((name: CollapseName, disabled: () => boolean) => {
@@ -58,20 +57,18 @@ const Root = forwardRef<CollapseInstance, CollapseProps>(function Collapse({
     accordion: boolean | undefined;
     controlled: boolean;
     names: CollapseActiveNames;
-    onValueChange: CollapseProps["onValueChange"];
     onChange: CollapseProps["onChange"];
   } | null>(null);
   useLayoutEffect(() => {
-    current.current = {accordion, controlled, names, onValueChange, onChange};
+    current.current = {accordion, controlled, names, onChange};
     return () => { current.current = null; };
-  }, [accordion, controlled, names, onValueChange, onChange]);
+  }, [accordion, controlled, names, onChange]);
   const change = useCallback((next: CollapseActiveNames, event: Event) => {
     const state = current.current;
     if (!state) return;
     // The callback can issue another command before React renders the update.
     if (!state.controlled) state.names = next;
     setInternal(next);
-    state.onValueChange?.(next);
     state.onChange?.(next, event);
   }, []);
   useImperativeHandle(ref, () => ({toggleAll({expand, skipDisabled}) {

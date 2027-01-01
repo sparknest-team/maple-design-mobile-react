@@ -24,7 +24,7 @@ import {
   isTopVisualSurface,
 } from "../card/floating";
 import { watchCardOwner } from "../card/owner";
-import { acquireScrollLock } from "../overlay/scroll-lock";
+import { acquireScrollLock, resolveScrollLockTarget } from "../overlay/scroll-lock";
 import { useOverlayPhase } from "../overlay/phase";
 
 const noSubscription = () => () => {},
@@ -134,7 +134,7 @@ export function useLayerSurface(
   const locked = lockScroll && visible;
   useLayoutEffect(() => {
     if (!node || !owner || !locked) return;
-    const target = popupContainer === false ? owner.body : host?.parentElement;
+    const target = resolveScrollLockTarget(popupContainer === false ? owner.body : host?.parentElement);
     if (target) return acquireScrollLock(target, { reserveScrollBar: true });
   }, [host, node, owner, popupContainer, locked]);
   useLayoutEffect(() => {

@@ -26,13 +26,13 @@ export default function SwitchSearchPresentation() {
     >
       <MpCheckbox
         checked={popup}
-        onValueChange={(next) => setPopup(next === true)}
+        onChange={(next) => setPopup(next === true)}
       >
         popup 全屏搜索（关闭后为 direct）
       </MpCheckbox>
       <MpSearch
         value={keyword}
-        onValueChange={setKeyword}
+        onChange={setKeyword}
         editMode={popup ? "popup" : "direct"}
         recentSearches={history}
         label="资源"
@@ -45,7 +45,7 @@ export default function SwitchSearchPresentation() {
       />
       <MpSearch
         value={keyword}
-        onValueChange={setKeyword}
+        onChange={setKeyword}
         searchButton
         buttonProps={{ variant: "outline" }}
         placeholder="自定义按钮插槽"

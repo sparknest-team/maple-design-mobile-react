@@ -10,7 +10,7 @@ export default function SelectValueMapping() {
         placeholder="Associated text value"
         clearable
         value={value}
-        onValueChange={next => setValue(typeof next === "number" ? next : undefined)}
+        onChange={next => setValue(typeof next === "number" ? next : undefined)}
       >
         <MpOption label="Eat" value={1} />
         <MpOption label="Sleep" value={2} />

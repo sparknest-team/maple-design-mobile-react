@@ -1,6 +1,6 @@
 import type { Message } from './types'
 
-export default {
+const enUS = {
   'form.required': '#{field} is required',
   'form.editing': 'Finish editing the current field first.',
   'imagePreview.prev': 'Previous image',
@@ -40,6 +40,17 @@ export default {
   'table.scrollable': 'Scrollable table',
   'peopleSelect.call': 'Call',
   'peopleSelect.chat': 'Chat',
+  'map.initError': 'Map initialization failed',
+  'map.retry': 'Retry',
+  'map.searchPlaceholder': 'Search places or enter lng,lat',
+  'map.title': 'Select Location',
+  'map.noData': 'No matching places',
+  'map.dragAndSelectTips': 'Drag the map or search an address to pick a location',
+  'map.locateMe': 'Locate current position',
+  'map.locateFailed': 'Unable to locate current position',
+  'map.editAddress': 'Edit address',
+  'map.noSdkTips': 'Local location mode active; configure a map SDK key to load live tiles',
+  'common.placeholderSelect': 'Please select',
   'fieldPresentation.input': 'Please enter',
   'fieldPresentation.rangeStart': 'Start',
   'fieldPresentation.rangeEnd': 'End',
@@ -236,3 +247,6 @@ export default {
   timeRangeEnd: 'End',
   timeRangeNextDay: 'Next day',
 } satisfies Message
+
+export { enUS }
+export default enUS

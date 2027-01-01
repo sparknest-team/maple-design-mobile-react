@@ -32,7 +32,7 @@ Inherits the nearest native `dir`. `direction="row"` follows reading order; `col
 
 Compare end, center and space-between alignment while observing how remaining space is allocated.
 
-<demo src="../example/demos/SpaceAlign.en-US.tsx"></demo>
+<demo src="../example/demos/CrossAxisAlign.en-US.tsx"></demo>
 
 ### Explicit Wrapping
 

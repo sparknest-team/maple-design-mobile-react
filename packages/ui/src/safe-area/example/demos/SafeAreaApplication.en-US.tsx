@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { FormInstance } from "@maple-design/ui-react/form";
 import type { InputVariant } from "@maple-design/ui-react/input";
 import type { UploadFileItem } from "@maple-design/ui-react/upload";
-import type { PopupBeforeClose } from "@maple-design/ui-react/popup";
+import type { PopupProps } from "@maple-design/ui-react/popup";
 import { type SafeAreaInsets } from "@maple-design/ui-react/safe-area";
 import { enUS } from "@maple-design/ui-react/locale";
 
@@ -243,7 +243,7 @@ function ApplicationPreview() {
       measurements.right === effectiveInsets.right,
   );
 
-  const beforeClose: PopupBeforeClose = async ({ reason }, _done, { signal }) => {
+  const beforeClose: PopupProps["beforeClose"] = async ({ reason }, _done, { signal }) => {
     setGuardMessage(`Checking: ${reason}`);
     await new Promise<void>(resolve => {
       const finish = () => {
@@ -307,13 +307,13 @@ function ApplicationPreview() {
                 { label: "Toolbar expanded (small viewport)", value: "small" },
                 { label: "Toolbar collapsed (large viewport)", value: "large" },
               ]}
-              onValueChange={value => setViewportHeightMode(value === "large" ? "large" : "small")}
+              onChange={value => setViewportHeightMode(value === "large" ? "large" : "small")}
             />
           )}
           <p style={{ margin: 0 }}>
             Switching a Duo preset updates the viewport and all four simulated insets together. Dimensions follow Safari 27.1 CSS viewports.
           </p>
-          <MpCheckbox checked={nativeSize} onValueChange={next => setNativeSize(next === true)}>
+          <MpCheckbox checked={nativeSize} onChange={next => setNativeSize(next === true)}>
             View actual size (scroll horizontally)
           </MpCheckbox>
           <p style={{ margin: 0 }}>
@@ -331,7 +331,7 @@ function ApplicationPreview() {
                     min={0}
                     max={120}
                     value={insets[side]}
-                    onValueChange={next =>
+                    onChange={next =>
                       setInsets(current => ({ ...current, [side]: Math.max(0, Math.min(120, Number(next) || 0)) }))
                     }
                   />
@@ -359,9 +359,9 @@ function ApplicationPreview() {
           <MpCollapseItem title="More form options (status, date, uploads and closing)" name="details">
             <MpSpace direction="column" size={12} align="stretch">
               <MpSpace wrap>
-                <MpCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>Disable form</MpCheckbox>
-                <MpCheckbox checked={readOnly} onValueChange={next => setReadOnly(next === true)}>Read-only form</MpCheckbox>
-                <MpCheckbox checked={readPretty} onValueChange={next => setReadPretty(next === true)}>Read pretty</MpCheckbox>
+                <MpCheckbox checked={disabled} onChange={next => setDisabled(next === true)}>Disable form</MpCheckbox>
+                <MpCheckbox checked={readOnly} onChange={next => setReadOnly(next === true)}>Read-only form</MpCheckbox>
+                <MpCheckbox checked={readPretty} onChange={next => setReadPretty(next === true)}>Read pretty</MpCheckbox>
               </MpSpace>
               <MpForm layout="vertical" size="sm">
                 <MpFormItem label="Form field variant">
@@ -375,7 +375,7 @@ function ApplicationPreview() {
                       { label: "filled", value: "filled" },
                       { label: "standard", value: "standard" },
                     ]}
-                    onValueChange={next => next && setFieldVariant(next as InputVariant)}
+                    onChange={next => next && setFieldVariant(next as InputVariant)}
                   />
                 </MpFormItem>
                 <MpFormItem label="Form control size">
@@ -385,7 +385,7 @@ function ApplicationPreview() {
                     size="sm"
                     value={fieldSize}
                     options={(["xs", "sm", "md", "lg", "xl"] as const).map(value => ({ label: value, value }))}
-                    onValueChange={next => next && setFieldSize(next as typeof fieldSize)}
+                    onChange={next => next && setFieldSize(next as typeof fieldSize)}
                   />
                 </MpFormItem>
                 <MpFormItem label="Field editing mode">
@@ -398,7 +398,7 @@ function ApplicationPreview() {
                       { label: "Direct", value: "direct" },
                       { label: "Confirm in popup", value: "popup" },
                     ]}
-                    onValueChange={next => setEditMode(next === "popup" ? "popup" : "direct")}
+                    onChange={next => setEditMode(next === "popup" ? "popup" : "direct")}
                   />
                 </MpFormItem>
                 <MpFormItem label="Close check result">
@@ -411,7 +411,7 @@ function ApplicationPreview() {
                       { label: "Allow after delay", value: "allow" },
                       { label: "Reject after delay", value: "reject" },
                     ]}
-                    onValueChange={next => setGuardMode(next === "reject" ? "reject" : "allow")}
+                    onChange={next => setGuardMode(next === "reject" ? "reject" : "allow")}
                   />
                 </MpFormItem>
               </MpForm>
@@ -493,7 +493,7 @@ function ApplicationPreview() {
                   >
                     <MpInput
                       value={String(model.name ?? "")}
-                      onValueChange={value => update("name", value)}
+                      onChange={value => update("name", value)}
                       variant={fieldVariant}
                       popupContainer={previewRoot ?? false}
                       aria-label="Contact"
@@ -504,7 +504,7 @@ function ApplicationPreview() {
                   <MpFormItem field="phone" label="Mobile number" help="Used only to contact you about this appointment.">
                     <MpInput
                       value={String(model.phone ?? "")}
-                      onValueChange={value => update("phone", value)}
+                      onChange={value => update("phone", value)}
                       variant={fieldVariant}
                       popupContainer={previewRoot ?? false}
                       aria-label="Mobile number"
@@ -514,7 +514,7 @@ function ApplicationPreview() {
                   <MpFormItem field="city" label="Appointment city">
                     <MpSelect
                       value={String(model.city ?? "")}
-                      onValueChange={value => update("city", value)}
+                      onChange={value => update("city", value)}
                       variant={fieldVariant}
                       popupContainer={previewRoot ?? false}
                       options={cities}
@@ -525,7 +525,7 @@ function ApplicationPreview() {
                   <MpFormItem field="location" label="Experience center">
                     <MpCascader
                       value={(model.location ?? []) as string[]}
-                      onValueChange={value => update("location", value)}
+                      onChange={value => update("location", value)}
                       variant={fieldVariant}
                       popupContainer={previewRoot ?? false}
                       options={locations}
@@ -537,7 +537,7 @@ function ApplicationPreview() {
                   <MpFormItem field="date" label="Appointment date">
                     <MpDate
                       value={String(model.date ?? "")}
-                      onValueChange={value => update("date", value)}
+                      onChange={value => update("date", value)}
                       popupContainer={previewRoot ?? false}
                       variant={fieldVariant}
                       aria-label="Appointment date"
@@ -546,7 +546,7 @@ function ApplicationPreview() {
                   <MpFormItem field="range" label="Trip dates">
                     <MpDateRange
                       value={(model.range ?? []) as string[]}
-                      onValueChange={value => update("range", value)}
+                      onChange={value => update("range", value)}
                       popupContainer={previewRoot ?? false}
                       variant={fieldVariant}
                       aria-label="Trip dates"
@@ -555,7 +555,7 @@ function ApplicationPreview() {
                   <MpFormItem field="time" label="Appointment time" help="09:00-18:00, every 15 minutes">
                     <MpTime
                       value={String(model.time ?? "")}
-                      onValueChange={value => update("time", value)}
+                      onChange={value => update("time", value)}
                       popupContainer={previewRoot ?? false}
                       variant={fieldVariant}
                       min="09:00:00"
@@ -567,7 +567,7 @@ function ApplicationPreview() {
                   <MpFormItem field="passengers" label="Party size">
                     <MpInputNumber
                       value={Number(model.passengers ?? 2)}
-                      onValueChange={value => update("passengers", Number(value) || 1)}
+                      onChange={value => update("passengers", Number(value) || 1)}
                       variant={fieldVariant}
                       popupContainer={previewRoot ?? false}
                       min={1}
@@ -578,7 +578,7 @@ function ApplicationPreview() {
                   <MpFormItem field="service" label="Experience type">
                     <MpRadioGroup
                       value={String(model.service ?? "test-drive")}
-                      onValueChange={value => update("service", value)}
+                      onChange={value => update("service", value)}
                       popupContainer={previewRoot ?? false}
                     >
                       <MpRadio value="test-drive">Test drive</MpRadio>
@@ -588,7 +588,7 @@ function ApplicationPreview() {
                   <MpFormItem field="features" label="Services of interest">
                     <MpCheckboxGroup
                       value={(model.features ?? []) as string[]}
-                      onValueChange={value => update("features", value)}
+                      onChange={value => update("features", value)}
                       popupContainer={previewRoot ?? false}
                     >
                       <MpCheckbox value="charging">Charging services</MpCheckbox>
@@ -598,7 +598,7 @@ function ApplicationPreview() {
                   <MpFormItem field="notice" label="Receive appointment reminders">
                     <MpSwitch
                       value={Boolean(model.notice)}
-                      onValueChange={value => update("notice", Boolean(value))}
+                      onChange={value => update("notice", Boolean(value))}
                       popupContainer={previewRoot ?? false}
                       aria-label="Receive appointment reminders"
                     />
@@ -606,7 +606,7 @@ function ApplicationPreview() {
                   <MpFormItem field="note" label="Other requests">
                     <MpTextarea
                       value={String(model.note ?? "")}
-                      onValueChange={value => update("note", value)}
+                      onChange={value => update("note", value)}
                       variant={fieldVariant}
                       popupContainer={previewRoot ?? false}
                       aria-label="Other requests"

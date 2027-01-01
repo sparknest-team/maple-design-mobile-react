@@ -46,7 +46,6 @@ export interface TabBarProps extends Omit<
   inactiveColor?: string;
   beforeChange?: TabBarBeforeChange | readonly TabBarBeforeChange[];
   onChange?: (active: Name) => void;
-  onValueChange?: (active: Name) => void;
   onGuardError?: (error: unknown, target: Name) => void;
   fab?: ReactNode;
   fabProps?: ButtonProps;
@@ -264,7 +263,6 @@ const Bar = forwardRef<TabBarInstance, TabBarProps>(function Bar(
     inactiveColor,
     beforeChange,
     onChange,
-    onValueChange,
     onGuardError,
     fab,
     fabProps,
@@ -292,10 +290,10 @@ const Bar = forwardRef<TabBarInstance, TabBarProps>(function Bar(
   const transaction = useRef<{ version: number; target?: Name }>({
     version: 0,
   });
-  const listeners = useRef({ onChange, onValueChange, onGuardError });
+  const listeners = useRef({ onChange, onGuardError });
   useLayoutEffect(() => {
-    listeners.current = { onChange, onValueChange, onGuardError };
-  }, [onChange, onValueChange, onGuardError]);
+    listeners.current = { onChange, onGuardError };
+  }, [onChange, onGuardError]);
   const names = entries.length ? entries.map((e) => e.name) : initial;
   const explicit = names.findIndex(
     (name) => name !== undefined && name === active,
@@ -383,8 +381,7 @@ const Bar = forwardRef<TabBarInstance, TabBarProps>(function Bar(
     if (next === active || clamped.current === key) return;
     clamped.current = key;
     if (value === undefined) setLocal(next);
-    onValueChange?.(next);
-  }, [entries, active, selected, value, onValueChange]);
+  }, [entries, active, selected, value]);
   async function toggle(next: Name) {
     const job = transaction.current;
     if (loading || job.target === next) return;
@@ -412,7 +409,6 @@ const Bar = forwardRef<TabBarInstance, TabBarProps>(function Bar(
       }
     }
     if (value === undefined) setLocal(next);
-    listeners.current.onValueChange?.(next);
     listeners.current.onChange?.(next);
   }
   const fabButtonProps: ButtonProps =

@@ -29,7 +29,7 @@ export function UncontrolledInputDemo() {
         key={instanceKey}
         defaultValue={seed}
         editMode="direct"
-        onValueChange={(next) => setLastCandidate(next)}
+        onChange={(next) => setLastCandidate(next)}
       />
       <p>Seed variable: {seed}</p>
       <p>Last notification: {JSON.stringify(lastCandidate)}</p>
@@ -43,11 +43,11 @@ export function UncontrolledInputDemo() {
 | Action | Input text | Parent `seed` | Why |
 | --- | --- | --- | --- |
 | Initial mount | Hangzhou | Hangzhou | Reads initial `defaultValue` into internal state |
-| User edits text to "Suzhou" | Suzhou | Hangzhou | Internal state updates; `onValueChange` observes without passing `value` back |
+| User edits text to "Suzhou" | Suzhou | Hangzhou | Internal state updates; `onChange` observes without passing `value` back |
 | Click "Mutate defaultValue only" | **Still Suzhou** | Beijing | `defaultValue` is read on mount only and never overwrites user edits |
 | Click "Remount with new key" | Beijing | Beijing | Fresh component instance initializes from the new `defaultValue` |
 
-Listening to `onValueChange` without binding `value` is simply observation on an uncontrolled instance. Switch to controlled props whenever parent logic needs to reset, transform, or drive the live value.
+Listening to `onChange` without binding `value` is simply observation on an uncontrolled instance. Switch to controlled props whenever parent logic needs to reset, transform, or drive the live value.
 
 ## 3. Controlled and accepting updates: parent stores and passes `value`
 
@@ -61,7 +61,7 @@ export function ControlledAcceptDemo() {
 
   return (
     <div>
-      <Input value={text} editMode="direct" onValueChange={setText} clearable />
+      <Input value={text} editMode="direct" onChange={setText} clearable />
       <p>Parent state: {JSON.stringify(text)}</p>
       <Button onClick={() => setText("C")}>Set to C from parent</Button>
     </div>
@@ -73,7 +73,7 @@ Data flow loop:
 
 ```text
 Parent state text = "A" → passed via value="A" to Input
-User types "B" → Input calls onValueChange("B") with the candidate value
+User types "B" → Input calls onChange("B") with the candidate value
 Parent calls setText("B") → re-renders with value="B" → Input displays "B"
 ```
 
@@ -81,7 +81,7 @@ Note an important ergonomics upgrade over native React `<input>`: whereas native
 
 ## 4. Controlled rejection and conditional filtering
 
-Firing `onValueChange` only proposes a candidate value—the parent decides whether to commit, transform, or ignore it:
+Firing `onChange` only proposes a candidate value—the parent decides whether to commit, transform, or ignore it:
 
 ```tsx
 import { useState } from "react";
@@ -97,13 +97,13 @@ export function ConditionalSwitchDemo() {
     <div>
       <Checkbox
         checked={allowUpdate}
-        onCheckedChange={(next) => setAllowUpdate(Boolean(next))}
+        onChange={(next) => setAllowUpdate(Boolean(next))}
       >
         Allow parent to accept updates
       </Checkbox>
       <Switch
         value={enabled}
-        onValueChange={(next) => {
+        onChange={(next) => {
           const boolNext = Boolean(next);
           setRequested(boolNext);
           if (allowUpdate) {
@@ -119,7 +119,7 @@ export function ConditionalSwitchDemo() {
 }
 ```
 
-Tapping `Switch` while the checkbox is unchecked emits `true` to `onValueChange`, but because `setEnabled` is skipped, `Switch` remains off. Note: use `disabled` or `readonly` when a control should genuinely disallow user interaction (preserving ARIA and focus semantics); rejecting updates is intended for permission guards, confirmation flows, and input normalization.
+Tapping `Switch` while the checkbox is unchecked emits `true` to `onChange`, but because `setEnabled` is skipped, `Switch` remains off. Note: use `disabled` or `readonly` when a control should genuinely disallow user interaction (preserving ARIA and focus semantics); rejecting updates is intended for permission guards, confirmation flows, and input normalization.
 
 ## 5. Controlled predicate and `emptyValue` interaction
 
@@ -164,7 +164,7 @@ export function NormalizedNumberField() {
       emptyValue={null}
       editMode="direct"
       clearable
-      onValueChange={(next) => setQuantity(next ?? null)}
+      onChange={(next) => setQuantity(next ?? null)}
     />
   );
 }
@@ -176,9 +176,9 @@ export function NormalizedNumberField() {
 
 On mobile overlay fields (`Select`, `Date`, `Time`, `Cascader`, `Popup`), selection state and popup visibility are independent controlled axes:
 
-- **Committed value**: `value` + `onValueChange` (uncontrolled seed: `defaultValue`)
+- **Committed value**: `value` + `onChange` (uncontrolled seed: `defaultValue`)
 - **Overlay visibility**: `open` + `onOpenChange` (uncontrolled seed: `defaultOpen`)
-- **Popup draft (`editMode="popup"`)**: While a mobile bottom sheet is open, scrolling wheels or tapping candidates mutates an isolated **draft**; tapping Confirm commits via `onValueChange`, whereas Cancel or backdrop dismissal discards the draft without touching parent `value`.
+- **Popup draft (`editMode="popup"`)**: While a mobile bottom sheet is open, scrolling wheels or tapping candidates mutates an isolated **draft**; tapping Confirm commits via `onChange`, whereas Cancel or backdrop dismissal discards the draft without touching parent `value`.
 
 ```tsx
 import { useState } from "react";
@@ -191,7 +191,7 @@ export function DualControlledSelect() {
   return (
     <Select
       value={city}
-      onValueChange={setCity}
+      onChange={setCity}
       open={open}
       onOpenChange={setOpen}
       emptyValue={null}
@@ -220,7 +220,7 @@ A few mobile components maintain transient gesture or async-guard state alongsid
 
 1. **Identify the exact state axis**: Are you inspecting committed `value`, overlay `open`, or an unconfirmed popup `draft`?
 2. **Log the runtime prop**: Verify whether `props.value` actually became `undefined` at runtime (TypeScript `number | null` annotations do not prevent `undefined` at runtime if passed unchecked).
-3. **Verify parent writeback**: Confirm `onValueChange` / `onOpenChange` calls your setter and check whether `next ?? null` normalization or a guard branch ran.
+3. **Verify parent writeback**: Confirm `onChange` / `onOpenChange` calls your setter and check whether `next ?? null` normalization or a guard branch ran.
 4. **Distinguish empty paths**: Did the empty candidate come from the Clear icon, keyboard Backspace, popup Confirm, or `Form` `reset`?
 5. **Inspect `emptyValue` form**: Is it omitted, `null`, a string literal, or a `() => undefined` factory?
 6. **Check async guards & IME**: Is `beforeClose` holding an overlay open, or is an active IME composition session not yet committed?

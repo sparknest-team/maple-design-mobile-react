@@ -34,13 +34,12 @@ While `loading` is `true`, `Tag` blocks `checkable` toggling and removes the clo
 
 ### Tag Events
 
-Toggling a `checkable` tag invokes `onValueChange`, `onChange` and `onCheck` in that order.
+Toggling a `checkable` tag invokes `onChange`, `onChange` and `onCheck` in that order.
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(checked: boolean) => void` | First callback invoked with the proposed checked state. |
-| `onChange` | `(checked: boolean) => void` | Invoked after `onValueChange` with the proposed checked state. |
-| `onCheck` | `(checked: boolean, event: MouseEvent<HTMLSpanElement>) => void` | Invoked after `onChange` with the proposed checked state and activation event. |
+| `onChange` | `(checked: boolean) => void` | Invoked with the proposed checked state. |
+| `onCheck` | `(checked: boolean, event: MouseEvent<HTMLSpanElement>) => void` | Invoked with the proposed checked state and activation event. |
 | `onShowChange` | `(visible: boolean) => void` | Receives `false` when the close control requests dismissal. |
 | `onClose` | `(event: MouseEvent<HTMLSpanElement>) => void` | Receives the activation event when the close control is clicked. |
 
@@ -67,7 +66,7 @@ import {
 ```ts
 export type TagColor = typeof TAG_COLORS[number]
 export type TagVariant = SurfaceVariant
-export type TagShape = ControlShape
+export type TagShape = "default" | "round"
 export type TagInstance = HTMLSpanElement
 ```
 

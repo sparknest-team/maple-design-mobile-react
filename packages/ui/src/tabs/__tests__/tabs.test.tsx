@@ -59,11 +59,10 @@ it("keeps manual focus separate from selection and skips disabled tabs", () => {
   expect(c!.getAttribute("aria-selected")).toBe("true");
 });
 it("leaves controlled selection with its parent and reports the proposed value before change", () => {
-  const valueChange = vi.fn(),
-    change = vi.fn(),
+  const change = vi.fn(),
     click = vi.fn();
   render(
-    <Tabs value="A" onValueChange={valueChange} onChange={change} onTabClick={click}>
+    <Tabs value="A" onChange={change} onTabClick={click}>
       <TabPane name="A" />
       <TabPane name="B" />
     </Tabs>,
@@ -72,9 +71,7 @@ it("leaves controlled selection with its parent and reports the proposed value b
   fireEvent.click(a!);
   fireEvent.click(b!);
   expect(a!.getAttribute("aria-selected")).toBe("true");
-  expect(valueChange.mock.calls).toEqual([["B"]]);
   expect(change.mock.calls).toEqual([["B"]]);
-  expect(valueChange).toHaveBeenCalledBefore(change);
   expect(click).toHaveBeenCalledTimes(2);
 });
 it.each([false, true])("selects from the correct state when several clicks land in one batch (controlled=%s)", controlled => {
@@ -304,8 +301,8 @@ it("exposes resize and aligns an overflowing tab to a numeric offset", () => {
 
 it("waits for a new enabled tab to render before switching after Add", async () => {
   const add = vi.fn();
-  const valueChange = vi.fn(), change = vi.fn();
-  const view = (names: string[]) => <Tabs editable showAddButton autoSwitch onAdd={add} onValueChange={valueChange} onChange={change}>
+  const change = vi.fn();
+  const view = (names: string[]) => <Tabs editable showAddButton autoSwitch onAdd={add} onChange={change}>
     {names.map(name => <TabPane name={name} key={name} />)}
   </Tabs>;
   const host = render(view(["A", "B"]));
@@ -321,7 +318,6 @@ it("waits for a new enabled tab to render before switching after Add", async () 
   fireEvent.click(screen.getByRole("tab", {name: "B"}));
   host.rerender(view(["A", "B", "C", "D"]));
   expect(change.mock.calls).toEqual([["C"], ["B"]]);
-  expect(valueChange.mock.calls).toEqual(change.mock.calls);
   expect(screen.getByRole("tab", {name: "B"}).getAttribute("aria-selected")).toBe("true");
 });
 

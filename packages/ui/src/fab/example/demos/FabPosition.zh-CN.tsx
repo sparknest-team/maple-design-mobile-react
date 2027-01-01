@@ -16,7 +16,7 @@ export default function FabPosition() {
         aria-label="触发位置"
         options={[...options]}
         value={position}
-        onValueChange={(value) => setPosition(value as typeof position)}
+        onChange={(value) => setPosition(value as typeof position)}
       />
       <div
         style={

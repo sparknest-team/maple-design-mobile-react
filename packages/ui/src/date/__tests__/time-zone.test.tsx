@@ -52,16 +52,14 @@ it('displays and commits explicit zone times during a gap in the system zone', (
     expect(outputDateValue(expected, { ...options, valueFormat: 'YYYY-MM-DD HH:mm:ss' })).toBe(choice)
     expect(fromCalendarValue(choice, options)).toBe(expected.getTime())
     expect(dateTimeDisabledPredicates(initial, options).minutes?.(30, 2)).toBe(false)
-    const onValueChange = vi.fn()
     const onChange = vi.fn()
     const view = render(<DateInput {...options} editMode="direct" defaultValue={initial.getTime()}
-      onValueChange={onValueChange} onChange={onChange} />)
+      onChange={onChange} />)
     try {
       const input = (view.getByRole('combobox') as HTMLInputElement)
       expect(input.value).toBe('2026-03-08 02:15:00')
       fireEvent.change(input, { target: { value: choice } })
       fireEvent.keyDown(input, { key: 'Enter' })
-      expect(onValueChange).toHaveBeenCalledWith(expected.getTime())
       expect(onChange.mock.calls[0]?.slice(0, 2)).toEqual([expected.getTime(), expected])
       expect(input.value).toBe(choice)
     } finally {

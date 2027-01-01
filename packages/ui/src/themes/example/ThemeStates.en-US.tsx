@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { Themes } from "@maple-design/ui-react/themes";
-import type { UploadFileItem, UploadListType } from "@maple-design/ui-react/upload";
+import type { UploadFileItem, UploadProps } from "@maple-design/ui-react/upload";
+
+type ListType = NonNullable<UploadProps["listType"]>;
 
 const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
 const variants = ["outline", "filled", "standard"] as const;
 const switchVariants = ["default", "outline", "tonal", "line"] as const;
-const listTypes: readonly UploadListType[] = ["text", "picture", "picture-card"];
+const listTypes: readonly ListType[] = ["text", "picture", "picture-card"];
 
 const options = [
   { value: "beijing", label: "Beijing" },
@@ -67,7 +69,7 @@ export default function ThemeStates() {
   const [editMode, setEditMode] = useState<"direct" | "popup">("direct");
   const [state, setState] = useState<"normal" | "disabled" | "readonly" | "error">("normal");
   const [switches, setSwitches] = useState({ default: true, outline: true, tonal: true, line: true });
-  const [uploads, setUploads] = useState<Record<UploadListType, UploadFileItem[]>>(() => ({
+  const [uploads, setUploads] = useState<Record<ListType, UploadFileItem[]>>(() => ({
     text: createFiles(),
     picture: createFiles(),
     "picture-card": createFiles(),
@@ -91,9 +93,9 @@ export default function ThemeStates() {
             { label: "Default", value: "default" },
             { label: "Firefly", value: "firefly" },
           ]}
-          onValueChange={next => setFamily(next === "default" ? "default" : "firefly")}
+          onChange={next => setFamily(next === "default" ? "default" : "firefly")}
         />
-        <MpCheckbox checked={dark} onValueChange={next => setDark(next === true)}>
+        <MpCheckbox checked={dark} onChange={next => setDark(next === true)}>
           Dark mode
         </MpCheckbox>
       </MpSpace>
@@ -117,7 +119,7 @@ export default function ThemeStates() {
                   value={size}
                   editMode="direct"
                   aria-label="Comparison size"
-                  onValueChange={next => {
+                  onChange={next => {
                     const match = sizes.find(item => item === next);
                     if (match) setSize(match);
                   }}
@@ -130,7 +132,7 @@ export default function ThemeStates() {
                   value={variant}
                   editMode="direct"
                   aria-label="Comparison variant"
-                  onValueChange={next => {
+                  onChange={next => {
                     const match = variants.find(item => item === next);
                     if (match) setVariant(match);
                   }}
@@ -141,9 +143,9 @@ export default function ThemeStates() {
                 </MpRadioGroup>
               </MpSpace>
               <MpSpace wrap>
-                <MpCheckbox checked={disabled} editMode="direct" onValueChange={next => setDisabled(next === true)}>Disabled</MpCheckbox>
-                <MpCheckbox checked={readonly} editMode="direct" onValueChange={next => setReadonly(next === true)}>Read-only</MpCheckbox>
-                <MpCheckbox checked={error} editMode="direct" onValueChange={next => setError(next === true)}>Error</MpCheckbox>
+                <MpCheckbox checked={disabled} editMode="direct" onChange={next => setDisabled(next === true)}>Disabled</MpCheckbox>
+                <MpCheckbox checked={readonly} editMode="direct" onChange={next => setReadonly(next === true)}>Read-only</MpCheckbox>
+                <MpCheckbox checked={error} editMode="direct" onChange={next => setError(next === true)}>Error</MpCheckbox>
               </MpSpace>
               <div style={gridStyle}>
                 <div style={{ minWidth: 0 }}>
@@ -229,7 +231,7 @@ export default function ThemeStates() {
                   value={formVariant}
                   editMode="direct"
                   aria-label="Field variant comparison"
-                  onValueChange={next => {
+                  onChange={next => {
                     const match = variants.find(v => v === next);
                     if (match) setFormVariant(match);
                   }}
@@ -242,7 +244,7 @@ export default function ThemeStates() {
                   value={editMode}
                   editMode="direct"
                   aria-label="Editing mode comparison"
-                  onValueChange={next => setEditMode(next === "popup" ? "popup" : "direct")}
+                  onChange={next => setEditMode(next === "popup" ? "popup" : "direct")}
                 >
                   <MpRadio editMode="direct" value="direct">direct inline</MpRadio>
                   <MpRadio editMode="direct" value="popup">popup layer</MpRadio>
@@ -251,7 +253,7 @@ export default function ThemeStates() {
                   value={state}
                   editMode="direct"
                   aria-label="Interaction state comparison"
-                  onValueChange={next => {
+                  onChange={next => {
                     if (next === "normal" || next === "disabled" || next === "readonly" || next === "error") setState(next);
                   }}
                 >
@@ -341,7 +343,7 @@ export default function ThemeStates() {
                     autoUpload={false}
                     reupload
                     draggable={kind === "text"}
-                    onValueChange={next => setUploads(prev => ({ ...prev, [kind]: next ?? [] }))}
+                    onChange={next => setUploads(prev => ({ ...prev, [kind]: next ?? [] }))}
                   />
                 </section>
               ))}

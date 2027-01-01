@@ -1,7 +1,8 @@
 "use client";
 import { IconEye } from "@maple-design/icons-react/icon-eye";
 import { IconEyeInvisible } from "@maple-design/icons-react/icon-eye-invisible";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { commonDefaults } from "../locale/defaults/common";
+import { useI18n } from "../locale/runtime";
 import { forwardRef, useContext, useRef, useState } from "react";
 import { FormFieldContext } from "../form/context";
 import { Input } from "./Input";
@@ -15,13 +16,12 @@ export const InputPassword = forwardRef<HTMLInputElement, InputPasswordProps>(
       defaultVisibility = false,
       visibilityToggle = true,
       onVisibilityChange,
-      onVisibilityUpdate,
       suffix,
       ...props
     },
     ref,
   ) {
-    const { t } = useI18n();
+    const { t } = useI18n(commonDefaults);
     const [local, setLocal] = useState(defaultVisibility);
     const latestLocal = useRef(local);
     const visible = visibility ?? local;
@@ -53,7 +53,6 @@ export const InputPassword = forwardRef<HTMLInputElement, InputPasswordProps>(
                   latestLocal.current = next;
                   setLocal(next);
                   onVisibilityChange?.(next);
-                  onVisibilityUpdate?.(next);
                 }}
               >
                 {visible ? <IconEyeInvisible /> : <IconEye />}

@@ -6,7 +6,7 @@ export default function TooltipTriggers() {
     <>
       <MpFormItem layout="vertical" size="sm" label="trigger">
         <MpRadioGroup aria-label="trigger" value={trigger} options={["click", "hover"]}
-          onValueChange={value => setTrigger(value === "hover" ? "hover" : "click")}
+          onChange={value => setTrigger(value === "hover" ? "hover" : "click")}
           variant="enclosed" size="sm" />
       </MpFormItem>
       <MpTooltip content="Tooltip" trigger={trigger}>

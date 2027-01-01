@@ -5,7 +5,7 @@ export default function Controlled() {
   const [active, setActive] = useState<TabsName>("first");
   return (
     <>
-      <MpTabs value={active} onValueChange={setActive}>
+      <MpTabs value={active} onChange={setActive}>
         <MpTabsNavs aria-label="步骤">
           <MpTabNav name="first" title="第一步" />
           <MpTabNav name="second" title="第二步" />

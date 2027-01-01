@@ -11,11 +11,11 @@ export default function TimeModelFormats() {
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%", maxWidth: 360 }}>
       <p style={{ margin: 0 }}>Date and timestamp inputs use local time. After selection, the model is a formatted string.</p>
-      <MpTime editMode="direct" inputEditable aria-label="Local Date" format="hh:mm A" value={date} onValueChange={setDate} />
+      <MpTime editMode="direct" inputEditable aria-label="Local Date" format="hh:mm A" value={date} onChange={setDate} />
       <span>Current model: <output aria-label="Date model">{date instanceof Date ? date.toLocaleTimeString("en-US") : String(date ?? "—")}</output></span>
-      <MpTime editMode="direct" inputEditable aria-label="Millisecond timestamp" format="HH:mm:ss" value={timestamp} onValueChange={setTimestamp} />
+      <MpTime editMode="direct" inputEditable aria-label="Millisecond timestamp" format="HH:mm:ss" value={timestamp} onChange={setTimestamp} />
       <span>Timestamp model: <output aria-label="Timestamp model">{String(timestamp ?? "—")}</output></span>
-      <MpTime editMode="direct" inputEditable aria-label="Time with literal text" format="[Time] HH:mm" value={literal} onValueChange={setLiteral} />
+      <MpTime editMode="direct" inputEditable aria-label="Time with literal text" format="[Time] HH:mm" value={literal} onChange={setLiteral} />
       <span>Literal format: <output aria-label="Literal format model">{String(literal ?? "—")}</output></span>
     </MpSpace>
   );

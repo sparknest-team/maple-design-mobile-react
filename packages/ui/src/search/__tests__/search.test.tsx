@@ -39,17 +39,17 @@ it("discards queued searches after a committed disable and accepts a new search 
 it("submits a typed keyword on Enter and preserves the accepted value when history changes are refused", async () => {
   const submit = vi.fn(), propose = vi.fn();
   const view = render(<Search label="Keyword" defaultValue="Old" recentSearches={["Saved"]}
-    onSearch={submit} onValueChange={propose}/>);
+    onSearch={submit} onChange={propose}/>);
   const input = screen.getByRole("textbox", {name:"Keyword"});
   fireEvent.change(input, {target:{value:"New"}});
   fireEvent.keyDown(input, {key:"Enter"});
   await waitFor(() => expect(submit).toHaveBeenCalledTimes(1));
   expect(submit.mock.calls[0][0].modelValue).toBe("New");
-  view.rerender(<Search label="Keyword" value="Accepted" recentSearches={["Saved"]} onValueChange={propose} onSearch={submit}/>);
+  view.rerender(<Search label="Keyword" value="Accepted" recentSearches={["Saved"]} onChange={propose} onSearch={submit}/>);
   fireEvent.focus(input);
   fireEvent.click(await screen.findByText("Saved"));
   await waitFor(() => expect(submit).toHaveBeenCalledTimes(2));
-  expect(propose).toHaveBeenLastCalledWith("Saved");
+  expect(propose.mock.lastCall?.[0]).toBe("Saved");
   expect(submit.mock.calls[1][0]).toMatchObject({modelValue:"Accepted", recentSearches:["Accepted","Saved"]});
 });
 
@@ -293,18 +293,18 @@ it.each(["default", "line"] as const)("keeps keyword edits and clear while %s lo
   const propose = vi.fn(), submit = vi.fn();
   const field = (loading: boolean) => <Search loading={loading} loadingMode={loadingMode} clearable
     defaultValue="Pier" emptyValue={null} recentSearches={["Saved"]}
-    onValueChange={propose} onSearch={submit}/>;
+    onChange={propose} onSearch={submit}/>;
   const view = render(field(true));
   const input = screen.getByRole<HTMLInputElement>("textbox");
   fireEvent.focus(input);
   fireEvent.change(input, {target:{value:"Harbor"}});
-  expect(propose.mock.calls).toEqual([["Harbor"]]);
+  expect(propose.mock.calls.map(([v]) => v)).toEqual(["Harbor"]);
   expect(input.value).toBe("Harbor");
   fireEvent.keyDown(input, {key:"Enter"});
   expect(submit).not.toHaveBeenCalled();
   expect(screen.queryByRole("menu")).toBeNull();
   fireEvent.click(screen.getByRole("button", {name:/清空|清除|Clear/i}));
-  expect(propose.mock.calls).toEqual([["Harbor"], [null]]);
+  expect(propose.mock.calls.map(([v]) => v)).toEqual(["Harbor", null]);
   expect(input.value).toBe("");
   view.rerender(field(false));
   fireEvent.keyDown(input, {key:"Enter"});
@@ -408,15 +408,30 @@ it("cancels a focused keyword with one commit and no search", async () => {
   </FormFieldContext.Provider>);
   const input = screen.getByRole("textbox", { name: "Keyword" });
   await user.type(input, "Draft");
-  expect(change).not.toHaveBeenCalled();
+  expect(change.mock.calls.map(([value]) => value)).toEqual(["D", "Dr", "Dra", "Draf", "Draft"]);
+  expect(commit).not.toHaveBeenCalled();
   expect(inputChange).toHaveBeenLastCalledWith("Draft", expect.any(Event));
   await user.click(screen.getByRole("button", { name: "Cancel" }));
   expect((input as HTMLInputElement).value).toBe("");
   expect(commit.mock.calls.map(([value]) => value)).toEqual([""]);
-  expect(change.mock.calls.map(([value]) => value)).toEqual([""]);
+  expect(change.mock.calls.map(([value]) => value)).toEqual(["D", "Dr", "Dra", "Draf", "Draft", ""]);
   expect(notify.mock.calls.filter(([event]) => event === "change")).toHaveLength(1);
   expect(cancel).toHaveBeenCalledOnce();
   expect(search).not.toHaveBeenCalled();
+});
+
+it("updates a controlled Search live on every keystroke via onChange", async () => {
+  const user = userEvent.setup();
+  const commits: Array<string | null> = [];
+  function ControlledSearch() {
+    const [kw, setKw] = useState<string | null>("");
+    return <Search label="LiveKeyword" value={kw} onChange={setKw} onCommit={(v) => commits.push(v)} />;
+  }
+  render(<ControlledSearch />);
+  const input = screen.getByRole<HTMLInputElement>("textbox", { name: "LiveKeyword" });
+  await user.type(input, "abc");
+  expect(input.value).toBe("abc");
+  expect(commits).toEqual([]);
 });
 
 it("respects InputGroup restrictions on the keyword and search actions", async () => {
@@ -443,10 +458,10 @@ it("passes the accepted value and its text to the reading renderer", () => {
 
 it("cancels a queued search and ignores an obsolete history item", async () => {
   const onSearch = vi.fn();
-  const onValueChange = vi.fn();
+  const onChange = vi.fn();
   const onCancel = vi.fn();
   render(<Search label="Keyword" defaultValue="Dock" recentSearches={["Saved"]} showAction
-    onSearch={onSearch} onValueChange={onValueChange} onCancel={onCancel} />);
+    onSearch={onSearch} onChange={onChange} onCancel={onCancel} />);
   const input = screen.getByRole("textbox", { name: "Keyword" });
   fireEvent.focus(input);
   const stale = await screen.findByText("Saved");
@@ -456,7 +471,7 @@ it("cancels a queued search and ignores an obsolete history item", async () => {
     fireEvent.click(cancel);
     fireEvent.click(stale);
   });
-  expect(onValueChange.mock.calls).toEqual([[""]]);
+  expect(onChange.mock.calls.map(([value]) => value)).toEqual([""]);
   expect(onCancel).toHaveBeenCalledOnce();
   expect(onSearch).not.toHaveBeenCalled();
   fireEvent.focus(input);
@@ -493,10 +508,10 @@ it("routes a retained ref to the current editor when Search switches to and from
 
 it("stops pending input and history choices when the full-screen search is cancelled", async () => {
   const onSearch = vi.fn();
-  const onValueChange = vi.fn();
+  const onChange = vi.fn();
   const onInput = vi.fn();
   render(<Search label="Keyword" editMode="popup" defaultValue="Dock" recentSearches={["Saved"]}
-    onSearch={onSearch} onValueChange={onValueChange} onInput={onInput} />);
+    onSearch={onSearch} onChange={onChange} onInput={onInput} />);
   const reference = screen.getByRole("textbox", { name: "Keyword" });
   fireEvent.focus(reference);
   const dialog = within(await screen.findByRole("dialog"));
@@ -508,7 +523,7 @@ it("stops pending input and history choices when the full-screen search is cance
     fireEvent.keyDown(oldInput, { key: "Enter" });
     fireEvent.click(stale);
   });
-  expect(onValueChange.mock.calls).toEqual([[""]]);
+  expect(onChange.mock.calls.map(([value]) => value)).toEqual([""]);
   expect(onInput).not.toHaveBeenCalled();
   expect(onSearch).not.toHaveBeenCalled();
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());

@@ -1,4 +1,2 @@
-export * from './Row'
-export { Row as default } from './Row'
-export { Row as _RowComponent } from './Row'
-export * from './props'
+export { Row, Row as default, Row as _RowComponent, type RowProps } from './Row'
+export { rowProps, type RowGutter, type RowInstance } from './props'

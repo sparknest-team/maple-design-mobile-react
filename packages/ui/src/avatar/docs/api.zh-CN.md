@@ -4,11 +4,14 @@
 
 ### Avatar Props
 
-未提供 `imageUrl` 时，可通过 `children` 提供文字缩写或自定义图像；提供 `imageUrl` 时，加载期间优先展示 `loading` 图片（未设置时回退为 `children` 或内置占位图标），加载失败后优先展示 `errorContent`（未设置时使用 `error` 图片或内置失败图标）。
+未提供 `imageUrl` 且未设置 `resolveUrl` 时，可通过 `children` 提供文字缩写或自定义图像；提供 `imageUrl` 或 `resolveUrl` 时，加载期间优先展示 `loading` 图片（未设置时回退为 `children` 或内置占位图标），加载失败后优先展示 `errorContent`（未设置时使用 `error` 图片或内置失败图标）。
+
+接入私有对象存储（OSS / S3 / MinIO 临时签名头像地址）时，`imageUrl` 保持纯字符串：若已有短期签名 `imageUrl` 则首屏直出（零额外请求），仅在 403 过期触发图片 `onError` 时自动调用 `resolveUrl({ src })` 单次刷新重试，刷新仍失败才进入错误回退态并触发 `onError`；若未传初始 `imageUrl`（业务仅保存用户头像 `fileKey`）但传入了 `resolveUrl`，组件先展示加载占位并在挂载时（开启 `lazy` 时待 `IntersectionObserver` 进入视口后）调用 `resolveUrl({ src: undefined })` 按需解析头像地址。
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | `imageUrl` | 主头像图片地址。切换地址后会重新计算加载状态。 | `string` | - |
+| `resolveUrl` | 按需获取或 403 过期单次刷新动态签名头像地址；未传 `imageUrl` 时在挂载（或 `lazy` 进入视口）时自动调用 `resolveUrl({ src: undefined })`。 | `(context: { src?: string }) => string \| undefined \| Promise<string \| undefined>` | - |
 | `alt` | 图片无障碍替代文本。 | `string` | `""` |
 | `objectFit` | 图片填充方式。 | `"fill" \| "contain" \| "cover" \| "none" \| "scale-down"` | `"cover"` |
 | `lazy` | 是否延迟加载视口外的图片。 | `boolean` | `false` |
@@ -80,10 +83,8 @@ import {
   type AvatarGroupInstance,
   type AvatarGroupProps,
   type AvatarInstance,
-  type AvatarObjectFit,
   type AvatarProps,
   type AvatarShape,
-  type AvatarTriggerType,
 } from '@maple-design/ui-react'
 ```
 

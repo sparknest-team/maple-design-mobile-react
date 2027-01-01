@@ -36,13 +36,13 @@ export default function DateRangeReferenceClear() {
         editMode="direct"
         aria-label="允许提交"
         value={allowed}
-        onValueChange={(next) => setAllowed(next === true)}
+        onChange={(next) => setAllowed(next === true)}
       />
       <p>开启允许提交；关闭后确认会被拒绝。</p>
       <MpDateRange
         aria-label="配送日期范围"
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         editMode="popup"
         clearable
         emptyValue={null}

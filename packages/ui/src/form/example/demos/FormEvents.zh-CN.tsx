@@ -47,7 +47,7 @@ export default function FormEvents() {
               value={formData.username}
               editMode="direct"
               placeholder="请输入用户名"
-              onValueChange={(v) => setFormData((prev) => ({ ...prev, username: v ?? "" }))}
+              onChange={(v) => setFormData((prev) => ({ ...prev, username: v ?? "" }))}
             />
           </MpFormItem>
           <MpFormItem field="password" rules={[(value) => Boolean(value) || "密码不能为空"]}>
@@ -56,7 +56,7 @@ export default function FormEvents() {
               editMode="direct"
               type="password"
               placeholder="请输入密码"
-              onValueChange={(v) => setFormData((prev) => ({ ...prev, password: v ?? "" }))}
+              onChange={(v) => setFormData((prev) => ({ ...prev, password: v ?? "" }))}
             />
           </MpFormItem>
           <MpSpace>

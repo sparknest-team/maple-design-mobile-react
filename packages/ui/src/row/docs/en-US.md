@@ -9,7 +9,7 @@ export default function DeliveryDetails() {
   const [plain, setPlain] = useState(false);
   return (
     <section>
-      <MpCheckbox checked={plain} onValueChange={next => setPlain(next === true)}>
+      <MpCheckbox checked={plain} onChange={next => setPlain(next === true)}>
         Use plain layout
       </MpCheckbox>
       <MpRow div={plain} gutter={[{ xs: 8, md: 24 }, 12]}>
@@ -41,4 +41,4 @@ Breakpoint minimum widths in pixels
 
 Both the package root and the component entry export `Row`, `_RowComponent` and `rowProps`. Use `Row.setPropsDefaults` to configure defaults. The ref points to the rendered div.
 
-Exported types include `RowProps`, `RowGutter`, `RowAlign`, `RowJustify`, `RowInstance`.
+Exported types include `RowProps`, `RowGutter`, and `RowInstance`.

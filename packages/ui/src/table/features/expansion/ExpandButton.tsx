@@ -2,7 +2,8 @@
 import { IconPlus } from "@maple-design/icons-react/icon-plus";
 import { IconMinus } from "@maple-design/icons-react/icon-minus";
 import type { ReactNode } from "react";
-import { useI18n } from "../../../locale-provider/LocaleProvider";
+import { tableDefaults } from "../../../locale/defaults/table";
+import { useI18n } from "../../../locale/runtime";
 import type { TableDataWithRaw } from "../../types";
 import { useCellLoad, type useLazyData } from "./use-lazy-data";
 
@@ -14,7 +15,7 @@ export function ExpandButton({ record, expanded, lazy, tree, onToggle, icon }: {
   onToggle: () => void;
   icon?: ReactNode;
 }) {
-  const { t } = useI18n();
+  const { t } = useI18n(tableDefaults);
   const pending = useCellLoad(record.raw, record.key, record.isLeaf,
     record.raw.children ?? lazy.getLazyChildren(record.raw), lazy);
   return <button type="button" className="mp-table-expand-btn" aria-expanded={expanded}

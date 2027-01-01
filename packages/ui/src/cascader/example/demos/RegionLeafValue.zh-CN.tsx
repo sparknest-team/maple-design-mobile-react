@@ -35,7 +35,7 @@ export default function RegionLeafValue() {
 
   return (
     <MpSpace direction="column" size="lg">
-      <MpCascader pathMode={false} placeholder="非路径模式" options={options} value={value} onValueChange={setValue} />
+      <MpCascader pathMode={false} placeholder="非路径模式" options={options} value={value} onChange={setValue} />
       <p role="status">已提交：{JSON.stringify(value)}</p>
     </MpSpace>
   );

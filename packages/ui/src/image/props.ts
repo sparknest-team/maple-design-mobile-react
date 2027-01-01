@@ -28,6 +28,8 @@ export const imageProps = {
   defaultOpen: { type: Boolean, default: false },
   previewProps: Object,
   popupContainer: overlayProps.popupContainer,
+  resolveUrl: Function,
+  beforeDownload: Function,
 };
 
 const positiveScale = (value: number) => Number.isFinite(value) && value > 0;
@@ -54,6 +56,8 @@ export const imagePreviewProps = {
   showToolbar: { type: Boolean, default: true },
   actionsLayout: Array,
   previewedImgProps: Object,
+  resolveUrl: Function,
+  beforeDownload: Function,
 };
 
 const { src: _src, ...previewGroupSharedProps } = imagePreviewProps;
@@ -64,6 +68,6 @@ export const imagePreviewGroupProps = {
   ...previewGroupSharedProps,
   images: Array,
   value: { type: Number, default: undefined },
-  defaultValue: { type: Number, default: 1 },
+  defaultValue: { type: Number, default: 0 },
   loop: { type: Boolean, default: false },
 };

@@ -204,7 +204,7 @@ it.each(["direct", "popup"] as const)("keeps keyboard navigation and searches de
     ? [{value: "harbor", label: "Dispatch terminal"}] : [{value: "old", label: "Previous result"}]);
   const search = vi.fn(), queryChange = vi.fn(), selection = vi.fn();
   const view = render(<Select editMode={editMode} defaultOpen filterable options={jobs} searchDelay={0}
-    aria-label="Terminal" onSearch={search} onInputValueChange={queryChange} onValueChange={selection}/>);
+    aria-label="Terminal" onSearch={search} onInputValueChange={queryChange} onChange={selection}/>);
   const field = await view.findByRole("combobox") as HTMLInputElement;
   await view.findByRole("option", {name: "Previous result"});
 
@@ -231,7 +231,7 @@ it.each(["direct", "popup"] as const)("keeps keyboard navigation and searches de
   expect(queryChange.mock.calls).toEqual([["上海"]]);
   fireEvent.keyDown(field, {key: "ArrowDown"});
   fireEvent.keyDown(field, {key: "Enter"});
-  expect(selection).toHaveBeenCalledExactlyOnceWith("harbor");
+  expect(selection.mock.calls.map(([v]) => v)).toEqual(["harbor"]);
 });
 
 it.each(["closed", "read only", "controlled query replaced"] as const)("discards an unfinished direct composition when %s", condition => {

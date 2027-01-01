@@ -15,7 +15,7 @@ Use `@maple-design/ui-react/mention` for the field and `@maple-design/ui-react/m
 | beforeCommit | Validate a draft before publishing. A rejected draft stays available. Cancel restores the committed model. |
 | readPretty, emptyValues, emptyText | Display resolved labels in the reading view. Configure empty values and their replacement text. |
 
-Use `onValueChange(value)` to accept a new model value. When supplied together, `onValueChange` runs before `onChange`. `onSearch(query, prefix)` reports a mention query. `onSelect(value)` reports the selected identity. `onLoadError(error)` receives a failed request. The input exposes `onClear`, `onFocus` and `onBlur`.
+Use `onChange(value)` to accept a new model value. When supplied together, `onChange` runs before `onChange`. `onSearch(query, prefix)` reports a mention query. `onSelect(value)` reports the selected identity. `onLoadError(error)` receives a failed request. The input exposes `onClear`, `onFocus` and `onBlur`.
 
 Use `renderOption(info)` for a suggestion, `renderRead({value,text})` for reading content and `renderClearIcon(scope)` for the clear action. Single-line inputs support `leading` and `suffix` decorations. Set an accessible name with aria-label or aria-labelledby and connect help text with aria-describedby.
 

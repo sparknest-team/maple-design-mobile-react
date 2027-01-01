@@ -152,7 +152,7 @@
 
 通过 `openTriggerTarget` 独立控制打开区域；`icon` 模式下点击、聚焦和输入不会自动展开。`inputEditable` 仍负责是否可编辑。右侧按钮、显式键盘展开和受控 `open` 可打开面板。
 
-<demo src="../example/demos/OpenTriggerTarget.zh-CN.tsx"></demo>
+<demo src="../example/demos/TriggerTarget.zh-CN.tsx"></demo>
 
 ## TimeRangePicker {#time-range-picker}
 
@@ -194,7 +194,7 @@ import { useState } from 'react'
 export default function App() {
   const [range, setRange] = useState(['09:00', '18:00'])
 
-  return <MpTimeRangePicker format="HH:mm" value={range} onValueChange={setRange} />
+  return <MpTimeRangePicker format="HH:mm" value={range} onChange={setRange} />
 }
 ```
 
@@ -206,7 +206,7 @@ import { useState } from 'react'
 export default function App() {
   const [range, setRange] = useState(['09:00:00', '18:00:00'])
 
-  return <MpTimeRangePicker format="HH:mm:ss" value={range} onValueChange={setRange} />
+  return <MpTimeRangePicker format="HH:mm:ss" value={range} onChange={setRange} />
 }
 ```
 
@@ -218,7 +218,7 @@ import { useState } from 'react'
 export default function App() {
   const [range, setRange] = useState(['09:00', '18:00'])
 
-  return <MpTimeRangePicker format="HH:mm" value={range} onValueChange={setRange} readOnly />
+  return <MpTimeRangePicker format="HH:mm" value={range} onChange={setRange} readOnly />
 }
 ```
 
@@ -230,7 +230,7 @@ import { useState } from 'react'
 export default function App() {
   const [range, setRange] = useState(['22:00', '06:00'])
 
-  return <MpTimeRangePicker format="HH:mm" value={range} onValueChange={setRange} showNextDay />
+  return <MpTimeRangePicker format="HH:mm" value={range} onChange={setRange} showNextDay />
 }
 ```
 
@@ -248,7 +248,7 @@ export default function App() {
     <MpTimeRangePicker
       format="HH:mm"
       value={range}
-      onValueChange={setRange}
+      onChange={setRange}
       renderActions={({ confirm, canConfirm }) => (
         <MpButton status="primary" variant="text" disabled={!canConfirm} onClick={confirm}>
           确认

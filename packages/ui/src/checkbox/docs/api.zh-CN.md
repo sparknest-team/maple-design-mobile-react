@@ -41,7 +41,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(checked: boolean \| CheckboxValue[] \| null) => void` | 模型更新时触发（先于 `onChange` 执行）。 |
 | `onChange` | `(checked: boolean \| CheckboxValue[] \| null, event?: Event) => void` | 模型更新时触发，存在触发该次变更的原生事件时一并传入。 |
 | `onOpenChange` | `(open: boolean) => void` | `editMode="popup"` 时延迟编辑弹层开关状态请求变更时触发。 |
 
@@ -104,7 +103,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: CheckboxValue[] \| null) => void` | 组已选值数组变更时触发。 |
 | `onChange` | `(value: CheckboxValue[] \| null, event?: Event) => void` | 组已选值数组变更时触发，附带原生事件（若有）。 |
 | `onLoadError` | `(error: unknown) => void` | 远程 `options` 加载失败时触发。 |
 | `onOpenChange` | `(open: boolean) => void` | `editMode="popup"` 时延迟编辑弹层开关状态请求变更时触发。 |

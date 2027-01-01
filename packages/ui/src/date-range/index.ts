@@ -4,7 +4,7 @@ export {
   DateRangeField as DateRange, DateRangeField as _DateRangeComponent,
   DateRangeField as default,
 } from "../date/DateField";
-export type { DateRangeProps, DateRangeInstance, DateSuffixIconScope } from "../date/DateField";
+export type { DateRangeProps, DateRangeInstance, DateSuffixIconSlotProps } from "../date/DateField";
 export { dateRangeProps, dateRangePickerProps } from "./props";
 import type { DateRangeProps } from "../date/DateField";
 import type { DateRangePickerProps } from "../date/DatePicker";
@@ -18,7 +18,7 @@ export type { DatePopupOptions as DateRangePopupOptions } from "../date/presenta
 export type { DateWheelOptions, DatePickerField, DateInteractiveMode } from "../date";
 
 export type DateRangePickerEmits = Pick<DateRangePickerProps,
-  "onValueChange" | "onPickerValueUpdate" | "onPickerValueChange" | "onSelectShortcut" | "onSelect" | "onChange" | "onConfirm"
+  "onPickerValueChange" | "onSelectShortcut" | "onSelect" | "onChange" | "onConfirm"
 >;
 export type DateRangeEmits = Pick<DateRangeProps,
   Exclude<keyof DateRangePickerEmits, "onConfirm"> | "onOpenChange" | "onClear" | "onFocus" | "onBlur" | "onClick"

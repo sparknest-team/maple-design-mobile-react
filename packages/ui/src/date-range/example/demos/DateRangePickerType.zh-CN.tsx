@@ -11,14 +11,14 @@ export default function DateRangePickerType() {
     <MpSpace direction="column" size="lg">
       <MpDateRangePicker
         value={yearRange}
-        onValueChange={setYearRange}
+        onChange={setYearRange}
         rangeGrouping="endpoint"
         interactiveMode="picker"
         type="year"
       />
       <MpDateRangePicker
         value={monthRange}
-        onValueChange={setMonthRange}
+        onChange={setMonthRange}
         rangeGrouping="endpoint"
         interactiveMode="picker"
         type="month"

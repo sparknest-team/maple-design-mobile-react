@@ -13,7 +13,7 @@ export default function ClipboardImages() {
 
   const uploader = useUploader({
     value: files,
-    onValueChange: setFiles,
+    onChange: (next) => setFiles(next ?? []),
     accept: 'image/*',
     maxFiles: 3,
     maxFileSize: 1024 * 1024,

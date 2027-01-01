@@ -18,13 +18,12 @@ export default function SelectionEvents() {
 
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%" }}>
-      <MpCheckbox checked={readOnly} onValueChange={v => setReadOnly(v === true)}>只读：可聚焦，不可修改</MpCheckbox>
-      <MpCheckbox checked={disabled} onValueChange={v => setDisabled(v === true)}>禁用：释放焦点，不可修改</MpCheckbox>
-      <MpCheckbox checked={immediate} onValueChange={v => setImmediate(v === true)}>选择后立即提交</MpCheckbox>
+      <MpCheckbox checked={readOnly} onChange={v => setReadOnly(v === true)}>只读：可聚焦，不可修改</MpCheckbox>
+      <MpCheckbox checked={disabled} onChange={v => setDisabled(v === true)}>禁用：释放焦点，不可修改</MpCheckbox>
+      <MpCheckbox checked={immediate} onChange={v => setImmediate(v === true)}>选择后立即提交</MpCheckbox>
       <p style={{ margin: 0 }}>select 记录草稿，change 记录提交；取消不改模型，清除返回 undefined。</p>
       <MpTime
         value={value}
-        onValueChange={setValue}
         editMode="direct"
         format="HH:mm"
         clearable
@@ -32,7 +31,10 @@ export default function SelectionEvents() {
         disabled={disabled}
         disableConfirm={immediate}
         onSelect={(next, dates) => record("select", next, dates)}
-        onChange={(next, dates) => record("change", next, dates)}
+        onChange={(next, dates) => {
+          setValue(next);
+          record("change", next, dates);
+        }}
         onClear={() => record("clear")}
         onClick={() => record("click")}
         onOpenChange={open => record("open-change", open)}

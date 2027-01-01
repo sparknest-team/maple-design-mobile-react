@@ -4,7 +4,7 @@ export default function RateAppearanceDemo() {
   return (
     <MpRate
       value={score}
-      onValueChange={setScore}
+      onChange={setScore}
       icon={MIconHeartFill}
       emptyIcon={MIconHeart}
       color="var(--mp-sys-color-status-danger)"

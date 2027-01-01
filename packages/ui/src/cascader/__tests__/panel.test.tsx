@@ -1,8 +1,9 @@
 import { createPortal } from "react-dom";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { CascaderPanel } from "../CascaderPanel";
-import type { CascaderLoader } from "../use-lazy-options";
+import { CascaderPanel, type CascaderPanelProps } from "../CascaderPanel";
+
+type LoadMore = NonNullable<CascaderPanelProps["loadMore"]>;
 
 afterEach(cleanup);
 
@@ -90,9 +91,9 @@ it("selects via the branch checkbox without expanding and leaves custom buttons 
 });
 
 it.each(["Enter", " "] as const)("keeps the pending forward focus when %j is pressed again on the loading branch", async key => {
-  const loadMore = vi.fn<CascaderLoader>();
-  const onValueChange = vi.fn();
-  render(<CascaderPanel options={[{value:"east", label:"East"}]} loadMore={loadMore} pathMode onValueChange={onValueChange} />);
+  const loadMore = vi.fn<LoadMore>();
+  const onChange = vi.fn();
+  render(<CascaderPanel options={[{value:"east", label:"East"}]} loadMore={loadMore} pathMode onChange={onChange} />);
   const east = screen.getByRole("menuitem", {name:"East"});
   act(() => east.focus());
   fireEvent.keyDown(east, {key:"ArrowRight"});
@@ -100,7 +101,7 @@ it.each(["Enter", " "] as const)("keeps the pending forward focus when %j is pre
   expect(loadMore).toHaveBeenCalledTimes(1);
   expect(east.getAttribute("aria-busy")).toBe("true");
   expect(document.activeElement).toBe(east);
-  expect(onValueChange).not.toHaveBeenCalled();
+  expect(onChange).not.toHaveBeenCalled();
 
   await act(async () => loadMore.mock.calls[0][1]([
     {value:"closed", label:"Closed", disabled:true, isLeaf:true},
@@ -110,11 +111,11 @@ it.each(["Enter", " "] as const)("keeps the pending forward focus when %j is pre
   expect(east.hasAttribute("aria-busy")).toBe(false);
   expect(document.activeElement).toBe(port);
   fireEvent.keyDown(port, {key:"Enter"});
-  expect(onValueChange).toHaveBeenCalledExactlyOnceWith(["east","port"]);
+  expect(onChange).toHaveBeenCalledExactlyOnceWith(["east","port"]);
 });
 
 it("does not reclaim focus when a keyboard-expanded branch finishes loading after blur", () => {
-  const loader = vi.fn<CascaderLoader>();
+  const loader = vi.fn<LoadMore>();
   render(<><CascaderPanel options={[{ value: "East" }]} loadMore={loader} /><button>Outside</button></>);
   const east = screen.getByRole("menuitem", { name: "East" }), outside = screen.getByText("Outside");
   act(() => east.focus());
@@ -168,7 +169,7 @@ it.each(["keyboard", "click", "hover"] as const)("reports one %s branch-loader e
   const cause = new Error("Branch unavailable");
   const report = vi.fn();
   vi.stubGlobal("reportError", report);
-  const loadMore = vi.fn<CascaderLoader>()
+  const loadMore = vi.fn<LoadMore>()
     .mockImplementationOnce(() => { throw cause; })
     .mockImplementationOnce((_, done) => done([{ value: "port", label: "Port", isLeaf: true }]));
   try {
@@ -215,7 +216,7 @@ it("reports a synchronous exception after done without discarding the accepted c
 });
 
 it("does not open a lazy branch from hovering its physically separate portal", async () => {
-  const loader = vi.fn<CascaderLoader>();
+  const loader = vi.fn<LoadMore>();
   const view = render(<CascaderPanel expandTrigger="hover" loadMore={loader} options={[{
     value:"Root", isLeaf:false,
     render: () => <>Root{createPortal(<button type="button">External action</button>, document.body)}</>,

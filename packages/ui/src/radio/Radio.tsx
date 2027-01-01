@@ -1,4 +1,5 @@
 "use client";
+import { useControlledWarning } from "../_utils/use-controlled-warning";
 import type { FieldEditorHandle } from "../_components/FieldEditor";
 import { anchorDirection } from "../trigger/anchor-direction";
 import { orientationProp } from "../_utils/orientation-prop";
@@ -95,15 +96,14 @@ export interface RadioProps
     Appearance,
     RadioSlots,
     ChoicePresentationProps<Model> {
-  modelValue?: Model;
-  defaultValue?: Model;
+  checked?: Model;
+  defaultChecked?: Model;
   value?: RadioValue;
   uninjectGroupContext?: boolean;
   checkedColor?: string;
   uncheckedColor?: string;
   iconSize?: number | string;
   ripple?: boolean;
-  onValueChange?: (value: Model) => void;
   onChange?: (value: Model, event?: Event) => void;
 }
 export interface RadioGroupProps
@@ -118,17 +118,16 @@ export interface RadioGroupProps
   fieldNames?: ChoiceFieldNames;
   orientation?: "horizontal" | "vertical";
   block?: boolean;
-  onValueChange?: (value: Model) => void;
   onChange?: (value: Model, event?: Event) => void;
   onLoadError?: (reason: unknown) => void;
 }
 export type RadioEmits = Pick<
   RadioProps,
-  "onValueChange" | "onChange" | "onClick" | "onFocus" | "onBlur" | "onOpenChange"
+  "onChange" | "onClick" | "onFocus" | "onBlur" | "onOpenChange"
 >;
 export type RadioGroupEmits = Pick<
   RadioGroupProps,
-  "onValueChange" | "onChange" | "onLoadError" | "onOpenChange"
+  "onChange" | "onLoadError" | "onOpenChange"
 >;
 const appearanceProps = {
   variant: {
@@ -158,8 +157,8 @@ const fieldProps = {
 export const radioProps = {
   ...fieldProps,
   ...appearanceProps,
-  modelValue: { type: [String, Number, Boolean], default: undefined },
-  defaultValue: { type: [String, Number, Boolean], default: null },
+  checked: { type: [String, Number, Boolean], default: undefined },
+  defaultChecked: { type: [String, Number, Boolean], default: null },
   value: { type: [String, Number, Boolean], default: true },
   iconSize: positiveLengthProp,
   checkedColor: String,
@@ -270,16 +269,23 @@ interface Group extends Appearance {
   readResetRevision?: () => number;
   renderRadio?: RadioSlots["renderRadio"];
 }
+function isStandaloneRadioChecked(checked: Model | undefined, value: RadioValue): boolean {
+  if (typeof checked === "boolean" && typeof value !== "boolean") {
+    return checked;
+  }
+  return Object.is(checked, value);
+}
+
 const GroupContext = createContext<Group | null>(null);
 type CoreProps = Omit<
   RadioProps,
-  keyof ChoicePresentationProps<Model> | "defaultValue"
+  keyof ChoicePresentationProps<Model> | "defaultChecked"
 > &
   Pick<RadioProps, "aria-label" | "aria-describedby" | "aria-labelledby"> &
   { readValue?: () => Model; restoreValue?: () => Model; readResetRevision?: () => number };
 const RadioControl = forwardRef<RadioInstance, CoreProps>(function RadioControl(
   {
-    modelValue = null,
+    checked: checkedProp = null,
     readValue,
     restoreValue,
     readResetRevision,
@@ -317,7 +323,7 @@ const RadioControl = forwardRef<RadioInstance, CoreProps>(function RadioControl(
   const description = mergeDescription(native["aria-describedby"]);
   const generated = useId(),
     id = native.id ?? generated;
-  const checked = Object.is(group ? group.value : modelValue, value),
+  const checked = group ? Object.is(group.value, value) : isStandaloneRadioChecked(checkedProp, value),
     inactive = Boolean(group ? group.disabled || disabled : disabled ?? form.disabled),
     readonly = Boolean(group ? group.readOnly || readOnly : readOnly ?? form.readOnly);
   const resolvedVariant = group?.variant ?? variant;
@@ -331,12 +337,13 @@ const RadioControl = forwardRef<RadioInstance, CoreProps>(function RadioControl(
     const read = group ? group.readValue : readValue;
     const next = group?.restoreForReset ? group.restoreForReset(owner, event)
       : !group && restoreValue ? restoreValue()
-        : read ? read() : modelValue;
-    return Object.is(next, value);
+        : read ? read() : checkedProp;
+    return group ? Object.is(next, value) : isStandaloneRadioChecked(next, value);
   }, group?.readResetRevision ?? readResetRevision);
   function select(event?: Event) {
-    const current = group ? group.readValue() : readValue ? readValue() : modelValue;
-    if (inactive || readonly || input.current?.matches(":disabled") || Object.is(current, value)) return;
+    const current = group ? group.readValue() : readValue ? readValue() : checkedProp;
+    const alreadyChecked = group ? Object.is(current, value) : isStandaloneRadioChecked(current, value);
+    if (inactive || readonly || input.current?.matches(":disabled") || alreadyChecked) return;
     if (group) group.change(value, event);
     else {
       onChange?.(value, event);
@@ -504,15 +511,21 @@ const RadioControl = forwardRef<RadioInstance, CoreProps>(function RadioControl(
 const RadioItemControl = forwardRef<RadioInstance, RadioProps>(function Radio(props, ref) {
   const { control, presentation } = splitPresentation<Model, RadioProps>(props);
   const [isolate] = useState(Boolean(control.uninjectGroupContext));
-  const { modelValue, defaultValue = null, onChange, onValueChange, ...rest } = { ...control, uninjectGroupContext: isolate };
+  const { checked, defaultChecked = null, onChange, ...rest } = { ...control, uninjectGroupContext: isolate };
   const form = useContext(FormFieldContext),
     group = useContext(GroupContext);
+  useControlledWarning({
+    component: "Radio",
+    controlled: (!group || isolate) && checked !== undefined,
+    hasOnChange: Boolean(onChange),
+    interactive: !(rest.disabled ?? form.disabled) && !(rest.readOnly ?? form.readOnly) && !(presentation.readPretty ?? form.readPretty),
+    propName: "checked",
+  });
   useFieldEmptyValues(form, presentation.emptyValues, !group || isolate);
   const { current, readCurrent, restoreDefault, readRevision, publish } = useChoiceModel(
-    modelValue,
-    defaultValue,
+    checked,
+    defaultChecked,
     onChange,
-    onValueChange,
   );
   const presented =
     (!group || isolate) &&
@@ -546,7 +559,7 @@ const RadioItemControl = forwardRef<RadioInstance, RadioProps>(function Radio(pr
       <RadioControl
         {...rest}
         ref={inner}
-        modelValue={current}
+        checked={current}
         readValue={readCurrent}
         restoreValue={restoreDefault}
         readResetRevision={readRevision}
@@ -561,7 +574,7 @@ const RadioItemControl = forwardRef<RadioInstance, RadioProps>(function Radio(pr
       presentation={presentation}
       value={current}
       publish={publish}
-      clearFallback={defaultValue}
+      clearFallback={defaultChecked}
       attrs={{
         ...rest,
         "aria-label":
@@ -579,7 +592,7 @@ const RadioItemControl = forwardRef<RadioInstance, RadioProps>(function Radio(pr
           style={undefined}
           id={id}
           ref={inner}
-          modelValue={draft}
+          checked={draft}
           readValue={readDraft}
           disabled={pending || (rest.disabled ?? form.disabled)}
           onChange={update}
@@ -604,7 +617,6 @@ const RadioGroupControl = forwardRef<RadioGroupInstance, RadioGroupProps>(
       value,
       defaultValue = null,
       onChange,
-      onValueChange,
       options,
       fieldNames,
       onLoadError,
@@ -622,7 +634,7 @@ const RadioGroupControl = forwardRef<RadioGroupInstance, RadioGroupProps>(
       children,
       ...attrs
     } = control;
-    const { current, readCurrent, restoreDefault, readRevision, publish } = useChoiceModel(value, defaultValue, onChange, onValueChange);
+    const { current, readCurrent, restoreDefault, readRevision, publish } = useChoiceModel(value, defaultValue, onChange);
     const handledResets = useRef(new WeakSet<Event>());
     const form = useContext(FormFieldContext),
       generated = useId(),

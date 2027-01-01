@@ -1,6 +1,6 @@
 ## API
 
-从 `@maple-design/ui-react/switch` 导入 `Switch`、`SwitchProps`、`SwitchValue`、`SwitchInstance`、`SwitchBeforeChange`。按需样式入口为 `@maple-design/ui-react/switch/style`。
+从 `@maple-design/ui-react/switch` 导入 `Switch`、`SwitchProps`、`SwitchValue`、`SwitchInstance`。按需样式入口为 `@maple-design/ui-react/switch/style`。
 
 ### Switch Props
 
@@ -24,7 +24,7 @@
 | `disabled` | 禁用状态，阻止激活与聚焦。 | `boolean` | `undefined` |
 | `readOnly` | 只读状态，允许聚焦与触发 `onClick` 通知但不改变状态值。 | `boolean` | `undefined` |
 | `loading` | 加载状态，在滑块内展示加载动画（替换滑块图标）并阻止激活。 | `boolean` | `false` |
-| `beforeChange` | 切换拦截器，接收 `({ value, previousValue }, done, { signal, event })`；可返回布尔值、Promise 或调用 `done`。返回 `false` 或拒绝时取消切换，等待期间阻止重复激活。 | `SwitchBeforeChange` | - |
+| `beforeChange` | 切换拦截器，接收 `({ value, previousValue }, done, { signal, event })`；可返回布尔值、Promise 或调用 `done`。返回 `false` 或拒绝时取消切换，等待期间阻止重复激活。 | `SwitchProps['beforeChange']` | - |
 | `editMode` | 编辑呈现模式：直排开关或移动端弹层延迟编辑。 | `'direct' \| 'popup'` | `'direct'` |
 | `open` | 弹层编辑模式下的受控打开状态。 | `boolean` | `undefined` |
 | `defaultOpen` | 弹层编辑模式下的非受控初始打开状态。 | `boolean` | `false` |
@@ -50,12 +50,11 @@
 
 ### Switch Events
 
-获准执行的点击或键盘激活会先触发 `onClick`；经守卫放行接受新值后，依次触发 `onValueChange` 和 `onChange`。
+获准执行的点击或键盘激活会先触发 `onClick`；经守卫放行接受新值后，依次触发 `onChange`。
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
 | `onClick` | `(event: MouseEvent<HTMLButtonElement> \| KeyboardEvent<HTMLButtonElement>) => void` | 点击或键盘按下 Enter/空格激活时首先触发；调用 `event.preventDefault()` 可取消切换。 |
-| `onValueChange` | `(value: SwitchValue \| null) => void` | 新状态值被接受时首先触发。 |
 | `onChange` | `(value: SwitchValue \| null, event: Event) => void` | 新状态值被接受后触发，同时携带原始激活事件。 |
 | `onFocus` | `(event: FocusEvent<HTMLButtonElement>) => void` | 开关按钮获得焦点时触发。 |
 | `onBlur` | `(event: FocusEvent<HTMLButtonElement>) => void` | 开关按钮失去焦点时触发。 |
@@ -70,7 +69,6 @@
 ```ts
 import {
   Switch,
-  type SwitchBeforeChange,
   type SwitchInstance,
   type SwitchProps,
   type SwitchShape,
@@ -83,7 +81,7 @@ import {
 ```ts
 export type SwitchValue = string | number | boolean
 export type SwitchSize = "sm" | "md" | "lg"
-export type SwitchShape = ControlShape
+export type SwitchShape = "default" | "round"
 export type SwitchVariant = "default" | "outline" | "tonal" | "line"
 export type SwitchInstance = HTMLButtonElement
 ```

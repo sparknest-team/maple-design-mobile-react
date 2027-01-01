@@ -5,7 +5,7 @@ export default function TimeExample() {
   const [time, setTime] = useState<TimeModelValue>();
   return (
     <MpSpace direction="column" size="lg">
-      <MpTime value={time} onValueChange={setTime} format="HH:mm" placeholder="请选择时间" clearable />
+      <MpTime value={time} onChange={setTime} format="HH:mm" placeholder="请选择时间" clearable />
     </MpSpace>
   );
 }

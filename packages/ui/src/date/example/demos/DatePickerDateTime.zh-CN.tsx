@@ -11,7 +11,7 @@ export default function DatePickerDateTime() {
     <MpSpace direction="column" size="lg">
       <MpDatePicker
         value={calendarPicker}
-        onValueChange={setCalendarPicker}
+        onChange={setCalendarPicker}
         showTime
         timeFields={["hour", "minute"]}
         format="YYYY-MM-DD HH:mm"
@@ -19,7 +19,7 @@ export default function DatePickerDateTime() {
       />
       <MpDatePicker
         value={picker}
-        onValueChange={setPicker}
+        onChange={setPicker}
         showTime
         timeFields={["hour", "minute"]}
         format="YYYY-MM-DD HH:mm"

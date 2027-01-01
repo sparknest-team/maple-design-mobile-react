@@ -48,15 +48,11 @@ Import `Timeline` (with `Timeline.Item`), named export `TimelineItem`, and types
 import {
   TimelineItem,
   Timeline,
-  type TimelineDotType,
   type TimelineInstance,
   type TimelineItemContentPlacement,
   type TimelineItemInstance,
   type TimelineItemProps,
   type TimelineItemSlots,
-  type TimelineLabelPosition,
-  type TimelineLineType,
-  type TimelineMode,
   type TimelineProps,
   type TimelineSlots,
 } from '@maple-design/ui-react'
@@ -64,10 +60,6 @@ import {
 
 ```ts
 export type TimelineItemContentPlacement = "left" | "right" | "top" | "bottom"
-export type TimelineMode = TimelineItemContentPlacement | "alternate"
-export type TimelineLabelPosition = "relative" | "same"
-export type TimelineDotType = "hollow" | "solid"
-export type TimelineLineType = "solid" | "dashed" | "dotted"
 export type TimelineInstance = HTMLDivElement
 export type TimelineItemInstance = HTMLDivElement
 ```

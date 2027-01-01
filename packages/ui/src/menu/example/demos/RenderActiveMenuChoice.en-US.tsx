@@ -1,7 +1,9 @@
 import { useState } from "react";
-import type { MenuOptionData, MenuRenderContext, MenuValue } from "@maple-design/ui-react/menu";
+import type { MenuOptionData, MenuProps, MenuValue } from "@maple-design/ui-react/menu";
 
-const status = ({ active }: MenuRenderContext) =>
+type OptionRenderContext = Parameters<NonNullable<MenuProps["optionLabel"]>>[0];
+
+const status = ({ active }: OptionRenderContext) =>
   active ? "Current item selected" : "Current item unselected";
 
 const options: MenuOptionData[] = [
@@ -17,7 +19,7 @@ const options: MenuOptionData[] = [
   { label: "Help", value: "help", extra: status },
 ];
 
-const helpLabel = ({ active }: MenuRenderContext) =>
+const helpLabel = ({ active }: OptionRenderContext) =>
   active ? "Help (selected)" : "Help (unselected, visually highlighted)";
 
 export default function RenderActiveMenuChoice() {
@@ -31,8 +33,8 @@ export default function RenderActiveMenuChoice() {
       </p>
       <MpSpace wrap>
         <MpMenu
-          modelValue={selectedValue}
-          onModelValueChange={setSelectedValue}
+          value={selectedValue}
+          onChange={setSelectedValue}
           options={options}
           hideOnSelect={false}
           submenuTrigger="click"
@@ -40,8 +42,8 @@ export default function RenderActiveMenuChoice() {
           <MpButton>in the render function active</MpButton>
         </MpMenu>
         <MpMenu
-          modelValue={selectedValue}
-          onModelValueChange={setSelectedValue}
+          value={selectedValue}
+          onChange={setSelectedValue}
           options={options}
           hideOnSelect={false}
           submenuTrigger="click"
@@ -54,8 +56,8 @@ export default function RenderActiveMenuChoice() {
           <MpButton>in the scoped slot active</MpButton>
         </MpMenu>
         <MpMenu
-          modelValue={selectedValue}
-          onModelValueChange={setSelectedValue}
+          value={selectedValue}
+          onChange={setSelectedValue}
           hideOnSelect={false}
           content={
             <>

@@ -125,7 +125,7 @@ it.each([["Escape", false], ["Cancel", false], ["Escape", true]] as const)(
   async (action, controlled) => {
     const selected = vi.fn(), changed = vi.fn(), requested = vi.fn();
     render(<Mention editMode={mode} atomic aria-label="Recipients" defaultOpen open={controlled ? true : undefined}
-      options={["alice"]} onSelect={selected} onValueChange={changed} onOpenChange={requested}/>);
+      options={["alice"]} onSelect={selected} onChange={changed} onOpenChange={requested}/>);
     const dialog = screen.getByRole("dialog");
     const input = within(dialog).getByRole<HTMLInputElement>("combobox");
     fireEvent.change(input, {target:{value:"@al"}});
@@ -158,7 +158,7 @@ it.each([["Escape", false], ["Cancel", false], ["Escape", true]] as const)(
 it.each(["input","textarea"] as const)("ignores native edits after the controlled %s mention editor cancels", async type => {
   const searched = vi.fn(), keyed = vi.fn(), updated = vi.fn(), opened = vi.fn();
   render(<Mention editMode={mode} aria-label="Recipients" open type={type} atomic defaultValue="@[alice] "
-    options={options} onSearch={searched} onKeyDown={keyed} onValueChange={updated} onOpenChange={opened} />);
+    options={options} onSearch={searched} onKeyDown={keyed} onChange={updated} onOpenChange={opened} />);
   const dialog = within(screen.getByRole("dialog"));
   const role = type === "input" ? "combobox" : "textbox";
   const field = dialog.getByRole<HTMLInputElement | HTMLTextAreaElement>(role);
@@ -192,7 +192,7 @@ it.each(["input","textarea"] as const)("ignores native edits after the controlle
 it.each(["input", "textarea"] as const)("keeps %s candidates in the editor above the confirm action", async type => {
   const selected = vi.fn(), changed = vi.fn();
   render(<Mention editMode={mode} aria-label="Recipients" defaultOpen type={type} atomic
-    options={options} onSelect={selected} onValueChange={changed}/>);
+    options={options} onSelect={selected} onChange={changed}/>);
   const dialog = screen.getByRole("dialog");
   const role = type === "input" ? "combobox" : "textbox";
   const input = within(dialog).getByRole(role);

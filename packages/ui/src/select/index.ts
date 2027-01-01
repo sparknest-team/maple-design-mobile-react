@@ -11,7 +11,7 @@ export type OptionInstance = HTMLLIElement;
 export type OptgroupInstance = HTMLLIElement;
 export { selectProps } from "./props";
 export type SelectEmits = Pick<import("./Select").SelectProps,
-  "onChange" | "onValueChange" | "onOpenChange" | "onInputValueChange" | "onSearch" | "onLoadError" |
+  "onChange" | "onOpenChange" | "onInputValueChange" | "onSearch" | "onLoadError" |
   "onClear" | "onRemove" | "onExceedLimit" | "onFocus" | "onBlur" | "onKeyDown" | "onDropdownScroll" | "onDropdownReachBottom">;
 export type SelectSlots = Pick<import("./Select").SelectProps,
   "children" | "renderOption" | "renderLabel" | "renderRead" | "prefix" | "suffix" | "header" | "footer" | "renderTrigger" | "loadingIcon" | "renderSelected" | "renderClearIcon" | "renderArrowIcon" | "renderSearchIcon" | "renderEmpty">;

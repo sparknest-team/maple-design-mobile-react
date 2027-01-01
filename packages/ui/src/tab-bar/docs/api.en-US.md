@@ -1,6 +1,6 @@
 ## API
 
-Import `TabBar` (with `TabBar.Item`), named export `TabBarItem`, and types `TabBarProps`, `TabBarItemProps`, `TabBarBeforeChange`, `TabBarVariant`, `TabBarInstance`, `TabBarItemInstance` from `@maple-design/ui-react/tab-bar` (also exported from the package root). Load `@maple-design/ui-react/tab-bar/style` when using on-demand styles.
+Import `TabBar` (with `TabBar.Item`), named export `TabBarItem`, and types `TabBarProps`, `TabBarItemProps`, `TabBarVariant`, `TabBarInstance`, `TabBarItemInstance` from `@maple-design/ui-react/tab-bar` (also exported from the package root). Load `@maple-design/ui-react/tab-bar/style` when using on-demand styles.
 
 ### TabBar Props
 
@@ -19,7 +19,7 @@ Import `TabBar` (with `TabBar.Item`), named export `TabBarItem`, and types `TabB
 | `activeColor` | Overrides selected item icon and label color. | `string` | - |
 | `inactiveColor` | Overrides unselected item icon and label color. | `string` | - |
 | `loading` | Shows pending feedback and disables tab switching while active. | `boolean` | `false` |
-| `beforeChange` | Guard function or array of guards receiving the target `active` key; switching proceeds only when all results are truthy, and a newer request supersedes an earlier in-flight request. | `TabBarBeforeChange \| readonly TabBarBeforeChange[]` | `undefined` |
+| `beforeChange` | Guard function or array of guards receiving the target `active` key; switching proceeds only when all results are truthy, and a newer request supersedes an earlier in-flight request. | `((active: string \| number) => unknown) \| readonly ((active: string \| number) => unknown)[]` | `undefined` |
 | `fabProps` | `Button` props forwarded to the floating action button. | `ButtonProps` | - |
 
 ### TabBar Slots
@@ -31,12 +31,11 @@ Import `TabBar` (with `TabBar.Item`), named export `TabBarItem`, and types `TabB
 
 ### TabBar Events
 
-When a switch is accepted, `onValueChange` runs first, followed by `onChange`.
+When a switch is accepted, `onChange` runs first, followed by `onChange`.
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(active: string \| number) => void` | First callback invoked with the accepted active item key. |
-| `onChange` | `(active: string \| number) => void` | Invoked after `onValueChange` when the active item changes. |
+| `onChange` | `(active: string \| number) => void` | Invoked when the active item changes. |
 | `onGuardError` | `(error: unknown, target: string \| number) => void` | Reports errors thrown or rejected by `beforeChange` for the current request. |
 | `onFabClick` | `() => void` | Fired when the floating action button is clicked. |
 
@@ -71,7 +70,6 @@ When a switch is accepted, `onValueChange` runs first, followed by `onChange`.
 import {
   TabBarItem,
   TabBar,
-  type TabBarBeforeChange,
   type TabBarInstance,
   type TabBarItemInstance,
   type TabBarItemProps,
@@ -82,7 +80,6 @@ import {
 
 ```ts
 export type TabBarVariant = "standard" | "pill"
-export type TabBarBeforeChange = (active: Name) => unknown
 export type TabBarInstance = HTMLDivElement
 export type TabBarItemInstance = HTMLButtonElement
 ```

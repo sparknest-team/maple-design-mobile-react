@@ -39,7 +39,7 @@
 
 选项的 `label`、`icon`、`extra` 都支持文本、ReactNode 或接收 `{ option, active, level }` 的渲染函数。需要统一渲染整组数据时，使用 `optionLabel`、`optionIcon`、`optionExtra` 渲染属性。
 
-`active` 只表示当前选项自身是否匹配菜单的选中值。选中子项时，父分支的 `active` 仍为 `false`；后代选中及展开状态只用于组件内部的路径强调，不作为渲染参数公开。根 Menu 使用 `modelValue/defaultValue` 控制选中值、`open/defaultOpen` 控制展开。`MenuOption` 的视觉强调统一使用 `highlight`，不会改变选中值。
+`active` 只表示当前选项自身是否匹配菜单的选中值。选中子项时，父分支的 `active` 仍为 `false`；后代选中及展开状态只用于组件内部的路径强调，不作为渲染参数公开。根 Menu 使用 `value/defaultValue` 控制选中值、`open/defaultOpen` 控制展开。`MenuOption` 的视觉强调统一使用 `highlight`，不会改变选中值。
 
 </details>
 
@@ -97,7 +97,7 @@
 
 ### 选中值与 select 事件
 
-可使用 `modelValue` 管理当前激活值。激活命令时先触发 `onModelValueChange`，再触发 `onSelect(value, option, event)`；`onSelect` 表示激活菜单项，不表示表单值变化。
+可使用 `value` 管理当前激活值。激活命令时先触发 `onChange`，再触发 `onSelect(value, option, event)`；`onSelect` 表示激活菜单项，不表示表单值变化。
 
 <demo src="../example/demos/SelectedFileFormat.zh-CN.tsx"></demo>
 

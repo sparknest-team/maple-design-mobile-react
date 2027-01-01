@@ -17,7 +17,7 @@ export default function OptionData() {
   const [value, setValue] = useState<CheckboxValue[] | null>(["locked"]);
   return <section style={{ display: "flex", flexDirection: "column", gap: 12 }}>
     <p style={{ margin: 0 }}>Field mapping and label slots. Read-only options can receive focus; disabled options cannot be edited.</p>
-    <MpCheckbox.Group value={value} onValueChange={setValue} options={options} orientation="vertical"
+    <MpCheckbox.Group value={value} onChange={setValue} options={options} orientation="vertical"
       fieldNames={{ value: "id", label: "name", disabled: "unavailable", readonly: "locked" }}
       renderLabel={({ data, checked }) => <>{String(data.label)} {checked ? "✓" : ""}</>} />
     <p style={{ margin: 0 }}>Current value: {JSON.stringify(value)}</p>

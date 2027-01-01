@@ -32,7 +32,7 @@
 
 比较靠右、居中和两端分布；保持相同内容数量时观察剩余空间如何分配。
 
-<demo src="../example/demos/SpaceAlign.zh-CN.tsx"></demo>
+<demo src="../example/demos/CrossAxisAlign.zh-CN.tsx"></demo>
 
 ### 显式换行
 

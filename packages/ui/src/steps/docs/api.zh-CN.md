@@ -4,12 +4,12 @@
 
 ### Steps Props
 
-步骤序号从 `1` 开始。开启 `changeable` 后，方向键在未禁用的可用步骤之间移动焦点，Home 和 End 分别跳至首个与末尾可用步骤，按 Enter 或空格选中当前聚焦的步骤。`Steps` 的 `ref`（类型 `StepsInstance`）指向根容器 `HTMLDivElement`。
+步骤索引从 `0` 开始（默认圆圈编号仍从 `1` 开始展示）。开启 `changeable` 后，方向键在未禁用的可用步骤之间移动焦点，Home 和 End 分别跳至首个与末尾可用步骤，按 Enter 或空格选中当前聚焦的步骤。`Steps` 的 `ref`（类型 `StepsInstance`）指向根容器 `HTMLDivElement`。
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `modelValue` | 受控当前激活步骤序号（从 `1` 开始）。 | `number` | `undefined` |
-| `defaultValue` | 非受控初始步骤序号（从 `1` 开始）。 | `number` | `1` |
+| `value` | 受控当前激活步骤索引（从 `0` 开始）。 | `number` | `undefined` |
+| `defaultValue` | 非受控初始步骤索引（从 `0` 开始）。 | `number` | `0` |
 | `type` | 步骤条视觉形态；`'arrow'` 与 `'navigation'` 始终保持横向布局。 | `'default' \| 'arrow' \| 'dot' \| 'navigation'` | `'default'` |
 | `orientation` | 步骤排列方向（`'default'` 与 `'dot'` 支持纵向）。 | `'horizontal' \| 'vertical'` | `'horizontal'` |
 | `contentPlacement` | 步骤标题与描述相对于图标节点的摆放方位（纵向、箭头及导航模式固定为 `'right'`）。 | `'right' \| 'bottom'` | `'bottom'` |
@@ -32,8 +32,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(current: number) => void` | 用户切换步骤时首先触发，接收新的步骤序号。 |
-| `onChange` | `(current: number, previous: number, event: Event) => void` | 用户切换步骤时在 `onValueChange` 之后触发，携带新步骤、原步骤及触发事件。 |
+| `onChange` | `(index: number, previousIndex: number, event: Event) => void` | 用户切换步骤时携带新步骤索引、原步骤索引及触发事件。 |
 
 ### Step Props
 
@@ -86,7 +85,7 @@ export type StepInstance = HTMLDivElement
 
 `Steps` 继承最近的 `dir="ltr"` 或 `dir="rtl"`（含原生容器属性与 `LocaleProvider`），并支持运行时动态切换。横向步骤条的节点、连接线及 `type="arrow"` 方向箭头随当前阅读方向排列，纵向步骤条始终从上到下排列；步骤序号、进度值及自定义图标内容保持原有含义。
 
-开启 `changeable` 后，横向模式下 `ArrowLeft` / `ArrowRight` 按当前阅读方向移动焦点，纵向模式下使用 `ArrowUp` / `ArrowDown`；`Home` / `End` 分别跳至首个与最后一个可用步骤，自动跳过 `disabled` 禁用步骤。按 `Enter` 或 `Space` 提交确认当前聚焦步骤（触发 `onValueChange` / `onChange`）；仅移动键盘焦点或切换阅读方向不会更改当前激活步骤。
+开启 `changeable` 后，横向模式下 `ArrowLeft` / `ArrowRight` 按当前阅读方向移动焦点，纵向模式下使用 `ArrowUp` / `ArrowDown`；`Home` / `End` 分别跳至首个与最后一个可用步骤，自动跳过 `disabled` 禁用步骤。按 `Enter` 或 `Space` 提交确认当前聚焦步骤（触发 `onChange`）；仅移动键盘焦点或切换阅读方向不会更改当前激活步骤。
 
 ## CSS Variables
 

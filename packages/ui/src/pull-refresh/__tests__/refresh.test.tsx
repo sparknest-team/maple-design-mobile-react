@@ -50,7 +50,7 @@ function pull(root: Element) {
 it("cancels the queued refresh during Activity suspension and accepts a new gesture after restoring", async () => {
   const refresh = vi.fn(), valueChange = vi.fn();
   const tree = (mode: "visible" | "hidden") => <Activity mode={mode}>
-    <PullRefresh value={false} onValueChange={valueChange} onRefresh={refresh}>Activity content</PullRefresh>
+    <PullRefresh value={false} onChange={valueChange} onRefresh={refresh}>Activity content</PullRefresh>
   </Activity>;
   const view = render(tree("visible"));
   const root = screen.getByText("Activity content");
@@ -121,11 +121,10 @@ it("requests one refresh after the parent accepts loading and releases the share
       <PullRefresh
         data-testid="root"
         value={value}
-        onValueChange={(v) => {
-          events.push(String(v));
+        onChange={(v) => {
+          events.push(`change:${v}`);
           set(v);
         }}
-        onChange={(v) => events.push(`change:${v}`)}
         onRefresh={() => events.push("refresh")}
       />
     );
@@ -141,7 +140,7 @@ it("requests one refresh after the parent accepts loading and releases the share
     touch(root, "touchend");
     touch(root, "touchend");
   });
-  expect(events).toEqual(["true", "change:true", "refresh"]);
+  expect(events).toEqual(["change:true", "refresh"]);
   expect(spin()).toBeTruthy();
   expect(document.body.classList.contains("mp-pull-refresh--lock")).toBe(false);
 });
@@ -336,7 +335,7 @@ it("delivers the refresh after a controlled owner commits loading synchronously"
   function Owner() {
     const [loading, setLoading] = useState(false);
     return <PullRefresh data-testid="root" value={loading}
-      onValueChange={next => flushSync(() => setLoading(next))} onRefresh={refresh} />;
+      onChange={next => flushSync(() => setLoading(next))} onRefresh={refresh} />;
   }
   render(<Owner />);
   const el = screen.getByTestId("root");

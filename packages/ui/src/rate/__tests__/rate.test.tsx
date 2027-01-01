@@ -112,13 +112,12 @@ it("exposes full versus partial character state and switches to five grading fac
   expect(slider.querySelectorAll("svg")).toHaveLength(5);
 });
 it("keeps popup changes in the draft and renders an explicit empty read value", () => {
-  const change = vi.fn(), update = vi.fn();
+  const change = vi.fn();
   const view = render(
     <Rate
       ariaLabel="Delivery"
       defaultValue={2}
       editMode="popup"
-      onValueChange={update}
       onChange={change}
     />,
   );
@@ -127,7 +126,6 @@ it("keeps popup changes in the draft and renders an explicit empty read value", 
   fireEvent.keyDown(screen.getByRole("slider"), { key: "End" });
   fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
   expect(change).not.toHaveBeenCalled();
-  expect(update).not.toHaveBeenCalled();
   fireEvent.click(trigger);
   expect(screen.getByRole("slider").getAttribute("aria-valuenow")).toBe("2");
   fireEvent.keyDown(screen.getByRole("slider"), { key: "Home" });
@@ -135,9 +133,7 @@ it("keeps popup changes in the draft and renders an explicit empty read value", 
     key: "Enter",
     ctrlKey: true,
   });
-  expect(change.mock.calls[0][0]).toBe(0);
-  expect(update.mock.calls).toEqual([[0]]);
-  expect(update.mock.invocationCallOrder[0]).toBeLessThan(change.mock.invocationCallOrder[0]);
+  expect(change.mock.calls).toEqual([[0]]);
   view.rerender(<Rate value={null} readPretty emptyText="Unrated" />);
   expect(screen.getByText("Unrated")).toBeTruthy();
 });
@@ -264,7 +260,7 @@ it("keeps a refused rating draft open and commits a cleared rating only on confi
   const publish = vi.fn();
   const guard = vi.fn(({ value }: { value: number | null }) => value === null || value >= 2);
   render(<Rate value={3} allowHalf editMode="popup" clearable emptyValue={null}
-    beforeCommit={guard} onValueChange={publish} />);
+    beforeCommit={guard} onChange={publish} />);
   const trigger = screen.getByRole("button", { name: "3" });
   fireEvent.click(trigger);
   const slider = screen.getByRole("slider");
@@ -294,17 +290,16 @@ it("keeps a refused rating draft open and commits a cleared rating only on confi
 
 it("uses the latest accepted rating for repeated input in one React batch", () => {
   const events: Array<[string, number | null]> = [];
-  const valueChange = (value: number | null) => events.push(["value", value]);
   const change = (value: number | null) => events.push(["change", value]);
   render(<Rate defaultValue={1} allowHalf clearable emptyValue={null}
-    onValueChange={valueChange} onChange={change} />);
+    onChange={change} />);
   const slider = screen.getByRole("slider");
 
   act(() => {
     fireEvent.keyDown(slider, { key: "ArrowUp" });
     fireEvent.keyDown(slider, { key: "ArrowUp" });
   });
-  expect(events).toEqual([["value", 1.5], ["change", 1.5], ["value", 2], ["change", 2]]);
+  expect(events).toEqual([["change", 1.5], ["change", 2]]);
   expect(slider.getAttribute("aria-valuenow")).toBe("2");
 
   const third = slider.children[2];
@@ -314,7 +309,7 @@ it("uses the latest accepted rating for repeated input in one React batch", () =
     fireEvent.click(third, { clientX: 25 });
     fireEvent.click(third, { clientX: 25 });
   });
-  expect(events).toEqual([["value", 3], ["change", 3], ["value", null], ["change", null]]);
+  expect(events).toEqual([["change", 3], ["change", null]]);
   expect(slider.getAttribute("aria-valuenow")).toBe("0");
 });
 
@@ -364,7 +359,7 @@ it("keeps the focused rating described by current form feedback in its popup roo
   const field = (help?: string) => <Form ref={form} model={model}>
     <Form.Item field="rating" label="Delivery rating" help={help}>
       <Rate open editMode="popup" value={model.rating} popupContainer={popup} aria-label="Delivery rating"
-        aria-describedby={hint.id} onValueChange={publish} />
+        aria-describedby={hint.id} onChange={publish} />
     </Form.Item>
   </Form>;
   const view = render(field("Check the rating"), { container });

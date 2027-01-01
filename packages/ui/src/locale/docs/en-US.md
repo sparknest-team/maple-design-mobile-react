@@ -1,9 +1,9 @@
 # Locale
 
-Import the language pack from the locale entry. Set the active language with LocaleProvider’s locale and map that language to its pack through messages. Descendant components use the pack for their built-in text.
+Import the language pack on demand from `@maple-design/ui-react/locale/<lang>` (or `@maple-design/ui-react/locale`). Set the active language with `LocaleProvider`’s `locale` and map that language to its pack through `messages`; unused language packs are excluded from component bundles.
 
 ```tsx
-import { enUS } from "@maple-design/ui-react/locale";
+import enUS from "@maple-design/ui-react/locale/en-US";
 import { useState } from "react";
 
 export default function NotificationSettings() {

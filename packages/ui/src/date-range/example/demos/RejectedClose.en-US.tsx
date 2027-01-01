@@ -21,12 +21,12 @@ export default function RejectedClose() {
           if (next) setOpen(true);
           else setCloseRequests((count) => count + 1);
         }}
-        onValueChange={(next) => {
+        onChange={(next) => {
           if (Array.isArray(next) && next.every((part): part is string => typeof part === "string")) {
             setValue(next);
           }
+          setCommits((count) => count + 1);
         }}
-        onChange={() => setCommits((count) => count + 1)}
         renderExtra={() => <MpButton onClick={() => setOpen(false)}>Allow close</MpButton>}
       />
       <span data-test="date-range-transaction-state">

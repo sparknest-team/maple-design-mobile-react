@@ -1309,6 +1309,126 @@
         "default": "./es/locale/index.cjs"
       }
     },
+    "./locale/zh-CN": {
+      "import": {
+        "types": "./es/locale/zh-cn/index.d.ts",
+        "default": "./es/locale/zh-cn/index.js"
+      },
+      "require": {
+        "types": "./es/locale/zh-cn/index.d.cts",
+        "default": "./es/locale/zh-cn/index.cjs"
+      }
+    },
+    "./locale/zh-cn": {
+      "import": {
+        "types": "./es/locale/zh-cn/index.d.ts",
+        "default": "./es/locale/zh-cn/index.js"
+      },
+      "require": {
+        "types": "./es/locale/zh-cn/index.d.cts",
+        "default": "./es/locale/zh-cn/index.cjs"
+      }
+    },
+    "./locale/en-US": {
+      "import": {
+        "types": "./es/locale/en-us/index.d.ts",
+        "default": "./es/locale/en-us/index.js"
+      },
+      "require": {
+        "types": "./es/locale/en-us/index.d.cts",
+        "default": "./es/locale/en-us/index.cjs"
+      }
+    },
+    "./locale/en-us": {
+      "import": {
+        "types": "./es/locale/en-us/index.d.ts",
+        "default": "./es/locale/en-us/index.js"
+      },
+      "require": {
+        "types": "./es/locale/en-us/index.d.cts",
+        "default": "./es/locale/en-us/index.cjs"
+      }
+    },
+    "./locale/zh-TW": {
+      "import": {
+        "types": "./es/locale/zh-tw/index.d.ts",
+        "default": "./es/locale/zh-tw/index.js"
+      },
+      "require": {
+        "types": "./es/locale/zh-tw/index.d.cts",
+        "default": "./es/locale/zh-tw/index.cjs"
+      }
+    },
+    "./locale/zh-tw": {
+      "import": {
+        "types": "./es/locale/zh-tw/index.d.ts",
+        "default": "./es/locale/zh-tw/index.js"
+      },
+      "require": {
+        "types": "./es/locale/zh-tw/index.d.cts",
+        "default": "./es/locale/zh-tw/index.cjs"
+      }
+    },
+    "./locale/zh-HK": {
+      "import": {
+        "types": "./es/locale/zh-hk/index.d.ts",
+        "default": "./es/locale/zh-hk/index.js"
+      },
+      "require": {
+        "types": "./es/locale/zh-hk/index.d.cts",
+        "default": "./es/locale/zh-hk/index.cjs"
+      }
+    },
+    "./locale/zh-hk": {
+      "import": {
+        "types": "./es/locale/zh-hk/index.d.ts",
+        "default": "./es/locale/zh-hk/index.js"
+      },
+      "require": {
+        "types": "./es/locale/zh-hk/index.d.cts",
+        "default": "./es/locale/zh-hk/index.cjs"
+      }
+    },
+    "./locale/ja-JP": {
+      "import": {
+        "types": "./es/locale/ja-jp/index.d.ts",
+        "default": "./es/locale/ja-jp/index.js"
+      },
+      "require": {
+        "types": "./es/locale/ja-jp/index.d.cts",
+        "default": "./es/locale/ja-jp/index.cjs"
+      }
+    },
+    "./locale/ja-jp": {
+      "import": {
+        "types": "./es/locale/ja-jp/index.d.ts",
+        "default": "./es/locale/ja-jp/index.js"
+      },
+      "require": {
+        "types": "./es/locale/ja-jp/index.d.cts",
+        "default": "./es/locale/ja-jp/index.cjs"
+      }
+    },
+    "./locale/fa-IR": {
+      "import": {
+        "types": "./es/locale/fa-ir/index.d.ts",
+        "default": "./es/locale/fa-ir/index.js"
+      },
+      "require": {
+        "types": "./es/locale/fa-ir/index.d.cts",
+        "default": "./es/locale/fa-ir/index.cjs"
+      }
+    },
+    "./locale/fa-ir": {
+      "import": {
+        "types": "./es/locale/fa-ir/index.d.ts",
+        "default": "./es/locale/fa-ir/index.js"
+      },
+      "require": {
+        "types": "./es/locale/fa-ir/index.d.cts",
+        "default": "./es/locale/fa-ir/index.cjs"
+      }
+    },
     "./lazy": {
       "import": {
         "types": "./es/lazy/index.d.ts",
@@ -2436,6 +2556,30 @@
     "./table/style.css": {
       "types": "./es/style.d.ts",
       "default": "./es/table/style.css"
+    },
+    "./map": {
+      "import": {
+        "types": "./es/map/index.d.ts",
+        "default": "./es/map/index.js"
+      },
+      "require": {
+        "types": "./es/map/index.d.cts",
+        "default": "./es/map/index.cjs"
+      }
+    },
+    "./map/style": {
+      "import": {
+        "types": "./es/map/style/index.d.ts",
+        "default": "./es/map/style/index.js"
+      },
+      "require": {
+        "types": "./es/map/style/index.d.cts",
+        "default": "./es/map/style/index.cjs"
+      }
+    },
+    "./map/style.css": {
+      "types": "./es/style.d.ts",
+      "default": "./es/map/style.css"
     }
   },
   "peerDependencies": {
@@ -2443,19 +2587,20 @@
     "react-dom": "^18.3.1 || ^19.0.0"
   },
   "scripts": {
-    "dev": "vite --configLoader native --host 127.0.0.1 --port 5180",
+    "dev": "vite --configLoader native --host localhost --port 9994",
     "build:doc": "vite build --configLoader native && node ../../scripts/quality/check-doc-direction.mjs",
-    "preview": "vite preview --configLoader native --host 127.0.0.1 --port 5180",
+    "preview": "vite preview --configLoader native --host localhost --port 9994",
     "build:lib": "node ../cli/src/build.mjs"
   },
   "devDependencies": {
     "@maple-design/icons-react": "workspace:*",
     "@maple-design/shared-react": "workspace:*",
     "@maple-design/use-react": "workspace:*",
-    "@sparknest/ui-doc-preview-react": "^1.2.0",
+    "@sparknest/ui-doc-preview-react": "^1.2.1",
     "shiki": "4.6.0"
   },
   "dependencies": {
+    "@sparknest/map-core": "^1.3.1",
     "dayjs": "1.11.23",
     "decimal.js": "10.6.0"
   }

@@ -18,7 +18,7 @@ export default function BrandPreview() {
           { label: "Default", value: "default" },
           { label: "Firefly", value: "firefly" },
         ]}
-        onValueChange={next => setFamily(next === "firefly" ? "firefly" : "default")}
+        onChange={next => setFamily(next === "firefly" ? "firefly" : "default")}
       />
       <MpButton status="primary">Preview</MpButton>
     </MpSpace>
@@ -37,7 +37,7 @@ When customizing `styleVars` on `MpThemeProvider`, tokens follow four explicit l
 | Public Component tokens | `--mp-button-border-radius`, `--mp-dialog-background-color`, `--mp-field-border-radius` | Scoped overrides targeting a single component or form field shell |
 | Internal implementation tokens | `--mp-internal-*` (and camelCase `mpInternal*`) | **Never override**: reserved for internal state registers, parent–child layout math, and JS runtime measurements; rejected at compile time by `StyleVars` (`never`) |
 
-### Shared Archetype Reference (`--mp-sys-*`)
+### Shared Archetype Tokens (`--mp-sys-*`)
 
 | Variable | Default mapping | Linked surfaces |
 | --- | --- | --- |

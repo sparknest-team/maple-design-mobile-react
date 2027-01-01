@@ -42,7 +42,7 @@ export interface NavMenuItemProps extends Omit<ButtonHTMLAttributes<HTMLButtonEl
   options?:NavMenuOption[]; fieldNames?:NavMenuFieldNames; highlight?:boolean; open?:boolean; defaultOpen?:boolean;
   hideOnSelect?:boolean; unmountOnClose?:boolean; popupContainer?:OverlayProps["popupContainer"];
   popupClass?:string; popupStyle?:CSSProperties; popupLayout?:NavMenuPopupLayout; optionsMode?:"vertical"|"horizontal";
-  onValueChange?:(value:Key)=>void; onChange?:(value:Key)=>void; onSelect?:(value:Key,option?:NavMenuOption,event?:Event)=>void; onOpenChange?:(open:boolean)=>void;
+  onChange?:(value:Key)=>void; onSelect?:(value:Key,option?:NavMenuOption,event?:Event)=>void; onOpenChange?:(open:boolean)=>void;
   children?:ReactNode | ((scope:NavMenuItemSlotProps)=>ReactNode);
   renderIcon?:(scope:NavMenuItemSlotProps)=>ReactNode;
   renderOptionLabel?:(scope:NavMenuRenderContext)=>ReactNode;
@@ -176,7 +176,7 @@ const Root=forwardRef<NavMenuExpose,NavMenuProps>(function Root(props,ref) {
 function content(value:NavMenuContent,scope:NavMenuRenderContext) {return typeof value==="function" ? value(scope) : value;}
 const ItemControl=forwardRef<NavMenuItemExpose,NavMenuItemProps>(function NavMenuItem({name,value,defaultValue=null,label,options=emptyOptions,fieldNames,highlight,open,defaultOpen=false,
   hideOnSelect=true,unmountOnClose=false,popupContainer,popupClass,popupStyle,popupLayout="full-width",optionsMode="vertical",
-  onValueChange,onChange,onSelect,onOpenChange,children,renderContent,renderLabel,renderIcon,renderOptionLabel,renderOptionIcon,renderOptionExtra,disabled,className,onClick,onKeyDown,id,...attrs},ref) {
+  onChange,onSelect,onOpenChange,children,renderContent,renderLabel,renderIcon,renderOptionLabel,renderOptionIcon,renderOptionExtra,disabled,className,onClick,onKeyDown,id,...attrs},ref) {
   const inheritedAncestry=useContext(CardAncestors),inheritedPopup=useContext(PopupParent);
   const host=useContext(Context),uid=useId(),panelId=uid+"-panel",entryId=id ?? uid;
   const trigger=useRef<HTMLButtonElement>(null),panel=useRef<HTMLDivElement>(null);
@@ -247,8 +247,6 @@ const ItemControl=forwardRef<NavMenuItemExpose,NavMenuItemProps>(function NavMen
     if(blocked || node && (node.disabled || node.type!=="item" || node.children.length))return;
     if(value===undefined)setLocal(key);
     if(name!==undefined)host?.select(name);
-    if (!committed.current) return;
-    onValueChange?.(key);
     if (!committed.current) return;
     onChange?.(key);
     if (!committed.current) return;

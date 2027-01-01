@@ -12,7 +12,7 @@ export default function PaperLive() {
         <MpCheckbox
           editMode="direct"
           checked={bordered}
-          onValueChange={(next) => setBordered(next === true)}
+          onChange={(next) => setBordered(next === true)}
           style={{ display: "inline-flex", alignItems: "center", gap: 4 }}
         >
           Paper border
@@ -20,7 +20,7 @@ export default function PaperLive() {
         <MpCheckbox
           editMode="direct"
           checked={round}
-          onValueChange={(next) => setRound(next === true)}
+          onChange={(next) => setRound(next === true)}
           style={{ display: "inline-flex", alignItems: "center", gap: 4 }}
         >
           Round paper
@@ -28,7 +28,7 @@ export default function PaperLive() {
         <MpCheckbox
           editMode="direct"
           checked={explicitRadius}
-          onValueChange={(next) => setExplicitRadius(next === true)}
+          onChange={(next) => setExplicitRadius(next === true)}
           style={{ display: "inline-flex", alignItems: "center", gap: 4 }}
         >
           Explicit radius
@@ -36,7 +36,7 @@ export default function PaperLive() {
         <MpCheckbox
           editMode="direct"
           checked={elevated}
-          onValueChange={(next) => setElevated(next === true)}
+          onChange={(next) => setElevated(next === true)}
           style={{ display: "inline-flex", alignItems: "center", gap: 4 }}
         >
           Paper shadow

@@ -6,14 +6,14 @@ export default function DemoTextareaHint() {
     <MpSpace direction="column" size={[16, 0]}>
       <MpTextarea
         value={hintValue}
-        onValueChange={(next) => setHintValue(next ?? "")}
+        onChange={(next) => setHintValue(next ?? "")}
         hint
         rows={3}
         placeholder="Floats on focus or with content"
       />
       <MpTextarea
         value={noHintValue}
-        onValueChange={(next) => setNoHintValue(next ?? "")}
+        onChange={(next) => setNoHintValue(next ?? "")}
         hint={false}
         rows={3}
         placeholder="Native placeholder"

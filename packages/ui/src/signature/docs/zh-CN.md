@@ -15,7 +15,7 @@ export default function DeliverySignature() {
       <MpFormItem label="图片格式">
         <MpSelect
           value={format}
-          onValueChange={(value) => setFormat(value === "jpg" ? "jpg" : "png")}
+          onChange={(value) => setFormat(value === "jpg" ? "jpg" : "png")}
         >
           <MpOption value="png" label="PNG" />
           <MpOption value="jpg" label="JPEG" />

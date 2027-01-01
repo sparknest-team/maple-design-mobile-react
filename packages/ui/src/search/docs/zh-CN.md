@@ -10,7 +10,7 @@ export default function FindStop() {
   const [stop, setStop] = useState("");
   const [reading, setReading] = useState(false);
   return <MpForm readPretty emptyText="尚未选择站点">
-    <MpCheckbox checked={reading} onValueChange={next => setReading(Boolean(next))}>阅读模式</MpCheckbox>
+    <MpCheckbox checked={reading} onChange={next => setReading(Boolean(next))}>阅读模式</MpCheckbox>
     <MpSearch readPretty={reading ? undefined : false} renderLabel={() => <strong>搜索站点</strong>} recentSearches={history} editMode="popup" clearable
       onSearch={result => {
         setHistory(result.recentSearches);
@@ -29,6 +29,6 @@ export default function FindStop() {
 
 用 `buttonProps={{ htmlType: "submit", form: "results" }}` 可让搜索按钮提交指定表单。使用链接时传入 `component: "a"` 和 `href`。在按钮的 `onClick` 中调用 `event.preventDefault()` 可以同时取消默认操作和本次搜索。
 
-`onInput(text, event)` 通知正在输入的内容，`onValueChange(value)` 提议关键词，`onChange(value, event)` 通知提交后的变更。取消只提交一次清空结果。阅读态通过 `renderRead({ value, text })` 获取当前关键词和文本，`null` 对应空字符串。
+`onInput(text, event)` 通知正在输入的内容，`onChange(value)` 提议关键词，`onChange(value, event)` 通知提交后的变更。取消只提交一次清空结果。阅读态通过 `renderRead({ value, text })` 获取当前关键词和文本，`null` 对应空字符串。
 
 [API 参考](api.zh-CN.md)

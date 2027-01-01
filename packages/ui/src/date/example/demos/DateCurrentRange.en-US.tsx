@@ -14,8 +14,8 @@ export default function DateCurrentRange() {
   return (
     <div>
       <p>Current highlighting and selecting now are independent.</p>
-      <MpCheckbox checked={showCurrent} onValueChange={(next) => setShowCurrent(next === true)}>Highlight current</MpCheckbox>
-      <MpCheckbox checked={showNowButton} onValueChange={(next) => setShowNowButton(next === true)}>Select now button</MpCheckbox>
+      <MpCheckbox checked={showCurrent} onChange={(next) => setShowCurrent(next === true)}>Highlight current</MpCheckbox>
+      <MpCheckbox checked={showNowButton} onChange={(next) => setShowNowButton(next === true)}>Select now button</MpCheckbox>
       <MpDatePicker
         value={selected}
         valueFormat="Date"
@@ -23,7 +23,7 @@ export default function DateCurrentRange() {
         showCurrent={showCurrent}
         showNowButton={showNowButton}
         disableConfirm={false}
-        onValueChange={(value) => {
+        onChange={(value) => {
           if (value instanceof globalThis.Date) setSelected(value);
         }}
       />
@@ -36,7 +36,7 @@ export default function DateCurrentRange() {
         format="YYYY-MM-DD HH:mm"
         valueFormat="YYYY-MM-DD HH:mm"
         disableConfirm={false}
-        onValueChange={(value) => {
+        onChange={(value) => {
           if (Array.isArray(value) && value.every((part): part is string => typeof part === "string")) setRange(value);
         }}
       />

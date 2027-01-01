@@ -4,7 +4,7 @@ Import `Time` (with `Time.Picker`), `TimePicker` and types `TimeProps`, `TimePic
 
 ### Time Props
 
-Supplying the `value` prop opts the field into controlled mode even when its value is `undefined`; omit `value` and set `defaultValue` for uncontrolled usage. In direct editing, if an `emptyValue` factory or `onClear` callback synchronously replaces the value, disables the field or unmounts it, that clear is cancelled; a disabled native `fieldset` closes the direct time panel and discards uncommitted drafts (controls inside the first `legend` follow the native HTML exception); when viewport space is limited, the direct popup scrolls internally while keeping its bottom actions visible. Cancelling the popup editor stops active wheel motion and discards uncommitted draft selections, and when `hideDisabledOptions` hides disabled choices, the wheel preserves keyboard focus and keeps the current value selected if still valid.
+Supplying a defined `value` (`value !== undefined`; use `null` for an empty controlled value) opts the field into controlled mode; omit `value` and set `defaultValue` for uncontrolled usage. In direct editing, if an `emptyValue` factory or `onClear` callback synchronously replaces the value, disables the field or unmounts it, that clear is cancelled; a disabled native `fieldset` closes the direct time panel and discards uncommitted drafts (controls inside the first `legend` follow the native HTML exception); when viewport space is limited, the direct popup scrolls internally while keeping its bottom actions visible. Cancelling the popup editor stops active wheel motion and discards uncommitted draft selections, and when `hideDisabledOptions` hides disabled choices, the wheel preserves keyboard focus and keeps the current value selected if still valid.
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ Supplying the `value` prop opts the field into controlled mode even when its val
 | `suffix` | `ReactNode` | Trailing field content. |
 | `renderSelected` | `() => ReactNode` | Customizes the selected value display inside the field. |
 | `renderSuffixIcon` | `(scope: TimeSuffixIconSlotProps) => ReactNode` | Customizes the trailing time trigger icon. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Customizes the clear button icon. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Customizes the clear button icon. |
 | `renderRead` | `(scope: { value: TimeModelValue; text: string }) => ReactNode` | Customizes formatted `readPretty` content. |
 | `renderExtra` | `() => ReactNode` | Customizes supplementary footer content inside the time panel. |
 | `renderActions` | `(actions: TimePickerActions) => ReactNode` | Customizes panel action controls; use `actions.canConfirm` to disable confirmation when invalid. |
@@ -64,7 +64,6 @@ Supplying the `value` prop opts the field into controlled mode even when its val
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: TimeModelValue) => void` | Fired when the committed time value updates. |
 | `onChange` | `(value: TimeModelValue, date: Date \| undefined) => void` | Fired when the committed time value changes. |
 | `onSelect` | `(value: string, date: Date) => void` | Fired on draft wheel selection changes. |
 | `onConfirm` | `(value: string, date: Date) => void` | Fired when a valid time selection is confirmed. |
@@ -82,7 +81,7 @@ Supplying the `value` prop opts the field into controlled mode even when its val
 
 ### TimePicker Props
 
-Passing `value={undefined}` keeps standalone `TimePicker` (`Time.Picker`) in controlled mode with an empty model. Its `ref` (typed as `TimePickerInstance`) points to the root `HTMLDivElement`.
+Standalone `TimePicker` (`Time.Picker`) enters controlled mode when `value !== undefined` (use `""` or `null` for an empty controlled value). Its `ref` (typed as `TimePickerInstance`) points to the root `HTMLDivElement`.
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
@@ -116,7 +115,6 @@ Passing `value={undefined}` keeps standalone `TimePicker` (`Time.Picker`) in con
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: string) => void` | Fired when a committed model update occurs. |
 | `onSelect` | `(value: string, date: Date) => void` | Fired on draft wheel selection. |
 | `onChange` | `(value: string, date: Date) => void` | Fired when the committed value changes. |
 | `onConfirm` | `(value: string, date: Date) => void` | Fired on valid confirmation. |

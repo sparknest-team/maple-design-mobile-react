@@ -18,7 +18,7 @@ export default function BrandPreview() {
           { label: "默认", value: "default" },
           { label: "Firefly", value: "firefly" },
         ]}
-        onValueChange={next => setFamily(next === "firefly" ? "firefly" : "default")}
+        onChange={next => setFamily(next === "firefly" ? "firefly" : "default")}
       />
       <MpButton status="primary">预览</MpButton>
     </MpSpace>

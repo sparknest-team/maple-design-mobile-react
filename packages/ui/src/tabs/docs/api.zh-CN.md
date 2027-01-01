@@ -6,6 +6,8 @@
 
 原生 `fieldset` 禁用时会阻止页签切换和增删编辑，并丢弃在禁用期间结束的触摸滑动手势。启用 `swipeable` 后，由起始触点完成横向滑动时会切换到该方向上的下一个可用页签。`Tabs` 的 `ref`（类型 `TabsInstance`）指向根 `HTMLDivElement`。
 
+需要在离开当前页签前校验未保存表单草稿、异步请求权限或弹窗二次确认时，通过前置守卫属性 `beforeChange(name, previousName)` 与事后纯通知回调 `onChange` 分离处理：未配置 `beforeChange` 时切换完全同步；配置 `beforeChange` 且返回 `Promise` 等待期间，根 `.mp-tabs` 自动标记 `aria-busy="true"` 并忽略对同一待定目标页签的重复点击（若用户改点另一新页签则自动以新请求取代旧请求；受控 `value` 或 `beforeChange` 变更或组件卸载时自动取消待定请求）；当返回 `false` 或 Promise reject 时中止切换，既不修改非受控选中态也不触发 `onChange`，确保埋点与下游状态同步零误报。
+
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | `value` | 受控激活页签的 `name`。 | `string \| number` | `undefined` |
@@ -29,6 +31,7 @@
 | `animation` | 是否开启面板切换滑动过渡动画。 | `boolean` | `false` |
 | `swipeable` | 是否允许横向触摸滑动面板切换页签。 | `boolean` | `false` |
 | `flush` | 取消面板内容区默认内边距；子面板可通过同名属性单独覆盖。 | `boolean` | `false` |
+| `beforeChange` | 切换页签前的同步或异步守卫，接收 `(name, previousName)`；Promise 等待期间在根元素设置 `aria-busy="true"` 并防重同一目标请求，返回 `false` 或 reject 时阻止页签切换且不触发 `onChange`。 | `(name: TabsName, previousName: TabsName \| undefined) => boolean \| void \| Promise<boolean \| void>` | - |
 | `tabClass` | 统一附加到各页签导航项的类名。 | `string` | - |
 | `tabStyle` | 统一附加到各页签导航项的内联样式。 | `CSSProperties` | - |
 | `itemClass` | 统一附加到各内容面板的类名。 | `string` | - |
@@ -44,12 +47,11 @@
 
 ### Tabs Events
 
-切换页签时先调用 `onValueChange` 报告提议的页签名称，再调用 `onChange`。
+切换页签时先调用 `onChange` 报告提议的页签名称，再调用 `onChange`。
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(name: string \| number) => void` | 请求切换到目标页签时首先触发。 |
-| `onChange` | `(name: string \| number) => void` | 页签切换通知，在 `onValueChange` 之后触发。 |
+| `onChange` | `(name: string \| number) => void` | 页签切换通知。 |
 | `onTabClick` | `(name: string \| number, event: Event) => void` | 点击页签标题时触发，额外携带原生事件对象。 |
 | `onAdd` | `(event: Event) => void` | 点击新增页签按钮时触发。 |
 | `onDelete` | `(name: string \| number, event: Event) => void` | 点击页签关闭按钮或按删除键请求移除页签时触发。 |
@@ -114,9 +116,7 @@ import {
   type TabPaneInstance,
   type TabPaneProps,
   type TabPaneSlots,
-  type TabsActivationMode,
   type TabsEmits,
-  type TabsIndicatorPosition,
   type TabsInstance,
   type TabsItemsInstance,
   type TabsItemsProps,
@@ -127,9 +127,7 @@ import {
   type TabsNavsProps,
   type TabsNavsSlots,
   type TabsProps,
-  type TabsScrollPosition,
   type TabsSlots,
-  type TabsTrigger,
   type TabsVariant,
 } from '@maple-design/ui-react'
 ```
@@ -137,10 +135,6 @@ import {
 ```ts
 export type TabsName = string | number
 export type TabsVariant = "line" | "card" | "outline" | "plain" | "capsule" | "enclosed"
-export type TabsTrigger = "click" | "hover"
-export type TabsIndicatorPosition = "normal" | "reverse"
-export type TabsScrollPosition = "start" | "end" | "center" | "auto" | number
-export type TabsActivationMode = "manual" | "automatic"
 export type TabPaneSlots = TabNavSlots
 export type TabItemSlots = TabsSlots
 export type TabsItemsSlots = TabsSlots

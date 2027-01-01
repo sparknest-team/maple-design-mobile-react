@@ -51,7 +51,7 @@ Use this example for short labels and category markers. Adjust variant, status, 
 
 ### Checkable
 
-Make the tag toggleable with `checkable`, `value` and `onValueChange`.
+Make the tag toggleable with `checkable`, `value` and `onChange`.
 
 <demo src="../example/demos/TagControlledCheck.en-US.tsx"></demo>
 

@@ -10,12 +10,12 @@ export default function SelectChildOptions() {
   return (
     <MpSpace direction="column">
       <MpSpace>
-        <MpCheckbox checked={multiple} onValueChange={next => {
+        <MpCheckbox checked={multiple} onChange={next => {
           setMultiple(next === true);
           setValue(next === true ? [] : undefined);
         }}>多选</MpCheckbox>
-        <MpCheckbox checked={filterable} onValueChange={next => setFilterable(next === true)}>允许搜索</MpCheckbox>
-        <MpCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>禁用研发选项</MpCheckbox>
+        <MpCheckbox checked={filterable} onChange={next => setFilterable(next === true)}>允许搜索</MpCheckbox>
+        <MpCheckbox checked={disabled} onChange={next => setDisabled(next === true)}>禁用研发选项</MpCheckbox>
         <MpButton onClick={() => setValue(multiple ? [] : undefined)}>清空选择</MpButton>
       </MpSpace>
       <MpSelect
@@ -26,7 +26,7 @@ export default function SelectChildOptions() {
         filterable={filterable}
         clearable
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
       >
         <MpSelect.OptGroup label="研发组" renderLabel={() => <MpTag>研发组插槽</MpTag>}>
           <MpSelect.Option

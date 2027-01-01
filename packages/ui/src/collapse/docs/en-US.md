@@ -13,7 +13,7 @@ See [all examples](examples.en-US.md) for nested panels, icon placement, borders
 
 ## Public API
 
-- `Collapse` uses `defaultValue` to initialize uncontrolled expansion. With `value`, the caller can adopt the proposed names through `onValueChange(names)`. The `onChange(names, event)` callback then reports the proposal and its triggering event. In `accordion` mode, the value remains an array of panel names and at most one panel opens.
+- `Collapse` uses `defaultValue` to initialize uncontrolled expansion. With `value`, the caller can adopt the proposed names through `onChange(names)`. The `onChange(names, event)` callback then reports the proposal and its triggering event. In `accordion` mode, the value remains an array of panel names and at most one panel opens.
 - `Collapse.Item` is the named `CollapseItem` export. `name` accepts a string or number, `headingLevel` accepts 1 through 6, and `region` controls whether the panel is a named region. Press Enter or Space on a focused header to toggle it.
 - An explicit parent `showExpandIcon` overrides the item setting. `expandIcon` receives `{ expanded, disabled, position }`, with item renderers taking precedence. Clicks inside `extra` can run a separate action.
 - Set `destroyOnHide` on the group or an item to unmount closed content after its transition. Reopening during the transition preserves the content.

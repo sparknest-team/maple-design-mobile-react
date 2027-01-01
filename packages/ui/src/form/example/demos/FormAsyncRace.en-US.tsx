@@ -69,13 +69,13 @@ export default function FormAsyncRace() {
         onModelChange={next => setModel({ name: String(next.name ?? "") })}>
         {mounted && <MpForm.Item field="name" label="Username" htmlFor={inputId} rules={rule} validateTrigger={[]} feedback>
           <MpInput id={inputId} value={model.name} placeholder="Enter admin"
-            onValueChange={name => setModel({ name: name ?? "" })}/>
+            onChange={name => setModel({ name: name ?? "" })}/>
         </MpForm.Item>}
       </MpForm>
       <MpSpace wrap style={{ marginBlockEnd: 12 }}>
-        <MpCheckbox checked={disabled} editMode="direct" onValueChange={v => setDisabled(v === true)}>Disable form</MpCheckbox>
-        <MpCheckbox checked={readOnly} editMode="direct" onValueChange={v => setReadOnly(v === true)}>Make form read-only</MpCheckbox>
-        <MpCheckbox checked={mounted} editMode="direct" onValueChange={v => setMounted(v === true)}>Mount username field</MpCheckbox>
+        <MpCheckbox checked={disabled} editMode="direct" onChange={v => setDisabled(v === true)}>Disable form</MpCheckbox>
+        <MpCheckbox checked={readOnly} editMode="direct" onChange={v => setReadOnly(v === true)}>Make form read-only</MpCheckbox>
+        <MpCheckbox checked={mounted} editMode="direct" onChange={v => setMounted(v === true)}>Mount username field</MpCheckbox>
       </MpSpace>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
         <MpButton disabled={!mounted} onClick={() => void validate(false)}>Validate username</MpButton>

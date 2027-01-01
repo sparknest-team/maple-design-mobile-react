@@ -6,7 +6,8 @@ import { notifyService } from "../_utils/notify-service";
 import { fieldsetDisablesControl, useFieldsetDisabled } from "../_utils/use-fieldset-disabled";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref, type ReactNode } from "react";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { fieldDefaults } from "../locale/defaults/field";
+import { useI18n } from "../locale/runtime";
 import { FieldEditor, type EditorEvent, type EditorOptions, type FieldEditorHandle } from "../_components/FieldEditor";
 import { fieldReadClass } from "../_components/field-edit-mode";
 import { SelectedOptions } from "../_components/SelectedOptions";
@@ -35,7 +36,7 @@ export interface CascaderExpose {
   blur(): void;
   refresh(): Promise<void>;
 }
-export interface CascaderProps extends Omit<CascaderPanelStateProps, "value" | "defaultValue" | "onChange" | "onValueChange" | "options">, EditorOptions<FieldValue>, CascaderSearchProps, CascaderFieldAppearance, CascaderFieldEvents {
+export interface CascaderProps extends Omit<CascaderPanelStateProps, "value" | "defaultValue" | "onChange" | "options">, EditorOptions<FieldValue>, CascaderSearchProps, CascaderFieldAppearance, CascaderFieldEvents {
   triggerProps?: Partial<TriggerProps>;
   openTriggerTarget?: "field" | "icon";
   autoFitPopupWidth?: boolean;
@@ -52,7 +53,6 @@ export interface CascaderProps extends Omit<CascaderPanelStateProps, "value" | "
   value?: FieldValue;
   defaultValue?: FieldValue;
   onChange?: (value: FieldValue) => void;
-  onValueChange?: (value: FieldValue) => void;
   disabled?: boolean;
   readOnly?: boolean;
   readPretty?: boolean;
@@ -88,7 +88,7 @@ const CascaderField = forwardRef<CascaderExpose,CascaderProps>((props,ref) => {
   }, [maxTagCount, searchDelay]);
   const group = useDecoratedInputGroup({ ...props, hint: props.hint ?? cascaderProps.hint.default });
   const [local, setLocal] = useState<FieldValue>(() => props.defaultValue !== undefined ? props.defaultValue : (props.multiple ? [] : props.pathMode ? undefined : ""));
-  const controlled = Object.hasOwn(props, "value");
+  const controlled = props.value !== undefined;
   const value = controlled ? props.value : local;
   const latestValue = useRef(value);
   useLayoutEffect(() => { latestValue.current = value; });
@@ -102,7 +102,7 @@ const CascaderField = forwardRef<CascaderExpose,CascaderProps>((props,ref) => {
   const disabledByFieldset = useFieldsetDisabled(reference);
   const blockedByFieldset = disabledByFieldset || !reference;
   const source = useOptionSource(props.options, blockedByFieldset || !!(group.disabled || (props.readPretty ?? settings.readPretty)), props.onLoadError);
-  const { t } = useI18n();
+  const { t } = useI18n(fieldDefaults);
   const editor = useRef<FieldEditorHandle>(null);
   const activateOption = useRef<((origin: HTMLElement) => boolean) | null>(null);
   const sourceRef = useRef(source);
@@ -180,7 +180,6 @@ const CascaderField = forwardRef<CascaderExpose,CascaderProps>((props,ref) => {
       latestValue.current = next;
       setLocal(next);
     }
-    props.onValueChange?.(next);
     props.onChange?.(next);
     settings.notify?.("change");
   }

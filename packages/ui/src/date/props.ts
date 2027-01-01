@@ -28,7 +28,7 @@ export const datePickerProps = {
   elevation: { type: [Boolean, Number], default: false },
   shortcutsPosition: { type: String, default: "bottom" }, previewShortcut: { type: Boolean, default: true },
   readonly: Boolean, disabled: inherited, disableConfirm: { type: Boolean, default: true },
-  onSelect: Function, onValueChange: Function, onChange: Function, onConfirm: Function, onPickerValueUpdate: Function, onPickerValueChange: Function, onSelectShortcut: Function,
+  onSelect: Function, onChange: Function, onConfirm: Function, onPickerValueChange: Function, onSelectShortcut: Function,
 } as const satisfies Partial<Record<keyof DatePickerProps, unknown>>;
 
 const { onConfirm: _onConfirm, ...fieldPanelProps } = datePickerProps;

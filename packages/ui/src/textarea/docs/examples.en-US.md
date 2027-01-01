@@ -10,7 +10,7 @@ A multiline plain-text editor for comments, feedback, and other longer content.
 
 Use `value` for a controlled value and `defaultValue` for an uncontrolled initial value.
 
-`modelModifiers={{ trim: true }}` trims `onValueChange` during input, while `onInput` reports the original text after length normalization. An uncontrolled editor may retain surrounding whitespace while editing and normalizes its local display on commit; committing does not repeat the same model proposal already reported. Controlled display follows the final parent value, and `onCommit` still denotes a commit.
+`modelModifiers={{ trim: true }}` trims `onChange` during input, while `onInput` reports the original text after length normalization. An uncontrolled editor may retain surrounding whitespace while editing and normalizes its local display on commit; committing does not repeat the same model proposal already reported. Controlled display follows the final parent value, and `onCommit` still denotes a commit.
 
 Default length counts UTF-16 code units (an emoji usually uses 2). Default truncation never splits a valid surrogate pair; a character that does not fit is omitted entirely. For grapheme-cluster counting and slicing, provide matching `wordLength` and `wordSlice` functions; custom slicing remains application-controlled.
 
@@ -81,7 +81,7 @@ Auto sizing converts the measured box to the actual CSS box model, counting padd
 
 ### Body and event contract
 
-Input notifies `input → onValueChange`. Clearing notifies `clear → input → onValueChange → onCommit` once each, with one corresponding Form notification. Clearing is blocked while readonly, disabled or composing. Rejected controlled proposals restore the native content, including input types without cursor APIs.
+Input notifies `input → onChange`. Clearing notifies `clear → input → onChange → onCommit` once each, with one corresponding Form notification. Clearing is blocked while readonly, disabled or composing. Rejected controlled proposals restore the native content, including input types without cursor APIs.
 
 <demo src="../example/demos/TextareaEventLog.en-US.tsx"></demo>
 

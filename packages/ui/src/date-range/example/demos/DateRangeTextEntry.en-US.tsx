@@ -11,7 +11,7 @@ export default function DateRangeTextEntry() {
     <MpSpace direction="column" size="md">
       <p>Type DD/MM/YYYY and press Enter or blur to commit. Invalid or out-of-range input restores the saved value.</p>
       <MpSpace align="center">
-        <MpSwitch editMode="direct" aria-label="Panel selection only" value={panelOnly} onValueChange={next => setPanelOnly(next === true)} />
+        <MpSwitch editMode="direct" aria-label="Panel selection only" value={panelOnly} onChange={next => setPanelOnly(next === true)} />
         <span>Panel only: {String(panelOnly)}</span>
       </MpSpace>
       <MpDateRange
@@ -19,7 +19,7 @@ export default function DateRangeTextEntry() {
         aria-label="Delivery date range"
         placeholder={["Start date", "End date"]}
         value={range}
-        onValueChange={setRange}
+        onChange={setRange}
         format="DD/MM/YYYY"
         valueFormat="YYYY-MM-DD"
         disabled={[true, false]}

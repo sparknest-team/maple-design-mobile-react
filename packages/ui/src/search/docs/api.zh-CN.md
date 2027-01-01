@@ -51,14 +51,13 @@
 | `buttonIcon` | `ReactNode` | 主搜索按钮内的自定义图标节点。 |
 | `buttonContent` | `ReactNode` | 主搜索按钮内的完整自定义内容。 |
 | `loadingIcon` | `ReactNode` | 自定义加载态指示图标。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空按钮内容。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义清空按钮内容。 |
 | `renderRead` | `(scope: { value: string \| null; text: string }) => ReactNode` | 自定义 `readPretty` 阅读态展示内容。 |
 
 ### Search Events
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | 查询文本请求更新时触发，接收建议的新值。 |
 | `onFieldChange` | `(field: string) => void` | 切换搜索范围字段时触发。 |
 | `onModelChange` | `(model: Record<string, unknown>) => void` | 关联业务模型对象更新时触发。 |
 | `onInput` | `(value: string, event: Event) => void` | 用户键入文本时实时触发。 |
@@ -84,7 +83,6 @@
 ```ts
 import {
   Search,
-  type SearchActionType,
   type SearchEditMode,
   type SearchEmits,
   type SearchExpose,
@@ -99,8 +97,7 @@ import {
 
 ```ts
 export type SearchEditMode = "direct" | "popup"
-export type SearchActionType = "cancel" | "search"
-export type SearchShape = ControlShape
+export type SearchShape = "default" | "round"
 ```
 
 ### SearchField
@@ -120,13 +117,13 @@ export type SearchShape = ControlShape
 | `model` | 当前字段查询模型对象。 | `Record<string, unknown> \| undefined` |
 | `recentSearches` | 经修剪空白、去空、去重并截断后的下一份搜索历史列表。 | `string[]` |
 
-输入事件约定：编辑键入时先触发 `onInput`，再触发 `onValueChange`（及绑定 `model` 时的 `onModelChange`）；失焦提交仅在值实际发生变化时触发 `onChange` 与 `onCommit`。点击清空依次触发 `onClear → onInput → onValueChange → onChange / onCommit`（各一次，并同步提议一次 `onModelChange`），不会自动执行 `onSearch`。按 `Enter` 会等待内部 `Input` 提交及受控状态回填完成后再生成 `SearchResult`；若父组件拒绝了修剪（trim）提议，`onSearch` 仍读取实际生效的受控值。
+输入事件约定：编辑键入时先触发 `onInput`，再实时触发 `onChange`（及绑定 `model` 时的 `onModelChange`）；回车或失焦确认提交时仅在值实际发生变化时触发 `onCommit`。点击清空依次触发 `onClear → onInput → onChange → onCommit`（各一次，并同步提议一次 `onModelChange`），不会自动执行 `onSearch`。按 `Enter` 会等待内部 `Input` 提交及受控状态回填完成后再生成 `SearchResult`；若父组件拒绝了修剪（trim）提议，`onSearch` 仍读取实际生效的受控值。
 
 ## 受控模型协议
 
 关键词取值优先级为 `value` > `model[当前 field]` > 非受控 `defaultValue`。传入 `model` 且存在当前 `field` 时，缺失或为 `null` / `undefined` 的字段值显示为空字符串 `""`；同时受控绑定 `value`、`field` 与 `model` 时，请在父组件中保持三者一致。受控 `field` 优先于 `defaultField` 和 `fields` 首项，内部逻辑不会强制覆盖受控属性。
 
-`model` **不会被原地修改**。每次逻辑更新都会通过 `onModelChange` 发出一份浅拷贝新对象：将 `fields` 中声明的其他字段置为 `undefined`，保留未在 `fields` 中声明的业务属性，并将新关键词写入当前字段。切换搜索字段仅产生一次 `onFieldChange → onValueChange("") → onModelChange → onChange("") → onCommit("")` 序列。父组件可以拒绝受控提议；按 `Enter`、点击搜索按钮或点击历史词条发起搜索时，组件都会在当轮状态更新完成后读取实际生效的 `field`、`value` 和 `model`。
+`model` **不会被原地修改**。每次逻辑更新都会通过 `onModelChange` 发出一份浅拷贝新对象：将 `fields` 中声明的其他字段置为 `undefined`，保留未在 `fields` 中声明的业务属性，并将新关键词写入当前字段。切换搜索字段仅产生一次 `onFieldChange → onChange("") → onModelChange → onCommit("")` 序列。父组件可以拒绝受控提议；按 `Enter`、点击搜索按钮或点击历史词条发起搜索时，组件都会在当轮状态更新完成后读取实际生效的 `field`、`value` 和 `model`。
 
 搜索历史不会按当前输入过滤，也不会在组件内部持久化；`onSearch` 返回的 `recentSearches` 统一对关键词执行 `trim`、剔除空项、去重并按 `maxSearchHistoryCount` 截断。空关键词不会写入历史，非有限或负数的 `maxSearchHistoryCount` 按 `0` 处理。清空操作不触发 `onSearch`；取消操作提议空字符串 `""` 并触发 `onCancel`、`onChange` 与 `onCommit`，同样不提交搜索。
 

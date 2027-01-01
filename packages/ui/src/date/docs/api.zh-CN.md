@@ -2,7 +2,7 @@
 
 从 `@maple-design/ui-react/date` 导入 `Date`、`DatePicker` 及其属性类型（`DateProps`、`DatePickerProps`、`DateInstance`），从 `@maple-design/ui-react/date/style` 导入组件样式。
 
-字段只要显式传入 `value` 属性即进入受控模式（即使值为 `undefined`）；非受控用法需省略 `value` 并设置 `defaultValue`。启用 `showTime` 后，在日历或滚轮中仅更改日期时仍保留原有的时、分、秒与毫秒。
+传入已定义的 `value`（`value !== undefined`，受控空值可用 `null`）即进入受控模式；非受控用法需省略 `value` 并设置 `defaultValue`。启用 `showTime` 后，在日历或滚轮中仅更改日期时仍保留原有的时、分、秒与毫秒。
 
 ### Date Props
 
@@ -56,7 +56,7 @@
 | --- | --- | --- |
 | `renderSelected` | `() => ReactNode` | 自定义字段内已选日期展示内容。 |
 | `renderSuffixIcon` | `(scope: { focus: boolean; popupOpen: boolean }) => ReactNode` | 自定义字段尾部日历/展开图标。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空图标控件，需透传 `scope.buttonProps`。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义清空图标控件，需透传 `scope.buttonProps`。 |
 | `renderRead` | `(scope: { value: DateSelection; text: string }) => ReactNode` | 自定义 `readPretty` 阅读态展示内容。 |
 | `prefix` | `ReactNode` | 直输字段前置装饰内容。 |
 | `suffix` | `ReactNode` | 直输字段后置装饰内容。 |
@@ -67,7 +67,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: DateSelection) => void` | 已提交模型值变化时触发。 |
 | `onChange` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | 已提交值发生变更时触发，同时提供解析后的 `Date` 对象与格式化字符串。 |
 | `onSelect` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | 面板内选择草稿变化或手输候选生效时触发。 |
 | `onOpenChange` | `(open: boolean) => void` | 编辑层请求展开或关闭时触发。 |
@@ -131,11 +130,9 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: DateSelection) => void` | 模型值提交更新时触发。 |
 | `onChange` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | 已提交值发生改变时触发。 |
 | `onSelect` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | 选择草稿变动时触发；若在回调内同步卸载选择器，尚未提交的选择会自动取消。 |
 | `onConfirm` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | 有效确认提交完成时触发。 |
-| `onPickerValueUpdate` | `(value: DateSelection) => void` | 日历视口导航翻页时首先触发，传入拟展示的新视口值。 |
 | `onPickerValueChange` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | 日历视口切换时触发，提供视口日期对象与格式化文本。 |
 | `onSelectShortcut` | `(shortcut: DateShortcut) => void` | 成功激活某个有效快捷项时触发。 |
 
@@ -167,7 +164,7 @@ import {
   type DateShortcut,
   type DateShortcutsPosition,
   type DateSide,
-  type DateSuffixIconScope,
+  type DateSuffixIconSlotProps,
   type DateType,
   type DateValue,
   type DateValueOptions,

@@ -10,13 +10,13 @@ export default function FormInheritance() {
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       <MpCheckbox
         checked={disabled}
-        onValueChange={(next) => setDisabled(next === true)}
+        onChange={(next) => setDisabled(next === true)}
       >
         Disable form
       </MpCheckbox>
       <MpCheckbox
         checked={readonly}
-        onValueChange={(next) => setReadonly(next === true)}
+        onChange={(next) => setReadonly(next === true)}
       >
         Read-only form
       </MpCheckbox>
@@ -24,14 +24,14 @@ export default function FormInheritance() {
         <MpFormItem field="quantity" label="Inherited state">
           <MpInputNumber
             value={model.quantity}
-            onValueChange={setQuantity}
+            onChange={setQuantity}
             clearable
           />
         </MpFormItem>
         <MpFormItem field="editable" label="Explicit override">
           <MpInputNumber
             value={model.editable}
-            onValueChange={setEditable}
+            onChange={setEditable}
             disabled={false}
             readOnly={false}
             size="sm"

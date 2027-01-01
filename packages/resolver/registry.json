@@ -442,6 +442,8 @@
   ["MpListItem",["@maple-design/ui-react/list","_ListItemComponent","@maple-design/ui-react/list/style"]],
   ["MpLoading",["@maple-design/ui-react/loading","_LoadingComponent","@maple-design/ui-react/loading/style"]],
   ["MpLocaleProvider",["@maple-design/ui-react/locale-provider","_LocaleProviderComponent",null]],
+  ["MpMap",["@maple-design/ui-react/map","_MapComponent","@maple-design/ui-react/map/style"]],
+  ["MpMapSelect",["@maple-design/ui-react/map","_MapSelectComponent","@maple-design/ui-react/map/style"]],
   ["MpMention",["@maple-design/ui-react/mention","_MentionComponent","@maple-design/ui-react/mention/style"]],
   ["MpMenu",["@maple-design/ui-react/menu","_MenuComponent","@maple-design/ui-react/menu/style"]],
   ["MpMenuOption",["@maple-design/ui-react/menu","_MenuOptionComponent","@maple-design/ui-react/menu/style"]],

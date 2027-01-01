@@ -69,7 +69,7 @@ export function SubmitPanel() {
       <Input
         placeholder="输入巡检站点"
         value={station}
-        onValueChange={(next) => setStation(next ?? "")}
+        onChange={(next) => setStation(next ?? "")}
       />
       <Button
         status="primary"

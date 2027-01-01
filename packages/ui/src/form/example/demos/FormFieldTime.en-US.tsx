@@ -40,18 +40,18 @@ export default function FormFieldTime() {
         <MpForm.Item layout="vertical" label="Field presentation">
           <MpRadioGroup aria-label="Field presentation" options={presentations}
             variant="enclosed" size="sm" value={editMode} editMode="direct"
-            onValueChange={mode => {
+            onChange={mode => {
               if (mode === "direct" || mode === "popup") setEditMode(mode);
             }}/>
         </MpForm.Item>
         <MpForm model={model} editMode={editMode}>
           <MpForm.Item field="time" label="Time">
             <MpTime value={model.time} format="HH:mm" inputEditable
-              onValueChange={time => setModel(previous => ({ ...previous, time }))}/>
+              onChange={time => setModel(previous => ({ ...previous, time }))}/>
           </MpForm.Item>
           <MpForm.Item field="times" label="Time range">
             <MpTimeRange value={model.times} format="HH:mm" inputEditable
-              onValueChange={times => setModel(previous => ({ ...previous, times }))}/>
+              onChange={times => setModel(previous => ({ ...previous, times }))}/>
           </MpForm.Item>
         </MpForm>
         <pre aria-label="Current model" style={outputStyle}>{JSON.stringify(model, null, 2)}</pre>

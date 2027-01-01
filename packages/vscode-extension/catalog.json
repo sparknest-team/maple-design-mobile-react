@@ -2215,6 +2215,16 @@
     "symbol": "_LocaleProviderComponent"
   },
   {
+    "name": "MpMap",
+    "path": "@maple-design/ui-react/map",
+    "symbol": "_MapComponent"
+  },
+  {
+    "name": "MpMapSelect",
+    "path": "@maple-design/ui-react/map",
+    "symbol": "_MapSelectComponent"
+  },
+  {
     "name": "MpMention",
     "path": "@maple-design/ui-react/mention",
     "symbol": "_MentionComponent"

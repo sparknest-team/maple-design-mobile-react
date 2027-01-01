@@ -11,7 +11,7 @@ export default function TabBarLabels() {
   return (
     <>
       <p>选中标签加粗，点击标签查看变化。</p>
-      <MpTabBar aria-label="应用导航" value={active} onValueChange={setActive}>
+      <MpTabBar aria-label="应用导航" value={active} onChange={setActive}>
         {tabs.map((tab) => (
           <MpTabBar.Item key={tab.name} name={tab.name}>
             {({ active: selected }) => <span style={{ fontWeight: selected ? 700 : 400 }}>{tab.label}</span>}

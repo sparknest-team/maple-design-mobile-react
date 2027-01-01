@@ -127,7 +127,7 @@
 
 ### 候选高亮与表单数据流
 
-初始 `form.city` 为 `undefined`。打开面板只激活候选行，不触发 `onValueChange` 或 `onChange`，表单仍为空。`direct`（`inline`）点击选项或按 Enter 后提交；`popup` 在面板内选择只是草稿，确认后才提交，取消不改变表单。两个示例分别显示已提交值、更新次数和真实事件日志；日志按最新在前排列。
+初始 `form.city` 为 `undefined`。打开面板只激活候选行，不触发 `onChange` 或 `onChange`，表单仍为空。`direct`（`inline`）点击选项或按 Enter 后提交；`popup` 在面板内选择只是草稿，确认后才提交，取消不改变表单。两个示例分别显示已提交值、更新次数和真实事件日志；日志按最新在前排列。
 
 <demo src="../example/demos/SelectSelectionDataFlow.zh-CN.tsx"></demo>
 

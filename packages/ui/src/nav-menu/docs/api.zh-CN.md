@@ -68,23 +68,22 @@
 
 | 属性 | 参数 / 类型 | 说明 |
 | --- | --- | --- |
-| `label` | `ReactNode \| ((context: NavMenuRenderContext) => ReactNode)` | 入口按钮显示的标题内容。 |
+| `label` | `NavMenuContent` | 入口按钮显示的标题内容。 |
 | `children` | `ReactNode \| ((scope: NavMenuItemSlotProps) => ReactNode)` | 自定义入口触发内容或基于 `{ value, selectedOption, active, open, select, close }` 渲染。 |
 | `renderLabel` | `(scope: NavMenuItemSlotProps) => ReactNode` | 根据入口状态上下文自定义入口标签。 |
 | `renderIcon` | `(scope: NavMenuItemSlotProps) => ReactNode` | 根据入口状态上下文自定义入口右侧指示图标。 |
 | `renderContent` | `(scope: NavMenuItemSlotProps) => ReactNode` | 自定义下拉面板完整内容，可通过 `scope.select` 与 `scope.close` 提交选择并收起。 |
-| `renderOptionLabel` | `(scope: NavMenuRenderContext) => ReactNode` | 根据 `{ option, active, expanded, level }` 自定义面板内候选项标签。 |
-| `renderOptionIcon` | `(scope: NavMenuRenderContext) => ReactNode` | 根据 `{ option, active, expanded, level }` 自定义面板内候选项前置图标。 |
-| `renderOptionExtra` | `(scope: NavMenuRenderContext) => ReactNode` | 根据 `{ option, active, expanded, level }` 自定义面板内候选项尾部内容。 |
+| `renderOptionLabel` | `(scope: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode` | 根据 `{ option, active, expanded, level }` 自定义面板内候选项标签。 |
+| `renderOptionIcon` | `(scope: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode` | 根据 `{ option, active, expanded, level }` 自定义面板内候选项前置图标。 |
+| `renderOptionExtra` | `(scope: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode` | 根据 `{ option, active, expanded, level }` 自定义面板内候选项尾部内容。 |
 
 ### NavMenuItem Events
 
-选择候选项时，依次触发 `onValueChange`、`onChange`，最后触发 `onSelect`。
+选择候选项时，依次触发 `onChange`，最后触发 `onSelect`。
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: NavMenuKey \| null) => void` | 请求更新入口选中值时首先触发。 |
-| `onChange` | `(value: NavMenuKey \| null) => void` | 入口选中值变化通知，在 `onValueChange` 之后、`onSelect` 之前触发。 |
+| `onChange` | `(value: NavMenuKey \| null) => void` | 入口选中值变化通知，在 `onSelect` 之前触发。 |
 | `onSelect` | `(value: NavMenuKey \| null, option?: NavMenuOption, event?: Event) => void` | 选中候选项时触发，携带键值、原始选项对象（若存在）及触发事件。 |
 | `onOpenChange` | `(open: boolean) => void` | 当前入口面板展开状态请求变更时触发。 |
 
@@ -111,15 +110,12 @@ import {
   type NavMenuItemProps,
   type NavMenuItemSlotProps,
   type NavMenuKey,
-  type NavMenuMode,
   type NavMenuOption,
-  type NavMenuPopupLayout,
   type NavMenuProps,
-  type NavMenuRenderContext,
 } from '@maple-design/ui-react'
 ```
 
-`NavMenuKey` 为 `string | number`。`NavMenuOption` 包含 `key`、`label`、`icon`、`extra`、`children`、`disabled`、`show`、`props`，且 `type` 支持 `'item' | 'group' | 'divider'`；`label`、`icon`、`extra` 均支持传入 `ReactNode` 或接收 `NavMenuRenderContext` 的渲染函数。数字 `0` 和空字符串 `""` 均为有效 `key`；普通 `'item'` 节点缺少 `key` 或存在重复 `key` 时会抛出错误。`disabled` 状态向子孙节点继承，`show: false` 的隐藏项及其子树不会渲染。上述类型均从 `@maple-design/ui-react` 导出。
+`NavMenuKey` 为 `string | number`。`NavMenuOption` 包含 `key`、`label`、`icon`、`extra`、`children`、`disabled`、`show`、`props`，且 `type` 支持 `'item' | 'group' | 'divider'`；`label`、`icon`、`extra` 均支持传入 `NavMenuContent`（`ReactNode` 或接收 `{ option, active, expanded, level }` 的渲染函数）。数字 `0` 和空字符串 `""` 均为有效 `key`；普通 `'item'` 节点缺少 `key` 或存在重复 `key` 时会抛出错误。`disabled` 状态向子孙节点继承，`show: false` 的隐藏项及其子树不会渲染。上述类型均从 `@maple-design/ui-react` 导出。
 
 ## 阅读方向与键盘交互
 

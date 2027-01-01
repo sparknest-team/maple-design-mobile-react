@@ -15,7 +15,7 @@ it.each([true, false])("runs the guard for an immediate single clear on a requir
       <Form.Item field="port" label="Port" required>
         <Select editMode="popup" defaultOpen clearable value={model.port}
           options={["North", { value: "", label: "Any port" }]}
-          beforeCommit={guard} onChange={change} onValueChange={port => setModel({ port })} />
+          beforeCommit={guard} onChange={(port, ev) => { setModel({ port }); change(port, ev); }} />
       </Form.Item>
       <output>{String(model.port)}</output>
     </Form>;
@@ -147,7 +147,7 @@ it("ignores Enter when a popup key callback removes the highlighted option", asy
   function Owner() {
     const [removed, setRemoved] = useState(false);
     return <Select editMode="popup" defaultOpen filterable options={removed ? ["South"] : ["North", "South"]}
-      onValueChange={change} onKeyDown={event => {
+      onChange={change} onKeyDown={event => {
         if (!removed && event.key === "Enter") flushSync(() => setRemoved(true));
       }} />;
   }
@@ -156,7 +156,7 @@ it("ignores Enter when a popup key callback removes the highlighted option", asy
   await act(async () => { fireEvent.keyDown(search, { key: "Enter" }); });
   expect(change).not.toHaveBeenCalled();
   await act(async () => { fireEvent.keyDown(search, { key: "Enter" }); });
-  expect(change).toHaveBeenCalledExactlyOnceWith("South");
+  expect(change.mock.calls.map(([v]) => v)).toEqual(["South"]);
 });
 
 it("uses the cleared draft for subsequent popup choices and enforces the limit", async () => {
@@ -197,7 +197,7 @@ it("discards an immediate popup clear when its empty factory replaces the select
   function Owner() {
     const [value, setValue] = useState("first");
     return <Select editMode="popup" open value={value} options={options} clearable needConfirm={false}
-      emptyValue={() => { flushSync(() => setValue("second")); return null; }} onValueChange={publish} />;
+      emptyValue={() => { flushSync(() => setValue("second")); return null; }} onChange={publish} />;
   }
   const view = render(<Owner />);
   fireEvent.click(within(view.getByRole("dialog")).getByRole("button", { name: "清空" }));
@@ -221,7 +221,7 @@ it.each([
       defaultValue={["harbor", "reserved"]} emptyValue={null} options={options}
       filterable={{retainInputValue: true}} inputValue={controlled ? query : undefined}
       searchDelay={10} onSearch={search} onInputValueChange={next => { queryChange(next); setQuery(next); }}
-      onClear={clear} onValueChange={published} />;
+      onClear={clear} onChange={published} />;
   }
 
   vi.useFakeTimers();
@@ -249,7 +249,7 @@ it.each([
     expect(search).toHaveBeenCalledExactlyOnceWith("Har");
 
     await act(async () => { fireEvent.click(actions.getByRole("button", {name: /确定|确认|confirm/i})); });
-    expect(published).toHaveBeenCalledExactlyOnceWith(result);
+    expect(published.mock.calls.map(([v]) => v)).toEqual([result]);
   } finally {
     vi.useRealTimers();
   }
@@ -267,7 +267,7 @@ it.each([
       value={value} options={[{ value: "north", label: "Harbor North" }, { value: "south", label: "Harbor South" }]}
       filterable={{ retainInputValue: true }} inputValue={query}
       onInputValueChange={next => { queryChanged(next); setQuery(next); }}
-      onValueChange={selected} onClear={event => {
+      onChange={selected} onClear={event => {
         cleared(event);
         if (callback === "onClear") flushSync(() => setValue(["south"]));
       }}
@@ -298,7 +298,7 @@ it.each(["footer", "details"] as const)("keeps options disabled by the %s clear 
     const [disabled, setDisabled] = useState(false);
     return <Select editMode="popup" open multiple needConfirm clearable aria-label="Routes"
       options={[{ value: "north", label: "North", disabled }, { value: "south", label: "South" }]}
-      defaultValue={["north", "south"]} onValueChange={updated} onClear={clear}
+      defaultValue={["north", "south"]} onChange={updated} onClear={clear}
       emptyValue={() => { flushSync(() => setDisabled(true)); return null; }} />;
   }
   const view = render(<Owner />);
@@ -314,5 +314,5 @@ it.each(["footer", "details"] as const)("keeps options disabled by the %s clear 
   expect(panel.getByRole("option", { name: "South" }).getAttribute("aria-selected")).toBe("false");
   if (surface === "details") actions = within(view.getByRole("dialog", { name: "已选 1 个" }));
   await act(async () => { fireEvent.click(actions.getByRole("button", { name: /确认|确定|Confirm/i })); });
-  expect(updated).toHaveBeenCalledExactlyOnceWith(["north"]);
+  expect(updated.mock.calls.map(([v]) => v)).toEqual([["north"]]);
 });

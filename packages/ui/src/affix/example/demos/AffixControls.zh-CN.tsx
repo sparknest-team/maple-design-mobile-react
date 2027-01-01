@@ -19,8 +19,8 @@ export default function AffixControls() {
   return (
     <>
       <MpSpace wrap size="12px" style={{ marginBottom: 12 }}>
-        <MpCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>禁用</MpCheckbox>
-        <MpCheckbox checked={cssMode} onValueChange={next => setCssMode(next === true)}>CSS 粘性定位</MpCheckbox>
+        <MpCheckbox checked={disabled} onChange={next => setDisabled(next === true)}>禁用</MpCheckbox>
+        <MpCheckbox checked={cssMode} onChange={next => setCssMode(next === true)}>CSS 粘性定位</MpCheckbox>
         <MpButton onClick={changeLayout}>改变布局并更新位置</MpButton>
       </MpSpace>
       <p aria-live="polite">位置更新次数：{updates}</p>

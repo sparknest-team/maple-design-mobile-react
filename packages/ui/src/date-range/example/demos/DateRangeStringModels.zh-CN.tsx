@@ -18,7 +18,7 @@ export default function DateRangeStringModels() {
         editMode="popup"
         aria-label="日期字符串"
         value={date}
-        onValueChange={setDate}
+        onChange={setDate}
         format="YYYY-MM-DD"
         valueFormat="YYYY-MM-DD"
       />
@@ -28,7 +28,7 @@ export default function DateRangeStringModels() {
         aria-label="月份字符串"
         type="month"
         value={month}
-        onValueChange={setMonth}
+        onChange={setMonth}
         format="YYYY-MM"
         valueFormat="YYYY-MM"
       />
@@ -39,7 +39,7 @@ export default function DateRangeStringModels() {
         interactiveMode="picker"
         dateFields={monthDayFields}
         value={hiddenYearDate}
-        onValueChange={setHiddenYearDate}
+        onChange={setHiddenYearDate}
         format="MM-DD"
         valueFormat="YYYY-MM-DD"
       />
@@ -51,7 +51,7 @@ export default function DateRangeStringModels() {
         rangeGrouping="endpoint"
         dateFields={monthDayFields}
         value={hiddenYearRange}
-        onValueChange={setHiddenYearRange}
+        onChange={setHiddenYearRange}
         format="MM-DD"
         valueFormat="YYYY-MM-DD"
       />
@@ -63,7 +63,7 @@ export default function DateRangeStringModels() {
         rangeGrouping="endpoint"
         dateFields={monthDayFields}
         value={range}
-        onValueChange={setRange}
+        onChange={setRange}
         format="MM-DD"
         valueFormat="MM-DD"
       />

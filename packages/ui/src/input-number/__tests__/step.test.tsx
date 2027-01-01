@@ -19,7 +19,7 @@ it.each(["readonly", "fieldset", "limit", "controlled value"] as const)(
       const [focused, setFocused] = useState(false);
       return <fieldset><InputNumber editMode="direct" value={focused && state === "controlled value" ? 7 : 2}
         max={focused && state === "limit" ? 2 : undefined} readOnly={focused && state === "readonly"}
-        plus="Increase quantity" onValueChange={updates} onStep={stepped}
+        plus="Increase quantity" onChange={updates} onStep={stepped}
         onFocus={event => {
           if (state === "fieldset") {
             const fieldset = (event.currentTarget as HTMLElement).closest("fieldset") as HTMLFieldSetElement;
@@ -34,7 +34,7 @@ it.each(["readonly", "fieldset", "limit", "controlled value"] as const)(
     fireEvent.click(increase, { detail: 0 });
 
     const expected = state === "controlled value" ? [[8]] : [];
-    expect(updates.mock.calls).toEqual(expected);
+    expect(updates.mock.calls.map(([next]) => [next])).toEqual(expected);
     expect(stepped.mock.calls.map(([next]) => [next])).toEqual(expected);
   },
 );

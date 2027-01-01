@@ -27,12 +27,12 @@ export default function AsyncDevices() {
     <MpSpace direction="column" align="stretch" size={16}>
       <MpFormItem layout="vertical" size="sm" label="展示方式">
         <MpRadioGroup aria-label="展示方式" style={{ width: 200 }} size="sm" variant="enclosed"
-          value={mode} onValueChange={next => setMode(next === "direct" ? "direct" : "popup")}
+          value={mode} onChange={next => setMode(next === "direct" ? "direct" : "popup")}
           options={[{ label: "直接编辑", value: "direct" }, { label: "弹窗编辑", value: "popup" }]} />
       </MpFormItem>
       <MpButton onClick={load}>加载设备树</MpButton>
       <MpCascader editMode={mode} pathMode filterable clearable fieldNames={fieldNames}
-        value={value} onValueChange={setValue} options={options} loading={loading} placeholder="选择设备路径" />
+        value={value} onChange={setValue} options={options} loading={loading} placeholder="选择设备路径" />
       <p>已提交路径：{typeof value === "string" ? value : JSON.stringify(value, null, 2)}。标签与 ID 分离，异步加载后自动回显。</p>
     </MpSpace>
   );

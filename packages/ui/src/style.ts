@@ -92,3 +92,4 @@ import "./floating-panel/style";
 import "./fab/style";
 import "./picker/style";
 import "./people-select/style";
+import "./map/style";

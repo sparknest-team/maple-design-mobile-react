@@ -16,7 +16,7 @@ afterEach(cleanup);
 it("restores the uncontrolled radio model after native reset and preserves controlled choices", async () => {
   const change = vi.fn();
   const fixture = (value: string) => <form aria-label="Delivery">
-    <Radio.Group name="speed" defaultValue="standard" onValueChange={change}>
+    <Radio.Group name="speed" defaultValue="standard" onChange={change}>
       <Radio value="standard">Standard</Radio>
       <Radio value="express">Express</Radio>
     </Radio.Group>
@@ -38,9 +38,9 @@ it("restores the uncontrolled radio model after native reset and preserves contr
   expect(new FormData(form).get("method")).toBe("locker");
   expect(new FormData(form).get("speed")).toBe("standard");
   expect([standard.checked, standard.tabIndex, express.checked, express.tabIndex]).toEqual([true, 0, false, -1]);
-  expect(change.mock.calls).toEqual([["express"]]);
+  expect(change.mock.calls.map(([v]) => v)).toEqual(["express"]);
   fireEvent.click(express);
-  expect(change.mock.calls).toEqual([["express"], ["express"]]);
+  expect(change.mock.calls.map(([v]) => v)).toEqual(["express", "express"]);
 });
 
 it("does not select an option owned by another form during a group reset", async () => {
@@ -48,7 +48,7 @@ it("does not select an option owned by another form during a group reset", async
   const view = render(<>
     <form id="delivery" aria-label="Delivery" />
     <form id="pickup" aria-label="Pickup" />
-    <Radio.Group name="speed" defaultValue="standard" onValueChange={change}>
+    <Radio.Group name="speed" defaultValue="standard" onChange={change}>
       <Radio form="delivery" value="standard">Standard</Radio>
       <Radio form="pickup" value="locker">Locker</Radio>
     </Radio.Group>
@@ -64,19 +64,19 @@ it("does not select an option owned by another form during a group reset", async
   expect(new FormData(pickup).get("speed")).toBeNull();
   await act(async () => delivery.reset());
   expect(new FormData(delivery).get("speed")).toBe("standard");
-  expect(change.mock.calls).toEqual([["locker"]]);
+  expect(change.mock.calls.map(([v]) => v)).toEqual(["locker"]);
 });
 
 it.each([false, true])("uses the accepted value for successive radio selections (controlled=%s)", controlled => {
   const a = createRef<RadioInstance>(), b = createRef<RadioInstance>(), single = createRef<RadioInstance>();
   const change = vi.fn(), changeSingle = vi.fn();
   render(<>
-    <Radio.Group value={controlled ? "a" : undefined} defaultValue="a" onValueChange={change}>
+    <Radio.Group value={controlled ? "a" : undefined} defaultValue="a" onChange={change}>
       <Radio ref={a} value="a">A</Radio>
       <Radio ref={b} value="b">B</Radio>
     </Radio.Group>
-    <Radio ref={single} value={0} modelValue={controlled ? null : undefined}
-      onValueChange={changeSingle}>Single</Radio>
+    <Radio ref={single} value={0} checked={controlled ? null : undefined}
+      onChange={changeSingle}>Single</Radio>
   </>);
   act(() => {
     b.current!.select();
@@ -90,26 +90,24 @@ it.each([false, true])("uses the accepted value for successive radio selections 
   expect(screen.getAllByRole<HTMLInputElement>("radio").map(input => input.checked)).toEqual([true, false, !controlled]);
 });
 it.each(["capture", "bubble"] as const)("respects a native selection click canceled during %s", phase => {
-  const update = vi.fn(), change = vi.fn(), notify = vi.fn();
+  const change = vi.fn(), notify = vi.fn();
   let cancel = true;
   const prevent = (event: { preventDefault(): void }) => { if (cancel) event.preventDefault(); };
   const view = render(<FormFieldContext.Provider value={{notify}}>
     <div onClickCapture={phase === "capture" ? prevent : undefined} onClick={phase === "bubble" ? prevent : undefined}>
-      <Radio.Group defaultValue="week" onValueChange={update} onChange={change}><Radio value="week">week</Radio><Radio value="month">month</Radio></Radio.Group>
+      <Radio.Group defaultValue="week" onChange={change}><Radio value="week">week</Radio><Radio value="month">month</Radio></Radio.Group>
     </div>
   </FormFieldContext.Provider>);
   const choice = view.getByRole("radio", {name:"month"}) as HTMLInputElement;
   expect(fireEvent.click(choice)).toBe(false);
   expect(choice.checked).toBe(false);
   expect((view.getByRole("radio", {name:"week"}) as HTMLInputElement).checked).toBe(true);
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   expect(notify).not.toHaveBeenCalledWith("change");
 
   cancel = false;
   fireEvent.click(choice);
   expect(choice.checked).toBe(true);
-  expect(update).toHaveBeenCalledOnce();
   expect(change).toHaveBeenCalledOnce();
 });
 
@@ -121,7 +119,7 @@ it.each(["readOnly", "disabled", "remove", "replacement"] as const)(
   transition => {
     const changed = vi.fn();
     const draw = (updated = false) => (
-      <Radio.Group defaultValue="first" onValueChange={changed}>
+      <Radio.Group defaultValue="first" onChange={changed}>
         <Radio value="first">First</Radio>
         {(!updated || transition !== "remove") && <Radio
           value={updated && transition === "replacement" ? "new" : "second"}
@@ -138,7 +136,7 @@ it.each(["readOnly", "disabled", "remove", "replacement"] as const)(
     fireEvent.keyDown(first, {key:"ArrowRight"});
     const replaced = transition === "replacement";
     const second = screen.queryByRole<HTMLInputElement>("radio", {name:"Second"});
-    expect(changed.mock.calls).toEqual(replaced ? [["new"]] : []);
+    expect(changed.mock.calls.map(([v]) => v)).toEqual(replaced ? ["new"] : []);
     expect(first.checked).toBe(!replaced);
     expect(first.tabIndex).toBe(replaced ? -1 : 0);
     expect(Boolean(second)).toBe(transition !== "remove");
@@ -260,7 +258,7 @@ it("preserves primitive identity, supports refs and prevents duplicate activatio
     <Radio
       ref={api}
       value={0}
-      defaultValue={false}
+      defaultChecked={false}
       onChange={fn}
       aria-label="Zero" required
     />,
@@ -325,7 +323,7 @@ it("renders business labels and isolates draft selection until confirmed", () =>
 it("keeps state on the native input when aliases supply conflicting state", () => {
   const view = render(
     <Radio
-      modelValue={false}
+      checked={false}
       aria-checked="true"
       type="checkbox"
       tabIndex={8}
@@ -341,7 +339,7 @@ it("keeps state on the native input when aliases supply conflicting state", () =
     native.tabIndex,
     native.hasAttribute("aria-checked"),
   ]).toEqual(["shipment", "radio", false, 0, false]);
-  view.rerender(<Radio modelValue={true} ariaLabel="Shipment" />);
+  view.rerender(<Radio checked={true} ariaLabel="Shipment" />);
   expect(native.checked).toBe(true);
 });
 it("keeps a single keyboard entry after options are replaced and rejects stale loader results", async () => {
@@ -448,24 +446,34 @@ it("opens a deferred editor through retained focus and respects read-only and un
   expect(screen.queryByRole("dialog")).toBeNull();
 });
 
-it.each([false, true])("publishes the proposed model before change without replacing controlled state (group: %s)", grouped => {
-  const update = vi.fn(), change = vi.fn(), childUpdate = vi.fn();
-  render(grouped ? <Radio.Group value="old" onValueChange={update} onChange={change}>
-    <Radio value="new" onValueChange={childUpdate}>New</Radio>
-  </Radio.Group> : <Radio modelValue="old" value="new" onValueChange={update} onChange={change}>New</Radio>);
+it.each([false, true])("publishes the proposed model via onChange without replacing controlled state (group: %s)", grouped => {
+  const change = vi.fn(), childUpdate = vi.fn();
+  render(grouped ? <Radio.Group value="old" onChange={change}>
+    <Radio value="new" onChange={childUpdate}>New</Radio>
+  </Radio.Group> : <Radio checked="old" value="new" onChange={change}>New</Radio>);
   const field = screen.getByRole<HTMLInputElement>("radio", {name:"New"});
   fireEvent.click(field);
   const expected = "new";
-  expect(update.mock.calls).toEqual([[expected]]);
   expect(change.mock.calls).toEqual([[expected, expect.any(Event)]]);
-  expect(update.mock.invocationCallOrder[0]).toBeLessThan(change.mock.invocationCallOrder[0]);
   expect(childUpdate).not.toHaveBeenCalled();
   expect(field.checked).toBe(false);
 });
 
+it("supports both boolean checked and option-value checked on standalone Radio", () => {
+  const view = render(<Radio value="a" checked={false} ariaLabel="Option A" />);
+  const native = input("Option A");
+  expect(native.checked).toBe(false);
+  view.rerender(<Radio value="a" checked={true} ariaLabel="Option A" />);
+  expect(native.checked).toBe(true);
+  view.rerender(<Radio value="a" checked="b" ariaLabel="Option A" />);
+  expect(native.checked).toBe(false);
+  view.rerender(<Radio value="a" checked="a" ariaLabel="Option A" />);
+  expect(native.checked).toBe(true);
+});
+
 it.each([{ isComposing: true }, { keyCode: 229 }])("leaves IME activation and arrow keys with the input method (%j)", composition => {
   const update = vi.fn();
-  render(<Radio.Group defaultValue="a" onValueChange={update}>
+  render(<Radio.Group defaultValue="a" onChange={update}>
     <Radio value="a">Morning</Radio>
     <Radio value="b">Evening</Radio>
   </Radio.Group>);
@@ -482,5 +490,5 @@ it.each([{ isComposing: true }, { keyCode: 229 }])("leaves IME activation and ar
 
   fireEvent.keyDown(morning, { key: "ArrowRight" });
   expect(document.activeElement).toBe(evening);
-  expect(update.mock.calls).toEqual([["b"]]);
+  expect(update.mock.calls.map(([v]) => v)).toEqual(["b"]);
 });

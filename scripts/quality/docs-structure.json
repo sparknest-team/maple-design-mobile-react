@@ -1,6 +1,6 @@
 {
   "sourceRepository": "sparknest-team/maple-design-mobile",
-  "sourceCommit": "a8ccbdbb353b526be530d1614d1279d40c798912",
+  "sourceCommit": "14c2808b356b26439e67b6761129c75457793195",
   "note": "Offline mirror of component example chapter/demo outline structure from maple-design-mobile. Build and check:docs-structure read this React repository exclusively; sync via pnpm sync:docs-manifest.",
   "pendingParity": [],
   "components": {
@@ -6688,6 +6688,122 @@
         ]
       }
     },
+    "map": {
+      "zh": {
+        "hasIntro": true,
+        "chapters": [
+          {
+            "title": "基础示例",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "本地调试密钥配置",
+                "demoCount": 1
+              },
+              {
+                "title": "基础用法",
+                "demoCount": 1
+              },
+              {
+                "title": "弹窗选点与异步检索",
+                "demoCount": 1
+              }
+            ]
+          },
+          {
+            "title": "内容与展示",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "原生 SDK 覆盖物扩展",
+                "demoCount": 1
+              }
+            ]
+          },
+          {
+            "title": "数据与选项",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "字段别名与范围映射",
+                "demoCount": 1
+              }
+            ]
+          },
+          {
+            "title": "外观与状态",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "表单状态与阅读态",
+                "demoCount": 1
+              },
+              {
+                "title": "编辑模式切换",
+                "demoCount": 1
+              }
+            ]
+          }
+        ]
+      },
+      "en": {
+        "hasIntro": true,
+        "chapters": [
+          {
+            "title": "Basic Examples",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "Local Debug SDK Key Configuration",
+                "demoCount": 1
+              },
+              {
+                "title": "Basic Usage",
+                "demoCount": 1
+              },
+              {
+                "title": "Sheet Picker & Async Search",
+                "demoCount": 1
+              }
+            ]
+          },
+          {
+            "title": "Content & Presentation",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "Native SDK Overlays",
+                "demoCount": 1
+              }
+            ]
+          },
+          {
+            "title": "Data & Options",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "Field Names & Scope Mapping",
+                "demoCount": 1
+              }
+            ]
+          },
+          {
+            "title": "Appearance & States",
+            "directDemoCount": 0,
+            "entries": [
+              {
+                "title": "Form States & Read Mode",
+                "demoCount": 1
+              },
+              {
+                "title": "Edit Mode Switching",
+                "demoCount": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
     "mention": {
       "zh": {
         "hasIntro": true,
@@ -11681,6 +11797,10 @@
               {
                 "title": "局部定制",
                 "demoCount": 1
+              },
+              {
+                "title": "动态种子主题（fromSeed）",
+                "demoCount": 1
               }
             ]
           },
@@ -11733,6 +11853,10 @@
             "entries": [
               {
                 "title": "Local customization",
+                "demoCount": 1
+              },
+              {
+                "title": "Dynamic seed themes (fromSeed)",
                 "demoCount": 1
               }
             ]

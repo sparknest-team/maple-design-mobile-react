@@ -37,7 +37,7 @@ export default function FormFieldIdentity() {
           { label: "绑定 B", value: "b" },
           { label: "取消绑定", value: "" },
         ]}
-        onValueChange={next => {
+        onChange={next => {
           if (next === "a" || next === "b" || next === "") setField(next);
         }}
       />
@@ -69,7 +69,7 @@ export default function FormFieldIdentity() {
               id={id}
               value={model[field]}
               editMode="direct"
-              onValueChange={(v) => setModel((prev) => ({ ...prev, [field]: v ?? "" }))}
+              onChange={(v) => setModel((prev) => ({ ...prev, [field]: v ?? "" }))}
             />
           ) : (
             <span>尚未绑定字段</span>

@@ -25,7 +25,7 @@ export interface SearchControlOptions {
   recentSearches?: readonly string[];
   maxSearchHistoryCount?: number;
   disabled?: boolean;
-  onValueChange?: (value: string | null) => void;
+  onChange?: (value: string | null, event?: Event) => void;
   onFieldChange?: (field: string) => void;
   onModelChange?: (model: Record<string, unknown>) => void;
   onCommit?: (value: string | null, event: Event) => void;
@@ -53,9 +53,9 @@ export function useSearchControl(options: SearchControlOptions) {
   const value = options.value !== undefined ? options.value :
     model && field !== undefined ? String(model[field] ?? "") : localValue;
 
-  function propose(next: string | null, nextField = options.field ?? latestField.current) {
+  function propose(next: string | null, nextField = options.field ?? latestField.current, event?: Event) {
     setLocalValue(next);
-    options.onValueChange?.(next);
+    options.onChange?.(next, event);
     if (model && fields.length) {
       const proposal = { ...model };
       for (const item of fields) proposal[item.value] = undefined;
@@ -72,7 +72,7 @@ export function useSearchControl(options: SearchControlOptions) {
   });
   function selectHistory(keyword: string, event: Event) {
     if (disabled) return;
-    propose(keyword);
+    propose(keyword, undefined, event);
     options.onCommit?.(keyword, event);
     submit(event);
   }
@@ -81,13 +81,13 @@ export function useSearchControl(options: SearchControlOptions) {
     latestField.current = next;
     setLocalField(next);
     options.onFieldChange?.(next);
-    propose("", next);
+    propose("", next, event);
     options.onCommit?.("", event);
   }
   function cancel(event: Event) {
     if (disabled) return;
     cancelPending();
-    propose("");
+    propose("", undefined, event);
     options.onCancel?.(event);
     options.onCommit?.("", event);
   }

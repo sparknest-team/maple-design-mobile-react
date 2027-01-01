@@ -20,7 +20,7 @@ export default function LongFilterPanel() {
   return (
     <div data-nav-long-demo>
       <MpNavMenu aria-label="Long filter panel">
-        <MpNavMenuItem value={value} onValueChange={setValue} label="Long list" options={options} />
+        <MpNavMenuItem value={value} onChange={setValue} label="Long list" options={options} />
         <MpNavMenuItem
           label="More conditions"
           popupLayout="full"
@@ -32,7 +32,7 @@ export default function LongFilterPanel() {
               <div data-nav-filter-body style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain" }}>
                 <MpCheckboxGroup
                   value={draft}
-                  onValueChange={next => setDraft(next ?? [])}
+                  onChange={next => setDraft(next ?? [])}
                   options={conditions}
                   orientation="vertical"
                 />

@@ -5,7 +5,7 @@ export default function CancelTicketSearch() {
   return (
     <MpSearch
       value={actionValue}
-      onValueChange={setActionValue}
+      onChange={setActionValue}
       placeholder="Search"
       showAction
       actionText="Cancel"

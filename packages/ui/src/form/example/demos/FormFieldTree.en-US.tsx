@@ -69,26 +69,26 @@ export default function FormFieldTree() {
         <MpForm.Item layout="vertical" label="Field presentation">
           <MpRadioGroup aria-label="Field presentation" options={presentations}
             variant="enclosed" size="sm" value={editMode} editMode="direct"
-            onValueChange={mode => {
+            onChange={mode => {
               if (mode === "direct" || mode === "popup") setEditMode(mode);
             }}/>
         </MpForm.Item>
         <MpForm model={model} editMode={editMode}>
           <MpForm.Item field="region" label="Select one region">
             <MpCascader options={regions} filterable value={model.region}
-              onValueChange={region => setModel(previous => ({ ...previous, region }))}/>
+              onChange={region => setModel(previous => ({ ...previous, region }))}/>
           </MpForm.Item>
           <MpForm.Item field="regions" label="Select multiple regions">
             <MpCascader options={regions} multiple filterable value={model.regions}
-              onValueChange={regions => setModel(previous => ({ ...previous, regions }))}/>
+              onChange={regions => setModel(previous => ({ ...previous, regions }))}/>
           </MpForm.Item>
           <MpForm.Item field="tree" label="Select one region path">
             <MpCascader options={regions} pathMode filterable value={model.tree}
-              onValueChange={tree => setModel(previous => ({ ...previous, tree }))}/>
+              onChange={tree => setModel(previous => ({ ...previous, tree }))}/>
           </MpForm.Item>
           <MpForm.Item field="trees" label="Select multiple region paths">
             <MpCascader options={regions} pathMode multiple filterable value={model.trees}
-              onValueChange={trees => setModel(previous => ({ ...previous, trees }))}/>
+              onChange={trees => setModel(previous => ({ ...previous, trees }))}/>
           </MpForm.Item>
         </MpForm>
         <pre aria-label="Current model" style={outputStyle}>{JSON.stringify(model, null, 2)}</pre>

@@ -10,13 +10,13 @@ export default function TabBarBadges() {
         editMode="direct"
         aria-label="Pill indicator"
         value={pill}
-        onValueChange={(v) => setPill(v === true)}
+        onChange={(v) => setPill(v === true)}
       />{" "}
       Pill indicator
       <MpTabBar
         aria-label="Application navigation"
         value={active}
-        onValueChange={setActive}
+        onChange={setActive}
         variant={pill ? "pill" : "standard"}
       >
         <MpTabBar.Item

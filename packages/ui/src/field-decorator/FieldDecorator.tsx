@@ -8,7 +8,8 @@ import {
 import { FieldDecorator as Shell } from "../_components/FieldDecorator";
 import { FieldClearButton } from "../_components/FieldClearButton";
 import type { InputProps } from "../input/props";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { commonDefaults } from "../locale/defaults/common";
+import { useI18n } from "../locale/runtime";
 
 export const fieldLoadingModes = ["default", "line"] as const;
 export type FieldDecoratorLoadingMode = (typeof fieldLoadingModes)[number];
@@ -102,7 +103,7 @@ const Decorator = forwardRef<FieldDecoratorInstance, FieldDecoratorProps>(
       style,
       ...attrs
     } = props;
-    const { t } = useI18n();
+    const { t } = useI18n(commonDefaults);
     const filled = Array.isArray(value)
       ? value.length > 0
       : value != null && value !== "";

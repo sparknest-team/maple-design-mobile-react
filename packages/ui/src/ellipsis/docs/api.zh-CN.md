@@ -38,14 +38,12 @@
 ```ts
 import {
   Ellipsis,
-  type EllipsisExpandTrigger,
   type EllipsisInstance,
   type EllipsisProps,
 } from '@maple-design/ui-react'
 ```
 
 ```ts
-export type EllipsisExpandTrigger = "click"
 export type EllipsisInstance = HTMLDivElement
 ```
 

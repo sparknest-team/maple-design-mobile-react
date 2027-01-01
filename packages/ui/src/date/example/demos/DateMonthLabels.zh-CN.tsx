@@ -5,7 +5,7 @@ export default function DateMonthLabels() {
 
   return (
     <MpSpace direction="column" size="lg">
-      <MpCheckbox editMode="direct" checked={abbreviation} onValueChange={next => setAbbreviation(next === true)}>
+      <MpCheckbox editMode="direct" checked={abbreviation} onChange={next => setAbbreviation(next === true)}>
         月份缩写
       </MpCheckbox>
       <MpDatePicker

@@ -21,7 +21,7 @@ export default function FormClearTrigger() {
           value={model.keyword}
           clearable
           placeholder="清空后立即校验"
-          onValueChange={(v) => setModel({ keyword: v ?? "" })}
+          onChange={(v) => setModel({ keyword: v ?? "" })}
         />
       </MpFormItem>
       <MpButton onClick={() => formRef.current?.resetFields()}>重置</MpButton>

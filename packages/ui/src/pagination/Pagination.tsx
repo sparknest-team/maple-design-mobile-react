@@ -1,18 +1,19 @@
 "use client";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
+import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { paginationProps } from "./props";
 import {
   forwardRef,
   useContext,
   useImperativeHandle,
   useRef,
-  useState,
   type HTMLAttributes,
   type ReactNode,
   type CSSProperties,
 } from "react";
 import { createNamespace, type ComponentSize } from "@maple-design/shared-react";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { paginationDefaults } from "../locale/defaults/pagination";
+import { useI18n } from "../locale/runtime";
 import { PageButtons, PageStep } from "./PageButtons";
 import { PageJumper } from "./PageJumper";
 import { PageOptions, type PaginationPageSizeProps } from "./PageOptions";
@@ -53,13 +54,11 @@ const PaginationControl = forwardRef<PaginationInstance, PaginationProps>(
   function Pagination(
     {
       total,
-      modelValue,
+      value,
       defaultValue,
       pageSize,
       defaultPageSize,
-      onModelValueChange,
       onChange,
-      onPageSizeUpdate,
       onPageSizeChange,
       baseSize,
       bufferSize,
@@ -98,26 +97,28 @@ const PaginationControl = forwardRef<PaginationInstance, PaginationProps>(
     const parent = useContext(PaginationParentContext);
     const state = usePagination({
       total,
-      modelValue,
+      value,
       defaultValue,
       pageSize,
       defaultPageSize,
-      onModelValueChange,
       onChange,
-      onPageSizeUpdate,
       onPageSizeChange,
       baseSize,
       bufferSize,
       disabled,
       autoAdjust,
     }, parent);
-    const { t } = useI18n();
-    const [jumperDraft, setJumperDraft] = useState<string>();
-    const [draftPage, setDraftPage] = useState(state.current);
-    if (draftPage !== state.current) {
-      setDraftPage(state.current);
-      setJumperDraft(undefined);
-    }
+    const { t } = useI18n(paginationDefaults);
+    const currentPage = state.current;
+    const jumperDraftCacheRef = useRef<{ page: number; text: string | undefined }>({
+      page: currentPage,
+      text: undefined,
+    });
+    useLayoutEffect(() => {
+      if (jumperDraftCacheRef.current.page !== currentPage) {
+        jumperDraftCacheRef.current = { page: currentPage, text: undefined };
+      }
+    }, [currentPage]);
     const buttons = {
       state, disabled, renderPageItemStep,
       elevation: typeof elevation === "number" && !Number.isFinite(elevation) ? 2 : elevation,
@@ -179,9 +180,8 @@ const PaginationControl = forwardRef<PaginationInstance, PaginationProps>(
             {!simpleMode && options}
             {(simpleMode || showJumper) && (
               <PageJumper
-                current={state.current}
-                draft={jumperDraft}
-                onDraftChange={setJumperDraft}
+                current={currentPage}
+                draftCacheRef={jumperDraftCacheRef}
                 pages={state.pages}
                 simple={simpleMode}
                 size={size}

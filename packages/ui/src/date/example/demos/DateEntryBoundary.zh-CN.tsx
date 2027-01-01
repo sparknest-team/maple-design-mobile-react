@@ -27,7 +27,7 @@ export default function DateEntryBoundary() {
           { label: "滚动日历", value: "scroll" },
           { label: "翻页日历", value: "page" },
         ]}
-        onValueChange={next => {
+        onChange={next => {
           if (next === "picker" || next === "scroll" || next === "page") setMode(next);
         }}
       />
@@ -42,7 +42,7 @@ export default function DateEntryBoundary() {
           { label: "周一起始", value: 1 },
           { label: "周六起始", value: 6 },
         ]}
-        onValueChange={next => {
+        onChange={next => {
           if (next === 0 || next === 1 || next === 6) setWeek(next);
         }}
       />
@@ -52,7 +52,7 @@ export default function DateEntryBoundary() {
           editMode="popup"
           aria-label="选择日期"
           value={fieldValue}
-          onValueChange={setFieldValue}
+          onChange={setFieldValue}
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
           interactiveMode={mode}
@@ -64,7 +64,7 @@ export default function DateEntryBoundary() {
         <p>纯面板：直接嵌入页面，不使用 open / popupContainer。</p>
         <MpDatePicker
           value={panelValue}
-          onValueChange={setPanelValue}
+          onChange={setPanelValue}
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
           interactiveMode={mode}

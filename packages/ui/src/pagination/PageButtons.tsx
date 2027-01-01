@@ -2,7 +2,8 @@
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { useRef, type CSSProperties, type ReactNode } from "react";
 import { createNamespace, elevationClass } from "@maple-design/shared-react";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { paginationDefaults } from "../locale/defaults/pagination";
+import { useI18n } from "../locale/runtime";
 import type { usePagination } from "./use-pagination";
 
 const { n } = createNamespace("pagination");
@@ -37,7 +38,7 @@ export function PageStep({
   renderPageItemStep,
   direction,
 }: ButtonOptions & { direction: Direction }) {
-  const { t } = useI18n();
+  const { t } = useI18n(paginationDefaults);
   const next = direction === "next";
   return (
     <button
@@ -72,7 +73,7 @@ interface PageButtonsProps extends ButtonOptions {
 
 export function PageButtons(props: PageButtonsProps) {
   const { state, disabled, elevation = false } = props;
-  const { t } = useI18n();
+  const { t } = useI18n(paginationDefaults);
   const list = useRef<HTMLUListElement>(null);
   const pendingFocus = useRef<{
     source: HTMLButtonElement;

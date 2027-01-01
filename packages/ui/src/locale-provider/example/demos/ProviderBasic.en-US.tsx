@@ -16,7 +16,7 @@ export default function ProviderBasic() {
 
   return (
     <MpSpace direction="column" size={16}>
-      <MpCheckbox checked={custom} onValueChange={checked => setCustom(Boolean(checked))}>
+      <MpCheckbox checked={custom} onChange={checked => setCustom(Boolean(checked))}>
         Custom messages
       </MpCheckbox>
       <MpLocaleProvider locale="zh-CN" messages={activeMessages}>

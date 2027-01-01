@@ -50,7 +50,7 @@ export default function LinkTitle() {
       </p>
       <MpInputTag
         value={links}
-        onValueChange={setLinks}
+        onChange={setLinks}
         options={searchLinks}
         minSearchLength={8}
         searchDelay={300}

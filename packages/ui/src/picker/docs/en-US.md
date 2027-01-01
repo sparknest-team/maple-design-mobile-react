@@ -21,7 +21,7 @@ export default function DeliveryRegion() {
 }
 ```
 
-For a controlled wheel, pass the selected array to `value` and its setter to `onValueChange`. When a selection settles, `onChange` receives the values, indexes and options first. Use `PickerEmits` for events and `PickerSlots` for custom toolbar content.
+For a controlled wheel, pass the selected array to `value` and its setter to `onChange`. When a selection settles, `onChange` receives the values, indexes and options first. Use `PickerEmits` for events and `PickerSlots` for custom toolbar content.
 
 The wheel retains a local candidate when the owner keeps the same `value` array. Passing a new `value` array synchronizes the wheels. Confirm and cancel report the current candidates. Changing `optionHeight`, `optionCount` or `columnsCount` stops scrolling and preserves retained columns without publishing a value change.
 

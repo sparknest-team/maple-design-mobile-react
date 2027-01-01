@@ -6,31 +6,45 @@ import {Upload} from "../index";
 afterEach(cleanup);
 
 it("leaves keyboard activation with the nested button and opens only once when its click calls chooseFile",()=>{
-  const request=vi.fn();
-  const view=render(<Upload requestChoose={request} renderTrigger={({chooseFile})=><button onClick={chooseFile}>Attach</button>}/>);
+  const beforeChoose=vi.fn();
+  const view=render(<Upload beforeChoose={beforeChoose} renderTrigger={({chooseFile})=><button onClick={chooseFile}>Attach</button>}/>);
   const button=view.getByRole("button",{name:"Attach"});
   const native=vi.spyOn(view.container.querySelector("input")!,"click").mockImplementation(()=>{});
   expect(view.getAllByRole("button")).toHaveLength(1);
   fireEvent.keyDown(button,{key:"Enter"});
-  expect(request).not.toHaveBeenCalled();
+  expect(beforeChoose).not.toHaveBeenCalled();
   fireEvent.click(button);
   expect(native).toHaveBeenCalledOnce();
-  expect(request).not.toHaveBeenCalled();
+  expect(beforeChoose).not.toHaveBeenCalled();
 });
 
-it("uses the wrapper for plain trigger content and deduplicates a deferred chooser",async()=>{
-  const request=vi.fn(async(invoke:()=>Promise<void>)=>{await Promise.resolve();await invoke();await invoke();});
-  const view=render(<Upload requestChoose={request} renderTrigger={()=><span>Receipt</span>}/>);
+it("uses the wrapper for plain trigger content, shows pending feedback during async beforeChoose, and locks duplicate activation",async()=>{
+  let decide!:(allowed?:boolean)=>void;
+  const beforeChoose=vi.fn(()=>new Promise<boolean|void>(resolve=>{decide=resolve;}));
+  const view=render(<Upload aria-label="Receipts" beforeChoose={beforeChoose} renderTrigger={()=><span>Receipt</span>}/>);
   const button=view.getByRole("button",{name:"Receipt"});
+  const group=view.getByRole("group",{name:"Receipts"});
   const native=vi.spyOn(view.container.querySelector("input")!,"click").mockImplementation(()=>{});
-  await act(async()=>{fireEvent.keyDown(button,{key:" "});});
-  expect(request).toHaveBeenCalledOnce();
+  fireEvent.keyDown(button,{key:" "});
+  fireEvent.click(button);
+  expect(beforeChoose).toHaveBeenCalledOnce();
+  expect(group.getAttribute("aria-busy")).toBe("true");
+  expect(view.container.querySelector(".mp-pending-feedback")).not.toBeNull();
+  expect(native).not.toHaveBeenCalled();
+  await act(async()=>{decide(true);});
+  expect(group.hasAttribute("aria-busy")).toBe(false);
   expect(native).toHaveBeenCalledOnce();
+
+  // Returning false vetoes opening the native file picker
+  fireEvent.click(button);
+  expect(beforeChoose).toHaveBeenCalledTimes(2);
+  await act(async()=>{decide(false);});
+  expect(native).toHaveBeenCalledTimes(1);
 });
 
 it("only runs the default chooser for native trigger clicks and allows explicit portal actions", async () => {
-  const requestChoose = vi.fn((chooseFile: () => Promise<void>) => chooseFile());
-  const view = render(<Upload editMode="direct" requestChoose={requestChoose} renderTrigger={({chooseFile}) => <>
+  const beforeChoose = vi.fn(() => true);
+  const view = render(<Upload editMode="direct" beforeChoose={beforeChoose} renderTrigger={({chooseFile}) => <>
     <span>Choose invoice</span>
     {createPortal(<aside>
       <p>Choose a PDF file.</p>
@@ -41,15 +55,15 @@ it("only runs the default chooser for native trigger clicks and allows explicit 
     .mockImplementation(() => {});
 
   await act(async () => { fireEvent.click(view.getByText("Choose a PDF file.")); });
-  expect(requestChoose).not.toHaveBeenCalled();
+  expect(beforeChoose).not.toHaveBeenCalled();
   expect(native).not.toHaveBeenCalled();
 
   await act(async () => { fireEvent.click(view.getByRole("button", {name: "Choose from help"})); });
-  expect(requestChoose).not.toHaveBeenCalled();
+  expect(beforeChoose).not.toHaveBeenCalled();
   expect(native).toHaveBeenCalledTimes(1);
 
   await act(async () => { fireEvent.click(view.getByText("Choose invoice")); });
-  expect(requestChoose).toHaveBeenCalledTimes(1);
+  expect(beforeChoose).toHaveBeenCalledTimes(1);
   expect(native).toHaveBeenCalledTimes(2);
 });
 
@@ -64,15 +78,15 @@ it("updates the wrapper tab stop when a nested widget becomes hidden or visible"
   await waitFor(()=>expect(host.hasAttribute("tabindex")).toBe(false));
 });
 
-it("honors prevented clicks, rejected requests and the initial server-rendered ownership hint",async()=>{
-  const request=vi.fn(()=>Promise.reject(new Error("Canceled")));
-  const view=render(<Upload requestChoose={request} renderTrigger={()=><button onClick={e=>e.preventDefault()}>Attach</button>}/>);
+it("honors prevented clicks, rejected beforeChoose guards and the initial server-rendered ownership hint",async()=>{
+  const beforeChoose=vi.fn(()=>Promise.reject(new Error("Canceled")));
+  const view=render(<Upload beforeChoose={beforeChoose} renderTrigger={()=><button onClick={e=>e.preventDefault()}>Attach</button>}/>);
   fireEvent.click(view.getByRole("button",{name:"Attach"}));
-  expect(request).not.toHaveBeenCalled();
-  view.rerender(<Upload requestChoose={request} renderTrigger={()=><span>Choose</span>}/>);
+  expect(beforeChoose).not.toHaveBeenCalled();
+  view.rerender(<Upload beforeChoose={beforeChoose} renderTrigger={()=><span>Choose</span>}/>);
   const native=vi.spyOn(view.container.querySelector("input")!,"click").mockImplementation(()=>{});
   await act(async()=>{fireEvent.click(view.getByText("Choose"));});
-  expect(request).toHaveBeenCalledOnce();
+  expect(beforeChoose).toHaveBeenCalledOnce();
   expect(native).not.toHaveBeenCalled();
   expect(renderToString(<Upload initialTriggerInteractive renderTrigger={()=><button>Attach</button>}/>)).not.toContain('role="button"');
 });

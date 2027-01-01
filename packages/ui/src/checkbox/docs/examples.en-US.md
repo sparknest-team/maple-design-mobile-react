@@ -38,7 +38,7 @@ Setting child elements via the `options` prop.
 
 ### Group state and readonly
 
-A defined `value` is controlled: rejected updates do not change the selection. `defaultValue` initializes uncontrolled state only. Only Group triggers `onValueChange -> onChange(value, event?)` and notifies FormItem once; children do not duplicate these notifications.
+A defined `value` is controlled: rejected updates do not change the selection. `defaultValue` initializes uncontrolled state only. Only Group triggers `onChange -> onChange(value, event?)` and notifies FormItem once; children do not duplicate these notifications.
 
 Group inherits `disabled`, `readOnly` and `status` from the form when omitted. An explicit value (such as `false` or `'default'`) overrides the form; children cannot bypass a locked group.
 
@@ -56,7 +56,7 @@ Checkbox labels and groups follow source `dir` without reversing value arrays. S
 
 Checkbox boolean models emit booleans. Array models add/remove the option value without mutating the input array. `indeterminate` is presentation-only and must be derived by the application.
 
-Use `defaultChecked` only to initialize uncontrolled state. Rejected controlled proposals preserve the current selection. The callback order is `onValueChange -> onChange(value, event?)`; imperative calls have no native event.
+Use `defaultChecked` only to initialize uncontrolled state. Rejected controlled proposals preserve the current selection. The callback order is `onChange -> onChange(value, event?)`; imperative calls have no native event.
 
 Methods are `toggle(checked?: boolean)`, `focus(options?)` and `blur()`. Disabled controls cannot select or focus; readonly controls can focus but cannot change value. Enter on keydown and Space on keyup activate only the local control. Repeated Enter is ignored; blur/deactivation cancels pending Space activation.
 
@@ -104,7 +104,7 @@ Exposes `checkAll()` and `inverseAll()`, returning a detached array. They operat
 
 `checkAll` preserves the existing model order and appends missing values in current DOM order; `inverseAll` removes editable selected values before adding previously unselected values. Both enforce `max` without pruning external over-limit values.
 
-Controlled groups return proposals and require parent updates; rejected proposals are not saved. Disabled/read-only groups return a copy of the current value. Actual changes notify `onValueChange -> onChange(value, undefined) -> FormItem` once; no-op calls stay silent.
+Controlled groups return proposals and require parent updates; rejected proposals are not saved. Disabled/read-only groups return a copy of the current value. Actual changes notify `onChange -> onChange(value, undefined) -> FormItem` once; no-op calls stay silent.
 
 Reordering, mounting and unmounting are read accurately.
 

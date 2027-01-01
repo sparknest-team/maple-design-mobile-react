@@ -15,7 +15,7 @@ type Native = TextareaHTMLAttributes<HTMLTextAreaElement>;
 type FieldOptions = Pick<InputProps, "value" | "defaultValue" | "size" | "variant" | "status" | "disabled" | "readOnly" |
   "clearable" | "renderClearIcon" | "hint" | "prefix" | "suffix" | "ariaLabel" |
   "loading" | "loadingMode" | "maxLength" | "showWordLimit" | "wordLength" | "wordSlice" | "modelModifiers" | "editMode" |
-  "open" | "defaultOpen" | "onOpenChange" | "popupContainer" | "beforeCommit" | "readPretty" | "emptyText" | "emptyValue" | "emptyValues" | "onValueChange" | "onClear">;
+  "open" | "defaultOpen" | "onOpenChange" | "popupContainer" | "beforeCommit" | "readPretty" | "emptyText" | "emptyValue" | "emptyValues" | "onClear">;
 type FieldClickEvents = Pick<DOMAttributes<HTMLElement>, "onClick" | "onClickCapture">;
 export type TextareaProps = FieldOptions & NativeDataAttributes & FieldClickEvents &
   Omit<Native, keyof FieldOptions | keyof FieldClickEvents | "rows" | "onChange" | "children"> & {
@@ -29,7 +29,7 @@ export type TextareaProps = FieldOptions & NativeDataAttributes & FieldClickEven
 };
 
 export type TextareaEmits = Pick<TextareaProps,
-  "onValueChange" | "onChange" | "onInput" | "onCommit" | "onOpenChange" | "onClear" | "onFocus" | "onBlur" | "onKeyDown"
+  "onChange" | "onInput" | "onCommit" | "onOpenChange" | "onClear" | "onFocus" | "onBlur" | "onKeyDown"
 >;
 export type TextareaSlots = Pick<TextareaProps, "renderRead" | "prefix" | "suffix" | "renderClearIcon">;
 export type TextareaExpose = TextareaInstance;

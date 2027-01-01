@@ -1,6 +1,7 @@
 "use client";
 import { IconCheck } from "@maple-design/icons-react/icon-check";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { dateDefaults } from "../locale/defaults/date";
+import { useI18n } from "../locale/runtime";
 import type { DateShortcut } from "./use-date-panel-tools";
 
 export interface ShortcutDescriptor {
@@ -23,7 +24,7 @@ export function DateShortcuts({
   onChoose,
   onPreview,
 }: ShortcutProps) {
-  const { t } = useI18n();
+  const { t } = useI18n(dateDefaults);
   return (
     <div
       className="mp-date-range-quick-panel"

@@ -5,7 +5,8 @@ import { forwardRef, createContext, useCallback, useContext, useImperativeHandle
 import type { HTMLAttributes, ReactNode, Ref } from 'react'
 import Affix from '../affix'
 import { readAffixOffset } from '../affix/offset'
-import { useI18n } from '../locale-provider/LocaleProvider'
+import { miscDefaults } from '../locale/defaults/misc'
+import { useI18n } from '../locale/runtime'
 import { resolveTarget } from '../utils/scroll-target'
 import { createIndexScrollTask } from './scroll-task'
 
@@ -69,7 +70,7 @@ export const IndexAnchor = withPropsDefaults<IndexAnchorProps, IndexAnchorInstan
 
 const IndexBarRoot = forwardRef<IndexBarInstance, IndexBarProps>(function IndexBarRoot({ sticky = true, stickyOffsetTop = 0, stickyCssMode = false, hideList,
   zIndex = 1, highlightColor, duration = 0, onChange, onClick, renderAnchorName, children, className, ...attrs }, ref) {
-  const { t } = useI18n()
+  const { t } = useI18n(miscDefaults)
   const root = useRef<HTMLDivElement>(null)
   const registry = useRef(new Map<HTMLDivElement, Entry>())
   const keys = useRef(new WeakMap<HTMLDivElement, number>())

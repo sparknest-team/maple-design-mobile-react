@@ -31,19 +31,19 @@ export default function NavsReview() {
   return (
     <>
       <MpSpace wrap>
-        <MpCheckbox checked={editable} onValueChange={next => setEditable(next === true)}>
+        <MpCheckbox checked={editable} onChange={next => setEditable(next === true)}>
           允许关闭
         </MpCheckbox>
-        <MpCheckbox checked={addable} onValueChange={next => setAddable(next === true)}>
+        <MpCheckbox checked={addable} onChange={next => setAddable(next === true)}>
           显示新增
         </MpCheckbox>
-        <MpCheckbox checked={autoSwitch} onValueChange={next => setAutoSwitch(next === true)}>
+        <MpCheckbox checked={autoSwitch} onChange={next => setAutoSwitch(next === true)}>
           新增自动切换
         </MpCheckbox>
       </MpSpace>
       <MpTabs
         value={active}
-        onValueChange={setActive}
+        onChange={setActive}
         editable={editable}
         showAddButton={addable}
         autoSwitch={autoSwitch}

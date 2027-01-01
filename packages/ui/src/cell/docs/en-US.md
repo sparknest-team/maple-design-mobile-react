@@ -13,7 +13,7 @@ export default function AddressCell() {
     <div>
       <MpCheckbox
         checked={spaceOnly}
-        onValueChange={(next) => setSpaceOnly(next === true)}
+        onChange={(next) => setSpaceOnly(next === true)}
       >
         Use Space for keyboard activation
       </MpCheckbox>

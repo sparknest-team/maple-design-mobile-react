@@ -6,7 +6,7 @@ export default function SkeletonAnimation() {
       <MpSwitch
         aria-label="Animation"
         value={animation}
-        onValueChange={(next) => setAnimation(Boolean(next))}
+        onChange={(next) => setAnimation(Boolean(next))}
       />
       <MpSkeleton title avatar animation={animation}>
         Loaded data

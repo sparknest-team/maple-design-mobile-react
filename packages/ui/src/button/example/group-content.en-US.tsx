@@ -10,19 +10,19 @@ export default function ButtonGroupContent() {
       <MpSpace wrap>
         <MpCheckbox
           checked={stacked}
-          onValueChange={(next) => setStacked(next === true)}
+          onChange={(next) => setStacked(next === true)}
         >
           Stacked labels
         </MpCheckbox>
         <MpCheckbox
           checked={vertical}
-          onValueChange={(next) => setVertical(next === true)}
+          onChange={(next) => setVertical(next === true)}
         >
           Vertical group
         </MpCheckbox>
         <MpCheckbox
           checked={loading}
-          onValueChange={(next) => setLoading(next === true)}
+          onChange={(next) => setLoading(next === true)}
         >
           Load first action
         </MpCheckbox>

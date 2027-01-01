@@ -3,10 +3,10 @@ export default function RateDemo() {
   const [score, setScore] = useState<number | null>(3);
   return (
     <>
-      <MpRate value={score} onValueChange={setScore} />
+      <MpRate value={score} onChange={setScore} />
       <MpRate
         value={score}
-        onValueChange={setScore}
+        onChange={setScore}
         icon={MIconThumbUpFill}
         emptyIcon={MIconThumbUp}
       />

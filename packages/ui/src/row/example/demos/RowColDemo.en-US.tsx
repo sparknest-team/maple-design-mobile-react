@@ -18,9 +18,9 @@ export default function RowWrap() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
-        <MpSwitch value={wrap} aria-label="Wrap" onValueChange={value => setWrap(Boolean(value))} />
+        <MpSwitch value={wrap} aria-label="Wrap" onChange={value => setWrap(Boolean(value))} />
         <span>Wrap</span>
-        <MpSwitch value={div} aria-label="Plain div" onValueChange={value => setDiv(Boolean(value))} />
+        <MpSwitch value={div} aria-label="Plain div" onChange={value => setDiv(Boolean(value))} />
         <span>Plain div</span>
       </div>
       <div style={{ overflow: "auto", padding: 8 }}>

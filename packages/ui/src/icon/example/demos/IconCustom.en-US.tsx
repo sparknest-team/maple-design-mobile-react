@@ -9,7 +9,7 @@ export default function IconCustom() {
   return (
     <IconProvider icons={icons}>
       <MpSpace direction="column" size={12}>
-        <MpCheckbox checked={custom} onValueChange={checked => setCustom(Boolean(checked))}>
+        <MpCheckbox checked={custom} onChange={checked => setCustom(Boolean(checked))}>
           Use custom artwork
         </MpCheckbox>
         <MpIcon

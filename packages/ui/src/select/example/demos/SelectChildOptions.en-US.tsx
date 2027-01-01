@@ -10,12 +10,12 @@ export default function SelectChildOptions() {
   return (
     <MpSpace direction="column">
       <MpSpace>
-        <MpCheckbox checked={multiple} onValueChange={next => {
+        <MpCheckbox checked={multiple} onChange={next => {
           setMultiple(next === true);
           setValue(next === true ? [] : undefined);
         }}>Multiple selection</MpCheckbox>
-        <MpCheckbox checked={filterable} onValueChange={next => setFilterable(next === true)}>Allow search</MpCheckbox>
-        <MpCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>Disable engineering option</MpCheckbox>
+        <MpCheckbox checked={filterable} onChange={next => setFilterable(next === true)}>Allow search</MpCheckbox>
+        <MpCheckbox checked={disabled} onChange={next => setDisabled(next === true)}>Disable engineering option</MpCheckbox>
         <MpButton onClick={() => setValue(multiple ? [] : undefined)}>Clear selection</MpButton>
       </MpSpace>
       <MpSelect
@@ -26,7 +26,7 @@ export default function SelectChildOptions() {
         filterable={filterable}
         clearable
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
       >
         <MpSelect.OptGroup label="Engineering group" renderLabel={() => <MpTag>Engineering group slot</MpTag>}>
           <MpSelect.Option

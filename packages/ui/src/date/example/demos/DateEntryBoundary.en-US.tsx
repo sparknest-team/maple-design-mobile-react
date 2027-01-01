@@ -27,7 +27,7 @@ export default function DateEntryBoundary() {
           { label: "Scroll calendar", value: "scroll" },
           { label: "Paged calendar", value: "page" },
         ]}
-        onValueChange={next => {
+        onChange={next => {
           if (next === "picker" || next === "scroll" || next === "page") setMode(next);
         }}
       />
@@ -42,7 +42,7 @@ export default function DateEntryBoundary() {
           { label: "Monday first", value: 1 },
           { label: "Saturday first", value: 6 },
         ]}
-        onValueChange={next => {
+        onChange={next => {
           if (next === 0 || next === 1 || next === 6) setWeek(next);
         }}
       />
@@ -52,7 +52,7 @@ export default function DateEntryBoundary() {
           editMode="popup"
           aria-label="Select date"
           value={fieldValue}
-          onValueChange={setFieldValue}
+          onChange={setFieldValue}
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
           interactiveMode={mode}
@@ -64,7 +64,7 @@ export default function DateEntryBoundary() {
         <p>Panel: embedded directly, without open or popupContainer.</p>
         <MpDatePicker
           value={panelValue}
-          onValueChange={setPanelValue}
+          onChange={setPanelValue}
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
           interactiveMode={mode}

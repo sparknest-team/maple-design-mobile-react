@@ -10,7 +10,7 @@ it("rejects retained key presses while hidden by Activity and resumes the accept
   const change = vi.fn();
   const keyboard = (mode: "visible" | "hidden") => <Activity mode={mode}>
     <NumberKeyboard defaultOpen defaultValue="8" theme="custom" deleteButtonText="Erase"
-      closeButtonText="Done" onValueChange={change}/>
+      closeButtonText="Done" onChange={change}/>
   </Activity>;
   const view = render(keyboard("visible"));
   const digit = screen.getByRole("button", {name:"5"});
@@ -31,7 +31,7 @@ it("rejects retained key presses while hidden by Activity and resumes the accept
 it("keeps its editing draft when only initialization defaults change", () => {
   const change = vi.fn();
   const keyboard = (defaultValue: string, defaultOpen: boolean) => <NumberKeyboard
-    defaultValue={defaultValue} defaultOpen={defaultOpen} onValueChange={change}/>;
+    defaultValue={defaultValue} defaultOpen={defaultOpen} onChange={change}/>;
   const view = render(keyboard("12", true));
   fireEvent.click(screen.getByRole("button", {name:"3"}));
   view.rerender(keyboard("99", false));
@@ -72,8 +72,7 @@ it("composes consecutive key presses from the local draft and reports each accep
   const report = vi.fn();
   const keyboard = (value: string) => <NumberKeyboard defaultOpen value={value} maxLength={3}
     extraKey="00" deleteButtonText="Erase" onChange={next => report("change", next)}
-    onInput={key => report("input", key)} onDelete={() => report("delete")}
-    onValueChange={next => report("value", next)}/>;
+    onInput={key => report("input", key)} onDelete={() => report("delete")} />;
   const view = render(keyboard("9"));
   const press = (name: string) => screen.getByRole("button", {name}).click();
   act(() => {
@@ -85,10 +84,10 @@ it("composes consecutive key presses from the local draft and reports each accep
     press("0");
   });
   expect(report.mock.calls).toEqual([
-    ["change", "91"], ["input", "1"], ["value", "91"],
-    ["change", "912"], ["input", "2"], ["value", "912"],
-    ["change", "91"], ["delete"], ["value", "91"],
-    ["change", "910"], ["input", "0"], ["value", "910"],
+    ["change", "91"], ["input", "1"],
+    ["change", "912"], ["input", "2"],
+    ["change", "91"], ["delete"],
+    ["change", "910"], ["input", "0"],
   ]);
   report.mockClear();
   view.rerender(keyboard(""));
@@ -96,7 +95,7 @@ it("composes consecutive key presses from the local draft and reports each accep
     press("Erase");
     press("7");
   });
-  expect(report.mock.calls).toEqual([["change", "7"], ["input", "7"], ["value", "7"]]);
+  expect(report.mock.calls).toEqual([["change", "7"], ["input", "7"]]);
 });
 it("names the dialog, merges its field description, and sends close then blur",async () => {
   const events:string[] = [];
@@ -112,7 +111,7 @@ it("names the dialog, merges its field description, and sends close then blur",a
 it("ignores retained digit, delete and finish buttons once closing has started", async () => {
   const valueChange = vi.fn(), openChange = vi.fn();
   const keyboard = (open: boolean) => <NumberKeyboard open={open} theme="custom" defaultValue="8"
-    deleteButtonText="Erase" closeButtonText="Done" onValueChange={valueChange} onOpenChange={openChange} />;
+    deleteButtonText="Erase" closeButtonText="Done" onChange={valueChange} onOpenChange={openChange} />;
   const view = render(keyboard(true));
   const done = screen.getByRole("button", { name:"Done" });
   const digit = screen.getByRole("button", { name:"5" });

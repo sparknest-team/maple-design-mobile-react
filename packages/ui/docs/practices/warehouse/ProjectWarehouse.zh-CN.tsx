@@ -95,7 +95,7 @@ export default function ProjectWarehouse() {
         aria-label="序列号核销"
         value={snInput}
         placeholder="输入序列号后四位回车核销 (如 8802)"
-        onValueChange={(val) => setSnInput(val ?? "")}
+        onChange={(val) => setSnInput(val ?? "")}
         onSearch={({ modelValue }) => verifySn(modelValue ?? "")}
       />
 

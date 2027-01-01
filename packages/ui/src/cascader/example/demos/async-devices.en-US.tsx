@@ -27,12 +27,12 @@ export default function AsyncDevices() {
     <MpSpace direction="column" align="stretch" size={16}>
       <MpFormItem layout="vertical" size="sm" label="Presentation">
         <MpRadioGroup aria-label="Presentation" style={{ width: 200 }} size="sm" variant="enclosed"
-          value={mode} onValueChange={next => setMode(next === "direct" ? "direct" : "popup")}
+          value={mode} onChange={next => setMode(next === "direct" ? "direct" : "popup")}
           options={[{ label: "Direct", value: "direct" }, { label: "Popup", value: "popup" }]} />
       </MpFormItem>
       <MpButton onClick={load}>Load device tree</MpButton>
       <MpCascader editMode={mode} pathMode filterable clearable fieldNames={fieldNames}
-        value={value} onValueChange={setValue} options={options} loading={loading} placeholder="Choose a device path" />
+        value={value} onChange={setValue} options={options} loading={loading} placeholder="Choose a device path" />
       <p>Committed path: {typeof value === "string" ? value : JSON.stringify(value, null, 2)}. Labels resolve automatically after the tree loads.</p>
     </MpSpace>
   );

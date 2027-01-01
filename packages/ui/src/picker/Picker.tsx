@@ -4,7 +4,8 @@ import Button from "../button";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { Popup } from "../popup/Popup";
 import { FormFieldContext, mergeDescription } from "../form/context";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { fieldDefaults } from "../locale/defaults/field";
+import { useI18n } from "../locale/runtime";
 import { offsetPixels } from "../utils/offset-pixels";
 import { PickerColumnView, type ColumnHandle } from "./PickerColumnView";
 import { canConfirm, changeColumn, getPicked, optionValue, positionColumn, resolveColumns, type PickerColumn, type PickerValue } from "./selection";
@@ -16,12 +17,12 @@ const noColumns = [] as const;
 export const Picker = forwardRef<PickerInstance, PickerProps>(function Picker({value,defaultValue=[],columns=noColumns,title,fieldNames,toolbar=true,disabled,selectedValues,cascade,
   columnLabels,optionHeight=44,optionCount=6,columnsCount,confirmButtonText,cancelButtonText,confirmButtonTextColor,cancelButtonTextColor,
   dynamic,safeArea,open,defaultOpen=false,popupContainer,overlayClosable,escToClose,onOpenChange,onClickOverlay,onKeyEscape,
-  onOpen,onOpened,onClose,onClosed,onChange,onValueChange,onConfirm,onCancel,renderTitle,renderConfirm,renderCancel,className,...attrs}, ref) {
+  onOpen,onOpened,onClose,onClosed,onChange,onConfirm,onCancel,renderTitle,renderConfirm,renderCancel,className,...attrs}, ref) {
   const [local,setLocal]=useState<readonly PickerValue[]>(defaultValue);
   const [localOpen,setLocalOpen]=useState(defaultOpen);
   const [node,setNode]=useState<HTMLDivElement|null>(null);
   const handles=useRef<(ColumnHandle|null)[]>([]);
-  const identifier=useId(), {t}=useI18n(), form=useContext(FormFieldContext);
+  const identifier=useId(), {t}=useI18n(fieldDefaults), form=useContext(FormFieldContext);
   const shown=open??localOpen, active=!dynamic || shown;
   const selected=value??local;
   const binding = useMemo(() => ({ columns, selected, cascade, fieldNames, disabled, columnsCount }),
@@ -135,7 +136,6 @@ export const Picker = forwardRef<PickerInstance, PickerProps>(function Picker({v
     } else {
       setCandidates({ ...binding, layout: next });
     }
-    onValueChange?.(picked[0]);
   }
   function flushStaged() {
     const next = staged.current;

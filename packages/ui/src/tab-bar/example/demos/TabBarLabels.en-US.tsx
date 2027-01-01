@@ -11,7 +11,7 @@ export default function TabBarLabels() {
   return (
     <>
       <p>Selected labels are bold. Click a label to see the change.</p>
-      <MpTabBar aria-label="Application navigation" value={active} onValueChange={setActive}>
+      <MpTabBar aria-label="Application navigation" value={active} onChange={setActive}>
         {tabs.map((tab) => (
           <MpTabBar.Item key={tab.name} name={tab.name}>
             {({ active: selected }) => <span style={{ fontWeight: selected ? 700 : 400 }}>{tab.label}</span>}

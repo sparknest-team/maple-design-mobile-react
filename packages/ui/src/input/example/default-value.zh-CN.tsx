@@ -21,7 +21,7 @@ export default function InputDefaultValue() {
         editMode="direct"
         defaultValue={seed}
         aria-label="非受控输入框"
-        onValueChange={(next) => {
+        onChange={(next) => {
           setLastUpdate(next);
           setUpdateCount((n) => n + 1);
         }}
@@ -32,7 +32,7 @@ export default function InputDefaultValue() {
       </p>
       <p role="status">
         {" "}
-        onValueChange × {updateCount}; 最近一次用户更新 ={" "}
+        onChange × {updateCount}; 最近一次用户更新 ={" "}
         <code>
           {lastUpdate === null ? "（尚未触发）" : JSON.stringify(lastUpdate)}
         </code>
@@ -53,7 +53,7 @@ export default function InputDefaultValue() {
         {" "}
         操作顺序：先输入，再修改
         defaultValue，当前文字不会被覆盖；点击重新挂载后，才读取最新的默认值。初始化不会触发
-        onValueChange。{" "}
+        onChange。{" "}
       </p>
       <p>
         2. 受控：value 是数据来源。这里初始值为空字符串，仍优先于
@@ -61,7 +61,7 @@ export default function InputDefaultValue() {
       </p>
       <MpInput
         value={controlled}
-        onValueChange={setControlled}
+        onChange={setControlled}
         editMode="direct"
         defaultValue="This default is ignored"
         aria-label="受控输入框"

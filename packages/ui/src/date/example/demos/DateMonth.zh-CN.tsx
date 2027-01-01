@@ -6,5 +6,5 @@ type CalendarSelection = CalendarDay | CalendarDay[];
 export default function DateMonth() {
   const [value, setValue] = useState<CalendarSelection>();
 
-  return <MpDate editMode="popup" aria-label="选择月份" type="month" value={value} onValueChange={setValue} placeholder="选择月份" clearable />;
+  return <MpDate editMode="popup" aria-label="选择月份" type="month" value={value} onChange={setValue} placeholder="选择月份" clearable />;
 }

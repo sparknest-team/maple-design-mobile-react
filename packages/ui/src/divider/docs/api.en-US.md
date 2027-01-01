@@ -37,8 +37,6 @@ import {
   type DividerProps,
   type DividerSize,
   type DividerSizePreset,
-  type DividerTextAlign,
-  type DividerType,
 } from '@maple-design/ui-react'
 ```
 

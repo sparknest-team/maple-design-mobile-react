@@ -34,7 +34,7 @@ export default function DialogUpload() {
       >
         <MpUpload
           value={files}
-          onValueChange={setFiles}
+          onChange={setFiles}
           listType="picture"
           accept="image/*"
           multiple

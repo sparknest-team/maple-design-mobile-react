@@ -9,7 +9,7 @@ export default function ButtonFeedback() {
       <MpSpace wrap>
         <MpCheckbox
           checked={ripple}
-          onValueChange={(next) => setRipple(next === true)}
+          onChange={(next) => setRipple(next === true)}
         >
           水波反馈
         </MpCheckbox>
@@ -17,7 +17,7 @@ export default function ButtonFeedback() {
           阴影层级
           <MpInputNumber
             value={elevation}
-            onValueChange={(n) => setElevation(typeof n === "number" ? n : 0)}
+            onChange={(n) => setElevation(typeof n === "number" ? n : 0)}
             min={0}
             max={24}
             aria-label="按钮阴影层级"

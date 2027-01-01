@@ -51,7 +51,7 @@ export default function AccountRegistrationForm() {
           <Input
             placeholder="请输入名称"
             value={user.name}
-            onValueChange={(name) => setUser((prev) => ({ ...prev, name: name ?? "" }))}
+            onChange={(name) => setUser((prev) => ({ ...prev, name: name ?? "" }))}
           />
         </FormItem>
 
@@ -59,7 +59,7 @@ export default function AccountRegistrationForm() {
           <Input
             placeholder="请输入邮箱"
             value={user.email}
-            onValueChange={(email) => setUser((prev) => ({ ...prev, email: email ?? "" }))}
+            onChange={(email) => setUser((prev) => ({ ...prev, email: email ?? "" }))}
           />
         </FormItem>
 
@@ -67,7 +67,7 @@ export default function AccountRegistrationForm() {
           <InputPassword
             placeholder="请输入密码"
             value={user.password}
-            onValueChange={(password) => setUser((prev) => ({ ...prev, password: password ?? "" }))}
+            onChange={(password) => setUser((prev) => ({ ...prev, password: password ?? "" }))}
           />
         </FormItem>
 
@@ -82,7 +82,7 @@ export default function AccountRegistrationForm() {
           <InputPassword
             placeholder="请再次输入密码"
             value={user.repeatPassword}
-            onValueChange={(repeatPassword) =>
+            onChange={(repeatPassword) =>
               setUser((prev) => ({ ...prev, repeatPassword: repeatPassword ?? "" }))
             }
           />

@@ -23,7 +23,7 @@ export default function ButtonIcons() {
             options={[...variants]}
             variant="enclosed"
             aria-label="Icon button variant"
-            onValueChange={(next) => {
+            onChange={(next) => {
               const selected = variants.find((item) => item === next);
               if (selected) setVariant(selected);
             }}
@@ -35,7 +35,7 @@ export default function ButtonIcons() {
             options={[...sizes]}
             variant="enclosed"
             aria-label="Icon button size"
-            onValueChange={(next) => {
+            onChange={(next) => {
               const selected = sizes.find((item) => item === next);
               if (selected) setSize(selected);
             }}

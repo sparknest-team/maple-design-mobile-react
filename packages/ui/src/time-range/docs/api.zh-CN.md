@@ -4,7 +4,7 @@
 
 ### TimeRange Props
 
-字段只要显式传入 `value` 属性即进入受控模式（即使值为 `undefined`）；非受控用法请省略 `value` 并设置 `defaultValue`。直输模式下，只读输入框仍可接收焦点，聚焦或点击输入端均保留面板原有的活动端点；若 `emptyValue` 工厂函数或 `onClear` 同步替换值、禁用字段或卸载组件，本次清空会被取消；原生 `fieldset` 禁用时会关闭直输时间面板并丢弃未提交草稿（首个 `legend` 内的控件遵循原生例外）；空间受限时直输弹层内部可滚动并保持底部操作区可见。取消弹层编辑会终止滚轮动画并丢弃尚未发布的选值。
+传入已定义的 `value`（`value !== undefined`，受控空值可用 `null`）即进入受控模式；非受控用法请省略 `value` 并设置 `defaultValue`。直输模式下，只读输入框仍可接收焦点，聚焦或点击输入端均保留面板原有的活动端点；若 `emptyValue` 工厂函数或 `onClear` 同步替换值、禁用字段或卸载组件，本次清空会被取消；原生 `fieldset` 禁用时会关闭直输时间面板并丢弃未提交草稿（首个 `legend` 内的控件遵循原生例外）；空间受限时直输弹层内部可滚动并保持底部操作区可见。取消弹层编辑会终止滚轮动画并丢弃尚未发布的选值。
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
@@ -58,7 +58,7 @@
 | `renderSeparator` | `() => ReactNode` | 自定义起止输入端之间的分隔节点。 |
 | `renderSelected` | `() => ReactNode` | 自定义字段内已选时间范围的展示内容。 |
 | `renderSuffixIcon` | `(scope: TimeSuffixIconSlotProps) => ReactNode` | 自定义尾部时间触发图标。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空按钮图标。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义清空按钮图标。 |
 | `renderRead` | `(scope: { value: TimeRangeModelValue; text: string }) => ReactNode` | 自定义 `readPretty` 纯阅读态展示内容。 |
 | `renderExtra` | `() => ReactNode` | 自定义面板底部附加说明区。 |
 | `renderActions` | `(actions: TimeRangePickerActions) => ReactNode` | 自定义面板底部操作区，可通过 `actions.canConfirm` 控制确认按钮禁用态。 |
@@ -67,7 +67,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: TimeRangeModelValue) => void` | 时间范围模型值提交更新时触发。 |
 | `onChange` | `(value: TimeRangeModelValue, dates: (Date \| undefined)[] \| undefined) => void` | 已提交的时间范围发生变化时触发。 |
 | `onSelect` | `(value: (string \| undefined)[], dates: (Date \| undefined)[]) => void` | 面板滚轮滚动产生草稿选择时触发。 |
 | `onClear` | `() => void` | 执行清空操作时触发。 |
@@ -84,7 +83,7 @@
 
 ### TimeRangePicker Props
 
-独立面板 `TimeRangePicker`（同 `TimeRange.Picker`）在传入 `value={undefined}` 时保持受控空模型状态。`ref`（类型 `TimeRangePickerInstance`）指向面板根 `HTMLDivElement`。
+独立面板 `TimeRangePicker`（同 `TimeRange.Picker`）在 `value !== undefined` 时进入受控模式（受控空值可传 `[]` 或 `null`）。`ref`（类型 `TimeRangePickerInstance`）指向面板根 `HTMLDivElement`。
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
@@ -120,7 +119,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: string[]) => void` | 已提交的时间范围模型更新时触发。 |
 | `onSelect` | `(value: (string \| undefined)[], dates: (Date \| undefined)[]) => void` | 草稿滚轮选择变化时触发。 |
 | `onChange` | `(value: string[], dates: Date[]) => void` | 已提交的时间范围值发生改变时触发。 |
 | `onConfirm` | `(value: string[], dates: Date[]) => void` | 有效确认提交时触发。 |

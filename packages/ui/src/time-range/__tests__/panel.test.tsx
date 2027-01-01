@@ -8,20 +8,19 @@ afterEach(() => {cleanup(); vi.useRealTimers();});
 it.each(["readonly", "model", "confirmation"] as const)("uses the current %s after a synchronous selection callback", changed => {
   const initial = ["09:00", "18:00"];
   const replacement = ["07:00", "17:00"];
-  const update = vi.fn(), change = vi.fn(), confirm = vi.fn();
+  const change = vi.fn(), confirm = vi.fn();
   const select = vi.fn(() => flushSync(() => view.rerender(panel(true))));
   function panel(afterSelection = false) {
     return <TimeRangePicker format="HH:mm" step={{ minute: 15 }} showNowButton={false}
       value={afterSelection && changed === "model" ? replacement : initial}
       readOnly={afterSelection && changed === "readonly"}
       disableConfirm={!(afterSelection && changed === "confirmation")}
-      onSelect={select} onValueChange={update} onChange={change} onConfirm={confirm} />;
+      onSelect={select} onChange={change} onConfirm={confirm} />;
   }
   const view = render(panel());
   const option = view.getAllByRole("listbox")[3];
   fireEvent.keyDown(option, { key: "ArrowDown" });
   expect(select.mock.calls).toHaveLength(1);
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   expect(confirm).not.toHaveBeenCalled();
 });
@@ -95,7 +94,7 @@ it("confirms the newly selected time when called synchronously from onSelect", (
 });
 
 it("commits only the newer selection when the callback selects another time", () => {
-  const update = vi.fn(), change = vi.fn();
+  const change = vi.fn();
   const selections: Array<(string | undefined)[]> = [];
   const view = render(<TimeRangePicker value={["09:00", "18:00"]} format="HH:mm"
     step={{ minute: 15 }} disableConfirm showNowButton={false}
@@ -103,28 +102,27 @@ it("commits only the newer selection when the callback selects another time", ()
       selections.push(next);
       if (next[1] === "18:15") pickMinute("45");
     }}
-    onValueChange={update} onChange={change} />);
+    onChange={change} />);
   function pickMinute(minute: string) {
     const list = view.getAllByRole("listbox")[3];
     fireEvent.keyDown(list, { key: minute === "45" ? "End" : "ArrowDown" });
   }
   pickMinute("15");
   expect(selections).toEqual([["09:00", "18:15"], ["09:00", "18:45"]]);
-  expect(update).toHaveBeenCalledExactlyOnceWith(["09:00", "18:45"]);
   expect(change).toHaveBeenCalledTimes(1);
+  expect(change.mock.calls[0]?.[0]).toEqual(["09:00", "18:45"]);
 });
 
 it("initializes a missing endpoint from its partner and commits the visible pair", () => {
-  const change = vi.fn(), select = vi.fn();
-  const update = vi.fn((pair: string[]) => { pair.reverse(); });
-  const view = render(<TimeRangePicker format="HH:mm" onValueChange={update} defaultValue={[undefined,"13:45"]} step={{minute:15}}
+  const select = vi.fn();
+  const change = vi.fn((pair: string[]) => { pair.reverse(); });
+  const view = render(<TimeRangePicker format="HH:mm" defaultValue={[undefined,"13:45"]} step={{minute:15}}
     showNowButton={false} onSelect={select} onChange={change}/>);
   expect(view.getAllByRole("listbox")).toHaveLength(4);
   expect(select).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   fireEvent.click(view.getByRole("button", {name: "确认"}));
-  expect(update).toHaveBeenCalledOnce();
-  expect(update).toHaveBeenCalledBefore(change);
+  expect(change).toHaveBeenCalledOnce();
   expect(change.mock.calls).toEqual([[["13:45","13:45"],[expect.any(Date),expect.any(Date)]]]);
 });
 
@@ -301,32 +299,32 @@ it("refreshes Now immediately when a read-only panel becomes editable in a diffe
   expect(select).toHaveBeenCalledTimes(1);
 });
 
-it("treats an explicitly empty picker value as controlled", () => {
+it("treats null as controlled empty and undefined as uncontrolled", () => {
   const update = vi.fn();
-  const panel = (value: string[] | undefined, readOnly = false) => (
+  const panel = (value: string[] | null | undefined, readOnly = false) => (
     <TimeRangePicker value={value} defaultValue={["12:30", "17:15"]} readOnly={readOnly}
-      format="HH:mm" min="09:00" showNowButton={false} onValueChange={update}
+      format="HH:mm" min="09:00" showNowButton={false} onChange={update}
       renderActions={({ value, confirm, canConfirm }) => <>
         <output data-testid="draft">{value?.join("–") ?? "empty"}</output>
         <button disabled={!canConfirm} onClick={confirm}>Save time</button>
       </>} />
   );
-  const view = render(panel(undefined, true));
+  const view = render(panel(null, true));
   const draft = () => view.getByTestId("draft").textContent;
   const save = () => fireEvent.click(view.getByRole("button", { name: "Save time" }));
 
   expect(draft()).toBe("empty");
-  view.rerender(panel(undefined));
+  view.rerender(panel(null));
   const initialDraft = ["09:00", "09:00"];
   expect(draft()).toBe(initialDraft.join("–"));
   save();
   save();
-  expect(update.mock.calls).toEqual([[initialDraft], [initialDraft]]);
+  expect(update.mock.calls.map(([v]) => v)).toEqual([initialDraft, initialDraft]);
 
   const accepted = ["13:45", "18:00"];
   view.rerender(panel(accepted));
   expect(draft()).toBe(accepted.join("–"));
-  view.rerender(panel(undefined));
+  view.rerender(panel(null));
   expect(draft()).toBe("empty");
   expect(update).toHaveBeenCalledTimes(2);
 });

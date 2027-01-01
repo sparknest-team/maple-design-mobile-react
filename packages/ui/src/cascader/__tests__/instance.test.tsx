@@ -1,12 +1,14 @@
 import { createRef } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { Cascader, type CascaderInstance, type CascaderOptionsLoader } from "../index";
+import { Cascader, type CascaderInstance, type CascaderProps } from "../index";
+
+type RemoteOptions = Extract<CascaderProps["options"], (...args: never[]) => unknown>;
 
 afterEach(cleanup);
 it("retries before opening and retains the resolved label and request owner across sessions", async () => {
   const ref = createRef<CascaderInstance>(), error = vi.fn();
-  const load = vi.fn<CascaderOptionsLoader>().mockRejectedValueOnce(Error("offline"))
+  const load = vi.fn<RemoteOptions>().mockRejectedValueOnce(Error("offline"))
     .mockResolvedValue([{ value: "p", label: "Port" }]);
   const view = render(<Cascader ref={ref} options={load} onLoadError={error} value="p" />);
   await vi.waitFor(() => expect(error).toHaveBeenCalledTimes(1));
@@ -39,7 +41,7 @@ it("focuses the opened editor and blurs only its own focused control", () => {
 it("restores the blank query on reopen and ignores an old search that finishes later", async () => {
   const ref = createRef<CascaderInstance>();
   let settle!: (items: {value:string}[]) => void;
-  const load = vi.fn<CascaderOptionsLoader>(query => query ? new Promise(resolve => { settle = resolve; }) : [{value:"All"}]);
+  const load = vi.fn<RemoteOptions>(query => query ? new Promise(resolve => { settle = resolve; }) : [{value:"All"}]);
   render(<Cascader ref={ref} options={load} filterable defaultOpen searchDelay={0} />);
   await screen.findByRole("menuitemradio", {name:"All"});
   fireEvent.change(screen.getByRole("searchbox"), {target:{value:"port"}});

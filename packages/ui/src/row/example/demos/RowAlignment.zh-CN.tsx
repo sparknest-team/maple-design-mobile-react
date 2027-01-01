@@ -1,5 +1,8 @@
 import { useState, type CSSProperties } from "react";
-import type { RowAlign, RowJustify } from "@maple-design/ui-react/row";
+import type { RowProps } from "@maple-design/ui-react/row";
+
+type Align = NonNullable<RowProps["align"]>;
+type Justify = NonNullable<RowProps["justify"]>;
 
 const justifies = ["start", "center", "end", "space-around", "space-between"] as const;
 const aligns = ["start", "center", "end", "stretch"] as const;
@@ -16,17 +19,17 @@ const cellStyle: CSSProperties = {
 };
 
 export default function RowAlignment() {
-  const [justify, setJustify] = useState<RowJustify>("space-between");
-  const [align, setAlign] = useState<RowAlign>("center");
+  const [justify, setJustify] = useState<Justify>("space-between");
+  const [align, setAlign] = useState<Align>("center");
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      <MpRadioGroup value={justify} aria-label="水平对齐" onValueChange={value => value && setJustify(value as RowJustify)}>
+      <MpRadioGroup value={justify} aria-label="水平对齐" onChange={value => value && setJustify(value as Justify)}>
         {justifies.map(value => (
           <MpRadio key={value} value={value}>{value}</MpRadio>
         ))}
       </MpRadioGroup>
-      <MpRadioGroup value={align} aria-label="垂直对齐" onValueChange={value => value && setAlign(value as RowAlign)}>
+      <MpRadioGroup value={align} aria-label="垂直对齐" onChange={value => value && setAlign(value as Align)}>
         {aligns.map(value => (
           <MpRadio key={value} value={value}>{value}</MpRadio>
         ))}

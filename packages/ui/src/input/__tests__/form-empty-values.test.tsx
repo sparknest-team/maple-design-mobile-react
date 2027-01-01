@@ -29,7 +29,7 @@ it("uses the Input empty-value policy before committing a popup draft", async ()
   render(<Form model={{ code: "A01" }} emptyValues={[null]}>
     <Form.Item field="code" label="Code" required>
       <Input value="A01" editMode="popup" aria-label="Code" emptyValues={["unassigned"]}
-        onValueChange={publish} beforeCommit={guard} />
+        onChange={publish} beforeCommit={guard} />
     </Form.Item>
   </Form>);
   fireEvent.click(screen.getByRole("button", { name: "Code" }));
@@ -44,5 +44,5 @@ it("uses the Input empty-value policy before committing a popup draft", async ()
   fireEvent.change(input, { target: { value: "B02" } });
   await act(async () => { fireEvent.click(confirm); });
   expect(guard).toHaveBeenCalledOnce();
-  expect(publish).toHaveBeenCalledExactlyOnceWith("B02");
+  expect(publish.mock.calls.map(([v]) => v)).toEqual(["B02"]);
 });

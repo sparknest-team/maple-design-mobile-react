@@ -35,7 +35,7 @@ export default function FormSelectionSummary() {
             clearable
             options={options}
             aria-label="Select inline summary demo"
-            onValueChange={(v) => setValues((prev) => ({ ...prev, inlineSelect: toStrings(v) }))}
+            onChange={(v) => setValues((prev) => ({ ...prev, inlineSelect: toStrings(v) }))}
           />
         </MpFormItem>
         <MpFormItem label="Select · popup" field="popupSelect">
@@ -46,7 +46,7 @@ export default function FormSelectionSummary() {
             clearable
             options={options}
             aria-label="Select popup summary demo"
-            onValueChange={(v) => setValues((prev) => ({ ...prev, popupSelect: toStrings(v) }))}
+            onChange={(v) => setValues((prev) => ({ ...prev, popupSelect: toStrings(v) }))}
           />
         </MpFormItem>
         <MpFormItem label="Cascader · inline" field="inlineCascader">
@@ -57,7 +57,7 @@ export default function FormSelectionSummary() {
             clearable
             options={options}
             aria-label="Cascader inline summary demo"
-            onValueChange={(v) => setValues((prev) => ({ ...prev, inlineCascader: v }))}
+            onChange={(v) => setValues((prev) => ({ ...prev, inlineCascader: v }))}
           />
         </MpFormItem>
         <MpFormItem label="Cascader · popup" field="popupCascader">
@@ -68,7 +68,7 @@ export default function FormSelectionSummary() {
             clearable
             options={options}
             aria-label="Cascader popup summary demo"
-            onValueChange={(v) => setValues((prev) => ({ ...prev, popupCascader: v }))}
+            onChange={(v) => setValues((prev) => ({ ...prev, popupCascader: v }))}
           />
         </MpFormItem>
       </MpForm>

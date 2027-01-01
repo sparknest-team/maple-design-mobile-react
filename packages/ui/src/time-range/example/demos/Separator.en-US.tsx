@@ -7,7 +7,7 @@ export default function Separator() {
     <MpSpace direction="column" size="lg">
       <MpTimeRange
         value={customSeparator}
-        onValueChange={setCustomSeparator}
+        onChange={setCustomSeparator}
         format="HH:mm"
         separator=" to "
         placeholder="Custom separator"

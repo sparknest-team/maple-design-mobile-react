@@ -15,16 +15,16 @@ export default function ShipmentManifest() {
   return (
     <>
       <MpSpace wrap size="12px">
-        <MpCheckbox checked={repeat} onValueChange={next => setRepeat(next === true)}>
+        <MpCheckbox checked={repeat} onChange={next => setRepeat(next === true)}>
           重复水印
         </MpCheckbox>
-        <MpCheckbox checked={image} onValueChange={next => setImage(next === true)}>
+        <MpCheckbox checked={image} onChange={next => setImage(next === true)}>
           使用验货章
         </MpCheckbox>
-        <MpCheckbox checked={grayscale} onValueChange={next => setGrayscale(next === true)}>
+        <MpCheckbox checked={grayscale} onChange={next => setGrayscale(next === true)}>
           灰度
         </MpCheckbox>
-        <MpCheckbox checked={rotated} onValueChange={next => setRotated(next === true)}>
+        <MpCheckbox checked={rotated} onChange={next => setRotated(next === true)}>
           旋转水印
         </MpCheckbox>
       </MpSpace>

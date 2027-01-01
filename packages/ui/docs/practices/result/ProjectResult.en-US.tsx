@@ -60,7 +60,7 @@ export default function ProjectResult({
         variant="capsule"
         tabListAriaLabel="Result state scenarios"
         hideContent
-        onValueChange={(val) => setMode(val as Mode)}
+        onChange={(val) => setMode(val as Mode)}
       >
         <MpTabPane name="success" title="Completed Receipt" />
         <MpTabPane name="offline" title="Offline Error" />

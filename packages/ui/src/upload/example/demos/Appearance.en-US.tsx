@@ -40,7 +40,7 @@ export default function Appearance() {
             size="sm"
             options={listTypes.map((value) => ({ label: value, value }))}
             value={listType}
-            onValueChange={(next) => setListType(next as typeof listType)}
+            onChange={(next) => setListType(next as typeof listType)}
           />
         </MpFormItem>
         <MpFormItem layout="vertical" size="sm" label="status">
@@ -50,7 +50,7 @@ export default function Appearance() {
             size="sm"
             options={statuses.map((value) => ({ label: value, value }))}
             value={status}
-            onValueChange={(next) => setStatus(next as typeof status)}
+            onChange={(next) => setStatus(next as typeof status)}
           />
         </MpFormItem>
       </MpForm>
@@ -65,7 +65,7 @@ export default function Appearance() {
           { label: 'status', value: 'status' },
         ]}
         value={axis}
-        onValueChange={(next) => setAxis(String(next))}
+        onChange={(next) => setAxis(String(next))}
       />
       <div
         className="demo-config-comparison"
@@ -84,7 +84,7 @@ export default function Appearance() {
             </p>
             <MpUpload
               value={files}
-              onValueChange={setFiles}
+              onChange={setFiles}
               autoUpload={false}
               aria-label={`${axis}=${sample.label}`}
               listType={sample.listType}

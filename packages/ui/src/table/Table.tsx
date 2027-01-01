@@ -36,7 +36,8 @@ import {copyFilters} from "./features/filter/compute";
 import {prepareRows, rawRow} from "./features/rows";
 import {useTableSorting, type TableSortDirection} from "./features/sort";
 import {ColumnResizeHandle} from "./desktop/ColumnResizeHandle";
-import {useI18n} from "../locale-provider/LocaleProvider";
+import { tableDefaults } from "../locale/defaults/table";
+import { useI18n } from "../locale/runtime";
 import {VirtualViewport,type VirtualViewportOptions} from "./features/virtual/VirtualViewport";
 import {createVirtualRowPlan,type VirtualRowPositions} from "./features/virtual/row-plan";
 import {SortTitle} from "./desktop/SortTitle";
@@ -127,7 +128,7 @@ const TableRoot = forwardRef<TableInstance, TableProps>(function Table({expandab
   const id=useId();
   const interaction=useTableEvents({onRowClick,onRowDoubleClick,onRowContextMenu,onRowTouchStart,onRowTouchEnd,onRowTouchCancel,
     onCellClick,onCellDoubleClick,onCellContextMenu,onCellMouseEnter,onCellMouseLeave,onHeaderClick});
-  const {t}=useI18n();
+  const {t}=useI18n(tableDefaults);
   const structural=hasTableContent(children);
   const splitStickyHeader = !structural && !virtualListProps && showHeader && stickyHeader !== false && height == null && maxHeight == null;
   const sizing=useCoreViewport(requestedLayout==="auto" && !splitStickyHeader,dir,showHeader && !splitStickyHeader ? stickyHeader : false);

@@ -28,7 +28,7 @@ export default function ExternalTrigger() {
           <MpRadioGroup
             value={position}
             aria-label="Button position"
-            onValueChange={(next) => setPosition(String(next ?? 'before'))}
+            onChange={(next) => setPosition(String(next ?? 'before'))}
           >
             <MpRadio value="before">Before the list</MpRadio>
             <MpRadio value="after">After the list</MpRadio>
@@ -40,7 +40,7 @@ export default function ExternalTrigger() {
         ref={uploaderRef}
         key="files"
         value={files}
-        onValueChange={setFiles}
+        onChange={setFiles}
         listType="picture"
         multiple
         showUploadButton={false}

@@ -1,10 +1,19 @@
 ## API
 
-从 `@maple-design/ui-react/upload` 导入 `Upload`、`useUploader` 及类型 `UploadProps`、`UploadInstance`、`UploadFileItem`、`UploadRequestOptions`、`UploadRejectedFile`。样式入口为 `@maple-design/ui-react/upload/style`。
+从 `@maple-design/ui-react/upload` 导入 `Upload`、`useUploader` 及类型 `UploadProps`、`UploadInstance`、`UploadFileItem`、`UploadRejectedFile`。样式入口为 `@maple-design/ui-react/upload/style`。
 
 ### Upload Props
 
-每个 `UploadFileItem` 包含稳定的 `uid`、`status` 和 `percent`，并可携带 `File`、`url`、`thumbnailUrl`、`duration`、`response` 与 `error`。已接受的文件或仍打开的预览引用本地对象地址（`object-url`）时，该地址始终保持可用。所选文件的 `onRead` 通知全部发出后才开始自动提交；上传过程中切换为 `disabled` 或 `readOnly` 时，已开始的请求仍会更新内部队列，但在锁定期间抑制 `onProgress`、`onSuccess` 和 `onError` 通知。`disabled` 时阻止激活下载链接，`readOnly` 时仍可正常下载文件。受控队列在 `beforeRemove` 等待期间为同一 `uid` 换入新的 `File` 或 `url` 后，新附件可发起独立删除确认，旧确认结果不会改动当前列表；仅有 `url` 的条目更换 `url` 时会取消旧请求并忽略迟到回调；在 `onValueChange` 中同步重试同一文件时，旧请求尚未发出的完成通知会停止；若 `abort()` 同步替换受控队列中的文件，旧文件的取消或删除不会影响替换后的新条目。取消弹层延迟编辑后，同批到达的选文件、接收文件、移除和上传操作不会执行；父组件保持受控编辑器打开时后续仍可正常操作。
+每个 `UploadFileItem` 包含稳定的 `uid`、`status` 和 `percent`，并可携带 `File`、`url`、`thumbnailUrl`、`duration`、`response` 与 `error`。列表缩略图（`picture` / `picture-card`）优先展示轻量 `thumbnailUrl`（未传时回退 `url`），而点击打开内置 `ImagePreviewGroup` 大图查看器时优先展示高清原图 `url`（未传时回退 `thumbnailUrl`）；视频条目仅在提供 `thumbnailUrl`（或经 `resolveUrl` 解析出封面）时渲染缩略封面图，并始终通过独立视频弹层播放而不混入图片预览组。
+
+接入私有对象存储（OSS / S3 / MinIO 临时签名 URL）时，`file.url` 与 `file.thumbnailUrl` 保持纯字符串（组件内部缓存解析结果，绝不篡改受控表单 JSON 数据）：
+
+- **图片识别优先级**：`file.isImage` > 组件 `isImage` > 内置推断（`type: 'image/*'` 或图片后缀 > `.pdf` 等明确非图片 MIME/后缀 > `picture` / `picture-card` 模式下无后缀纯 ID 条目默认按图片探测，加载失败自动回退为文件占位符）。
+- **按需解析与缓存**：无初始 URL 的图片项挂载时按需解析一次 `thumbnail`，并在预览弹窗反复开关期间复用已解析的 `preview` 地址（403 `onError` 过期时单次重签）；非图片附件挂载零请求，仅在点击预览或下载时按需解析。
+- **预览分流**：`beforePreview` 返回 `false` 可自定义接管（等待期间展示 `aria-busy` 防重且不触发 `onPreview`）；内置预览将图片送入 `ImagePreviewGroup`、视频送入视频弹层、其他文件（如 PDF）通过 `window.open` 在新标签页打开。
+- **跨域下载**：浏览器对未返回 `Content-Disposition: attachment` 的跨域地址会忽略 `<a download>`；跨域 OSS 或二进制流下载请在 `beforeDownload` 中通过 `fetch/axios -> Blob`（或 `JSBridge`）保存本地并返回 `false`（同时抑制 `onDownload` 防止埋点误报）。
+
+已接受的文件或仍打开的预览引用本地对象地址（`object-url`）时，该地址始终保持可用。所选文件的 `onRead` 通知全部发出后才开始自动提交；上传过程中切换为 `disabled` 或 `readOnly` 时，已开始的请求仍会更新内部队列，但在锁定期间抑制 `onProgress`、`onSuccess` 和 `onError` 通知。`disabled` 时阻止激活下载操作，`readOnly` 时仍可正常预览与下载文件。受控队列在 `beforeRemove` 等待期间为同一 `uid` 换入新的 `File` 或 `url` 后，新附件可发起独立删除确认，旧确认结果不会改动当前列表；仅有 `url` 的条目更换 `url` 时会取消旧请求并忽略迟到回调；在 `onChange` 中同步重试同一文件时，旧请求尚未发出的完成通知会停止；若 `abort()` 同步替换受控队列中的文件，旧文件的取消或删除不会影响替换后的新条目。取消弹层延迟编辑后，同批到达的选文件、接收文件、移除和上传操作不会执行；父组件保持受控编辑器打开时后续仍可正常操作。
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
@@ -19,23 +28,19 @@
 | `maxFiles` | 最大允许上传的文件总数。 | `number` | - |
 | `maxFileSize` | 单个文件最大字节数限制。 | `number` | - |
 | `maxTotalSize` | 队列所有文件合计最大字节数限制。 | `number` | - |
-| `autoUpload` | 文件读取完成后是否自动发起上传请求。 | `boolean` | `true` |
-| `action` | 默认上传请求目标 URL。 | `string` | - |
-| `method` | 默认上传 HTTP 请求方法。 | `string` | `'post'` |
-| `name` | 上传表单字段名或按文件返回字段名的函数。 | `string \| ((file: UploadFileItem) => string)` | `'file'` |
-| `headers` | 请求头对象或按文件返回请求头（支持 Promise）的函数。 | `UploadHeaders` | - |
-| `data` | 附加表单字段对象或按文件返回附加字段（支持 Promise）的函数。 | `UploadData` | - |
-| `withCredentials` | 跨域上传请求是否携带凭据（Cookie）。 | `boolean` | `false` |
-| `isSuccessResponse` | 自定义判断默认 XHR 响应是否成功的断言函数。 | `(xhr: XMLHttpRequest, file: UploadFileItem) => boolean` | - |
-| `customRequest` | 自定义上传传输实现，可返回带 `abort()` 的句柄并通过参数回调报告进度、成功或失败。 | `UploadCustomRequest` | - |
+| `autoUpload` | 文件读取完成后（且已提供 `request` 时）是否自动发起上传请求。 | `boolean` | `true` |
+| `request` | 托管异步上传执行器，接收 `(file, { signal, onProgress })` 并返回 `Promise`；内部自动管理 `AbortController`（取消、替换、失活或卸载时触发 `signal` 中止），兑现时自动推进为 `'success'`（返回对象含非空 `url` / `thumbnailUrl` 时自动合并回条目），拒绝时自动推进为 `'error'`（已中止的请求不会误覆盖为 `'error'`）。 | `(file: UploadFileItem, context: { signal: AbortSignal; onProgress: (percent: number, event?: ProgressEvent) => void }) => Promise<{ url?: string; thumbnailUrl?: string; [key: string]: unknown } \| void>` | - |
 | `resolveType` | 本地文件读取与预览 URL 解析方式。 | `'file' \| 'data-url' \| 'object-url'` | `'object-url'` |
-| `createThumbnailUrl` | 自定义生成缩略图 URL 的同步或异步函数。 | `UploadCreateThumbnailUrl` | - |
+| `createThumbnailUrl` | 自定义生成缩略图 URL 的同步或异步函数。 | `(options: UploadThumbnailOptions) => string \| Promise<string \| undefined> \| undefined` | - |
+| `resolveUrl` | 私有对象存储动态地址解析与 403 单次刷新函数，按 `context.action`（`'thumbnail'` \| `'preview'` \| `'download'`）返回对应签名地址，不会修改原始 `UploadFileItem`。 | `(file: UploadFileItem, context: { action: 'thumbnail' \| 'preview' \| 'download' }) => string \| undefined \| Promise<string \| undefined>` | - |
 | `listType` | 文件列表展示样式。 | `'text' \| 'picture' \| 'picture-card'` | `'text'` |
+| `isImage` | 自定义判定条目是否为图片（控制缩略图渲染、自动 `thumbnail` 解析与 `ImagePreviewGroup` 分流）；优先级低于 `file.isImage`、高于内置推断。 | `boolean \| ((file: UploadFileItem) => boolean)` | - |
 | `imageFit` | 缩略图填充裁剪方式。 | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | `'cover'` |
 | `triggerPosition` | 文件选择触发器相对于列表的排列位置。 | `'before' \| 'after'` | `'after'` |
 | `initialTriggerInteractive` | 初始挂载阶段触发区交互标志。 | `boolean` | `false` |
-| `requestChoose` | 拦截用户点击触发选择文件动作，按需手动调用 `chooseFile()`。 | `(chooseFile: () => Promise<void>, event: Event) => void \| Promise<void>` | - |
+| `beforeChoose` | 唤起系统文件选择器前的异步守卫；等待期间自动展示加载反馈并防重锁定，返回 `false` 或 reject 时终止打开文件选择器。 | `(event: Event) => boolean \| void \| Promise<boolean \| void>` | - |
 | `preview` | 是否开启内置图片/视频预览弹层。 | `boolean` | `true` |
+| `previewProps` | 透传给内置 `ImagePreviewGroup` 图片预览查看器的配置（如 `actionsLayout`、`loop`、`interaction` 等），同时自动桥接 `Upload` 的 `resolveUrl`、`beforeDownload` 与 `onDownload`。 | `Partial<ImagePreviewGroupProps>` | - |
 | `showFileList` | 是否展示已选文件列表。 | `boolean` | `true` |
 | `showUploadButton` | 是否展示文件选择触发按钮。 | `boolean` | `true` |
 | `showPreviewButton` | 列表项是否展示预览操作按钮。 | `boolean` | `true` |
@@ -47,6 +52,8 @@
 | `beforeRead` | 读取单个文件前校验或替换待处理 `File`。 | `(file: File) => boolean \| File \| Promise<boolean \| File>` | - |
 | `beforeUpload` | 发送上传请求前拦截或替换待上传文件。 | `(file: UploadFileItem) => boolean \| File \| Blob \| Promise<boolean \| File \| Blob>` | - |
 | `beforeRemove` | 移除文件前的确认守卫。 | `(file: UploadFileItem, fileList: UploadFileItem[]) => boolean \| Promise<boolean>` | - |
+| `beforePreview` | 打开内置预览前的异步守卫，接收 `(file, { url })`；等待期间自动展示加载反馈并防重锁定，返回 `false` 或 reject 时终止内置预览与 `onPreview` 通知（适合异步鉴权或自定义文档查看器接管）。 | `(file: UploadFileItem, context: { url: string \| undefined }) => boolean \| void \| Promise<boolean \| void>` | - |
+| `beforeDownload` | 触发文件下载前的异步守卫，接收 `(file, { url })`；等待期间自动禁用当前下载按钮防重，返回 `false` 或 reject 时终止内置下载与 `onDownload` 通知（适合 `fetch + Blob` 或 `JSBridge` 自定义下载接管）。 | `(file: UploadFileItem, context: { url: string \| undefined }) => boolean \| void \| Promise<boolean \| void>` | - |
 | `elevation` | 卡片表面阴影层级。 | `boolean \| number` | `false` |
 | `ripple` | 是否开启点击水波纹反馈。 | `boolean` | `true` |
 | `disabled` | 禁用上传与下载交互。 | `boolean` | `undefined` |
@@ -82,8 +89,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(files: UploadFileItem[] \| null) => void` | 文件队列模型请求更新时触发。 |
-| `onChange` | `(files: UploadFileItem[] \| null, changed?: UploadFileItem) => void` | 文件队列更新时触发，可选携带本次发生变化的单个条目。 |
+| `onChange` | `(files: UploadFileItem[] \| null, changed?: UploadFileItem) => void` | 文件队列更新时触发，第 1 个参数为最新文件列表，第 2 个参数可选携带本次发生变化的单个条目。 |
 | `onRead` | `(file: UploadFileItem) => void` | 本地文件读取与缩略图准备完成时触发。 |
 | `onProgress` | `(file: UploadFileItem, event: UploadProgressEvent) => void` | 上传进度更新时触发。 |
 | `onSuccess` | `(file: UploadFileItem) => void` | 单个文件上传成功时触发。 |
@@ -92,7 +98,8 @@
 | `onExceed` | `(files: File[], current: UploadFileItem[]) => void` | 所选文件超出 `maxFiles` 数量上限时触发。 |
 | `onRemove` | `(file: UploadFileItem) => void` | 文件从队列移除后触发。 |
 | `onReplace` | `(file: UploadFileItem, previous: UploadFileItem) => void` | 替换已有文件条目完成后触发。 |
-| `onPreview` | `(file: UploadFileItem, event: UploadPreviewEvent) => void` | 点击预览文件时触发；调用 `event.preventDefault()` 可接管内置预览弹层。 |
+| `onPreview` | `(file: UploadFileItem, event: UploadPreviewEvent) => void` | 预览守卫通过后触发的预览通知，`event.url` 携带已解析的真实预览地址；同步场景仍兼容 `event.preventDefault()`，异步校验或自定义接管请使用 `beforePreview`。 |
+| `onDownload` | `(file: UploadFileItem, context: { url: string \| undefined }) => void` | 内置下载（含列表下载按钮与内置 `ImagePreviewGroup` 工具栏下载）执行后的纯通知事件，携带 `{ url }` 专供状态同步与无损埋点。 |
 | `onOpenChange` | `(open: boolean) => void` | 延迟编辑弹层显隐请求变化时触发。 |
 
 ### Upload Methods
@@ -120,41 +127,42 @@
 import {
   Upload,
   useUploader,
-  type UploadBeforeRead,
-  type UploadBeforeRemove,
-  type UploadBeforeUpload,
-  type UploadCapture,
-  type UploadCreateThumbnailUrl,
-  type UploadCustomRequest,
-  type UploadData,
   type UploadEmits,
   type UploadExpose,
   type UploadFileItem,
-  type UploadHeaders,
-  type UploadImageFit,
   type UploadInstance,
-  type UploadIsSuccessResponse,
   type UploadItemSlotProps,
-  type UploadListType,
   type UploadPreviewEvent,
   type UploadProgressEvent,
   type UploadProps,
   type UploadRejectedFile,
   type UploadRejectedReason,
-  type UploadRenderFile,
-  type UploadRequest,
-  type UploadRequestChoose,
-  type UploadRequestOptions,
-  type UploadResolveType,
   type UploadSlots,
   type UploadStatus,
   type UploadStyleProps,
   type UploadThumbnailOptions,
-  type UploadTriggerPosition,
   type UploadTriggerSlotProps,
-  type UploadUseUploaderOptions,
 } from '@maple-design/ui-react'
 ```
+
+### UploadFileItem
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `uid` | 文件条目稳定唯一标识（必填）。 | `string` | - |
+| `status` | 当前上传生命周期状态（必填）。 | `UploadStatus` | - |
+| `percent` | 上传进度百分比 `0 ~ 100`（必填）。 | `number` | - |
+| `name` | 文件显示名称。 | `string` | - |
+| `url` | 文件或高清原图访问地址（始终保持纯字符串）。 | `string` | - |
+| `thumbnailUrl` | 列表轻量缩略图或视频封面地址（始终保持纯字符串）。 | `string` | - |
+| `type` | 文件 MIME 类型（如 `'image/png'`、`'application/pdf'`）。 | `string` | - |
+| `size` | 文件字节大小。 | `number` | - |
+| `isImage` | 显式声明当前条目是否为图片，优先级高于组件级 `isImage` 与内置后缀/MIME 推断。 | `boolean` | - |
+| `fit` | 单条目缩略图填充裁剪方式，覆盖组件级 `imageFit`。 | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | - |
+| `duration` | 视频时长（秒）。 | `number` | - |
+| `file` | 关联的本地原始 `File` 对象。 | `File` | - |
+| `response` | 上传成功响应数据。 | `unknown` | - |
+| `error` | 上传失败错误信息。 | `unknown` | - |
 
 ## CSS Variables
 

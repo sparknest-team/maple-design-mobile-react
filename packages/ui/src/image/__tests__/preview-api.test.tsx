@@ -17,7 +17,7 @@ it("accepts immediate commands, applies defaults, honors per-call sources and ig
   expect(imagePreview).toBe(previewImage);
   previewImage.setDefaultOptions({
     images: ["default", "other"],
-    defaultValue: 2,
+    defaultValue: 1,
     onClosed: closed,
   });
   let first: ImagePreviewExpose | undefined;
@@ -62,18 +62,17 @@ it("preserves the replacement opened by the old preview's onClosed callback", as
   );
 });
 
-it("forwards the model callback before change through the preview service", async () => {
+it("forwards the change callback through the preview service", async () => {
   const report = vi.fn();
   let handle: ImagePreviewExpose | undefined;
   await act(async () => {
     handle = previewImage({
       images: ["a", "b", "c"],
-      defaultValue: 2,
-      onValueChange: (value) => report("value", value),
+      defaultValue: 1,
       onChange: (value, previous) => report("change", value, previous),
     });
   });
   await act(async () => handle?.next());
-  expect(report.mock.calls).toEqual([["value", 3], ["change", 3, 2]]);
+  expect(report.mock.calls).toEqual([["change", 2, 1]]);
   expect(screen.getByText("3 / 3")).toBeTruthy();
 });

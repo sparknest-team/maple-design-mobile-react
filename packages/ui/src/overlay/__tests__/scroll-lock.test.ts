@@ -1,5 +1,10 @@
-import { describe, expect, it } from "vitest";
-import { acquireScrollLock } from "../scroll-lock";
+import { createElement } from "react";
+import { cleanup, render } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { Overlay } from "..";
+import { acquireScrollLock, resolveScrollLockTarget } from "../scroll-lock";
+
+afterEach(cleanup);
 
 describe("acquireScrollLock sticky viewport preservation", () => {
   it("delegates body locks on viewport-scrolling pages to documentElement without mutating body overflow", () => {
@@ -65,5 +70,35 @@ describe("acquireScrollLock sticky viewport preservation", () => {
     expect(root.style.overflow).toBe("hidden");
     root.style.cssText = rootStyle;
     body.style.cssText = bodyStyle;
+  });
+
+  it("promotes pass-through popupContainer hosts to root scroll lock while keeping local scroll containers isolated", () => {
+    const root = document.documentElement;
+    const body = document.body;
+    const rootStyle = root.style.cssText;
+    const bodyStyle = body.style.cssText;
+    const appHost = document.createElement("div");
+    const localScroller = document.createElement("div");
+    localScroller.style.overflowY = "auto";
+    body.append(appHost, localScroller);
+    root.style.cssText = "overflow-x: hidden; overflow-y: auto;";
+    body.style.cssText = "";
+    expect(resolveScrollLockTarget(appHost)).toBe(body);
+    expect(resolveScrollLockTarget(localScroller)).toBe(localScroller);
+
+    const view = render(createElement(Overlay, { open: true, lockScroll: true, popupContainer: appHost }, "content"));
+    try {
+      expect(appHost.querySelector(".mp-overlay")).not.toBeNull();
+      expect(appHost.style.overflow).toBe("");
+      expect(root.style.overflow).toBe("hidden");
+    } finally {
+      view.unmount();
+      appHost.remove();
+      localScroller.remove();
+      expect(root.style.overflowX).toBe("hidden");
+      expect(root.style.overflowY).toBe("auto");
+      root.style.cssText = rootStyle;
+      body.style.cssText = bodyStyle;
+    }
   });
 });

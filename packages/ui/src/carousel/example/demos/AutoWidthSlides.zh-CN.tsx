@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 export default function AutoWidthSlides() {
-  const [current, setCurrent] = useState(1);
+  const [current, setCurrent] = useState(0);
   const [changes, setChanges] = useState(0);
   const [wider, setWider] = useState(false);
   const [compact, setCompact] = useState(false);
@@ -20,11 +20,13 @@ export default function AutoWidthSlides() {
         <MpCheckbox checked={empty} onChange={value => setEmpty(value === true)} editMode="direct">清空项目</MpCheckbox>
         <MpCheckbox checked={reversed} onChange={value => setReversed(value === true)} editMode="direct">反转顺序</MpCheckbox>
       </MpSpace>
-      <p role="status">当前页：{current} · 切换次数：{changes}</p>
+      <p role="status">当前索引：{current} · 切换次数：{changes}</p>
       <MpCarousel
         value={current}
-        onValueChange={setCurrent}
-        onChange={() => setChanges(count => count + 1)}
+        onChange={next => {
+          setCurrent(next);
+          setChanges(count => count + 1);
+        }}
         height={180}
         style={{ width: compact ? 300 : "100%" }}
         slidesPerView="auto"

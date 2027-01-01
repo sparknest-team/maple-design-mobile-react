@@ -18,7 +18,7 @@ export default function QuarterRange() {
           { label: "By endpoint", value: "endpoint" },
           { label: "Paired wheels", value: "part" },
         ]}
-        onValueChange={next => {
+        onChange={next => {
           if (next === "endpoint" || next === "part") setGrouping(next);
         }}
       />
@@ -26,14 +26,14 @@ export default function QuarterRange() {
         editMode="popup"
         aria-label="Quarter range"
         value={quarters}
-        onValueChange={setQuarters}
+        onChange={setQuarters}
         type="quarter"
         rangeGrouping={grouping}
       />
       <MpDateRangePicker
         disableConfirm={false}
         value={quarters}
-        onValueChange={setQuarters}
+        onChange={setQuarters}
         type="quarter"
         rangeGrouping={grouping}
         renderExtra={() => <small>Reports use calendar quarters.</small>}

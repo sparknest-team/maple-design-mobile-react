@@ -9,20 +9,20 @@ export default function CodeStateLab() {
   return (
     <MpSpace direction="column" size={16}>
       <MpSpace wrap>
-        <MpCheckbox checked={disabled} onValueChange={(next) => setDisabled(next === true)}>
+        <MpCheckbox checked={disabled} onChange={(next) => setDisabled(next === true)}>
           disabled
         </MpCheckbox>
-        <MpCheckbox checked={readOnly} onValueChange={(next) => setReadOnly(next === true)}>
+        <MpCheckbox checked={readOnly} onChange={(next) => setReadOnly(next === true)}>
           readonly
         </MpCheckbox>
-        <MpCheckbox checked={danger} onValueChange={(next) => setDanger(next === true)}>
+        <MpCheckbox checked={danger} onChange={(next) => setDanger(next === true)}>
           danger
         </MpCheckbox>
       </MpSpace>
       <MpVerificationCode
         aria-label="验证码"
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         length={6}
         disabled={disabled}
         readOnly={readOnly}

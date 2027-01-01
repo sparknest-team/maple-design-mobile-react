@@ -1,6 +1,6 @@
 ## API
 
-Import `Popup`, `PopupProps`, `PopupInstance` and types `PopupBeforeClose`, `PopupCloseReason` from `@maple-design/ui-react/popup`. The stylesheet is `@maple-design/ui-react/popup/style`.
+Import `Popup`, `PopupProps`, `PopupInstance` and types `PopupPlacement`, `PopupCloseReason` from `@maple-design/ui-react/popup`. The stylesheet is `@maple-design/ui-react/popup/style`.
 
 ### Popup Props
 
@@ -27,7 +27,7 @@ Name the popup dialog surface with `aria-label` or `aria-labelledby`, and add `d
 | `overlayAnimationName` | Custom animation name for the backdrop. | `string` | - |
 | `unstyled` | Strips default surface background and corner styling. | `boolean` | `false` |
 | `loading` | Pauses close requests while `true`. | `boolean` | `false` |
-| `beforeClose` | Guard receiving `({ reason }, done, context)` where `reason` is `'overlay'`, `'escape'`, `'route'`, `'swipe'`, `'close'`, `'api'` or `'model'` and `context.event` holds the originating event. Return a boolean or Promise, or call `done`. | `PopupBeforeClose` | - |
+| `beforeClose` | Guard receiving `({ reason }, done, context)` where `reason` is `'overlay'`, `'escape'`, `'route'`, `'swipe'`, `'close'`, `'api'` or `'model'` and `context.event` holds the originating event. Return a boolean or Promise, or call `done`. | `PopupProps['beforeClose']` | - |
 | `safeAreaInsetTop` | Applies top safe-area inset padding. | `boolean` | `false` |
 | `safeAreaInsetRight` | Applies right safe-area inset padding. | `boolean` | `false` |
 | `safeAreaInsetBottom` | Applies bottom safe-area inset padding. | `boolean` | `false` |
@@ -68,7 +68,6 @@ Name the popup dialog surface with `aria-label` or `aria-labelledby`, and add `d
 ```ts
 import {
   Popup,
-  type PopupBeforeClose,
   type PopupCloseReason,
   type PopupInstance,
   type PopupPlacement,

@@ -10,7 +10,7 @@ export default function DateTimePresentation() {
     <MpSpace direction="column" size="lg">
       <MpDatePicker
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         showTime
         timeFields={["hour", "minute"]}
         format="YYYY-MM-DD HH:mm"

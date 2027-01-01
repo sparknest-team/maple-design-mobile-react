@@ -11,7 +11,7 @@ export default function RangeClockFormats() {
       <section style={{ minWidth: 0, maxWidth: "100%" }}>
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>24 小时制与秒</h4>
         <MpSpace direction="column" size="lg">
-          <MpTimeRange value={range24} onValueChange={setRange24} format="HH:mm:ss" placeholder="含秒的时间范围" clearable />
+          <MpTimeRange value={range24} onChange={setRange24} format="HH:mm:ss" placeholder="含秒的时间范围" clearable />
         </MpSpace>
       </section>
 
@@ -21,16 +21,16 @@ export default function RangeClockFormats() {
           <p style={{ margin: 0 }}>分别切换起止端的 AM/PM；12 AM 是午夜，12 PM 是中午。</p>
           <MpTimeRange
             value={overnight}
-            onValueChange={setOvernight}
+            onChange={setOvernight}
             format="hh:mm a"
             use12Hours
             showNextDay
             style={{ width: "100%", maxWidth: 360 }}
           />
-          <MpTimeRange value={workday} onValueChange={setWorkday} format="hh:mm A" use12Hours />
+          <MpTimeRange value={workday} onChange={setWorkday} format="hh:mm A" use12Hours />
           <MpTimeRangePicker
             value={overnight ?? undefined}
-            onValueChange={setOvernight}
+            onChange={setOvernight}
             format="hh:mm a"
             use12Hours
             showNextDay

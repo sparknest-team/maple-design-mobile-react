@@ -55,7 +55,7 @@ export default function FormBasic() {
           <MpInput
             value={formData.username}
             placeholder="请输入用户名"
-            onValueChange={(v) => setFormData((prev) => ({ ...prev, username: v ?? "" }))}
+            onChange={(v) => setFormData((prev) => ({ ...prev, username: v ?? "" }))}
           />
         </MpFormItem>
         <MpFormItem
@@ -69,7 +69,7 @@ export default function FormBasic() {
             value={formData.password}
             type="password"
             placeholder="请输入密码"
-            onValueChange={(v) => setFormData((prev) => ({ ...prev, password: v ?? "" }))}
+            onChange={(v) => setFormData((prev) => ({ ...prev, password: v ?? "" }))}
           />
         </MpFormItem>
         <MpFormItem field="email" rules={[(v) => Boolean(v) || "邮箱不能为空"]}>
@@ -77,14 +77,14 @@ export default function FormBasic() {
             value={formData.email}
             placeholder="请输入邮箱"
             options={suggestions}
-            onValueChange={(v) => setFormData((prev) => ({ ...prev, email: v ?? "" }))}
+            onChange={(v) => setFormData((prev) => ({ ...prev, email: v ?? "" }))}
           />
         </MpFormItem>
         <MpFormItem field="department" rules={[(v) => Boolean(v) || "必须选一个部门"]}>
           <MpSelect
             value={formData.department}
             placeholder="请选择部门"
-            onValueChange={(v) => setFormData((prev) => ({ ...prev, department: typeof v === "string" ? v : "" }))}
+            onChange={(v) => setFormData((prev) => ({ ...prev, department: typeof v === "string" ? v : "" }))}
           >
             <MpOption value="产品部" label="产品部" />
             <MpOption value="研发部" label="研发部" />
@@ -96,7 +96,7 @@ export default function FormBasic() {
             value={formData.group}
             multiple
             placeholder="请选择组织"
-            onValueChange={(v) =>
+            onChange={(v) =>
               setFormData((prev) => ({
                 ...prev,
                 group: Array.isArray(v) ? v.map(String) : [],
@@ -112,7 +112,7 @@ export default function FormBasic() {
           <MpRadioGroup
             aria-label="性别"
             value={formData.gender}
-            onValueChange={(v) => setFormData((prev) => ({ ...prev, gender: typeof v === "number" ? v : null }))}
+            onChange={(v) => setFormData((prev) => ({ ...prev, gender: typeof v === "number" ? v : null }))}
           >
             <MpRadio value={1}>男</MpRadio>
             <MpRadio value={2}>女</MpRadio>
@@ -122,7 +122,7 @@ export default function FormBasic() {
           <MpCheckboxGroup
             aria-label="爱好"
             value={formData.like}
-            onValueChange={(v) => setFormData((prev) => ({ ...prev, like: v ?? [] }))}
+            onChange={(v) => setFormData((prev) => ({ ...prev, like: v ?? [] }))}
           >
             <MpCheckbox value={1}>阅读</MpCheckbox>
             <MpCheckbox value={2}>运动</MpCheckbox>
@@ -133,7 +133,7 @@ export default function FormBasic() {
           <MpRate
             aria-label="评分"
             value={formData.score}
-            onValueChange={(v) => setFormData((prev) => ({ ...prev, score: v }))}
+            onChange={(v) => setFormData((prev) => ({ ...prev, score: v }))}
           />
         </MpFormItem>
         <MpFormItem field="license" rules={[(v) => Boolean(v) || "您必须开启"]}>
@@ -141,7 +141,7 @@ export default function FormBasic() {
             aria-label="协议确认"
             value={formData.license}
             variant="tonal"
-            onValueChange={(v) => setFormData((prev) => ({ ...prev, license: v === true }))}
+            onChange={(v) => setFormData((prev) => ({ ...prev, license: v === true }))}
           />
         </MpFormItem>
         <MpFormItem field="count" rules={[(v) => Number(v ?? 0) > 10 || "必须大于10"]}>
@@ -150,21 +150,21 @@ export default function FormBasic() {
             mode="button"
             editMode="direct"
             aria-label="数量"
-            onValueChange={(v) => setFormData((prev) => ({ ...prev, count: v }))}
+            onChange={(v) => setFormData((prev) => ({ ...prev, count: v }))}
           />
         </MpFormItem>
         <MpFormItem field="range" rules={[(v) => Number(v ?? 0) > 10 || "必须大于10"]}>
           <MpSlider
             aria-label="进度范围"
             value={formData.range}
-            onValueChange={(v) => setFormData((prev) => ({ ...prev, range: v }))}
+            onChange={(v) => setFormData((prev) => ({ ...prev, range: v }))}
           />
         </MpFormItem>
         <MpFormItem field="files" rules={[(v) => (Array.isArray(v) && v.length >= 1) || "至少上传一张图片"]}>
           <MpUpload
             autoUpload={false}
             value={formData.files}
-            onValueChange={(v) => setFormData((prev) => ({ ...prev, files: v }))}
+            onChange={(v) => setFormData((prev) => ({ ...prev, files: v }))}
           />
         </MpFormItem>
         <MpSpace>

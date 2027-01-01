@@ -7,7 +7,7 @@ export default function DeliveryRating() {
   const id = useId();
   const [score, setScore] = useState<number | null>(2.5);
   return <MpFormItem label="配送评分" htmlFor={id}>
-    <MpRate id={id} allowHalf clearable value={score} onValueChange={setScore} />
+    <MpRate id={id} allowHalf clearable value={score} onChange={setScore} />
   </MpFormItem>;
 }
 ```
@@ -26,6 +26,6 @@ export default function DeliveryRating() {
 
 [自定义评分符号](../example/demos/RateAppearanceDemo.zh-CN.tsx) · [评分总数与清除](../example/demos/RateCountAndClear.zh-CN.tsx)
 
-受控模式下，用 `onValueChange` 更新绑定值。它会在 `onChange` 之前收到本次操作提出的新值。
+受控模式下，用 `onChange` 更新绑定值。它会在 `onChange` 之前收到本次操作提出的新值。
 
 [API 参考](api.zh-CN.md)

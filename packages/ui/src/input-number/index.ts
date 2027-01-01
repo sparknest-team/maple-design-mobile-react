@@ -6,13 +6,11 @@ export type InputNumberMode = NonNullable<InputNumberProps["mode"]>;
 export type InputNumberModelEvent = NonNullable<InputNumberProps["modelEvent"]>;
 export type InputNumberSize = NonNullable<InputNumberProps["size"]>;
 export type InputNumberVariant = NonNullable<InputNumberProps["variant"]>;
-export type InputNumberFormatter = NonNullable<InputNumberProps["formatter"]>;
-export type InputNumberParser = NonNullable<InputNumberProps["parser"]>;
 export type { NumberModel as InputNumberValue } from "./NumberEditor";
 export { inputNumberProps, inputNumberModes, inputNumberModelEvents } from "./props";
 
 export type InputNumberEmits = Pick<InputNumberProps,
-  "onValueChange" | "onChange" | "onInput" | "onCommit" | "onOpenChange" | "onClear" | "onFocus" |
+  "onChange" | "onInput" | "onCommit" | "onOpenChange" | "onClear" | "onFocus" |
   "onBlur" | "onKeyDown" | "onStep" | "onCommitError"
 >;
 export type InputNumberSlots = Pick<InputNumberProps,

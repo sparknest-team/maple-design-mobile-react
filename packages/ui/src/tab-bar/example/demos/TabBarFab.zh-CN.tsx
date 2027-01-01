@@ -20,9 +20,9 @@ export default function TabBarFab() {
           { label: "4 个导航项：按钮居中", value: 4 },
           { label: "5 个导航项：按钮靠右", value: 5 },
         ]}
-        onValueChange={next => setEven(next === 4)}
+        onChange={next => setEven(next === 4)}
       />
-      <MpTabBar value={active} onValueChange={setActive} style={{ marginTop: 40 }}
+      <MpTabBar value={active} onChange={setActive} style={{ marginTop: 40 }}
         fab={<MpIcon size={24}><MIconPlus /></MpIcon>} fabProps={{ "aria-label": "发布动态" }}
         onFabClick={() => setOpen(true)}>
         <MpTabBar.Item label="首页" renderIcon={<MpIcon size={22}><MIconHomeFill /></MpIcon>} />

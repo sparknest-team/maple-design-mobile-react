@@ -20,7 +20,6 @@ export type SliderModelValue = SliderValue | [] | null;
 type Value = SliderModelValue;
 export interface SliderProps extends Omit<SliderTrackProps, "onChange" | "value">, ChoicePresentationProps<Value> {
   value?: Value;
-  onValueChange?: (value: Value) => void;
   onChange?: (value: Value) => void;
   activeColor?: string;
   trackColor?: string;
@@ -48,9 +47,9 @@ function trackValue(value: Value): SliderValue | null {
 
 const SliderComponent = forwardRef<SliderInstance, SliderProps>(function Slider(props, ref) {
   const { control, presentation } = splitPresentation<Value, SliderProps>(props);
-  const { value, defaultValue = 0, onValueChange, onChange, activeColor, trackColor, thumbColor, labelColor,
+  const { value, defaultValue = 0, onChange, activeColor, trackColor, thumbColor, labelColor,
     labelTextColor, trackHeight, thumbSize, style, ...track } = control;
-  const { current, readCurrent, publish } = useChoiceModel<Value>(value, defaultValue, next => onChange?.(next), onValueChange);
+  const { current, readCurrent, publish } = useChoiceModel<Value>(value, defaultValue, next => onChange?.(next));
   const { settings, controlId } = useFormField(props.id);
   useFieldEmptyValues(settings, props.emptyValues);
   const disabled = track.disabled ?? settings.disabled;

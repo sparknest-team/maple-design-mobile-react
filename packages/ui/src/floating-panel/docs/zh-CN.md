@@ -6,7 +6,7 @@
 
 将手柄向上或向下拖动，松手后面板会吸附到目标锚点高度。
 
-使用 `defaultValue` 设置非受控初始高度。设置 `value` 后由父组件决定当前高度，可在 `onValueChange` 中接受新值。松手选中另一个停靠点时，依次调用 `onValueChange`、`onChange` 和 `onHeightChange`，并传入拟更新的高度，取消手势会丢弃草稿。
+使用 `defaultValue` 设置非受控初始高度。设置 `value` 后由父组件决定当前高度，可在 `onChange` 中接受新值。松手选中另一个停靠点时，依次调用 `onChange` 和 `onHeightChange`，并传入拟更新的高度，取消手势会丢弃草稿。
 
 默认可拖动顶部手柄和内容区。面板完全展开后，内容可以滚动；内容在顶部时向下拖动可收起面板。设置 `contentDraggable={false}` 可将拖动限制到手柄。`header` 可替换默认手柄，`safeArea` 为底部及两侧预留安全区。
 

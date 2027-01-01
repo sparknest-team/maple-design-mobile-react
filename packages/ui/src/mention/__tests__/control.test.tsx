@@ -10,7 +10,7 @@ it.each([["input", false], ["textarea", true]] as const)("discards portaled ment
   const selected = vi.fn(), changed = vi.fn();
   const view = render(<fieldset>
     <Mention editMode="direct" type={type} atomic={atomic} options={["alice"]}
-      popupContainer={document.body} onSelect={selected} onValueChange={changed}/>
+      popupContainer={document.body} onSelect={selected} onChange={changed}/>
   </fieldset>);
   const fieldset = view.container.querySelector("fieldset")!;
   const input = screen.getByRole<HTMLInputElement>(type === "input" ? "combobox" : "textbox");

@@ -67,7 +67,7 @@ export default function ThemeFirefly() {
           options={backgrounds.map(({ label, value }) => ({ label, value }))}
           variant="enclosed"
           size="sm"
-          onValueChange={next => {
+          onChange={next => {
             const match = backgrounds.find(item => item.value === next);
             if (match) setBackground(match.value);
           }}
@@ -103,12 +103,12 @@ export default function ThemeFirefly() {
             value={service}
             aria-label="体验项目选择"
             editMode="direct"
-            onValueChange={next => setService(next === "visit" ? "visit" : "drive")}
+            onChange={next => setService(next === "visit" ? "visit" : "drive")}
           >
             <MpRadio editMode="direct" value="drive">预约试驾</MpRadio>
             <MpRadio editMode="direct" value="visit">到店体验</MpRadio>
           </MpRadioGroup>
-          <MpCheckbox checked={agreement} editMode="direct" onValueChange={next => setAgreement(next === true)}>
+          <MpCheckbox checked={agreement} editMode="direct" onChange={next => setAgreement(next === true)}>
             接收服务信息
           </MpCheckbox>
           <MpSwitch value={reminder} aria-label="体验提醒" onChange={next => setReminder(next === true)} />
@@ -116,7 +116,7 @@ export default function ThemeFirefly() {
             value={level}
             aria-label="偏好程度"
             editMode="direct"
-            onValueChange={next => {
+            onChange={next => {
               if (typeof next === "number") setLevel(next);
             }}
           />
@@ -125,7 +125,7 @@ export default function ThemeFirefly() {
             editMode="direct"
             aria-label="萤火虫焦点示例"
             placeholder="点击输入，查看紫色焦点边框"
-            onValueChange={next => setContact(next ?? "")}
+            onChange={next => setContact(next ?? "")}
           />
           <MpLink status="primary">查看服务详情</MpLink>
         </MpSpace>

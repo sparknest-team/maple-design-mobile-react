@@ -48,23 +48,23 @@ export default function FormFieldChoice() {
         <MpForm.Item layout="vertical" label="Field presentation">
           <MpRadioGroup aria-label="Field presentation" options={presentations}
             variant="enclosed" size="sm" value={editMode} editMode="direct"
-            onValueChange={mode => {
+            onChange={mode => {
               if (mode === "direct" || mode === "popup") setEditMode(mode);
             }}/>
         </MpForm.Item>
         <MpForm model={model} editMode={editMode}>
           <MpForm.Item field="enabled" label="Enabled">
-            <MpSwitch value={model.enabled} onValueChange={enabled => setModel(previous => ({ ...previous, enabled: enabled === true }))}/>
+            <MpSwitch value={model.enabled} onChange={enabled => setModel(previous => ({ ...previous, enabled: enabled === true }))}/>
           </MpForm.Item>
           <MpForm.Item field="agreed" label="Acknowledgement">
-            <MpCheckbox checked={model.agreed} onValueChange={agreed => setModel(previous => ({ ...previous, agreed: agreed === true }))}>I have read the instructions</MpCheckbox>
+            <MpCheckbox checked={model.agreed} onChange={agreed => setModel(previous => ({ ...previous, agreed: agreed === true }))}>I have read the instructions</MpCheckbox>
           </MpForm.Item>
           <MpForm.Item field="teams" label="Collaborating teams">
             <MpCheckboxGroup options={teams} value={model.teams}
-              onValueChange={value => setModel(previous => ({ ...previous, teams: value ?? [] }))}/>
+              onChange={value => setModel(previous => ({ ...previous, teams: value ?? [] }))}/>
           </MpForm.Item>
           <MpForm.Item field="role" label="Department">
-            <MpRadioGroup options={teams} value={model.role} onValueChange={role => setModel(previous => ({ ...previous, role }))}/>
+            <MpRadioGroup options={teams} value={model.role} onChange={role => setModel(previous => ({ ...previous, role }))}/>
           </MpForm.Item>
         </MpForm>
         <pre aria-label="Current model" style={outputStyle}>{JSON.stringify(model, null, 2)}</pre>

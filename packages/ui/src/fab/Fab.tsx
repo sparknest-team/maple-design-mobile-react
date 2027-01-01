@@ -8,7 +8,8 @@ import { forwardRef, Children, Fragment, isValidElement, useId, useImperativeHan
 import Drag, { type DragInstance } from "../drag";
 import Button from "../button";
 import Icon from "../icon";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { miscDefaults } from "../locale/defaults/misc";
+import { useI18n } from "../locale/runtime";
 import { watchCardOwner } from "../card/owner";
 import { useOverlayPhase } from "../overlay/phase";
 import { fabProps, type FabInstance, type FabProps, type FabTriggerProps } from "./props";
@@ -34,7 +35,7 @@ const FabControl = forwardRef<FabInstance, FabProps>(function Fab({open, default
   const items = flatten(children), hasActions = items.length > 0;
   const actionsAvailable = shown && hasActions && visible;
   const id = "fab-actions-" + useId();
-  const {t} = useI18n();
+  const {t} = useI18n(miscDefaults);
   useImperativeHandle(ref,()=>host!,[host]);
   const initial = useRef(shown && hasActions);
   const {phase} = useOverlayPhase(shown && hasActions, actions, {

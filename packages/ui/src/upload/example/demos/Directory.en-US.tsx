@@ -11,7 +11,7 @@ export default function Directory() {
         selection is available as a fallback.
       </p>
       <p>Select a directory</p>
-      <MpUpload value={files} onValueChange={setFiles} directory multiple />
+      <MpUpload value={files} onChange={setFiles} directory multiple />
       <p>Select multiple files</p>
       <MpUpload multiple />
     </MpSpace>

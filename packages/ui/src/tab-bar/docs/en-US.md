@@ -17,4 +17,4 @@ export default function WorkspaceNavigation() {
 
 ## Asynchronous selection
 
-The `beforeChange` callback receives the target name or index. Pass one guard or an array of guards. The bar calls `onValueChange` and `onChange` once all results are truthy. The current item stays selected while checks run. Clicking the pending target again reuses its request. Clicking a different target supersedes it. If a guard throws or its promise rejects, `onGuardError` receives the error and the target.
+The `beforeChange` callback receives the target name or index. Pass one guard or an array of guards. The bar calls `onChange` once all results are truthy. The current item stays selected while checks run. Clicking the pending target again reuses its request. Clicking a different target supersedes it. If a guard throws or its promise rejects, `onGuardError` receives the error and the target.

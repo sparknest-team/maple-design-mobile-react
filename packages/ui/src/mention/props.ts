@@ -3,7 +3,7 @@ import { fieldEditModeProp } from "../_components/field-edit-mode";
 import { fieldStatusProp, fieldVariantProp } from "../field-decorator/props";
 import { popupContainerProp } from "../_utils/popup-container-prop";
 import type { MentionProps } from "./Mention";
-export type MentionEmits=Pick<MentionProps,"onValueChange"|"onChange"|"onSearch"|"onSelect"|"onClear"|"onLoadError"|"onFocus"|"onBlur"|"onOpenChange">;
+export type MentionEmits=Pick<MentionProps,"onChange"|"onSearch"|"onSelect"|"onClear"|"onLoadError"|"onFocus"|"onBlur"|"onOpenChange">;
 export type MentionSlots=Pick<MentionProps,"renderOption"|"renderRead"|"renderClearIcon"|"leading"|"suffix">;
 
 const inherited={type:Boolean,default:undefined} as const;

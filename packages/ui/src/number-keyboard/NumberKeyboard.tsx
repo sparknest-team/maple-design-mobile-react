@@ -4,7 +4,8 @@ import { inertAttribute } from "../_utils/inert";
 import { forwardRef, useContext, useId, useRef, useState, type HTMLAttributes } from "react";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { FormFieldContext, mergeDescription } from "../form/context";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { miscDefaults } from "../locale/defaults/misc";
+import { useI18n } from "../locale/runtime";
 import { IconChevronLeft } from "@maple-design/icons-react/icon-chevron-left";
 import { toNumber } from "@maple-design/shared-react";
 import { Icon } from "../icon";
@@ -29,7 +30,6 @@ export interface NumberKeyboardProps extends LayerProps, Omit<HTMLAttributes<HTM
   randomKeyOrder?: boolean;
   hideOnClickOutside?: boolean;
   safeArea?: boolean;
-  onValueChange?: (value: string) => void;
   onChange?: (value: string) => void;
   onInput?: (key: string) => void;
   onDelete?: () => void;
@@ -77,7 +77,7 @@ const Keyboard = forwardRef<NumberKeyboardInstance, NumberKeyboardProps>(functio
   extraKey = "", deleteButtonText, closeButtonText, showDeleteKey = true, randomKeyOrder = false,
   hideOnClickOutside = true, safeArea = true, overlay, overlayClass, overlayStyle, overlayClosable = true,
   lockScroll, popupContainer, escToClose, onOpenChange, onOpen, onOpened, onClose, onClosed, onKeyEscape,
-  onValueChange, onChange, onInput, onDelete, onBlur, className, "aria-label": label, "aria-labelledby": labelledBy, ...attrs
+  onChange, onInput, onDelete, onBlur, className, "aria-label": label, "aria-labelledby": labelledBy, ...attrs
 }, ref) {
   const editing = useRef({value, text: value ?? defaultValue});
   useLayoutEffect(() => {
@@ -91,7 +91,7 @@ const Keyboard = forwardRef<NumberKeyboardInstance, NumberKeyboardProps>(functio
   }, [visible]);
   const titleId = useId();
   const field = useContext(FormFieldContext);
-  const {t} = useI18n();
+  const {t} = useI18n(miscDefaults);
   const [order, setOrder] = useState(digits);
   useLayoutEffect(() => {
     const next = [...digits];
@@ -115,7 +115,6 @@ const Keyboard = forwardRef<NumberKeyboardInstance, NumberKeyboardProps>(functio
     editing.current.text = next;
     onChange?.(next);
     onInput?.(key);
-    onValueChange?.(next);
   }
   function remove() {
     if (!acceptingKeys.current || !editing.current.text) return;
@@ -123,7 +122,6 @@ const Keyboard = forwardRef<NumberKeyboardInstance, NumberKeyboardProps>(functio
     editing.current.text = next;
     onChange?.(next);
     onDelete?.();
-    onValueChange?.(next);
   }
   function changeOpen(next: boolean) {
     if (acceptingKeys.current === next) return;

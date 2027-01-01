@@ -24,7 +24,7 @@ export default function Appearance() {
             clearable={false}
             options={variants.map(value => ({ label: value, value }))}
             aria-label="variant"
-            onValueChange={next => setVariant(next as TabsVariant)}
+            onChange={next => setVariant(next as TabsVariant)}
           />
         </MpFormItem>
         <MpFormItem layout="vertical" size="sm" label="size">
@@ -34,7 +34,7 @@ export default function Appearance() {
             options={sizes.map(value => ({ label: value, value }))}
             variant="enclosed"
             size="sm"
-            onValueChange={next => setSize(next as TabsSize)}
+            onChange={next => setSize(next as TabsSize)}
           />
         </MpFormItem>
       </MpForm>
@@ -49,7 +49,7 @@ export default function Appearance() {
           { label: "variant", value: "variant" },
           { label: "size", value: "size" },
         ]}
-        onValueChange={next => setAxis(next as "variant" | "size")}
+        onChange={next => setAxis(next as "variant" | "size")}
       />
       <div
         style={{

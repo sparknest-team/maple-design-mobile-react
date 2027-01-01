@@ -1,6 +1,6 @@
 ## API
 
-Import `Trigger` and types `TriggerProps`, `TriggerInstance`, `TriggerReferenceSlotProps`, `TriggerEvent`, `TriggerPlacement`, `TriggerStrategy`, `TriggerPopupTranslate`, `TriggerReference` from `@maple-design/ui-react/trigger`, and load its stylesheet from `@maple-design/ui-react/trigger/style`.
+Import `Trigger` and types `TriggerProps`, `TriggerInstance`, `TriggerReferenceSlotProps`, `TriggerEvent`, `TriggerPlacement`, `TriggerPopupTranslate`, `TriggerReference` from `@maple-design/ui-react/trigger`, and load its stylesheet from `@maple-design/ui-react/trigger/style`.
 
 ### Trigger Props
 
@@ -101,7 +101,6 @@ import {
   type TriggerReferenceAttrs,
   type TriggerReferenceSlotProps,
   type TriggerSlots,
-  type TriggerStrategy,
 } from '@maple-design/ui-react'
 ```
 
@@ -109,7 +108,7 @@ import {
 export type TriggerReference = HTMLElement | SVGElement | string
 ```
 
-## Reference element events and attribute binding
+## Trigger reference element events and attribute binding
 
 `Trigger` attaches interaction handlers, `openedClass`, and semantic ARIA attributes directly to the resolved reference element rather than the popup surface: a single React element passed as `children` is cloned with merged `ref`, classes, ARIA attributes, and `onClick`, `onMouseEnter`, `onMouseLeave`, `onFocus`, `onBlur`, and `onContextMenu` handlers while preserving authored callbacks; `renderReference` callers spread `scope.bindReference(props)` onto their anchor element; and an external `reference` (element or selector) receives native `click`, `mouseenter`, `mouseleave`, `focusin`, `focusout`, and `contextmenu` listeners that unbind automatically when the target changes or unmounts. Authored event handlers remain notification-only—returned Promises do not drive popup opening or loading state.
 

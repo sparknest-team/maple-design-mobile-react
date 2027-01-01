@@ -26,19 +26,19 @@ export default function DateRangeCalendarMode() {
             { label: "列式滚轮 (picker)", value: "picker" },
           ]}
           value={mode}
-          onValueChange={next => {
+          onChange={next => {
             if (next === "scroll" || next === "page" || next === "line" || next === "picker") setMode(next);
           }}
         />
       </MpFormItem>
       <MpSpace align="center">
         <span>包含时间</span>
-        <MpSwitch editMode="direct" aria-label="包含时间" value={showTime} onValueChange={next => setShowTime(next === true)} />
+        <MpSwitch editMode="direct" aria-label="包含时间" value={showTime} onChange={next => setShowTime(next === true)} />
       </MpSpace>
       {mode === "picker" && (
         <MpSpace align="center">
           <span>不选择年份</span>
-          <MpSwitch editMode="direct" aria-label="不选择年份" value={hideYear} onValueChange={next => setHideYear(next === true)} />
+          <MpSwitch editMode="direct" aria-label="不选择年份" value={hideYear} onChange={next => setHideYear(next === true)} />
         </MpSpace>
       )}
       <p>
@@ -49,7 +49,7 @@ export default function DateRangeCalendarMode() {
         aria-label="日期范围"
         rangeGrouping="endpoint"
         value={showTime ? dateTimeRange : dateRange}
-        onValueChange={showTime ? setDateTimeRange : setDateRange}
+        onChange={showTime ? setDateTimeRange : setDateRange}
         dateFields={dateFields}
         timeFields={["hour", "minute"]}
         format={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}

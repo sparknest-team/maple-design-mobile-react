@@ -14,6 +14,23 @@ import { uiSourceEntries } from "./source-entries.ts";
 const preserveDirSelector = 1 << 2;
 const localPreviewRoot = fileURLToPath(new URL("../../../design-ui-react/packages/ui-doc-preview", import.meta.url));
 const hasLocalPreview = existsSync(resolve(localPreviewRoot, "dist/index.js"));
+// Pre-bundle dayjs together with all locale/plugin subpaths used by src/.
+// In Vite 8 (Rolldown), chunk fileHash ignores chunk.exports, so discovering
+// dayjs/locale/*.js lazily after dayjs leaves a stale dayjs.js missing export `t`.
+const dayjsOptimizeDeps = [
+  "dayjs",
+  "dayjs/locale/zh-cn.js",
+  "dayjs/locale/zh-tw.js",
+  "dayjs/locale/zh-hk.js",
+  "dayjs/locale/ja.js",
+  "dayjs/locale/fa.js",
+  "dayjs/plugin/advancedFormat.js",
+  "dayjs/plugin/customParseFormat.js",
+  "dayjs/plugin/quarterOfYear.js",
+  "dayjs/plugin/utc.js",
+  "dayjs/plugin/weekOfYear.js",
+  "dayjs/plugin/weekYear.js",
+];
 const resolverIdentifiers: string[] = (
   JSON.parse(readFileSync(fileURLToPath(new URL("../resolver/registry.json", import.meta.url)), "utf8")) as [string, unknown][]
 ).map(([name]) => name);
@@ -51,10 +68,17 @@ export default defineConfig({
     uiSourceEntries,
   ],
   base: "./",
-  optimizeDeps: hasLocalPreview ? { exclude: ["@sparknest/ui-doc-preview-react"] } : undefined,
-  server: hasLocalPreview
-    ? { fs: { allow: [fileURLToPath(new URL("../..", import.meta.url)), localPreviewRoot] } }
-    : undefined,
+  optimizeDeps: {
+    include: dayjsOptimizeDeps,
+    ...(hasLocalPreview ? { exclude: ["@sparknest/ui-doc-preview-react"] } : {}),
+  },
+  server: {
+    host: "localhost",
+    port: 9994,
+    ...(hasLocalPreview
+      ? { fs: { allow: [fileURLToPath(new URL("../..", import.meta.url)), localPreviewRoot] } }
+      : {}),
+  },
   resolve: {
     dedupe: ["react", "react-dom"],
     alias: {

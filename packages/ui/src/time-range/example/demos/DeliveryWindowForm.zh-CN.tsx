@@ -15,7 +15,7 @@ export default function DeliveryWindowForm() {
         >
           <MpTimeRange
             value={period}
-            onValueChange={setPeriod}
+            onChange={setPeriod}
             format="HH:mm"
             separator=" 至 "
             placeholder="请选择时间范围"

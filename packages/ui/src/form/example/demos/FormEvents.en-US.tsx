@@ -46,7 +46,7 @@ export default function FormEvents() {
               value={formData.username}
               editMode="direct"
               placeholder="Username"
-              onValueChange={(v) => setFormData((prev) => ({ ...prev, username: v ?? "" }))}
+              onChange={(v) => setFormData((prev) => ({ ...prev, username: v ?? "" }))}
             />
           </MpFormItem>
           <MpFormItem field="password" rules={[(value) => Boolean(value) || "Password is required"]}>
@@ -55,7 +55,7 @@ export default function FormEvents() {
               editMode="direct"
               type="password"
               placeholder="Password"
-              onValueChange={(v) => setFormData((prev) => ({ ...prev, password: v ?? "" }))}
+              onChange={(v) => setFormData((prev) => ({ ...prev, password: v ?? "" }))}
             />
           </MpFormItem>
           <MpSpace>

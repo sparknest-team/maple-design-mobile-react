@@ -11,12 +11,5 @@ export type {
 } from "./VerificationCode";
 export type {
   VerificationCodeExpose,
-  VerificationCodeAlign,
-  VerificationCodeVariant,
-  VerificationCodeSeparator,
 } from "./DirectCode";
-export type {
-  VerificationCodeType,
-  VerificationCodeFormatter,
-} from "./code-buffer";
 export { verificationCodeProps } from "./props";

@@ -20,7 +20,7 @@ it("moves through the adjacent loop copy and recenters only on the track's trans
     <Image.PreviewGroup
       ref={ref}
       images={["a", "a", "c"]}
-      defaultValue={3}
+      defaultValue={2}
       loop
       defaultOpen
       onChange={change}
@@ -34,7 +34,7 @@ it("moves through the adjacent loop copy and recenters only on the track's trans
   act(() => ref.current!.zoomIn());
   fireEvent.click(document.querySelector("[data-image-preview-arrow-right]")!);
   expect(screen.getByText("1 / 3")).toBeTruthy();
-  expect(change.mock.calls).toEqual([[1, 3]]);
+  expect(change.mock.calls).toEqual([[0, 2]]);
   expect(track.style.transform).toContain("-600%");
   function transition(target: Element, property: string) {
     const event = new Event("transitionend", { bubbles: true });
@@ -49,12 +49,12 @@ it("moves through the adjacent loop copy and recenters only on the track's trans
   act(() => ref.current!.zoomIn());
   act(() => ref.current!.next());
   expect(track.querySelector("img")?.style.transform).toContain("scale(1)");
-  expect(change.mock.calls.at(-1)).toEqual([2, 1]);
+  expect(change.mock.calls.at(-1)).toEqual([1, 0]);
 });
 it("keeps a declined controlled selection, disables boundary arrows, and supports registered thumbnail triggers", () => {
   const change = vi.fn();
   const view = render(
-    <ImagePreviewGroup images={["a", "b"]} open value={1} onChange={change} />,
+    <ImagePreviewGroup images={["a", "b"]} open value={0} onChange={change} />,
   );
   expect(
     document.querySelector<HTMLButtonElement>(
@@ -62,7 +62,7 @@ it("keeps a declined controlled selection, disables boundary arrows, and support
     )!.disabled,
   ).toBe(true);
   fireEvent.click(document.querySelector("[data-image-preview-arrow-right]")!);
-  expect(change.mock.calls).toEqual([[2, 1]]);
+  expect(change.mock.calls).toEqual([[1, 0]]);
   expect(screen.getByText("1 / 2")).toBeTruthy();
   view.unmount();
   render(
@@ -104,49 +104,46 @@ it("reports each image proposal before change and respects controlled selection"
     images: ["a", "b", "c"],
     open: true,
     loop: true,
-    onValueChange: (value: number) => report("value", value),
     onChange: (value: number, previous: number) => report("change", value, previous),
   };
-  const view = render(<ImagePreviewGroup {...props} defaultValue={2} />);
+  const view = render(<ImagePreviewGroup {...props} defaultValue={1} />);
   act(() => {
     ref.current!.next();
     ref.current!.next();
     ref.current!.prev();
   });
   expect(report.mock.calls).toEqual([
-    ["value", 3], ["change", 3, 2],
-    ["value", 1], ["change", 1, 3],
-    ["value", 3], ["change", 3, 1],
+    ["change", 2, 1],
+    ["change", 0, 2],
+    ["change", 2, 0],
   ]);
   expect(screen.getByText("3 / 3")).toBeTruthy();
 
-  view.rerender(<ImagePreviewGroup {...props} value={1} />);
+  view.rerender(<ImagePreviewGroup {...props} value={0} />);
   report.mockClear();
   act(() => {
     ref.current!.next();
     ref.current!.prev();
   });
   expect(report.mock.calls).toEqual([
-    ["value", 2], ["change", 2, 1],
-    ["value", 3], ["change", 3, 2],
+    ["change", 1, 0],
+    ["change", 2, 1],
   ]);
   expect(screen.getByText("1 / 3")).toBeTruthy();
 });
 
 it("proposes a valid controlled image index when the same data array shrinks", () => {
   const images = ["one.jpg", "two.jpg", "three.jpg"];
-  const update = vi.fn(), change = vi.fn();
+  const change = vi.fn();
   const gallery = (value: number) => <ImagePreviewGroup images={images} open
-    value={value} onValueChange={update} onChange={change} />;
-  const view = render(gallery(3));
+    value={value} onChange={change} />;
+  const view = render(gallery(2));
   expect(screen.getByText("3 / 3")).toBeTruthy();
   images.splice(2, 1);
-  view.rerender(gallery(3));
-  expect(screen.getByText("2 / 2")).toBeTruthy();
-  expect(update).toHaveBeenCalledExactlyOnceWith(2);
-  expect(change).toHaveBeenCalledExactlyOnceWith(2, 3);
-  view.rerender(gallery(3));
   view.rerender(gallery(2));
-  expect(update).toHaveBeenCalledTimes(1);
+  expect(screen.getByText("2 / 2")).toBeTruthy();
+  expect(change).toHaveBeenCalledExactlyOnceWith(1, 2);
+  view.rerender(gallery(2));
+  view.rerender(gallery(1));
   expect(change).toHaveBeenCalledTimes(1);
 });

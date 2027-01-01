@@ -11,14 +11,14 @@ export default function TimePanelDemo() {
 
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%" }}>
-      <MpCheckbox checked={immediate} onValueChange={v => setImmediate(v === true)}>跳过确认，选择即提交</MpCheckbox>
-      <MpCheckbox checked={hideDisabled} onValueChange={v => setHideDisabled(v === true)}>隐藏禁用小时（00–07）</MpCheckbox>
-      <MpCheckbox checked={readOnly} onValueChange={v => setReadOnly(v === true)}>只读（包括确认）</MpCheckbox>
+      <MpCheckbox checked={immediate} onChange={v => setImmediate(v === true)}>跳过确认，选择即提交</MpCheckbox>
+      <MpCheckbox checked={hideDisabled} onChange={v => setHideDisabled(v === true)}>隐藏禁用小时（00–07）</MpCheckbox>
+      <MpCheckbox checked={readOnly} onChange={v => setReadOnly(v === true)}>只读（包括确认）</MpCheckbox>
       <MpButton variant="outline" onClick={() => setValue("13:45")}>外部更新为 13:45，覆盖未提交草稿</MpButton>
       <MpTimePicker
         value={value}
         format="HH:mm"
-        onValueChange={setValue}
+        onChange={setValue}
         disabledHours={disabledHours}
         hideDisabledOptions={hideDisabled}
         readOnly={readOnly}

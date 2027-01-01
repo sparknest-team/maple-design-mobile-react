@@ -15,7 +15,7 @@
 | beforeCommit | 提交前校验草稿，拒绝后可修改重试。取消会保留上次提交的值。 |
 | readPretty、emptyValues、emptyText | 阅读模式显示解析后的姓名，可指定空值集合及其显示文本。 |
 
-使用 `onValueChange(value)` 回填模型。两个回调同时传入时，先触发 `onValueChange`，再触发 `onChange`。`onSearch(query, prefix)` 报告提及查询，`onSelect(value)` 报告选中 ID，`onLoadError(error)` 接收加载错误。输入框支持 `onClear`、`onFocus`、`onBlur`。
+使用 `onChange(value)` 回填模型。两个回调同时传入时，触发 `onChange`。`onSearch(query, prefix)` 报告提及查询，`onSelect(value)` 报告选中 ID，`onLoadError(error)` 接收加载错误。输入框支持 `onClear`、`onFocus`、`onBlur`。
 
 用 `renderOption(info)` 定制候选项、`renderRead({value,text})` 定制阅读内容、`renderClearIcon(scope)` 定制清空按钮。单行输入支持 `leading` 和 `suffix` 装饰。可通过 aria-label 或 aria-labelledby 设置可访问名称，用 aria-describedby 关联帮助文案。
 

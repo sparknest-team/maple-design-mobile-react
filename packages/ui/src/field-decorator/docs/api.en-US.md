@@ -35,7 +35,7 @@ Import `FieldDecorator` and its types from `@maple-design/ui-react/field-decorat
 | `prefix` | `ReactNode` | Leading adornment rendered before the control. |
 | `suffix` | `ReactNode` | Trailing adornment rendered after the control. |
 | `loadingIcon` | `ReactNode` | Custom inline loading indicator when `loadingMode="default"`. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom clear button renderer; spread `scope.buttonProps` to preserve accessible naming, focus retention, and click handling. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Custom clear button renderer; spread `scope.buttonProps` to preserve accessible naming, focus retention, and click handling. |
 
 ### FieldDecorator Events
 
@@ -53,9 +53,7 @@ Import `FieldDecorator` and its types from `@maple-design/ui-react/field-decorat
 import {
   FieldDecorator,
   type FieldDecoratorInstance,
-  type FieldDecoratorLoadingMode,
   type FieldDecoratorLoadingProps,
-  type FieldDecoratorOpenTriggerTarget,
   type FieldDecoratorProps,
   type FieldDecoratorSize,
   type FieldDecoratorVariant,
@@ -63,11 +61,9 @@ import {
 ```
 
 ```ts
-export type FieldDecoratorLoadingMode = (typeof fieldLoadingModes)[number]
 export type FieldDecoratorVariant = NonNullable<InputProps["variant"]>
 export type FieldDecoratorSize = NonNullable<InputProps["size"]>
 export type FieldDecoratorInstance = HTMLElement
-export type FieldDecoratorOpenTriggerTarget = "field" | "icon"
 ```
 
 ## Keyboard focus

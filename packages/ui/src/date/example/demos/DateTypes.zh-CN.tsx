@@ -9,8 +9,8 @@ export default function DateTypes() {
 
   return (
     <MpSpace direction="column" size="lg">
-      <MpDate editMode="popup" aria-label="选择年" type="year" value={year} onValueChange={setYear} placeholder="选择年" clearable />
-      <MpDate editMode="popup" aria-label="选择月" type="month" value={month} onValueChange={setMonth} placeholder="选择月" clearable />
+      <MpDate editMode="popup" aria-label="选择年" type="year" value={year} onChange={setYear} placeholder="选择年" clearable />
+      <MpDate editMode="popup" aria-label="选择月" type="month" value={month} onChange={setMonth} placeholder="选择月" clearable />
     </MpSpace>
   );
 }

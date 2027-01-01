@@ -14,10 +14,10 @@ export default function DateRangePickerEndpointLock() {
     <MpSpace direction="column" size="md">
       <p>本地日期：锁定一个端点，修改另一端并确认。两端都锁定时不允许选择；切换锁定不提交草稿。</p>
       <MpSpace wrap>
-        <MpCheckbox editMode="direct" checked={lockStart} onValueChange={next => setLockStart(next === true)}>
+        <MpCheckbox editMode="direct" checked={lockStart} onChange={next => setLockStart(next === true)}>
           锁定起点
         </MpCheckbox>
-        <MpCheckbox editMode="direct" checked={lockEnd} onValueChange={next => setLockEnd(next === true)}>
+        <MpCheckbox editMode="direct" checked={lockEnd} onChange={next => setLockEnd(next === true)}>
           锁定终点
         </MpCheckbox>
         <MpButton htmlType="button" onClick={() => setValue(["2026-09-18", "2026-09-22"])}>
@@ -27,7 +27,7 @@ export default function DateRangePickerEndpointLock() {
       <MpDateRangePicker
         rangeGrouping="endpoint"
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         disableConfirm={false}
         disabled={[lockStart, lockEnd]}
         onSelect={() => setSelections(n => n + 1)}

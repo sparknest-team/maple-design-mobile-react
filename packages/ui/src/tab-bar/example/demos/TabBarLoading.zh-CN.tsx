@@ -12,7 +12,7 @@ export default function TabBarLoading() {
             aria-label="加载中"
             editMode="direct"
             value={loading}
-            onValueChange={(v) => setLoading(v === true)}
+            onChange={(v) => setLoading(v === true)}
           />
         </MpFormItem>
       </MpForm>

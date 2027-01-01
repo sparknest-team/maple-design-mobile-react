@@ -14,7 +14,7 @@ function Draft({ move }: { move: (next: Target) => void }) {
   return (
     <div>
       <p>Current target: {target}</p>
-      <MpInput editMode="direct" aria-label="Service draft" value={text} onValueChange={value => setText(value ?? "")} />
+      <MpInput editMode="direct" aria-label="Service draft" value={text} onChange={value => setText(value ?? "")} />
       <p>Moving the same dialog preserves its draft.</p>
       <MpButton onClick={() => relocate("A")}>Move to A</MpButton>
       <MpButton onClick={() => relocate("B")}>Move to B</MpButton>

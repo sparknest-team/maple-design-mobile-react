@@ -10,7 +10,7 @@ dayjs.extend(customParseFormat)
 export type TimeValue = string | number | Date
 export type FormattedTimeRules = TimeFormatOptions & Omit<TimeConstraints, 'useSeconds'>
 
-export function sameTimeValue(left?: TimeValue, right?: TimeValue) {
+export function sameTimeValue(left?: TimeValue | null, right?: TimeValue | null) {
   return left instanceof Date && right instanceof Date
     ? Object.is(left.getTime(), right.getTime())
     : Object.is(left, right)

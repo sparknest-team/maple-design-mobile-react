@@ -10,9 +10,9 @@ export default function Sizes() {
     <MpLocaleProvider locale="zh-CN" messages={{ "zh-CN": zhCN }}>
       <div style={{ display: "grid", gap: 16, minWidth: 0 }}>
         <MpRadio.Group aria-label="分页尺寸" editMode="direct" options={[...sizes]} value={size}
-          onValueChange={value => setSize(value as typeof size)} />
+          onChange={value => setSize(value as typeof size)} />
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}><MpSwitch aria-label="阴影" editMode="direct" value={elevation}
-          onValueChange={value => setElevation(value === true)} /> 阴影</div>
+          onChange={value => setElevation(value === true)} /> 阴影</div>
         <MpPagination size={size} elevation={elevation} total={50} showPageSize showJumper aria-label="分页" />
       </div>
     </MpLocaleProvider>

@@ -26,11 +26,10 @@
 
 ### Collapse Events
 
-每次展开项变更时，先触发 `onValueChange` 报告提议的新展开列表，随后触发 `onChange` 报告同一提议及触发事件。
+每次展开项变更时，先触发 `onChange` 报告提议的新展开列表，随后触发 `onChange` 报告同一提议及触发事件。
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(names: (string \| number)[]) => void` | 展开面板列表变化时触发。 |
 | `onChange` | `(names: (string \| number)[], event: Event) => void` | 展开面板列表变化时触发，同时传入触发事件。 |
 
 ### Collapse Methods

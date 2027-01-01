@@ -13,7 +13,7 @@ export default function PickerLimit() {
       <p style={{ margin: 0 }}>滚轮模式：可选范围 10:30:38–18:40:22（包含边界），并叠加禁用规则。</p>
       <MpTimePicker
         value={time}
-        onValueChange={setTime}
+        onChange={setTime}
         format="HH:mm:ss"
         min="10:30:38"
         max="18:40:22"

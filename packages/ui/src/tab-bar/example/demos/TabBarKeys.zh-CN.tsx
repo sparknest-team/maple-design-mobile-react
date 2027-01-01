@@ -13,7 +13,7 @@ export default function TabBarKeys() {
     <>
       <p>使用稳定的 key 和 name。选择标签后反转顺序，仍保持选中同一项。</p>
       <MpButton onClick={() => setEntries((values) => [...values].reverse())}>反转顺序</MpButton>
-      <MpTabBar aria-label="应用导航" value={active} onValueChange={setActive}>
+      <MpTabBar aria-label="应用导航" value={active} onChange={setActive}>
         {entries.map((tab) => (
           <MpTabBar.Item key={tab.name} name={tab.name} label={tab.label} />
         ))}

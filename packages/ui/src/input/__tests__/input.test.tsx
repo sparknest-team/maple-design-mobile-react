@@ -20,8 +20,8 @@ afterEach(cleanup);
 it.each(["ordinary input", "composition end"] as const)(
   "preserves the next IME draft while restoring a rejected edit from %s",
   async previousEdit => {
-    const onValueChange = vi.fn();
-    const view = render(<Input value="server" editMode="direct" onValueChange={onValueChange} />);
+    const onChange = vi.fn();
+    const view = render(<Input value="server" editMode="direct" onChange={onChange} />);
     const input = screen.getByRole<HTMLInputElement>("textbox");
 
     if (previousEdit === "composition end") {
@@ -31,7 +31,7 @@ it.each(["ordinary input", "composition end"] as const)(
     } else {
       fireEvent.input(input, { target: { value: "旧" } });
     }
-    expect(onValueChange.mock.calls).toEqual([["旧"]]);
+    expect(onChange.mock.calls.map(([v]) => v)).toEqual(["旧"]);
 
     fireEvent.compositionStart(input);
     fireEvent.input(input, { target: { value: "新一轮组词" }, isComposing: true });
@@ -39,20 +39,20 @@ it.each(["ordinary input", "composition end"] as const)(
     await act(() => Promise.resolve());
     expect(input.value).toBe("新一轮组词");
     expect([input.selectionStart, input.selectionEnd, input.selectionDirection]).toEqual([2, 3, "backward"]);
-    expect(onValueChange.mock.calls).toEqual([["旧"]]);
+    expect(onChange.mock.calls.map(([v]) => v)).toEqual(["旧"]);
 
-    view.rerender(<Input value="approved" editMode="direct" onValueChange={onValueChange} />);
+    view.rerender(<Input value="approved" editMode="direct" onChange={onChange} />);
     expect(input.value).toBe("新一轮组词");
     fireEvent.compositionEnd(input, { data: "新一轮组词" });
     fireEvent.input(input, { target: { value: "新一轮组词" }, inputType: "insertFromComposition" });
     await act(() => Promise.resolve());
-    expect(onValueChange.mock.calls).toEqual([["旧"], ["新一轮组词"]]);
+    expect(onChange.mock.calls.map(([v]) => v)).toEqual(["旧", "新一轮组词"]);
     expect(input.value).toBe("approved");
   },
 );
 
 it.each(["replace", "readOnly", "unmount"] as const)("discards a normalized direct edit that changes the field synchronously (%s)", action => {
-  const update = vi.fn(), change = vi.fn();
+  const change = vi.fn();
   const wordSlice = vi.fn((text: string, limit: number) => {
     flushSync(() => view.rerender(draw(true)));
     return text.slice(0, limit);
@@ -60,18 +60,17 @@ it.each(["replace", "readOnly", "unmount"] as const)("discards a normalized dire
   const draw = (changed: boolean) => changed && action === "unmount" ? null : <Input
     aria-label="Shipping code" maxLength={4} wordSlice={wordSlice}
     value={changed && action === "replace" ? "new" : "base"}
-    readOnly={changed && action === "readOnly"} onValueChange={update} onChange={change} />;
+    readOnly={changed && action === "readOnly"} onChange={change} />;
   const view = render(draw(false));
   fireEvent.input(screen.getByRole("textbox", {name: "Shipping code"}), {target: {value: "excess"}});
   expect(wordSlice).toHaveBeenCalledExactlyOnceWith("excess", 4);
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   expect(screen.queryByRole<HTMLInputElement>("textbox", {name: "Shipping code"})?.value)
     .toBe({replace: "new", readOnly: "base", unmount: undefined}[action]);
 });
 
 it.each(["replace", "readOnly", "unmount"] as const)("preserves changes made by the direct clear factory (%s)", action => {
-  const update = vi.fn(), change = vi.fn(), commit = vi.fn();
+  const change = vi.fn(), commit = vi.fn();
   const emptyValue = vi.fn(() => {
     flushSync(() => view.rerender(draw(true)));
     return null;
@@ -79,11 +78,10 @@ it.each(["replace", "readOnly", "unmount"] as const)("preserves changes made by 
   const draw = (changed: boolean) => changed && action === "unmount" ? null : <Input
     aria-label="Shipping code" clearable emptyValue={emptyValue}
     value={changed && action === "replace" ? "new" : "base"}
-    readOnly={changed && action === "readOnly"} onValueChange={update} onChange={change} onCommit={commit} />;
+    readOnly={changed && action === "readOnly"} onChange={change} onCommit={commit} />;
   const view = render(draw(false));
   fireEvent.click(screen.getByRole("button", {name: "清空"}));
   expect(emptyValue).toHaveBeenCalledOnce();
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   expect(commit).not.toHaveBeenCalled();
   expect(screen.queryByRole<HTMLInputElement>("textbox", {name: "Shipping code"})?.value)
@@ -111,7 +109,7 @@ it("blocks imperative opening inside a disabled fieldset except for the first le
 it("closes a portaled input and drops its draft when its native fieldset is disabled", async () => {
   const update = vi.fn(), open = vi.fn();
   const view = render(<fieldset><Input editMode="popup" defaultValue="Saved"
-    aria-label="Record" onValueChange={update} onOpenChange={open} /></fieldset>);
+    aria-label="Record" onChange={update} onOpenChange={open} /></fieldset>);
   const group = view.container.querySelector("fieldset")!;
   const openEditor = () => fireEvent.click(screen.getByRole("button", {name:"Record"}));
   openEditor();
@@ -138,7 +136,7 @@ it("discards a pending popup commit when the reference fieldset becomes disabled
   let signal: AbortSignal | undefined;
   const update = vi.fn();
   const view = render(<fieldset><Input editMode="popup" defaultValue="Saved"
-    aria-label="Record" onValueChange={update}
+    aria-label="Record" onChange={update}
     beforeCommit={(_payload, _done, context) => {
       signal = context.signal;
       return new Promise<boolean>(resolve => { finish = resolve; });
@@ -196,7 +194,7 @@ it.each(["readonly", "disabled", "unmounted", "replacement"] as const)("uses the
     value={afterKey && state === "replacement" ? "External value" : undefined}
     readOnly={afterKey && state === "readonly"}
     disabled={afterKey && state === "disabled"}
-    onKeyDown={keydown} onCommit={commit} onPressEnter={enter} onValueChange={update} />;
+    onKeyDown={keydown} onCommit={commit} onPressEnter={enter} onChange={update} />;
   const view = render(field());
   const input = view.getByRole("textbox");
   fireEvent.focus(input);
@@ -204,7 +202,7 @@ it.each(["readonly", "disabled", "unmounted", "replacement"] as const)("uses the
   fireEvent.keyDown(input, { key: "Enter" });
 
   expect(keydown).toHaveBeenCalledOnce();
-  expect(update).toHaveBeenCalledExactlyOnceWith("Draft");
+  expect(update.mock.calls.map(([v]) => v)).toEqual(["Draft"]);
   expect(commit).not.toHaveBeenCalled();
   expect(enter).toHaveBeenCalledTimes(state === "replacement" ? 1 : 0);
   const current = view.container.querySelector("input");
@@ -214,7 +212,7 @@ it.each(["readonly", "disabled", "unmounted", "replacement"] as const)("uses the
 
 it.each(["readonly", "disabled", "fieldset", "unmounted"] as const)(
   "drops the clear if onClear makes the input unavailable (%s)", state => {
-    const change = vi.fn(), update = vi.fn(), commit = vi.fn();
+    const change = vi.fn(), commit = vi.fn();
     const clear = vi.fn(() => {
       if (state === "fieldset") {
         view.container.querySelector("fieldset")!.disabled = true;
@@ -224,13 +222,12 @@ it.each(["readonly", "disabled", "fieldset", "unmounted"] as const)(
     });
     const field = (locked = false) => <fieldset><Input editMode="direct" defaultValue="Saved" clearable
       readOnly={locked && state === "readonly"} disabled={locked && state === "disabled"}
-      onClear={clear} onChange={change} onValueChange={update} onCommit={commit} /></fieldset>;
+      onClear={clear} onChange={change} onCommit={commit} /></fieldset>;
     const view = render(field());
     fireEvent.click(view.getByRole("button", { name: "清空" }));
 
     expect(clear).toHaveBeenCalledTimes(1);
     expect(change).not.toHaveBeenCalled();
-    expect(update).not.toHaveBeenCalled();
     expect(commit).not.toHaveBeenCalled();
     const input = view.queryByRole("textbox") as HTMLInputElement | null;
     expect(input?.value).toBe(state === "unmounted" ? undefined : "Saved");
@@ -239,7 +236,8 @@ it.each(["readonly", "disabled", "fieldset", "unmounted"] as const)(
     view.container.querySelector("fieldset")!.disabled = false;
     clear.mockImplementation(() => {});
     fireEvent.click(view.getByRole("button", { name: "清空" }));
-    expect(update).toHaveBeenCalledExactlyOnceWith("");
+    expect(change).toHaveBeenCalledTimes(1);
+    expect(change.mock.calls[0]?.[0]).toBe("");
     expect(commit).toHaveBeenCalledExactlyOnceWith("", expect.anything());
   },
 );
@@ -378,7 +376,7 @@ describe("Input direct-edit contract", () => {
     const commit = vi.fn();
     render(
       <Input
-        defaultValue="hello" onValueChange={update}
+        defaultValue="hello" onChange={update}
         emptyValue={null}
         clearable
         onCommit={commit}
@@ -388,7 +386,7 @@ describe("Input direct-edit contract", () => {
     fireEvent.blur(screen.getByRole("textbox"));
     expect(commit).toHaveBeenCalledTimes(1);
     expect(commit.mock.calls[0][0]).toBe(null);
-    expect(update).toHaveBeenCalledExactlyOnceWith(null);
+    expect(update.mock.calls.map(([v]) => v)).toEqual([null]);
   });
   it("uses an empty-value factory and recognizes a custom empty sentinel", () => {
     const change = vi.fn();
@@ -416,13 +414,11 @@ describe("Input direct-edit contract", () => {
     expect(commit).toHaveBeenCalledTimes(1);
   });
   it("keeps IME drafts untruncated and publishes composition end only once", () => {
-    const update = vi.fn();
     const change = vi.fn();
-    render(<Input maxLength={2} onValueChange={update} onChange={change} />);
+    render(<Input maxLength={2} onChange={change} />);
     const input = screen.getByRole("textbox");
     fireEvent.compositionStart(input);
     fireEvent.change(input, { target: { value: "zhong" } });
-    expect(update).not.toHaveBeenCalled();
     expect(change).not.toHaveBeenCalled();
     expect((input as HTMLInputElement).value).toBe("zhong");
     fireEvent.compositionEnd(input, {
@@ -432,7 +428,6 @@ describe("Input direct-edit contract", () => {
     fireEvent.input(input, { target: { value: "中文" } });
     expect(change).toHaveBeenCalledTimes(1);
     expect(change.mock.calls[0][0]).toBe("中文");
-    expect(update).toHaveBeenCalledExactlyOnceWith("中文");
   });
   it("preserves an IME draft across owner updates and restores the latest accepted value", () => {
     const change = vi.fn();
@@ -528,16 +523,16 @@ describe("Input direct-edit contract", () => {
   });
   it.each(["Enter", "blur"])("commits the latest uncontrolled input during a reentrant %s", action => {
     const commit = vi.fn();
-    const update = vi.fn(() => {
+    const update = vi.fn((_v?: unknown) => {
       const field = screen.getByRole("textbox");
       if (action === "Enter") fireEvent.keyDown(field, {key: "Enter"});
       else fireEvent.blur(field);
     });
-    render(<Input defaultValue="old" modelModifiers={{trim: true}} onValueChange={update} onCommit={commit} />);
+    render(<Input defaultValue="old" modelModifiers={{trim: true}} onChange={update} onCommit={commit} />);
     const field = screen.getByRole("textbox");
     fireEvent.focus(field);
     fireEvent.change(field, {target: {value: " new "}});
-    expect(update).toHaveBeenCalledExactlyOnceWith("new");
+    expect(update.mock.calls.map(([v]) => v)).toEqual(["new"]);
     expect(commit.mock.calls.map(([value]) => value)).toEqual(["new"]);
     expect((field as HTMLInputElement).value).toBe("new");
     fireEvent.blur(field);
@@ -670,8 +665,7 @@ describe("Input direct-edit contract", () => {
     const ref = createRef<HTMLInputElement>();
     const report = vi.fn();
     const password = (visibility?: boolean) => <InputPassword ref={ref} visibility={visibility} defaultValue="secret"
-      onVisibilityChange={visible => report("change", visible)}
-      onVisibilityUpdate={visible => report("update", visible)}/>;
+      onVisibilityChange={visible => report("change", visible)}/>;
     const view = render(password());
     const toggle = screen.getByRole("button", { pressed: false });
     const input = ref.current!;
@@ -686,7 +680,7 @@ describe("Input direct-edit contract", () => {
       toggle.click();
     });
     expect(report.mock.calls).toEqual([
-      ["change", true], ["update", true], ["change", false], ["update", false], ["change", true], ["update", true],
+      ["change", true], ["change", false], ["change", true],
     ]);
     expect(input.type).toBe("text");
     expect(document.activeElement).toBe(input);
@@ -698,7 +692,7 @@ describe("Input direct-edit contract", () => {
       toggle.click();
       toggle.click();
     });
-    expect(report.mock.calls).toEqual([["change", true], ["update", true], ["change", true], ["update", true]]);
+    expect(report.mock.calls).toEqual([["change", true], ["change", true]]);
     expect(input.type).toBe("password");
   });
 
@@ -706,8 +700,8 @@ describe("Input direct-edit contract", () => {
     const instance = createRef<HTMLInputElement>(), legendInput = createRef<HTMLInputElement>();
     const update = vi.fn(), legendUpdate = vi.fn();
     const view = render(<fieldset>
-      <legend><InputPassword ref={legendInput} defaultValue="label" onVisibilityUpdate={legendUpdate} /></legend>
-      <InputPassword ref={instance} defaultValue="secret" onVisibilityUpdate={update} />
+      <legend><InputPassword ref={legendInput} defaultValue="label" onVisibilityChange={legendUpdate} /></legend>
+      <InputPassword ref={instance} defaultValue="secret" onVisibilityChange={update} />
     </fieldset>);
     const group = view.container.querySelector("fieldset")!;
     const [legendToggle, toggle] = screen.getAllByRole("button", { name: "显示密码" });
@@ -898,20 +892,18 @@ describe("Input deferred editing", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
   it("rejects a guard, displays its error, and permits retrying the draft", async () => {
-    const update = vi.fn();
     const guard = vi.fn().mockRejectedValueOnce(new Error("Try again")).mockResolvedValueOnce(true);
     const change = vi.fn();
-    render(<Input editMode={mode} defaultOpen beforeCommit={guard} onValueChange={update} onChange={change} />);
+    render(<Input editMode={mode} defaultOpen beforeCommit={guard} onChange={change} />);
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "proposal" } });
     const confirm = screen.getByRole("button", { name: "确认" });
     await act(async () => { fireEvent.click(confirm); });
     expect(screen.getByRole("alert").textContent).toBe("Try again");
-    expect(update).not.toHaveBeenCalled();
     expect(change).not.toHaveBeenCalled();
     await act(async () => { fireEvent.click(confirm); });
     expect(guard.mock.calls[1][0]).toEqual({ value: "proposal", previousValue: "" });
     expect(change).toHaveBeenCalledTimes(1);
-    expect(update).toHaveBeenCalledExactlyOnceWith("proposal");
+    expect(change.mock.calls[0]?.[0]).toBe("proposal");
   });
   it("discards an unfinished composition when the owner replaces a value and keeps the editor open", () => {
     const change = vi.fn(), toggle = vi.fn();
@@ -1262,7 +1254,7 @@ it.each([Input, Textarea])("trims a custom clear proposal once and preserves the
     const [value, setValue] = useState<string | null>("initial");
     return <Field value={value} editMode="direct" clearable emptyValue={() => " reset "}
       modelModifiers={{trim: true}} onClear={clear} onCommit={commit}
-      onValueChange={next => { model(next); setValue(next); }} />;
+      onChange={next => { model(next); setValue(next); }} />;
   }
   render(<Owner />);
   const input = screen.getByRole("textbox") as HTMLInputElement | HTMLTextAreaElement;
@@ -1314,7 +1306,7 @@ it.each([false, true])("ignores text events queued after cancelling the editor (
   render(<Input aria-label="Delivery note" editMode="popup" defaultOpen
     open={controlled ? true : undefined} defaultValue="seed" maxLength={4} wordSlice={slice}
     onInput={typed} onPaste={pasted} onPressEnter={pressedEnter} onOpenChange={requested}
-    onCompositionStart={compositionStart} onCompositionEnd={compositionEnd} onValueChange={changed} />);
+    onCompositionStart={compositionStart} onCompositionEnd={compositionEnd} onChange={changed} />);
   const input = screen.getByRole<HTMLInputElement>("textbox");
   await act(async () => {
     fireEvent.keyDown(input, { key: "Escape" });
@@ -1343,7 +1335,7 @@ it.each([false, true])("ignores text events queued after cancelling the editor (
   expect(changed).not.toHaveBeenCalled();
   fireEvent.keyDown(next, { key: "Enter" });
   expect(pressedEnter).toHaveBeenCalledOnce();
-  expect(changed).toHaveBeenCalledExactlyOnceWith("新");
+  expect(changed.mock.calls.map(([v]) => v)).toEqual(["新"]);
 });
 
 it("discards an active composition when the owner keeps the cancelled editor open", async () => {
@@ -1351,7 +1343,7 @@ it("discards an active composition when the owner keeps the cancelled editor ope
   const changed = vi.fn();
   const requested = vi.fn();
   render(<Input aria-label="Delivery note" editMode="popup" open defaultValue="seed"
-    onOpenChange={requested} onCompositionEnd={ended} onValueChange={changed} />);
+    onOpenChange={requested} onCompositionEnd={ended} onChange={changed} />);
   const old = screen.getByRole<HTMLInputElement>("textbox");
   old.focus();
   fireEvent.compositionStart(old);
@@ -1367,12 +1359,12 @@ it("discards an active composition when the owner keeps the cancelled editor ope
   expect(ended).not.toHaveBeenCalled();
   fireEvent.input(next, { target: { value: "new" } });
   fireEvent.keyDown(next, { key: "Enter" });
-  expect(changed).toHaveBeenCalledExactlyOnceWith("new");
+  expect(changed.mock.calls.map(([v]) => v)).toEqual(["new"]);
 });
 
 it("discards an input composition that ends inside a disabled native fieldset", () => {
   const inputChange = vi.fn(), enter = vi.fn();
-  const view = render(<fieldset><Input defaultValue="Saved" onValueChange={inputChange} onPressEnter={enter} /></fieldset>);
+  const view = render(<fieldset><Input defaultValue="Saved" onChange={inputChange} onPressEnter={enter} /></fieldset>);
   const fieldset = view.container.querySelector("fieldset")!;
   const input = screen.getByRole<HTMLInputElement>("textbox");
   act(() => input.focus());
@@ -1387,6 +1379,6 @@ it("discards an input composition that ends inside a disabled native fieldset", 
 
   fieldset.disabled = false;
   fireEvent.input(input, {target:{value:"Fresh"}});
-  expect(inputChange).toHaveBeenCalledExactlyOnceWith("Fresh");
+  expect(inputChange.mock.calls.map(([v]) => v)).toEqual(["Fresh"]);
   expect(input.value).toBe("Fresh");
 });

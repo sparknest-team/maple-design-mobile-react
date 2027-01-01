@@ -16,11 +16,11 @@ export type TimeRangeEditMode = NonNullable<TimeRangeProps["editMode"]>;
 export type { TimePickerField } from "../_components/picker-field/fields";
 
 export type TimeRangeEmits = Pick<TimeRangeProps,
-  "onValueChange" | "onChange" | "onSelect" | "onClear" | "onClick" | "onFocus" | "onBlur" | "onOpenChange" | "onConfirm"
+  "onChange" | "onSelect" | "onClear" | "onClick" | "onFocus" | "onBlur" | "onOpenChange" | "onConfirm"
 >;
 export type TimeRangeSlots = Pick<TimeRangeProps,
   "prefix" | "suffix" | "renderSelected" | "renderSuffixIcon" | "renderClearIcon" |
   "renderRead" | "renderExtra" | "renderActions" | "renderSeparator"
 >;
-export type TimeRangePickerEmits = Pick<TimeRangePickerProps, "onSelect" | "onValueChange" | "onChange" | "onConfirm">;
+export type TimeRangePickerEmits = Pick<TimeRangePickerProps, "onSelect" | "onChange" | "onConfirm">;
 export type TimeRangePickerSlots = Pick<TimeRangePickerProps, "renderActions" | "renderExtra">;

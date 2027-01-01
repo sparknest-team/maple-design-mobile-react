@@ -13,7 +13,7 @@ it("blocks portaled choices and lazy expansion when the native fieldset is disab
   const view = render(<fieldset>
     <Cascader editMode="direct" aria-label="Delivery" defaultOpen popupContainer={document.body}
       options={[{value:"north",label:"North",isLeaf:true}, {value:"east",label:"East",isLeaf:false}]}
-      loadMore={load} onValueChange={change} onOpenChange={open}/>
+      loadMore={load} onChange={change} onOpenChange={open}/>
   </fieldset>);
   const fieldset = view.container.querySelector("fieldset")!;
   const field = view.getByRole("combobox", {name:"Delivery"});
@@ -59,7 +59,7 @@ it.each(["click", "hover"] as const)("uses Enter on the open combobox to load th
   });
   render(<Cascader editMode="direct" filterable defaultOpen aria-label="Destination"
     options={[{value: "east", label: "East", isLeaf: false}]} pathMode expandTrigger={expandTrigger}
-    loadMore={loadMore} onValueChange={change} onKeyDown={onKeyDown}/>);
+    loadMore={loadMore} onChange={change} onKeyDown={onKeyDown}/>);
   const field = screen.getByRole("combobox", {name: "Destination"});
   const branch = screen.getByRole("menuitem", {name: "East"});
   act(() => field.focus());
@@ -124,7 +124,7 @@ it.each([
   });
   const props = {
     multiple: true, pathMode: true, options: [{ value: "a", label: "Alpha" }, { value: "b", label: "Beta" }],
-    onValueChange: picked,
+    onChange: picked,
     ...(controlled ? { value: [] } : {}),
   };
   render(mode === "panel" ? <CascaderPanel {...props} /> : <Cascader {...props} editMode="direct" defaultOpen />);
@@ -136,27 +136,26 @@ it.each([
 });
 
 it.each([true, false])("Backspace removes the last removable choice with filterable=%s", filterable => {
-  const onValueChange = vi.fn(), onChange = vi.fn(), onOpenChange = vi.fn();
+  const onChange = vi.fn(), onOpenChange = vi.fn();
   render(<Cascader editMode="direct" aria-label="Regions" multiple pathMode showTags={false} filterable={filterable}
     defaultValue={[["east","port"],["east","hill"],["east","closed"]]}
     options={[{value:"east", label:"East", children:[
       {value:"port", label:"Port"}, {value:"hill", label:"Hill"}, {value:"closed", label:"Closed", disabled:true},
-    ]}]} onValueChange={onValueChange} onChange={onChange} onOpenChange={onOpenChange}/>);
+    ]}]} onChange={onChange} onOpenChange={onOpenChange}/>);
   const field = screen.getByRole("combobox", {name:"Regions"});
   expect(fireEvent.keyDown(field, {key:"Backspace"})).toBe(false);
-  expect(onValueChange).toHaveBeenCalledExactlyOnceWith([["east","port"],["east","closed"]]);
   expect(onChange).toHaveBeenCalledExactlyOnceWith([["east","port"],["east","closed"]]);
   expect(onOpenChange).not.toHaveBeenCalled();
   fireEvent.keyDown(field, {key:"Backspace"});
-  expect(onValueChange).toHaveBeenLastCalledWith([["east","closed"]]);
+  expect(onChange).toHaveBeenLastCalledWith([["east","closed"]]);
   expect(fireEvent.keyDown(field, {key:"Backspace"})).toBe(true);
-  expect(onValueChange).toHaveBeenCalledTimes(2);
+  expect(onChange).toHaveBeenCalledTimes(2);
 });
 
 it("keeps the selection during search, loading, read-only, composition and cancelled key handling", () => {
-  const onValueChange = vi.fn();
+  const onChange = vi.fn();
   const field = (props = {}) => <Cascader editMode="direct" multiple filterable aria-label="Regions"
-    defaultValue={["port"]} options={[{value:"port",label:"Port"}]} onValueChange={onValueChange} {...props}/>;
+    defaultValue={["port"]} options={[{value:"port",label:"Port"}]} onChange={onChange} {...props}/>;
   const view = render(field({inputValue:"query"}));
   const control = screen.getByRole("combobox", {name:"Regions"});
   fireEvent.keyDown(control, {key:"Backspace"});
@@ -170,9 +169,9 @@ it("keeps the selection during search, loading, read-only, composition and cance
   fireEvent.compositionStart(control);
   fireEvent.keyDown(control, {key:"Backspace"});
   fireEvent.compositionEnd(control);
-  expect(onValueChange).not.toHaveBeenCalled();
+  expect(onChange).not.toHaveBeenCalled();
   fireEvent.keyDown(control, {key:"Backspace"});
-  expect(onValueChange).toHaveBeenCalledExactlyOnceWith([]);
+  expect(onChange).toHaveBeenCalledExactlyOnceWith([]);
 });
 
 it("focuses the direct field without opening and commits a single path from its anchored menu", () => {
@@ -407,7 +406,7 @@ it.each(["replace", "lock", "fieldset", "unmount", "unchanged"] as const)(
     const draw = (revised: boolean) => <fieldset>
       {(!revised || action !== "unmount") && <Cascader editMode="direct" options={options} pathMode clearable
         value={["site", revised && action === "replace" ? "south" : "north"]}
-        readOnly={revised && action === "lock"} emptyValue={emptyValue} onValueChange={updated} onClear={cleared} />}
+        readOnly={revised && action === "lock"} emptyValue={emptyValue} onChange={updated} onClear={cleared} />}
     </fieldset>;
     const view = render(draw(false));
     fireEvent.click(view.getByRole("button", { name: /^(清空|Clear)$/i }));

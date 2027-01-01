@@ -1,5 +1,6 @@
 "use client";
 import { IconSearch } from "@maple-design/icons-react/icon-search";
+import { useControlledWarning } from "../_utils/use-controlled-warning";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { searchProps, searchShapes, type SearchShape } from "./props";
 export { searchShapes, type SearchShape };
@@ -15,7 +16,8 @@ import { Popup } from "../popup";
 import { FieldDecorator } from "../field-decorator";
 import { Loading } from "../loading";
 import { FormFieldContext } from "../form/context";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { searchDefaults } from "../locale/defaults/search";
+import { useI18n } from "../locale/runtime";
 import { useRegisteredIcon } from "../icon/Icon";
 import { useSearchControl, type SearchControlOptions } from "./useSearchControl";
 import { useSearchInput } from "./useSearchInput";
@@ -30,7 +32,7 @@ export interface SearchProps extends Omit<InputProps, "onSearch" | "onCancel" | 
   renderLabel?: () => ReactNode;
   renderRead?: (scope: { value: string | null; text: string }) => ReactNode;
   onInput?: (value: string, event: Event) => void;
-  onChange?: (value: string | null, event: Event) => void;
+  onChange?: (value: string | null, event?: Event) => void;
   shape?: SearchShape;
   background?: string;
   inputBackground?: string;
@@ -47,7 +49,7 @@ export interface SearchProps extends Omit<InputProps, "onSearch" | "onCancel" | 
 }
 
 const SearchControl = forwardRef<SearchInstance, SearchProps>(({value, defaultValue, field, defaultField, fields, model, recentSearches = [], maxSearchHistoryCount,
-  onValueChange, onFieldChange, onModelChange, onSearch, onCancel, onCommit, onInput, onChange, onClear, onFocus, onBlur,
+  onFieldChange, onModelChange, onSearch, onCancel, onCommit, onInput, onChange, onClear, onFocus, onBlur,
   editMode = "direct", readPretty, disabled, readOnly, loading, loadingMode, selectStyle, label, renderLabel, renderRead, shape = "default",
   background, inputBackground, actionText, actionType = "cancel", showAction, searchButton, searchIcon = "search",
   buttonProps, buttonText, action, buttonIcon, buttonContent, id, name, form, ariaLabel,
@@ -56,8 +58,14 @@ const SearchControl = forwardRef<SearchInstance, SearchProps>(({value, defaultVa
   const reading = readPretty ?? settings.readPretty;
   const merged = useInputGroup({ disabled, readOnly, size: inputProps.size, variant, status: inputProps.status });
   const blocked = !!(merged.disabled || merged.readOnly || loading || reading);
+  useControlledWarning({
+    component: "Search",
+    controlled: value !== undefined && !model,
+    hasOnChange: Boolean(onChange),
+    interactive: !merged.disabled && !merged.readOnly && !reading,
+  });
   const control = useSearchControl({value, defaultValue, field, defaultField, fields, model, recentSearches, maxSearchHistoryCount,
-    disabled:blocked, onValueChange, onFieldChange, onModelChange, onSearch, onCancel, onCommit: publishCommit});
+    disabled:blocked, onChange, onFieldChange, onModelChange, onSearch, onCancel, onCommit: publishCommit});
   const [history, setHistory] = useState<{ mode: SearchEditMode } | null>(null);
   const [closing, setClosing] = useState(false);
   const historySession = useRef(history);
@@ -76,7 +84,7 @@ const SearchControl = forwardRef<SearchInstance, SearchProps>(({value, defaultVa
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const active = !blocked && recentSearches.length > 0 && history?.mode === editMode;
   const popupActive = active && editMode === "popup";
-  const { t } = useI18n();
+  const { t } = useI18n(searchDefaults);
   const registered = useRegisteredIcon(searchIcon);
   const icon = registered ? createElement(registered) : searchIcon === "search" ? <IconSearch /> : null;
   const controls = useSearchInput(popupActive, {id,name,form,"aria-label":inputProps["aria-label"],tabIndex:inputProps.tabIndex,"aria-busy":inputProps["aria-busy"],"aria-hidden":inputProps["aria-hidden"]}, ariaLabel, renderLabel && !fields?.length ? undefined : label, loading);
@@ -131,7 +139,6 @@ const SearchControl = forwardRef<SearchInstance, SearchProps>(({value, defaultVa
   }
   function submit(event: Event) { closeHistory(); control.submit(event); }
   function publishCommit(next: string | null, event: Event) {
-    onChange?.(next, event);
     onCommit?.(next, event);
   }
   function retainFocusOnCancel(event: MouseEvent<HTMLElement>) {
@@ -176,7 +183,7 @@ const SearchControl = forwardRef<SearchInstance, SearchProps>(({value, defaultVa
         inputProps.onClick?.(event);
         if (!inside && !submitted && !event.defaultPrevented) openHistory();
       }}
-      onChange={next => control.propose(next)}
+      onChange={(next,event) => control.propose(next, undefined, event.nativeEvent)}
       onCommit={(next,event) => publishCommit(next,event.nativeEvent)}
       onClear={event => { onClear?.(event); openHistory(); }}
       onPressEnter={event => { inputProps.onPressEnter?.(event); if (!event.defaultPrevented) submit(event.nativeEvent); }} /></InputInteractionContext.Provider>;

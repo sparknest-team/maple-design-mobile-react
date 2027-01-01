@@ -26,13 +26,13 @@ export default function SwitchSearchPresentation() {
     >
       <MpCheckbox
         checked={popup}
-        onValueChange={(next) => setPopup(next === true)}
+        onChange={(next) => setPopup(next === true)}
       >
         popup fullscreen search (uncheck for inline)
       </MpCheckbox>
       <MpSearch
         value={keyword}
-        onValueChange={setKeyword}
+        onChange={setKeyword}
         editMode={popup ? "popup" : "direct"}
         recentSearches={history}
         label="Resource"
@@ -45,7 +45,7 @@ export default function SwitchSearchPresentation() {
       />
       <MpSearch
         value={keyword}
-        onValueChange={setKeyword}
+        onChange={setKeyword}
         searchButton
         buttonProps={{ variant: "outline" }}
         placeholder="Custom button slots"

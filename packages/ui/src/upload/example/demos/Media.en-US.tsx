@@ -22,12 +22,12 @@ export default function Media() {
 
   return (
     <MpSpace direction="column">
-      <MpCheckbox checked={enabled} onValueChange={(next) => setEnabled(next === true)}>
+      <MpCheckbox checked={enabled} onChange={(next) => setEnabled(next === true)}>
         Enable built-in preview
       </MpCheckbox>
       <MpUpload
         value={files}
-        onValueChange={setFiles}
+        onChange={setFiles}
         listType="picture"
         accept="image/*,video/*"
         multiple

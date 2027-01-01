@@ -14,7 +14,7 @@ export default function DateStringValues() {
         editMode="popup"
         aria-label="Date string"
         value={date}
-        onValueChange={setDate}
+        onChange={setDate}
         format="YYYY-MM-DD"
         valueFormat="YYYY-MM-DD"
       />
@@ -24,7 +24,7 @@ export default function DateStringValues() {
         aria-label="Month string"
         type="month"
         value={month}
-        onValueChange={setMonth}
+        onChange={setMonth}
         format="YYYY-MM"
         valueFormat="YYYY-MM"
       />
@@ -33,7 +33,7 @@ export default function DateStringValues() {
         editMode="popup"
         aria-label="Month-day range array"
         value={range}
-        onValueChange={setRange}
+        onChange={setRange}
         format="MM-DD"
         valueFormat="MM-DD"
       />

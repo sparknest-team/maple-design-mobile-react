@@ -27,7 +27,7 @@ export default function FormEmptyValuesValidation() {
             editMode="direct"
             clearable
             emptyValue={-1}
-            onValueChange={(v) =>
+            onChange={(v) =>
               setModel({ department: typeof v === "number" ? v : v == null ? -1 : -1 })
             }
           />

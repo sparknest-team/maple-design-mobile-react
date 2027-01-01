@@ -18,7 +18,7 @@ export default function DateRangeExample() {
           { label: "按起止", value: "endpoint" },
           { label: "按日期和时间", value: "part" },
         ]}
-        onValueChange={next => {
+        onChange={next => {
           if (next === "endpoint" || next === "part") setGrouping(next);
         }}
       />
@@ -26,7 +26,7 @@ export default function DateRangeExample() {
         editMode="popup"
         aria-label="日期时间范围"
         value={range}
-        onValueChange={setRange}
+        onChange={setRange}
         showTime
         rangeGrouping={grouping}
       />

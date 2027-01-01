@@ -1,15 +1,15 @@
 import { useState } from "react";
 
 export default function MultipleSlides() {
-  const [current, setCurrent] = useState(1);
-  const [proposal, setProposal] = useState(1);
+  const [current, setCurrent] = useState(0);
+  const [proposal, setProposal] = useState(0);
   const [accept, setAccept] = useState(true);
   const [loop, setLoop] = useState(true);
   const [changes, setChanges] = useState(0);
 
-  function update(page: number) {
-    setProposal(page);
-    if (accept) setCurrent(page);
+  function update(index: number) {
+    setProposal(index);
+    if (accept) setCurrent(index);
   }
 
   return (
@@ -22,13 +22,15 @@ export default function MultipleSlides() {
       <MpCarousel
         aria-label="Multiple slides per view"
         value={current}
-        onValueChange={update}
         draggable
         keyboard
         slidesPerView={2.5}
         spaceBetween={10}
         loop={loop}
-        onChange={() => setChanges(count => count + 1)}
+        onChange={next => {
+          update(next);
+          setChanges(count => count + 1);
+        }}
         style={{ height: 160 }}
       >
         {[1, 2, 3, 4, 5, 6].map(page => (

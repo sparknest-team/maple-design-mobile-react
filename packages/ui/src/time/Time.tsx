@@ -20,7 +20,8 @@ import { FieldDecorator } from "../_components/FieldDecorator";
 import { FieldClearButton } from "../_components/FieldClearButton";
 import { mergeDescription, useFieldEmptyValues, useFormField } from "../form/context";
 import type { InputProps } from "../input/props";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { temporalDefaults } from "../locale/defaults/temporal";
+import { useI18n } from "../locale/runtime";
 import type { TriggerProps } from "../trigger";
 import { InternalTrigger } from "../trigger/Trigger";
 import { TimeOpenTrigger, type TimeSuffixIconSlotProps } from "./TimeOpenTrigger";
@@ -31,7 +32,7 @@ import { formatTimeValue, getFormattedTimeChoices, isFormattedTimeAllowed, parse
 export type TimeModelValue = TimeValue | null | undefined;
 export interface TimeInstance { focus(index?: number): void; blur(): void }
 type Decoration = Pick<InputProps, "hint"|"variant"|"status"|"size"|"loading"|"loadingMode"|"prefix"|"suffix"|"renderClearIcon">;
-export interface TimeProps extends Omit<TimePickerProps, "onValueChange"|"onChange"|"value"|"elevation"|"prefix"|"defaultFormat">, Decoration, InputFormAttributes {
+export interface TimeProps extends Omit<TimePickerProps, "onChange"|"value"|"elevation"|"prefix"|"defaultFormat">, Decoration, InputFormAttributes {
   ref?: Ref<TimeInstance>;
   editMode?: EditorOptions<TimeModelValue>["editMode"];
   beforeCommit?: CommitGuard<TimeModelValue>;
@@ -39,7 +40,6 @@ export interface TimeProps extends Omit<TimePickerProps, "onValueChange"|"onChan
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
-  onValueChange?: (value: TimeModelValue) => void;
   onChange?: (value: TimeModelValue, date: Date | undefined) => void;
   clearable?: boolean;
   onClear?: () => void;
@@ -63,7 +63,7 @@ function sameTimeInput(left: TimeModelValue, right: TimeModelValue) {
 }
 
 const TimeField = forwardRef<TimeInstance, TimeProps>(function TimeField(props, ref) {
-  const {editMode, beforeCommit, value: supplied, defaultValue, open: suppliedOpen, defaultOpen, onOpenChange, onValueChange, onChange, onConfirm, onSelect,
+  const {editMode, beforeCommit, value: supplied, defaultValue, open: suppliedOpen, defaultOpen, onOpenChange, onChange, onConfirm, onSelect,
     clearable, onClear, emptyValue, emptyValues, emptyText, readPretty, renderRead, renderSelected, renderSuffixIcon, inputEditable,
     openTriggerTarget="field", popupContainer, popupProps, timePickerProps, placeholder, format, min, max, step,
     disabledHours, disabledMinutes, disabledSeconds, use12Hours, timeFields, hideDisabledOptions, showNowButton,
@@ -76,9 +76,9 @@ const TimeField = forwardRef<TimeInstance, TimeProps>(function TimeField(props, 
   const group = useContext(InputGroupContext);
   useFieldEmptyValues(settings, emptyValues);
   const resolvedStatus = status ?? group?.status ?? settings.status;
-  const {t} = useI18n();
+  const {t} = useI18n(temporalDefaults);
   const [local, setLocal] = useState<TimeModelValue>(defaultValue);
-  const controlled = Object.hasOwn(props, "value");
+  const controlled = props.value !== undefined;
   const value = controlled ? supplied : local;
   const isEmpty = (emptyValues ?? settings.emptyValues ?? [null, undefined, ""]).includes(value);
   const text = isEmpty ? "" : formatTimeValue(value, rules) ?? "";
@@ -110,7 +110,6 @@ const TimeField = forwardRef<TimeInstance, TimeProps>(function TimeField(props, 
   }));
   function publish(next: TimeModelValue, date?: Date) {
     if (!controlled) setLocal(next);
-    onValueChange?.(cloneEditorValue(next));
     onChange?.(next, date);
     settings.notify?.("change");
   }

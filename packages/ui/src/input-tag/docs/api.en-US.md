@@ -51,13 +51,12 @@ Disabling an ancestor native `fieldset` cancels queued and in-flight candidate s
 | `renderRead` | `(scope: { value: InputTagValue; text: string }) => ReactNode` | Custom renderer for `readPretty` presentation. |
 | `prefix` | `ReactNode` | Leading adornment inside the field. |
 | `suffix` | `ReactNode` | Trailing adornment inside the field. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom clear button renderer; forward `scope.buttonProps`. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Custom clear button renderer; forward `scope.buttonProps`. |
 
 ### InputTag Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: InputTagValue) => void` | Fired when the committed tag value updates. |
 | `onChange` | `(value: InputTagValue, event: Event) => void` | Fired when the committed tag value updates, along with the originating event. |
 | `onInputValueChange` | `(text: string, event: Event) => void` | Fired when the entry/search input text changes. |
 | `onPressEnter` | `(text: string, event: KeyboardEvent) => void` | Fired when `Enter` confirms entry text. |
@@ -93,7 +92,6 @@ import {
   type InputTagItem,
   type InputTagOption,
   type InputTagOptionGroup,
-  type InputTagOptionsLoader,
   type InputTagProps,
   type InputTagSlots,
   type InputTagValue,
@@ -127,7 +125,7 @@ Default text, disabled text, tag backgrounds, and focused tag backgrounds use th
 
 ### Editing and confirmation
 
-Configure editing behavior via `editMode` (`'direct' | 'popup'`), which inherits with field > `FormItem` > `Form` precedence and defaults to `'direct'`. With `editMode="popup"`, activating the field trigger (or pressing `Enter` / `F2`) opens an editor popup that maintains a single draft; clearing or editing tags inside the popup publishes changes through `onValueChange` / `onChange` only upon confirmation, while cancel, `Escape`, form reset, or enabling `readPretty` discards the draft and preserves the committed value.
+Configure editing behavior via `editMode` (`'direct' | 'popup'`), which inherits with field > `FormItem` > `Form` precedence and defaults to `'direct'`. With `editMode="popup"`, activating the field trigger (or pressing `Enter` / `F2`) opens an editor popup that maintains a single draft; clearing or editing tags inside the popup publishes changes through `onChange` only upon confirmation, while cancel, `Escape`, form reset, or enabling `readPretty` discards the draft and preserves the committed value.
 
 `beforeCommit(payload, done, context)` can guard saving the popup editor; an enclosing `FormItem` validates the candidate value first and keeps the editor open when validation fails. Control popup visibility with `open`, `defaultOpen`, and `onOpenChange`, and customize read presentation with `renderRead={({ value, text }) => ...}`.
 

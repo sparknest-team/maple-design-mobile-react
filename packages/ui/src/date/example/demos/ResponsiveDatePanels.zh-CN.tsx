@@ -20,7 +20,7 @@ export default function ResponsiveDatePanels() {
           size="sm"
           options={[...modes]}
           value={mode}
-          onValueChange={(next) => {
+          onChange={(next) => {
             if (next === "scroll" || next === "page" || next === "line" || next === "picker") setMode(next);
           }}
         />
@@ -40,7 +40,7 @@ export default function ResponsiveDatePanels() {
           shortcuts={shortcuts}
           disableConfirm={false}
           interactiveMode={mode}
-          onValueChange={(value) => {
+          onChange={(value) => {
             if (typeof value === "string") setSelected(value);
           }}
         />
@@ -54,7 +54,7 @@ export default function ResponsiveDatePanels() {
           shortcuts={rangeShortcuts}
           disableConfirm={false}
           interactiveMode={mode}
-          onValueChange={(value) => {
+          onChange={(value) => {
             if (Array.isArray(value) && value.every((part): part is string => typeof part === "string")) {
               setSelectedRange(value);
             }

@@ -1,15 +1,15 @@
 "use client";
-import { useRef, type ReactNode } from "react";
+import { useRef, useState, type MutableRefObject, type ReactNode } from "react";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { createNamespace, type ComponentSize } from "@maple-design/shared-react";
 import { Input } from "../input/Input";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { paginationDefaults } from "../locale/defaults/pagination";
+import { useI18n } from "../locale/runtime";
 
 const { n } = createNamespace("pagination");
 interface PageJumperProps {
   current: number;
-  draft: string | undefined;
-  onDraftChange: (value: string | undefined) => void;
+  draftCacheRef: MutableRefObject<{ page: number; text: string | undefined }>;
   pages: number;
   size?: ComponentSize;
   disabled?: boolean;
@@ -21,8 +21,7 @@ interface PageJumperProps {
 
 export function PageJumper({
   current,
-  draft,
-  onDraftChange,
+  draftCacheRef,
   pages,
   size,
   disabled,
@@ -31,14 +30,31 @@ export function PageJumper({
   append,
   onChange,
 }: PageJumperProps) {
-  const { t } = useI18n();
-  const pendingDraft = useRef(draft);
-  useLayoutEffect(() => { pendingDraft.current = draft; }, [draft]);
+  const { t } = useI18n(paginationDefaults);
+  const [draft, setDraft] = useState<string | undefined>(undefined);
+  const pendingDraft = useRef<string | undefined>(draft);
+  useLayoutEffect(() => {
+    if (draftCacheRef.current.page === current && draftCacheRef.current.text !== undefined) {
+      pendingDraft.current = draftCacheRef.current.text;
+      setDraft(draftCacheRef.current.text);
+    }
+    // Restore cached draft once on mount when returning from a jumper-less layout.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const [draftPage, setDraftPage] = useState(current);
+  if (draftPage !== current) {
+    setDraftPage(current);
+    setDraft(undefined);
+  }
+  useLayoutEffect(() => {
+    pendingDraft.current = draft;
+  }, [draft]);
   function commit() {
     const value = pendingDraft.current;
     if (disabled || !pages || value === undefined) return;
     pendingDraft.current = undefined;
-    onDraftChange(undefined);
+    draftCacheRef.current = { page: current, text: undefined };
+    setDraft(undefined);
     const raw = value.trim();
     if (!/^\d+$/.test(raw) || !Number.isFinite(Number(raw))) return;
     onChange(Number(raw));
@@ -68,7 +84,8 @@ export function PageJumper({
         onChange={(value) => {
           const next = value ?? "";
           pendingDraft.current = next;
-          onDraftChange(next);
+          draftCacheRef.current = { page: current, text: next };
+          setDraft(next);
         }}
         onPressEnter={(event) => {
           event.preventDefault();

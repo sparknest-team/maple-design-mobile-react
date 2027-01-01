@@ -6,5 +6,5 @@ type CalendarSelection = CalendarDay | CalendarDay[];
 export default function DatePickerMultiple() {
   const [date, setDate] = useState<CalendarSelection>([]);
 
-  return <MpDatePicker value={date} onValueChange={setDate} multiple />;
+  return <MpDatePicker value={date} onChange={setDate} multiple />;
 }

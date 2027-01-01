@@ -17,7 +17,7 @@ export default function GroupMethods() {
 
   return <section style={{ display: "flex", flexDirection: "column", gap: 12 }}>
     <p style={{ margin: 0 }}>最多选择 4 项（包含未加载的 remote）。全选/反选保留只读和未加载的已选值。</p>
-    <MpCheckbox.Group ref={group} value={selected} onValueChange={setSelected} max={4}
+    <MpCheckbox.Group ref={group} value={selected} onChange={setSelected} max={4}
       orientation="vertical" options={reverse ? [...options].reverse() : options} />
     <MpSpace wrap>
       <MpButton onClick={() => setProposal(group.current?.checkAll() ?? [])}>全选</MpButton>

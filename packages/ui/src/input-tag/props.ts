@@ -45,7 +45,7 @@ export const inputTagProps = {
 } as const satisfies Partial<Record<keyof InputTagProps,unknown>>;
 
 export type InputTagEmits = Pick<InputTagProps,
-  "onValueChange" | "onChange" | "onInputValueChange" | "onSearch" | "onSelect" | "onLoadError" | "onClear" |
+  "onChange" | "onInputValueChange" | "onSearch" | "onSelect" | "onLoadError" | "onClear" |
   "onPressEnter" | "onRemove" | "onFocus" | "onBlur" | "onOpenChange"
 >;
 export type InputTagSlots = Pick<InputTagProps,"prefix" | "suffix" | "renderLabel" | "renderClearIcon" | "renderRead">;

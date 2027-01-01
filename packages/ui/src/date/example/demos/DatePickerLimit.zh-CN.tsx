@@ -11,7 +11,7 @@ export default function DatePickerLimit() {
   return (
     <MpDatePicker
       value={date}
-      onValueChange={setDate}
+      onChange={setDate}
       min="2020-10-15"
       max="2021-01-15"
       disabledDate={disabledDate}

@@ -15,13 +15,13 @@ export default function LoadingIndicator() {
         <MpFormItem label="Loading">
           <MpSwitch
             value={busy}
-            onValueChange={(next) => setBusy(next === true)}
+            onChange={(next) => setBusy(next === true)}
           />
         </MpFormItem>
         <MpFormItem label="Default">
           <MpSelect
             value={value}
-            onValueChange={setValue}
+            onChange={setValue}
             loading={busy}
             options={options}
             editMode="direct"
@@ -31,7 +31,7 @@ export default function LoadingIndicator() {
         <MpFormItem label="Line">
           <MpSelect
             value={value}
-            onValueChange={setValue}
+            onChange={setValue}
             loading={busy}
             options={options}
             editMode="direct"
@@ -41,7 +41,7 @@ export default function LoadingIndicator() {
         <MpFormItem label="Multiple actions">
           <MpSelect
             value={selected}
-            onValueChange={setSelected}
+            onChange={setSelected}
             loading={busy}
             options={options}
             multiple
