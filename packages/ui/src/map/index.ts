@@ -26,10 +26,13 @@ export type {
   MapPhase,
   MapStatus,
   MapSelectReadSlotProps,
+  MapSelectSlots,
   MapExpose,
   MapInstance,
+  MapEmits,
   MapSelectExpose,
   MapSelectInstance,
+  MapSelectEmits,
   MapProps,
   MapSelectProps,
 } from "./types";
