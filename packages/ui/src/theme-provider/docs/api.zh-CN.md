@@ -1,6 +1,6 @@
 ## API
 
-从 `@maple-design/ui-react/theme-provider` 导入 `ThemeProvider` 及类型 `ThemeProviderProps`、`ThemeProviderDefaults`、`StyleVars`、`StyleVarName`、`ThemeProviderTheme`、`ThemeProviderInstance`，按需加载样式时导入 `@maple-design/ui-react/theme-provider/style`。
+从 `@maple-design/ui-react/theme-provider` 导入 `ThemeProvider` 及类型 `ThemeProviderProps`、`StyleVars`、`ThemeProviderInstance`，按需加载样式时导入 `@maple-design/ui-react/theme-provider/style`。
 
 ### ThemeProvider Props
 
@@ -24,7 +24,7 @@
 
 | 方法 | 参数 / 返回值 | 说明 |
 | --- | --- | --- |
-| `ThemeProvider.setPropsDefaults` | `(defaults: ThemeProviderDefaults) => void` | 为未显式传参的 `ThemeProvider` 实例配置全局默认属性或 `styleVars` 变量工厂。 |
+| `ThemeProvider.setPropsDefaults` | `(defaults: Omit<ThemeProviderProps, 'styleVars'> & { styleVars?: StyleVars \| null \| (() => StyleVars \| null) }) => void` | 为未显式传参的 `ThemeProvider` 实例配置全局默认属性或 `styleVars` 变量工厂。 |
 
 ### ThemeProvider Methods
 
@@ -35,21 +35,19 @@
 ```ts
 import {
   ThemeProvider,
-  type StyleVarName,
   type StyleVars,
-  type ThemeProviderDefaults,
   type ThemeProviderInstance,
   type ThemeProviderProps,
-  type ThemeProviderTheme,
 } from '@maple-design/ui-react'
 ```
 
 ```ts
-export type StyleVarName = `--mp-${string}` | `mp${Capitalize<string>}`
-export type StyleVars = Record<StyleVarName, string>
-export type ThemeProviderTheme = "light" | "dark" | StyleVars
+export type StyleVars = Record<`--mp-${string}` | `mp${Capitalize<string>}`, string> &
+  Record<`--mp-internal-${string}` | `mpInternal${Capitalize<string>}`, never>
 export type ThemeProviderInstance = HTMLElement
 ```
+
+细粒度字段类型请直接使用 `ThemeProviderProps['theme']`、`Parameters<typeof ThemeProvider.setPropsDefaults>[0]`。
 
 ## CSS Variables
 

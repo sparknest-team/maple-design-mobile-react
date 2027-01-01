@@ -1,6 +1,6 @@
 ## API
 
-Import `ThemeProvider` and types `ThemeProviderProps`, `ThemeProviderDefaults`, `StyleVars`, `StyleVarName`, `ThemeProviderTheme`, `ThemeProviderInstance` from `@maple-design/ui-react/theme-provider`, and load `@maple-design/ui-react/theme-provider/style` when importing styles per component.
+Import `ThemeProvider` and types `ThemeProviderProps`, `StyleVars`, and `ThemeProviderInstance` from `@maple-design/ui-react/theme-provider`, and load `@maple-design/ui-react/theme-provider/style` when importing styles per component.
 
 ### ThemeProvider Props
 
@@ -20,11 +20,11 @@ Import `ThemeProvider` and types `ThemeProviderProps`, `ThemeProviderDefaults`, 
 
 ### ThemeProvider Static Methods
 
-`ThemeProvider.setPropsDefaults` accepts `ThemeProviderDefaults`, where `styleVars` may be a variable map, `null`, or a pure factory function returning either; each provider using the default evaluates the factory independently, explicit instance `styleVars` (including `null`) take precedence, and `ThemeProvider.setPropsDefaults({ styleVars: undefined })` resets the default.
+`ThemeProvider.setPropsDefaults` accepts an object matching `Omit<ThemeProviderProps, 'styleVars'> & { styleVars?: StyleVars | null | (() => StyleVars | null) }`, where `styleVars` may be a variable map, `null`, or a pure factory function returning either; each provider using the default evaluates the factory independently, explicit instance `styleVars` (including `null`) take precedence, and `ThemeProvider.setPropsDefaults({ styleVars: undefined })` resets the default.
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `ThemeProvider.setPropsDefaults` | `(defaults: ThemeProviderDefaults) => void` | Configures default props or a `styleVars` factory for `ThemeProvider` instances. |
+| `ThemeProvider.setPropsDefaults` | `(defaults: Omit<ThemeProviderProps, 'styleVars'> & { styleVars?: StyleVars \| null \| (() => StyleVars \| null) }) => void` | Configures default props or a `styleVars` factory for `ThemeProvider` instances. |
 
 ### ThemeProvider Methods
 
@@ -35,21 +35,19 @@ Import `ThemeProvider` and types `ThemeProviderProps`, `ThemeProviderDefaults`, 
 ```ts
 import {
   ThemeProvider,
-  type StyleVarName,
   type StyleVars,
-  type ThemeProviderDefaults,
   type ThemeProviderInstance,
   type ThemeProviderProps,
-  type ThemeProviderTheme,
 } from '@maple-design/ui-react'
 ```
 
 ```ts
-export type StyleVarName = `--mp-${string}` | `mp${Capitalize<string>}`
-export type StyleVars = Record<StyleVarName, string>
-export type ThemeProviderTheme = "light" | "dark" | StyleVars
+export type StyleVars = Record<`--mp-${string}` | `mp${Capitalize<string>}`, string> &
+  Record<`--mp-internal-${string}` | `mpInternal${Capitalize<string>}`, never>
 export type ThemeProviderInstance = HTMLElement
 ```
+
+Use `ThemeProviderProps['theme']` and `Parameters<typeof ThemeProvider.setPropsDefaults>[0]` for finer-grained types.
 
 ## CSS Variables
 

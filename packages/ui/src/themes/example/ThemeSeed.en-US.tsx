@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Themes, type ThemeRadiusPreset } from "@maple-design/ui-react/themes";
+import { Themes, type ThemeSeed } from "@maple-design/ui-react/themes";
 
 const seeds = {
   indigo: { primary: "#6366f1", accent: undefined },
@@ -11,7 +11,7 @@ type SeedKey = keyof typeof seeds;
 
 export default function ThemeSeed() {
   const [presetKey, setPresetKey] = useState<SeedKey>("indigo");
-  const [radius, setRadius] = useState<ThemeRadiusPreset>("lg");
+  const [radius, setRadius] = useState<Extract<ThemeSeed["radius"], string>>("lg");
   const [dark, setDark] = useState(false);
   const [checked, setChecked] = useState(true);
   const [enabled, setEnabled] = useState(true);
