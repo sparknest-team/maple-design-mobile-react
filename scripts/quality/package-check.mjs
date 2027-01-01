@@ -2203,8 +2203,8 @@ try {
     'export const sample = <Hover ref={binding} value={value}>{ref=><button ref={ref}><Hover.Overlay ref={overlay} focusing/></button>}</Hover>;',
   ].join("\n"));
   await writeFile(path.join(consumer, "theme-types.tsx"), [
-    `import ThemeProvider, { type StyleVars, type ThemeProviderDefaults } from "${pkg.name}/theme-provider";`,
-    'const factory: NonNullable<ThemeProviderDefaults["styleVars"]> = () => ({"--mp-provider-check": "11px"});',
+    `import ThemeProvider, { type StyleVars } from "${pkg.name}/theme-provider";`,
+    'const factory: NonNullable<Parameters<typeof ThemeProvider.setPropsDefaults>[0]["styleVars"]> = () => ({"--mp-provider-check": "11px"});',
     'ThemeProvider.setPropsDefaults({styleVars: factory});',
     'export const own = <ThemeProvider styleVars={{"--mp-provider-check": "12px"}} />;',
     '// @ts-expect-error CSS variable factories configure defaults and are not instance props',

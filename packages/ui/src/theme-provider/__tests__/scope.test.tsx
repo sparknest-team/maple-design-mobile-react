@@ -3,7 +3,7 @@ import { afterEach, expect, it } from "vitest";
 import { LoadingOverlay } from "../../loading/LoadingOverlay";
 import { BackTop } from "../../back-top";
 import { Menu } from "../../menu";
-import { ThemeProvider, type ThemeProviderDefaults, type ThemeProviderProps } from "../index";
+import { ThemeProvider, type ThemeProviderProps } from "../index";
 
 type Mode = Extract<ThemeProviderProps["theme"], string>;
 
@@ -76,7 +76,7 @@ it("normalizes camel-case initials consistently on scoped and detached content",
 it("resolves a default variable factory per provider and respects explicit overrides", () => {
   let count = 0;
   const token = "--mp-test-size" as const;
-  const defaults: ThemeProviderDefaults = {
+  const defaults: Parameters<typeof ThemeProvider.setPropsDefaults>[0] = {
     styleVars: () => ({ [token]: ++count + "px" }),
   };
   ThemeProvider.setPropsDefaults(defaults);
