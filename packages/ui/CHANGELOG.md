@@ -1,5 +1,11 @@
 # @maple-design/ui-react
 
+## 1.0.0
+
+### Major Changes
+
+- [#29](https://github.com/sparknest-team/maple-design-mobile-react/pull/29) [`cc07263`](https://github.com/sparknest-team/maple-design-mobile-react/commit/cc0726379c734d45091c28a8d45d1b82c67f5a63) Thanks [@sparknest-team](https://github.com/sparknest-team)! - feat(ui): release Maple Design Mobile React 1.0.0 with unified `@sparknest/map-core` Map engine, 6 built-in locales, `Themes.firefly` & 16-option `Themes.fromSeed`, and full 4-library isomorphic API contracts (`0`-based `index`, `before*` async guards, `resolveUrl`, `Upload` `request`)
+
 ## 0.5.1
 
 ### Patch Changes
