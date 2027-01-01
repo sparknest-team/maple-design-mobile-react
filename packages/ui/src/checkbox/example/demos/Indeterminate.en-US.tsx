@@ -7,10 +7,10 @@ export default function Indeterminate() {
   const mixed = selected.length > 0 && !all;
   return <MpSpace direction="column">
     <MpCheckbox checked={all} indeterminate={mixed}
-      onValueChange={next => setSelected(next === true ? ["a", "b"] : [])}>
+      onChange={next => setSelected(next === true ? ["a", "b"] : [])}>
       Check all (mixed state derives from selected values)
     </MpCheckbox>
-    <MpCheckbox.Group value={selected} onValueChange={next => setSelected(next ?? [])} options={[
+    <MpCheckbox.Group value={selected} onChange={next => setSelected(next ?? [])} options={[
       { label: "Device A", value: "a" },
       { label: "Device B", value: "b" },
     ]} />

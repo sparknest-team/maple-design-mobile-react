@@ -273,7 +273,7 @@ const AutoCompleteComponent = forwardRef<AutoCompleteInstance, AutoCompleteProps
   const {disabled,readOnly} = useInputGroup(props);
   const readPretty = props.readPretty ?? settings.readPretty;
   const editMode = props.editMode ?? settings.editMode ?? "popup";
-  const { options, searchDelay = 250, onLoadError, onValueChange, ...rest } = props;
+  const { options, searchDelay = 250, onLoadError, ...rest } = props;
   const [field, setField] = useState<HTMLDivElement | null>(null);
   const disabledByFieldset = useFieldsetDisabled(field);
   const source = useSelectSource({options, reference: field, disabled: disabled || disabledByFieldset || !field,
@@ -287,7 +287,6 @@ const AutoCompleteComponent = forwardRef<AutoCompleteInstance, AutoCompleteProps
   const merged = {...rest, value:props.value === undefined ? local : props.value,
     onChange:(next:string|null,event:Event) => {
       if (props.value === undefined) setLocal(next);
-      onValueChange?.(next);
       props.onChange?.(next,event);
     }, editMode, source, fieldRef:setField, disabled, readOnly, readPretty, id:controlId,
     "aria-label":props.ariaLabel ?? props["aria-label"],

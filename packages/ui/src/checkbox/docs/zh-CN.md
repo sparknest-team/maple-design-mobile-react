@@ -52,7 +52,7 @@ export default function NotificationChannels() {
 
 需要子项独立取值并直接继承表单状态时，在首次渲染传入 `uninjectGroupContext`。这个选项在挂载时确定。如果需要在独立和分组模式之间切换，请更换子项的 React `key` 以重新挂载。
 
-受控模式下，用 `onValueChange` 更新绑定值。它会在 `onChange` 之前收到本次操作提出的新值。
+受控模式下，用 `onChange` 更新绑定值。它会在 `onChange` 之前收到本次操作提出的新值。
 
 ## 只读与异步选项
 

@@ -22,7 +22,7 @@
 
 在 `rangeGrouping="endpoint"` 模式中，下划线标示正在编辑的一端。无障碍描述区分开始和结束。
 
-受控字段和独立面板可用 `onValueChange(value)` 更新选值；需要解析后的日期和显示文本时使用 `onChange(value, dates, texts)`。同时提供两个回调时，选值更新先触发。
+受控字段和独立面板可用 `onChange(value)` 更新选值；需要解析后的日期和显示文本时使用 `onChange(value, dates, texts)`。同时提供两个回调时，选值更新先触发。
 
 按端点编辑时，受控值可以用 `[null, null]` 表示两个空日期。开启确认后，只选一端会保留草稿，选齐并确认后才会触发 `onChange`。
 
@@ -30,7 +30,7 @@
 
 「此刻」默认显示。点击它会更新正在编辑的开始或结束日期，并保留另一端的草稿。点击「确认」后才会提交整个范围。传入 `showNowButton={false}` 可隐藏「此刻」。
 
-在直接编辑模式下，`openTriggerTarget="icon"` 将鼠标打开面板的区域限定为触发图标。键盘用户仍可在输入框中按向下方向键打开面板。默认的 `"field"` 模式也支持选中文字进行复制。 [完整打开区域示例](../example/demos/OpenTriggerTarget.zh-CN.tsx)
+在直接编辑模式下，`openTriggerTarget="icon"` 将鼠标打开面板的区域限定为触发图标。键盘用户仍可在输入框中按向下方向键打开面板。默认的 `"field"` 模式也支持选中文字进行复制。 [完整打开区域示例](../example/demos/TriggerTarget.zh-CN.tsx)
 
 [受控弹层位置](../example/demos/PopupPlacement.zh-CN.tsx)
 

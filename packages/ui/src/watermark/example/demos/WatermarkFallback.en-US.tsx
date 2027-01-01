@@ -15,7 +15,7 @@ export default function WatermarkFallback() {
     <section>
       <MpCheckbox
         checked={failed}
-        onValueChange={(next) => setFailed(next === true)}
+        onChange={(next) => setFailed(next === true)}
         editMode="direct"
       >
         Fail local image

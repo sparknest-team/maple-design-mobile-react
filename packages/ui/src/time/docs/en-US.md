@@ -16,11 +16,11 @@ When the panel becomes editable again, Now immediately reflects the current loca
 
 With `clearable`, you can supply a function as `emptyValue`. The field calls it each time you clear. In popup mode, Cancel keeps the original value and Confirm commits the cleared value.
 
-Use `onValueChange(value)` to receive the committed value from a field or standalone picker. Use `onChange` when you need the local dates as well. The value callback runs first when both are supplied. Canceling the editor discards the draft.
+Use `onChange(value)` to receive the committed value from a field or standalone picker. Use `onChange` when you need the local dates as well. The value callback runs first when both are supplied. Canceling the editor discards the draft.
 
 Use format="HH:mm" to display hours and minutes. Set min and max for the available window and step for the minute interval. Store the value from onChange to control the pickup time.
 
-In direct editing mode, set `openTriggerTarget="icon"` to open the panel by clicking the trigger icon. Keyboard users can still press Arrow Down in the input. The default `"field"` mode also lets users select and copy text. [Complete panel trigger example](../example/demos/OpenTriggerTarget.en-US.tsx)
+In direct editing mode, set `openTriggerTarget="icon"` to open the panel by clicking the trigger icon. Keyboard users can still press Arrow Down in the input. The default `"field"` mode also lets users select and copy text. [Complete panel trigger example](../example/demos/TriggerTarget.en-US.tsx)
 
 With the default picker-only input, press Enter or release the Space key to open the panel. Tab and Shift+Tab close the panel and continue normal focus navigation. With `inputEditable`, Space enters text and Enter submits an edited time.
 
@@ -40,7 +40,7 @@ export default function PickupTime() {
   const [value, setValue] = useState<TimeModelValue>("09:30");
   return <div>
     <label htmlFor="pickup-time">Pickup time</label>
-    <MpTime name="pickupTime" required editMode="direct" id="pickup-time" value={value} onValueChange={setValue} format="HH:mm"
+    <MpTime name="pickupTime" required editMode="direct" id="pickup-time" value={value} onChange={setValue} format="HH:mm"
       renderSuffixIcon={({popupOpen}) => <span aria-hidden="true">{popupOpen ? "▴" : "▾"}</span>}
       min="09:00" max="17:30" step={{minute: 15}} showNowButton={false}/>
     <MpTime aria-label="Scheduled delivery time" defaultValue="14:00" format="HH:mm"

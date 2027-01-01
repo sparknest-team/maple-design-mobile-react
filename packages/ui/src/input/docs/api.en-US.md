@@ -58,7 +58,6 @@ Cancelling the popup editor discards queued input, paste, keyboard, and unfinish
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | Publishes the suggested model (live during direct typing, or upon confirmation in popup mode). |
 | `onChange` | `(value: string \| null, event: SyntheticEvent<HTMLInputElement \| HTMLButtonElement>) => void` | Reports the same model update along with its React event (clear/confirm events may originate from a button). |
 | `onCommit` | `(value: string \| null, event: SyntheticEvent<HTMLInputElement \| HTMLButtonElement>) => void` | Reports a committed value (blur after modification, `Enter`, clear, or an approved deferred draft). |
 | `onInput` | `(event: FormEvent<HTMLInputElement>) => void` | Native input event handler. |
@@ -96,7 +95,6 @@ Cancelling the popup editor discards queued input, paste, keyboard, and unfinish
 | Callback | Parameters | Description |
 | --- | --- | --- |
 | `onVisibilityChange` | `(visible: boolean) => void` | Fired first when the toggle button requests a visibility change. |
-| `onVisibilityUpdate` | `(visible: boolean) => void` | Fired immediately after `onVisibilityChange` with the same requested visibility. |
 
 ### InputGroup / InputGroupLabel Props
 
@@ -141,7 +139,7 @@ import {
 } from '@maple-design/ui-react'
 
 import {
-  type InputClearIconScope,
+  type InputClearIconSlotProps,
 } from '@maple-design/ui-react/input'
 ```
 

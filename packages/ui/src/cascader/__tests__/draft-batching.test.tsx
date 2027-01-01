@@ -56,9 +56,9 @@ it("removes two selected paths in one popup batch and keeps the disabled path", 
 
 it("confirms silently after restoring the controlled selection to the original paths", async () => {
   const guard = vi.fn(() => true);
-  const update = vi.fn(), change = vi.fn();
+  const change = vi.fn();
   render(<Cascader editMode="popup" defaultOpen pathMode multiple options={options}
-    aria-label="Destination" value={[["one"]]} beforeCommit={guard} onValueChange={update} onChange={change} />);
+    aria-label="Destination" value={[["one"]]} beforeCommit={guard} onChange={change} />);
   const editor = within(screen.getByRole("dialog", { name: "Destination" }));
   const first = editor.getByRole("menuitemcheckbox", { name: /^First/ });
   fireEvent.keyDown(first, { key: "Enter" });
@@ -68,7 +68,6 @@ it("confirms silently after restoring the controlled selection to the original p
 
   await act(async () => { fireEvent.click(editor.getByRole("button", { name: "确认" })); });
   expect(guard).not.toHaveBeenCalled();
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   expect(screen.queryByRole("dialog", { name: "Destination" })).toBeNull();
   expect(screen.getByRole("button", { name: "Destination" }).textContent).toBe("First");
@@ -79,7 +78,7 @@ it("retires a pending confirmation when the owner replaces the saved paths", asy
   const guard = vi.fn((_payload, _done, _context: { signal: AbortSignal }) => new Promise<boolean>(done => { resolve = done; }));
   const update = vi.fn(), changedOpen = vi.fn();
   const tree = (value: string[][]) => <Cascader editMode="popup" defaultOpen pathMode multiple options={options}
-    aria-label="Destination" value={value} beforeCommit={guard} onValueChange={update} onOpenChange={changedOpen} />;
+    aria-label="Destination" value={value} beforeCommit={guard} onChange={update} onOpenChange={changedOpen} />;
   const view = render(tree([["one"]]));
   function dialog() { return screen.getByRole("dialog", { name: "Destination" }); }
   fireEvent.keyDown(within(dialog()).getByRole("menuitemcheckbox", {name: /^Second/}), {key: "Enter"});

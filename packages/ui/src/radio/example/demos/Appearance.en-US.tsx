@@ -32,7 +32,7 @@ export default function Appearance() {
             size="sm"
             options={[...variants]}
             value={variant}
-            onValueChange={(next) => setVariant(next as typeof variant)}
+            onChange={(next) => setVariant(next as typeof variant)}
           />
         </MpFormItem>
         <MpFormItem layout="vertical" size="sm" label="size">
@@ -42,7 +42,7 @@ export default function Appearance() {
             size="sm"
             options={[...sizes]}
             value={size}
-            onValueChange={(next) => setSize(next as typeof size)}
+            onChange={(next) => setSize(next as typeof size)}
           />
         </MpFormItem>
         <MpFormItem layout="vertical" size="sm" label="status">
@@ -52,7 +52,7 @@ export default function Appearance() {
             size="sm"
             options={[...statuses]}
             value={status}
-            onValueChange={(next) => setStatus(next as typeof status)}
+            onChange={(next) => setStatus(next as typeof status)}
           />
         </MpFormItem>
       </MpForm>
@@ -61,7 +61,7 @@ export default function Appearance() {
         aria-label="Compare configuration"
         options={["variant", "size", "status"]}
         value={axis}
-        onValueChange={(next) => setAxis(String(next))}
+        onChange={(next) => setAxis(String(next))}
       />
       <div
         style={{
@@ -88,7 +88,7 @@ export default function Appearance() {
                 {`${axis}=${sample.label}`}
               </code>
             </p>
-            <MpRadioGroup aria-label={axis + "=" + sample.label} options={options} variant={sample.variant} size={sample.size} status={sample.status} value={value} onValueChange={setValue} />
+            <MpRadioGroup aria-label={axis + "=" + sample.label} options={options} variant={sample.variant} size={sample.size} status={sample.status} value={value} onChange={setValue} />
           </section>
         ))}
       </div>

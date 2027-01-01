@@ -18,7 +18,7 @@ export default function FormDecoration() {
           id={`${demoId}-name`}
           value={model.name}
           placeholder="输入公开名称"
-          onValueChange={(v) => setModel((prev) => ({ ...prev, name: v ?? "" }))}
+          onChange={(v) => setModel((prev) => ({ ...prev, name: v ?? "" }))}
         />
       </MpFormItem>
       <MpFormItem
@@ -32,7 +32,7 @@ export default function FormDecoration() {
             value={model.notes}
             aria-labelledby={`${demoId}-notes-label`}
             placeholder="支持自定义内容布局"
-            onValueChange={(v) => setModel((prev) => ({ ...prev, notes: v ?? "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, notes: v ?? "" }))}
           />
           <small>contentFlex=false 后由业务自行布局。</small>
         </div>

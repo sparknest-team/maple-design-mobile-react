@@ -150,7 +150,6 @@ Set panel options directly on `DateRange`. The single-value `Date` field uses `d
 
 | Event | Description | Parameters |
 | --- | --- | --- |
-| `onPickerValueUpdate` | Request calendar viewport update | `value: Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` |
 | `onPickerValueChange` | Viewport request and formatted payload | `value, date(s), formatted text(s)` |
 | `onSelectShortcut` | Accepted shortcut object | `shortcut: DateShortcut` |
 
@@ -192,7 +191,7 @@ Use `popupContainer` to choose where the editor is mounted.
 
 While expanded, the native combobox uses `aria-controls` to identify its own named popup. Closing updates the state and removes the link. `aria-label` and `aria-describedby` reach the native input. Custom `renderSelected` renderers must preserve accessible names, keyboard operation and state associations.
 
-<demo src="../example/demos/OpenTriggerTarget.en-US.tsx"></demo>
+<demo src="../example/demos/TriggerTarget.en-US.tsx"></demo>
 
 ## DatePicker {#date-picker}
 
@@ -236,7 +235,7 @@ Use the calendar arrows to change the displayed month. Choose a shortcut and con
 
 Maple exports `DateShortcut`. A shortcut has `label`, `value` (a value or a lazy callback), optional `format` (input format) and `disabled`. Output uses the panel's `valueFormat`. Hover/focus previews without committing; click uses the same validation and confirmation flow as date selection. `previewShortcut={false}` disables preview, not selection. Pass a nonempty `shortcuts` array to show the lightning button in the action bar. Tap it to open the presets.
 
-`pickerValue` controls the calendar viewport, not selection. `defaultPickerValue` is read only on initialization. A range viewport contains two dates. Navigation emits `onPickerValueUpdate` and `onPickerValueChange(value, dates, texts)`, never `onChange` or `onSelect`. Ignoring a controlled update keeps the previous viewport. `onSelectShortcut(shortcut)` fires only for an accepted shortcut selection. Mobile wheel presentations do not expose calendar month navigation. Fields configure these options through `datePickerProps` and forward the same three events.
+`pickerValue` controls the calendar viewport, not selection. `defaultPickerValue` is read only on initialization. A range viewport contains two dates. Navigation emits `onPickerValueChange` and `onPickerValueChange(value, dates, texts)`, never `onChange` or `onSelect`. Ignoring a controlled update keeps the previous viewport. `onSelectShortcut(shortcut)` fires only for an accepted shortcut selection. Mobile wheel presentations do not expose calendar month navigation. Fields configure these options through `datePickerProps` and forward the same three events.
 
 ### Current highlighting and selection
 

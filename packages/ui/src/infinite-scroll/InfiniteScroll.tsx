@@ -3,7 +3,8 @@ import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { forwardRef, useImperativeHandle, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
 import { Loading } from "../loading";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { loadingDefaults } from "../locale/defaults/loading";
+import { useI18n } from "../locale/runtime";
 import { bottomReached } from "./geometry";
 import { resolveTarget } from "../utils/scroll-target";
 
@@ -32,7 +33,7 @@ const InfiniteScrollControl = forwardRef<InfiniteScrollInstance, InfiniteScrollP
   status = "idle", bottomOffset = 0, immediate = true, disabled = false, target,
   loading, finished, error, onLoad, onRetry, onStatusChange, children, className, ...attrs
 }, ref) {
-  const { t } = useI18n();
+  const { t } = useI18n(loadingDefaults);
   const root = useRef<HTMLDivElement>(null), detector = useRef<HTMLDivElement>(null), probe = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(status);
   const [scroller, setScroller] = useState<HTMLElement | Window | null>();

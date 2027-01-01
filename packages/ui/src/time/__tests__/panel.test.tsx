@@ -46,10 +46,9 @@ it("confirms the newly selected time when called synchronously from onSelect", (
 
 it("stages the first allowed time silently and commits the wheel value with its local date", () => {
   const select = vi.fn(), change = vi.fn(), confirm = vi.fn();
-  const update = vi.fn();
   const view = render(<LocaleProvider messages={{"zh-CN": {datePickerColumnMinute: "Minute", pickerConfirmButtonText: "Save"}}}>
     <TimePicker format="HH:mm" min="09:15" max="09:45" step={{minute:15}}
-      onSelect={select} onValueChange={update} onChange={change} onConfirm={confirm}/>
+      onSelect={select} onChange={change} onConfirm={confirm}/>
   </LocaleProvider>);
   expect(select).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
@@ -60,8 +59,6 @@ it("stages the first allowed time silently and commits the wheel value with its 
   expect(change).toHaveBeenCalledWith("09:30", expect.any(Date));
   expect(change.mock.calls[0][1].getMinutes()).toBe(30);
   fireEvent.click(view.getByRole("button", {name:"Save"}));
-  expect(update).toHaveBeenCalledExactlyOnceWith("09:30");
-  expect(update).toHaveBeenCalledBefore(change);
   expect(change).toHaveBeenCalledTimes(1);
   expect(confirm).toHaveBeenCalledTimes(2);
 });
@@ -251,7 +248,7 @@ it("revalidates a pending time against changed step and disabled-hour rules", ()
   const update = vi.fn(), confirm = vi.fn(), select = vi.fn();
   const picker = (coarse: boolean, blocked: boolean) => <TimePicker format="HH:mm" value="09:30"
     step={{ minute: coarse ? 30 : 15 }} disabledHours={() => blocked ? [9] : []}
-    onValueChange={update} onSelect={select} onConfirm={confirm}
+    onChange={update} onSelect={select} onConfirm={confirm}
     renderActions={scope => <button disabled={!scope.canConfirm} onClick={scope.confirm}>Save</button>} />;
   const view = render(picker(false, false));
   fireEvent.keyDown(view.getAllByRole("listbox")[1], { key: "ArrowUp" });
@@ -268,36 +265,36 @@ it("revalidates a pending time against changed step and disabled-hour rules", ()
   }
   view.rerender(picker(false, false));
   fireEvent.click(view.getByRole("button", { name: "Save" }));
-  expect(update).toHaveBeenCalledExactlyOnceWith("09:15");
+  expect(update.mock.calls.map(([v]) => v)).toEqual(["09:15"]);
   expect(confirm).toHaveBeenCalledExactlyOnceWith("09:15", expect.any(Date));
 });
 
-it("treats an explicitly empty picker value as controlled", () => {
+it("treats null as controlled empty and undefined as uncontrolled", () => {
   const update = vi.fn();
-  const panel = (value: string | undefined, readOnly = false) => (
+  const panel = (value: string | null | undefined, readOnly = false) => (
     <TimePicker value={value} defaultValue={"12:30"} readOnly={readOnly}
-      format="HH:mm" min="09:00" showNowButton={false} onValueChange={update}
+      format="HH:mm" min="09:00" showNowButton={false} onChange={update}
       renderActions={({ value, confirm, canConfirm }) => <>
-        <output data-testid="draft">{value === undefined ? "empty" : String(value)}</output>
+        <output data-testid="draft">{value == null ? "empty" : String(value)}</output>
         <button disabled={!canConfirm} onClick={confirm}>Save time</button>
       </>} />
   );
-  const view = render(panel(undefined, true));
+  const view = render(panel(null, true));
   const draft = () => view.getByTestId("draft").textContent;
   const save = () => fireEvent.click(view.getByRole("button", { name: "Save time" }));
 
   expect(draft()).toBe("empty");
-  view.rerender(panel(undefined));
+  view.rerender(panel(null));
   const initialDraft = "09:00";
   expect(draft()).toBe(initialDraft);
   save();
   save();
-  expect(update.mock.calls).toEqual([[initialDraft], [initialDraft]]);
+  expect(update.mock.calls.map(([v]) => v)).toEqual([initialDraft, initialDraft]);
 
   const accepted = "13:45";
   view.rerender(panel(accepted));
   expect(draft()).toBe(accepted);
-  view.rerender(panel(undefined));
+  view.rerender(panel(null));
   expect(draft()).toBe("empty");
   expect(update).toHaveBeenCalledTimes(2);
 });

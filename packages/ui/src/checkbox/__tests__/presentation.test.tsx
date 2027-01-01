@@ -23,7 +23,7 @@ it.each(["button", "shortcut"])("commits the latest draft when %s confirmation f
   const change = vi.fn();
   const guard = vi.fn<NonNullable<CheckboxGroupProps["beforeCommit"]>>(() => true);
   render(<Checkbox.Group ref={group} editMode="popup" aria-label="Topics"
-    defaultValue={["a"]} options={["a", "b"]} onValueChange={change} beforeCommit={guard} />);
+    defaultValue={["a"]} options={["a", "b"]} onChange={change} beforeCommit={guard} />);
   fireEvent.click(screen.getByRole("button", { name: "Topics" }));
   const dialog = screen.getByRole("dialog");
   await act(async () => {
@@ -36,7 +36,7 @@ it.each(["button", "shortcut"])("commits the latest draft when %s confirmation f
     }
   });
   expect(guard.mock.calls[0]?.[0]).toEqual({ value: ["a", "b"], previousValue: ["a"] });
-  expect(change).toHaveBeenCalledExactlyOnceWith(["a", "b"]);
+  expect(change.mock.calls.map(([v]) => v)).toEqual([["a", "b"]]);
 });
 
 it("renders local read values, mapped labels and form empty text and skips remote work", () => {
@@ -303,15 +303,15 @@ it.each(["checkbox","checkbox-group","radio","switch","rate"] as const)(
     const guard = vi.fn(() => true);
     const options = { open: true, editMode: "popup" as const, "aria-label": "Choice", onOpenChange: requested };
     const callbacks = {onClick: clicked, onKeyDown: keyed};
-    render(kind === "checkbox" ? <Checkbox {...options} {...callbacks} onValueChange={changed}/>
-      : kind === "checkbox-group" ? <Checkbox.Group {...options} onValueChange={changed}>
+    render(kind === "checkbox" ? <Checkbox {...options} {...callbacks} onChange={changed}/>
+      : kind === "checkbox-group" ? <Checkbox.Group {...options} onChange={changed}>
         <Checkbox {...callbacks} value="a">A</Checkbox>
       </Checkbox.Group>
-      : kind === "radio" ? <Radio.Group {...options} onValueChange={changed}>
+      : kind === "radio" ? <Radio.Group {...options} onChange={changed}>
         <Radio {...callbacks} value="a">A</Radio>
       </Radio.Group>
-      : kind === "switch" ? <Switch {...options} {...callbacks} beforeChange={guard} onValueChange={changed}/>
-      : <Rate {...options} {...callbacks} defaultValue={2} onHoverChange={hovered} onValueChange={changed}
+      : kind === "switch" ? <Switch {...options} {...callbacks} beforeChange={guard} onChange={changed}/>
+      : <Rate {...options} {...callbacks} defaultValue={2} onHoverChange={hovered} onChange={changed}
         character={({value}) => <span data-testid={`rating-${value}`}>{value}</span>}/>);
     const dialog = within(screen.getByRole("dialog"));
     const role = kind === "checkbox-group" ? "checkbox" : kind === "rate" ? "slider" : kind;
@@ -340,7 +340,7 @@ it.each(["checkbox","checkbox-group","radio","switch","rate"] as const)(
     });
     fireEvent.click(dialog.getByRole("button",{name:/确定|确认|confirm/i}));
     const expected = kind === "rate" ? 3 : kind === "checkbox-group" ? ["a"] : kind === "radio" ? "a" : true;
-    expect(changed).toHaveBeenCalledExactlyOnceWith(expected);
+    expect(changed.mock.calls.map(([v]) => v)).toEqual([expected]);
   },
 );
 
@@ -369,7 +369,7 @@ it.each(["checkbox", "checkbox group", "radio", "radio group"] as const)(
       "checkbox group": <Checkbox.Group {...common} defaultValue={["sms"]}>
         <Checkbox value="sms" aria-describedby={optionHint.id}>Text</Checkbox>
       </Checkbox.Group>,
-      radio: <Radio {...common} value="sms" defaultValue="sms" />,
+      radio: <Radio {...common} value="sms" defaultChecked="sms" />,
       "radio group": <Radio.Group {...common} defaultValue="sms">
         <Radio value="sms" aria-describedby={optionHint.id}>Text</Radio>
       </Radio.Group>,

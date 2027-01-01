@@ -18,7 +18,7 @@ export default function DateRangeExample() {
           { label: "By endpoint", value: "endpoint" },
           { label: "By date and time", value: "part" },
         ]}
-        onValueChange={next => {
+        onChange={next => {
           if (next === "endpoint" || next === "part") setGrouping(next);
         }}
       />
@@ -26,7 +26,7 @@ export default function DateRangeExample() {
         editMode="popup"
         aria-label="Date-time range"
         value={range}
-        onValueChange={setRange}
+        onChange={setRange}
         showTime
         rangeGrouping={grouping}
       />

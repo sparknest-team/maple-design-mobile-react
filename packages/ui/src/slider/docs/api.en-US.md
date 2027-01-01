@@ -53,7 +53,6 @@ Range thumbs never cross each other. When `disabled`, `readOnly`, `status` or `r
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: SliderModelValue) => void` | First callback invoked with the updated model value. |
 | `onChange` | `(value: SliderModelValue) => void` | Invoked when the slider value or range updates. |
 | `onStart` | `() => void` | Invoked when a drag or pointer interaction begins. |
 | `onEnd` | `(value: number \| [number, number]) => void` | Invoked when an interaction finishes, receiving the last value proposed by that interaction. |
@@ -80,7 +79,6 @@ import {
   type SliderOrientation,
   type SliderProps,
   type SliderSlots,
-  type SliderTooltipFormatter,
   type SliderTooltipVisibility,
   type SliderValue,
 } from '@maple-design/ui-react'
@@ -88,7 +86,6 @@ import {
 
 ```ts
 export type SliderOrientation = NonNullable<SliderTrackProps["orientation"]>
-export type SliderTooltipFormatter = NonNullable<SliderTrackProps["formatTooltip"]>
 export type SliderTooltipVisibility = NonNullable<SliderTrackProps["showTooltip"]>
 export type SliderModelValue = SliderValue | [] | null
 ```

@@ -6,7 +6,7 @@ export default function TabBarColors() {
     <MpTabBar
       aria-label="应用导航"
       value={active}
-      onValueChange={setActive}
+      onChange={setActive}
       activeColor="var(--mp-sys-color-status-warning)"
     >
       <MpTabBar.Item

@@ -1,7 +1,9 @@
 import { cleanup, fireEvent, render, within } from "@testing-library/react";
 import { createRef } from "react";
 import { afterEach, expect, it, vi } from "vitest";
-import Table, { type TableColumnData, type TableHeaderCellElementRenderer } from "../index";
+import Table, { type TableColumnData, type TableProps } from "../index";
+
+type HeaderCellRenderer = NonNullable<TableProps["renderHeaderCellElement"]>;
 
 afterEach(cleanup);
 
@@ -10,7 +12,7 @@ const columns: TableColumnData[] = [
   { title: "Units", dataIndex: "units", width: 120, sortable: { sortDirections: ["ascend", "descend"] } },
   { title: "Depot", dataIndex: "depot" },
 ];
-const renderer: TableHeaderCellElementRenderer = ({ props, column }) => column.dataIndex === "units"
+const renderer: HeaderCellRenderer = ({ props, column }) => column.dataIndex === "units"
   ? <th {...props} data-inventory-heading="" aria-label="Inventory units" />
   : null;
 

@@ -103,7 +103,7 @@ for (const [name, Field] of [["Input", Input], ["Textarea", Textarea]] as const)
     function Host() {
       const [value, setValue] = useState<string | null>("Initial");
       return <Field editMode="direct" value={value} clearable emptyValue=""
-        onValueChange={() => flushSync(() => setValue(accepted))}
+        onChange={() => flushSync(() => setValue(accepted))}
         onCommit={next => commits.push(next)} />;
     }
     render(<Host />);
@@ -197,9 +197,9 @@ it.each(["insertText", "insertFromPaste"])("accepts a fresh %s after ignoring a 
   const changes: (string | number | null | undefined)[] = [];
   const publish = (value: (typeof changes)[number]) => changes.push(value);
   const view = render(<>
-    <Input aria-label="Name" editMode="direct" value="seed" onValueChange={publish} />
-    <Textarea aria-label="Notes" editMode="direct" value="seed" onValueChange={publish} />
-    <InputNumber aria-label="Quantity" editMode="direct" value={5} modelEvent="input" onValueChange={publish} />
+    <Input aria-label="Name" editMode="direct" value="seed" onChange={publish} />
+    <Textarea aria-label="Notes" editMode="direct" value="seed" onChange={publish} />
+    <InputNumber aria-label="Quantity" editMode="direct" value={5} modelEvent="input" onChange={publish} />
   </>);
   try {
     const controls = [

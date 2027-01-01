@@ -165,7 +165,7 @@ it.each([
   function Owner() {
     const [value, setValue] = useState(["north"]);
     return <Cascader editMode="popup" open multiple clearable needConfirm
-      aria-label="Destination" value={value} onValueChange={updated} onClear={event => {
+      aria-label="Destination" value={value} onChange={updated} onClear={event => {
         cleared(event);
         if (callback === "onClear") flushSync(() => setValue(["south"]));
       }}
@@ -199,7 +199,7 @@ it.each(["direct", "footer", "details"] as const)("retains a selected path disab
     const direct = surface === "direct";
     return <Cascader editMode={direct ? "direct" : "popup"} open={direct ? undefined : true}
       multiple pathMode needConfirm clearable aria-label="Routes" options={options}
-      defaultValue={[["east", "north"], ["west", "south"]]} onValueChange={updated} onClear={cleared}
+      defaultValue={[["east", "north"], ["west", "south"]]} onChange={updated} onClear={cleared}
       emptyValue={() => { flushSync(() => setDisabled(true)); return []; }} />;
   }
   render(<Owner />);

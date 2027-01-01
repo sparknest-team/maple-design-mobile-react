@@ -7,7 +7,7 @@ export default function FabDisabled() {
       <MpSwitch
         aria-label="禁用"
         value={disabled}
-        onValueChange={(value) => setDisabled(value === true)}
+        onChange={(value) => setDisabled(value === true)}
       />
       <span style={{ marginLeft: 8 }}>禁用: {String(disabled)}</span>
       <div

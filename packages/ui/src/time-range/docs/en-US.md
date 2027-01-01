@@ -22,11 +22,11 @@ With `rangeGrouping="endpoint"`, the underline marks the endpoint being edited. 
 
 With `clearable`, you can supply a function as `emptyValue`. The field calls it each time you clear. In popup mode, Cancel keeps the original value and Confirm commits the cleared value.
 
-Use `onValueChange(value)` to receive the committed value from a field or standalone picker. Use `onChange` when you need the local dates as well. The value callback runs first when both are supplied. Canceling the editor discards the draft.
+Use `onChange(value)` to receive the committed value from a field or standalone picker. Use `onChange` when you need the local dates as well. The value callback runs first when both are supplied. Canceling the editor discards the draft.
 
 Set rangeGrouping="endpoint" to edit the endpoints separately and showNextDay to mark an overnight range. Give the field a name and read both endpoints in order with FormData.getAll.
 
-In direct editing mode, set `openTriggerTarget="icon"` to open the panel by clicking the trigger icon. Keyboard users can still press Arrow Down in the input. The default `"field"` mode also lets users select and copy text. [Complete panel trigger example](../example/demos/OpenTriggerTarget.en-US.tsx)
+In direct editing mode, set `openTriggerTarget="icon"` to open the panel by clicking the trigger icon. Keyboard users can still press Arrow Down in the input. The default `"field"` mode also lets users select and copy text. [Complete panel trigger example](../example/demos/TriggerTarget.en-US.tsx)
 
 With the default picker-only input, press Enter or release the Space key to open the panel. Tab and Shift+Tab close the panel and continue normal focus navigation. With `inputEditable`, Space enters text and Enter submits an edited time.
 
@@ -48,7 +48,7 @@ export default function ServiceWindow() {
   const [window, setWindow] = useState<TimeRangeModelValue>(["22:00", "02:00"]);
   const [savedHours, setSavedHours] = useState("");
   return <div>
-    <MpTimeRange aria-label="Overnight service window" value={window} onValueChange={setWindow}
+    <MpTimeRange aria-label="Overnight service window" value={window} onChange={setWindow}
       clearable emptyValue={() => []} rangeGrouping="endpoint" format="HH:mm" step={{minute: 30}} showNextDay showNowButton={false}/>
     <MpForm onSubmit={(_result, event) => {
       const hours = new FormData(event.currentTarget).getAll("openingHours");

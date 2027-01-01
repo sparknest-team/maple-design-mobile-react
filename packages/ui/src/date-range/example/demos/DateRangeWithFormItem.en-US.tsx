@@ -10,7 +10,7 @@ export default function DateRangeWithFormItem() {
     <MpSpace direction="column" size="lg">
       <MpForm editMode="popup" model={{ period }}>
         <MpFormItem field="period" label="Period" required>
-          <MpDateRange value={period} onValueChange={setPeriod} placeholder="Select" clearable />
+          <MpDateRange value={period} onChange={setPeriod} placeholder="Select" clearable />
         </MpFormItem>
       </MpForm>
     </MpSpace>

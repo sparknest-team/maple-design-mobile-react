@@ -8,7 +8,7 @@ export default function CustomDraft() {
       <p>Choose a suggestion to commit immediately, or confirm custom text.</p>
       <MpAutoComplete
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         editMode="popup"
         options={options}
         aria-label="Suggestions"

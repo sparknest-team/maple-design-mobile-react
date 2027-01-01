@@ -48,7 +48,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | 验证码字符串请求更新时首先触发。 |
 | `onChange` | `(value: string \| null) => void` | 验证码字符串变化时触发。 |
 | `onInput` | `(character: string, index: number, event: Event) => void` | 单格输入字符时触发，接收输入字符、从 `0` 开始的格序号及原生事件。 |
 | `onPaste` | `(value: string, event: ClipboardEvent) => void` | 粘贴文本处理时触发。 |
@@ -70,24 +69,16 @@
 ```ts
 import {
   VerificationCode,
-  type VerificationCodeAlign,
   type VerificationCodeEmits,
   type VerificationCodeExpose,
-  type VerificationCodeFormatter,
   type VerificationCodeInstance,
   type VerificationCodeProps,
-  type VerificationCodeSeparator,
   type VerificationCodeSlots,
-  type VerificationCodeType,
-  type VerificationCodeVariant,
 } from '@maple-design/ui-react'
 ```
 
 ```ts
-export type VerificationCodeAlign = "start" | "center" | "end"
-export type VerificationCodeVariant = InputProps["variant"]
 export type VerificationCodeInstance = VerificationCodeExpose
-export type VerificationCodeType = "digit" | "text" | "alphanumeric"
 ```
 
 ## CSS Variables

@@ -152,7 +152,7 @@ Replacing the model from the parent resets the draft without emitting `onSelect`
 
 Use `openTriggerTarget` to control pointer opening independently. In `icon` mode, clicking, focusing and typing do not automatically open the panel. `inputEditable` still controls editing. The suffix button, explicit keyboard commands and controlled `open` can open it.
 
-<demo src="../example/demos/OpenTriggerTarget.en-US.tsx"></demo>
+<demo src="../example/demos/TriggerTarget.en-US.tsx"></demo>
 
 ## TimeRangePicker {#time-range-picker}
 
@@ -192,7 +192,7 @@ import { useState } from 'react'
 export default function App() {
   const [range, setRange] = useState(['09:00', '18:00'])
 
-  return <MpTimeRangePicker format="HH:mm" value={range} onValueChange={setRange} />
+  return <MpTimeRangePicker format="HH:mm" value={range} onChange={setRange} />
 }
 ```
 
@@ -204,7 +204,7 @@ import { useState } from 'react'
 export default function App() {
   const [range, setRange] = useState(['09:00:00', '18:00:00'])
 
-  return <MpTimeRangePicker format="HH:mm:ss" value={range} onValueChange={setRange} />
+  return <MpTimeRangePicker format="HH:mm:ss" value={range} onChange={setRange} />
 }
 ```
 
@@ -216,7 +216,7 @@ import { useState } from 'react'
 export default function App() {
   const [range, setRange] = useState(['09:00', '18:00'])
 
-  return <MpTimeRangePicker format="HH:mm" value={range} onValueChange={setRange} readOnly />
+  return <MpTimeRangePicker format="HH:mm" value={range} onChange={setRange} readOnly />
 }
 ```
 
@@ -228,7 +228,7 @@ import { useState } from 'react'
 export default function App() {
   const [range, setRange] = useState(['22:00', '06:00'])
 
-  return <MpTimeRangePicker format="HH:mm" value={range} onValueChange={setRange} showNextDay />
+  return <MpTimeRangePicker format="HH:mm" value={range} onChange={setRange} showNextDay />
 }
 ```
 
@@ -246,7 +246,7 @@ export default function App() {
     <MpTimeRangePicker
       format="HH:mm"
       value={range}
-      onValueChange={setRange}
+      onChange={setRange}
       renderActions={({ confirm, canConfirm }) => (
         <MpButton status="primary" variant="text" disabled={!canConfirm} onClick={confirm}>
           Confirm

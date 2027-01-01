@@ -14,7 +14,8 @@ import {
   type PointerEvent,
 } from "react";
 import type { Month, Week } from "../locale/types";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { dateDefaults } from "../locale/defaults/date";
+import { useI18n } from "../locale/runtime";
 import { elevationClass } from "../utils/constants";
 import type { DateRangeCalendarOptions } from "./calendar-appearance";
 import { calendarGridLayout, calendarPeriodStart } from "./calendar-grid-layout";
@@ -44,7 +45,7 @@ export function CalendarGrid(
       showTitle?: boolean;
     },
 ) {
-  const { t, message } = useI18n();
+  const { t, message } = useI18n(dateDefaults);
   const monthsDict = message("datePickerMonthDict");
   const weekdaysDict = message("datePickerWeekDict");
   const targetType: "date" | "week" = props.type === "week" ? "week" : "date";

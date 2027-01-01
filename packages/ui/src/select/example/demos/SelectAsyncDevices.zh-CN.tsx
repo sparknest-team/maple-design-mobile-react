@@ -29,7 +29,7 @@ export default function SelectAsyncDevices() {
     <MpSpace direction="column" size={16}>
       <MpRadioGroup
         value={editMode}
-        onValueChange={(next) =>
+        onChange={(next) =>
           setEditMode(next === "popup" ? "popup" : "direct")
         }
         editMode="direct"
@@ -45,7 +45,6 @@ export default function SelectAsyncDevices() {
       <MpButton onClick={load}>加载设备列表</MpButton>
       <MpSelect
         value={value}
-        onValueChange={setValue}
         editMode={editMode}
         options={options}
         loading={loading}
@@ -59,7 +58,10 @@ export default function SelectAsyncDevices() {
         onExceedLimit={() =>
           setNotice("最多选择三个设备，请先移除一个再选择。")
         }
-        onChange={() => setNotice("")}
+        onChange={(next) => {
+          setValue(next);
+          setNotice("");
+        }}
         aria-label="最多选择三个设备"
       />
       <p role="note">

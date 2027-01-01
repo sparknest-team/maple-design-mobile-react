@@ -10,7 +10,7 @@ export default function DateWithFormItem() {
     <MpSpace direction="column" size="lg">
       <MpForm editMode="popup" model={{ birthday }}>
         <MpFormItem field="birthday" label="Birthday" required>
-          <MpDate value={birthday} onValueChange={setBirthday} placeholder="Select" clearable />
+          <MpDate value={birthday} onChange={setBirthday} placeholder="Select" clearable />
         </MpFormItem>
       </MpForm>
     </MpSpace>

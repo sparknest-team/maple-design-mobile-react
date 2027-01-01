@@ -1,5 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
-import type { SectionHeadingLevel, SectionMarkerPlacement, SectionSize, SectionStatus, SectionVariant } from "@maple-design/ui-react/section";
+import type { SectionMarkerPlacement, SectionProps, SectionSize, SectionStatus, SectionVariant } from "@maple-design/ui-react/section";
+
+type HeadingLevel = NonNullable<SectionProps["headingLevel"]>;
 
 const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
 const levels = [1, 2, 3, 4, 5, 6] as const;
@@ -13,7 +15,7 @@ function formatMetrics(element: Element, gap: string) {
 export default function SectionSizes() {
   const preview = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState<SectionSize>("md");
-  const [level, setLevel] = useState<SectionHeadingLevel>(4);
+  const [level, setLevel] = useState<HeadingLevel>(4);
   const [variant, setVariant] = useState<SectionVariant>("outline");
   const [status, setStatus] = useState<SectionStatus>("default");
   const [preferredPlacement, setPreferredPlacement] = useState<SectionMarkerPlacement>("title");
@@ -46,29 +48,29 @@ export default function SectionSizes() {
   return (
     <MpSpace direction="column" align="stretch">
       <span>分区尺寸</span>
-      <MpRadioGroup value={size} onValueChange={value => value && setSize(value as SectionSize)} aria-label="分区尺寸">
+      <MpRadioGroup value={size} onChange={value => value && setSize(value as SectionSize)} aria-label="分区尺寸">
         {sizes.map(value => <MpRadio key={value} value={value}>{value}</MpRadio>)}
       </MpRadioGroup>
       <span>标题层级</span>
-      <MpRadioGroup value={level} onValueChange={value => value && setLevel(Number(value) as SectionHeadingLevel)} aria-label="标题层级">
+      <MpRadioGroup value={level} onChange={value => value && setLevel(Number(value) as HeadingLevel)} aria-label="标题层级">
         {levels.map(value => <MpRadio key={value} value={value}>h{value}</MpRadio>)}
       </MpRadioGroup>
-      <MpRadioGroup value={variant} onValueChange={value => value && setVariant(value as SectionVariant)} aria-label="分组风格">
+      <MpRadioGroup value={variant} onChange={value => value && setVariant(value as SectionVariant)} aria-label="分组风格">
         {variants.map(value => <MpRadio key={value} value={value}>{value}</MpRadio>)}
       </MpRadioGroup>
-      <MpRadioGroup value={status} onValueChange={value => value && setStatus(value as SectionStatus)} aria-label="分组状态">
+      <MpRadioGroup value={status} onChange={value => value && setStatus(value as SectionStatus)} aria-label="分组状态">
         {statuses.map(value => <MpRadio key={value} value={value}>{value}</MpRadio>)}
       </MpRadioGroup>
       <MpSpace wrap>
-        <MpCheckbox checked={showTitle} onValueChange={value => setShowTitle(value === true)}>显示标题</MpCheckbox>
-        <MpCheckbox checked={showDescription} onValueChange={value => setShowDescription(value === true)}>显示描述</MpCheckbox>
-        <MpCheckbox checked={showMarker} onValueChange={value => setShowMarker(value === true)}>显示色条</MpCheckbox>
-        <MpCheckbox checked={showContent} onValueChange={value => setShowContent(value === true)}>显示正文</MpCheckbox>
+        <MpCheckbox checked={showTitle} onChange={value => setShowTitle(value === true)}>显示标题</MpCheckbox>
+        <MpCheckbox checked={showDescription} onChange={value => setShowDescription(value === true)}>显示描述</MpCheckbox>
+        <MpCheckbox checked={showMarker} onChange={value => setShowMarker(value === true)}>显示色条</MpCheckbox>
+        <MpCheckbox checked={showContent} onChange={value => setShowContent(value === true)}>显示正文</MpCheckbox>
       </MpSpace>
       <MpRadioGroup
         value={markerPlacement}
         disabled={!showMarker}
-        onValueChange={value => value && setPreferredPlacement(value as SectionMarkerPlacement)}
+        onChange={value => value && setPreferredPlacement(value as SectionMarkerPlacement)}
         aria-label="色条位置"
       >
         <MpRadio value="title" disabled={!showTitle}>标题旁</MpRadio>

@@ -118,7 +118,7 @@ export default function ProjectAlarm() {
     <MpSpace direction="column" block size="md">
       <MpNoticeBar status="danger" text="P0 Critical: Hongqiao #2 cable overheat. Swipe left to accept." />
 
-      <MpTabs value={tab} tabListAriaLabel="Ticket status" hideContent onValueChange={(val) => setTab(String(val))}>
+      <MpTabs value={tab} tabListAriaLabel="Ticket status" hideContent onChange={(val) => setTab(String(val))}>
         <MpTabPane name="all" title="All" />
         <MpTabPane name="open" title="Active" />
         <MpTabPane name="done" title="Resolved" />
@@ -195,7 +195,7 @@ export default function ProjectAlarm() {
                         aria-label="Reassign"
                         value={assignee}
                         options={engineers}
-                        onValueChange={(val) => setAssignee(String(val ?? "Noah"))}
+                        onChange={(val) => setAssignee(String(val ?? "Noah"))}
                       />
                       <MpButton size="sm" variant="outline" onClick={reassign}>
                         Assign
@@ -216,7 +216,7 @@ export default function ProjectAlarm() {
                       aria-label="Resolution Note"
                       value={note}
                       placeholder="Describe fix"
-                      onValueChange={(val) => setNote(val ?? "")}
+                      onChange={(val) => setNote(val ?? "")}
                     />
                   </MpFormItem>
                 </MpForm>

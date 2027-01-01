@@ -1,6 +1,6 @@
 import type { Message } from './types'
 
-export default {
+const jaJP = {
   'form.required': '#{field}は必須です',
   'imagePreview.prev': '前の画像',
   'imagePreview.next': '次の画像',
@@ -227,3 +227,6 @@ export default {
   timeRangeEnd: '終了時刻',
   timeRangeNextDay: '翌日',
 } satisfies Message
+
+export { jaJP }
+export default jaJP

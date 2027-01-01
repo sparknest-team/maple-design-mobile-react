@@ -31,7 +31,7 @@ export default function DateRangeEntryBoundary() {
           { label: "周一起始", value: 1 },
           { label: "周六起始", value: 6 },
         ]}
-        onValueChange={next => {
+        onChange={next => {
           if (next === 0 || next === 1 || next === 6) setWeek(next);
         }}
       />
@@ -40,7 +40,7 @@ export default function DateRangeEntryBoundary() {
         <MpDateRange
           aria-label="范围字段"
           value={fieldValue}
-          onValueChange={setFieldValue}
+          onChange={setFieldValue}
           editMode="direct"
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
@@ -49,13 +49,13 @@ export default function DateRangeEntryBoundary() {
       </div>
       <div>
         <p>范围面板：日历按所选周起始日排列，点击确认后才提交。</p>
-        <MpCheckbox editMode="direct" checked={blockEnd20} onValueChange={next => setBlockEnd20(next === true)}>
+        <MpCheckbox editMode="direct" checked={blockEnd20} onChange={next => setBlockEnd20(next === true)}>
           禁用20日结束（不改已提交值）
         </MpCheckbox>
         <MpDateRangePicker
           rangeGrouping="endpoint"
           value={panelValue}
-          onValueChange={setPanelValue}
+          onChange={setPanelValue}
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
           dayStartOfWeek={week}

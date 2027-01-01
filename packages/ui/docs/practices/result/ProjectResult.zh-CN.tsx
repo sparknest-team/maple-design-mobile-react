@@ -60,7 +60,7 @@ export default function ProjectResult({
         variant="capsule"
         tabListAriaLabel="结果状态场景"
         hideContent
-        onValueChange={(val) => setMode(val as Mode)}
+        onChange={(val) => setMode(val as Mode)}
       >
         <MpTabPane name="success" title="办结成功回执" />
         <MpTabPane name="offline" title="弱网连接异常" />

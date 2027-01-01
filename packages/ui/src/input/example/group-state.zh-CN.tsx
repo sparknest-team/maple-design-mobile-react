@@ -30,7 +30,7 @@ export default function DemoGroupState() {
         <MpInputGroupLabel>https://</MpInputGroupLabel>
         <MpInput
           value={domain}
-          onValueChange={(next) => setDomain(next ?? "")}
+          onChange={(next) => setDomain(next ?? "")}
           placeholder="输入域名"
           clearable
         />
@@ -44,7 +44,7 @@ export default function DemoGroupState() {
       >
         <MpInput
           value={first}
-          onValueChange={(next) => setFirst(next ?? "")}
+          onChange={(next) => setFirst(next ?? "")}
           placeholder="继承组合状态"
           clearable
         />
@@ -65,7 +65,7 @@ export default function DemoGroupState() {
         <MpInputGroupLabel>密码</MpInputGroupLabel>
         <MpInputPassword
           value={password}
-          onValueChange={(next) => setPassword(next ?? "")}
+          onChange={(next) => setPassword(next ?? "")}
           placeholder="密码切换继承禁用状态"
           clearable
         />

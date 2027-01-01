@@ -32,14 +32,13 @@ Changing `defaultValue` or `defaultOpen` after initialization preserves the curr
 
 ### NumberKeyboard Events
 
-An accepted key press invokes `onChange` first, followed by `onInput` or `onDelete`, and finally `onValueChange`. Closing invokes `onClose` followed by `onBlur`.
+An accepted key press invokes `onChange` first, followed by `onInput` or `onDelete`, and finally `onChange`. Closing invokes `onClose` followed by `onBlur`.
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
 | `onChange` | `(value: string) => void` | First callback invoked with the next value when an edit is accepted. |
 | `onInput` | `(key: string) => void` | Fired with the inserted key text when a digit or extra key is accepted. |
 | `onDelete` | `() => void` | Fired when deleting from a non-empty value. |
-| `onValueChange` | `(value: string) => void` | Final callback invoked with the next value after `onInput` or `onDelete`. |
 | `onOpenChange` | `(open: boolean) => void` | Fired when the keyboard requests to open or close. |
 | `onOpen` | `() => void` | Fired when the enter transition starts. |
 | `onOpened` | `() => void` | Fired when the enter transition finishes. |
@@ -59,12 +58,10 @@ import {
   NumberKeyboard,
   type NumberKeyboardInstance,
   type NumberKeyboardProps,
-  type NumberKeyboardTheme,
 } from '@maple-design/ui-react'
 ```
 
 ```ts
-export type NumberKeyboardTheme = "default" | "custom"
 export type NumberKeyboardInstance = HTMLDivElement
 ```
 

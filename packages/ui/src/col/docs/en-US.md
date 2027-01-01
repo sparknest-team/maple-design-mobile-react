@@ -9,7 +9,7 @@ export default function DeliveryDetails() {
   const [plain, setPlain] = useState(false);
   return (
     <section>
-      <MpCheckbox checked={plain} onValueChange={next => setPlain(next === true)}>
+      <MpCheckbox checked={plain} onChange={next => setPlain(next === true)}>
         Use plain layout
       </MpCheckbox>
       <MpRow div={plain} gutter={[{ xs: 8, md: 24 }, 12]}>

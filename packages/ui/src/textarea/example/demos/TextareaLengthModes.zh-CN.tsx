@@ -6,7 +6,7 @@ export default function DemoTextareaLengthModes() {
       <p>长度按 UTF-16 码元计算；边界不足时舍去整个 emoji，不拆开代理对。</p>
       <MpTextarea
         value={limitedValue}
-        onValueChange={(next) => setLimitedValue(next ?? "")}
+        onChange={(next) => setLimitedValue(next ?? "")}
         clearable
         maxLength={100}
         showWordLimit

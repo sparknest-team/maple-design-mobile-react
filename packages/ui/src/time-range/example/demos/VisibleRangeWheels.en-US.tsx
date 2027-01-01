@@ -16,7 +16,7 @@ export default function VisibleRangeWheels() {
       <MpFormItem layout="vertical" size="sm" label="Visible wheel fields">
         <MpRadioGroup
           value={preset}
-          onValueChange={(next) => setPreset(String(next ?? "hour-minute"))}
+          onChange={(next) => setPreset(String(next ?? "hour-minute"))}
           aria-label="Visible wheel fields"
           options={[
             { label: "Hour / minute", value: "hour-minute" },
@@ -30,7 +30,7 @@ export default function VisibleRangeWheels() {
       <MpTimeRange
         aria-label="Time range wheel fields"
         value={value}
-        onValueChange={(next) => {
+        onChange={(next) => {
           if (Array.isArray(next) && next.every((item): item is string => typeof item === "string")) {
             setValue(next);
           }

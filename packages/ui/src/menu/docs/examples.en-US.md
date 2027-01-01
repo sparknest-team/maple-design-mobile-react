@@ -97,7 +97,7 @@ Clicking another hover-open sibling trigger closes the previous menu. Clicking i
 
 ### Selected Value and Select Event
 
-Use `modelValue` to keep the active value. Activating a command calls `onModelValueChange` first and then `onSelect(value, option, event)`; `onSelect` means a menu item was activated, not that a form value changed.
+Use `value` to keep the active value. Activating a command calls `onChange` first and then `onSelect(value, option, event)`; `onSelect` means a menu item was activated, not that a form value changed.
 
 <demo src="../example/demos/SelectedFileFormat.en-US.tsx"></demo>
 

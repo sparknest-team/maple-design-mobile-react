@@ -22,7 +22,7 @@ In endpoint mode, select either date at the top to see its time. In date-and-tim
 
 With `rangeGrouping="endpoint"`, the underline marks the endpoint being edited. The accessible description identifies the start or end.
 
-Use `onValueChange(value)` to update a controlled field or standalone picker. Use `onChange(value, dates, texts)` when you also need parsed dates and display text. When both callbacks are supplied, `onValueChange` runs first.
+Use `onChange(value)` to update a controlled field or standalone picker. Use `onChange(value, dates, texts)` when you also need parsed dates and display text. When both callbacks are supplied, `onChange` runs first.
 
 With endpoint grouping, a controlled value of `[null, null]` represents two empty dates. With confirmation enabled, choosing one endpoint leaves a draft. Choosing both and confirming calls `onChange`.
 
@@ -30,7 +30,7 @@ By default, `DateRangePicker` groups the controls by date and time (`rangeGroupi
 
 Now is visible by default. It updates the start or end date you are editing and preserves the draft for the other endpoint. Press Confirm to apply the range. Set `showNowButton={false}` to hide Now.
 
-In direct editing mode, set `openTriggerTarget="icon"` to open the panel by clicking the trigger icon. Keyboard users can still press Arrow Down in the input. The default `"field"` mode also lets users select and copy text. [Complete panel trigger example](../example/demos/OpenTriggerTarget.en-US.tsx)
+In direct editing mode, set `openTriggerTarget="icon"` to open the panel by clicking the trigger icon. Keyboard users can still press Arrow Down in the input. The default `"field"` mode also lets users select and copy text. [Complete panel trigger example](../example/demos/TriggerTarget.en-US.tsx)
 
 [Controlled popup placement](../example/demos/PopupPlacement.en-US.tsx)
 

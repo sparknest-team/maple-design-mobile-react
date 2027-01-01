@@ -11,7 +11,7 @@ export default function IndependentTimeFields() {
 
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%", maxWidth: 360 }}>
-      <MpCheckbox checked={readOnly} onValueChange={v => setReadOnly(v === true)}>
+      <MpCheckbox checked={readOnly} onChange={v => setReadOnly(v === true)}>
         只读字段仍可聚焦，但不能展开修改
       </MpCheckbox>
       <MpInput aria-label="订单备注" placeholder="在这里按 Enter，不会打开时间面板" />
@@ -24,7 +24,7 @@ export default function IndependentTimeFields() {
         aria-label="班次开始时间"
         placeholder="开始时间"
         value={start}
-        onValueChange={setStart}
+        onChange={setStart}
         onFocus={() => setLastEvent("start: focus")}
         onBlur={() => setLastEvent("start: blur")}
       />
@@ -35,7 +35,7 @@ export default function IndependentTimeFields() {
         aria-label="班次结束时间"
         placeholder="结束时间"
         value={end}
-        onValueChange={setEnd}
+        onChange={setEnd}
         onFocus={() => setLastEvent("end: focus")}
         onBlur={() => setLastEvent("end: blur")}
       />
@@ -45,7 +45,7 @@ export default function IndependentTimeFields() {
         format="HH:mm:ss"
         placeholder={["配送起点", "配送终点"]}
         value={range}
-        onValueChange={setRange}
+        onChange={setRange}
         onFocus={() => setLastEvent("range: focus")}
         onBlur={() => setLastEvent("range: blur")}
       />

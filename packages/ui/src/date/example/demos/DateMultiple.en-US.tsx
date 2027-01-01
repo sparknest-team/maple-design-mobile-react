@@ -13,7 +13,7 @@ export default function DateMultiple() {
         aria-label="Select multiple dates"
         multiple
         value={multiple}
-        onValueChange={setMultiple}
+        onChange={setMultiple}
         placeholder="Select multiple dates"
         clearable
       />

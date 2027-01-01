@@ -60,7 +60,6 @@ export interface RateSlots {
   renderRead?: ChoicePresentationProps<number | null>["renderRead"];
 }
 export interface RateEmits {
-  onValueChange?: (value: number | null) => void;
   onChange?: (value: number | null) => void;
   onHoverChange?: (value: number | null) => void;
 }
@@ -449,13 +448,12 @@ const RateComponent = forwardRef<RateInstance, RateProps>(
       number | null,
       RateProps
     >(props);
-    const { value, defaultValue = 0, onChange, onValueChange, ...rest } = control;
+    const { value, defaultValue = 0, onChange, ...rest } = control;
     const { settings, controlId } = useFormField(props.id),
       { current, readCurrent, publish } = useChoiceModel<number | null>(
         value,
         defaultValue,
         (next) => onChange?.(next),
-        onValueChange,
       );
     useFieldEmptyValues(settings, presentation.emptyValues);
     const inner = useRef<RateInstance>(null);

@@ -19,14 +19,14 @@ export default function GroupState() {
       </div>
       <div>
         <p>Controlled: parent accepts updates {accepted}</p>
-        <MpRadio.Group value={accepted} onValueChange={setAccepted} options={options} readOnly={readOnly} />
+        <MpRadio.Group value={accepted} onChange={setAccepted} options={options} readOnly={readOnly} />
         <MpButton size="sm" onClick={() => setReadOnly((prev) => !prev)}>
           {readOnly ? "Unlock" : "Read only"}
         </MpButton>
       </div>
       <div>
         <p>Parent rejects updates; proposals only {proposed}</p>
-        <MpRadio.Group value="" onValueChange={setProposed} options={options} />
+        <MpRadio.Group value="" onChange={setProposed} options={options} />
       </div>
     </MpSpace>
   );

@@ -16,7 +16,7 @@ export default function ButtonGroupLayout() {
             options={[...variants]}
             variant="enclosed"
             aria-label="按钮组变体"
-            onValueChange={(next) => {
+            onChange={(next) => {
               const selected = variants.find((item) => item === next);
               if (selected) setVariant(selected);
             }}
@@ -28,7 +28,7 @@ export default function ButtonGroupLayout() {
             options={[...sizes]}
             variant="enclosed"
             aria-label="按钮组尺寸"
-            onValueChange={(next) => {
+            onChange={(next) => {
               const selected = sizes.find((item) => item === next);
               if (selected) setSize(selected);
             }}
@@ -37,7 +37,7 @@ export default function ButtonGroupLayout() {
         <MpFormItem label="混合变体">
           <MpCheckbox
             checked={mixed}
-            onValueChange={(next) => setMixed(next === true)}
+            onChange={(next) => setMixed(next === true)}
           >
             中间按钮使用文本变体
           </MpCheckbox>

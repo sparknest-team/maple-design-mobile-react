@@ -1,5 +1,8 @@
 import { useState, type CSSProperties } from "react";
-import type { RowAlign, RowJustify } from "@maple-design/ui-react/row";
+import type { RowProps } from "@maple-design/ui-react/row";
+
+type Align = NonNullable<RowProps["align"]>;
+type Justify = NonNullable<RowProps["justify"]>;
 
 const cellStyle: CSSProperties = {
   boxSizing: "border-box",
@@ -13,8 +16,8 @@ const cellStyle: CSSProperties = {
 };
 
 export default function RowLayout() {
-  const [align, setAlign] = useState<RowAlign>("start");
-  const [justify, setJustify] = useState<RowJustify>("start");
+  const [align, setAlign] = useState<Align>("start");
+  const [justify, setJustify] = useState<Justify>("start");
 
   return (
     <MpSpace direction="column" size={16}>
@@ -31,7 +34,7 @@ export default function RowLayout() {
               { label: "end", value: "end" },
               { label: "stretch", value: "stretch" },
             ]}
-            onValueChange={value => value && setAlign(value as RowAlign)}
+            onChange={value => value && setAlign(value as Align)}
           />
         </MpFormItem>
         <MpFormItem layout="vertical" size="sm" label="justify">
@@ -47,7 +50,7 @@ export default function RowLayout() {
               { label: "space-around", value: "space-around" },
               { label: "space-between", value: "space-between" },
             ]}
-            onValueChange={value => value && setJustify(value as RowJustify)}
+            onChange={value => value && setJustify(value as Justify)}
           />
         </MpFormItem>
       </MpForm>

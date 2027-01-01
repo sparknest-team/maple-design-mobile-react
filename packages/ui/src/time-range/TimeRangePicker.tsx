@@ -10,7 +10,8 @@ import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { RangeTimeCaptions } from "../_components/picker-field/RangeTimeCaptions";
 import { RangeEndpointSwitch } from "../_components/picker-field/RangeEndpointSwitch";
 import Button from "../button";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { temporalDefaults } from "../locale/defaults/temporal";
+import { useI18n } from "../locale/runtime";
 import { Picker } from "../picker/Picker";
 import { HostedTimePanel, type TimePickerProps } from "../time/TimePicker";
 import { navigateTimeColumns, usePanelClock } from "../time/panel-tools";
@@ -22,7 +23,7 @@ import { TimePopupActionsContext, useTimePopupActions } from "../time/popup-acti
 import { initialRange, sameRange } from "./range-value";
 import { isTimeRangeNextDay } from "./picker-utils";
 
-type RangeValue = (TimeValue | undefined)[];
+type RangeValue = (TimeValue | undefined)[] | null;
 type RangeEvent = (value: string[], dates: Date[]) => void;
 export interface TimeRangePickerActions {
   value?: RangeValue;
@@ -31,11 +32,10 @@ export interface TimeRangePickerActions {
   selectNow(): boolean;
   confirm(): boolean;
 }
-export interface TimeRangePickerProps extends Omit<TimePickerProps,"value"|"defaultValue"|"onSelect"|"onValueChange"|"onChange"|"onConfirm"|"renderActions"> {
+export interface TimeRangePickerProps extends Omit<TimePickerProps,"value"|"defaultValue"|"onSelect"|"onChange"|"onConfirm"|"renderActions"> {
   value?: RangeValue;
   defaultValue?: RangeValue;
   onSelect?: (value: (string | undefined)[], dates: (Date | undefined)[]) => void;
-  onValueChange?: (value: string[]) => void;
   onChange?: RangeEvent;
   onConfirm?: RangeEvent;
   rangeGrouping?: "endpoint" | "part";
@@ -46,17 +46,17 @@ export interface TimeRangePickerProps extends Omit<TimePickerProps,"value"|"defa
 const PickerControl = forwardRef<HTMLDivElement, TimeRangePickerProps>(function TimeRangePicker(props, ref) {
   const {value,defaultValue,rangeGrouping="part",showNextDay,showNowButton=true,disableConfirm,disabled,readOnly,
   timeFields,format,use12Hours,step,min,max,disabledMinutes,disabledHours,disabledSeconds,hideDisabledOptions,
-  pickerProps,elevation=false,renderExtra,renderActions, onValueChange, onChange,onSelect,onConfirm,onKeyDown,className,...attrs} = props;
-  const {t} = useI18n();
+  pickerProps,elevation=false,renderExtra,renderActions, onChange,onSelect,onConfirm,onKeyDown,className,...attrs} = props;
+  const {t} = useI18n(temporalDefaults);
   const rules = {format,use12Hours,step,min,max,disabledMinutes,disabledHours,disabledSeconds,timeFields,hideDisabledOptions,showNextDay};
   const blocked = Boolean(disabled || readOnly);
+  const canInteract = useContext(HostedTimePanel);
   const {
     model, modelSnapshot, modelChanged, draft, setDraft, stageDraft, readDraft,
     confirmationRequired, readConfirmationRequired, clearConfirmation, commitLocal,
-  } = useTimePanelModel<RangeValue>(value, defaultValue, sameRange, Object.hasOwn(props, "value"));
+  } = useTimePanelModel<RangeValue>(value, defaultValue, sameRange, canInteract !== undefined || props.value !== undefined);
   const [initialized,setInitialized] = useState(false);
   const field = useContext(RangeEndpointContext);
-  const canInteract = useContext(HostedTimePanel);
   const { host, popupOwnsConfirm } = useTimePopupActions();
   const [panelIndex,setPanelIndex] = useState(0);
   const active = field?.index ?? panelIndex;
@@ -77,8 +77,8 @@ const PickerControl = forwardRef<HTMLDivElement, TimeRangePickerProps>(function 
       setInitialized(true);
     }
   }
-  const startWheel = useTimePickerState(draft?.[0], rules);
-  const endWheel = useTimePickerState(draft?.[1], rules);
+  const startWheel = useTimePickerState(draft?.[0] ?? undefined, rules);
+  const endWheel = useTimePickerState(draft?.[1] ?? undefined, rules);
   const wheels = [startWheel, endWheel];
   const split = startWheel.columns.length;
   const columns = useMemo(() => [...startWheel.columns, ...endWheel.columns], [startWheel.columns, endWheel.columns]);
@@ -94,12 +94,11 @@ const PickerControl = forwardRef<HTMLDivElement, TimeRangePickerProps>(function 
   const reversed = isTimeRangeNextDay(toClockValue(draft?.[0],rules),toClockValue(draft?.[1],rules));
   function commit(candidate: RangeValue | undefined) {
     if (canInteract?.() === false) return false;
-    const output = getTimeCommitValue(candidate,rules,true);
+    const output = getTimeCommitValue(candidate ?? undefined,rules,true);
     if (blocked || !Array.isArray(output)) return false;
     const dates = output.map(v => parseTimeValue(v,rules)!.toDate());
     if (!sameRange(output,model?.map(v => formatTimeValue(v,rules)))) {
       commitLocal(output);
-      onValueChange?.([...output]);
       onChange?.([...output],dates);
     }
     onConfirm?.(output,dates);
@@ -108,9 +107,9 @@ const PickerControl = forwardRef<HTMLDivElement, TimeRangePickerProps>(function 
   }
   const { publishSelection, confirmSelection } =
     useImmediateTimeCommit(modelSnapshot, () => !!disableConfirm && !readConfirmationRequired(), commit);
-  function select(next: RangeValue, now = false) {
+  function select(next: (TimeValue | undefined)[], now = false) {
     if (canInteract?.() === false) return false;
-    const present = next.filter(v => v !== undefined);
+    const present = next.filter(v => v != null);
     if (blocked || !present.length || !present.every(v => isFormattedTimeAllowed(v,rules))) return false;
     stageDraft(next, now);
     publishSelection(next, () => {
@@ -133,7 +132,7 @@ const PickerControl = forwardRef<HTMLDivElement, TimeRangePickerProps>(function 
       }
     }
   const actions: TimeRangePickerActions = {
-    canConfirm: !blocked && Array.isArray(getTimeCommitValue(draft,rules,true)),
+    canConfirm: !blocked && Array.isArray(getTimeCommitValue(draft ?? undefined,rules,true)),
     value: draft, confirm: () => confirmSelection(readDraft()),
     nowDisabled: blocked || !isFormattedTimeAllowed(clock,rules),
     selectNow: () => {
@@ -185,8 +184,8 @@ const PickerControl = forwardRef<HTMLDivElement, TimeRangePickerProps>(function 
             else if (changes[0].some((value, index) => value !== previous[index])) setActive(0);
           }
           const current = readDraft();
-          const start = getTimePickerChange(changes[0],rules,current?.[0]);
-          const end = getTimePickerChange(changes[1],rules,current?.[1]);
+          const start = getTimePickerChange(changes[0],rules,current?.[0] ?? undefined);
+          const end = getTimePickerChange(changes[1],rules,current?.[1] ?? undefined);
           if (start !== undefined && end !== undefined) select([start,end]);
         }}/>
       {nowAction ? <div className="mp-temporal-wheel-now">{nowAction}</div> : null}

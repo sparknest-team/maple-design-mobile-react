@@ -9,13 +9,13 @@ export default function DemoLoading() {
         <MpFormItem label="加载状态">
           <MpSwitch
             value={busy}
-            onValueChange={(next) => setBusy(next === true)}
+            onChange={(next) => setBusy(next === true)}
           />
         </MpFormItem>
         <MpFormItem label="默认指示器">
           <MpInput
             value={value}
-            onValueChange={(next) => setValue(next ?? "")}
+            onChange={(next) => setValue(next ?? "")}
             loading={busy}
             placeholder="加载时仍可编辑"
             loadingMode="default"
@@ -24,7 +24,7 @@ export default function DemoLoading() {
         <MpFormItem label="底部加载线">
           <MpInput
             value={value}
-            onValueChange={(next) => setValue(next ?? "")}
+            onChange={(next) => setValue(next ?? "")}
             loading={busy}
             placeholder="加载时仍可编辑"
             loadingMode="line"

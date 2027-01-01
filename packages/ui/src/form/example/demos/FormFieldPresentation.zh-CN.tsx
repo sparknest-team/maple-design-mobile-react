@@ -54,7 +54,7 @@ export default function FormFieldPresentation() {
           variant="enclosed"
           size="sm"
           editMode="direct"
-          onValueChange={(v) => {
+          onChange={(v) => {
             if (v === "direct" || v === "popup") setEditMode(v);
           }}
         />
@@ -67,13 +67,13 @@ export default function FormFieldPresentation() {
           variant="enclosed"
           size="sm"
           editMode="direct"
-          onValueChange={(v) => {
+          onChange={(v) => {
             if (v === "vertical" || v === "horizontal" || v === "inline") setLayout(v);
           }}
         />
       </MpFormItem>
       <MpSpace wrap>
-        <MpCheckbox checked={readPretty} editMode="direct" onValueChange={(v) => setReadPretty(v === true)}>
+        <MpCheckbox checked={readPretty} editMode="direct" onChange={(v) => setReadPretty(v === true)}>
           纯阅读 readPretty
         </MpCheckbox>
       </MpSpace>
@@ -95,7 +95,7 @@ export default function FormFieldPresentation() {
             value={form.name}
             placeholder="请输入名称"
             clearable
-            onValueChange={(v) => setForm((prev) => ({ ...prev, name: v ?? "" }))}
+            onChange={(v) => setForm((prev) => ({ ...prev, name: v ?? "" }))}
           />
         </MpFormItem>
         <MpFormItem
@@ -110,7 +110,7 @@ export default function FormFieldPresentation() {
             filterable
             limit={3}
             placeholder="搜索设备"
-            onValueChange={(v) =>
+            onChange={(v) =>
               setForm((prev) => ({
                 ...prev,
                 deviceIds: Array.isArray(v) ? v.filter((item): item is number => typeof item === "number") : [],
@@ -121,13 +121,13 @@ export default function FormFieldPresentation() {
         <MpFormItem field="note" label="单项覆盖 direct" editMode="direct" readPretty={false}>
           <MpInput
             value={form.note}
-            onValueChange={(v) => setForm((prev) => ({ ...prev, note: v ?? "" }))}
+            onChange={(v) => setForm((prev) => ({ ...prev, note: v ?? "" }))}
           />
         </MpFormItem>
         <MpFormItem field="summary" label="固定 readPretty" readPretty>
           <MpInput
             value={form.summary}
-            onValueChange={(v) => setForm((prev) => ({ ...prev, summary: v ?? "" }))}
+            onChange={(v) => setForm((prev) => ({ ...prev, summary: v ?? "" }))}
           />
         </MpFormItem>
         <MpButton htmlType="submit">提交表单</MpButton>

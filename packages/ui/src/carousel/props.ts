@@ -1,6 +1,6 @@
 export const carouselProps = {
   value: Number,
-  defaultValue: { type: Number, default: 1 },
+  defaultValue: { type: Number, default: 0 },
   loop: { type: Boolean, default: true },
   autoPlay: { type: [Boolean, Number, Object], default: false },
   moveSpeed: Number,

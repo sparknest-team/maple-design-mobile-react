@@ -6,7 +6,7 @@ Pass the available heights in pixels through `anchors`. On release the panel set
 
 Drag the handle up or down; on release, the panel snaps to the target anchor height.
 
-Set `defaultValue` for the initial uncontrolled height. With `value`, the parent controls the height and can accept a proposal in `onValueChange`. Releasing at a different stop calls `onValueChange`, `onChange`, and `onHeightChange` in that order with the proposed height. Canceling the gesture discards the draft.
+Set `defaultValue` for the initial uncontrolled height. With `value`, the parent controls the height and can accept a proposal in `onChange`. Releasing at a different stop calls `onChange`, `onChange`, and `onHeightChange` in that order with the proposed height. Canceling the gesture discards the draft.
 
 Drag the header or the content. When fully expanded, the content can scroll. Pull down from the top of the content to collapse the panel. Set `contentDraggable={false}` to restrict dragging to the header. Use `header` to replace the handle and `safeArea` to reserve the side and bottom safe-area insets.
 

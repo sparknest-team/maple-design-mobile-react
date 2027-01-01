@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 export default function AutoWidthSlides() {
-  const [current, setCurrent] = useState(1);
+  const [current, setCurrent] = useState(0);
   const [changes, setChanges] = useState(0);
   const [wider, setWider] = useState(false);
   const [compact, setCompact] = useState(false);
@@ -23,8 +23,10 @@ export default function AutoWidthSlides() {
       <p role="status">Current: {current} · Changes: {changes}</p>
       <MpCarousel
         value={current}
-        onValueChange={setCurrent}
-        onChange={() => setChanges(count => count + 1)}
+        onChange={next => {
+          setCurrent(next);
+          setChanges(count => count + 1);
+        }}
         height={180}
         style={{ width: compact ? 300 : "100%" }}
         slidesPerView="auto"

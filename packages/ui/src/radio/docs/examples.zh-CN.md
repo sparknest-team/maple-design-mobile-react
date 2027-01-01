@@ -54,7 +54,7 @@
 
 ### 分组状态与只读
 
-`value !== undefined` 表示受控，父级不回写时保留原值；`defaultValue` 只初始化非受控值。分组内只由 Group 发出 `onValueChange → onChange(value, event?)`，并通知 FormItem 一次，子项不重复发值变化事件。
+`value !== undefined` 表示受控，父级不回写时保留原值；`defaultValue` 只初始化非受控值。分组内只由 Group 发出 `onChange → onChange(value, event?)`，并通知 FormItem 一次，子项不重复发值变化事件。
 
 原生输入的选中值、ARIA 状态和选中样式与模型保持一致。受控分组拒绝选择时，同时恢复原选中项和被点击项；标签、Enter 和空格激活各只提出一次更新。
 
@@ -74,7 +74,7 @@ Group 的 `disabled`、`readOnly`、`status` 未设置时继承表单，显式�
 
 Radio 的值为 `string / number / boolean` 或 `null`，`null` 表示未选中；重复点击已选项不会取消，父级可写 `null` 清空。
 
-使用 `defaultValue` 初始化非受控值；受控提议被拒绝时保持原值。用户选择按 `onValueChange → onChange(value, event?)` 通知，命令式调用的 `event` 为 `undefined`。
+使用 `defaultValue` 初始化非受控值；受控提议被拒绝时保持原值。用户选择按 `onChange → onChange(value, event?)` 通知，命令式调用的 `event` 为 `undefined`。
 
 提供 `select()`、`focus(options?)`、`blur()`。禁用禁止选择和聚焦，只读允许聚焦、禁止改值。Enter 按下与空格释放激活当前控件，长按不重复激活，失焦/停用会取消待处理的空格操作。
 

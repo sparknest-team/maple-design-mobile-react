@@ -12,13 +12,13 @@ export default function DateInteractionStates() {
   return (
     <MpSpace direction="column" size={16}>
       <MpSpace wrap>
-        <MpCheckbox editMode="direct" checked={disabled} onValueChange={next => setDisabled(next === true)}>
+        <MpCheckbox editMode="direct" checked={disabled} onChange={next => setDisabled(next === true)}>
           disabled
         </MpCheckbox>
-        <MpCheckbox editMode="direct" checked={readOnly} onValueChange={next => setReadOnly(next === true)}>
+        <MpCheckbox editMode="direct" checked={readOnly} onChange={next => setReadOnly(next === true)}>
           readonly
         </MpCheckbox>
-        <MpCheckbox editMode="direct" checked={danger} onValueChange={next => setDanger(next === true)}>
+        <MpCheckbox editMode="direct" checked={danger} onChange={next => setDanger(next === true)}>
           danger
         </MpCheckbox>
       </MpSpace>
@@ -26,7 +26,7 @@ export default function DateInteractionStates() {
         aria-label="Interaction state date"
         editMode="popup"
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         valueFormat="YYYY-MM-DD"
         disabled={disabled}
         readOnly={readOnly}

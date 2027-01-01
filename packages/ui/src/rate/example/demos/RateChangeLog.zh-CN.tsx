@@ -5,10 +5,10 @@ export default function RateChangeLog() {
   return (
     <MpRate
       value={score}
-      onValueChange={setScore}
-      onChange={(score) =>
-        Message({ content: "click " + score, position: "top" })
-      }
+      onChange={(nextScore) => {
+        setScore(nextScore);
+        Message({ content: "click " + nextScore, position: "top" });
+      }}
     />
   );
 }

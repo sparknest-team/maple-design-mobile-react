@@ -3,13 +3,15 @@ import { Activity } from "react";
 import { createPortal } from "react-dom";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { Switch, switchProps, type SwitchBeforeChange } from "../index";
+import { Switch, switchProps, type SwitchProps } from "../index";
+
+type ChangeGuard = NonNullable<SwitchProps["beforeChange"]>;
 afterEach(cleanup);
 
 it.each(["click", "Enter", " "] as const)("lets onClick cancel %j activation before requesting permission", async key => {
-  const change = vi.fn(), beforeChange = vi.fn<SwitchBeforeChange>(() => true);
+  const change = vi.fn(), beforeChange = vi.fn<ChangeGuard>(() => true);
   const click = vi.fn((event: {preventDefault():void}) => event.preventDefault());
-  const view = render(<Switch onClick={click} beforeChange={beforeChange} onValueChange={change}/>);
+  const view = render(<Switch onClick={click} beforeChange={beforeChange} onChange={change}/>);
   const button = view.getByRole("switch");
   await act(async () => {
     if (key === "click") fireEvent.click(button);
@@ -24,7 +26,7 @@ it.each(["click", "Enter", " "] as const)("lets onClick cancel %j activation bef
 it.each([false, true])("uses the accepted value for two clicks in one batch (controlled=%s)", controlled => {
   const change = vi.fn();
   render(<Switch value={controlled ? 0 : undefined} defaultValue={0} checkedValue={1}
-    uncheckedValue={0} onValueChange={change} />);
+    uncheckedValue={0} onChange={change} />);
   const button = screen.getByRole("switch");
   act(() => {
     button.click();
@@ -94,7 +96,7 @@ it("treats null as controlled and keeps a read-only switch focusable", () => {
 it("waits for explicit callback completion and aborts stale transitions", async () => {
   let finish: (allowed?: boolean) => void = () => {};
   let signal: AbortSignal | undefined;
-  const guard: SwitchBeforeChange = (_, done, ctx) => { finish = done; signal = ctx.signal; };
+  const guard: ChangeGuard = (_, done, ctx) => { finish = done; signal = ctx.signal; };
   const change = vi.fn();
   const tree = (value: string) => <Switch value={value} checkedValue="on" uncheckedValue="off"
     beforeChange={guard} onChange={change} />;
@@ -115,16 +117,14 @@ it("waits for explicit callback completion and aborts stale transitions", async 
 
 it("recovers from a rejected guard, then accepts a promised change", async () => {
   const guard = vi.fn().mockRejectedValueOnce(Error("Rejected")).mockResolvedValueOnce(true);
-  const update = vi.fn(), change = vi.fn();
-  render(<Switch onValueChange={update} onChange={change} beforeChange={guard} size="sm" checkedText="Yes" uncheckedText="No" />);
+  const change = vi.fn();
+  render(<Switch onChange={change} beforeChange={guard} size="sm" checkedText="Yes" uncheckedText="No" />);
   const button = screen.getByRole("switch");
   await act(async () => { fireEvent.click(button); });
   expect(button.getAttribute("aria-checked")).toBe("false");
   await act(async () => { fireEvent.click(button); });
   expect(button.getAttribute("aria-checked")).toBe("true");
-  expect(update.mock.calls).toEqual([[true]]);
   expect(change.mock.calls).toEqual([[true, expect.any(Event)]]);
-  expect(update.mock.invocationCallOrder[0]).toBeLessThan(change.mock.invocationCallOrder[0]);
   expect(screen.queryByText("Yes")).toBeNull();
 });
 
@@ -150,7 +150,7 @@ it.each([false, true])("aborts a pending change when switching value ownership (
   let signal!: AbortSignal;
   let finish!: (allow?: boolean) => void;
   const change = vi.fn();
-  const guard: SwitchBeforeChange = (_, done, context) => {
+  const guard: ChangeGuard = (_, done, context) => {
     finish = done;
     signal = context.signal;
   };
@@ -171,7 +171,7 @@ it.each([false, true])("aborts a pending change when switching value ownership (
 it("finishes the original guard when replaced and notifies the current change listener", async () => {
   let signal!: AbortSignal;
   let finish!: (allow?: boolean) => void;
-  const guard: SwitchBeforeChange = (_, done, context) => {
+  const guard: ChangeGuard = (_, done, context) => {
     signal = context.signal;
     finish = done;
   };
@@ -250,7 +250,7 @@ it.each(["default", "outline", "tonal", "line"] as const)("renders each supporte
 
 it.each([{ isComposing: true }, { keyCode: 229 }])("leaves IME confirmation keys to the input method (%j)", composition => {
   const update = vi.fn();
-  render(<Switch aria-label="Choice" onValueChange={update} />);
+  render(<Switch aria-label="Choice" onChange={update} />);
   const node = screen.getByRole("switch", { name: "Choice" });
   const space = { key: " " };
   fireEvent.keyDown(node, { key: "Enter", ...composition });
@@ -258,5 +258,5 @@ it.each([{ isComposing: true }, { keyCode: 229 }])("leaves IME confirmation keys
   expect(update).not.toHaveBeenCalled();
 
   fireEvent.keyDown(node, { key: "Enter" });
-  expect(update.mock.calls).toEqual([[true]]);
+  expect(update.mock.calls.map(([v]) => v)).toEqual([true]);
 });

@@ -2,7 +2,8 @@
 import type { ReactNode, ThHTMLAttributes, TdHTMLAttributes } from "react";
 import { Checkbox } from "../../../checkbox";
 import { Radio } from "../../../radio";
-import { useI18n } from "../../../locale-provider/LocaleProvider";
+import { tableDefaults } from "../../../locale/defaults/table";
+import { useI18n } from "../../../locale/runtime";
 import type { TableDataWithRaw, TableRowSelection } from "../../types";
 import { getLeafKeys, selectionStatus, type useRowSelection } from "./state";
 interface CellOptions {
@@ -16,7 +17,7 @@ export function SelectionHeader({
   className,
   ...attrs
 }: CellOptions & {titleContent?: ReactNode} & ThHTMLAttributes<HTMLTableCellElement>) {
-  const { t } = useI18n();
+  const { t } = useI18n(tableDefaults);
   const prefix = "mp-table";
   const all = !selection.isRadio && config.showCheckedAll;
   const name = selection.isRadio ? "radio" : "checkbox";
@@ -63,7 +64,7 @@ export function SelectionCell({
   ...attrs
 }: CellOptions &
   TdHTMLAttributes<HTMLTableCellElement> & { record: TableDataWithRaw }) {
-  const { t } = useI18n();
+  const { t } = useI18n(tableDefaults);
   const prefix = "mp-table";
   const name = selection.isRadio ? "radio" : "checkbox";
   const label = t("table.selectRow", "Select row {0}").replace("{0}", String(record.key));
@@ -100,7 +101,7 @@ export function SelectionCell({
         {selection.isRadio ? (
           <Radio
             {...common}
-            modelValue={checked}
+            checked={checked}
             onChange={(value) => selection.handleSelect(Boolean(value), record)}
           />
         ) : (

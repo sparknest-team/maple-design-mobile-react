@@ -13,7 +13,7 @@ export default function DeliveryQuestions() {
 
 ## 公开 API
 
-- `Collapse` 的 `defaultValue` 初始化自行管理的展开项。传入 `value` 后，调用方可在 `onValueChange(names)` 中接收并决定是否采用新值。`onChange(names, event)` 随后报告提议值和触发事件。`accordion` 模式最多展开一项，值仍为面板名称数组。
+- `Collapse` 的 `defaultValue` 初始化自行管理的展开项。传入 `value` 后，调用方可在 `onChange(names)` 中接收并决定是否采用新值。`onChange(names, event)` 随后报告提议值和触发事件。`accordion` 模式最多展开一项，值仍为面板名称数组。
 - `Collapse.Item` 与同一入口导出的 `CollapseItem` 等价。`name` 接收字符串或数字，`headingLevel` 接收 1 至 6，`region` 控制面板是否具有命名区域语义。聚焦标题后可按 Enter 或空格切换。
 - `showExpandIcon` 由父级显式设置时覆盖单项。`expandIcon` 接收 `{ expanded, disabled, position }`，单项渲染器优先。`extra` 内的点击可执行独立操作。
 - `destroyOnHide` 可设置在父级或单项。过渡结束后卸载已关闭的内容，过渡期间重新展开则保留内容。

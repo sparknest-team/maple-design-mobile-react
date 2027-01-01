@@ -35,7 +35,7 @@ export default function SelectionModes() {
 
   return (
     <MpSpace direction="column" size="lg">
-      <MpCascader pathMode placeholder="请选择地区" options={options} value={value} onValueChange={setValue} />
+      <MpCascader pathMode placeholder="请选择地区" options={options} value={value} onChange={setValue} />
       <p role="status">已提交：{JSON.stringify(value)}</p>
     </MpSpace>
   );

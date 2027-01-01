@@ -1,6 +1,6 @@
 ## API
 
-从 `@maple-design/ui-react/tab-bar` 导入 `TabBar`（含 `TabBar.Item`）、具名组件 `TabBarItem` 及公开类型 `TabBarProps`、`TabBarItemProps`、`TabBarBeforeChange`、`TabBarVariant`、`TabBarInstance`、`TabBarItemInstance`（根入口与组件子入口均导出）。按需加载样式时导入 `@maple-design/ui-react/tab-bar/style`。
+从 `@maple-design/ui-react/tab-bar` 导入 `TabBar`（含 `TabBar.Item`）、具名组件 `TabBarItem` 及公开类型 `TabBarProps`、`TabBarItemProps`、`TabBarVariant`、`TabBarInstance`、`TabBarItemInstance`（根入口与组件子入口均导出）。按需加载样式时导入 `@maple-design/ui-react/tab-bar/style`。
 
 ### TabBar Props
 
@@ -19,7 +19,7 @@
 | `activeColor` | 覆盖选中项的图标与文字颜色。 | `string` | - |
 | `inactiveColor` | 覆盖未选中项的图标与文字颜色。 | `string` | - |
 | `loading` | 外部受控加载开启时显示等待反馈并禁用所有选项切换。 | `boolean` | `false` |
-| `beforeChange` | 切换守卫函数或函数数组，接收目标 `active` 标识；所有结果均为真值时才接受切换，后发起的切换请求会取代先发起的未完成请求。 | `TabBarBeforeChange \| readonly TabBarBeforeChange[]` | `undefined` |
+| `beforeChange` | 切换守卫函数或函数数组，接收目标 `active` 标识；所有结果均为真值时才接受切换，后发起的切换请求会取代先发起的未完成请求。 | `((active: string \| number) => unknown) \| readonly ((active: string \| number) => unknown)[]` | `undefined` |
 | `fabProps` | 透传给悬浮操作按钮（FAB）的 `Button` 属性。 | `ButtonProps` | - |
 
 ### TabBar Slots
@@ -31,12 +31,11 @@
 
 ### TabBar Events
 
-切换获准通过后，先执行 `onValueChange`，再执行 `onChange`。
+切换获准通过后，先执行 `onChange`，再执行 `onChange`。
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(active: string \| number) => void` | 切换获守卫接受后首先触发的值更新提议回调。 |
-| `onChange` | `(active: string \| number) => void` | 切换获守卫接受后触发的变更通知，在 `onValueChange` 之后调用。 |
+| `onChange` | `(active: string \| number) => void` | 切换获守卫接受后触发的变更通知。 |
 | `onGuardError` | `(error: unknown, target: string \| number) => void` | 当前有效切换请求中的 `beforeChange` 同步抛错或返回被拒绝的 Promise 时触发。 |
 | `onFabClick` | `() => void` | 点击悬浮操作按钮（FAB）时触发。 |
 
@@ -71,7 +70,6 @@
 import {
   TabBarItem,
   TabBar,
-  type TabBarBeforeChange,
   type TabBarInstance,
   type TabBarItemInstance,
   type TabBarItemProps,
@@ -82,7 +80,6 @@ import {
 
 ```ts
 export type TabBarVariant = "standard" | "pill"
-export type TabBarBeforeChange = (active: Name) => unknown
 export type TabBarInstance = HTMLDivElement
 export type TabBarItemInstance = HTMLButtonElement
 ```

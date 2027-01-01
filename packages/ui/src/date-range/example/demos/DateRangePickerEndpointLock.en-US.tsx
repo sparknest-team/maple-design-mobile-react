@@ -14,10 +14,10 @@ export default function DateRangePickerEndpointLock() {
     <MpSpace direction="column" size="md">
       <p>Local dates: lock one endpoint, edit the other and confirm. Locking both endpoints blocks selection. Lock changes do not submit drafts.</p>
       <MpSpace wrap>
-        <MpCheckbox editMode="direct" checked={lockStart} onValueChange={next => setLockStart(next === true)}>
+        <MpCheckbox editMode="direct" checked={lockStart} onChange={next => setLockStart(next === true)}>
           Lock start
         </MpCheckbox>
-        <MpCheckbox editMode="direct" checked={lockEnd} onValueChange={next => setLockEnd(next === true)}>
+        <MpCheckbox editMode="direct" checked={lockEnd} onChange={next => setLockEnd(next === true)}>
           Lock end
         </MpCheckbox>
         <MpButton htmlType="button" onClick={() => setValue(["2026-09-18", "2026-09-22"])}>
@@ -27,7 +27,7 @@ export default function DateRangePickerEndpointLock() {
       <MpDateRangePicker
         rangeGrouping="endpoint"
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         disableConfirm={false}
         disabled={[lockStart, lockEnd]}
         onSelect={() => setSelections(n => n + 1)}

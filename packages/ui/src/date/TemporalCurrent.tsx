@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { IconCalendar } from "@maple-design/icons-react/icon-calendar";
 import { IconClockCircle } from "@maple-design/icons-react/icon-clock-circle";
 import { Button } from "../button";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { dateDefaults } from "../locale/defaults/date";
+import { useI18n } from "../locale/runtime";
 
 interface TemporalCurrentProps {
   range?: boolean;
@@ -16,7 +17,7 @@ interface TemporalCurrentProps {
 }
 
 export function TemporalCurrent({ range, toggleOnly, children, date, clock, switchValue, timeView, onToggle }: TemporalCurrentProps) {
-  const { t } = useI18n();
+  const { t } = useI18n(dateDefaults);
   const prefix = range ? "mp-date-range-picker" : "mp-date-picker";
   const toggleLabel = t(timeView ? "datePickerHint" : "timePickerHint");
   return <div className={prefix + "__current mp-temporal-current" + (toggleOnly ? " mp-temporal-current--toggle-only" : "")} aria-live={toggleOnly ? undefined : "polite"}>

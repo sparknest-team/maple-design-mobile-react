@@ -7,7 +7,7 @@ export default function OvernightRange() {
   const [range, setRange] = useState<TimeRangeModelValue>(initial);
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%", maxWidth: 360 }}>
-      <MpTimeRange value={range} onValueChange={setRange} format="HH:mm" inputEditable showNextDay clearable />
+      <MpTimeRange value={range} onChange={setRange} format="HH:mm" inputEditable showNextDay clearable />
       <output aria-label="Overnight model">{range === undefined ? "undefined" : JSON.stringify(range)}</output>
       <MpButton onClick={() => setRange(initial)}>Reset</MpButton>
     </MpSpace>

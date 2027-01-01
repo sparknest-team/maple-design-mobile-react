@@ -53,7 +53,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: SliderModelValue) => void` | 模型值更新时首先触发。 |
 | `onChange` | `(value: SliderModelValue) => void` | 模型值变更通知，接收更新后的单值或范围值。 |
 | `onStart` | `() => void` | 指针按下或开始一次滑动交互时触发。 |
 | `onEnd` | `(value: number \| [number, number]) => void` | 单次滑动交互结束时触发，接收该次交互最后提出的值。 |
@@ -80,7 +79,6 @@ import {
   type SliderOrientation,
   type SliderProps,
   type SliderSlots,
-  type SliderTooltipFormatter,
   type SliderTooltipVisibility,
   type SliderValue,
 } from '@maple-design/ui-react'
@@ -88,7 +86,6 @@ import {
 
 ```ts
 export type SliderOrientation = NonNullable<SliderTrackProps["orientation"]>
-export type SliderTooltipFormatter = NonNullable<SliderTrackProps["formatTooltip"]>
 export type SliderTooltipVisibility = NonNullable<SliderTrackProps["showTooltip"]>
 export type SliderModelValue = SliderValue | [] | null
 ```

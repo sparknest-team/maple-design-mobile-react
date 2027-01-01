@@ -11,14 +11,14 @@ export default function TimeRangePanelDemo() {
 
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%" }}>
-      <MpCheckbox checked={immediate} onValueChange={v => setImmediate(v === true)}>跳过确认，选择即提交</MpCheckbox>
-      <MpCheckbox checked={hideDisabled} onValueChange={v => setHideDisabled(v === true)}>隐藏禁用小时（00–07）</MpCheckbox>
-      <MpCheckbox checked={readOnly} onValueChange={v => setReadOnly(v === true)}>只读（草稿不可提交）</MpCheckbox>
+      <MpCheckbox checked={immediate} onChange={v => setImmediate(v === true)}>跳过确认，选择即提交</MpCheckbox>
+      <MpCheckbox checked={hideDisabled} onChange={v => setHideDisabled(v === true)}>隐藏禁用小时（00–07）</MpCheckbox>
+      <MpCheckbox checked={readOnly} onChange={v => setReadOnly(v === true)}>只读（草稿不可提交）</MpCheckbox>
       <MpButton variant="outline" onClick={() => setValue(["11:00", "20:00"])}>外部替换模型</MpButton>
       <MpTimeRangePicker
         value={value}
         format="HH:mm"
-        onValueChange={setValue}
+        onChange={setValue}
         disableConfirm={immediate}
         readOnly={readOnly}
         hideDisabledOptions={hideDisabled}

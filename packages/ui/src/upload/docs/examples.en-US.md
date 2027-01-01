@@ -4,7 +4,7 @@ Select files by clicking or dragging, with image lists, previews and controlled 
 
 ### Basic usage
 
-Choose one or more local files and remove them from the list. Without `action` / `customRequest`, files are read locally without requests.
+Choose one or more local files and remove them from the list. Without `request`, files are read locally and stay `ready` without requests.
 
 <demo src="../example/demos/Basic.en-US.tsx"></demo>
 
@@ -60,7 +60,7 @@ For photos, use `accept="image/*"`. Leave `capture` unset or set `capture={false
 
 ### Image and video preview
 
-Preview the included image, or select a local video and click its thumbnail to play it. Turn preview off to disable the built-in viewer.
+Preview the included image (list cards prefer `thumbnailUrl` while the full-screen viewer prefers original `url` and accepts `previewProps`), or select a local video and click its thumbnail to play it (videos render a card cover `<img>` only when `thumbnailUrl` exists and stay separate from the image preview group). Turn preview off to disable the built-in viewer; combine `resolveUrl`, `beforePreview`, `beforeDownload`, and `onDownload` for private-storage presigned URLs, async takeover guards, and post-action analytics.
 
 <demo src="../example/demos/Media.en-US.tsx"></demo>
 

@@ -1,4 +1,5 @@
 "use client";
+import { useControlledWarning } from "../_utils/use-controlled-warning";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import {forwardRef,useCallback,useContext,useId,useImperativeHandle,useInsertionEffect,useRef,useState} from "react";
 import {FieldEditor,type EditorOptions} from "../_components/FieldEditor";
@@ -10,10 +11,10 @@ import {withPropsDefaults} from "../_utils/with-props-defaults";
 import {uploadProps} from "./props";
 
 type Files=UploadFileItem[] | null;
-type UploadFieldProps = Omit<DirectUploadProps,"onChange"|"onValueChange"> & EditorOptions<Files> & {clearable?:boolean};
+type UploadFieldProps = Omit<DirectUploadProps,"onChange"> & EditorOptions<Files> & {clearable?:boolean};
 export type UploadProps = UploadFieldProps & (
-  | ({emptyValue?:undefined} & Pick<DirectUploadProps,"onChange"|"onValueChange">)
-  | {emptyValue:Files | (()=>Files); onChange?:(files:Files,changed?:UploadFileItem)=>void; onValueChange?:(files:Files)=>void}
+  | ({emptyValue?:undefined} & Pick<DirectUploadProps,"onChange">)
+  | {emptyValue:Files | (()=>Files); onChange?:(files:Files,changed?:UploadFileItem)=>void}
 );
 const empty:UploadFileItem[]=[];
 function containsUrl(files:Files,url:string) {
@@ -24,14 +25,24 @@ const UploadControl=forwardRef<UploadExpose,UploadProps>(function UploadControl(
   placeholder,clearable,...props},ref) {
   const form=useContext(FormFieldContext);
   useFieldEmptyValues(form, props.emptyValues);
-  const controlled=Object.hasOwn(props,"value");
+  const controlled=props.value!==undefined;
   const [local,setLocal]=useState<Files>(()=>props.defaultValue ?? empty);
   const value=controlled ? props.value ?? null : local;
   const mode=editMode ?? form.editMode ?? "direct";
   const pretty=readPretty ?? form.readPretty ?? false;
+  const disabled=props.disabled ?? form.disabled, readOnly=props.readOnly ?? form.readOnly;
+  useControlledWarning({
+    component: "Upload",
+    controlled,
+    hasOnChange: Boolean(props.onChange),
+    interactive: !disabled && !readOnly && !pretty,
+  });
   const deferred=mode!=="direct" && !pretty;
   const direct=useRef<UploadExpose>(null);
   const [preparing,setPreparing]=useState(false);
+  const sessionRef=useRef(0);
+  const [sessionEpoch,setSessionEpoch]=useState(0);
+  const getSession=useCallback(()=>sessionRef.current,[]);
   const generated=useId(), id=props.id ?? generated;
   const register=form.register;
   useLayoutEffect(()=>deferred ? register?.(id) : undefined,[deferred,id,register]);
@@ -81,10 +92,15 @@ const UploadControl=forwardRef<UploadExpose,UploadProps>(function UploadControl(
   }
   if(!deferred)return <DirectUpload {...props} {...(!controlled && pretty && local===null ? {value:null} : {})} id={id} ref={direct} readPretty={pretty} keepUrl={keepUrl}
     defaultValue={local ?? empty} onChange={publish}/>;
-  const disabled=props.disabled ?? form.disabled, readOnly=props.readOnly ?? form.readOnly;
   const text=(props.emptyValues ?? form.emptyValues)?.includes(value) ? props.emptyText ?? form.emptyText ?? "-" : value?.map(file=>file.name).filter(Boolean).join(", ") || props.emptyText || form.emptyText || placeholder;
   return <div className={["mp-upload", `mp-upload--${mode}`, "mp-field-presentation-host", props.className].filter(Boolean).join(" ")} style={props.style}><FieldEditor<Files> id={id} value={value} text={text} blocked={!!(disabled || readOnly)}
-    options={{editMode:mode,open,defaultOpen,onOpenChange,beforeCommit,openTriggerTarget,placeholder,
+    options={{editMode:mode,open,defaultOpen,onOpenChange:next=>{
+      if(!next){
+        sessionRef.current+=1;
+        setSessionEpoch(sessionRef.current);
+      }
+      onOpenChange?.(next);
+    },beforeCommit,openTriggerTarget,placeholder,
       popupContainer:props.popupContainer,"aria-label":props["aria-label"],
       "aria-labelledby":props["aria-labelledby"] ?? (props["aria-label"] ? undefined : form.labelId),
       "aria-describedby":mergeDescription(props["aria-describedby"],form.descriptionId)}}
@@ -94,19 +110,17 @@ const UploadControl=forwardRef<UploadExpose,UploadProps>(function UploadControl(
     } : undefined} publish={candidate=>{
       if(candidate===null && props.emptyValue!==undefined) {
         if(!controlled)setLocal(null);
-        props.onValueChange?.(null);
         props.onChange?.(null);
         form.notify?.("change");
         return;
       }
       const files=candidate ?? [];
-      props.onValueChange?.(files);
       publish(files);
       form.notify?.("change");
     }}
     renderField={(draft,update,pending,_confirm,_error,_select,_actions,_readDraft,canInteract)=><FormFieldContext.Provider value={{descriptionId:form.descriptionId}}>
-      <DirectUpload {...props} id={id} ref={direct} value={draft} onValueChange={undefined}
-        disabled={pending} canInteract={canInteract} readOnly={false} readPretty={false} onChange={files => update(files)}
+      <DirectUpload {...props} id={id} ref={direct} value={draft}
+        disabled={pending} canInteract={canInteract} getSession={getSession} sessionEpoch={sessionEpoch} readOnly={false} readPretty={false} onChange={files => update(files)}
         onEditorPending={setPreparing} keepUrl={keepUrl}/>
     </FormFieldContext.Provider>}/></div>;
 });

@@ -9,26 +9,26 @@ export default function TextareaInteractionStates() {
       <MpSpace wrap>
         <MpCheckbox
           checked={disabled}
-          onValueChange={(next) => setDisabled(next === true)}
+          onChange={(next) => setDisabled(next === true)}
         >
           disabled
         </MpCheckbox>
         <MpCheckbox
           checked={readOnly}
-          onValueChange={(next) => setReadOnly(next === true)}
+          onChange={(next) => setReadOnly(next === true)}
         >
           readonly
         </MpCheckbox>
         <MpCheckbox
           checked={error}
-          onValueChange={(next) => setError(next === true)}
+          onChange={(next) => setError(next === true)}
         >
           danger
         </MpCheckbox>
       </MpSpace>
       <MpTextarea
         value={value}
-        onValueChange={(next) => setValue(next ?? "")}
+        onChange={(next) => setValue(next ?? "")}
         disabled={disabled}
         readOnly={readOnly}
         status={error ? "danger" : undefined}

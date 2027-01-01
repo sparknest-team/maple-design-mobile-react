@@ -1,6 +1,8 @@
 "use client";
 import { isDevelopment } from "../_utils/development";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { useControlledWarning } from "../_utils/use-controlled-warning";
+import { fieldDefaults } from "../locale/defaults/field";
+import { useI18n } from "../locale/runtime";
 import { selectProps } from "./props";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { forwardRef, useCallback, useContext, useEffect, useId, useImperativeHandle, useMemo, useRef, useState, type ReactNode } from "react";
@@ -40,7 +42,7 @@ function PopupChoices({open, props, catalog:base, remembered, source, query, ret
   onDraftClear(event:Event):void;
   canInteract(): boolean;
 }) {
-  const { t } = useI18n();
+  const { t } = useI18n(fieldDefaults);
   const searchable = Boolean((props.filterable ?? props.multiple) || props.creatable);
   const { describe } = useFormErrorDescription();
   const busy = !!props.loading || source.loading;
@@ -133,7 +135,7 @@ function PopupChoices({open, props, catalog:base, remembered, source, query, ret
 }
 
 const PopupSelect = forwardRef<SelectInstance, SelectProps & {controlId:string; committedOptions:CommittedOptionCache; referenceText?:string}>(function PopupSelect(props, ref) {
-  const { t } = useI18n();
+  const { t } = useI18n(fieldDefaults);
   const { value, inputValue, onInputValueChange } = props;
   const [localOpen,setLocalOpen] = useState(!!props.defaultOpen);
   const open = props.open ?? localOpen;
@@ -173,7 +175,6 @@ const PopupSelect = forwardRef<SelectInstance, SelectProps & {controlId:string; 
   }
   function publish(next:SelectValue,event:Event) {
     if (draftOptions.current) setSubmittedOptions(draftOptions.current);
-    props.onValueChange?.(next);
     props.onChange?.(next,event);
   }
   function notifyDraftClear(event:Event) {
@@ -236,17 +237,26 @@ const SelectField = forwardRef<SelectInstance,SelectProps>((props,ref) => {
     props.defaultValue !== undefined ? props.defaultValue : props.multiple ? [] : "");
   const [records, store] = useState<ReadonlyMap<string,OptionInfo>>(() => new Map());
   const committedOptions = {records, store};
-  const controlled = Object.hasOwn(props, "value");
+  const controlled = props.value !== undefined;
   const value = controlled ? props.value : localValue;
-  function onValueChange(next: SelectValue) {
-    if (!controlled) setLocalValue(next);
-    props.onValueChange?.(next);
-  }
-  const direct = !(props.readPretty ?? settings.readPretty) && (props.editMode ?? settings.editMode) === "direct";
-  const merged = {...props,value,onValueChange, id:controlId, size:props.size ?? settings.size, status:direct ? props.status ?? settings.status : props.status, clearable:props.clearable ?? true, disabled:props.disabled ?? settings.disabled, readOnly:props.readOnly ?? settings.readOnly,
-    readPretty:props.readPretty ?? settings.readPretty, emptyValues, emptyText:props.emptyText ?? settings.emptyText,
+  const resolvedDisabled = props.disabled ?? settings.disabled;
+  const resolvedReadOnly = props.readOnly ?? settings.readOnly;
+  const resolvedReadPretty = props.readPretty ?? settings.readPretty;
+  useControlledWarning({
+    component: "Select",
+    controlled,
+    hasOnChange: Boolean(props.onChange),
+    interactive: !resolvedDisabled && !resolvedReadOnly && !resolvedReadPretty,
+  });
+  const direct = !resolvedReadPretty && (props.editMode ?? settings.editMode) === "direct";
+  const merged = {...props,value, id:controlId, size:props.size ?? settings.size, status:direct ? props.status ?? settings.status : props.status, clearable:props.clearable ?? true, disabled:resolvedDisabled, readOnly:resolvedReadOnly,
+    readPretty:resolvedReadPretty, emptyValues, emptyText:props.emptyText ?? settings.emptyText,
     "aria-labelledby":props["aria-labelledby"] ?? settings.labelId, "aria-describedby":mergeDescription(props["aria-describedby"],settings.descriptionId),
-    onChange:(value:SelectValue,event:Event) => {props.onChange?.(value,event); settings.notify?.("change");}};
+    onChange:(nextValue:SelectValue,event:Event) => {
+      if (!controlled) setLocalValue(nextValue);
+      props.onChange?.(nextValue,event);
+      settings.notify?.("change");
+    }};
   return <SelectOwnerContext.Provider value={undefined}><FormFieldContext.Provider value={{...settings, registerEmptyValues:undefined}}>
     {direct
       ? <DirectSelect {...merged} selectionIsLocal={!controlled} readSelection={owner?.readSelection} committedOptions={committedOptions} ref={active}/>

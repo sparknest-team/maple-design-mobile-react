@@ -16,13 +16,13 @@
 
 [字段示例](../example/demos/DateExample.zh-CN.tsx)
 
-受控字段和独立面板可用 `onValueChange(value)` 更新选值；需要解析后的日期和显示文本时使用 `onChange(value, dates, texts)`。同时提供两个回调时，选值更新先触发。
+受控字段和独立面板可用 `onChange(value)` 更新选值；需要解析后的日期和显示文本时使用 `onChange(value, dates, texts)`。同时提供两个回调时，选值更新先触发。
 
 单日期面板 `DatePicker` 支持日历与滚轮。设置 `showTime` 后，日期旁会显示半小时快选。通过 `timeFields={["hour", "minute"]}` 可以改为按小时、分钟调整。设置 `disableConfirm={false}` 时，选择操作更新草稿，点击确认才触发 `onChange`。
 
 单日期面板中，点击「此刻」会暂存当天日期。即使普通日期选中即提交，「此刻」仍需点击「确认」才触发 `onChange`。多选模式会隐藏「此刻」，单选模式可通过 `showNowButton={false}` 隐藏。
 
-在直接编辑模式下，`openTriggerTarget="icon"` 将鼠标打开面板的区域限定为触发图标。键盘用户仍可在输入框中按向下方向键打开面板。默认的 `"field"` 模式也支持选中文字进行复制。 [完整打开区域示例](../example/demos/OpenTriggerTarget.zh-CN.tsx)
+在直接编辑模式下，`openTriggerTarget="icon"` 将鼠标打开面板的区域限定为触发图标。键盘用户仍可在输入框中按向下方向键打开面板。默认的 `"field"` 模式也支持选中文字进行复制。 [完整打开区域示例](../example/demos/TriggerTarget.zh-CN.tsx)
 
 [受控弹层位置](../example/demos/PopupPlacement.zh-CN.tsx)
 

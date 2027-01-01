@@ -10,7 +10,7 @@ const options = [
 export default function MappedFields() {
   const [value, setValue] = useState<RadioValue | null>(0);
   return <>
-    <MpRadio.Group value={value} onValueChange={setValue} options={options} fieldNames={{ label: "name", value: "id" }} />
+    <MpRadio.Group value={value} onChange={setValue} options={options} fieldNames={{ label: "name", value: "id" }} />
     <div style={{ marginTop: 10 }}>Current value: {value}</div>
   </>;
 }

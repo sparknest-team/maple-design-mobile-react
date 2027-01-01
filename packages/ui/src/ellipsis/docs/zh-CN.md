@@ -21,4 +21,4 @@ export default function DeliveryNote() {
 | `tooltip` | 默认为 true。传入 false 可关闭提示，也可传入 Tooltip 配置，例如 `trigger` 和 `placement`。 |
 | `tooltipContent` | 自定义提示内容。省略时优先显示 Tooltip 配置中的内容，再回退到正文。 |
 
-即使正文完全可见，也可通过焦点打开提示。ref、类名和行内样式作用于正文容器。可导入类型 `EllipsisProps`、`EllipsisExpandTrigger` 和 `EllipsisInstance`。
+即使正文完全可见，也可通过焦点打开提示。ref、类名和行内样式作用于正文容器。可导入类型 `EllipsisProps` 和 `EllipsisInstance`。

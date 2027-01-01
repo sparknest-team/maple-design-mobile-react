@@ -11,7 +11,8 @@ import {
   createNamespace,
   type ComponentSize,
 } from "@maple-design/shared-react";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { paginationDefaults } from "../locale/defaults/pagination";
+import { useI18n } from "../locale/runtime";
 import { IconCheck } from "@maple-design/icons-react/icon-check";
 import { IconDown } from "@maple-design/icons-react/icon-down";
 import { FieldDecorator } from "../field-decorator";
@@ -46,7 +47,7 @@ export function PageOptions({
   selectProps,
   onChange,
 }: PageOptionsProps) {
-  const { t } = useI18n();
+  const { t } = useI18n(paginationDefaults);
   const label = `${t("paginationItem")} / ${t("paginationPage")}`.trim();
   const values = sizeOptions.filter(
     (value) => Number.isInteger(value) && value > 0,

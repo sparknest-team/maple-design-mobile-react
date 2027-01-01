@@ -6,7 +6,7 @@ export default function DemoTextareaDemo() {
     <MpSpace direction="column">
       <MpTextarea
         value={value}
-        onValueChange={(next) => setValue(next ?? "")}
+        onChange={(next) => setValue(next ?? "")}
         clearable
         placeholder="请输入多行文本"
         aria-label="受控文本"
@@ -19,7 +19,7 @@ export default function DemoTextareaDemo() {
       <MpTextarea
         modelModifiers={{ trim: true }}
         value={trimmed}
-        onValueChange={(next) => setTrimmed(next ?? "")}
+        onChange={(next) => setTrimmed(next ?? "")}
         placeholder="输入首尾空白，观察模型值"
         aria-label="去除首尾空白"
       />

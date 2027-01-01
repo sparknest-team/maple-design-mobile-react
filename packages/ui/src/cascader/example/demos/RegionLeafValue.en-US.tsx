@@ -35,7 +35,7 @@ export default function RegionLeafValue() {
 
   return (
     <MpSpace direction="column" size="lg">
-      <MpCascader pathMode={false} placeholder="Select a district" options={options} value={value} onValueChange={setValue} />
+      <MpCascader pathMode={false} placeholder="Select a district" options={options} value={value} onChange={setValue} />
       <p role="status">Saved: {JSON.stringify(value)}</p>
     </MpSpace>
   );

@@ -40,7 +40,6 @@ import {
   Progress,
   type ProgressColor,
   type ProgressInstance,
-  type ProgressMode,
   type ProgressProps,
   type ProgressSize,
   type ProgressStatus,
@@ -48,7 +47,6 @@ import {
 ```
 
 ```ts
-export type ProgressMode = "line" | "circle"
 export type ProgressStatus = SemanticStatus
 export type ProgressColor = string | Record<string, string>
 export type ProgressInstance = HTMLDivElement

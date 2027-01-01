@@ -8,7 +8,7 @@ export default function TextareaAutoSizeModes() {
       <MpTextarea defaultValue="原生三行" rows={3} aria-label="原生行数" />
       <MpTextarea
         value={content}
-        onValueChange={(next) => setContent(next ?? "")}
+        onChange={(next) => setContent(next ?? "")}
         autoSize
         placeholder="随内容增高"
       />
@@ -28,7 +28,7 @@ export default function TextareaAutoSizeModes() {
           <MpTextarea
             className={"textarea-autosize-" + box}
             value={bounded}
-            onValueChange={(next) => setBounded(next ?? "")}
+            onChange={(next) => setBounded(next ?? "")}
             autoSize={{ minRows: 2, maxRows }}
             aria-label={"限制行数：" + box}
           />

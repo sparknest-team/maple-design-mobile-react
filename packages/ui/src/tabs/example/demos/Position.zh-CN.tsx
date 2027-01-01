@@ -1,12 +1,14 @@
 import { useState } from "react";
-import type { TabsIndicatorPosition } from "@maple-design/ui-react/tabs";
+import type { TabsProps } from "@maple-design/ui-react/tabs";
+
+type IndicatorPosition = NonNullable<TabsProps["indicatorPosition"]>;
 
 const orientations = ["horizontal", "vertical"] as const;
-const positions: TabsIndicatorPosition[] = ["normal", "reverse"];
+const positions: IndicatorPosition[] = ["normal", "reverse"];
 
 export default function Position() {
   const [orientation, setOrientation] = useState<(typeof orientations)[number]>("horizontal");
-  const [indicatorPosition, setIndicatorPosition] = useState<TabsIndicatorPosition>("normal");
+  const [indicatorPosition, setIndicatorPosition] = useState<IndicatorPosition>("normal");
   const [componentOrder, setComponentOrder] = useState<"nav-first" | "items-first">("nav-first");
 
   const navs = (
@@ -34,7 +36,7 @@ export default function Position() {
             aria-label="排列方向"
             value={orientation}
             options={[...orientations]}
-            onValueChange={next => setOrientation(next as (typeof orientations)[number])}
+            onChange={next => setOrientation(next as (typeof orientations)[number])}
           />
         </div>
         <div style={{ display: "grid", gap: 12 }}>
@@ -43,7 +45,7 @@ export default function Position() {
             aria-label="指示器位置"
             value={indicatorPosition}
             options={positions}
-            onValueChange={next => setIndicatorPosition(next as TabsIndicatorPosition)}
+            onChange={next => setIndicatorPosition(next as IndicatorPosition)}
           />
         </div>
         <div style={{ display: "grid", gap: 12 }}>
@@ -55,7 +57,7 @@ export default function Position() {
               { label: "TabsNavs → TabsItems", value: "nav-first" },
               { label: "TabsItems → TabsNavs", value: "items-first" },
             ]}
-            onValueChange={next => setComponentOrder(next as "nav-first" | "items-first")}
+            onChange={next => setComponentOrder(next as "nav-first" | "items-first")}
           />
         </div>
       </div>

@@ -1,6 +1,6 @@
 ## API
 
-Import `Space` along with `SpaceProps`, `SpaceSize`, `SpaceDirection`, `SpaceAlign`, `SpaceJustify` and `SpaceInstance` from `@maple-design/ui-react/space`, and load its stylesheet from `@maple-design/ui-react/space/style`.
+Import `Space` along with `SpaceProps`, `SpaceSize` and `SpaceInstance` from `@maple-design/ui-react/space`, and load its stylesheet from `@maple-design/ui-react/space/style`.
 
 ### Space Props
 
@@ -10,8 +10,8 @@ Native reading direction (LTR / RTL) determines how a horizontal row (`direction
 | --- | --- | --- | --- |
 | `size` | Gap size: accepts a named preset, a pixel number, a CSS length, or a `[rowGap, columnGap]` pair. | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| number \| string \| [number \| string, number \| string]` | `'md'` |
 | `direction` | Main-axis arrangement direction. | `'row' \| 'column'` | `'row'` |
-| `align` | Cross-axis alignment. | `SpaceAlign` | `'center'` in rows, `'stretch'` in columns |
-| `justify` | Main-axis alignment. | `SpaceJustify` | `'flex-start'` |
+| `align` | Cross-axis alignment. | `'flex-start' \| 'flex-end' \| 'center' \| 'baseline' \| 'stretch'` | `'center'` in rows, `'stretch'` in columns |
+| `justify` | Main-axis alignment. | `'flex-start' \| 'flex-end' \| 'center' \| 'space-around' \| 'space-between' \| 'space-evenly'` | `'flex-start'` |
 | `wrap` | Allows items to wrap onto additional lines. | `boolean` | `false` |
 | `block` | Fills available width as a block container; set `false` for inline layout. | `boolean` | `true` |
 
@@ -31,10 +31,7 @@ Native reading direction (LTR / RTL) determines how a horizontal row (`direction
 ```ts
 import {
   Space,
-  type SpaceAlign,
-  type SpaceDirection,
   type SpaceInstance,
-  type SpaceJustify,
   type SpaceProps,
   type SpaceSize,
 } from '@maple-design/ui-react'

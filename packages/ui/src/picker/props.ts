@@ -27,13 +27,12 @@ export interface PickerProps extends Omit<HTMLAttributes<HTMLDivElement>,"onChan
   renderTitle?: () => ReactNode;
   renderConfirm?: () => ReactNode;
   renderCancel?: () => ReactNode;
-  onValueChange?: (values: PickerValue[]) => void;
   onChange?: (...picked:PickerSelection) => void;
   onConfirm?: (...picked:PickerSelection) => void;
   onCancel?: (...picked:PickerSelection) => void;
 }
 export type PickerEmits = Pick<PickerProps,
-  "onValueChange" | "onChange" | "onConfirm" | "onCancel" | "onOpenChange" |
+  "onChange" | "onConfirm" | "onCancel" | "onOpenChange" |
   "onOpen" | "onOpened" | "onClose" | "onClosed" | "onClickOverlay" | "onKeyEscape"
 >;
 export type PickerSlots = Pick<PickerProps, "renderTitle" | "renderCancel" | "renderConfirm">;

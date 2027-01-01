@@ -29,13 +29,13 @@ it("restores native rows and sizing after an active policy becomes invalid",()=>
 it.each([false,true])("clears using the latest empty-value policy (factory: %s)",factory=>{
   const report=vi.fn(),old=vi.fn(()=>null),current=vi.fn(()=>"CLEARED");
   const draw=(emptyValue:TextareaProps["emptyValue"])=>
-    <Textarea defaultValue="Saved" clearable emptyValue={emptyValue} onValueChange={report}/>;
+    <Textarea defaultValue="Saved" clearable emptyValue={emptyValue} onChange={report}/>;
   const view=render(draw(factory ? old : null));
   view.rerender(draw(factory ? current : "CLEARED"));
   const field=view.getByRole("textbox") as HTMLTextAreaElement;
   fireEvent.focus(field);
   fireEvent.click(view.getByRole("button"));
-  expect(report).toHaveBeenCalledExactlyOnceWith("CLEARED");
+  expect(report.mock.calls.map(([v]) => v)).toEqual(["CLEARED"]);
   expect(field.value).toBe("CLEARED");
   expect(old).not.toHaveBeenCalled();
   expect(current).toHaveBeenCalledTimes(factory ? 1 : 0);
@@ -43,7 +43,7 @@ it.each([false,true])("clears using the latest empty-value policy (factory: %s)"
 
 it("reformats the unchanged model as its empty-values policy changes",()=>{
   const report=vi.fn();
-  const draw=(emptyValues:string[])=><Textarea value="N/A" emptyValues={emptyValues} onValueChange={report}/>;
+  const draw=(emptyValues:string[])=><Textarea value="N/A" emptyValues={emptyValues} onChange={report}/>;
   const view=render(draw(["N/A"]));
   const field=view.getByRole("textbox") as HTMLTextAreaElement;
   expect(field.value).toBe("");
@@ -57,7 +57,7 @@ it("reformats the unchanged model as its empty-values policy changes",()=>{
 it("keeps a cleared popup draft private and commits the current policy once",()=>{
   const report=vi.fn(),commit=vi.fn();
   const draw=(emptyValue:TextareaProps["emptyValue"])=><Textarea editMode="popup" defaultOpen popupContainer={false}
-    value="Saved" clearable emptyValue={emptyValue} onValueChange={report} onCommit={commit}/>;
+    value="Saved" clearable emptyValue={emptyValue} onChange={report} onCommit={commit}/>;
   const view=render(draw(null));
   view.rerender(draw(()=>"CLEARED"));
   const field=view.getByRole("textbox") as HTMLTextAreaElement;
@@ -67,7 +67,7 @@ it("keeps a cleared popup draft private and commits the current policy once",()=
   expect(report).not.toHaveBeenCalled();
   expect(commit).not.toHaveBeenCalled();
   fireEvent.click(view.getByRole("button",{name:/^(确定|确认)$/}));
-  expect(report).toHaveBeenCalledExactlyOnceWith("CLEARED");
+  expect(report.mock.calls.map(([v]) => v)).toEqual(["CLEARED"]);
   expect(commit).toHaveBeenCalledTimes(1);
   expect(commit.mock.calls[0]?.[0]).toBe("CLEARED");
 });
@@ -82,15 +82,15 @@ it("supplies the nullable model and formatted empty text to the read renderer",(
 
 it("commits the latest uncontrolled text when its update callback immediately blurs the field", () => {
   const commit = vi.fn();
-  const update = vi.fn(() => fireEvent.blur(field));
+  const update = vi.fn((_v?: unknown) => fireEvent.blur(field));
   const view = render(<Textarea defaultValue="saved" modelModifiers={{trim: true}}
-    onValueChange={update} onCommit={commit} />);
+    onChange={update} onCommit={commit} />);
   const field = view.getByRole("textbox") as HTMLTextAreaElement;
   fireEvent.focus(field);
   fireEvent.change(field, {target: {value: "  first line\nsecond line  "}});
 
   const expected = "first line\nsecond line";
-  expect(update).toHaveBeenCalledExactlyOnceWith(expected);
+  expect(update.mock.calls.map(([v]) => v)).toEqual([expected]);
   expect(commit.mock.calls.map(([value]) => value)).toEqual([expected]);
   expect(field.value).toBe(expected);
   fireEvent.blur(field);
@@ -100,8 +100,8 @@ it("commits the latest uncontrolled text when its update callback immediately bl
 it("restores text when a native fieldset is disabled during composition", () => {
   const changed = vi.fn(), commit = vi.fn(), legendChanged = vi.fn();
   const view = render(<fieldset>
-    <legend><Textarea aria-label="Legend note" onValueChange={legendChanged} /></legend>
-    <Textarea aria-label="Delivery note" defaultValue="Saved" onValueChange={changed} onCommit={commit} />
+    <legend><Textarea aria-label="Legend note" onChange={legendChanged} /></legend>
+    <Textarea aria-label="Delivery note" defaultValue="Saved" onChange={changed} onCommit={commit} />
   </fieldset>);
   const fieldset = view.container.querySelector("fieldset")!;
   const field = view.getByRole("textbox", {name: "Delivery note"}) as HTMLTextAreaElement;
@@ -117,10 +117,10 @@ it("restores text when a native fieldset is disabled during composition", () => 
 
   const legend = view.getByRole("textbox", {name: "Legend note"});
   fireEvent.input(legend, {target: {value: "Still editable"}});
-  expect(legendChanged).toHaveBeenCalledExactlyOnceWith("Still editable");
+  expect(legendChanged.mock.calls.map(([v]) => v)).toEqual(["Still editable"]);
 
   fieldset.disabled = false;
   fireEvent.input(field, {target: {value: "Fresh"}});
-  expect(changed).toHaveBeenCalledExactlyOnceWith("Fresh");
+  expect(changed.mock.calls.map(([v]) => v)).toEqual(["Fresh"]);
   expect(field.value).toBe("Fresh");
 });

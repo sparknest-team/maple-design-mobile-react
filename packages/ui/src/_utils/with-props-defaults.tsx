@@ -3,6 +3,7 @@ import {
   createElement,
   forwardRef,
   useMemo,
+  useSyncExternalStore,
   type ForwardRefExoticComponent,
   type PropsWithoutRef,
   type RefAttributes,
@@ -43,10 +44,23 @@ export function updatePropsDefaults<P extends object>(current: Partial<P>, next:
 export function withPropsDefaults<P extends object, R>(
   Component: ForwardRefExoticComponent<PropsWithoutRef<P> & RefAttributes<R>>,
   metadata: object,
-  configuration: { current: Partial<P>; identityKeys?: readonly (keyof P)[] } = { current: {} },
+  configuration: {
+    current: Partial<P>;
+    identityKeys?: readonly (keyof P)[];
+    listeners?: Set<() => void>;
+  } = { current: {} },
 ) {
+  const listeners = configuration.listeners ?? (configuration.listeners = new Set());
+  const subscribe = (listener: () => void) => {
+    listeners.add(listener);
+    return () => {
+      listeners.delete(listener);
+    };
+  };
+  const getSnapshot = () => configuration.current;
+
   const Wrapped = forwardRef<R, P>((props, ref) => {
-    const configured = configuration.current;
+    const configured = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
     const resolved = useMemo(() => resolvePropsDefaults<P>(props as Partial<P>, configured, configuration.identityKeys), [props, configured]);
     return createElement(Component, { ...resolved, ref } as PropsWithoutRef<P> &
       RefAttributes<R>);
@@ -54,6 +68,9 @@ export function withPropsDefaults<P extends object, R>(
   return Object.assign(Wrapped, {
     setPropsDefaults(next: Partial<P>) {
       configuration.current = updatePropsDefaults(configuration.current, next, metadata);
+      for (const listener of Array.from(listeners)) {
+        listener();
+      }
     },
   });
 }

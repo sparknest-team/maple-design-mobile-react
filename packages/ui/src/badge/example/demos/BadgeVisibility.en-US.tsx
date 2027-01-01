@@ -8,7 +8,7 @@ export default function BadgeVisibility() {
       <MpSpace wrap>
         <MpSwitch
           value={show}
-          onValueChange={(value) => setShow(value === true)}
+          onChange={(value) => setShow(value === true)}
           aria-label="Show badge"
         />
         <MpButton onClick={() => setContent((value) => value + 1)}>

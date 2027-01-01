@@ -8,7 +8,7 @@ export default function WithFormItem() {
     <MpSpace direction="column" size="lg">
       <MpForm model={{ alarm }}>
         <MpFormItem field="alarm" label="Alarm" required>
-          <MpTime value={alarm} onValueChange={setAlarm} format="HH:mm" placeholder="Select" clearable />
+          <MpTime value={alarm} onChange={setAlarm} format="HH:mm" placeholder="Select" clearable />
         </MpFormItem>
       </MpForm>
     </MpSpace>

@@ -13,9 +13,9 @@ export default function StepsBasic() {
         style={{ marginBottom: 16 }}
         options={statuses}
         value={status}
-        onValueChange={(value) => setStatus(value as StepStatus)}
+        onChange={(value) => setStatus(value as StepStatus)}
       />
-      <MpSteps aria-label="Release steps" modelValue={2} status={status}>
+      <MpSteps aria-label="Release steps" value={1} status={status}>
         <MpSteps.Step title="Submit" />
         <MpSteps.Step title="Review" />
         <MpSteps.Step title="Publish" />

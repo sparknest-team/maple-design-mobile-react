@@ -1,6 +1,6 @@
 ## API
 
-从 `@maple-design/ui-react/popup` 导入 `Popup`、`PopupProps`、`PopupInstance` 及类型 `PopupBeforeClose`、`PopupCloseReason`。样式入口为 `@maple-design/ui-react/popup/style`。
+从 `@maple-design/ui-react/popup` 导入 `Popup`、`PopupProps`、`PopupInstance` 及类型 `PopupPlacement`、`PopupCloseReason`。样式入口为 `@maple-design/ui-react/popup/style`。
 
 ### Popup Props
 
@@ -27,7 +27,7 @@
 | `overlayAnimationName` | 自定义遮罩进出场动画名称。 | `string` | - |
 | `unstyled` | 是否移除默认表面背景与圆角样式。 | `boolean` | `false` |
 | `loading` | 为 `true` 时暂停处理关闭请求并展示加载阻塞态。 | `boolean` | `false` |
-| `beforeClose` | 关闭前守卫，接收 `({ reason }, done, context)`；`reason` 可为 `'overlay'`、`'escape'`、`'route'`、`'swipe'`、`'close'`、`'api'` 或 `'model'`，`context.event` 携带原始触发事件。可返回布尔值、Promise 或调用 `done`。 | `PopupBeforeClose` | - |
+| `beforeClose` | 关闭前守卫，接收 `({ reason }, done, context)`；`reason` 可为 `'overlay'`、`'escape'`、`'route'`、`'swipe'`、`'close'`、`'api'` 或 `'model'`，`context.event` 携带原始触发事件。可返回布尔值、Promise 或调用 `done`。 | `PopupProps['beforeClose']` | - |
 | `safeAreaInsetTop` | 是否预留顶部安全区内边距。 | `boolean` | `false` |
 | `safeAreaInsetRight` | 是否预留右侧安全区内边距。 | `boolean` | `false` |
 | `safeAreaInsetBottom` | 是否预留底部安全区内边距。 | `boolean` | `false` |
@@ -68,7 +68,6 @@
 ```ts
 import {
   Popup,
-  type PopupBeforeClose,
   type PopupCloseReason,
   type PopupInstance,
   type PopupPlacement,

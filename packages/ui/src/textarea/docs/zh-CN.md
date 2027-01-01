@@ -4,7 +4,7 @@
 
 在弹窗底部点击清空会将草稿恢复为 `defaultValue`。确认后才保存，取消会保留原值。直接编辑模式默认清空为一个空字符串。两种模式都可以用 `emptyValue` 指定清空结果。
 
-可用 `onValueChange(value)` 更新受控值。直接输入时，它先于 `onChange` 触发；使用弹层编辑时，只有确认后的值才会传给父组件。
+可用 `onChange(value)` 更新受控值。直接输入时，它先于 `onChange` 触发；使用弹层编辑时，只有确认后的值才会传给父组件。
 
 父组件传入 `value` 后，移除该属性或将其设为 `undefined`，输入框会从空值开始非受控编辑。切换本身不会触发 `onChange`。
 
@@ -28,7 +28,7 @@ export default function DeliveryInstructions() {
     <MpForm model={{ deliveryNotes: notes }} onSubmit={() => setSubmitted(notes ?? "")}>
       <MpTextarea aria-label="配送备注" placeholder="请输入配送时间或门禁说明" hint={false}
         name="deliveryNotes" wrap="soft"
-        value={notes} onValueChange={setNotes} autoSize={{ minRows: 2, maxRows: 5 }}
+        value={notes} onChange={setNotes} autoSize={{ minRows: 2, maxRows: 5 }}
         maxLength={120} showWordLimit clearable
         wordLength={text => Array.from(text).length}
         wordSlice={(text, limit) => Array.from(text).slice(0, limit).join("")}
@@ -87,6 +87,6 @@ export default function HandoverNotes() {
 
 可用 `TextareaEmits` 标注输入回调，用 `TextareaSlots` 标注前后缀、清空图标和阅读内容。直接编辑时，`TextareaExpose` 类型的 `ref` 指向原生多行输入框。
 
-直接编辑时，若设置 `modelModifiers={{ trim: true }}` 且清空值为 `" reset "`，`onValueChange` 收到 `"reset"`，`onCommit` 收到清空操作的原值 `" reset "`。父组件接受新值后，再失焦不会重复提交。
+直接编辑时，若设置 `modelModifiers={{ trim: true }}` 且清空值为 `" reset "`，`onChange` 收到 `"reset"`，`onCommit` 收到清空操作的原值 `" reset "`。父组件接受新值后，再失焦不会重复提交。
 
 [API 参考](api.zh-CN.md)

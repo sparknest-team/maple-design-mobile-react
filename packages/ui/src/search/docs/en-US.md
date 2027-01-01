@@ -10,7 +10,7 @@ export default function FindStop() {
   const [stop, setStop] = useState("");
   const [reading, setReading] = useState(false);
   return <MpForm readPretty emptyText="No stop selected">
-    <MpCheckbox checked={reading} onValueChange={next => setReading(Boolean(next))}>Reading mode</MpCheckbox>
+    <MpCheckbox checked={reading} onChange={next => setReading(Boolean(next))}>Reading mode</MpCheckbox>
     <MpSearch readPretty={reading ? undefined : false} renderLabel={() => <strong>Search stops</strong>} recentSearches={history} editMode="popup" clearable
       onSearch={result => {
         setHistory(result.recentSearches);
@@ -29,6 +29,6 @@ Hiding a search inside React’s `Activity` cancels pending submissions. When sh
 
 Use `buttonProps={{ htmlType: "submit", form: "results" }}` to submit the associated form. For a link, pass `component: "a"` and `href`. Calling `event.preventDefault()` in the button’s `onClick` cancels the default action and the search.
 
-Use `onInput(text, event)` for live input, `onValueChange(value)` to accept the keyword, and `onChange(value, event)` for a committed edit. Cancel clears and commits once. In read mode, `renderRead({ value, text })` receives the accepted keyword, including `null` and its empty text representation.
+Use `onInput(text, event)` for live input, `onChange(value)` to accept the keyword, and `onChange(value, event)` for a committed edit. Cancel clears and commits once. In read mode, `renderRead({ value, text })` receives the accepted keyword, including `null` and its empty text representation.
 
 [API reference](api.en-US.md)

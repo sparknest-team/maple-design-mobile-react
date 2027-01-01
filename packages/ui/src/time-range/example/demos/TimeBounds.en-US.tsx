@@ -15,10 +15,10 @@ export default function TimeBounds() {
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%" }}>
       <p style={{ margin: 0 }}>Inclusive bounds: 10:30:38–10:31:02. Narrowing the bounds preserves the current model but prevents invalid confirmation.</p>
-      <MpCheckbox checked={narrow} onValueChange={v => setNarrow(v === true)}>Move minimum to 10:30:40</MpCheckbox>
+      <MpCheckbox checked={narrow} onChange={v => setNarrow(v === true)}>Move minimum to 10:30:40</MpCheckbox>
       <MpTimeRange
         value={value}
-        onValueChange={handleChange}
+        onChange={handleChange}
         inputEditable
         format="HH:mm:ss"
         min={min}
@@ -26,7 +26,7 @@ export default function TimeBounds() {
       />
       <MpTimeRangePicker
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         format="HH:mm:ss"
         min={min}
         max="10:31:02"

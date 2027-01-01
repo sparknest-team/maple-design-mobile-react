@@ -7,14 +7,14 @@ export default function NativeControls() {
 
   return <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12 }}>
     <p style={{ margin: 0 }}>Tab focuses; Space or Enter toggles. Disabled items are skipped; readonly items remain focusable.</p>
-    <MpCheckbox name="agreement" checked={value} onValueChange={next => setValue(next === true)}>
+    <MpCheckbox name="agreement" checked={value} onChange={next => setValue(next === true)}>
       Agreement: {value ? "accepted" : "not accepted"}
     </MpCheckbox>
     <MpCheckbox indeterminate aria-label="Partially selected" />
     <MpCheckbox defaultChecked readOnly>Readonly checked</MpCheckbox>
     <MpCheckbox disabled>Disabled</MpCheckbox>
     <MpCheckbox status="danger">Error state</MpCheckbox>
-    <MpCheckbox.Group name="permissions" aria-label="Permissions" max={2} value={choices} onValueChange={setChoices}
+    <MpCheckbox.Group name="permissions" aria-label="Permissions" max={2} value={choices} onChange={setChoices}
       options={[
         { label: "Read", value: "read" },
         { label: "Edit", value: "edit" },

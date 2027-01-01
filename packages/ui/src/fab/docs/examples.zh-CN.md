@@ -34,7 +34,7 @@
 
 ### 触发方式
 
-<demo src="../example/demos/FabTrigger.zh-CN.tsx"></demo>
+<demo src="../example/demos/TriggerMode.zh-CN.tsx"></demo>
 
 ### 动作菜单弹出方向
 

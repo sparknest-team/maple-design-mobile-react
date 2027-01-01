@@ -13,10 +13,10 @@ function finishTransition(wheel: Element) {
 }
 
 it.each(["settle", "cancel"] as const)("publishes both columns only after intervening motion ends (%s)", outcome => {
-  const change = vi.fn(), valueChange = vi.fn();
+  const change = vi.fn();
   const first = [{text:"Morning"}, {text:"Afternoon"}];
   const second = [{text:"Standard"}, {text:"Express"}];
-  const view = render(<Picker columns={[first, second]} onChange={change} onValueChange={valueChange} />);
+  const view = render(<Picker columns={[first, second]} onChange={change} />);
   const [delivery, speed] = view.getAllByRole("listbox");
   const afternoon = view.getByRole("option", {name:"Afternoon"});
   fireEvent.click(afternoon);
@@ -28,33 +28,29 @@ it.each(["settle", "cancel"] as const)("publishes both columns only after interv
   finishTransition(delivery!.firstElementChild!);
   expect(afternoon.getAttribute("aria-selected")).toBe("true");
   expect(change).not.toHaveBeenCalled();
-  expect(valueChange).not.toHaveBeenCalled();
 
   if (outcome === "settle") finishTransition(speed!.firstElementChild!);
   else fireEvent.touchCancel(speed!, {touches:[]});
   const index = outcome === "settle" ? 1 : 0;
   const values = ["Afternoon", second[index]!.text];
   expect(change).toHaveBeenCalledExactlyOnceWith(values, [1, index], [first[1], second[index]]);
-  expect(valueChange).toHaveBeenCalledExactlyOnceWith(values);
 });
 
 it.each(["parent", "child"] as const)("retires the old cascade branch when the %s wheel finishes first", first => {
-  const change = vi.fn(), publish = vi.fn();
+  const change = vi.fn();
   const children = [{text:"Default"}, {text:"Alternative"}];
   const columns = [{text:"North",children}, {text:"South",children}];
-  const view = render(<Picker cascade columns={columns} onChange={change} onValueChange={publish} />);
+  const view = render(<Picker cascade columns={columns} onChange={change} />);
   const [parent, child] = view.getAllByRole("listbox").map(list => list.firstElementChild!);
   fireEvent.click(view.getByRole("option", {name:"South"}));
   fireEvent.click(view.getByRole("option", {name:"Alternative"}));
   if (first === "child") finishTransition(child!);
   expect(change).not.toHaveBeenCalled();
-  expect(publish).not.toHaveBeenCalled();
   act(() => {
     finishTransition(parent!);
     finishTransition(child!);
   });
   expect(change).toHaveBeenCalledExactlyOnceWith(["South","Default"], [1,0], [columns[1],children[0]]);
-  expect(publish).toHaveBeenCalledExactlyOnceWith(["South","Default"]);
   expect(view.getByRole("option", {name:"Default"}).getAttribute("aria-selected")).toBe("true");
 });
 
@@ -111,7 +107,7 @@ it("retains cascading candidates until an external value changes",()=>{
 it.each([false, true])("restarts wheel selection from the current model when revealed (controlled=%s)", controlled => {
   const columns = [[{text:"Standard"}, {text:"Express"}]];
   const initial = ["Standard"];
-  const change = vi.fn(), valueChange = vi.fn(), confirm = vi.fn();
+  const change = vi.fn(), confirm = vi.fn();
   const picker = createRef<PickerInstance>();
   function Host({mode, confirmOnReveal=false}: {mode: "visible" | "hidden"; confirmOnReveal?: boolean}) {
     useLayoutEffect(() => {
@@ -119,13 +115,13 @@ it.each([false, true])("restarts wheel selection from the current model when rev
     }, [confirmOnReveal]);
     return <Activity mode={mode}>
       <Picker ref={picker} columns={columns} value={controlled ? initial : undefined} defaultValue={initial}
-        onChange={change} onValueChange={valueChange} onConfirm={confirm} confirmButtonText="Apply" />
+        onChange={change} onConfirm={confirm} confirmButtonText="Apply" />
     </Activity>;
   }
   const view = render(<Host mode="visible" />);
   fireEvent.keyDown(view.getByRole("listbox"), {key:"End"});
   expect(view.getByRole("option", {name:"Express"}).getAttribute("aria-selected")).toBe("true");
-  expect(valueChange).toHaveBeenCalledExactlyOnceWith(["Express"]);
+  expect(change.mock.calls[0]?.[0]).toEqual(["Express"]);
 
   view.rerender(<Host mode="hidden" />);
   view.rerender(<Host mode="visible" confirmOnReveal />);
@@ -133,7 +129,6 @@ it.each([false, true])("restarts wheel selection from the current model when rev
   const expected = controlled ? "Standard" : "Express";
   expect(view.getByRole("option", {name:expected}).getAttribute("aria-selected")).toBe("true");
   expect(change).toHaveBeenCalledTimes(1);
-  expect(valueChange).toHaveBeenCalledTimes(1);
   expect(confirm).toHaveBeenCalledExactlyOnceWith([expected], [controlled ? 0 : 1], [columns[0]![controlled ? 0 : 1]]);
   fireEvent.click(view.getByRole("button", {name:"Apply"}));
   expect(confirm.mock.calls[1]?.[0]).toEqual([expected]);
@@ -144,10 +139,10 @@ it.each(["value", "columns"] as const)("retires an unchanged wheel when the exte
   const second = [{ text: "X" }, { text: "Y" }];
   const columns = [first, second];
   const value = ["A", "X"];
-  const change = vi.fn(), publish = vi.fn(), confirm = vi.fn();
+  const change = vi.fn(), confirm = vi.fn();
   const ref = createRef<PickerInstance>();
   const picker = (choices: typeof columns, selected: typeof value) => <Picker
-    ref={ref} columns={choices} value={selected} onChange={change} onValueChange={publish} onConfirm={confirm} />;
+    ref={ref} columns={choices} value={selected} onChange={change} onConfirm={confirm} />;
   const { getAllByRole, getByRole, rerender } = render(picker(columns, value));
   const wheel = getAllByRole("listbox")[0].firstElementChild as HTMLElement;
 
@@ -163,7 +158,6 @@ it.each(["value", "columns"] as const)("retires an unchanged wheel when the exte
   act(() => ref.current!.confirm());
 
   expect(change).not.toHaveBeenCalled();
-  expect(publish).not.toHaveBeenCalled();
   expect(confirm.mock.lastCall?.[0]).toEqual(["A", source === "value" ? "Y" : "Replacement"]);
 });
 it("retires imperative actions while the dynamic popup is closed and forwards Escape close requests",()=>{
@@ -214,20 +208,18 @@ it("keeps saved instance methods in sync with the current region, popup and moun
   expect(cancel).toHaveBeenCalledTimes(1);
 });
 
-it("requests the selected values after change and retains the candidate", () => {
+it("requests the selected values via onChange and retains the candidate", () => {
   const events: string[] = [];
   const view = render(<Picker value={["A"]} columns={[{text:"A"},{text:"B"}]}
-    onChange={(values, indexes) => events.push("change " + values[0] + " " + indexes[0])}
-    onValueChange={values => events.push("value " + values[0])} />);
+    onChange={(values, indexes) => events.push("change " + values[0] + " " + indexes[0])} />);
   fireEvent.keyDown(view.getByRole("listbox"), {key:"End"});
-  expect(events).toEqual(["change B 1", "value B"]);
+  expect(events).toEqual(["change B 1"]);
   expect(view.getByRole("option", {name:"B"}).getAttribute("aria-selected")).toBe("true");
 });
 
 it("keeps the newer keyboard selection made during a change notification", () => {
   const changes: string[] = [];
-  const publish = vi.fn();
-  const view = render(<Picker columns={[{ text: "A" }, { text: "B" }]} onValueChange={publish}
+  const view = render(<Picker columns={[{ text: "A" }, { text: "B" }]}
     onChange={([value]) => {
       changes.push(String(value));
       if (value === "B") {
@@ -236,7 +228,6 @@ it("keeps the newer keyboard selection made during a change notification", () =>
     }} />);
   fireEvent.keyDown(view.getByRole("listbox"), { key: "End" });
   expect(changes).toEqual(["B", "A"]);
-  expect(publish).toHaveBeenCalledExactlyOnceWith(["A"]);
   expect(view.getByRole("option", { name: "A" }).getAttribute("aria-selected")).toBe("true");
 });
 
@@ -244,7 +235,7 @@ it("advances and confirms the latest selection within one batch", () => {
   const columns = [{ text: "A" }, { text: "B" }, { text: "C" }];
   const ref = createRef<PickerInstance>();
   const publish = vi.fn(), confirm = vi.fn();
-  const view = render(<Picker ref={ref} columns={columns} onValueChange={publish} onConfirm={confirm} />);
+  const view = render(<Picker ref={ref} columns={columns} onChange={publish} onConfirm={confirm} />);
   const list = view.getByRole("listbox");
 
   act(() => {
@@ -253,14 +244,14 @@ it("advances and confirms the latest selection within one batch", () => {
     ref.current!.confirm();
   });
 
-  expect(publish.mock.calls).toEqual([[["B"]], [["C"]]]);
+  expect(publish.mock.calls.map(([values]) => values)).toEqual([["B"], ["C"]]);
   expect(confirm).toHaveBeenCalledExactlyOnceWith(["C"], [2], [columns[2]]);
 });
 
-it("discards the model update when change synchronously replaces the columns", () => {
+it("does not emit duplicate updates when change synchronously replaces the columns", () => {
   const publish = vi.fn();
-  const view = render(<Picker columns={[{text:"A"},{text:"B"}]} onValueChange={publish}
-    onChange={() => flushSync(() => view.rerender(<Picker columns={[{text:"Replacement"}]} onValueChange={publish} />))} />);
+  const view = render(<Picker columns={[{text:"A"},{text:"B"}]}
+    onChange={() => flushSync(() => view.rerender(<Picker columns={[{text:"Replacement"}]} onChange={publish} />))} />);
   fireEvent.keyDown(view.getByRole("listbox"), {key:"End"});
   expect(publish).not.toHaveBeenCalled();
   expect(view.getByRole("option", {name:"Replacement"}).getAttribute("aria-selected")).toBe("true");
@@ -293,13 +284,13 @@ it("reconciles visible columns and wheel sizing without losing retained candidat
 it.each(["height", "visible count", "column count"] as const)("centers an animated candidate silently after a %s change", resized => {
   const columns = [[{ text: "A" }, { text: "B" }, { text: "C" }], [{ text: "X" }, { text: "Y" }]];
   const value = ["A", "X"];
-  const change = vi.fn(), publish = vi.fn(), confirm = vi.fn();
+  const change = vi.fn(), confirm = vi.fn();
   const ref = createRef<PickerInstance>();
   const picker = (resize = false) => <Picker ref={ref} columns={columns} value={value}
     optionHeight={resize && resized === "height" ? 88 : 44}
     optionCount={resize && resized === "visible count" ? 8 : 6}
     columnsCount={resize && resized === "column count" ? 1 : 2}
-    onChange={change} onValueChange={publish} onConfirm={confirm} />;
+    onChange={change} onConfirm={confirm} />;
   const view = render(picker());
   const list = view.getAllByRole("listbox")[0];
   const wheel = list.firstElementChild as HTMLElement;
@@ -319,7 +310,6 @@ it.each(["height", "visible count", "column count"] as const)("centers an animat
   act(() => ref.current!.confirm());
   expect(view.getByRole("option", { name: "C" }).getAttribute("aria-selected")).toBe("true");
   expect(change).not.toHaveBeenCalled();
-  expect(publish).not.toHaveBeenCalled();
   expect(confirm.mock.lastCall?.[0]).toEqual(resized === "column count" ? ["C"] : ["C", "Y"]);
 });
 
@@ -344,13 +334,13 @@ it.each([false, true])("keeps a touch-scrolled disabled row unconfirmable (reduc
     { text: "Noon", value: 1, unavailable: true },
     { text: "Evening", value: 2 },
   ];
-  const change = vi.fn(), publish = vi.fn(), confirm = vi.fn(), cancel = vi.fn();
+  const change = vi.fn(), confirm = vi.fn(), cancel = vi.fn();
   const ref = createRef<PickerInstance>();
   const now = vi.spyOn(window.performance, "now").mockReturnValue(100);
   vi.stubGlobal("matchMedia", () => Object.assign(new EventTarget(), { matches: reducedMotion }));
   try {
     const view = render(<Picker ref={ref} columns={options} fieldNames={fieldNames} confirmButtonText="Save"
-      onChange={change} onValueChange={publish} onConfirm={confirm} onCancel={cancel} />);
+      onChange={change} onConfirm={confirm} onCancel={cancel} />);
     const list = view.getByRole("listbox");
     const wheel = list.firstElementChild!;
     fireEvent.click(view.getByRole("option", { name: "Noon" }));
@@ -361,11 +351,10 @@ it.each([false, true])("keeps a touch-scrolled disabled row unconfirmable (reduc
     now.mockReturnValue(450);
     fireEvent.touchMove(list, { touches: [{ identifier: 1, clientY: 100 }] });
     fireEvent.touchEnd(list, { touches: [] });
-    expect(publish).toHaveBeenCalledTimes(reducedMotion ? 1 : 0);
+    expect(change).toHaveBeenCalledTimes(reducedMotion ? 1 : 0);
     finishTransition(wheel);
     finishTransition(wheel);
     expect(change).toHaveBeenCalledExactlyOnceWith([1], [1], [options[1]]);
-    expect(publish).toHaveBeenCalledExactlyOnceWith([1]);
     expect(view.getByRole("button", { name: "Save" })).toHaveProperty("disabled", true);
     expect(list.hasAttribute("aria-activedescendant")).toBe(false);
     act(() => ref.current?.confirm());

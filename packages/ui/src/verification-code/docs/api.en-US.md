@@ -48,7 +48,6 @@ Always use strings to preserve leading zeros. Every native cell input declares `
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | First callback invoked with the updated code string. |
 | `onChange` | `(value: string \| null) => void` | Invoked when the code string changes. |
 | `onInput` | `(character: string, index: number, event: Event) => void` | Invoked on cell character input with the character, zero-based cell `index` and native event. |
 | `onPaste` | `(value: string, event: ClipboardEvent) => void` | Invoked when pasted clipboard text is processed. |
@@ -70,24 +69,16 @@ Always use strings to preserve leading zeros. Every native cell input declares `
 ```ts
 import {
   VerificationCode,
-  type VerificationCodeAlign,
   type VerificationCodeEmits,
   type VerificationCodeExpose,
-  type VerificationCodeFormatter,
   type VerificationCodeInstance,
   type VerificationCodeProps,
-  type VerificationCodeSeparator,
   type VerificationCodeSlots,
-  type VerificationCodeType,
-  type VerificationCodeVariant,
 } from '@maple-design/ui-react'
 ```
 
 ```ts
-export type VerificationCodeAlign = "start" | "center" | "end"
-export type VerificationCodeVariant = InputProps["variant"]
 export type VerificationCodeInstance = VerificationCodeExpose
-export type VerificationCodeType = "digit" | "text" | "alphanumeric"
 ```
 
 ## CSS Variables

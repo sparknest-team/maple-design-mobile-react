@@ -17,7 +17,7 @@ export default function FabStatus() {
         aria-label="主题色"
         options={[...options]}
         value={status}
-        onValueChange={(value) => setStatus(value as typeof status)}
+        onChange={(value) => setStatus(value as typeof status)}
       />
       <div
         style={{

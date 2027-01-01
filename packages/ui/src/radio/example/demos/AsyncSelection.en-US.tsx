@@ -68,7 +68,7 @@ export default function AsyncSelection() {
 
   return <MpSpace className="radio-async-demo" direction="column">
     <p>Values survive loading and removing options:{value}</p>
-    <MpCheckbox editMode="direct" checked={manual} onValueChange={next => {
+    <MpCheckbox editMode="direct" checked={manual} onChange={next => {
       setManual(next === true);
       remove();
     }}>Manual responses / Manual responses</MpCheckbox>
@@ -81,8 +81,8 @@ export default function AsyncSelection() {
       <MpButton size="sm" disabled={!pending} onClick={() => settle(true)}>Resolve newest load</MpButton>
     </MpSpace>
     <p aria-live="polite">{loading ? "Loading. Remove the options before completion to cancel this request." : "Loading preserves the current selection and keyboard focus."}</p>
-    <MpRadio.Group editMode="direct" value={value} onValueChange={setValue} options={options}
-      onChange={() => setChanges(count => count + 1)} />
+    <MpRadio.Group editMode="direct" value={value} options={options}
+      onChange={next => { setValue(next); setChanges(count => count + 1); }} />
     <p>User changes: {changes}</p>
     <p role="status">Applied: {applied} · Ignored: {ignored} · Pending: {pending}</p>
   </MpSpace>;

@@ -83,14 +83,14 @@ export default function ProjectList({ detailHref }: { detailHref?: (id: string) 
         aria-label="Search stations"
         value={keyword}
         placeholder="Search station name, ID, or owner"
-        onValueChange={(val) => setKeyword(val ?? "")}
+        onChange={(val) => setKeyword(val ?? "")}
       />
 
       <MpTabs
         value={activeTab}
         tabListAriaLabel="Station status"
         hideContent
-        onValueChange={(val) => setActiveTab(String(val))}
+        onChange={(val) => setActiveTab(String(val))}
       >
         <MpTabPane name="all" title="All" />
         <MpTabPane name="Online" title="Online" />
@@ -161,7 +161,7 @@ export default function ProjectList({ detailHref }: { detailHref?: (id: string) 
                 value={draft.name}
                 variant="standard"
                 placeholder="Enter station name"
-                onValueChange={(val) => setDraft({ ...draft, name: val ?? "" })}
+                onChange={(val) => setDraft({ ...draft, name: val ?? "" })}
               />
             </MpFormItem>
             <MpFormItem label="Region">
@@ -175,7 +175,7 @@ export default function ProjectList({ detailHref }: { detailHref?: (id: string) 
                   { label: "East", value: "East" },
                   { label: "South", value: "South" },
                 ]}
-                onValueChange={(val) => setDraft({ ...draft, region: String(val ?? "East") })}
+                onChange={(val) => setDraft({ ...draft, region: String(val ?? "East") })}
               />
             </MpFormItem>
           </MpForm>

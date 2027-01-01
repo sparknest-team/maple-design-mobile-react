@@ -16,17 +16,17 @@ export default function UploadProgress() {
             min={0}
             max={100}
             value={percent}
-            onValueChange={next => {
+            onChange={next => {
               if (typeof next === "number") setPercent(next);
             }}
           />
         </MpFormItem>
       </MpForm>
       <MpSpace wrap>
-        <MpCheckbox checked={waiting} onValueChange={next => setWaiting(next === true)}>
+        <MpCheckbox checked={waiting} onChange={next => setWaiting(next === true)}>
           等待上传大小
         </MpCheckbox>
-        <MpCheckbox checked={large} onValueChange={next => setLarge(next === true)}>
+        <MpCheckbox checked={large} onChange={next => setLarge(next === true)}>
           放大进度环
         </MpCheckbox>
       </MpSpace>

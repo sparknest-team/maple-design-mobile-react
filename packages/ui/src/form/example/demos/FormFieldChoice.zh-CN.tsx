@@ -48,23 +48,23 @@ export default function FormFieldChoice() {
         <MpForm.Item layout="vertical" label="字段展示方式">
           <MpRadioGroup aria-label="字段展示方式" options={presentations}
             variant="enclosed" size="sm" value={editMode} editMode="direct"
-            onValueChange={mode => {
+            onChange={mode => {
               if (mode === "direct" || mode === "popup") setEditMode(mode);
             }}/>
         </MpForm.Item>
         <MpForm model={model} editMode={editMode}>
           <MpForm.Item field="enabled" label="启用">
-            <MpSwitch value={model.enabled} onValueChange={enabled => setModel(previous => ({ ...previous, enabled: enabled === true }))}/>
+            <MpSwitch value={model.enabled} onChange={enabled => setModel(previous => ({ ...previous, enabled: enabled === true }))}/>
           </MpForm.Item>
           <MpForm.Item field="agreed" label="确认状态">
-            <MpCheckbox checked={model.agreed} onValueChange={agreed => setModel(previous => ({ ...previous, agreed: agreed === true }))}>已阅读说明</MpCheckbox>
+            <MpCheckbox checked={model.agreed} onChange={agreed => setModel(previous => ({ ...previous, agreed: agreed === true }))}>已阅读说明</MpCheckbox>
           </MpForm.Item>
           <MpForm.Item field="teams" label="协作部门">
             <MpCheckboxGroup options={teams} value={model.teams}
-              onValueChange={value => setModel(previous => ({ ...previous, teams: value ?? [] }))}/>
+              onChange={value => setModel(previous => ({ ...previous, teams: value ?? [] }))}/>
           </MpForm.Item>
           <MpForm.Item field="role" label="所属部门">
-            <MpRadioGroup options={teams} value={model.role} onValueChange={role => setModel(previous => ({ ...previous, role }))}/>
+            <MpRadioGroup options={teams} value={model.role} onChange={role => setModel(previous => ({ ...previous, role }))}/>
           </MpForm.Item>
         </MpForm>
         <pre aria-label="当前模型" style={outputStyle}>{JSON.stringify(model, null, 2)}</pre>

@@ -29,17 +29,17 @@ it.each([
 it("requests controlled closure only once and follows the owner's open state when enabled", () => {
   const first = vi.fn(), second = vi.fn(), change = vi.fn();
   const view = render(<Time editMode="direct" open value="09:00" format="HH:mm"
-    onOpenChange={first} onValueChange={change} />);
+    onOpenChange={first} onChange={change} />);
   view.rerender(<Time editMode="direct" open disabled value="09:00" format="HH:mm"
-    onOpenChange={first} onValueChange={change} />);
+    onOpenChange={first} onChange={change} />);
   expect(view.queryByRole("dialog")).toBeNull();
   expect(first).toHaveBeenCalledExactlyOnceWith(false);
   view.rerender(<Time editMode="direct" open disabled value="09:00" format="HH:mm"
-    onOpenChange={second} onValueChange={change} />);
+    onOpenChange={second} onChange={change} />);
   expect(second).not.toHaveBeenCalled();
 
   view.rerender(<Time editMode="direct" open value="09:00" format="HH:mm"
-    onOpenChange={second} onValueChange={change} />);
+    onOpenChange={second} onChange={change} />);
   expect(view.getByRole("dialog")).toBeTruthy();
   expect(change).not.toHaveBeenCalled();
 });
@@ -50,7 +50,7 @@ it.each([
   ["TimeRange", true],
 ] as const)("discards %s picker and text drafts when the native fieldset becomes disabled", async (_, range) => {
   const open = vi.fn(), update = vi.fn();
-  const props = { editMode: "direct", format: "HH:mm", inputEditable: true, disableConfirm: false, onOpenChange: open, onValueChange: update } as const;
+  const props = { editMode: "direct", format: "HH:mm", inputEditable: true, disableConfirm: false, onOpenChange: open, onChange: update } as const;
   const view = render(<fieldset>
     {range ? <TimeRange {...props} defaultValue={["09:00", "11:00"]} /> : <Time {...props} defaultValue="09:00" />}
   </fieldset>);
@@ -89,7 +89,7 @@ it.each([
   openPicker();
   chooseNextMinute();
   fireEvent.click(confirm());
-  expect(update).toHaveBeenCalledExactlyOnceWith(restoredValue);
+  expect(update.mock.calls.map(([v]) => v)).toEqual([restoredValue]);
 });
 
 it("honors the native first-legend exception and the owner's open state", async () => {
@@ -119,7 +119,7 @@ it.each([
   ["Time", "replace", false], ["TimeRange", "replace", true],
   ["Time", "unmount", false], ["TimeRange", "unmount", true],
 ] as const)("cancels a %s clear when emptyValue triggers %s (range=%s)", async (_, action, range) => {
-  const update = vi.fn(), change = vi.fn(), clear = vi.fn();
+  const change = vi.fn(), clear = vi.fn();
   let owner: HTMLFieldSetElement;
   let first = true;
   function Owner() {
@@ -127,7 +127,7 @@ it.each([
     const [visible, setVisible] = useState(true);
     const props = {
       editMode:"direct", clearable:true, format:"HH:mm",
-      onValueChange:update, onChange:change, onClear:clear,
+      onChange:change, onClear:clear,
       emptyValue:() => {
         if (first) {
           first = false;
@@ -146,7 +146,6 @@ it.each([
   const view = render(<Owner />);
   const clearButton = () => view.getByRole("button", {name:/^清空$|^清除$|^Clear$/i});
   await act(async () => { fireEvent.click(clearButton()); });
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   expect(clear).not.toHaveBeenCalled();
 
@@ -155,7 +154,6 @@ it.each([
   const input = view.getAllByRole("combobox")[0] as HTMLInputElement;
   expect(input.value).toBe(action === "replace" ? "10:30" : "09:00");
   fireEvent.click(clearButton());
-  expect(update).toHaveBeenCalledExactlyOnceWith(null);
   expect(change.mock.calls.map(([next]) => next)).toEqual([null]);
   expect(clear).toHaveBeenCalledOnce();
 });

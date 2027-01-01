@@ -8,13 +8,13 @@ export default function DemoLoading() {
         <MpFormItem label="Loading">
           <MpSwitch
             value={busy}
-            onValueChange={(next) => setBusy(next === true)}
+            onChange={(next) => setBusy(next === true)}
           />
         </MpFormItem>
         <MpFormItem label="Default">
           <MpInput
             value={value}
-            onValueChange={(next) => setValue(next ?? "")}
+            onChange={(next) => setValue(next ?? "")}
             loading={busy}
             placeholder="Editable while loading"
             loadingMode="default"
@@ -23,7 +23,7 @@ export default function DemoLoading() {
         <MpFormItem label="Line">
           <MpInput
             value={value}
-            onValueChange={(next) => setValue(next ?? "")}
+            onChange={(next) => setValue(next ?? "")}
             loading={busy}
             placeholder="Editable while loading"
             loadingMode="line"

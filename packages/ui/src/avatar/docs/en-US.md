@@ -59,6 +59,10 @@ export default function ProfileImageFallback() {
 }
 ```
 
+## Dynamic presigned avatars and 403 refresh
+
+When profile photos are hosted in private OSS / S3 buckets, pass `resolveUrl` while keeping `imageUrl` as a plain string: an initial short-lived `imageUrl` renders immediately with zero extra requests and retries once via `resolveUrl` if loading fails, while omitting `imageUrl` displays the loading placeholder and resolves the signed URL on mount (or when entering the viewport with `lazy`).
+
 ## Default props
 
 The package root and avatar entry export `avatarProps` and `avatarGroupProps`. For example, `avatarProps.shape.validator("square")` returns true. Configure standalone avatars with `Avatar.setPropsDefaults` and group shape, size or visible count with `Avatar.Group.setPropsDefaults`.

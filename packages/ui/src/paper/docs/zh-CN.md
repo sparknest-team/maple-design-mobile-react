@@ -14,7 +14,7 @@ export default function DeliverySummary() {
   const [count, setCount] = useState(0);
   return (
     <section>
-      <MpCheckbox checked={bordered} onValueChange={next => setBordered(next === true)}>显示边框</MpCheckbox>
+      <MpCheckbox checked={bordered} onChange={next => setBordered(next === true)}>显示边框</MpCheckbox>
       <MpPaper bordered={bordered} elevation={2} radius="12" width="min(100%, 24rem)" ripple>
         <h3>配送摘要</h3>
         <MpButton htmlType="button" onClick={() => setCount(value => value + 1)}>添加包裹</MpButton>

@@ -15,7 +15,8 @@ import { FormFieldContext, useFormErrorDescription } from "../form/context";
 import { InputFeedback } from "../input/InputFeedback";
 import { Tag, type TagProps } from "../tag";
 import { presentations } from "./presentations";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { fieldDefaults } from "../locale/defaults/field";
+import { useI18n } from "../locale/runtime";
 import type { EditorOptions, FieldEditorHandle } from "../_components/FieldEditor";
 
 export type { CascaderTriggerOptions } from "./presentations";
@@ -82,7 +83,7 @@ function DirectMenu({ render, id, commitSelection, canInteract, query, listId, a
 }
 
 export function DirectCascader(props: DirectProps) {
-  const { t } = useI18n();
+  const { t } = useI18n(fieldDefaults);
   const { feedbackStatus } = useContext(FormFieldContext);
   const { describe } = useFormErrorDescription();
   const referenceNames = { ...props.names, "aria-describedby": describe(props.names["aria-describedby"]) };

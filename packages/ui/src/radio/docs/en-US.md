@@ -22,7 +22,7 @@ export default function DeliverySpeed() {
 
 ## Selection and keyboard navigation
 
-Use `value` and `onChange` on the group to control the selected option. Use `defaultValue` to initialize an uncontrolled group. A standalone Radio uses `modelValue` for the current selection and `value` to identify its option. Options can be strings, finite numbers or booleans. A group with a `name` submits the selected native input with the form.
+Use `value` and `onChange` on the group to control the selected option. Use `defaultValue` to initialize an uncontrolled group. A standalone Radio uses `checked` (`defaultChecked` when uncontrolled) for its checked state and `value` to identify its option. Options can be strings, finite numbers or booleans. A group with a `name` submits the selected native input with the form.
 
 Tab enters the group at the selected enabled option, or at the first enabled option when the selection is absent. Arrow keys move in the rendered order and wrap at either end. Left and right follow the reading direction. Home and End move to the first and last enabled options. Read-only options can receive focus. The native input owns the checked state.
 
@@ -67,7 +67,7 @@ An item joins its enclosing group by default. Set `disabled={false}`, `readOnly=
 
 Pass `uninjectGroupContext` on the first render for an item that manages its selection independently and inherits state directly from the form. Membership is determined at mount. To switch modes, change the item’s React `key` to remount it.
 
-Use `onValueChange` to update the controlled value. It receives the proposed value before `onChange`.
+Use `onChange` to update the controlled value. It receives the proposed value before `onChange`.
 
 ## Read-only and asynchronous options
 

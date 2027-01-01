@@ -18,7 +18,7 @@ export default function TabBarGuard() {
       <MpTabBar
         aria-label="Application navigation"
         value={active}
-        onValueChange={setActive}
+        onChange={setActive}
         beforeChange={beforeChange}
       >
         <MpTabBar.Item label="Home" />

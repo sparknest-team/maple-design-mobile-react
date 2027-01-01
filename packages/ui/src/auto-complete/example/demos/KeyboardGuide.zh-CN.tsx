@@ -10,7 +10,7 @@ export default function KeyboardGuide() {
       <label htmlFor={inputId}>前端框架</label>
       <MpAutoComplete
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         options={options}
         id={inputId}
         aria-describedby={helpId}

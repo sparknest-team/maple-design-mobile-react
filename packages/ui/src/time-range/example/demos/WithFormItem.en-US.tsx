@@ -8,7 +8,7 @@ export default function WithFormItem() {
     <MpSpace direction="column" size="lg">
       <MpForm model={{ period }}>
         <MpFormItem field="period" label="Time slot" required>
-          <MpTimeRange value={period} onValueChange={setPeriod} format="HH:mm" placeholder="Please select" clearable />
+          <MpTimeRange value={period} onChange={setPeriod} format="HH:mm" placeholder="Please select" clearable />
         </MpFormItem>
       </MpForm>
     </MpSpace>

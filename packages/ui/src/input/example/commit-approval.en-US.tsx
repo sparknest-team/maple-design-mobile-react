@@ -6,7 +6,7 @@ export default function InputCommit() {
     <MpSpace direction="column">
       <MpInput
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         editMode="popup"
         clearable
         emptyValue={null}

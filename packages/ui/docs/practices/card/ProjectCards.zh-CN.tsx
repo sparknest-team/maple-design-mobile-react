@@ -66,7 +66,7 @@ export default function ProjectCards({ detailHref }: { detailHref?: (id: string)
         aria-label="搜索终端"
         value={keyword}
         placeholder="搜索终端名称或编号"
-        onValueChange={(val) => setKeyword(val ?? "")}
+        onChange={(val) => setKeyword(val ?? "")}
       />
 
       <MpRadioGroup
@@ -79,7 +79,7 @@ export default function ProjectCards({ detailHref }: { detailHref?: (id: string)
           { label: "重点关注", value: "star" },
           { label: "高负载", value: "高负载" },
         ]}
-        onValueChange={(val) => setFilter(String(val ?? "all"))}
+        onChange={(val) => setFilter(String(val ?? "all"))}
       />
 
       {filtered.length === 0 ? (

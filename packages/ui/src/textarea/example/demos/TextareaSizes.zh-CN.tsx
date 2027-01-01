@@ -17,7 +17,7 @@ export default function TextareaSizes() {
           </div>
           <MpTextarea
             value={values[size] ?? ""}
-            onValueChange={(next) =>
+            onChange={(next) =>
               setValues((previous) => ({ ...previous, [size]: next ?? "" }))
             }
             rows={2}

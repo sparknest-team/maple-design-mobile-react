@@ -22,7 +22,7 @@ export default function CrossPageOrders() {
       <MpCheckbox
         checked={single}
         editMode="direct"
-        onValueChange={(value) => {
+        onChange={(value) => {
           setSingle(value === true);
           setSelected([]);
         }}

@@ -7,21 +7,23 @@ const photos = [
 ];
 
 export default function PhotoAutoplay() {
-  const [current, setCurrent] = useState(1);
+  const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [changes, setChanges] = useState(0);
 
   return (
     <section>
       <MpCheckbox checked={playing} onChange={value => setPlaying(value === true)} editMode="direct">自动播放</MpCheckbox>
-      <p role="status">当前页：{current}；切换次数：{changes}</p>
+      <p role="status">当前页：{current + 1}；切换次数：{changes}</p>
       <MpCarousel
         aria-label="照片轮播"
         value={current}
-        onValueChange={setCurrent}
         autoPlay={playing ? 2000 : false}
         onFocus={() => setPlaying(false)}
-        onChange={() => setChanges(count => count + 1)}
+        onChange={next => {
+          setCurrent(next);
+          setChanges(count => count + 1);
+        }}
         style={{ height: 180 }}
       >
         {photos.map((src, index) => (

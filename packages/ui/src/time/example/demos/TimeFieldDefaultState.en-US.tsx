@@ -10,7 +10,7 @@ export default function TimeFieldDefaultState() {
       <p style={{ margin: 0 }}>Uncontrolled initial value</p>
       <MpTime defaultValue="09:00" format="HH:mm" clearable />
       <p style={{ margin: 0 }}>Controlled value and visibility</p>
-      <MpTime value={value} onValueChange={setValue} open={open} onOpenChange={setOpen} format="HH:mm" clearable />
+      <MpTime value={value} onChange={setValue} open={open} onOpenChange={setOpen} format="HH:mm" clearable />
       <span>{value === undefined ? "undefined" : String(value ?? "")} / {String(open)}</span>
     </MpSpace>
   );

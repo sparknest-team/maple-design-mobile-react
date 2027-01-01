@@ -116,7 +116,7 @@ Date 对象和毫秒时间戳按本地时间显示。编辑后按 Enter，查看
 
 </details>
 
-本组件支持 `editMode`，字段 > FormItem > Form 逐层继承；未指定时为 `popup`，点击值区域打开编辑面板。支持值：`direct / popup`。非 `direct` 编辑模式通过字段值入口打开编辑面板，并维护单份草稿；确认后才通过 `onValueChange` 提交，取消、重置或启用 `readPretty` 时丢弃草稿。
+本组件支持 `editMode`，字段 > FormItem > Form 逐层继承；未指定时为 `popup`，点击值区域打开编辑面板。支持值：`direct / popup`。非 `direct` 编辑模式通过字段值入口打开编辑面板，并维护单份草稿；确认后才通过 `onChange` 提交，取消、重置或启用 `readPretty` 时丢弃草稿。
 
 需要校验保存操作时使用 `beforeCommit`。校验失败会保留编辑状态。
 
@@ -136,7 +136,7 @@ Date 对象和毫秒时间戳按本地时间显示。编辑后按 Enter，查看
 
 ### 介绍
 
-表单时间**字段**，默认点击后底部弹出 `TimePicker`。交互对齐 Select 的 picker 模式：取消丢弃草稿，确认后才通过 `onValueChange` 提交。
+表单时间**字段**，默认点击后底部弹出 `TimePicker`。交互对齐 Select 的 picker 模式：取消丢弃草稿，确认后才通过 `onChange` 提交。
 
 时间范围请使用 [`TimeRange`](/zh-CN/components/time-range/)；纯面板请使用 [`TimePicker`](#time-picker)；时间范围面板请使用 [`TimeRangePicker`](/zh-CN/components/time-range/#time-range-picker)。
 
@@ -178,7 +178,7 @@ Date 对象和毫秒时间戳按本地时间显示。编辑后按 Enter，查看
 
 通过 `openTriggerTarget` 独立控制打开区域；`icon` 模式下点击、聚焦和输入不会自动展开。`inputEditable` 仍负责是否可编辑。右侧按钮、显式键盘展开和受控 `open` 可打开面板。
 
-<demo src="../example/demos/OpenTriggerTarget.zh-CN.tsx"></demo>
+<demo src="../example/demos/TriggerTarget.zh-CN.tsx"></demo>
 
 ### 介绍
 

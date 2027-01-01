@@ -59,6 +59,7 @@ const componentAliases = [
   ["loading-bar", "LoadingBar"],
   ["locale", "Locale"],
   ["locale-provider", "LocaleProvider"],
+  ["map", "Map MapSelect"],
   ["mention", "Mention"],
   ["menu", "Menu MenuOption"],
   ["message", "Message"],
@@ -337,9 +338,9 @@ try {
     'export function confirmRegion(instance: root.PickerInstance): PickerInstance { instance.confirm(); instance.cancel(); return instance; }',
     'export const regionEvents: root.PickerProps = { onConfirm: (...selection: PickerSelection) => selection[2].map(option => option.text) };',
     'export const installedVersion: string = root.version;',
-    'export const timeUpdate: root.TimePickerEmits = { onValueChange(value) { const time: string = value; void time; } };',
-    'export const timeRangeUpdate: root.TimeRangePickerEmits = { onValueChange(value) { const pair: string[] = value; void pair; } };',
-    'export const dateValueEvents: root.DateRangePickerEmits = { onValueChange(value) { void value; } } satisfies root.DateEmits;',
+    'export const timeUpdate: root.TimePickerEmits = { onChange(value) { const time: string = value; void time; } };',
+    'export const timeRangeUpdate: root.TimeRangePickerEmits = { onChange(value) { const pair: string[] = value; void pair; } };',
+    'export const dateValueEvents: root.DateRangePickerEmits = { onChange(value) { void value; } } satisfies root.DateEmits;',
     `import type { DateRangeProps as NativeDateRangeProps } from "${pkg.name}/date-range";`,
     `import type { TimeRangeProps as NativeTimeRangeProps } from "${pkg.name}/time-range";`,
     'export const nativeRangeForm = {name:"delivery",form:"order",required:true,list:"slots",pattern:".+",minLength:2,maxLength:12} satisfies NativeDateRangeProps & NativeTimeRangeProps;',
@@ -408,7 +409,7 @@ try {
     'root.Breadcrumb.setPropsDefaults({maxCount: 4}); root.Breadcrumb.Item.setPropsDefaults({separator: "/"});',
     'root.Radio.setPropsDefaults({disabled: false}); root.Radio.Group.setPropsDefaults({orientation: "vertical"});',
     `import { Carousel, type CarouselSlots, type CarouselItemSlots, type CarouselEmits } from "${pkg.name}/carousel";`,
-    'export const carouselRendering: CarouselSlots = {renderIndicator:({slideNumber,length})=>slideNumber+"/"+length};',
+    'export const carouselRendering: CarouselSlots = {renderIndicator:({index,length})=>(index+1)+"/"+length};',
     'export const carouselContent: CarouselItemSlots = {children:"Route"};',
     'export const carouselEvents: CarouselEmits = {onChange:(current,previous,manual)=>{void [current,previous,manual];}};',
     'Carousel.setPropsDefaults({autoPlay:{interval:4000,hoverToPause:true}});',
@@ -431,7 +432,7 @@ try {
     `import type { SelectProps, SelectEmptyValue } from "${pkg.name}/select";`,
     'const clearSelect: SelectEmptyValue = () => undefined;',
     'export const nullableSelect: SelectProps = {value:null,defaultValue:null,emptyValue:clearSelect};',
-    'export function reportEmptySelect(callback: NonNullable<root.SelectProps["onValueChange"]>) { callback(null); callback(undefined); }',
+    'export function reportEmptySelect(callback: NonNullable<root.SelectProps["onChange"]>) { callback(null, new Event("change")); callback(undefined, new Event("change")); }',
     'root.Select.setPropsDefaults({ defaultValue: selectProps.defaultValue.default({ multiple:true }), searchFields: selectProps.searchFields.default(), scrollbar: { type:"track" } });',
     `import { uploadProps } from "${pkg.name}/upload";`,
     'root.Upload.setPropsDefaults({ defaultValue: uploadProps.defaultValue.default(), triggerPosition: uploadProps.triggerPosition.default, elevation: true });',
@@ -439,6 +440,9 @@ try {
     'root.Search.setPropsDefaults({ fields: searchProps.fields.default(), editMode: searchProps.editMode.default, variant: searchProps.variant.default });',
     `import { peopleSelectProps } from "${pkg.name}/people-select";`,
     'root.PeopleSelect.setPropsDefaults({ defaultValue: peopleSelectProps.defaultValue.default({ multiple: true }), searchFields: peopleSelectProps.searchFields.default() });',
+    `import { mapProps, mapSelectProps } from "${pkg.name}/map";`,
+    'root.Map.setPropsDefaults({ vendor: mapProps.vendor.default, showTips: false });',
+    'root.MapSelect.setPropsDefaults({ showName: mapSelectProps.showName.default, clearable: true });',
     `import { localeProviderProps, type LocaleProviderInstance } from "${pkg.name}/locale-provider";`,
     'export const providerRef = (node: LocaleProviderInstance | null) => node?.getAttribute("dir");',
     'root.LocaleProvider.setPropsDefaults({ locale: localeProviderProps.locale.default });',
@@ -473,8 +477,8 @@ try {
     '// @ts-expect-error reusable overlay options require an explicit loading state',
     'export const missingLoadingState: EntryOverlayOptions = { tip: "Refreshing" };',
     `import type { InputEmits, InputSlots, InputExpose, InputGroupSlots, InputPasswordEmits, InputPasswordSlots, InputPasswordExpose } from "${pkg.name}/input";`,
-    'export const numericEvents: root.InputNumberEmits = { onValueChange(value) { const quantity: number | null | undefined = value; void quantity; } };',
-    'export const inputEvents = { onClick(event) { const root: HTMLDivElement = event.currentTarget; void root; }, onValueChange(value) { const text: string | null = value; void text; }, onChange: (value, event) => { event.stopPropagation(); return value?.length; }, onPressEnter: event => event.currentTarget.select() } satisfies InputEmits;',
+    'export const numericEvents: root.InputNumberEmits = { onChange(value) { const quantity: number | null | undefined = value; void quantity; } };',
+    'export const inputEvents = { onClick(event) { const root: HTMLDivElement = event.currentTarget; void root; }, onChange: (value, event) => { event.stopPropagation(); return value?.length; }, onPressEnter: event => event.currentTarget.select() } satisfies InputEmits;',
     'export const inputContent: InputSlots = { prefix: "USD", renderRead: value => value ?? "Empty" };',
     'export const groupContent: InputGroupSlots = { children: "Account" };',
     'export const passwordEvents: InputPasswordEmits = { ...inputEvents, onVisibilityChange: visible => Boolean(visible) };',
@@ -510,14 +514,14 @@ try {
     'export const consumerDateRangeFieldEvents: root.DateRangeEmits = { onChange: recordDateChange, onOpenChange: open => void open } satisfies DateRangeEmits;',
     'export const consumerDateRangePanelEvents: DateRangePickerEmits = { onSelect: recordDateChange, onConfirm: recordDateChange, onPickerValueChange: recordDateChange } satisfies root.DateRangePickerEmits;',
     `import type { PickerEmits, PickerSlots } from "${pkg.name}/picker";`,
-    'export const pickerEvents: root.PickerEmits = { onChange: (values, indexes, options) => void [values, indexes, options], onValueChange: values => void values.length } satisfies PickerEmits;',
+    'export const pickerEvents: root.PickerEmits = { onChange: (values, indexes, options) => void [values, indexes, options] } satisfies PickerEmits;',
     'export const pickerSlots: PickerSlots = { renderTitle: () => "Stops", renderConfirm: () => "Apply", renderCancel: () => "Cancel" } satisfies root.PickerSlots;',
     `import type { RateEmits as RatingEvents } from "${pkg.name}/rate";`,
     `import type { CheckboxGroupProps as SelectionGroup } from "${pkg.name}/checkbox";`,
     `import type { RadioEmits as SelectionEvents } from "${pkg.name}/radio";`,
-    'export const ratingModel: root.RateEmits = { onValueChange: score => score?.toFixed(1) } satisfies RatingEvents;',
-    'export const checkboxModel: root.CheckboxGroupProps = { onValueChange: values => values?.map(String) } satisfies SelectionGroup;',
-    'export const radioModel: root.RadioGroupEmits = { onValueChange: value => String(value) } satisfies SelectionEvents;',
+    'export const ratingModel: root.RateEmits = { onChange: score => score?.toFixed(1) } satisfies RatingEvents;',
+    'export const checkboxModel: root.CheckboxGroupProps = { onChange: values => values?.map(String) } satisfies SelectionGroup;',
+    'export const radioModel: root.RadioGroupEmits = { onChange: value => String(value) } satisfies SelectionEvents;',
     `import type { SearchEmits, SearchSlots, SearchExpose } from "${pkg.name}/search";`,
     'export const consumerSearchEvents: root.SearchEmits = { onFieldChange: field => void field.length, onSearch: result => void result.modelValue } satisfies SearchEmits;',
     'export const consumerSearchSlots: SearchSlots = { renderLabel: () => "Ticket", action: "Cancel" } satisfies root.SearchSlots;',
@@ -530,10 +534,15 @@ try {
     'type ColumnHasNoMountedInstance<T extends never> = T;',
     'export type DeclarationRef = ColumnHasNoMountedInstance<TableColumnInstance | root.TableColumnInstance>;',
     `import type { PeopleSelectEmits, PeopleSelectExpose, PeopleSelectSlots } from "${pkg.name}/people-select";`,
-    'export const peopleEvents: root.PeopleSelectEmits = { onValueChange(value) { void value; }, onActionError(_error, action) { const kind: "call" | "chat" = action; void kind; } } satisfies PeopleSelectEmits;',
+    'export const peopleEvents: root.PeopleSelectEmits = { onChange(value) { void value; }, onActionError(_error, action) { const kind: "call" | "chat" = action; void kind; } } satisfies PeopleSelectEmits;',
     'export const peopleContent: PeopleSelectSlots = { renderOption: person => person.label, renderRead: ({ people, text }) => people?.length ?? text, renderActions: ({ person, disabled }) => disabled ? null : person.mobile, renderLabel: person => person.label } satisfies root.PeopleSelectSlots;',
     'export const peoplePropsForConsumer: root.PeopleSelectProps = { ...peopleEvents, ...peopleContent };',
     'export function refreshPeople(instance: PeopleSelectExpose): Promise<void> { const api: root.PeopleSelectExpose = instance; api.focus(); api.blur(); return api.refresh(); }',
+    `import type { MapEmits, MapExpose, MapSelectEmits, MapSelectExpose, MapSelectSlots } from "${pkg.name}/map";`,
+    'export const mapEvents: root.MapEmits = { onInit(initial, completed) { void initial; void completed; }, onMoveEnd({ lng, lat }) { void lng; void lat; } } satisfies MapEmits;',
+    'export const mapSelectEvents: root.MapSelectEmits = { ...mapEvents, onClear() {}, onOpenChange(open) { void open; } } satisfies MapSelectEmits;',
+    'export const mapSelectSlots: MapSelectSlots = { renderRead: ({ text }) => text } satisfies root.MapSelectSlots;',
+    'export function checkMapExpose(m: MapExpose, s: MapSelectExpose): void { const rm: root.MapExpose = m; const rs: root.MapSelectExpose = s; void rm.getMap(); rs.focus(); }',
     `import type { SliderEmits, SliderSlots } from "${pkg.name}/slider";`,
     'export const sliderEvents: root.SliderEmits = { onStart() {}, onChange(value) { void value; }, onEnd(value) { void value; } } satisfies SliderEmits;',
     'export const sliderContent: SliderSlots = { renderRead: (_value, text) => text, renderButton: ({ currentValue, index }) => index + ": " + currentValue } satisfies root.SliderSlots;',
@@ -682,6 +691,11 @@ try {
   await mkdir(path.join(consumer, "node_modules/@types"), { recursive: true });
   for (const peer of ["react", "react-dom", "@types/react", "@types/react-dom"]) {
     await symlink(path.join(peerModules, peer), path.join(consumer, "node_modules", peer), "dir");
+  }
+  for (const dependency of Object.keys(pkg.dependencies ?? {})) {
+    const target = path.join(consumer, "node_modules", dependency);
+    await mkdir(path.dirname(target), { recursive: true });
+    await symlink(path.join(folder, "node_modules", dependency), target, "dir");
   }
   // Shiki is installed by applications that use the optional highlighting example.
   await symlink(path.join(folder, "node_modules/shiki"), path.join(consumer, "node_modules/shiki"), "dir");
@@ -1331,9 +1345,9 @@ try {
       const steps = await load(${JSON.stringify(pkg.name + "/steps")});
       if (ui.Steps !== steps.default || steps.default.Step !== ui.Step)
         throw new Error("Steps component identities differ across entries");
-      const stepMarkup = renderToString(React.createElement(ui.Steps, {modelValue:2},
+      const stepMarkup = renderToString(React.createElement(ui.Steps, {modelValue:1},
         React.createElement(steps.Step,{title:"Packing"}),React.createElement(ui.Steps.Step,{title:"Shipped"})));
-      if (!stepMarkup.includes('aria-current="step"') || !stepMarkup.includes('data-step-index="2"') || !stepMarkup.includes("Shipped"))
+      if (!stepMarkup.includes('aria-current="step"') || !stepMarkup.includes('data-step-index="1"') || !stepMarkup.includes("Shipped"))
         throw new Error("Packed Steps SSR failed");
       const actions = await load(${JSON.stringify(pkg.name + "/action-sheet")});
       const actionHtml = renderToString(React.createElement(actions.ActionSheet,{defaultOpen:true,popupContainer:false,title:"Sharing",actions:[{name:"Copy link"}]}));
@@ -1746,11 +1760,11 @@ try {
           root.peopleSelectProps.defaultValue.default() !== "" ||
           root.peopleSelectProps.defaultValue.default({multiple:true}) === root.peopleSelectProps.defaultValue.default({multiple:true}))
         throw new Error("PeopleSelect defaults or export identity mismatch");
-      root.PeopleSelect.setPropsDefaults({ multiple: true, isLabel: true });
+      root.PeopleSelect.setPropsDefaults({ multiple: true, readPretty: true });
       try {
         const markup = renderToString(React.createElement(peopleMeta.default, { renderRead: ({value}) => JSON.stringify(value) }));
-        if (markup !== "[]") throw new Error("PeopleSelect multiple default failed");
-      } finally { root.PeopleSelect.setPropsDefaults({ multiple: undefined, isLabel: undefined }); }
+        if (!markup.includes("[]")) throw new Error("PeopleSelect multiple default failed");
+      } finally { root.PeopleSelect.setPropsDefaults({ multiple: undefined, readPretty: undefined }); }
       const emptyEntry = await load(${JSON.stringify(pkg.name + "/empty")});
       const loadingEntry = await load(${JSON.stringify(pkg.name + "/loading")});
       if (root.emptyProps !== emptyEntry.emptyProps || root.loadingProps !== loadingEntry.loadingProps ||
@@ -1918,8 +1932,11 @@ try {
         !popupMarkup.includes('aria-haspopup="dialog"') || !directMarkup.includes('role="combobox"') ||
         !directMarkup.includes('value="Harbor"')) throw new Error("AutoComplete SSR or export mismatch");
       const peopleModule = api === rootESM ? await import("${pkg.name}/people-select") : require("${pkg.name}/people-select");
-      const peopleHtml = renderToString(React.createElement(peopleModule.default,{isLabel:true,value:"lin",options:[{value:"lin",label:"Duty owner"}]}));
+      const peopleHtml = renderToString(React.createElement(peopleModule.default,{readPretty:true,value:"lin",options:[{value:"lin",label:"Duty owner"}]}));
       if(api.PeopleSelect !== peopleModule.default || !peopleHtml.includes("Duty owner")) throw Error("PeopleSelect packed entry or SSR");
+      const mapModule = api === rootESM ? await import("${pkg.name}/map") : require("${pkg.name}/map");
+      const mapHtml = renderToString(React.createElement(mapModule.default,{value:{address:"Warehouse"}}));
+      if(api.Map !== mapModule.default || api.Map.Select !== mapModule.MapSelect || api.mapProps !== mapModule.mapProps || api.mapSelectProps !== mapModule.mapSelectProps || !mapHtml.includes("Warehouse")) throw Error("Map packed entry or SSR");
       const selectModule = api === rootESM ? await import("${pkg.name}/select") : require("${pkg.name}/select");
       if(api.selectProps!==selectModule.selectProps) throw Error("Select property export mismatch");
       api.Select.setPropsDefaults({ editMode:"direct", size:"sm" });

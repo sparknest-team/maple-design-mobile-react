@@ -16,26 +16,26 @@ export default function TimeRangeDefaultState() {
       <p style={{ margin: 0 }}>非受控初始值，无需绑定受控属性</p>
       <MpTimeRange editMode="direct" defaultValue={["09:00", "10:00"]} format="HH:mm" clearable />
       <p style={{ margin: 0 }}>受控值与展开状态</p>
-      <MpCheckbox checked={acceptValue} onValueChange={v => setAcceptValue(v === true)}>接受值更新</MpCheckbox>
-      <MpCheckbox checked={acceptOpen} onValueChange={v => setAcceptOpen(v === true)}>接受展开更新</MpCheckbox>
+      <MpCheckbox checked={acceptValue} onChange={v => setAcceptValue(v === true)}>接受值更新</MpCheckbox>
+      <MpCheckbox checked={acceptOpen} onChange={v => setAcceptOpen(v === true)}>接受展开更新</MpCheckbox>
       <MpTimeRange
         editMode="direct"
         value={value}
         open={open}
         format="HH:mm"
         clearable
-        onValueChange={next => {
-          setProposal(next);
-          if (acceptValue) setValue(next);
-        }}
         onOpenChange={next => {
           setOpenProposal(next);
           if (acceptOpen && (next || acceptClose)) setOpen(next);
         }}
-        onChange={() => setCommits(count => count + 1)}
+        onChange={next => {
+          setProposal(next);
+          if (acceptValue) setValue(next);
+          setCommits(count => count + 1);
+        }}
       />
       <span>{JSON.stringify(value)} / {String(open)}</span>
-      <MpCheckbox checked={acceptClose} onValueChange={v => setAcceptClose(v === true)}>接受关闭请求</MpCheckbox>
+      <MpCheckbox checked={acceptClose} onChange={v => setAcceptClose(v === true)}>接受关闭请求</MpCheckbox>
       <output aria-label="提交次数">{commits}</output>
       <output aria-label="受控请求">{JSON.stringify({ value: proposal, open: openProposal })}</output>
     </MpSpace>

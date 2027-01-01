@@ -26,14 +26,14 @@ export default function AdaptiveColumns() {
     <>
       <MpCheckbox
         checked={longNames}
-        onValueChange={(value) => setLongNames(value === true)}
+        onChange={(value) => setLongNames(value === true)}
         editMode="direct"
       >
         显示长商品名
       </MpCheckbox>
       <MpCheckbox
         checked={showStock}
-        onValueChange={(value) => setShowStock(value === true)}
+        onChange={(value) => setShowStock(value === true)}
         editMode="direct"
       >
         增加仓库列

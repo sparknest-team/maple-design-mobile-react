@@ -31,7 +31,7 @@ type ProtectedNative =
   | "maxLength"
   | "disabled"
   | "readOnly";
-export interface InputClearIconScope {
+export interface InputClearIconSlotProps {
   clear: (event: MouseEvent<HTMLButtonElement>) => void;
   buttonProps: Pick<ButtonHTMLAttributes<HTMLButtonElement>, "type" | "className" | "aria-label" | "onMouseDown" | "onClick">;
 }
@@ -49,7 +49,7 @@ export interface InputProps extends Omit<
   disabled?: boolean;
   readOnly?: boolean;
   clearable?: boolean;
-  renderClearIcon?: (scope: InputClearIconScope) => ReactNode;
+  renderClearIcon?: (scope: InputClearIconSlotProps) => ReactNode;
   hint?: boolean;
   prefix?: ReactNode;
   suffix?: ReactNode;
@@ -78,7 +78,6 @@ export interface InputProps extends Omit<
   emptyValue?: string | null | (() => string | null);
   emptyValues?: readonly unknown[];
   onClick?: (event: MouseEvent<HTMLDivElement>) => void;
-  onValueChange?: (value: string | null) => void;
   onChange?: (
     value: string | null,
     event: SyntheticEvent<HTMLInputElement> | SyntheticEvent<HTMLButtonElement>,
@@ -101,7 +100,6 @@ export interface InputPasswordProps extends Omit<InputProps, "type"> {
   defaultVisibility?: boolean;
   visibilityToggle?: boolean;
   onVisibilityChange?: (visible: boolean) => void;
-  onVisibilityUpdate?: (visible: boolean) => void;
 }
 export type InputGroupProps = Pick<
   InputProps,
@@ -110,13 +108,13 @@ export type InputGroupProps = Pick<
   HTMLAttributes<HTMLDivElement>;
 
 export type InputEmits = Pick<InputProps,
-  "onOpenChange" | "onInput" | "onValueChange" | "onChange" | "onCommit" | "onPressEnter" | "onKeyDown" |
+  "onOpenChange" | "onInput" | "onChange" | "onCommit" | "onPressEnter" | "onKeyDown" |
   "onClear" | "onFocus" | "onBlur" | "onClick"
 >;
 export type InputSlots = Pick<InputProps, "loadingIcon" | "renderRead" | "prefix" | "suffix" | "renderClearIcon">;
 export type InputExpose = InputInstance;
 export type InputGroupSlots = Pick<InputGroupProps, "children">;
-export type InputPasswordEmits = InputEmits & Pick<InputPasswordProps, "onVisibilityChange" | "onVisibilityUpdate">;
+export type InputPasswordEmits = InputEmits & Pick<InputPasswordProps, "onVisibilityChange">;
 export type InputPasswordSlots = InputSlots;
 export type InputPasswordExpose = InputPasswordInstance;
 

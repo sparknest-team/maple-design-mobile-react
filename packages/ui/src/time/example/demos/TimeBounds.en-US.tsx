@@ -11,10 +11,10 @@ export default function TimeBounds() {
         Inclusive bounds: 10:30:38–10:31:02. Narrowing the bounds preserves the current model but prevents invalid
         confirmation.
       </p>
-      <MpCheckbox checked={narrow} onValueChange={v => setNarrow(v === true)}>Move minimum to 10:30:40</MpCheckbox>
+      <MpCheckbox checked={narrow} onChange={v => setNarrow(v === true)}>Move minimum to 10:30:40</MpCheckbox>
       <MpTime
         value={value}
-        onValueChange={next => {
+        onChange={next => {
           if (typeof next === "string") setValue(next);
         }}
         editMode="direct"
@@ -22,7 +22,7 @@ export default function TimeBounds() {
         min={min}
         max="10:31:02"
       />
-      <MpTimePicker value={value} onValueChange={setValue} format="HH:mm:ss" min={min} max="10:31:02" />
+      <MpTimePicker value={value} onChange={setValue} format="HH:mm:ss" min={min} max="10:31:02" />
       <span>{value}</span>
     </MpSpace>
   );

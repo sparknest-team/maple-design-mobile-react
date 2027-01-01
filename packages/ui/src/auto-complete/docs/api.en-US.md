@@ -65,13 +65,12 @@ Disabling an ancestor native `fieldset` immediately closes direct suggestions (i
 | `prefix` | `ReactNode` | Leading adornment inside the input field. |
 | `suffix` | `ReactNode` | Trailing adornment inside the input field. |
 | `loadingIcon` | `ReactNode` | Custom inline loading indicator node. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom clear button renderer; spread `scope.buttonProps` onto an accessible button. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Custom clear button renderer; spread `scope.buttonProps` onto an accessible button. |
 
 ### AutoComplete Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | Fired when the committed value updates. |
 | `onChange` | `(value: string \| null, event: Event) => void` | Fired when the value updates, along with the originating event. |
 | `onInput` | `(value: string, event: Event) => void` | Fired on live native text input before deferred commit. |
 | `onCommit` | `(value: string \| null, event: Event) => void` | Fired when an edit or candidate selection is committed. |
@@ -105,7 +104,6 @@ import {
   type AutoCompleteEntry,
   type AutoCompleteExpose,
   type AutoCompleteFieldNames,
-  type AutoCompleteFilterOption,
   type AutoCompleteGroup,
   type AutoCompleteInstance,
   type AutoCompleteOption,
@@ -120,7 +118,6 @@ import {
 ```ts
 export type AutoCompleteOption = string | number | AutoCompleteOptionData
 export type AutoCompleteEntry = AutoCompleteOption | AutoCompleteGroup
-export type AutoCompleteFilterOption = boolean | ((query: string, raw: AutoCompleteOptionData) => boolean)
 export type AutoCompleteFieldNames = SelectFieldNames
 export type AutoCompleteTriggerOptions = SelectTriggerOptions
 ```
@@ -141,7 +138,7 @@ import { AutoComplete } from '@maple-design/ui-react'
 
 export function RemoteAutoComplete() {
   const [text, setText] = useState<string | null>('')
-  return <AutoComplete value={text} onValueChange={setText} options={loadSuggestions} />
+  return <AutoComplete value={text} onChange={setText} options={loadSuggestions} />
 }
 ```
 

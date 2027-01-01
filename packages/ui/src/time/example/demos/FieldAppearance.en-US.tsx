@@ -8,16 +8,16 @@ export default function FieldAppearance() {
 
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%" }}>
-      <MpCheckbox checked={hint} onValueChange={(checked) => setHint(checked === true)}>
+      <MpCheckbox checked={hint} onChange={(checked) => setHint(checked === true)}>
         Floating hint
       </MpCheckbox>
-      <MpCheckbox checked={error} onValueChange={(checked) => setError(checked === true)}>
+      <MpCheckbox checked={error} onChange={(checked) => setError(checked === true)}>
         Explicit error state
       </MpCheckbox>
       <MpTime
         editMode="direct"
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         format="HH:mm"
         variant="outline"
         placeholder="Choose time"

@@ -22,7 +22,7 @@ export default function DeliverySpeed() {
 
 ## 选择与键盘导航
 
-在分组上传入 `value` 和 `onChange` 可控制选中项。使用 `defaultValue` 可以设置非受控分组的初始值。独立使用 Radio 时，`modelValue` 表示当前选值，`value` 标识该选项。选项值可以是字符串、有限数字或布尔值。为分组设置 `name` 后，选中的原生单选框会随表单提交。
+在分组上传入 `value` 和 `onChange` 可控制选中项。使用 `defaultValue` 可以设置非受控分组的初始值。独立使用 Radio 时，`checked`（非受控为 `defaultChecked`）表示选中状态，`value` 标识该选项。选项值可以是字符串、有限数字或布尔值。为分组设置 `name` 后，选中的原生单选框会随表单提交。
 
 按 Tab 进入分组时，焦点落在已选且可用的选项上。如果没有对应选项，焦点落在第一个可用选项。方向键按页面顺序移动，到达末尾后可回到开头。左右键跟随阅读方向，Home 和 End 跳到首尾可用选项。只读选项仍可获得焦点。选中状态由原生输入框表达。
 
@@ -67,7 +67,7 @@ export default function PickupOptions() {
 
 需要子项独立取值并直接继承表单状态时，在首次渲染传入 `uninjectGroupContext`。这个选项在挂载时确定。如果需要在独立和分组模式之间切换，请更换子项的 React `key` 以重新挂载。
 
-受控模式下，用 `onValueChange` 更新绑定值。它会在 `onChange` 之前收到本次操作提出的新值。
+受控模式下，用 `onChange` 更新绑定值。它会在 `onChange` 之前收到本次操作提出的新值。
 
 ## 只读与异步选项
 

@@ -63,8 +63,8 @@ it("publishes a mixed subtree state and keeps the operation header linked to its
 it("clears onlyCurrent selection on a page change, including the empty-data column span",()=>{
   const change=vi.fn();
   const base={rowSelection:{onlyCurrent:true},rowKey:"id",columns,onSelectionChange:change};
-  const view=render(<Table {...base} data={data} defaultSelectedKeys={[0]} pagination={{modelValue:1,pageSize:2}}/>);
-  view.rerender(<Table {...base} data={data} pagination={{modelValue:2,pageSize:2}}/>);
+  const view=render(<Table {...base} data={data} defaultSelectedKeys={[0]} pagination={{value:1,pageSize:2}}/>);
+  view.rerender(<Table {...base} data={data} pagination={{value:2,pageSize:2}}/>);
   expect(change).toHaveBeenCalledExactlyOnceWith([]);
   view.rerender(<Table {...base} data={[]} empty="No depots"/>);
   expect(view.getByText("No depots").closest("td")?.colSpan).toBe(2);

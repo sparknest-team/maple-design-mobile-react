@@ -16,7 +16,8 @@ import { forwardRef, useId, useImperativeHandle, useRef, useState } from "react"
 import type { HTMLAttributes, KeyboardEvent, ReactNode, Ref } from "react";
 import { VirtualList, type ListVirtualListProps, type ListExpose } from "../list/VirtualList";
 import Empty from "../empty";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { fieldDefaults } from "../locale/defaults/field";
+import { useI18n } from "../locale/runtime";
 import type { CascaderOptionInfo } from "./options";
 import { useCascaderPanel, type CascaderPanelStateProps } from "./use-panel";
 
@@ -52,10 +53,10 @@ export function ownsOptionClick(event: MouseEvent, option: HTMLElement) {
 
 const PanelControl = forwardRef<HTMLDivElement,CascaderPanelProps>((props,ref) => {
   const { options, value, defaultValue, multiple, pathMode, checkStrictly, expandChild, fieldNames, loadMore,
-    onValueChange, onChange, expandTrigger = "click", empty, renderOption: customOption, className, ...attrs } = props;
+    onChange, expandTrigger = "click", empty, renderOption: customOption, className, ...attrs } = props;
   const panel = useCascaderPanel({
-    options, defaultValue, multiple, pathMode, checkStrictly, expandChild, fieldNames, loadMore,
-    onValueChange, onChange, ...(Object.hasOwn(props, "value") ? { value } : {}),
+    options, value, defaultValue, multiple, pathMode, checkStrictly, expandChild, fieldNames, loadMore,
+    onChange,
   });
   return <PanelColumns rootRef={ref} {...attrs} {...{ panel, multiple, checkStrictly, loadMore, expandTrigger, empty, renderOption: customOption, className }} />;
 });
@@ -71,7 +72,7 @@ type ColumnsProps = Omit<CascaderPanelProps, keyof CascaderPanelStateProps> &
 
 export function PanelColumns({stepNavigation = false, virtualListProps, rootRef, panel, activateOptionRef, multiple, checkStrictly, loadMore, expandTrigger = "click", empty, renderOption: customOption, className, ...attrs}: ColumnsProps) {
   const base = useId();
-  const { t } = useI18n();
+  const { t } = useI18n(fieldDefaults);
   const [active, setActive] = useState<string>();
   const [requestedLevel, setRequestedLevel] = useState<number>();
   const lastLevel = panel.columns.length - 1;
@@ -201,7 +202,7 @@ export function PanelColumns({stepNavigation = false, virtualListProps, rootRef,
       {multiple && <span className="mp-cascader-option-checkbox" onClick={event => event.stopPropagation()}>
         <FormFieldContext.Provider value={optionFieldContext}>
           <Checkbox editMode="direct" tabIndex={-1} uninjectGroupContext aria-label={node.label} checked={checked}
-            indeterminate={indeterminate} disabled={node.disabled || node.selectionDisabled} onValueChange={() => panel.select(node)} />
+            indeterminate={indeterminate} disabled={node.disabled || node.selectionDisabled} onChange={() => panel.select(node)} />
         </FormFieldContext.Provider>
       </span>}
       <div className="mp-cascader-option-label"><span className="mp-cascader-option-label-content">{optionContent(node, customOption)}</span>

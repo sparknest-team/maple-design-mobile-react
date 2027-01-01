@@ -29,7 +29,7 @@ export default function SelectAsyncDevices() {
     <MpSpace direction="column" size={16}>
       <MpRadioGroup
         value={editMode}
-        onValueChange={(next) =>
+        onChange={(next) =>
           setEditMode(next === "popup" ? "popup" : "direct")
         }
         aria-label="Presentation"
@@ -40,7 +40,6 @@ export default function SelectAsyncDevices() {
       <MpButton onClick={load}>Load devices</MpButton>
       <MpSelect
         value={value}
-        onValueChange={setValue}
         editMode={editMode}
         options={options}
         loading={loading}
@@ -56,7 +55,10 @@ export default function SelectAsyncDevices() {
             "Choose at most three devices. Remove one before adding another.",
           )
         }
-        onChange={() => setNotice("")}
+        onChange={(next) => {
+          setValue(next);
+          setNotice("");
+        }}
         aria-label="Choose up to three devices"
       />
       <p role="note">

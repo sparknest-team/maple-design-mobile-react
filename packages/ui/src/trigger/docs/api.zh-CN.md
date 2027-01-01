@@ -1,6 +1,6 @@
 ## API
 
-从 `@maple-design/ui-react/trigger` 导入 `Trigger` 及类型 `TriggerProps`、`TriggerInstance`、`TriggerReferenceSlotProps`、`TriggerEvent`、`TriggerPlacement`、`TriggerStrategy`、`TriggerPopupTranslate`、`TriggerReference`，从 `@maple-design/ui-react/trigger/style` 导入样式。
+从 `@maple-design/ui-react/trigger` 导入 `Trigger` 及类型 `TriggerProps`、`TriggerInstance`、`TriggerReferenceSlotProps`、`TriggerEvent`、`TriggerPlacement`、`TriggerPopupTranslate`、`TriggerReference`，从 `@maple-design/ui-react/trigger/style` 导入样式。
 
 ### Trigger Props
 
@@ -101,7 +101,6 @@ import {
   type TriggerReferenceAttrs,
   type TriggerReferenceSlotProps,
   type TriggerSlots,
-  type TriggerStrategy,
 } from '@maple-design/ui-react'
 ```
 

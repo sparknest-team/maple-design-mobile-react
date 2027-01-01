@@ -12,7 +12,7 @@ import { Textarea, type TextareaHandle } from "../index";
 afterEach(cleanup);
 
 it.each(["replace", "lock", "unmount"] as const)("discards a normalized direct edit that changes the textarea (%s)", action => {
-  const update = vi.fn(), change = vi.fn();
+  const change = vi.fn();
   const wordSlice = vi.fn((text: string, limit: number) => {
     flushSync(() => view.rerender(draw(true)));
     return text.slice(0, limit);
@@ -20,18 +20,17 @@ it.each(["replace", "lock", "unmount"] as const)("discards a normalized direct e
   const draw = (changed: boolean) => changed && action === "unmount" ? null : <Textarea
     aria-label="Delivery notes" maxLength={4} wordSlice={wordSlice}
     value={changed && action === "replace" ? "new" : "base"}
-    readOnly={changed && action === "lock"} onValueChange={update} onChange={change} />;
+    readOnly={changed && action === "lock"} onChange={change} />;
   const view = render(draw(false));
   fireEvent.input(screen.getByRole("textbox", {name: "Delivery notes"}), {target: {value: "excess"}});
   expect(wordSlice).toHaveBeenCalledExactlyOnceWith("excess", 4);
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   expect(screen.queryByRole<HTMLTextAreaElement>("textbox", {name: "Delivery notes"})?.value)
     .toBe({replace: "new", lock: "base", unmount: undefined}[action]);
 });
 
 it.each(["replace", "lock", "unmount"] as const)("discards a clear whose empty-value factory changes the textarea (%s)", action => {
-  const update = vi.fn(), change = vi.fn(), commit = vi.fn();
+  const change = vi.fn(), commit = vi.fn();
   const emptyValue = vi.fn(() => {
     flushSync(() => view.rerender(draw(true)));
     return null;
@@ -39,11 +38,10 @@ it.each(["replace", "lock", "unmount"] as const)("discards a clear whose empty-v
   const draw = (changed: boolean) => changed && action === "unmount" ? null : <Textarea
     aria-label="Delivery notes" clearable emptyValue={emptyValue}
     value={changed && action === "replace" ? "new" : "base"}
-    readOnly={changed && action === "lock"} onValueChange={update} onChange={change} onCommit={commit} />;
+    readOnly={changed && action === "lock"} onChange={change} onCommit={commit} />;
   const view = render(draw(false));
   fireEvent.click(screen.getByRole("button", {name: "清空"}));
   expect(emptyValue).toHaveBeenCalledOnce();
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   expect(commit).not.toHaveBeenCalled();
   expect(screen.queryByRole<HTMLTextAreaElement>("textbox", {name: "Delivery notes"})?.value)
@@ -139,7 +137,7 @@ it("restores the textarea default in the popup footer and leaves direct clear in
   const user = userEvent.setup();
   const update = vi.fn();
   const cleared = vi.fn();
-  const props = {defaultValue:"Template", value:"Saved note", clearable:true, onValueChange:update, onClear:cleared};
+  const props = {defaultValue:"Template", value:"Saved note", clearable:true, onChange:update, onClear:cleared};
   const view = render(<Textarea {...props} editMode="popup" defaultOpen/>);
   const field = screen.getByRole<HTMLTextAreaElement>("textbox");
   await user.click(screen.getByTitle("清空"));
@@ -151,10 +149,10 @@ it("restores the textarea default in the popup footer and leaves direct clear in
   await user.click(screen.getByRole("button", {name:"Saved note"}));
   await user.click(screen.getByTitle("清空"));
   await user.click(screen.getByRole("button", {name:"确认"}));
-  expect(update.mock.calls).toEqual([["Template"]]);
+  expect(update.mock.calls.map(([v]) => v)).toEqual(["Template"]);
   view.rerender(<Textarea {...props} editMode="direct"/>);
   await user.click(screen.getByRole("button"));
-  expect(update.mock.calls).toEqual([["Template"], [""]]);
+  expect(update.mock.calls.map(([v]) => v)).toEqual(["Template", ""]);
   expect(cleared).toHaveBeenCalledOnce();
 });
 
@@ -425,9 +423,8 @@ it.each([Input, Textarea])("resets a composing field using the current empty-val
 
 it("locks the editor body including custom suffix actions while validating a multiline draft", async () => {
   let finish!: (allow: boolean) => void;
-  const update = vi.fn();
   const changed = vi.fn();
-  render(<Textarea defaultOpen editMode="popup" defaultValue="Original" onValueChange={update} onChange={changed}
+  render(<Textarea defaultOpen editMode="popup" defaultValue="Original" onChange={changed}
     beforeCommit={() => new Promise<boolean>(resolve => { finish = resolve; })}
     suffix={<button type="button">Insert note</button>} />);
   const field = screen.getByRole("textbox") as HTMLTextAreaElement;
@@ -449,13 +446,10 @@ it("locks the editor body including custom suffix actions while validating a mul
   expect(field.disabled).toBe(false);
   expect(confirm.getAttribute("aria-busy")).not.toBe("true");
   expect(confirm.querySelector(".mp-button__loading")).toBeNull();
-  expect(update).not.toHaveBeenCalled();
   expect(changed).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("button", {name: "确认"}));
   await act(async () => { finish(true); });
   expect(changed.mock.calls.map(call => call[0])).toEqual(["First\nSecond"]);
-  expect(update).toHaveBeenCalledOnce();
-  expect(update).toHaveBeenCalledBefore(changed);
 });
 
 it("keeps the deferred editor, reference and textarea named as the form or field label changes", () => {
@@ -648,7 +642,7 @@ it.each([false, true])("ignores text events queued after cancelling the editor (
   render(<Textarea aria-label="Delivery note" editMode="popup" defaultOpen
     open={controlled ? true : undefined} defaultValue="seed" maxLength={4} wordSlice={slice}
     onInput={typed} onPaste={pasted} onKeyDown={keydown} onOpenChange={requested}
-    onCompositionStart={compositionStart} onCompositionEnd={compositionEnd} onValueChange={changed} />);
+    onCompositionStart={compositionStart} onCompositionEnd={compositionEnd} onChange={changed} />);
   const input = screen.getByRole<HTMLTextAreaElement>("textbox");
   await act(async () => {
     fireEvent.keyDown(input, { key: "Escape" });
@@ -680,7 +674,7 @@ it.each([false, true])("ignores text events queued after cancelling the editor (
   expect(keydown).toHaveBeenCalledOnce();
   expect(changed).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("button", { name: "确认" }));
-  expect(changed).toHaveBeenCalledExactlyOnceWith("新");
+  expect(changed.mock.calls.map(([v]) => v)).toEqual(["新"]);
 });
 
 it("discards an active composition when the owner keeps the cancelled editor open", async () => {
@@ -688,7 +682,7 @@ it("discards an active composition when the owner keeps the cancelled editor ope
   const changed = vi.fn();
   const requested = vi.fn();
   render(<Textarea aria-label="Delivery note" editMode="popup" open defaultValue="seed"
-    onOpenChange={requested} onCompositionEnd={ended} onValueChange={changed} />);
+    onOpenChange={requested} onCompositionEnd={ended} onChange={changed} />);
   const old = screen.getByRole<HTMLTextAreaElement>("textbox");
   old.focus();
   fireEvent.compositionStart(old);
@@ -704,7 +698,7 @@ it("discards an active composition when the owner keeps the cancelled editor ope
   expect(ended).not.toHaveBeenCalled();
   fireEvent.input(next, { target: { value: "new" } });
   fireEvent.click(screen.getByRole("button", { name: "确认" }));
-  expect(changed).toHaveBeenCalledExactlyOnceWith("new");
+  expect(changed.mock.calls.map(([v]) => v)).toEqual(["new"]);
 });
 
 it("preserves component BEM host roots on div references and opens popup from explicit form labels", async () => {

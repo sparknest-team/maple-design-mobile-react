@@ -8,7 +8,7 @@ export default function MultipleSelection() {
     <MpSpace direction="column" size={16}>
       <MpSelect
         value={outlineValue9}
-        onValueChange={setOutlineValue9}
+        onChange={setOutlineValue9}
         clearable
         multiple
         variant="outline"
@@ -22,7 +22,7 @@ export default function MultipleSelection() {
       </MpSelect>
       <MpSelect
         value={outlineValue10}
-        onValueChange={setOutlineValue10}
+        onChange={setOutlineValue10}
         clearable
         multiple
         showTags

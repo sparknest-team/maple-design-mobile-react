@@ -8,8 +8,8 @@ On native form reset, uncontrolled items restore their initial value while contr
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `modelValue` | Controlled standalone model value; checked when equal to `value`. | `RadioValue \| null` | `undefined` |
-| `defaultValue` | Initial standalone model value in uncontrolled mode. | `RadioValue \| null` | `null` |
+| `checked` | Controlled standalone checked state (boolean, or option value compared against `value`). | `RadioValue \| null` | `undefined` |
+| `defaultChecked` | Initial standalone checked state in uncontrolled mode. | `RadioValue \| null` | `null` |
 | `value` | Option value represented by this radio (`string \| number \| boolean`). | `RadioValue` | `true` |
 | `variant` | Chooses standard radio indicator, `'capsule'`, `'enclosed'`, or `'outline'` button appearance. | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` |
 | `size` | Segment control size (`xs`–`xl`); inherits group or form when omitted | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `undefined` |
@@ -48,8 +48,7 @@ On native form reset, uncontrolled items restore their initial value while contr
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: RadioValue \| null) => void` | Fired first when the model value updates. |
-| `onChange` | `(value: RadioValue \| null, event?: Event) => void` | Fired after `onValueChange` with the updated value and originating native event when available. |
+| `onChange` | `(value: RadioValue \| null, event?: Event) => void` | Fired with the updated value and originating native event when available. |
 | `onOpenChange` | `(open: boolean) => void` | Fired when the deferred popup editor requests a visibility change. |
 | `onClick` | `(event: MouseEvent<HTMLInputElement>) => void` | Click handler forwarded to the radio input. |
 | `onFocus` | `(event: FocusEvent<HTMLInputElement>) => void` | Focus handler forwarded to the radio input. |
@@ -108,8 +107,7 @@ Arrow keys, Home and End navigate within the group, with Left and Right followin
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: RadioValue \| null) => void` | First callback fired when the group value updates. |
-| `onChange` | `(value: RadioValue \| null, event?: Event) => void` | Fired after `onValueChange` with the updated value and originating native event when available. |
+| `onChange` | `(value: RadioValue \| null, event?: Event) => void` | Fired with the updated value and originating native event when available. |
 | `onLoadError` | `(reason: unknown) => void` | Fired when an async `options` loader rejects. |
 | `onOpenChange` | `(open: boolean) => void` | Fired when the deferred popup editor requests a visibility change. |
 | `onKeyDown` | `(event: KeyboardEvent<HTMLDivElement>) => void` | Keydown handler on the group root; call `event.preventDefault()` to suppress built-in arrow, Home and End navigation. |

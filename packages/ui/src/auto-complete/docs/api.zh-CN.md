@@ -65,13 +65,12 @@
 | `prefix` | `ReactNode` | 输入框前置内容。 |
 | `suffix` | `ReactNode` | 输入框后置内容。 |
 | `loadingIcon` | `ReactNode` | 自定义行内加载图标。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空按钮，需将 `scope.buttonProps` 绑定到可访问按钮上。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义清空按钮，需将 `scope.buttonProps` 绑定到可访问按钮上。 |
 
 ### AutoComplete Events
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | 字段已提交的值更新时触发。 |
 | `onChange` | `(value: string \| null, event: Event) => void` | 字段值更新时触发，附带触发事件。 |
 | `onInput` | `(value: string, event: Event) => void` | 原生输入文本实时变化时触发。 |
 | `onCommit` | `(value: string \| null, event: Event) => void` | 输入确认或延迟编辑提交完成时触发。 |
@@ -105,7 +104,6 @@ import {
   type AutoCompleteEntry,
   type AutoCompleteExpose,
   type AutoCompleteFieldNames,
-  type AutoCompleteFilterOption,
   type AutoCompleteGroup,
   type AutoCompleteInstance,
   type AutoCompleteOption,
@@ -120,7 +118,6 @@ import {
 ```ts
 export type AutoCompleteOption = string | number | AutoCompleteOptionData
 export type AutoCompleteEntry = AutoCompleteOption | AutoCompleteGroup
-export type AutoCompleteFilterOption = boolean | ((query: string, raw: AutoCompleteOptionData) => boolean)
 export type AutoCompleteFieldNames = SelectFieldNames
 export type AutoCompleteTriggerOptions = SelectTriggerOptions
 ```
@@ -141,7 +138,7 @@ import { AutoComplete } from '@maple-design/ui-react'
 
 export function RemoteAutoComplete() {
   const [text, setText] = useState<string | null>('')
-  return <AutoComplete value={text} onValueChange={setText} options={loadSuggestions} />
+  return <AutoComplete value={text} onChange={setText} options={loadSuggestions} />
 }
 ```
 

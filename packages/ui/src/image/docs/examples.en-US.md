@@ -53,7 +53,7 @@ Use `showLoader` for the default loading UI, or `loader` for a custom / progress
 
 ### Lazy load and fallback
 
-`lazy` uses native `loading="lazy"`; `fallbackSrc` is used when loading fails.
+`lazy` uses native `loading="lazy"`; `fallbackSrc` is used when loading fails. For private object storage (OSS / S3 presigned URLs), combine with `resolveUrl` for automatic single-retry refresh on 403 expiration or `IntersectionObserver`-driven on-demand signing of thumbnail, preview, and download URLs when initial `src` is omitted.
 
 <demo src="../example/demos/LazyAndFallback.en-US.tsx"></demo>
 

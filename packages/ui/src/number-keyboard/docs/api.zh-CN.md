@@ -32,14 +32,13 @@
 
 ### NumberKeyboard Events
 
-接受有效按键编辑时，依次触发 `onChange`，随后触发 `onInput` 或 `onDelete`，最后触发 `onValueChange`。键盘关闭时先触发 `onClose`，再触发 `onBlur`。
+接受有效按键编辑时，依次触发 `onChange`，随后触发 `onInput` 或 `onDelete`，最后触发 `onChange`。键盘关闭时先触发 `onClose`，再触发 `onBlur`。
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
 | `onChange` | `(value: string) => void` | 按键编辑被接受时首先触发，接收更新后的完整字符串。 |
 | `onInput` | `(key: string) => void` | 输入数字键或额外键被接受时触发，接收本次按键字符。 |
 | `onDelete` | `() => void` | 非空文本执行删除键时触发。 |
-| `onValueChange` | `(value: string) => void` | 按键编辑完成后最后触发，接收更新后的完整字符串。 |
 | `onOpenChange` | `(open: boolean) => void` | 键盘请求打开或关闭时触发。 |
 | `onOpen` | `() => void` | 弹层开始进入过渡时触发。 |
 | `onOpened` | `() => void` | 弹层进入过渡完成时触发。 |
@@ -59,12 +58,10 @@ import {
   NumberKeyboard,
   type NumberKeyboardInstance,
   type NumberKeyboardProps,
-  type NumberKeyboardTheme,
 } from '@maple-design/ui-react'
 ```
 
 ```ts
-export type NumberKeyboardTheme = "default" | "custom"
 export type NumberKeyboardInstance = HTMLDivElement
 ```
 

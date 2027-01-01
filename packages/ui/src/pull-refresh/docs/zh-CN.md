@@ -2,6 +2,6 @@
 
 在最近的可滚动祖先顶部下拉会触发刷新。用 `target` 指定滚动容器元素或已存在的选择器；目标改变时会重新绑定手势。动画和成功状态时长以毫秒为单位，接受非负有限数值或数字字符串，0 有效。
 
-依次调用 `onValueChange(true)`、`onChange(true)` 提出加载请求，再通过 `onRefresh` 通知业务执行刷新。受控用法由父级设置 `value`，结束时设为 false。父级保持 false 时收起指示器，仍可再次下拉。用 `defaultValue` 初始化非受控状态。
+依次调用 `onChange(true)`、`onChange(true)` 提出加载请求，再通过 `onRefresh` 通知业务执行刷新。受控用法由父级设置 `value`，结束时设为 false。父级保持 false 时收起指示器，仍可再次下拉。用 `defaultValue` 初始化非受控状态。
 
 键盘用户可以通过独立按钮执行同一刷新逻辑。刷新完成或失败时，用状态区播报结果。

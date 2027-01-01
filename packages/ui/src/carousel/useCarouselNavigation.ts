@@ -13,13 +13,12 @@ interface NavigationOptions {
   value?: number
   defaultValue?: number
   loop?: boolean
-  onValueChange?: (slideNumber: number) => void
-  onChange?: (slideNumber: number, previousSlideNumber: number, isManual: boolean) => void
+  onChange?: (index: number, previousIndex: number, isManual: boolean) => void
 }
 
 export function useCarouselNavigation(config: NavigationOptions) {
-  const [local, setLocal] = useState(config.defaultValue ?? 1)
-  const current = normalizeIndex((config.value ?? local) - 1, config.count)
+  const [local, setLocal] = useState(config.defaultValue ?? 0)
+  const current = normalizeIndex(config.value ?? local, config.count)
   const committed = useRef(config)
   const position = useRef(current)
   const mounted = useRef(false)
@@ -32,24 +31,23 @@ export function useCarouselNavigation(config: NavigationOptions) {
   })
 
   function move(index: number, options: CarouselToOptions = {}) {
-    const { count, loop = true, value, onValueChange, onChange, onNavigate } = committed.current
+    const { count, loop = true, value, onChange, onNavigate } = committed.current
     if (!mounted.current || !count || !Number.isFinite(index)) return
     const previous = position.current
     const target = normalizeIndex(index, count, loop)
     if (target === previous) return
     if (value === undefined) {
       position.current = target
-      setLocal(target + 1)
+      setLocal(target)
     }
-    onValueChange?.(target + 1)
-    if (options.event !== false) onChange?.(target + 1, previous + 1, options.isManual ?? true)
+    if (options.event !== false) onChange?.(target, previous, options.isManual ?? true)
     onNavigate?.()
   }
 
   return {
     current,
     isActive,
-    to: (slideNumber: number, options?: CarouselToOptions) => move(Math.trunc(slideNumber) - 1, options),
+    to: (index: number, options?: CarouselToOptions) => move(Math.trunc(index), options),
     next: (options?: CarouselToOptions) => move(position.current + 1, options),
     prev: (options?: CarouselToOptions) => move(position.current - 1, options),
   }

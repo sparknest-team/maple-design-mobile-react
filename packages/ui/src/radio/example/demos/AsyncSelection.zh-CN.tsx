@@ -68,7 +68,7 @@ export default function AsyncSelection() {
 
   return <MpSpace className="radio-async-demo" direction="column">
     <p>业务值独立于当前选项，加载或移除选项不会清空已选值：{value}</p>
-    <MpCheckbox editMode="direct" checked={manual} onValueChange={next => {
+    <MpCheckbox editMode="direct" checked={manual} onChange={next => {
       setManual(next === true);
       remove();
     }}>Manual responses / 手动返回</MpCheckbox>
@@ -81,8 +81,8 @@ export default function AsyncSelection() {
       <MpButton size="sm" disabled={!pending} onClick={() => settle(true)}>返回最新加载</MpButton>
     </MpSpace>
     <p aria-live="polite">{loading ? "加载中，可在完成前移除选项以取消本次加载。" : "加载完成后保留当前选值和键盘焦点。"}</p>
-    <MpRadio.Group editMode="direct" value={value} onValueChange={setValue} options={options}
-      onChange={() => setChanges(count => count + 1)} />
+    <MpRadio.Group editMode="direct" value={value} options={options}
+      onChange={next => { setValue(next); setChanges(count => count + 1); }} />
     <p>用户变更次数：{changes}</p>
     <p role="status">Applied: {applied} · Ignored: {ignored} · Pending: {pending}</p>
   </MpSpace>;

@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 export default function EditableSlides() {
-  const [current, setCurrent] = useState(1);
+  const [current, setCurrent] = useState(0);
   const [changes, setChanges] = useState(0);
 
   return (
@@ -10,12 +10,14 @@ export default function EditableSlides() {
       <p role="status">Current: {current} · Changes: {changes}</p>
       <MpCarousel
         value={current}
-        onValueChange={setCurrent}
         height={180}
         draggable
         touchable
         keyboard
-        onChange={() => setChanges(count => count + 1)}
+        onChange={next => {
+          setCurrent(next);
+          setChanges(count => count + 1);
+        }}
       >
         {[1, 2, 3].map(page => (
           <MpCarousel.Item key={page}>

@@ -9,7 +9,7 @@ Import `Pagination` along with `PaginationProps`, `PaginationPageSizeProps` and 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
 | `total` | Total number of records (required nonnegative safe integer). | `number` | - |
-| `modelValue` | Controlled current page number, 1-based. | `number` | `undefined` |
+| `value` | Controlled current page number, 1-based. | `number` | `undefined` |
 | `defaultValue` | Initial 1-based page number in uncontrolled mode. | `number` | `1` |
 | `pageSize` | Controlled number of records per page. | `number` | `undefined` |
 | `defaultPageSize` | Initial number of records per page in uncontrolled mode. | `number` | `10` |
@@ -45,14 +45,12 @@ Import `Pagination` along with `PaginationProps`, `PaginationPageSizeProps` and 
 
 ### Pagination Events
 
-A page change or automatic adjustment invokes `onModelValueChange` before `onChange`; selecting another page size invokes `onPageSizeUpdate` before `onPageSizeChange`.
+A page change or automatic adjustment invokes `onChange`; selecting another page size invokes `onPageSizeChange`.
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onModelValueChange` | `(page: number) => void` | First callback invoked when the current page updates. |
-| `onChange` | `(page: number) => void` | Invoked after `onModelValueChange` when the current page changes. |
-| `onPageSizeUpdate` | `(size: number) => void` | First callback invoked when the page size updates. |
-| `onPageSizeChange` | `(size: number) => void` | Invoked after `onPageSizeUpdate` when the page size changes. |
+| `onChange` | `(page: number) => void` | Invoked when the current page changes. |
+| `onPageSizeChange` | `(size: number) => void` | Invoked when the page size changes. |
 
 ### Pagination Methods
 

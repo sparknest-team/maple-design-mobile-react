@@ -9,10 +9,10 @@ export default function AmPmFormats() {
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%" }}>
       <p style={{ margin: 0 }}>Minute precision with AM / PM: choose morning and afternoon times.</p>
-      <MpTime value={morning} onValueChange={setMorning} format="hh:mm A" use12Hours />
-      <MpTime value={afternoon} onValueChange={setAfternoon} format="hh:mm A" use12Hours />
+      <MpTime value={morning} onChange={setMorning} format="hh:mm A" use12Hours />
+      <MpTime value={afternoon} onChange={setAfternoon} format="hh:mm A" use12Hours />
       <p style={{ margin: 0 }}>Standalone seconds: 12 AM is midnight and 12 PM is noon.</p>
-      <MpTimePicker value={noon} onValueChange={setNoon} format="hh:mm:ss A" use12Hours />
+      <MpTimePicker value={noon} onChange={setNoon} format="hh:mm:ss A" use12Hours />
       <output>{String(morning ?? "")} / {String(afternoon ?? "")} / {noon}</output>
     </MpSpace>
   );

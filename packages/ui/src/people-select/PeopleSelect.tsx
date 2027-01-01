@@ -1,6 +1,6 @@
 "use client";
 import { forwardRef, useCallback, useContext, useImperativeHandle, useMemo, useRef, useState } from "react";
-import { FormFieldContext, useFieldEmptyValues } from "../form/context";
+import { FormFieldContext } from "../form/context";
 import { useOptionSource } from "../utils/use-option-source";
 import { Select, type SelectInstance, type SelectOptionData } from "../select";
 import { useOptionCatalog } from "../select/declarative";
@@ -13,13 +13,12 @@ import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { peopleSelectProps } from "./props";
 
 const PeopleSelectControl = forwardRef<SelectInstance, PeopleSelectProps>(function PeopleSelect({
-  value: controlled, defaultValue, options, children, multiple, onValueChange, onChange, onLoadError,
-  isLabel, label, defaultText = "-", fallbackOption = true, showAvatar = true, showPhone, showChat,
+  value: controlled, defaultValue, options, children, multiple, onChange, onLoadError,
+  label, fallbackOption = true, showAvatar = true, showPhone, showChat,
   call, chat, onActionError, renderActions, renderRead, renderOption, renderLabel, ...props
 }, ref) {
   const form = useContext(FormFieldContext);
-  useFieldEmptyValues(form, props.emptyValues, Boolean(isLabel));
-  const reading = !!(isLabel || (props.readPretty ?? form.readPretty));
+  const reading = !!(props.readPretty ?? form.readPretty);
   const source = useOptionSource(options, reading, error => onLoadError?.(error, "options"), "");
   const select = useRef<SelectInstance>(null);
   const { search } = source;
@@ -80,8 +79,9 @@ const PeopleSelectControl = forwardRef<SelectInstance, PeopleSelectProps>(functi
     if (!multiple && label) return { ...cached, value: id, label };
     return cached;
   }
+  const fallbackText = props.emptyText ?? form.emptyText ?? "-";
   function resolve(id: string): PeopleSelectOption {
-    return findPerson(id) ?? { value: id, label: (fallbackOption && id) || defaultText };
+    return findPerson(id) ?? { value: id, label: (fallbackOption && id) || fallbackText };
   }
   function optionPerson(data: SelectOptionData): PeopleSelectOption {
     const id = String(data.value ?? "");
@@ -89,14 +89,13 @@ const PeopleSelectControl = forwardRef<SelectInstance, PeopleSelectProps>(functi
   }
   function renderPeople() {
     const people = ids.map(resolve);
-    const first = people[0] ?? { value: "", label: label || defaultText };
-    const text = empty ? (props.emptyText ?? form.emptyText ?? "-") : people.map(person => person.label).join(", ");
+    const first = people[0] ?? { value: "", label: label || fallbackText };
+    const text = empty ? fallbackText : people.map(person => person.label).join(", ");
     if (renderRead) return renderRead({ value, text, person: first, ...(multiple && { people }) });
     if (empty) return text;
     return <span className="mp-people-select-people">{(multiple ? people : [first]).map(person => <Person key={person.value} person={person} showAvatar={showAvatar}
       disabled={props.disabled ?? form.disabled} {...{ showPhone, showChat, call, chat, onActionError, renderActions }} />)}</span>;
   }
-  if (isLabel) return <>{renderPeople()}</>;
   const referenceText = !empty && fallbackOption === false && ids.some(id => !catalog.has(id))
     ? ids.map(id => resolve(id).label).join(", ") : undefined;
   return <SelectOwnerContext.Provider value={{ referenceText, readSelection: controlled === undefined ? () => localSelection.current : undefined }}><SelectLoaderContext.Provider value={typeof options === "function" ? {options:candidates, loader:options, search:searchDirectory, refresh:refreshDirectory, cancelActiveSearch, cancelInteractiveSearch} : undefined}><Select {...props} ref={select} multiple={multiple} options={candidates} value={value} showExtraOptions={false}
@@ -112,7 +111,6 @@ const PeopleSelectControl = forwardRef<SelectInstance, PeopleSelectProps>(functi
         localSelection.current = result;
         setLocal(result);
       }
-      onValueChange?.(result);
       onChange?.(result);
     }}>{children}</Select></SelectLoaderContext.Provider></SelectOwnerContext.Provider>;
 });

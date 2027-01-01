@@ -22,7 +22,7 @@ export default function RemoteSuggestions() {
   return (
     <MpAutoComplete
       value={value}
-      onValueChange={setValue}
+      onChange={setValue}
       options={options}
       filterOption={false}
       placeholder="输入关键字获取远程建议"

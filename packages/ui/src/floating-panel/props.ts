@@ -13,7 +13,6 @@ export interface FloatingPanelProps extends Omit<HTMLAttributes<HTMLDivElement>,
   safeArea?: boolean;
   popupContainer?: string | HTMLElement | false;
   header?: ReactNode;
-  onValueChange?: (height: number) => void;
   onChange?: (height: number) => void;
   onHeightChange?: (height: number) => void;
 }

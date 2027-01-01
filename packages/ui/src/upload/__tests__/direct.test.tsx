@@ -38,7 +38,7 @@ it("cancels all queued automatic uploads without blocking the next selection", a
   const ref = createRef<UploadInstance>();
   const uploads: string[] = [];
   const view = render(<Upload ref={ref} editMode="direct" multiple resolveType="file"
-    customRequest={({ file }) => { uploads.push(file.name!); }}
+    request={async (file) => { uploads.push(file.name!); }}
     onRead={file => { if (file.name === "hold.txt") ref.current!.abort(); }} />);
   const input = view.container.querySelector<HTMLInputElement>('input[type="file"]')!;
   await act(async () => {
@@ -55,11 +55,12 @@ it("cancels all queued automatic uploads without blocking the next selection", a
   expect(uploads).toEqual(["next.txt", "hold.txt"]);
 });
 
-it("adds a native selection, releases capacity after removal and invokes the chooser once",async()=>{
-  const ref=createRef<UploadInstance>(),choose=vi.fn();
-  const view=render(<Upload ref={ref} resolveType="file" accept=".pdf" maxFiles={1} requestChoose={choose} aria-label="Receipts"/>);
+it("adds a native selection, releases capacity after removal and invokes beforeChoose once",async()=>{
+  const ref=createRef<UploadInstance>(),choose=vi.fn(()=>true);
+  const view=render(<Upload ref={ref} resolveType="file" accept=".pdf" maxFiles={1} beforeChoose={choose} aria-label="Receipts"/>);
   const input=view.container.querySelector("input")!;
-  fireEvent.click(view.container.querySelector(".mp-upload__trigger")!);
+  vi.spyOn(input,"click").mockImplementation(()=>{});
+  await act(async()=>{fireEvent.click(view.container.querySelector(".mp-upload__trigger")!);});
   expect(choose).toHaveBeenCalledOnce();
   fireEvent.change(input,{target:{files:[new File(["ok"],"bill.pdf")]}});
   await view.findByText("bill.pdf");
@@ -189,8 +190,8 @@ it.each(["local file", "URL"])("lets a same-uid replacement start its own remova
   const original = makeFile("Draft.txt"), replacement = makeFile("Final.txt");
   const decisions: Array<(allow: boolean) => void> = [];
   const beforeRemove = vi.fn((_file: UploadFileItem) => new Promise<boolean>(resolve => decisions.push(resolve)));
-  const onValueChange = vi.fn(), onChange = vi.fn(), onRemove = vi.fn();
-  const props = {beforeRemove, onValueChange, onChange, onRemove, showUploadButton: false, showPreviewButton: false};
+  const onChange = vi.fn(), onRemove = vi.fn();
+  const props = {beforeRemove, onChange, onRemove, showUploadButton: false, showPreviewButton: false};
   const view = render(<Upload {...props} value={[original]}/>);
   const clickRemove = () => fireEvent.click(view.getByRole("button"));
 
@@ -201,14 +202,12 @@ it.each(["local file", "URL"])("lets a same-uid replacement start its own remova
 
   await act(async () => decisions[0](true));
   expect(view.getByText("Final.txt")).toBeTruthy();
-  expect(onValueChange).not.toHaveBeenCalled();
   expect(onChange).not.toHaveBeenCalled();
   expect(onRemove).not.toHaveBeenCalled();
   clickRemove();
   expect(beforeRemove).toHaveBeenCalledTimes(2);
 
   await act(async () => decisions[1](true));
-  expect(onValueChange).toHaveBeenCalledExactlyOnceWith([]);
   expect(onChange).toHaveBeenCalledExactlyOnceWith([], {...replacement, status: "removed"});
   expect(onRemove).toHaveBeenCalledExactlyOnceWith(replacement);
   expect(view.getByRole("group").hasAttribute("aria-busy")).toBe(false);

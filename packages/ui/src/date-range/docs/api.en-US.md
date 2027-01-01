@@ -2,7 +2,7 @@
 
 Import `DateRange`, `DateRangePicker`, and their types (`DateRangeProps`, `DateRangePickerProps`, `DateRangeInstance`) from `@maple-design/ui-react/date-range`. Import `@maple-design/ui-react/date-range/style` for component styles.
 
-Supplying the `value` prop on the field opts into controlled mode even when its value is `undefined`; omit `value` and set `defaultValue` for uncontrolled usage.
+Supplying a defined `value` (`value !== undefined`; use `null` for an empty controlled value) opts the field into controlled mode; omit `value` and set `defaultValue` for uncontrolled usage.
 
 When `rangeGrouping="endpoint"` is combined with `showTime`, an empty endpoint displays "Select start" or "Select end" and reveals the active endpoint's time button once a date is chosen. In `part` mode with `showTime`, the calendar footer displays both start and end times (or "SELECT TIME" when none is set), while the time view footer displays the selected dates and returns to the calendar with the draft preserved. In popup mode, an end instant earlier than the start displays an error above the footer until corrected.
 
@@ -62,7 +62,7 @@ Disabling an ancestor native `fieldset` closes the popup editor and removes both
 | `renderSeparator` | `() => ReactNode` | Custom separator renderer between start and end inputs, taking precedence over `separator`. |
 | `renderSelected` | `() => ReactNode` | Custom renderer for the selected range summary inside the field. |
 | `renderSuffixIcon` | `(scope: { focus: boolean; popupOpen: boolean }) => ReactNode` | Custom trailing trigger icon renderer. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom clear button renderer; forward `scope.buttonProps`. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Custom clear button renderer; forward `scope.buttonProps`. |
 | `renderRead` | `(scope: { value: DateSelection; text: string }) => ReactNode` | Custom renderer for `readPretty` presentation. |
 | `prefix` | `ReactNode` | Leading adornment on the direct field. |
 | `suffix` | `ReactNode` | Trailing adornment on the direct field. |
@@ -73,7 +73,6 @@ Cancelling the editor or disabling an ancestor native `fieldset` discards traili
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: DateSelection) => void` | Fired when the committed range model updates. |
 | `onChange` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | Fired when the committed range value changes. |
 | `onSelect` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | Fired on draft range selection updates. |
 | `onOpenChange` | `(open: boolean) => void` | Fired when the editor requests to open or close. |
@@ -133,11 +132,9 @@ With `"part"` grouping, successive week or quarter clicks populate the start and
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: DateSelection) => void` | Fired when the committed range model updates. |
 | `onChange` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | Fired when the committed range value changes. |
 | `onSelect` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | Fired on draft range updates. |
 | `onConfirm` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | Fired when a valid range is confirmed. |
-| `onPickerValueUpdate` | `(value: DateSelection) => void` | Fired first during viewport navigation with the proposed viewport date. |
 | `onPickerValueChange` | `(value: DateSelection, dates: DateEventPayload["dates"], texts: DateEventPayload["texts"]) => void` | Fired on viewport navigation with parsed dates and display text. |
 | `onSelectShortcut` | `(shortcut: DateShortcut) => void` | Fired when a valid shortcut is selected. |
 
@@ -168,7 +165,7 @@ import {
   type DateRangeType,
   type DateRules,
   type DateSide,
-  type DateSuffixIconScope,
+  type DateSuffixIconSlotProps,
   type DateValue,
   type DateValueOptions,
   type DateWheelOptions,

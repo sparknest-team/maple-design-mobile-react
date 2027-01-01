@@ -8,7 +8,7 @@ afterEach(cleanup);
 
 it("commits all same-batch tag removals from the popup draft", () => {
   const changed = vi.fn();
-  render(<InputTag defaultOpen editMode="popup" value={["first", "last", "third"]} onValueChange={changed}/>);
+  render(<InputTag defaultOpen editMode="popup" value={["first", "last", "third"]} onChange={changed}/>);
   const panel = within(screen.getByRole("dialog"));
   const input = panel.getByRole("textbox");
   const confirm = panel.getAllByRole("button").at(-1)!;
@@ -18,7 +18,7 @@ it("commits all same-batch tag removals from the popup draft", () => {
     expect(changed).not.toHaveBeenCalled();
     fireEvent.click(confirm);
   });
-  expect(changed.mock.calls).toEqual([[["first"]]]);
+  expect(changed.mock.calls.map(([v]) => v)).toEqual([["first"]]);
 });
 
 it("uses current labels, fallbacks and remembered labels across presentation changes", () => {
@@ -90,7 +90,7 @@ it("ignores queued tag actions after its editor is cancelled", async () => {
   const selected = vi.fn(), removed = vi.fn(), cleared = vi.fn(), pressed = vi.fn(), changed = vi.fn();
   render(<InputTag editMode="popup" aria-label="Cities" defaultOpen defaultValue={["Rome"]} options={["Paris"]}
     clearable renderClearIcon={({buttonProps}) => <button {...buttonProps} data-testid="clear-tags">Clear</button>}
-    onSelect={selected} onRemove={removed} onClear={cleared} onPressEnter={pressed} onValueChange={changed}/>);
+    onSelect={selected} onRemove={removed} onClear={cleared} onPressEnter={pressed} onChange={changed}/>);
   const dialog = screen.getByRole("dialog");
   const input = within(dialog).getByRole("combobox");
   act(() => input.focus());
@@ -124,7 +124,7 @@ it("ignores queued tag actions after its editor is cancelled", async () => {
   expect(removed.mock.calls.map(([value]) => value)).toEqual(["Rome"]);
   expect(changed).not.toHaveBeenCalled();
   fireEvent.click(reopened.getByRole("button", {name:/confirm|确定|确认/i}));
-  expect(changed).toHaveBeenCalledExactlyOnceWith(["Paris"]);
+  expect(changed.mock.calls.map(([v]) => v)).toEqual([["Paris"]]);
 });
 
 it.each([false, true])("ignores queued native tag input after cancellation (controlled: %s)", async controlled => {
@@ -156,7 +156,7 @@ it.each([false, true])("ignores queued native tag input after cancellation (cont
 it("keeps the candidate list above confirmation and stages a keyboard selection once", async () => {
   const selected = vi.fn(), changed = vi.fn();
   render(<InputTag editMode="popup" aria-label="Cities" defaultOpen defaultValue={["Rome"]}
-    options={["Paris", "Parma"]} onSelect={selected} onValueChange={changed} />);
+    options={["Paris", "Parma"]} onSelect={selected} onChange={changed} />);
   const dialog = within(screen.getByRole("dialog"));
   const input = dialog.getByRole("combobox");
   act(() => input.focus());
@@ -173,5 +173,5 @@ it("keeps the candidate list above confirmation and stages a keyboard selection 
   expect(selected.mock.calls.map(([value]) => value)).toEqual(["Parma"]);
   expect(changed).not.toHaveBeenCalled();
   fireEvent.click(confirm);
-  expect(changed).toHaveBeenCalledExactlyOnceWith(["Rome","Parma"]);
+  expect(changed.mock.calls.map(([v]) => v)).toEqual([["Rome","Parma"]]);
 });

@@ -6,7 +6,7 @@ export default function SkeletonBasic() {
       <MpSwitch
         aria-label="Loading"
         value={loading}
-        onValueChange={(next) => setLoading(Boolean(next))}
+        onChange={(next) => setLoading(Boolean(next))}
       />
       <MpSkeleton loading={loading}>Loaded data</MpSkeleton>
     </>

@@ -96,7 +96,7 @@ function AffectedComponentsPreview() {
           value={bottom}
           min={0}
           max={80}
-          onValueChange={value => setBottom(Math.max(0, Math.min(80, Number(value) || 0)))}
+          onChange={value => setBottom(Math.max(0, Math.min(80, Number(value) || 0)))}
         />
       </div>
       <div>
@@ -107,7 +107,7 @@ function AffectedComponentsPreview() {
           value={left}
           min={0}
           max={120}
-          onValueChange={value => setLeft(Math.max(0, Math.min(120, Number(value) || 0)))}
+          onChange={value => setLeft(Math.max(0, Math.min(120, Number(value) || 0)))}
         />
       </div>
       <div>
@@ -118,7 +118,7 @@ function AffectedComponentsPreview() {
           value={right}
           min={0}
           max={120}
-          onValueChange={value => setRight(Math.max(0, Math.min(120, Number(value) || 0)))}
+          onChange={value => setRight(Math.max(0, Math.min(120, Number(value) || 0)))}
         />
       </div>
       <MpSpace wrap>
@@ -134,7 +134,7 @@ function AffectedComponentsPreview() {
           aria-label="active"
           value={active}
           options={consumers.map(value => ({ value, label: value }))}
-          onValueChange={value => {
+          onChange={value => {
             if (typeof value === "string" && (consumers as readonly string[]).includes(value)) {
               setActive(value as Consumer);
               setOpen(false);
@@ -236,7 +236,7 @@ function AffectedComponentsPreview() {
             <div style={{ paddingInline: 12 }}>
               <MpSelect
                 value={person}
-                onValueChange={value => setPerson(String(value ?? "a"))}
+                onChange={value => setPerson(String(value ?? "a"))}
                 editMode="popup"
                 popupContainer={host}
                 options={[

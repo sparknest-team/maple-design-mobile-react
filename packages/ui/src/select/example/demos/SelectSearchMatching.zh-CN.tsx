@@ -17,7 +17,7 @@ export default function SelectSearchMatching() {
       <MpFormItem layout="vertical" size="sm" label="匹配字段">
         <MpRadioGroup
           value={mode}
-          onValueChange={(next) => setMode(String(next))}
+          onChange={(next) => setMode(String(next))}
           aria-label="匹配字段"
           options={modes}
           variant="enclosed"
@@ -27,14 +27,14 @@ export default function SelectSearchMatching() {
       <MpSpace>
         <MpSwitch
           value={caseSensitive}
-          onValueChange={(next) => setCaseSensitive(next === true)}
+          onChange={(next) => setCaseSensitive(next === true)}
           aria-label="区分大小写"
         />
         <span>区分大小写</span>
       </MpSpace>
       <MpSelect
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         options={options}
         caseSensitive={caseSensitive}
         searchFields={mode === "both" ? ["value", "label"] : ["label"]}

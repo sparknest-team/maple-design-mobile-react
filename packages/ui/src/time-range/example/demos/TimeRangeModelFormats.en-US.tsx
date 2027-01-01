@@ -20,14 +20,14 @@ export default function TimeRangeModelFormats() {
       <p style={{ margin: 0 }}>Date and timestamp inputs use local time. After selection, the model is a formatted string.</p>
       <MpTimeRange
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         format="hh:mm A"
         style={{ width: "100%", maxWidth: 360 }}
       />
       <span>Current model: {formattedValue}</span>
       <MpTimeRange
         value={literal}
-        onValueChange={setLiteral}
+        onChange={setLiteral}
         format="[Time] HH:mm"
         style={{ width: "100%", maxWidth: 360 }}
       />

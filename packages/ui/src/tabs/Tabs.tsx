@@ -27,7 +27,8 @@ import {
 import { componentSizes, type ComponentSize } from "../utils/constants";
 import { resolvePropsDefaults, withPropsDefaults } from "../_utils/with-props-defaults";
 import { LocaleDirectionContext } from "../locale-provider/direction";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { tabsDefaults } from "../locale/defaults/tabs";
+import { useI18n } from "../locale/runtime";
 
 export type TabsName = string | number;
 export type TabsVariant =
@@ -36,8 +37,11 @@ export type TabsTrigger = "click" | "hover";
 export type TabsIndicatorPosition = "normal" | "reverse";
 export type TabsScrollPosition = "start" | "end" | "center" | "auto" | number;
 export type TabsActivationMode = "manual" | "automatic";
+export type TabsBeforeChange = (
+  name: TabsName,
+  previousName: TabsName | undefined,
+) => boolean | void | Promise<boolean | void>;
 export interface TabsEmits {
-  onValueChange?: (name: TabsName) => void;
   onChange?: (name: TabsName) => void;
   onTabClick?: (name: TabsName, event: Event) => void;
   onAdd?: (event: Event) => void;
@@ -88,6 +92,7 @@ export interface TabsProps
   tabClass?: string;
   tabStyle?: CSSProperties;
   flush?: boolean;
+  beforeChange?: TabsBeforeChange;
 }
 type Native = Omit<HTMLAttributes<HTMLDivElement>, "title" | "prefix">;
 export interface TabNavProps extends Native, TabNavSlots {
@@ -200,6 +205,7 @@ export const tabsProps = {
   activationMode: choice("automatic", ["automatic", "manual"]),
   swipeable: Boolean,
   flush: Boolean,
+  beforeChange: Function,
 };
 interface State {
   direction?: "rtl" | "ltr";
@@ -247,7 +253,7 @@ const TabNavControl = forwardRef<TabNavInstance, TabNavProps>(function TabNav({
 }, ref) {
   const ctx = useTabs(),
     o = ctx.options,
-    { t } = useI18n(),
+    { t } = useI18n(tabsDefaults),
     selected = name === ctx.active;
   return (
     <div
@@ -524,7 +530,7 @@ const TabsNavsControl = forwardRef<TabsNavsInstance, TabsNavsProps>(function Tab
 }, ref) {
   const ctx = useTabs(),
     o = ctx.options,
-    { t } = useI18n(),
+    { t } = useI18n(tabsDefaults),
     list = useRef<HTMLDivElement>(null),
     [overflow, setOverflow] = useState(false),
     [reversed, setReversed] = useState(false);
@@ -676,7 +682,7 @@ const View = forwardRef<TabsInstance, TabsProps>(function View(props, ref) {
     Object.entries(rest).filter(
       ([k]) =>
         !Object.hasOwn(tabsProps, k) &&
-        !["onValueChange", "onChange", "onTabClick", "onDelete", "onAdd"].includes(k),
+        !["onChange", "onTabClick", "onDelete", "onAdd"].includes(k),
     ),
   );
   const uid = useId(),
@@ -730,15 +736,35 @@ const View = forwardRef<TabsInstance, TabsProps>(function View(props, ref) {
         ? active
         : enabled[0];
   const pendingAdd = useRef<{names: Set<TabsName>; active: TabsName | undefined} | null>(null);
+  const [guardPending, setGuardPending] = useState(false);
+  const guardTaskRef = useRef<{ id: number; target: TabsName } | null>(null);
+  const guardSeqRef = useRef(0);
+  const mountedRef = useRef(true);
+  const cancelGuard = useCallback(() => {
+    if (guardTaskRef.current) {
+      guardTaskRef.current = null;
+      if (mountedRef.current) setGuardPending(false);
+    }
+  }, []);
+  const prevGuardDeps = useRef({ value, beforeChange: props.beforeChange });
+  useLayoutEffect(() => {
+    if (
+      prevGuardDeps.current.value !== value ||
+      prevGuardDeps.current.beforeChange !== props.beforeChange
+    ) {
+      prevGuardDeps.current = { value, beforeChange: props.beforeChange };
+      guardTaskRef.current = null;
+      setGuardPending(false);
+    }
+  }, [value, props.beforeChange]);
   const selection = useRef<{
     active: TabsName | undefined;
     controlled: boolean;
     enabled: TabsName[];
-    onValueChange: TabsProps["onValueChange"];
+    beforeChange: TabsProps["beforeChange"];
     onChange: TabsProps["onChange"];
   } | null>(null);
-  const select = useCallback((name: TabsName) => {
-    pendingAdd.current = null;
+  const commitSelect = useCallback((name: TabsName) => {
     const state = selection.current;
     if (!state || state.active === name || !state.enabled.includes(name)) return;
     if (!state.controlled) {
@@ -746,9 +772,56 @@ const View = forwardRef<TabsInstance, TabsProps>(function View(props, ref) {
       state.active = name;
       setLocal(name);
     }
-    state.onValueChange?.(name);
     state.onChange?.(name);
   }, []);
+  const select = useCallback((name: TabsName) => {
+    const state = selection.current;
+    if (!state || !state.enabled.includes(name)) return;
+    if (state.active === name) {
+      cancelGuard();
+      return;
+    }
+    if (!state.beforeChange) {
+      pendingAdd.current = null;
+      commitSelect(name);
+      return;
+    }
+    if (guardTaskRef.current?.target === name) return;
+    pendingAdd.current = null;
+    let guardResult: boolean | void | Promise<boolean | void>;
+    try {
+      guardResult = state.beforeChange(name, state.active);
+    } catch {
+      cancelGuard();
+      return;
+    }
+    if (
+      guardResult != null &&
+      typeof (guardResult as PromiseLike<boolean | void>).then === "function"
+    ) {
+      const taskId = ++guardSeqRef.current;
+      guardTaskRef.current = { id: taskId, target: name };
+      setGuardPending(true);
+      Promise.resolve(guardResult).then(
+        (allowed) => {
+          if (!mountedRef.current || guardTaskRef.current?.id !== taskId) return;
+          guardTaskRef.current = null;
+          setGuardPending(false);
+          if (allowed === false) return;
+          commitSelect(name);
+        },
+        () => {
+          if (!mountedRef.current || guardTaskRef.current?.id !== taskId) return;
+          guardTaskRef.current = null;
+          setGuardPending(false);
+        },
+      );
+      return;
+    }
+    cancelGuard();
+    if (guardResult === false) return;
+    commitSelect(name);
+  }, [cancelGuard, commitSelect]);
   const id = (name: TabsName, part: string) =>
     uid + "-" + part + "-" + typeof name + "-" + encodeURIComponent(name);
   const pending = useRef<{
@@ -759,7 +832,7 @@ const View = forwardRef<TabsInstance, TabsProps>(function View(props, ref) {
     cancel: () => void;
   } | null>(null);
   useLayoutEffect(() => {
-    selection.current = {active, controlled: value !== undefined, enabled, onValueChange: props.onValueChange, onChange: props.onChange};
+    selection.current = {active, controlled: value !== undefined, enabled, beforeChange: props.beforeChange, onChange: props.onChange};
     const request = pendingAdd.current;
     if (request) {
       if (!props.autoSwitch || request.active !== active) pendingAdd.current = null;
@@ -779,10 +852,15 @@ const View = forwardRef<TabsInstance, TabsProps>(function View(props, ref) {
       job.root.getElementById(id(target, "tab"))?.focus();
   });
   useLayoutEffect(
-    () => () => {
-      selection.current = null;
-      pending.current?.cancel();
-      pendingAdd.current = null;
+    () => {
+      mountedRef.current = true;
+      return () => {
+        mountedRef.current = false;
+        guardTaskRef.current = null;
+        selection.current = null;
+        pending.current?.cancel();
+        pendingAdd.current = null;
+      };
     },
     [],
   );
@@ -835,6 +913,10 @@ const View = forwardRef<TabsInstance, TabsProps>(function View(props, ref) {
     >
       <div
         {...attrs}
+        aria-busy={
+          guardPending ||
+          (attrs["aria-busy"] as HTMLAttributes<HTMLDivElement>["aria-busy"])
+        }
         ref={ref}
         dir={props.dir}
         className={cls(

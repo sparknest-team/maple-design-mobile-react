@@ -43,7 +43,7 @@ it("keeps imperative checkbox toggles and immediate group inversion in sync with
 it("can restore a standalone radio choice after clearing its draft in the same batch", () => {
   const radio = createRef<RadioInstance>();
   const change = vi.fn();
-  render(<Radio ref={radio} defaultOpen editMode="popup" value={1} defaultValue={1}
+  render(<Radio ref={radio} defaultOpen editMode="popup" value={1} defaultChecked={1}
     clearable emptyValue={null} onChange={change}>Option</Radio>);
   const dialog = screen.getByRole("dialog");
   const clear = within(dialog).getByRole("button", { name: /清空|清除|clear/i });

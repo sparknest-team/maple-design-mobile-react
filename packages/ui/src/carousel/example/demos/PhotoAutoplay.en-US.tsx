@@ -7,21 +7,23 @@ const photos = [
 ];
 
 export default function PhotoAutoplay() {
-  const [current, setCurrent] = useState(1);
+  const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [changes, setChanges] = useState(0);
 
   return (
     <section>
       <MpCheckbox checked={playing} onChange={value => setPlaying(value === true)} editMode="direct">Autoplay</MpCheckbox>
-      <p role="status">Current slide: {current}; Changes: {changes}</p>
+      <p role="status">Current slide: {current + 1}; Changes: {changes}</p>
       <MpCarousel
         aria-label="Photo carousel"
         value={current}
-        onValueChange={setCurrent}
         autoPlay={playing ? 2000 : false}
         onFocus={() => setPlaying(false)}
-        onChange={() => setChanges(count => count + 1)}
+        onChange={next => {
+          setCurrent(next);
+          setChanges(count => count + 1);
+        }}
         style={{ height: 180 }}
       >
         {photos.map((src, index) => (

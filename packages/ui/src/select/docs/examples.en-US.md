@@ -123,7 +123,7 @@ Display and select content through the dropdown menu.
 
 ### Candidate highlighting and form data flow
 
-Both fields start with `undefined`. Opening or highlighting a candidate does not call `onValueChange` or `onChange`. Direct (inline) selection commits on click or Enter. Popup selection edits a draft; Confirm publishes it, while cancel discards it. Each example shows the committed value, update count and actual event log (newest first).
+Both fields start with `undefined`. Opening or highlighting a candidate does not call `onChange`. Direct (inline) selection commits on click or Enter. Popup selection edits a draft; Confirm publishes it, while cancel discards it. Each example shows the committed value, update count and actual event log (newest first).
 
 <demo src="../example/demos/SelectSelectionDataFlow.en-US.tsx"></demo>
 

@@ -39,8 +39,8 @@ it("uses native fieldset availability for both range thumbs and preserves the fi
   const model = vi.fn(), legendModel = vi.fn();
   const ref = createRef<SliderInstance>();
   const view = render(<fieldset disabled>
-    <legend><Slider defaultValue={10} ariaLabel="Legend" onValueChange={legendModel} /></legend>
-    <Slider ref={ref} range defaultValue={[20, 40]} ariaLabel={["Low", "High"]} onValueChange={model} />
+    <legend><Slider defaultValue={10} ariaLabel="Legend" onChange={legendModel} /></legend>
+    <Slider ref={ref} range defaultValue={[20, 40]} ariaLabel={["Low", "High"]} onChange={model} />
   </fieldset>);
   const group = view.container.querySelector("fieldset")!;
   const low = screen.getByRole("slider", { name: "Low" });
@@ -68,7 +68,7 @@ it("uses native fieldset availability for both range thumbs and preserves the fi
 
 it("ends a pointer drag once and ignores later movement when its fieldset is disabled", async () => {
   const model = vi.fn(), start = vi.fn(), end = vi.fn();
-  const view = render(<fieldset><Slider defaultValue={10} onValueChange={model} onStart={start} onEnd={end} /></fieldset>);
+  const view = render(<fieldset><Slider defaultValue={10} onChange={model} onStart={start} onEnd={end} /></fieldset>);
   const group = view.container.querySelector("fieldset")!;
   const thumb = screen.getByRole("slider");
   const track = thumb.parentElement!;
@@ -96,7 +96,7 @@ it("ends a pointer drag once and ignores later movement when its fieldset is dis
 it.each(["keyboard", "track click", "numeric input"])("ends %s with the original value if onStart locks the slider", interaction => {
   const change = vi.fn(), end = vi.fn();
   const renderSlider = (readOnly: boolean) => <Slider showInput defaultValue={20} readOnly={readOnly}
-    onStart={start} onValueChange={change} onEnd={end}/>;
+    onStart={start} onChange={change} onEnd={end}/>;
   const start = vi.fn(() => { flushSync(() => view.rerender(renderSlider(true))); });
   const view = render(renderSlider(false));
   const thumb = screen.getByRole("slider");
@@ -121,7 +121,7 @@ it.each(["keyboard", "track click", "numeric input"])("ends %s with the original
 it("drops a keyboard proposal when onStart removes the slider", () => {
   const change = vi.fn(), end = vi.fn();
   const view = render(<Slider defaultValue={20} onStart={() => flushSync(() => view.rerender(<div/>))}
-    onValueChange={change} onEnd={end}/>);
+    onChange={change} onEnd={end}/>);
   fireEvent.keyDown(screen.getByRole("slider"),{key:"End"});
   expect(screen.queryByRole("slider")).toBeNull();
   expect(change).not.toHaveBeenCalled();
@@ -170,8 +170,7 @@ it("supports reversed horizontal keyboard steps and leaves a controlled value to
 });
 it("finishes an interrupted controlled pointer session with its last proposal and drops document listeners", () => {
   const change = vi.fn(), start = vi.fn(), end = vi.fn();
-  const update = vi.fn();
-  const view = render(<Slider value={10} onValueChange={update} onChange={change} onStart={start} onEnd={end}/>);
+  const view = render(<Slider value={10} onChange={change} onStart={start} onEnd={end}/>);
   const track = screen.getByRole("slider").parentElement!;
   vi.spyOn(track,"getBoundingClientRect").mockReturnValue({left:0,right:100,width:100,height:20,bottom:20} as DOMRect);
   pointer(track,"pointerdown",30);
@@ -182,8 +181,6 @@ it("finishes an interrupted controlled pointer session with its last proposal an
   pointer(document,"pointerup",90);
   expect(start).toHaveBeenCalledTimes(1);
   expect(change.mock.calls).toEqual([[30],[45]]);
-  expect(update.mock.calls).toEqual([[30],[45]]);
-  expect(update.mock.invocationCallOrder[1]).toBeLessThan(change.mock.invocationCallOrder[1]);
   expect(end.mock.calls).toEqual([[45]]);
 });
 
@@ -314,7 +311,7 @@ it("chooses the nearer thumb when a pointer is outside a range with very large v
 it.each([false,true])("retires the draft gesture and queued input on cancel (controlled: %s)", async controlled => {
   const start = vi.fn(), end = vi.fn(), changes = vi.fn(), opened = vi.fn(), nativeInput = vi.fn();
   render(<Slider showInput editMode="popup" defaultOpen open={controlled ? true : undefined} defaultValue={20}
-    aria-label="Volume" onStart={start} onEnd={end} onValueChange={changes} onOpenChange={opened} onInput={nativeInput}/>);
+    aria-label="Volume" onStart={start} onEnd={end} onChange={changes} onOpenChange={opened} onInput={nativeInput}/>);
   const thumb = screen.getByRole("slider");
   const track = thumb.parentElement!;
   const field = screen.getByRole<HTMLInputElement>("spinbutton");

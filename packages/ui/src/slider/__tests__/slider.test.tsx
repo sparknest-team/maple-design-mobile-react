@@ -31,7 +31,7 @@ it("keeps inherited field states unset until the slider explicitly overrides the
 it.each([false, true])("uses the accepted range for consecutive keyboard updates (controlled=%s)", controlled => {
   const change = vi.fn(), end = vi.fn();
   render(<Slider range defaultValue={[2, 4]} value={controlled ? [2, 4] : undefined}
-    ariaLabel={["Low", "High"]} min={0} max={8} onValueChange={change} onEnd={end} />);
+    ariaLabel={["Low", "High"]} min={0} max={8} onChange={change} onEnd={end} />);
   const low = screen.getByRole("slider", { name: "Low" });
   const high = screen.getByRole("slider", { name: "High" });
   act(() => {
@@ -50,7 +50,7 @@ it.each([false, true])("uses the accepted range for consecutive keyboard updates
 
 it("publishes the original single value when reversing a keyboard move in one turn", () => {
   const change = vi.fn();
-  render(<Slider defaultValue={3} onValueChange={change} />);
+  render(<Slider defaultValue={3} onChange={change} />);
   const thumb = screen.getByRole("slider");
   act(() => {
     fireEvent.keyDown(thumb, { key: "ArrowRight" });
@@ -74,26 +74,23 @@ it("passes the nullable raw value and empty string to the read renderer", () => 
   expect(read).toHaveBeenCalledWith(null,"");
 });
 it("cancels a range edit, then commits a cleared draft exactly once", async () => {
-  const change = vi.fn(), update = vi.fn();
+  const change = vi.fn();
   render(<Slider editMode="popup" range defaultOpen defaultValue={[10,20]} popupContainer={false}
-    ariaLabel={["Low","High"]} clearable emptyValue={null} onValueChange={update} onChange={change}/>);
+    ariaLabel={["Low","High"]} clearable emptyValue={null} onChange={change}/>);
   let dialog = await screen.findByRole("dialog");
   fireEvent.keyDown(within(dialog).getByRole("slider",{name:"Low"}), {key:"ArrowRight"});
   expect(within(dialog).getByRole("slider",{name:"Low"}).getAttribute("aria-valuenow")).toBe("11");
   fireEvent.keyDown(dialog,{key:"Escape"});
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(change).not.toHaveBeenCalled();
-  expect(update).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("button",{expanded:false}));
   dialog = await screen.findByRole("dialog");
   expect(within(dialog).getByRole("slider",{name:"Low"}).getAttribute("aria-valuenow")).toBe("10");
   const buttons = within(dialog.querySelector("footer")!).getAllByRole("button");
   fireEvent.click(buttons[0]!);
   expect(change).not.toHaveBeenCalled();
-  expect(update).not.toHaveBeenCalled();
   fireEvent.click(buttons.at(-1)!);
   expect(change.mock.calls).toEqual([[null]]);
-  expect(update.mock.calls).toEqual([[null]]);
 });
 
 it("commits an empty array when a range has no explicit clear value", async () => {

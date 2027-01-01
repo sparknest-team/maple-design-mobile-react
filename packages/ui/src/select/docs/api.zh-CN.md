@@ -82,7 +82,7 @@
 | `renderLabel` | `(data: SelectOptionData) => ReactNode` | 自定义单个已选项的标签展示内容。 |
 | `renderSelected` | `() => ReactNode` | 替换整个已选展示区域（含多选标签区域）。 |
 | `renderTrigger` | `(scope: { value: SelectValue; text: string; open: boolean; buttonProps: ButtonHTMLAttributes<HTMLButtonElement> & { ref: Ref<HTMLButtonElement> } }) => ReactNode` | 自定义直排模式的触发按钮；需将 `buttonProps` 展开到自定义按钮上以保留菜单关联与键盘导航。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义直排模式的清空按钮，需展开 `scope` 提供的 `buttonProps`。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义直排模式的清空按钮，需展开 `scope` 提供的 `buttonProps`。 |
 | `renderArrowIcon` | `(scope: { focus: boolean; menuOpen: boolean }) => ReactNode` | 自定义直排模式的下拉箭头图标。 |
 | `renderSearchIcon` | `() => ReactNode` | 自定义可搜索菜单展开时的搜索图标。 |
 | `renderRead` | `(scope: { value: SelectValue; text: string }) => ReactNode` | 自定义 `readPretty` 阅读态展示内容。 |
@@ -93,7 +93,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: SelectValue) => void` | 选择值提交后触发；直排模式下若选择回调关闭并重新打开列表，新列表保持打开并沿用其搜索词。 |
 | `onChange` | `(value: SelectValue, event: Event) => void` | 选择值提交后触发，同时携带触发本次提交的事件对象。 |
 | `onOpenChange` | `(open: boolean) => void` | 菜单或弹层展开状态请求变化时触发。 |
 | `onInputValueChange` | `(query: string) => void` | 搜索词输入实时变化时触发。 |
@@ -210,7 +209,7 @@ import { Select } from '@maple-design/ui-react'
 
 export function RemoteSelect() {
   const [value, setValue] = useState<string | null>(null)
-  return <Select value={value} onValueChange={setValue} options={loadOptions} filterable />
+  return <Select value={value} onChange={setValue} options={loadOptions} filterable />
 }
 ```
 

@@ -16,7 +16,7 @@ export default function ButtonGroupLayout() {
             options={[...variants]}
             variant="enclosed"
             aria-label="Button group variant"
-            onValueChange={(next) => {
+            onChange={(next) => {
               const selected = variants.find((item) => item === next);
               if (selected) setVariant(selected);
             }}
@@ -28,7 +28,7 @@ export default function ButtonGroupLayout() {
             options={[...sizes]}
             variant="enclosed"
             aria-label="Button group size"
-            onValueChange={(next) => {
+            onChange={(next) => {
               const selected = sizes.find((item) => item === next);
               if (selected) setSize(selected);
             }}
@@ -37,7 +37,7 @@ export default function ButtonGroupLayout() {
         <MpFormItem label="Mixed variants">
           <MpCheckbox
             checked={mixed}
-            onValueChange={(next) => setMixed(next === true)}
+            onChange={(next) => setMixed(next === true)}
           >
             Text override in middle
           </MpCheckbox>

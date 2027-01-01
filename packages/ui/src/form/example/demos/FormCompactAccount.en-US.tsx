@@ -6,7 +6,7 @@ export default function FormCompactAccount() {
 
   return (
     <MpSpace direction="column" align="stretch">
-      <MpCheckbox checked={compact} editMode="direct" onValueChange={(v) => setCompact(v === true)}>
+      <MpCheckbox checked={compact} editMode="direct" onChange={(v) => setCompact(v === true)}>
         Compact layout
       </MpCheckbox>
       <MpForm model={model}>
@@ -15,7 +15,7 @@ export default function FormCompactAccount() {
             <MpInput
               value={model.account}
               aria-label="Account"
-              onValueChange={(v) => setModel({ account: v ?? "" })}
+              onChange={(v) => setModel({ account: v ?? "" })}
             />
           </MpFormItem>
         </MpFormItem>

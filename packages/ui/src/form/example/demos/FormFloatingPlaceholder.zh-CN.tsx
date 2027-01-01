@@ -9,7 +9,7 @@ export default function FormFloatingPlaceholder() {
         <MpInput
           value={formData.username}
           placeholder="用户名"
-          onValueChange={(v) => setFormData((prev) => ({ ...prev, username: v ?? "" }))}
+          onChange={(v) => setFormData((prev) => ({ ...prev, username: v ?? "" }))}
         />
       </MpFormItem>
       <MpFormItem field="password" rules={[(value) => Boolean(value) || "密码不能为空"]}>
@@ -17,7 +17,7 @@ export default function FormFloatingPlaceholder() {
           value={formData.password}
           type="password"
           placeholder="密码"
-          onValueChange={(v) => setFormData((prev) => ({ ...prev, password: v ?? "" }))}
+          onChange={(v) => setFormData((prev) => ({ ...prev, password: v ?? "" }))}
         />
       </MpFormItem>
     </MpForm>

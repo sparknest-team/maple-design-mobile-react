@@ -8,7 +8,8 @@ import { navigateTimeColumns, usePanelClock } from "./panel-tools";
 import { createContext, forwardRef, useContext, useState, type HTMLAttributes, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import Button from "../button";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { temporalDefaults } from "../locale/defaults/temporal";
+import { useI18n } from "../locale/runtime";
 import { Picker } from "../picker/Picker";
 import type { PickerProps } from "../picker/props";
 import type { TimePickerField } from "../_components/picker-field/fields";
@@ -19,15 +20,15 @@ import { formatTimeValue, getFormattedTimeChoices, isFormattedTimeAllowed, parse
 
 type TimeEvent = (value: string, date: Date) => void;
 export interface TimePickerActions {
-  value?: TimeValue;
+  value?: TimeValue | null;
   canConfirm: boolean;
   nowDisabled: boolean;
   selectNow(): boolean;
   confirm(): boolean;
 }
 export interface TimePickerProps extends FormattedTimeRules, Omit<HTMLAttributes<HTMLDivElement>, "onSelect" | "onChange" | "defaultValue" | "children"> {
-  value?: TimeValue;
-  defaultValue?: TimeValue;
+  value?: TimeValue | null;
+  defaultValue?: TimeValue | null;
   timeFields?: readonly TimePickerField[];
   hideDisabledOptions?: boolean;
   disabled?: boolean;
@@ -36,7 +37,6 @@ export interface TimePickerProps extends FormattedTimeRules, Omit<HTMLAttributes
   showNowButton?: boolean;
   elevation?: number | boolean;
   pickerProps?: TimeWheelPresentationProps<PickerProps>;
-  onValueChange?: (value: string) => void;
   onChange?: TimeEvent;
   onConfirm?: TimeEvent;
   onSelect?: TimeEvent;
@@ -48,15 +48,16 @@ export const HostedTimePanel = createContext<(() => boolean) | undefined>(undefi
 
 const PickerControl = forwardRef<HTMLDivElement, TimePickerProps>(function TimePicker(props, ref) {
   const {value, defaultValue, disabled, readOnly, disableConfirm, showNowButton=true,
-  elevation=false, onKeyDown, pickerProps, renderExtra, renderActions, onValueChange, onChange, onSelect, onConfirm, className,
+  elevation=false, onKeyDown, pickerProps, renderExtra, renderActions, onChange, onSelect, onConfirm, className,
   timeFields, hideDisabledOptions, format, use12Hours, step, min, max, disabledHours, disabledMinutes, disabledSeconds, ...attrs} = props;
   const rules = {format, use12Hours, step, min, max, disabledHours, disabledMinutes, disabledSeconds, timeFields, hideDisabledOptions};
-  const {t} = useI18n();
+  const {t} = useI18n(temporalDefaults);
   const blocked = Boolean(disabled || readOnly);
+  const canInteract = useContext(HostedTimePanel);
   const {
     model, modelSnapshot, modelChanged, draft, setDraft, stageDraft, readDraft,
     confirmationRequired, readConfirmationRequired, clearConfirmation, commitLocal,
-  } = useTimePanelModel(value, defaultValue, sameTimeValue, Object.hasOwn(props, "value"));
+  } = useTimePanelModel(value, defaultValue, sameTimeValue, canInteract !== undefined || props.value !== undefined);
   const [initialized, setInitialized] = useState(false);
   const initialCandidate = !initialized && !blocked && (draft == null || draft === "")
     ? getFormattedTimeChoices(undefined, rules).value : undefined;
@@ -65,18 +66,16 @@ const PickerControl = forwardRef<HTMLDivElement, TimePickerProps>(function TimeP
     if (initialCandidate !== undefined || (draft != null && draft !== "")) setInitialized(true);
   }
   const clock = usePanelClock(!blocked && showNowButton);
-  const wheel = useTimePickerState(draft, rules);
+  const wheel = useTimePickerState(draft ?? undefined, rules);
   const labels = getTimePickerColumnLabels(rules, t);
-  const canInteract = useContext(HostedTimePanel);
   const { host, popupOwnsConfirm } = useTimePopupActions();
-  function commit(candidate: TimeValue | undefined) {
+  function commit(candidate: TimeValue | null | undefined) {
     if (canInteract?.() === false) return false;
     const output = formatTimeValue(candidate, rules);
     const date = parseTimeValue(candidate, rules)?.toDate();
     if (blocked || !output || !date || !isFormattedTimeAllowed(output, rules)) return false;
     if (output !== formatTimeValue(model, rules)) {
       commitLocal(output);
-      onValueChange?.(output);
       onChange?.(output, date);
     }
     onConfirm?.(output, date);
@@ -111,7 +110,7 @@ const PickerControl = forwardRef<HTMLDivElement, TimePickerProps>(function TimeP
     <Picker {...wheelPresentation(pickerProps)}
       className={["mp-time-picker__wheel", pickerProps?.className].filter(Boolean).join(" ")}
       toolbar={false} columnLabels={labels} value={wheel.value} columns={wheel.columns} disabled={blocked}
-      onChange={values => select(getTimePickerChange(values, rules, readDraft()))}/>
+      onChange={values => select(getTimePickerChange(values, rules, readDraft() ?? undefined))}/>
     {renderExtra?.()}
     {nowAction && host?.actions && createPortal(nowAction, host.actions)}
     {(renderActions || !host && nowAction || showConfirm) && <div className="mp-time-picker__actions">

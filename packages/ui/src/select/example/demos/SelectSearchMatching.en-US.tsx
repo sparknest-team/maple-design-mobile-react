@@ -17,7 +17,7 @@ export default function SelectSearchMatching() {
       <MpFormItem layout="vertical" size="sm" label="Match field">
         <MpRadioGroup
           value={mode}
-          onValueChange={(next) => setMode(String(next))}
+          onChange={(next) => setMode(String(next))}
           aria-label="Match field"
           options={modes}
           variant="enclosed"
@@ -27,14 +27,14 @@ export default function SelectSearchMatching() {
       <MpSpace>
         <MpSwitch
           value={caseSensitive}
-          onValueChange={(next) => setCaseSensitive(next === true)}
+          onChange={(next) => setCaseSensitive(next === true)}
           aria-label="Match case"
         />
         <span>Match case</span>
       </MpSpace>
       <MpSelect
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         options={options}
         caseSensitive={caseSensitive}
         searchFields={mode === "both" ? ["value", "label"] : ["label"]}

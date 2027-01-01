@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import type { PeopleSelectOption, PeopleSelectOptionsLoader, PeopleSelectValue } from "@maple-design/ui-react/people-select";
+import type { PeopleSelectOption, PeopleSelectProps, PeopleSelectValue } from "@maple-design/ui-react/people-select";
 
 const people: readonly PeopleSelectOption[] = [
   { value: "alice", label: "Alice", mobile: "13800000000" },
@@ -12,7 +12,7 @@ export default function OptionsLoader() {
   const [errorText, setErrorText] = useState("");
 
   // 模拟请求；实际业务应将 signal 传给 fetch 等请求库。
-  const loadPeople = useCallback<PeopleSelectOptionsLoader>(async (query, { signal }) => {
+  const loadPeople = useCallback<Extract<PeopleSelectProps["options"], (...args: never[]) => unknown>>(async (query, { signal }) => {
     setErrorText("");
     await new Promise<void>((resolve) => setTimeout(resolve, 400));
     if (signal.aborted) {
@@ -29,7 +29,7 @@ export default function OptionsLoader() {
     <MpSpace direction="column">
       <MpPeopleSelect
         value={personId}
-        onValueChange={setPersonId}
+        onChange={setPersonId}
         options={loadPeople}
         searchDelay={300}
         placeholder="Alice / Bob"

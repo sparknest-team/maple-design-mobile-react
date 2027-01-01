@@ -5,7 +5,7 @@ export default function InputModifiers() {
     <MpSpace direction="column" size={[12, 0]}>
       <MpInput
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         modelModifiers={{ trim: true }}
         placeholder="输入内容并在两侧保留空格"
       />

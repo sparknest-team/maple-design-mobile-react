@@ -3,7 +3,8 @@ import type { CalendarSummaryRenderers } from "./calendar-summary";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../button";
 import type { Month, Week } from "../locale/types";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { dateDefaults } from "../locale/defaults/date";
+import { useI18n } from "../locale/runtime";
 import { normalizeDateRange } from "./normalize-date-range";
 import { calendarAppearance, type DateRangeCalendarOptions } from "./calendar-appearance";
 import { CalendarGrid } from "./CalendarGrid";
@@ -71,7 +72,7 @@ interface Props
   onNavigate: (value: DateSelection) => boolean;
 }
 export function CalendarPanelContent(panel: Props) {
-  const { language, t, message } = useI18n();
+  const { language, t, message } = useI18n(dateDefaults);
   const monthsDict = message("datePickerMonthDict");
   const weekdaysDict = message("datePickerWeekDict");
   // React JSX props do not always retain the symbol used for the date locale.

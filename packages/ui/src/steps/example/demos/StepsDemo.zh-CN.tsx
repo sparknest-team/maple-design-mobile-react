@@ -6,7 +6,7 @@ const statuses: StepStatus[] = ["wait", "process", "finish", "error"];
 const types = ["default", "arrow", "dot", "navigation"] as const;
 
 export default function StepsDemo() {
-  const [current, setCurrent] = useState(2);
+  const [current, setCurrent] = useState(1);
   const [status, setStatus] = useState<StepStatus>("process");
   return (
     <section>
@@ -16,8 +16,8 @@ export default function StepsDemo() {
           value={current}
           variant="enclosed"
           size="sm"
-          options={[1, 2, 3].map((value) => ({ label: String(value), value }))}
-          onValueChange={(value) => setCurrent(Number(value))}
+          options={[0, 1, 2].map((value) => ({ label: String(value), value }))}
+          onChange={(value) => setCurrent(Number(value))}
         />
       </MpFormItem>
       <MpFormItem layout="vertical" size="sm" label="状态">
@@ -25,7 +25,7 @@ export default function StepsDemo() {
           aria-label="步骤状态"
           options={statuses}
           value={status}
-          onValueChange={(value) => setStatus(value as StepStatus)}
+          onChange={(value) => setStatus(value as StepStatus)}
         />
       </MpFormItem>
       <p>点击步骤或选择序号，对比同一进度的四种外观。</p>
@@ -47,8 +47,8 @@ export default function StepsDemo() {
             </code>
           </p>
           <MpSteps
-            modelValue={current}
-            onValueChange={setCurrent}
+            value={current}
+            onChange={setCurrent}
             type={type}
             status={status}
             changeable

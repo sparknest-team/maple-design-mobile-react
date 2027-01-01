@@ -31,7 +31,7 @@ export default function CustomSurface() {
     <>
       <MpUpload
         value={files}
-        onValueChange={setFiles}
+        onChange={setFiles}
         listType="picture-card"
         accept="image/*"
         multiple

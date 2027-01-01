@@ -15,7 +15,8 @@ import { useDecoratedInputGroup } from "../input/context";
 import { mergeDescription, useFormErrorDescription, useFormField } from "../form/context";
 import { useSearchComposition } from "../_utils/use-search-composition";
 import { Trigger, type TriggerProps } from "../trigger";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { fieldDefaults } from "../locale/defaults/field";
+import { useI18n } from "../locale/runtime";
 import { SelectMenu, type SelectMenuProps } from "./SelectMenu";
 import { useOptionCatalog } from "./declarative";
 import { filterOptions, type SelectFilterOption, type OptionInfo, type OptionSearchField,
@@ -84,7 +85,6 @@ export interface DirectSelectProps extends AriaAttributes, ExtraOptionProps, Sel
   popupContainer?: TriggerProps["popupContainer"];
   triggerProps?: Partial<TriggerProps>;
   renderOption?: (option: SelectOptionData) => ReactNode;
-  onValueChange?: (value: SelectValue) => void;
   onChange?: (value: SelectValue, event: Event) => void;
   onClear?: (event: Event) => void;
   onExceedLimit?: (value: SelectOptionValue | undefined, event: Event) => void;
@@ -111,7 +111,7 @@ export const DirectSelect = forwardRef<SelectInstance, DirectSelectProps & {comm
   const [focused, setFocused] = useState(false);
   const [localOpen,setLocalOpen] = useState(!!props.defaultOpen);
   const [localQuery,setLocalQuery] = useState(props.defaultInputValue ?? "");
-  const controlled = Object.hasOwn(props, "value");
+  const controlled = props.selectionIsLocal !== undefined ? true : props.value !== undefined;
   const value = controlled ? props.value : localValue;
   const { readValue: readDirectValue, stageValue } = useSelectionDraft(value, props.selectionIsLocal ?? !controlled);
   const readValue = props.readSelection ?? readDirectValue;
@@ -159,7 +159,7 @@ export const DirectSelect = forwardRef<SelectInstance, DirectSelectProps & {comm
   const listId = "select-listbox-" + useId();
   const [viewport,setViewport] = useState<HTMLDivElement | null>(null);
   const busy = !!props.loading || source.loading;
-  const { t } = useI18n();
+  const { t } = useI18n(fieldDefaults);
   useImperativeHandle(ref, () => ({focus:() => (triggerButton.current ?? input.current)?.focus(), blur:() => (triggerButton.current ?? input.current)?.blur(), refresh:async () => {
     await source.refresh(!isFieldsetDisabled());
   }}));
@@ -188,7 +188,6 @@ export const DirectSelect = forwardRef<SelectInstance, DirectSelectProps & {comm
   function publish(next: SelectValue, event: Event) {
     stageValue(next);
     if (!controlled) setLocalValue(next);
-    props.onValueChange?.(next);
     props.onChange?.(next,event);
   }
   function choose(option: OptionInfo, event: Event) {

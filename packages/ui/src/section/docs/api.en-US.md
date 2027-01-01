@@ -35,7 +35,6 @@ Import `Section`, `SectionProps` and `SectionInstance` from `@maple-design/ui-re
 ```ts
 import {
   Section,
-  type SectionHeadingLevel,
   type SectionInstance,
   type SectionMarkerPlacement,
   type SectionProps,
@@ -50,7 +49,6 @@ import {
 export type SectionSize = ComponentSize
 export type SectionMarkerPlacement = "title" | "section"
 export type SectionVariant = "heading-line" | "plain" | "tonal" | "outline"
-export type SectionHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
 export type SectionInstance = HTMLElement
 ```
 

@@ -51,18 +51,17 @@ After switching the active search `field`, subsequent queries apply to the newly
 | `buttonIcon` | `ReactNode` | Custom icon node inside the primary search button. |
 | `buttonContent` | `ReactNode` | Custom body content inside the primary search button. |
 | `loadingIcon` | `ReactNode` | Custom loading indicator node. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom clear button renderer. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Custom clear button renderer. |
 | `renderRead` | `(scope: { value: string \| null; text: string }) => ReactNode` | Customizes the `readPretty` presentation. |
 
 ### Search Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | Fired with the proposed query value. |
 | `onFieldChange` | `(field: string) => void` | Fired when the active searchable field changes. |
 | `onModelChange` | `(model: Record<string, unknown>) => void` | Fired when the multi-field query model updates. |
 | `onInput` | `(value: string, event: Event) => void` | Fired on immediate text input. |
-| `onChange` | `(value: string \| null, event: Event) => void` | Fired when the query value commits a change. |
+| `onChange` | `(value: string \| null, event?: Event) => void` | Fired on every live query value update. |
 | `onCommit` | `(value: string \| null, event: Event) => void` | Fired when an edit commits. |
 | `onSearch` | `(result: SearchResult, event: Event) => void` | Fired after the update commits with a `SearchResult` built from the accepted value and originating event. |
 | `onCancel` | `(event: Event) => void` | Fired when the cancel control or popup cancellation runs. |
@@ -84,7 +83,6 @@ After switching the active search `field`, subsequent queries apply to the newly
 ```ts
 import {
   Search,
-  type SearchActionType,
   type SearchEditMode,
   type SearchEmits,
   type SearchExpose,
@@ -99,8 +97,7 @@ import {
 
 ```ts
 export type SearchEditMode = "direct" | "popup"
-export type SearchActionType = "cancel" | "search"
-export type SearchShape = ControlShape
+export type SearchShape = "default" | "round"
 ```
 
 ### SearchField
@@ -120,13 +117,13 @@ export type SearchShape = ControlShape
 | `model` | Current field model object. | `Record<string, unknown> \| undefined` |
 | `recentSearches` | Trimmed, non-empty, deduplicated, and capped next search history list. | `string[]` |
 
-Input callback contract: typing fires `onInput` before `onValueChange` (and `onModelChange` when `model` is provided); committing on blur fires `onChange` and `onCommit` only when the value actually changed. Clicking clear fires `onClear → onInput → onValueChange → onChange / onCommit` once (proposing `onModelChange` once) without triggering `onSearch`. Pressing `Enter` waits for `Input` commit and controlled-prop reconciliation before building `SearchResult`; if the parent rejects a trim proposal, `onSearch` still uses the actual controlled value.
+Input callback contract: typing fires `onInput` and then live `onChange` (plus `onModelChange` when `model` is provided); committing on Enter or blur fires `onCommit` only when the value actually changed. Clicking clear fires `onClear → onInput → onChange → onCommit` once (proposing `onModelChange` once) without triggering `onSearch`. Pressing `Enter` waits for `Input` commit and controlled-prop reconciliation before building `SearchResult`; if the parent rejects a trim proposal, `onSearch` still uses the actual controlled value.
 
 ## Controlled-model protocol
 
 Keyword resolution precedence is `value` > `model[field]` > uncontrolled `defaultValue`. When `model` and an active `field` are present, missing or `null` / `undefined` entries render as `""`; keep simultaneously controlled `value`, `field`, and `model` consistent in parent state. Controlled `field` takes precedence over `defaultField` and the first entry in `fields`, and internal state never forcibly overrides controlled props.
 
-`model` is **never mutated in place**. Every logical update calls `onModelChange` with a new shallow-copied object that clears other declared `fields` keys to `undefined`, preserves undeclared properties, and writes the updated keyword to the active `field`. Switching fields emits a single `onFieldChange → onValueChange("") → onModelChange → onChange("") → onCommit("")` sequence. Parents may reject controlled proposals; `Enter`, search button clicks, and history selections wait for the committed render cycle and read the actually accepted `field`, `value`, and `model`.
+`model` is **never mutated in place**. Every logical update calls `onModelChange` with a new shallow-copied object that clears other declared `fields` keys to `undefined`, preserves undeclared properties, and writes the updated keyword to the active `field`. Switching fields emits a single `onFieldChange → onChange("") → onModelChange → onCommit("")` sequence. Parents may reject controlled proposals; `Enter`, search button clicks, and history selections wait for the committed render cycle and read the actually accepted `field`, `value`, and `model`.
 
 Search history is neither filtered by current input text nor persisted internally. `recentSearches` in `onSearch` trims entries, drops empty strings, deduplicates, and slices to `maxSearchHistoryCount`. Blank keywords are not added, and non-finite or negative `maxSearchHistoryCount` values are treated as `0`. Clearing does not trigger `onSearch`; clicking cancel proposes `""` and fires `onCancel`, `onChange`, and `onCommit` without submitting a search.
 

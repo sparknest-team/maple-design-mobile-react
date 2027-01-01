@@ -14,7 +14,7 @@ export default function LoadingOrders() {
       <MpSwitch
         aria-label="加载中"
         value={loading}
-        onValueChange={(value) => setLoading(value === true)}
+        onChange={(value) => setLoading(value === true)}
       />
       <MpTable
         columns={columns}

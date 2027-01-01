@@ -17,4 +17,4 @@ export default function PickupKeyboard() {
 
 When the parent removes `value` or `open`, the keyboard restores the current `defaultValue` or `defaultOpen`, respectively. An extra key can contain several characters. The keyboard inserts it only if the entire key fits within `maxLength`.
 
-Each accepted key updates the editing value immediately. The keyboard calls `onChange(next)`, then `onInput(key)` or `onDelete()`, then `onValueChange(next)`. A new `value` supplied by the parent replaces the editing value.
+Each accepted key updates the editing value immediately. The keyboard calls `onChange(next)`, then `onInput(key)` or `onDelete()`, then `onChange(next)`. A new `value` supplied by the parent replaces the editing value.

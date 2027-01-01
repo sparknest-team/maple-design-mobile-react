@@ -16,14 +16,14 @@ export default function FormMixedFieldLabel() {
           aria-label="邮箱"
           placeholder="邮箱"
           value={email}
-          onValueChange={(v) => setEmail(v ?? "")}
+          onChange={(v) => setEmail(v ?? "")}
         />
         <MpInput
           type="tel"
           aria-label="电话"
           placeholder="电话"
           value={phone}
-          onValueChange={(v) => setPhone(v ?? "")}
+          onChange={(v) => setPhone(v ?? "")}
         />
       </div>
     </MpFormItem>

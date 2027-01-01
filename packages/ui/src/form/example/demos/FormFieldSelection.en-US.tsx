@@ -73,26 +73,26 @@ export default function FormFieldSelection() {
         <MpForm.Item layout="vertical" label="Field presentation">
           <MpRadioGroup aria-label="Field presentation" options={presentations}
             variant="enclosed" size="sm" value={editMode} editMode="direct"
-            onValueChange={mode => {
+            onChange={mode => {
               if (mode === "direct" || mode === "popup") setEditMode(mode);
             }}/>
         </MpForm.Item>
         <MpForm model={model} editMode={editMode}>
           <MpForm.Item field="device" label="Select one device">
             <MpSelect options={devices} filterable value={model.device}
-              onValueChange={device => setModel(previous => ({ ...previous, device: typeof device === "string" ? device : "" }))}/>
+              onChange={device => setModel(previous => ({ ...previous, device: typeof device === "string" ? device : "" }))}/>
           </MpForm.Item>
           <MpForm.Item field="devices" label="Select multiple devices">
             <MpSelect options={devices} multiple filterable limit={3} value={model.devices}
-              onValueChange={devices => setModel(previous => ({ ...previous, devices: Array.isArray(devices) ? devices.filter(item => typeof item === "string") : [] }))}/>
+              onChange={devices => setModel(previous => ({ ...previous, devices: Array.isArray(devices) ? devices.filter(item => typeof item === "string") : [] }))}/>
           </MpForm.Item>
           <MpForm.Item field="keyword" label="Autocomplete">
             <MpAutoComplete options={suggestions} clearable placeholder="Enter or select a team"
-              value={model.keyword} onValueChange={keyword => setModel(previous => ({ ...previous, keyword }))}/>
+              value={model.keyword} onChange={keyword => setModel(previous => ({ ...previous, keyword }))}/>
           </MpForm.Item>
           <MpForm.Item field="person" label="Staff">
             <MpSelect options={people} clearable showExtraOptions={false} filterable placeholder="Search people"
-              value={model.person} onValueChange={person => setModel(previous => ({ ...previous, person: typeof person === "string" ? person : "" }))}/>
+              value={model.person} onChange={person => setModel(previous => ({ ...previous, person: typeof person === "string" ? person : "" }))}/>
           </MpForm.Item>
         </MpForm>
         <pre aria-label="Current model" style={outputStyle}>{JSON.stringify(model, null, 2)}</pre>

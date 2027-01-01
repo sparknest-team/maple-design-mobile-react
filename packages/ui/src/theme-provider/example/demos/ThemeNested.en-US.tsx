@@ -28,7 +28,7 @@ export default function ThemeNested() {
               { label: "Inherit", value: "inherit" },
               { label: "Light boundary", value: "light" },
             ]}
-            onValueChange={next => setBoundary(next === "light" ? "light" : "inherit")}
+            onChange={next => setBoundary(next === "light" ? "light" : "inherit")}
           />
         </MpFormItem>
         <MpFormItem label="Popup destination">
@@ -42,13 +42,13 @@ export default function ThemeNested() {
               { label: "body", value: "body" },
               { label: "Inline", value: "inline" },
             ]}
-            onValueChange={next => {
+            onChange={next => {
               if (next === "body" || next === "separate" || next === "inline") setDestination(next);
             }}
           />
         </MpFormItem>
       </MpForm>
-      <MpCheckbox checked={override} onValueChange={next => setOverride(next === true)}>
+      <MpCheckbox checked={override} onChange={next => setOverride(next === true)}>
         Use nested accent
       </MpCheckbox>
       <MpThemeProvider theme={Themes.default.dark} styleVars={{ "--mp-button-primary-color": "#00657f" }}

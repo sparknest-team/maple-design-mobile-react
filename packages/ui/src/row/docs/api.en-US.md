@@ -1,6 +1,6 @@
 ## API
 
-Import `Row` along with `RowProps`, `RowGutter`, `RowAlign`, `RowJustify` and `RowInstance` from `@maple-design/ui-react/row`, and load its stylesheet from `@maple-design/ui-react/row/style`.
+Import `Row` along with `RowProps`, `RowGutter` and `RowInstance` from `@maple-design/ui-react/row`, and load its stylesheet from `@maple-design/ui-react/row/style`.
 
 ### Row Props
 
@@ -29,10 +29,8 @@ Import `Row` along with `RowProps`, `RowGutter`, `RowAlign`, `RowJustify` and `R
 ```ts
 import {
   Row,
-  type RowAlign,
   type RowGutter,
   type RowInstance,
-  type RowJustify,
   type RowProps,
 } from '@maple-design/ui-react'
 ```

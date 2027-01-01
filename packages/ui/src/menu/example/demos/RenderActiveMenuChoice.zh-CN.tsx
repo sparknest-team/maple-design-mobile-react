@@ -1,7 +1,9 @@
 import { useState } from "react";
-import type { MenuOptionData, MenuRenderContext, MenuValue } from "@maple-design/ui-react/menu";
+import type { MenuOptionData, MenuProps, MenuValue } from "@maple-design/ui-react/menu";
 
-const status = ({ active }: MenuRenderContext) => (active ? "当前项已选中" : "当前项未选中");
+type OptionRenderContext = Parameters<NonNullable<MenuProps["optionLabel"]>>[0];
+
+const status = ({ active }: OptionRenderContext) => (active ? "当前项已选中" : "当前项未选中");
 
 const options: MenuOptionData[] = [
   {
@@ -16,7 +18,7 @@ const options: MenuOptionData[] = [
   { label: "帮助", value: "help", extra: status },
 ];
 
-const helpLabel = ({ active }: MenuRenderContext) =>
+const helpLabel = ({ active }: OptionRenderContext) =>
   active ? "帮助（已选中）" : "帮助（未选中，仅视觉强调）";
 
 export default function RenderActiveMenuChoice() {
@@ -27,8 +29,8 @@ export default function RenderActiveMenuChoice() {
       <p>当前值：{String(selectedValue)}。默认选中“账户”；父分支“设置”处于选中路径，但 active=false。</p>
       <MpSpace wrap>
         <MpMenu
-          modelValue={selectedValue}
-          onModelValueChange={setSelectedValue}
+          value={selectedValue}
+          onChange={setSelectedValue}
           options={options}
           hideOnSelect={false}
           submenuTrigger="click"
@@ -36,8 +38,8 @@ export default function RenderActiveMenuChoice() {
           <MpButton>渲染函数中的 active</MpButton>
         </MpMenu>
         <MpMenu
-          modelValue={selectedValue}
-          onModelValueChange={setSelectedValue}
+          value={selectedValue}
+          onChange={setSelectedValue}
           options={options}
           hideOnSelect={false}
           submenuTrigger="click"
@@ -50,8 +52,8 @@ export default function RenderActiveMenuChoice() {
           <MpButton>作用域插槽中的 active</MpButton>
         </MpMenu>
         <MpMenu
-          modelValue={selectedValue}
-          onModelValueChange={setSelectedValue}
+          value={selectedValue}
+          onChange={setSelectedValue}
           hideOnSelect={false}
           content={
             <>

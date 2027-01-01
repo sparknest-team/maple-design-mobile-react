@@ -129,7 +129,7 @@ Inherits the nearest `dir="ltr|rtl"`; direction changes do not modify time or co
 
 ### Intro
 
-Form time **field** that opens `TimePicker` in a bottom popup by default. Interaction matches Select picker mode: Cancel discards the draft; Confirm commits via `onValueChange`.
+Form time **field** that opens `TimePicker` in a bottom popup by default. Interaction matches Select picker mode: Cancel discards the draft; Confirm commits via `onChange`.
 
 For time ranges, use [`TimeRange`](/en-US/components/time-range/). For panel-only, use [`TimePicker`](#time-picker). For time range panel, use [`TimeRangePicker`](/en-US/components/time-range/#time-range-picker).
 
@@ -171,7 +171,7 @@ Disabled callbacks are `disabledHours`, `disabledMinutes` and `disabledSeconds`.
 
 Use `openTriggerTarget` to control pointer opening independently. In `icon` mode, clicking, focusing and typing do not automatically open the panel. `inputEditable` still controls editing. The suffix button, explicit keyboard commands and controlled `open` can open it.
 
-<demo src="../example/demos/OpenTriggerTarget.en-US.tsx"></demo>
+<demo src="../example/demos/TriggerTarget.en-US.tsx"></demo>
 
 ### Intro
 

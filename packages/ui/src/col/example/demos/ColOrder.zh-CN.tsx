@@ -17,7 +17,7 @@ export default function ColOrder() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
-        <MpSwitch value={reverse} aria-label="倒序排列" onValueChange={value => setReverse(Boolean(value))} />
+        <MpSwitch value={reverse} aria-label="倒序排列" onChange={value => setReverse(Boolean(value))} />
         <span>倒序排列</span>
       </div>
       <MpRow gutter={12}>

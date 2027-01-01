@@ -16,11 +16,11 @@
 
 启用 `clearable` 后，`emptyValue` 可以传入函数。每次点击清空时才调用它。弹窗中点击取消会保留原值，点击确认才提交清空后的值。
 
-受控字段和独立面板都可以用 `onValueChange(value)` 接收提交值。需要本地日期对象时可用 `onChange`。同时提供两个回调时，值更新先触发；取消弹层草稿不会提交。
+受控字段和独立面板都可以用 `onChange(value)` 接收提交值。需要本地日期对象时可用 `onChange`。同时提供两个回调时，值更新先触发；取消弹层草稿不会提交。
 
 用 format="HH:mm" 显示时分，min 和 max 限定可选时段，step 设置分钟间隔。将 onChange 返回的值写回 value 可以维护受控的取件时间。
 
-在直接编辑模式下，`openTriggerTarget="icon"` 将鼠标打开面板的区域限定为触发图标。键盘用户仍可在输入框中按向下方向键打开面板。默认的 `"field"` 模式也支持选中文字进行复制。 [完整打开区域示例](../example/demos/OpenTriggerTarget.zh-CN.tsx)
+在直接编辑模式下，`openTriggerTarget="icon"` 将鼠标打开面板的区域限定为触发图标。键盘用户仍可在输入框中按向下方向键打开面板。默认的 `"field"` 模式也支持选中文字进行复制。 [完整打开区域示例](../example/demos/TriggerTarget.zh-CN.tsx)
 
 输入框使用默认的面板选值方式时，可按回车或按下再松开空格打开面板。面板打开时，Tab 和 Shift+Tab 关闭面板并继续原生焦点导航。启用 `inputEditable` 后，空格用于输入文本，回车可提交已编辑的时间。
 
@@ -40,7 +40,7 @@ export default function PickupTime() {
   const [value, setValue] = useState<TimeModelValue>("09:30");
   return <div>
     <label htmlFor="pickup-time">取件时间</label>
-    <MpTime name="pickupTime" required editMode="direct" id="pickup-time" value={value} onValueChange={setValue} format="HH:mm"
+    <MpTime name="pickupTime" required editMode="direct" id="pickup-time" value={value} onChange={setValue} format="HH:mm"
       renderSuffixIcon={({popupOpen}) => <span aria-hidden="true">{popupOpen ? "▴" : "▾"}</span>}
       min="09:00" max="17:30" step={{minute: 15}} showNowButton={false}/>
     <MpTime aria-label="预约送达时间" defaultValue="14:00" format="HH:mm"

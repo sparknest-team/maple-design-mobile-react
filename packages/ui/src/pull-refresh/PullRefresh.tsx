@@ -1,4 +1,5 @@
 "use client";
+import { useControlledWarning } from "../_utils/use-controlled-warning";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import {
   forwardRef,
@@ -28,7 +29,6 @@ export interface PullRefreshProps extends Omit<
   color?: string;
   successColor?: string;
   target?: string | HTMLElement;
-  onValueChange?: (loading: boolean) => void;
   onChange?: (loading: boolean) => void;
   onRefresh?: () => void;
 }
@@ -99,7 +99,6 @@ const Base = forwardRef<PullRefreshInstance, PullRefreshProps>(
       color,
       successColor,
       target,
-      onValueChange,
       onChange,
       onRefresh,
       children,
@@ -112,6 +111,12 @@ const Base = forwardRef<PullRefreshInstance, PullRefreshProps>(
       indicator = useRef<HTMLDivElement>(null);
     useImperativeHandle(ref, () => root.current!, []);
     const [local, setLocal] = useState(defaultValue);
+    useControlledWarning({
+      component: "PullRefresh",
+      controlled: value !== undefined,
+      hasOnChange: Boolean(onChange),
+      interactive: !disabled,
+    });
     const loading = value ?? local;
     const [visual, setVisual] = useState<Visual>(() => ({
       status: loading ? "loading" : "default",
@@ -128,7 +133,6 @@ const Base = forwardRef<PullRefreshInstance, PullRefreshProps>(
     const options = useRef({
       loading,
       value,
-      onValueChange,
       onChange,
       onRefresh,
       successTime,
@@ -138,7 +142,6 @@ const Base = forwardRef<PullRefreshInstance, PullRefreshProps>(
       options.current = {
         loading,
         value,
-        onValueChange,
         onChange,
         onRefresh,
         successTime,
@@ -338,8 +341,7 @@ const Base = forwardRef<PullRefreshInstance, PullRefreshProps>(
         } else {
           paint({ status: "loosing", distance: rest, ended: true, ready: false });
         }
-        const { onValueChange, onChange } = options.current;
-        onValueChange?.(true);
+        const { onChange } = options.current;
         onChange?.(true);
         queueMicrotask(() => {
           if (!live || revision !== version || !refreshQueued) return;

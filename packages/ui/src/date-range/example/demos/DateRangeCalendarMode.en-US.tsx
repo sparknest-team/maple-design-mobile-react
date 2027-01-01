@@ -26,19 +26,19 @@ export default function DateRangeCalendarMode() {
             { label: "Column wheel (picker)", value: "picker" },
           ]}
           value={mode}
-          onValueChange={next => {
+          onChange={next => {
             if (next === "scroll" || next === "page" || next === "line" || next === "picker") setMode(next);
           }}
         />
       </MpFormItem>
       <MpSpace align="center">
         <span>Include time</span>
-        <MpSwitch editMode="direct" aria-label="Include time" value={showTime} onValueChange={next => setShowTime(next === true)} />
+        <MpSwitch editMode="direct" aria-label="Include time" value={showTime} onChange={next => setShowTime(next === true)} />
       </MpSpace>
       {mode === "picker" && (
         <MpSpace align="center">
           <span>Hide year column</span>
-          <MpSwitch editMode="direct" aria-label="Hide year column" value={hideYear} onValueChange={next => setHideYear(next === true)} />
+          <MpSwitch editMode="direct" aria-label="Hide year column" value={hideYear} onChange={next => setHideYear(next === true)} />
         </MpSpace>
       )}
       <p>
@@ -50,7 +50,7 @@ export default function DateRangeCalendarMode() {
         aria-label="Date range"
         rangeGrouping="endpoint"
         value={showTime ? dateTimeRange : dateRange}
-        onValueChange={showTime ? setDateTimeRange : setDateRange}
+        onChange={showTime ? setDateTimeRange : setDateRange}
         dateFields={dateFields}
         timeFields={["hour", "minute"]}
         format={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}

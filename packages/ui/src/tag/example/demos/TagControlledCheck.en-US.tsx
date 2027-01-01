@@ -6,7 +6,7 @@ export default function TagControlledCheck() {
     <MpSpace wrap size={["2.666vmin", "2.666vmin"]}>
       <MpTag
         value={checked}
-        onValueChange={setChecked}
+        onChange={setChecked}
         checkable
         status="primary"
       >

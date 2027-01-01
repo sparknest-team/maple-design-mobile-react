@@ -59,7 +59,7 @@ export default function ExternalQueue() {
       </MpSpace>
       <MpUpload
         value={files}
-        onValueChange={setFiles}
+        onChange={setFiles}
         editMode="direct"
         showRetryButton={false}
         onRead={handleRead}

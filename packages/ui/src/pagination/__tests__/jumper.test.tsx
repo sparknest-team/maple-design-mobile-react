@@ -22,7 +22,7 @@ it.each([false, true])("bounds a page request by the accepted size in the same b
 
 it.each([false, true])("handles repeated step requests according to page ownership (controlled=%s)", controlled => {
   const change = vi.fn();
-  render(<Pagination modelValue={controlled ? 1 : undefined} total={80}
+  render(<Pagination value={controlled ? 1 : undefined} total={80}
     responsive={false} onChange={change} />);
   const next = screen.getByRole("button", { name: "下一页" });
   act(() => {
@@ -37,7 +37,7 @@ it.each([false, true])("handles repeated step requests according to page ownersh
 
 it.each([false, true])("commits a jump once when Enter and blur happen in one batch (simple=%s)", simple => {
   const change = vi.fn();
-  render(<Pagination modelValue={4} total={80} showJumper responsive={false}
+  render(<Pagination value={4} total={80} showJumper responsive={false}
     simple={simple} onChange={change} />);
   const input = screen.getByRole<HTMLInputElement>("textbox", { name: "前往" });
   fireEvent.change(input, { target: { value: "8" } });
@@ -54,7 +54,7 @@ it.each([false, true])(
   (simple) => {
     const change = vi.fn();
     const { rerender } = render(
-      <Pagination modelValue={4} total={80} showJumper responsive={false} simple={simple} onChange={change} />,
+      <Pagination value={4} total={80} showJumper responsive={false} simple={simple} onChange={change} />,
     );
     const input = screen.getByRole<HTMLInputElement>("textbox", {
       name: "前往",
@@ -66,14 +66,14 @@ it.each([false, true])(
     expect(input.value).toBe("4");
     fireEvent.change(input, { target: { value: "2" } });
     rerender(
-      <Pagination modelValue={3} total={80} showJumper responsive={false} simple={simple} onChange={change} />,
+      <Pagination value={3} total={80} showJumper responsive={false} simple={simple} onChange={change} />,
     );
     expect(input.value).toBe("3");
   },
 );
 it("discards invalid drafts, preserves IME editing and commits the completed value", () => {
   const change = vi.fn();
-  render(<Pagination modelValue={4} total={80} showJumper responsive={false} onChange={change} />);
+  render(<Pagination value={4} total={80} showJumper responsive={false} onChange={change} />);
   const input = screen.getByRole<HTMLInputElement>("textbox", { name: "前往" });
   for (const value of ["", "2.5", "-1", "1e2", "9".repeat(350)]) {
     fireEvent.change(input, { target: { value } });

@@ -16,7 +16,7 @@ export default function AuxiliaryControls() {
         <section data-comparison-scene="show-page-size" style={{ minWidth: 0, maxWidth: "100%" }}>
           <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>Page size and shared selector options</h4>
           <div style={{ display: "grid", gap: 16, minWidth: 0 }}>
-            <MpPagination total={200} modelValue={page} onChange={setPage} pageSize={size}
+            <MpPagination total={200} value={page} onChange={setPage} pageSize={size}
                 onPageSizeChange={setSize} showPageSize pageSizeOptions={[10, 20, 50, 100]}
                 pageSizeProps={{ placement: "bottom-start" }} />
               <span>Current: {page} · Page size: {size}</span>

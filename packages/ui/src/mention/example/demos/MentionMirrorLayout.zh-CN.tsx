@@ -33,7 +33,7 @@ export default function MentionMirrorLayout() {
         <Activity mode={active ? "visible" : "hidden"}>
           <MpMention
             value={value}
-            onValueChange={setValue}
+            onChange={setValue}
             type="textarea"
             disabled={disabled}
             options={["alice", "alex"]}

@@ -2,14 +2,14 @@
 
 ```tsx
 import { useState } from "react";
-import { type LoadingType } from "@maple-design/ui-react/loading";
+import { type LoadingProps } from "@maple-design/ui-react/loading";
 
 export default function ListPreview() {
   const [busy, setBusy] = useState(false);
-  const [type, setType] = useState<LoadingType>("wave");
+  const [type, setType] = useState<NonNullable<LoadingProps["type"]>>("wave");
   return (
     <section>
-      <MpSelect aria-label="动画类型" value={type} onValueChange={value => setType(value as LoadingType)}>
+      <MpSelect aria-label="动画类型" value={type} onChange={value => setType(value as NonNullable<LoadingProps["type"]>)}>
         <MpOption value="circle">圆环</MpOption>
         <MpOption value="wave">波浪</MpOption>
         <MpOption value="cube">方块</MpOption>

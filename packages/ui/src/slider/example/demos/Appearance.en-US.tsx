@@ -23,7 +23,7 @@ export default function Appearance() {
             size="sm"
             options={[...trackHeights]}
             value={trackHeight}
-            onValueChange={(next) => setTrackHeight(next as typeof trackHeight)}
+            onChange={(next) => setTrackHeight(next as typeof trackHeight)}
           />
         </MpFormItem>
         <MpFormItem layout="vertical" size="sm" label="status">
@@ -33,7 +33,7 @@ export default function Appearance() {
             size="sm"
             options={[...statuses]}
             value={status}
-            onValueChange={(next) => setStatus(next as typeof status)}
+            onChange={(next) => setStatus(next as typeof status)}
           />
         </MpFormItem>
       </MpForm>
@@ -42,7 +42,7 @@ export default function Appearance() {
         aria-label="Compare configuration"
         options={["trackHeight", "status"]}
         value={axis}
-        onValueChange={(next) => setAxis(String(next))}
+        onChange={(next) => setAxis(String(next))}
       />
       <div
         style={{
@@ -69,7 +69,7 @@ export default function Appearance() {
                 {`${axis}=${sample.label}`}
               </code>
             </p>
-            <MpSlider aria-label={axis + "=" + sample.label} trackHeight={sample.trackHeight} status={sample.status} value={value} onValueChange={(next) => setValue(typeof next === "number" ? next : (next?.[0] ?? 0))} />
+            <MpSlider aria-label={axis + "=" + sample.label} trackHeight={sample.trackHeight} status={sample.status} value={value} onChange={(next) => setValue(typeof next === "number" ? next : (next?.[0] ?? 0))} />
           </section>
         ))}
       </div>

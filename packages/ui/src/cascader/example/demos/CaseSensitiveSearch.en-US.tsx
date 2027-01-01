@@ -12,11 +12,11 @@ export default function CaseSensitiveSearch() {
   return (
     <MpSpace direction="column">
       <MpSpace>
-        <MpSwitch aria-label="Match case" value={caseSensitive} onValueChange={next => setCaseSensitive(next === true)} />
+        <MpSwitch aria-label="Match case" value={caseSensitive} onChange={next => setCaseSensitive(next === true)} />
         <span>Match case</span>
       </MpSpace>
       <MpCascader filterable caseSensitive={caseSensitive} placeholder="Enter fruit, Fruit, apple or Apple"
-        options={options} value={value} onValueChange={setValue} />
+        options={options} value={value} onChange={setValue} />
       <p>With case matching on, fruit does not match Fruit.</p>
     </MpSpace>
   );

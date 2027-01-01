@@ -9,7 +9,7 @@ export default function FormHelpExtra() {
         <MpInput
           value={formData.email}
           placeholder="请输入"
-          onValueChange={(v) => setFormData({ email: v ?? "" })}
+          onChange={(v) => setFormData({ email: v ?? "" })}
         />
       </MpFormItem>
     </MpForm>

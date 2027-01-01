@@ -22,7 +22,7 @@ export default function DragAndDrop() {
   return (
     <MpUpload
       value={files}
-      onValueChange={setFiles}
+      onChange={setFiles}
       listType="picture"
       accept="image/*"
       multiple

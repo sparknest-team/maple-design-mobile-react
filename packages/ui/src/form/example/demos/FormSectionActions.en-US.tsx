@@ -45,7 +45,7 @@ export default function FormSectionActions() {
           <MpFormItem field="sop" label="Onsite SOP">
             <MpInput
               value={model.sop}
-              onValueChange={(v) => setModel((prev) => ({ ...prev, sop: v ?? "" }))}
+              onChange={(v) => setModel((prev) => ({ ...prev, sop: v ?? "" }))}
             />
           </MpFormItem>
           <MpFormItem field="safety" label="Safety notice">
@@ -53,7 +53,7 @@ export default function FormSectionActions() {
               value={model.safety}
               maxLength={200}
               showWordLimit
-              onValueChange={(v) => setModel((prev) => ({ ...prev, safety: v ?? "" }))}
+              onChange={(v) => setModel((prev) => ({ ...prev, safety: v ?? "" }))}
             />
           </MpFormItem>
           <MpFormItem field="points" label="Key points">
@@ -61,7 +61,7 @@ export default function FormSectionActions() {
               value={model.points}
               maxLength={200}
               showWordLimit
-              onValueChange={(v) => setModel((prev) => ({ ...prev, points: v ?? "" }))}
+              onChange={(v) => setModel((prev) => ({ ...prev, points: v ?? "" }))}
             />
           </MpFormItem>
         </MpSection>
@@ -69,7 +69,7 @@ export default function FormSectionActions() {
         <MpFormItem editMode="popup" field="skill" label="Skill level">
           <MpInput
             value={model.skill}
-            onValueChange={(v) => setModel((prev) => ({ ...prev, skill: v ?? "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, skill: v ?? "" }))}
           />
         </MpFormItem>
       </MpForm>

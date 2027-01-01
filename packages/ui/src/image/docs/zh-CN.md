@@ -54,7 +54,7 @@ export default function TrailMaps() {
       <MpButton aria-expanded={open} onClick={() => setOpen(true)}>打开步道地图</MpButton>
       <MpButton onClick={() => MpImage.preview({ src: maps[1], previewedImgProps: { alt: "湖畔步道" } })}>预览湖畔地图</MpButton>
       <MpImagePreviewGroup images={maps} open={open} onOpenChange={setOpen} loop
-        indicator={({ imageNumber, length }) => <span className="mp-image-preview__indicator" dir="ltr">{imageNumber} / {length}</span>}
+        indicator={({ index, length }) => <span className="mp-image-preview__indicator" dir="ltr">{index + 1} / {length}</span>}
       />
     </>
   );
@@ -88,14 +88,20 @@ export default function FabricSample() {
 }
 ```
 
+## 私有存储动态换签与下载守卫
+
+接入私有对象存储（OSS / S3 / MinIO 临时签名 URL）时，`src` 与 `previewSrc` 保持纯字符串：有初始短期 URL 时首屏零额外请求直出，预览弹窗反复开关期间自动复用已解析地址，仅在 403 过期触发 `onError` 时自动调用 `resolveUrl` 单次刷新重试；无初始 `src`（仅保存业务 `fileKey`）时按 `action`（`"thumbnail"` / `"preview"` / `"download"`）按需换签（配合 `lazy` 时待进入视口才解析缩略图）。
+
+点击预览工具栏下载按钮时，可通过 `beforeDownload` 执行异步权限校验或通过 `fetch + Blob` / App `JSBridge` 自定义接管（返回 `false` 终止内置 `<a>` 下载且不触发 `onDownload`，Promise 等待期间下载按钮自动禁用防重）；内置下载完成后通过纯通知事件 `onDownload` 上报无损埋点。注意浏览器对未携带 `Content-Disposition: attachment` 的跨域图片 URL 会忽略 `<a download>`，跨域对象存储场景推荐在 `beforeDownload` 中通过 `fetch -> Blob` 保存本地并返回 `false`。
+
 ## 状态与实例方法
 
 | 入口 | 用法 |
 | --- | --- |
-| Image | 通过 `previewSrc` 指定高清预览图，`fallbackSrc` 指定缩略图加载失败时的替代图。可通过 ref 调用 `showPreview()`。 |
-| ImagePreview | 用 `open` 和 `onOpenChange` 控制显隐，也可以用 `defaultOpen` 设置初始状态。ref 提供 open、close、reset、zoomTo、zoomIn、zoomOut、rotateLeft、rotateRight 和 toggleFullscreen。 |
-| ImagePreviewGroup | 传入 `images`，或在组件内放置 Image。图片从 1 开始编号。通过 `value` 和 `onChange(next, previous)` 控制选中项。ref 还提供 prev、next 和 to。 |
-| Image.preview | 接受图片地址、地址数组或选项对象，在浏览器中返回操作句柄。打开下一组预览后，旧句柄失效。服务提供 close、setDefaultOptions 和 resetDefaultOptions。 |
+| Image | 通过 `previewSrc` 指定高清预览图，`fallbackSrc` 指定缩略图加载失败时的替代图，`resolveUrl` / `beforeDownload` / `onDownload` 处理动态换签与下载守卫并自动桥接至预览层。可通过 ref 调用 `showPreview()`。 |
+| ImagePreview | 用 `open` 和 `onOpenChange` 控制显隐，也可以用 `defaultOpen` 设置初始状态；支持 `resolveUrl`、`beforeDownload` 与 `onDownload`。ref 提供 open、close、reset、zoomTo、zoomIn、zoomOut、rotateLeft、rotateRight 和 toggleFullscreen。 |
+| ImagePreviewGroup | 传入 `images`，或在组件内放置 Image。图片索引从 0 开始计数，`actions` / `extra` 插槽以及 `resolveUrl` / `beforeDownload` / `onDownload` 均携带 0 基 `index`。通过 `value` 和 `onChange(next, previous)` 控制选中项。ref 还提供 prev、next 和 to。 |
+| Image.preview | 接受图片地址、地址数组或选项对象（单图模式自动将 `resolveUrl` / `beforeDownload` / `onDownload` 的 `index` 适配为 `0`），在浏览器中返回操作句柄。打开下一组预览后，旧句柄失效。服务提供 close、setDefaultOptions 和 resetDefaultOptions。 |
 
 查看[完整图片示例](examples.zh-CN.md)，包括缩略图状态、预览控制、分组和生命周期。
 

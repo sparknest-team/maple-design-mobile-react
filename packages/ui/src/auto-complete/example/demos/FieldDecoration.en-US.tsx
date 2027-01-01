@@ -11,7 +11,7 @@ export default function FieldDecoration() {
         <MpAutoComplete
           key={variant}
           value={value}
-          onValueChange={setValue}
+          onChange={setValue}
           options={options}
           variant={variant}
           placeholder={variant}
@@ -21,7 +21,7 @@ export default function FieldDecoration() {
       ))}
       <MpAutoComplete
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         options={options}
         placeholder="Semantic status"
         status="primary"

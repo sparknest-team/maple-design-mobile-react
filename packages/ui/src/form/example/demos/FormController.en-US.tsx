@@ -20,7 +20,7 @@ export default function FormController() {
           <MpInput
             value={formData.username}
             placeholder="Username"
-            onValueChange={(v) => setFormData({ username: v ?? "" })}
+            onChange={(v) => setFormData({ username: v ?? "" })}
           />
         </MpFormItem>
       </MpForm>

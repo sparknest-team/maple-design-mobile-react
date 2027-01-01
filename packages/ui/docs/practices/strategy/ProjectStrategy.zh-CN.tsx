@@ -75,7 +75,7 @@ export default function ProjectStrategy() {
               value={cluster}
               options={clusterOptions}
               placeholder="选择区域运营集群"
-              onValueChange={(val) =>
+              onChange={(val) =>
                 val && setCluster(String(Array.isArray(val) ? val[val.length - 1] : val))
               }
             />
@@ -94,7 +94,7 @@ export default function ProjectStrategy() {
                 <MpSwitch
                   aria-label={`启用 ${item.name}`}
                   value={item.enabled}
-                  onValueChange={(v) => toggleSwitch(item, Boolean(v))}
+                  onChange={(v) => toggleSwitch(item, Boolean(v))}
                 />
               }
               footer={
@@ -129,7 +129,7 @@ export default function ProjectStrategy() {
                 value={editItem.limit}
                 min={50}
                 max={100}
-                onValueChange={(val) =>
+                onChange={(val) =>
                   setEditItem({ ...editItem, limit: Number(Array.isArray(val) ? val[0] : val) })
                 }
               />

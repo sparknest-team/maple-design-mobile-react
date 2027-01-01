@@ -3,7 +3,8 @@ import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { emptyProps } from "./props";
 import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { componentSizes, type ComponentSize } from "../utils/constants";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { emptyDefaults } from "../locale/defaults/empty";
+import { useI18n } from "../locale/runtime";
 
 
 export type EmptyImageSize = ComponentSize | number | string;
@@ -22,7 +23,7 @@ const EmptyControl = forwardRef<EmptyInstance, EmptyProps>(function Empty({
   description, imageUrl, alt = "", imageSize = "md", showIcon = true, showDescription = true,
   image, extra, children, className, style, ...attrs
 }, ref) {
-  const { t } = useI18n();
+  const { t } = useI18n(emptyDefaults);
   const base = "mp-empty";
   const namedSize = componentSizes.includes(imageSize as ComponentSize);
   const length = typeof imageSize === "number" ? imageSize + "px" : imageSize;

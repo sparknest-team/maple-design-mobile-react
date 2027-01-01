@@ -26,11 +26,10 @@
 
 ### FloatingPanel Events
 
-停靠高度发生变化时，依次按 `onValueChange`、`onChange`、`onHeightChange` 的顺序触发通知。
+停靠高度发生变化时，依次按 `onChange`、`onHeightChange` 的顺序触发通知。
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(height: number) => void` | 停靠高度变化时触发。 |
 | `onChange` | `(height: number) => void` | 停靠高度变化时触发。 |
 | `onHeightChange` | `(height: number) => void` | 停靠高度变化时触发。 |
 

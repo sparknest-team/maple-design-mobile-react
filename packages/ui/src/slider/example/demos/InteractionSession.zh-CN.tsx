@@ -33,7 +33,7 @@ export default function InteractionSession() {
       <MpSlider
         editMode="direct"
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         disabled={disabled}
         readOnly={readOnly}
         max={max}

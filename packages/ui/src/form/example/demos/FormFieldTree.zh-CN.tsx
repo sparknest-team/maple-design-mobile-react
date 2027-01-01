@@ -69,26 +69,26 @@ export default function FormFieldTree() {
         <MpForm.Item layout="vertical" label="字段展示方式">
           <MpRadioGroup aria-label="字段展示方式" options={presentations}
             variant="enclosed" size="sm" value={editMode} editMode="direct"
-            onValueChange={mode => {
+            onChange={mode => {
               if (mode === "direct" || mode === "popup") setEditMode(mode);
             }}/>
         </MpForm.Item>
         <MpForm model={model} editMode={editMode}>
           <MpForm.Item field="region" label="地区单选">
             <MpCascader options={regions} filterable value={model.region}
-              onValueChange={region => setModel(previous => ({ ...previous, region }))}/>
+              onChange={region => setModel(previous => ({ ...previous, region }))}/>
           </MpForm.Item>
           <MpForm.Item field="regions" label="地区多选">
             <MpCascader options={regions} multiple filterable value={model.regions}
-              onValueChange={regions => setModel(previous => ({ ...previous, regions }))}/>
+              onChange={regions => setModel(previous => ({ ...previous, regions }))}/>
           </MpForm.Item>
           <MpForm.Item field="tree" label="地区路径单选">
             <MpCascader options={regions} pathMode filterable value={model.tree}
-              onValueChange={tree => setModel(previous => ({ ...previous, tree }))}/>
+              onChange={tree => setModel(previous => ({ ...previous, tree }))}/>
           </MpForm.Item>
           <MpForm.Item field="trees" label="地区路径多选">
             <MpCascader options={regions} pathMode multiple filterable value={model.trees}
-              onValueChange={trees => setModel(previous => ({ ...previous, trees }))}/>
+              onChange={trees => setModel(previous => ({ ...previous, trees }))}/>
           </MpForm.Item>
         </MpForm>
         <pre aria-label="当前模型" style={outputStyle}>{JSON.stringify(model, null, 2)}</pre>

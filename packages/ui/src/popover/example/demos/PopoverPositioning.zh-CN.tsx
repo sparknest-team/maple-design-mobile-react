@@ -23,7 +23,7 @@ export default function PopoverPositioning() {
         <MpFormItem layout="vertical" size="sm" label="placementValue">
           <MpSelect aria-label="placementValue" value={placement} hint={false}
             options={placements.map(value => ({ label: value, value }))}
-            onValueChange={value => setPlacement(value as typeof placement)} />
+            onChange={value => setPlacement(value as typeof placement)} />
         </MpFormItem>
         <div style={{ height: 250, display: "flex", alignItems: "center", justifyContent: "center" }}>
           <MpPopover placement={placement} content={content}>

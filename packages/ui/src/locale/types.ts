@@ -32,6 +32,17 @@ export type Message = {
   'table.scrollable': string
   'peopleSelect.call': string
   'peopleSelect.chat': string
+  'map.initError'?: string
+  'map.retry'?: string
+  'map.searchPlaceholder'?: string
+  'map.title'?: string
+  'map.noData'?: string
+  'map.dragAndSelectTips'?: string
+  'map.locateMe'?: string
+  'map.locateFailed'?: string
+  'map.editAddress'?: string
+  'map.noSdkTips'?: string
+  'common.placeholderSelect'?: string
   'fieldPresentation.rangeStart'?: string
   'fieldPresentation.rangeEnd'?: string
   'fieldPresentation.selectionCount': string

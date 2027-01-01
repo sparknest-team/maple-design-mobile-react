@@ -12,7 +12,7 @@ export default function KeyboardGroup() {
   const [value, setValue] = useState<RadioValue | null>("email");
   return <section style={{ display: "flex", flexDirection: "column", gap: 12 }}>
     <p style={{ margin: 0 }}>Tab 进入分组；方向键循环，Home / End 跳到首尾。只读项可聚焦，不改变选值。</p>
-    <MpRadio.Group value={value} onValueChange={setValue} options={options} aria-label="通知方式" />
+    <MpRadio.Group value={value} onChange={setValue} options={options} aria-label="通知方式" />
     <p style={{ margin: 0 }}>当前值：{value}</p>
     <MpButton onClick={() => setValue(null)}>清空</MpButton>
   </section>;

@@ -9,9 +9,9 @@ export default function Disabled() {
       <div style={{ display: "grid", gap: 16, minWidth: 0 }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
           <MpSwitch aria-label="禁用" editMode="direct" value={disabled}
-            onValueChange={value => setDisabled(value === true)} /> 禁用
+            onChange={value => setDisabled(value === true)} /> 禁用
           <MpSwitch aria-label="单页" editMode="direct" value={single}
-            onValueChange={value => setSingle(value === true)} /> 单页
+            onChange={value => setSingle(value === true)} /> 单页
         </div>
         <MpPagination total={single ? 5 : 200} disabled={disabled} hideOnSinglePage showJumper showPageSize showTotal />
       </div>

@@ -102,13 +102,8 @@ import {
   type ButtonShape,
   type ButtonVariant,
   type ComponentSize,
-  type LoadingType,
   type SemanticStatus,
 } from '@maple-design/ui-react'
-
-import {
-  type ButtonOwnProps,
-} from '@maple-design/ui-react/button'
 ```
 
 ```ts

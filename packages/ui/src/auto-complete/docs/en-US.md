@@ -1,6 +1,6 @@
 # AutoComplete
 
-Use `onValueChange(value)` to update a controlled value. During direct editing it runs before `onChange`. In the popup editor the parent receives the value when the edit is accepted.
+Use `onChange(value)` to update a controlled value. During direct editing it runs before `onChange`. In the popup editor the parent receives the value when the edit is accepted.
 
 Enter free text or choose a suggestion. Import the component and its types from `@maple-design/ui-react/auto-complete` and its styles from `@maple-design/ui-react/auto-complete/style`.
 

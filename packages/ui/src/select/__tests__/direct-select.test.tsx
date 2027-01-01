@@ -10,7 +10,7 @@ afterEach(cleanup);
 it.each(["disabled", "readOnly", "option", "replace", "unmount"] as const)(
   "does not remove a tag when its close callback changes selection ownership (%s)",
   change => {
-    const onValueChange = vi.fn(), onRemove = vi.fn();
+    const onChange = vi.fn(), onRemove = vi.fn();
     let replace = true;
     const onClose = vi.fn(() => {
       if (replace) flushSync(() => view.rerender(draw(true)));
@@ -23,18 +23,18 @@ it.each(["disabled", "readOnly", "option", "replace", "unmount"] as const)(
           tagProps: {closeButtonAriaLabel: "Remove first", onClose}},
         {value: "second", label: "Second"},
       ]}
-      onValueChange={onValueChange} onRemove={onRemove}
+      onChange={onChange} onRemove={onRemove}
     />;
     const view = render(draw(false));
     fireEvent.click(screen.getByRole("button", {name: "Remove first"}));
     expect(onClose).toHaveBeenCalledTimes(1);
-    expect(onValueChange).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
     expect(onRemove).not.toHaveBeenCalled();
 
     replace = false;
     view.rerender(draw(false));
     fireEvent.click(screen.getByRole("button", {name: "Remove first"}));
-    expect(onValueChange).toHaveBeenCalledExactlyOnceWith(["second"]);
+    expect(onChange.mock.calls.map(([v]) => v)).toEqual([["second"]]);
     expect(onRemove).toHaveBeenCalledExactlyOnceWith("first");
   },
 );
@@ -64,7 +64,7 @@ it.each([false, true])("preserves explicit active-item ownership and restores th
 });
 
 it.each(["replace", "lock", "unmount"] as const)("discards a direct clear after its empty factory updates the field (%s)", action => {
-  const update = vi.fn(), change = vi.fn(), clear = vi.fn(), query = vi.fn();
+  const change = vi.fn(), clear = vi.fn(), query = vi.fn();
   const emptyValue = vi.fn(() => {
     flushSync(() => view.rerender(draw(true)));
     return null;
@@ -72,12 +72,11 @@ it.each(["replace", "lock", "unmount"] as const)("discards a direct clear after 
   const draw = (changed: boolean) => changed && action === "unmount" ? null : <Select
     editMode="direct" clearable filterable aria-label="Port" options={["North", "South"]}
     value={changed && action === "replace" ? "South" : "North"}
-    readOnly={changed && action === "lock"} emptyValue={emptyValue} onValueChange={update}
+    readOnly={changed && action === "lock"} emptyValue={emptyValue}
     onInputValueChange={query} onChange={change} onClear={clear} />;
   const view = render(draw(false));
   fireEvent.click(screen.getByRole("button", {name: /^(清空|Clear)$/i}));
   expect(emptyValue).toHaveBeenCalledOnce();
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   expect(clear).not.toHaveBeenCalled();
   expect(query).not.toHaveBeenCalled();
@@ -92,7 +91,7 @@ it.each([false, true])("honors the native fieldset around a portaled menu (custo
   const view = render(<fieldset>
     <legend><Select editMode="direct" aria-label="Legend dock" options={["Central"]}/></legend>
     <Select editMode="direct" aria-label="Dock" defaultOpen options={["North", "South"]}
-      popupContainer={document.body} renderTrigger={trigger} onValueChange={selected} onOpenChange={openChange}/>
+      popupContainer={document.body} renderTrigger={trigger} onChange={selected} onOpenChange={openChange}/>
   </fieldset>);
   const group = view.container.querySelector("fieldset")!;
   const input = screen.getByRole("combobox", {name:"Dock"});
@@ -116,7 +115,7 @@ it.each([false, true])("honors the native fieldset around a portaled menu (custo
   await waitFor(() => expect(input.matches(":disabled")).toBe(false));
   fireEvent.click(input);
   fireEvent.click(await screen.findByRole("option", {name:"South"}));
-  expect(selected).toHaveBeenCalledExactlyOnceWith("South");
+  expect(selected.mock.calls.map(([v]) => v)).toEqual(["South"]);
 });
 
 
@@ -134,7 +133,7 @@ it("keeps the selection and its clear action inside the decorated field", () => 
 
 it.each([false, true])("lets a portaled option action keep its own click and focus (virtual=%s)", virtual => {
   const select = vi.fn(), details = vi.fn();
-  render(<Select editMode="direct" defaultOpen options={["North", "South"]} onValueChange={select}
+  render(<Select editMode="direct" defaultOpen options={["North", "South"]} onChange={select}
     triggerProps={{clickOutsideToClose: false, preventFocus: true}}
     virtualListProps={virtual ? {height: 96, estimatedSize: 32} : undefined}
     renderOption={option => <>{option.label}{option.value === "North" &&
@@ -151,7 +150,7 @@ it.each([false, true])("lets a portaled option action keep its own click and foc
   expect(input.getAttribute("aria-expanded")).toBe("true");
 
   fireEvent.click(screen.getByRole("option", {name: "North"}));
-  expect(select).toHaveBeenCalledExactlyOnceWith("North");
+  expect(select.mock.calls.map(([v]) => v)).toEqual(["North"]);
 });
 
 it.each([
@@ -159,16 +158,15 @@ it.each([
   [false, 1, [["Alpha"]], ["Beta"]],
   [true, 1, [["Alpha"], ["Beta"]], []],
 ] as const)("uses the current selection in a nested option click (controlled=%s, limit=%s)", async (controlled, limit, expected, exceeded) => {
-  const changed = vi.fn(), limited = vi.fn();
-  const selected = vi.fn(() => {
+  const limited = vi.fn();
+  const selected = vi.fn((_value?: unknown) => {
     if (selected.mock.calls.length === 1) fireEvent.click(screen.getByRole("option", { name: "Beta" }));
   });
   render(<Select editMode="direct" defaultOpen multiple limit={limit} options={["Alpha", "Beta"]}
     {...(controlled ? { value: [] } : {})}
-    onValueChange={selected} onChange={changed} onExceedLimit={limited} />);
+    onChange={selected} onExceedLimit={limited} />);
   fireEvent.click(await screen.findByRole("option", { name: "Alpha" }));
-  expect(selected.mock.calls).toEqual(expected.map(value => [value]));
-  expect(changed.mock.calls.map(([value]) => value)).toEqual([...expected].reverse());
+  expect(selected.mock.calls.map(([value]) => value)).toEqual(expected);
   expect(limited.mock.calls.map(([value]) => value)).toEqual(exceeded);
 });
 
@@ -364,8 +362,8 @@ it.each([false, true])("reports scroll only while its retained menu is active (v
 });
 
 it("uses declarative option indexes for keyboard navigation across groups", async () => {
-  const onValueChange = vi.fn();
-  render(<Select editMode="direct" defaultOpen options={["Unindexed"]} onValueChange={onValueChange}>
+  const onChange = vi.fn();
+  render(<Select editMode="direct" defaultOpen options={["Unindexed"]} onChange={onChange}>
     <Select.Option index={30} value="south">South</Select.Option>
     <Select.OptGroup label="Regional">
       <Select.Option index={20} value="central" disabled>Central</Select.Option>
@@ -382,7 +380,7 @@ it("uses declarative option indexes for keyboard navigation across groups", asyn
   fireEvent.keyDown(field, { key: "ArrowDown" });
   expect(field.getAttribute("aria-activedescendant")).toBe(south.id);
   fireEvent.keyDown(field, { key: "Enter" });
-  expect(onValueChange).toHaveBeenCalledExactlyOnceWith("south");
+  expect(onChange.mock.calls.map(([v]) => v)).toEqual(["south"]);
 });
 
 it.each(["replace", "remove"] as const)("uses fresh option data when onKeyDown will %s the highlighted row", mode => {
@@ -397,16 +395,16 @@ it.each(["replace", "remove"] as const)("uses fresh option data when onKeyDown w
       ? [{ id: south, label: "South" }]
       : [{ id: value, label: "North" }, { id: south, label: "South" }];
     return <Select editMode="direct" defaultOpen options={options} fieldNames={{ value: "id" }}
-      onValueChange={changed} onKeyDown={event => {
+      onChange={changed} onKeyDown={event => {
         if (event.key === "Enter" && !updatedOptions) flushSync(() => setUpdatedOptions(true));
       }} />;
   }
   render(<Owner />);
   const input = screen.getByRole("combobox");
   fireEvent.keyDown(input, { key: "Enter" });
-  expect(changed.mock.calls).toEqual(mode === "replace" ? [[updated]] : []);
+  expect(changed.mock.calls.map(([v]) => v)).toEqual(mode === "replace" ? [updated] : []);
   if (mode === "remove") fireEvent.keyDown(input, { key: "Enter" });
-  expect(changed.mock.calls).toEqual(mode === "replace" ? [[updated]] : [[south]]);
+  expect(changed.mock.calls.map(([v]) => v)).toEqual(mode === "replace" ? [updated] : [south]);
 });
 
 it.each([false, true])("preserves selections disabled by the direct clear factory (multiple=%s)", multiple => {
@@ -417,10 +415,10 @@ it.each([false, true])("preserves selections disabled by the direct clear factor
   });
   const draw = (disabled: boolean) => <Select editMode="direct" multiple={multiple} clearable
     options={[{ value: "north", label: "North", disabled }, { value: "south", label: "South" }]}
-    value={multiple ? ["north", "south"] : "north"} emptyValue={emptyValue} onValueChange={updated} onClear={clear} />;
+    value={multiple ? ["north", "south"] : "north"} emptyValue={emptyValue} onChange={updated} onClear={clear} />;
   const view = render(draw(false));
   fireEvent.click(view.getByRole("button", { name: /^(清空|Clear)$/i }));
   expect(emptyValue).toHaveBeenCalledOnce();
-  expect(updated).toHaveBeenCalledExactlyOnceWith(multiple ? ["north"] : "north");
+  expect(updated.mock.calls.map(([v]) => v)).toEqual([multiple ? ["north"] : "north"]);
   expect(clear).toHaveBeenCalledOnce();
 });

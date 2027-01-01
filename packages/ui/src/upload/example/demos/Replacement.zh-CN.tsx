@@ -19,5 +19,5 @@ const initialFiles: UploadFileItem[] = [
 export default function Replacement() {
   const [files, setFiles] = useState<UploadFileItem[]>(initialFiles)
 
-  return <MpUpload value={files} onValueChange={setFiles} listType="picture-card" accept="image/*" maxFiles={1} reupload />
+  return <MpUpload value={files} onChange={setFiles} listType="picture-card" accept="image/*" maxFiles={1} reupload />
 }

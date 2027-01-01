@@ -21,14 +21,14 @@ export default function FormLabelWidths() {
         options={choices}
         aria-label="Label width strategy"
         editMode="direct"
-        onValueChange={(v) => {
+        onChange={(v) => {
           if (v === "auto" || v === "columns" || v === "fixed") setMode(v);
         }}
       />
       <p style={{ margin: 0, overflowWrap: "anywhere" }}>
         Switch label width strategies while keeping entered values. Below 576px, responsive columns stack vertically; fixed labels use 6rem with an 8rem override on Contact.
       </p>
-      <MpCheckbox checked={showExtra} editMode="direct" onValueChange={(v) => setShowExtra(v === true)}>
+      <MpCheckbox checked={showExtra} editMode="direct" onChange={(v) => setShowExtra(v === true)}>
         Show extra field
       </MpCheckbox>
       <MpFormItem layout="vertical" label="Edit longest label">
@@ -36,7 +36,7 @@ export default function FormLabelWidths() {
           value={customLabel}
           editMode="direct"
           placeholder="Contact"
-          onValueChange={(v) => setCustomLabel(v ?? "")}
+          onChange={(v) => setCustomLabel(v ?? "")}
         />
       </MpFormItem>
       <MpForm
@@ -51,13 +51,13 @@ export default function FormLabelWidths() {
         <MpFormItem field="name" label="Name">
           <MpInput
             value={model.name}
-            onValueChange={(v) => setModel((prev) => ({ ...prev, name: v ?? "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, name: v ?? "" }))}
           />
         </MpFormItem>
         <MpFormItem field="department" label="Department">
           <MpInput
             value={model.department}
-            onValueChange={(v) => setModel((prev) => ({ ...prev, department: v ?? "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, department: v ?? "" }))}
           />
         </MpFormItem>
         {showExtra && (
@@ -68,7 +68,7 @@ export default function FormLabelWidths() {
           >
             <MpInput
               value={model.contact}
-              onValueChange={(v) => setModel((prev) => ({ ...prev, contact: v ?? "" }))}
+              onChange={(v) => setModel((prev) => ({ ...prev, contact: v ?? "" }))}
             />
           </MpFormItem>
         )}

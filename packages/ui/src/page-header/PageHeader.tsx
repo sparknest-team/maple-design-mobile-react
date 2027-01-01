@@ -2,7 +2,8 @@
 import { IconChevronLeft } from "@maple-design/icons-react/icon-chevron-left";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { forwardRef, type HTMLAttributes, type MouseEventHandler, type ReactNode } from "react";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { commonDefaults } from "../locale/defaults/common";
+import { useI18n } from "../locale/runtime";
 
 export interface PageHeaderSlots {
   header?: ReactNode;
@@ -35,7 +36,7 @@ const PageHeaderControl = forwardRef<PageHeaderInstance, PageHeaderProps>(functi
   showBack, backButtonAriaLabel, onBack, header, back, avatar, title, subtitle, extra,
   children, footer, className, ...attrs
 }, ref) {
-  const { t } = useI18n();
+  const { t } = useI18n(commonDefaults);
   const backLabel = t("common.back", "Back");
   const heading = showBack || [avatar, title, subtitle, extra].some(hasContent);
   return <div {...attrs} ref={ref} className={[base + "__wrapper", className].filter(Boolean).join(" ")}>

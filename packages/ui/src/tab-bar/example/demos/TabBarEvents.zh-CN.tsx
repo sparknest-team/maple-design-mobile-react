@@ -11,8 +11,10 @@ export default function TabBarEvents() {
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>监听切换事件</h4>
         <MpTabBar
           value={change}
-          onValueChange={setChange}
-          onChange={(value) => Message.info({ content: `切换到 ${value}` })}
+          onChange={(value) => {
+            setChange(value);
+            Message.info({ content: `切换到 ${value}` });
+          }}
         >
           <MpTabBar.Item
             label="首页"
@@ -50,7 +52,7 @@ export default function TabBarEvents() {
       </section>
       <section data-comparison-scene="click-event" style={{ minWidth: 0, maxWidth: "100%" }}>
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>监听点击事件</h4>
-        <MpTabBar value={click} onValueChange={setClick}>
+        <MpTabBar value={click} onChange={setClick}>
           <MpTabBar.Item
             label="首页"
             onClick={(value) => Message.success({ content: `点击了 ${value}` })}

@@ -12,7 +12,7 @@
 
 `value` 用于受控值；`defaultValue` 只提供非受控初始值。
 
-`modelModifiers={{ trim: true }}` 会在输入时使 `onValueChange` 去除首尾空白；`onInput` 仍通知经过长度归一化的原始文本。非受控输入可在编辑时保留空白，提交时归一化本地显示；提交不重复发布已通知的同一个模型值。受控显示始终由父级最终值决定，`onCommit` 仍表示提交。
+`modelModifiers={{ trim: true }}` 会在输入时使 `onChange` 去除首尾空白；`onInput` 仍通知经过长度归一化的原始文本。非受控输入可在编辑时保留空白，提交时归一化本地显示；提交不重复发布已通知的同一个模型值。受控显示始终由父级最终值决定，`onCommit` 仍表示提交。
 
 使用输入法组合文字时保留正在输入的文本，组合完成前外部模型更新不替换这段文本。组合结束后再按原有格式化和受控接受规则处理；旧输入的排队回填不会改写后续编辑或组合的文本与光标。长度限制和修饰符按组合结束后的既有输入/提交时机处理。
 
@@ -83,7 +83,7 @@ FormItem 先校验候选值，失败时保持编辑；通过后再执行 `before
 
 ### 主体与事件契约
 
-输入按 `input → onValueChange` 通知；清空按 `clear → input → onValueChange → onCommit` 通知，各一次，Form 对应语义也各接收一次。只读、禁用和组合输入期间禁止清空。受控提议被拒绝后恢复原生内容，包括不支持光标 API 的输入类型。
+输入按 `input → onChange` 通知；清空按 `clear → input → onChange → onCommit` 通知，各一次，Form 对应语义也各接收一次。只读、禁用和组合输入期间禁止清空。受控提议被拒绝后恢复原生内容，包括不支持光标 API 的输入类型。
 
 <demo src="../example/demos/TextareaEventLog.zh-CN.tsx"></demo>
 

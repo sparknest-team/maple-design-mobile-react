@@ -17,7 +17,7 @@ export default function GroupMethods() {
 
   return <section style={{ display: "flex", flexDirection: "column", gap: 12 }}>
     <p style={{ margin: 0 }}>Select up to 4 values, including the unloaded remote value. Bulk operations preserve read-only and unloaded selections.</p>
-    <MpCheckbox.Group ref={group} value={selected} onValueChange={setSelected} max={4}
+    <MpCheckbox.Group ref={group} value={selected} onChange={setSelected} max={4}
       orientation="vertical" options={reverse ? [...options].reverse() : options} />
     <MpSpace wrap>
       <MpButton onClick={() => setProposal(group.current?.checkAll() ?? [])}>Check all</MpButton>

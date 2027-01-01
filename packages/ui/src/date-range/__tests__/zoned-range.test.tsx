@@ -26,65 +26,65 @@ const common = {
 } as const;
 
 it.each(["timestamp", "Date"] as const)("confirms unchanged %s instants after changing the display zone", valueFormat => {
-  const onValueChange = vi.fn();
+  const onChange = vi.fn();
   const onConfirm = vi.fn();
   const value = valueFormat === "Date" ? initial.map(instant => new Date(instant)) : initial;
   const picker = (timeZone: string) => (
-    <DateRangePicker {...common} value={value} valueFormat={valueFormat} timeZone={timeZone} onValueChange={onValueChange} onConfirm={onConfirm} />
+    <DateRangePicker {...common} value={value} valueFormat={valueFormat} timeZone={timeZone} onChange={onChange} onConfirm={onConfirm} />
   );
   const view = render(picker("America/New_York"));
   view.rerender(picker("Asia/Shanghai"));
   fireEvent.click(view.getByRole("button", { name: "确认" }));
-  expect(onValueChange).not.toHaveBeenCalled();
+  expect(onChange).not.toHaveBeenCalled();
   expect(onConfirm.mock.calls.map(([value, dates]) => [value, dates.map((date: Date) => date.getTime())]))
     .toEqual([[value, initial]]);
 });
 
 it.each(["timestamp", "Date"] as const)("preserves a %s endpoint when its day is selected again", valueFormat => {
-  const onSelect = vi.fn(), onConfirm = vi.fn(), onValueChange = vi.fn();
+  const onSelect = vi.fn(), onConfirm = vi.fn(), onChange = vi.fn();
   const value = valueFormat === "Date" ? initial.map(instant => new Date(instant)) : initial;
   const view = render(<DateRangePicker {...common} valueFormat={valueFormat} value={value}
     timeZone="America/New_York" disabled={[false, true]}
-    onSelect={onSelect} onConfirm={onConfirm} onValueChange={onValueChange} />);
+    onSelect={onSelect} onConfirm={onConfirm} onChange={onChange} />);
 
   fireEvent.click(view.container.querySelector('button[aria-label="2026-11-01"]')!);
   expect(onSelect.mock.calls.map(([candidate]) => candidate)).toEqual([value]);
   fireEvent.click(view.getByRole("button", { name: "确认" }));
-  expect(onValueChange).not.toHaveBeenCalled();
+  expect(onChange).not.toHaveBeenCalled();
   expect(onConfirm.mock.calls.map(([candidate, dates]) => [candidate, dates.map((date: Date) => date.getTime())]))
     .toEqual([[value, initial]]);
 });
 
 it.each(["page", "line", "scroll"] as const)("preserves both endpoints' milliseconds when changing the unlocked date in %s view", interactiveMode => {
   const onSelect = vi.fn();
-  const onValueChange = vi.fn();
+  const onChange = vi.fn();
   const picker = (timeZone: string) => (
     <DateRangePicker {...common} value={initial} timeZone={timeZone} disabled={[true, false]}
-      interactiveMode={interactiveMode} onSelect={onSelect} onValueChange={onValueChange} />
+      interactiveMode={interactiveMode} onSelect={onSelect} onChange={onChange} />
   );
   const view = render(picker("America/New_York"));
   fireEvent.click(view.getByRole("button", { name: "2026-11-02" }));
   const expected = [initial[0], Date.parse("2026-11-02T07:30:00.456Z")];
   expect(onSelect.mock.calls.map(([value]) => value)).toEqual([expected]);
-  expect(onValueChange).not.toHaveBeenCalled();
+  expect(onChange).not.toHaveBeenCalled();
   view.rerender(picker("Asia/Shanghai"));
-  expect(onValueChange).not.toHaveBeenCalled();
+  expect(onChange).not.toHaveBeenCalled();
   fireEvent.click(view.getByRole("button", { name: "确认" }));
-  expect(onValueChange.mock.calls.map(([value]) => value)).toEqual([expected]);
+  expect(onChange.mock.calls.map(([value]) => value)).toEqual([expected]);
 });
 
 it("keeps each endpoint's full clock when reversing dates in part grouping", () => {
-  const onSelect = vi.fn(), onValueChange = vi.fn();
+  const onSelect = vi.fn(), onChange = vi.fn();
   const previous = [new Date("2026-12-02T09:10:12.123Z"), new Date("2026-12-03T18:34:19.456Z")];
   const view = render(<DateRangePicker {...common} rangeGrouping="part" valueFormat="Date" timeZone="UTC"
-    defaultValue={previous} onSelect={onSelect} onValueChange={onValueChange} />);
+    defaultValue={previous} onSelect={onSelect} onChange={onChange} />);
   fireEvent.click(view.getByRole("button", { name: "2026-12-09" }));
   fireEvent.click(view.getByRole("button", { name: "2026-12-05" }));
   const expected = [new Date("2026-12-05T09:10:12.123Z"), new Date("2026-12-09T18:34:19.456Z")];
   expect(onSelect.mock.lastCall?.[0]).toEqual(expected);
-  expect(onValueChange).not.toHaveBeenCalled();
+  expect(onChange).not.toHaveBeenCalled();
   fireEvent.click(view.getByRole("button", { name: "确认" }));
-  expect(onValueChange).toHaveBeenCalledExactlyOnceWith(expected);
+  expect(onChange.mock.calls.map(([value]) => value)).toEqual([expected]);
 });
 
 it("keeps the range draft when its existing clock cannot be carried to a new date", () => {
@@ -102,18 +102,18 @@ it("keeps 02:30 selectable on Lord Howe after the half-hour DST gap", () => {
   const start = Date.parse("2026-10-03T14:45:00.123Z");
   const end = Date.parse("2026-10-03T16:00:00Z");
   const onSelect = vi.fn();
-  const onValueChange = vi.fn();
+  const onChange = vi.fn();
   const view = render(<DateRangePicker {...common} defaultValue={[start, end]}
-    timeZone="Australia/Lord_Howe" disabled={[true, false]} onSelect={onSelect} onValueChange={onValueChange} />);
+    timeZone="Australia/Lord_Howe" disabled={[true, false]} onSelect={onSelect} onChange={onChange} />);
   const hours = view.getByRole("listbox", { name: "时" });
   fireEvent.click(Array.from(hours.querySelectorAll('[role="option"]')).find(el => el.textContent === "02")!);
   const minutes = view.getByRole("listbox", { name: "分" });
   expect(Array.from(minutes.querySelectorAll('[role="option"]')).find(el => el.textContent === "00")).toBeUndefined();
   const expected = [start, Date.parse("2026-10-03T15:30:00Z")];
   expect(onSelect.mock.calls.map(([value]) => value)).toEqual([expected]);
-  expect(onValueChange).not.toHaveBeenCalled();
+  expect(onChange).not.toHaveBeenCalled();
   fireEvent.click(view.getByRole("button", { name: "确认" }));
-  expect(onValueChange.mock.calls.map(([value]) => value)).toEqual([expected]);
+  expect(onChange.mock.calls.map(([value]) => value)).toEqual([expected]);
 });
 
 it.each([
@@ -125,10 +125,10 @@ it.each([
     const start = Date.parse("2026-11-01T06:45:00.123Z");
     const end = Date.parse("2026-11-01T07:30:00.456Z");
     const asModel = (instant: number) => valueFormat === "Date" ? new Date(instant) : instant;
-    const onSelect = vi.fn(), onValueChange = vi.fn();
+    const onSelect = vi.fn(), onChange = vi.fn();
     const view = render(<DateRangePicker {...common} valueFormat={valueFormat} defaultValue={[asModel(start), asModel(end)]}
       min={Date.parse("2026-11-01T06:10:00Z")} timeZone={mode === "explicit zone" ? "America/New_York" : undefined}
-      disabled={[false, true]} onSelect={onSelect} onValueChange={onValueChange} />);
+      disabled={[false, true]} onSelect={onSelect} onChange={onChange} />);
     const minutes = view.getByRole("listbox", { name: "分" });
     const option = Array.from(minutes.querySelectorAll('[role="option"]')).find(el => el.textContent === "30")!;
     expect(option.getAttribute("aria-disabled")).not.toBe("true");
@@ -141,9 +141,9 @@ it.each([
 
     const expected = [asModel(Date.parse("2026-11-01T06:30:00Z")), asModel(end)];
     expect(onSelect.mock.calls.map(([value]) => value)).toEqual([expected]);
-    expect(onValueChange).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
     fireEvent.click(view.getByRole("button", { name: "确认" }));
-    expect(onValueChange.mock.calls.map(([value]) => value)).toEqual([expected]);
+    expect(onChange.mock.calls.map(([value]) => value)).toEqual([expected]);
   } finally {
     cleanup();
     vi.unstubAllEnvs();

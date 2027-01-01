@@ -4,7 +4,7 @@ Use `onClickCapture` and `onClick` to observe clicks on the field, including its
 
 In popup mode, the footer clear button restores the draft to `defaultValue`. Confirm saves it and Cancel discards it. Direct clear uses an empty string by default. Supply `emptyValue` to customize either result.
 
-Use `onValueChange(value)` to update a controlled value. During direct editing it runs before `onChange`. In the popup editor the parent receives the value when the edit is accepted.
+Use `onChange(value)` to update a controlled value. During direct editing it runs before `onChange`. In the popup editor the parent receives the value when the edit is accepted.
 
 When a parent supplies `value` and later removes it or sets it to `undefined`, the field becomes editable with an empty value. This switch does not trigger `onChange`.
 
@@ -28,7 +28,7 @@ export default function DeliveryInstructions() {
     <MpForm model={{ deliveryNotes: notes }} onSubmit={() => setSubmitted(notes ?? "")}>
       <MpTextarea aria-label="Delivery instructions" placeholder="Enter a delivery time or access code" hint={false}
         name="deliveryNotes" wrap="soft"
-        value={notes} onValueChange={setNotes} autoSize={{ minRows: 2, maxRows: 5 }}
+        value={notes} onChange={setNotes} autoSize={{ minRows: 2, maxRows: 5 }}
         maxLength={120} showWordLimit clearable
         wordLength={text => Array.from(text).length}
         wordSlice={(text, limit) => Array.from(text).slice(0, limit).join("")}
@@ -87,6 +87,6 @@ In direct edit mode, clicking Clear while choosing an IME candidate preserves th
 
 Use `TextareaEmits` for callbacks and `TextareaSlots` for the prefix, suffix, clear icon, and reading view. A direct editor’s `ref` has type `TextareaExpose` and points to the native textarea.
 
-In direct editing mode, clearing with `modelModifiers={{ trim: true }}` and a clear value of `" reset "` passes `"reset"` to `onValueChange` and the original `" reset "` to `onCommit`. Once the parent accepts the value, blurring the field does not commit it again.
+In direct editing mode, clearing with `modelModifiers={{ trim: true }}` and a clear value of `" reset "` passes `"reset"` to `onChange` and the original `" reset "` to `onCommit`. Once the parent accepts the value, blurring the field does not commit it again.
 
 [API reference](api.en-US.md)

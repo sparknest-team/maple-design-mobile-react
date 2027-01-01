@@ -16,7 +16,7 @@ export default function DateRangeDateTimeField() {
         editMode="popup"
         aria-label="Date and time range"
         value={dateTimeRange}
-        onValueChange={setDateTimeRange}
+        onChange={setDateTimeRange}
         rangeGrouping="endpoint"
         showTime
         timeFields={["hour", "minute"]}

@@ -11,8 +11,10 @@ export default function TabBarEvents() {
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>Change Event</h4>
         <MpTabBar
           value={change}
-          onValueChange={setChange}
-          onChange={(value) => Message.info({ content: `changed to ${value}` })}
+          onChange={(value) => {
+            setChange(value);
+            Message.info({ content: `changed to ${value}` });
+          }}
         >
           <MpTabBar.Item
             label="Home"
@@ -50,7 +52,7 @@ export default function TabBarEvents() {
       </section>
       <section data-comparison-scene="click-event" style={{ minWidth: 0, maxWidth: "100%" }}>
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>Click Event</h4>
-        <MpTabBar value={click} onValueChange={setClick}>
+        <MpTabBar value={click} onChange={setClick}>
           <MpTabBar.Item
             label="Home"
             onClick={(value) => Message.success({ content: `clicked ${value}` })}

@@ -23,7 +23,7 @@ export default function AvatarAutoFit() {
       </MpSpace>
       <MpInput
         value={text}
-        onValueChange={(next) => setText(next ?? "")}
+        onChange={(next) => setText(next ?? "")}
         style={{ width: "240px" }}
         placeholder="输入更长的文字看缩放"
         clearable

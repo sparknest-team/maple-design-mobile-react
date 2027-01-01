@@ -5,32 +5,31 @@ import { carouselLayout, requiresSlideClone, slideOffset, visibleSlides } from '
 
 it('advances from the latest uncontrolled selection twice within one event', () => {
   const onChange = vi.fn()
-  const { result } = renderHook(() => useCarouselNavigation({ count: 3, defaultValue: 3, onChange }))
+  const { result } = renderHook(() => useCarouselNavigation({ count: 3, defaultValue: 2, onChange }))
   act(() => { result.current.next(); result.current.next({ isManual: false }) })
   expect(result.current.current).toBe(1)
-  expect(onChange.mock.calls).toEqual([[1, 3, true], [2, 1, false]])
+  expect(onChange.mock.calls).toEqual([[0, 2, true], [1, 0, false]])
 })
 
-it('proposes one-based controlled values before notifying and allows silent proposals', () => {
+it('proposes zero-based controlled values and allows silent navigation', () => {
   const events: unknown[] = []
   const { result, rerender, unmount } = renderHook(({ value }) => useCarouselNavigation({
     count: 3, value, loop: false,
-    onValueChange: number => events.push(number),
     onChange: (...args) => events.push(args),
-  }), { initialProps: { value: 2 } })
+  }), { initialProps: { value: 1 } })
   act(() => {
     result.current.to(Infinity)
-    result.current.to(3.8, { event: false })
+    result.current.to(2.8, { event: false })
     result.current.prev()
   })
   expect(result.current.current).toBe(1)
-  expect(events).toEqual([3, 1, [1, 2, true]])
-  rerender({ value: 3 })
+  expect(events).toEqual([[0, 1, true]])
+  rerender({ value: 2 })
   const navigation = result.current
   act(() => navigation.next())
   unmount()
   navigation.prev()
-  expect(events).toHaveLength(3)
+  expect(events).toHaveLength(1)
 })
 
 it('measures automatic widths and computes centered and clamped visible ranges', () => {

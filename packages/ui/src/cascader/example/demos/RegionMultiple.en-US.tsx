@@ -35,7 +35,7 @@ export default function RegionMultiple() {
 
   return (
     <MpSpace direction="column" size="lg">
-      <MpCascader multiple pathMode showTags placeholder="Select regions" options={options} value={value} onValueChange={setValue} />
+      <MpCascader multiple pathMode showTags placeholder="Select regions" options={options} value={value} onChange={setValue} />
       <p role="status">Saved: {JSON.stringify(value)}</p>
     </MpSpace>
   );

@@ -50,7 +50,7 @@ export function TablePagination({
     container,
     align,
     total = filteredTotal,
-    modelValue: _modelValue,
+    value: _value,
     pageSize: _pageSize,
     defaultValue: _defaultValue,
     defaultPageSize: _defaultPageSize,
@@ -144,11 +144,11 @@ export function TablePagination({
       {renderPagination ? (
         renderPagination(scope)
       ) : (
-        <PaginationParentContext.Provider value={readPagination ? { read: readPagination, pageIsLocal: _modelValue === undefined } : null}>
+        <PaginationParentContext.Provider value={readPagination ? { read: readPagination, pageIsLocal: _value === undefined } : null}>
           <Pagination
             {...options}
             total={total}
-            modelValue={page}
+            value={page}
             pageSize={pageSize}
             onChange={scope.onChange}
             onPageSizeChange={scope.onPageSizeChange}

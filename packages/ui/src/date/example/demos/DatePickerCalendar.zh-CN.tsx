@@ -21,11 +21,11 @@ export default function DatePickerCalendar() {
           { label: "列式滚轮 (picker)", value: "picker" },
         ]}
         value={mode}
-        onValueChange={(next) => {
+        onChange={(next) => {
           if (next === "scroll" || next === "page" || next === "line" || next === "picker") setMode(next);
         }}
       />
-      <MpDatePicker value={date} onValueChange={setDate} interactiveMode={mode} />
+      <MpDatePicker value={date} onChange={setDate} interactiveMode={mode} />
     </MpSpace>
   );
 }

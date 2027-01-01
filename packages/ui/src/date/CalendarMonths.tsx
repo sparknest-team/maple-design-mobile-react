@@ -10,7 +10,8 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import type { Week } from "../locale/types";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { dateDefaults } from "../locale/defaults/date";
+import { useI18n } from "../locale/runtime";
 import {
   buildMonthHeightOffsets,
   calendarPeriodStart,
@@ -30,7 +31,7 @@ function monthSerial(point: { year(): number; month(): number }): number {
 export function CalendarMonths(
   props: CalendarViewportProps & { useVirtualScroll?: boolean },
 ) {
-  const { message } = useI18n();
+  const { message } = useI18n(dateDefaults);
   const weekdays = message("datePickerWeekDict");
   const isWeek = props.type === "week";
   const defaultSpan = 12;

@@ -8,7 +8,7 @@ export default function InputEmptyValue() {
         <MpFormItem field="text" label="关键词">
           <MpInput
             value={text}
-            onValueChange={setText}
+            onChange={setText}
             editMode="direct"
             clearable
             emptyValue={null}

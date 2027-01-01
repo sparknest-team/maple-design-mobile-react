@@ -1,0 +1,26 @@
+import type { Message } from '../types'
+
+export const fieldDefaults = {
+  'common.close': '关闭',
+  'common.clear': '清空',
+  'common.placeholderSelect': '请选择',
+  actionSheetTitle: '请选择',
+  pickerTitle: '请选择',
+  pickerConfirmButtonText: '确认',
+  pickerCancelButtonText: '取消',
+  cascaderPickerAddButtonText: '添加',
+  cascaderPickerDoneButtonText: '完成',
+  'fieldPresentation.rangeStart': '开始',
+  'fieldPresentation.rangeEnd': '结束',
+  'fieldPresentation.input': '请输入',
+  'fieldPresentation.selectionCount': '已选 {count} 个',
+  'fieldPresentation.selectionRemove': '移除',
+  'fieldPresentation.selectionBack': '返回可选项',
+  'fieldPresentation.selectionEmpty': '暂无已选项',
+  'fieldPresentation.edit': '编辑',
+  'fieldPresentation.close': '关闭',
+  'fieldPresentation.search': '搜索选项',
+  'fieldPresentation.clearSearch': '清空搜索',
+  'fieldPresentation.selected': '已选择',
+  'fieldPresentation.limit': '最多选择',
+} satisfies Partial<Message>

@@ -7,7 +7,7 @@ export default function DeliveryRating() {
   const id = useId();
   const [score, setScore] = useState<number | null>(2.5);
   return <MpFormItem label="Delivery rating" htmlFor={id}>
-    <MpRate id={id} allowHalf clearable value={score} onValueChange={setScore} />
+    <MpRate id={id} allowHalf clearable value={score} onChange={setScore} />
   </MpFormItem>;
 }
 ```
@@ -26,6 +26,6 @@ With `editMode="popup"`, calling `ref.current?.focus()` requests the editor and 
 
 [Custom rating symbols](../example/demos/RateAppearanceDemo.en-US.tsx) · [Rating count and clearing](../example/demos/RateCountAndClear.en-US.tsx)
 
-Use `onValueChange` to update the controlled value. It receives the proposed value before `onChange`.
+Use `onChange` to update the controlled value. It receives the proposed value before `onChange`.
 
 [API reference](api.en-US.md)

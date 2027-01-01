@@ -20,7 +20,7 @@
 
 `onClick` 在输入框外层触发。通过 `event.target` 获取实际点击的元素，通过输入框 ref 访问原生控件。点击纯文本前缀会聚焦输入框。清除按钮触发 `onClear` 并将焦点还给输入框。禁用时不触发 `onClick`。
 
-可用 `onValueChange(value)` 更新受控值。直接输入时，它先于 `onChange` 触发；使用弹层编辑时，只有确认后的值才会传给父组件。
+可用 `onChange(value)` 更新受控值。直接输入时，它先于 `onChange` 触发；使用弹层编辑时，只有确认后的值才会传给父组件。
 
 父组件传入 `value` 后，移除该属性或将其设为 `undefined`，输入框会从空值开始非受控编辑。切换本身不会触发 `onChange`。
 
@@ -64,10 +64,10 @@ export default function EmptyKeyword() {
     <p>点击清空会提交 null。用退格键删掉最后一个字会提交空字符串。</p>
     <MpForm model={{ keyword }} layout="vertical">
       <MpForm.Item field="keyword" label="关键词" htmlFor={id}>
-        <MpInput id={id} editMode="direct" value={keyword} onValueChange={setKeyword} clearable emptyValue={null} />
+        <MpInput id={id} editMode="direct" value={keyword} onChange={setKeyword} clearable emptyValue={null} />
       </MpForm.Item>
     </MpForm>
-    <MpInput aria-label="弹层编辑关键词" editMode="popup" value={keyword} onValueChange={setKeyword} clearable emptyValue={null} />
+    <MpInput aria-label="弹层编辑关键词" editMode="popup" value={keyword} onChange={setKeyword} clearable emptyValue={null} />
     <MpButton onClick={() => setKeyword("到店自取")}>恢复初值</MpButton>
     <p>当前模型 <output>{JSON.stringify(keyword)}</output></p>
   </section>;
@@ -79,7 +79,7 @@ export default function EmptyKeyword() {
 - `value: string | null` 为受控值；undefined 为非受控，defaultValue 仅初始化时读取。空字符串和 null 不回退到默认值。
 - `onChange(value, event)` 在有效编辑或清空时调用；它接收值，不是原生 React ChangeEvent。原生输入事件可使用 onInput。
 - `onCommit(value, event)` 在失焦或 Enter 后值变化时调用。`modelModifiers={{ trim: true }}` 会在输入时向 `onChange` 传入去掉首尾空格的值。非受控输入框保留编辑中的空格，提交时整理显示文本。
-- 直接编辑时，若设置 `modelModifiers={{ trim: true }}` 且清空值为 `" reset "`，`onValueChange` 收到 `"reset"`，`onCommit` 收到清空操作的原值 `" reset "`。父组件接受新值后，再失焦不会重复提交。
+- 直接编辑时，若设置 `modelModifiers={{ trim: true }}` 且清空值为 `" reset "`，`onChange` 收到 `"reset"`，`onCommit` 收到清空操作的原值 `" reset "`。父组件接受新值后，再失焦不会重复提交。
 - `clearable` 开启清空；emptyValue 支持字符串、null 或工厂，默认空字符串；emptyValues 仅控制空值识别。清空后保留焦点。
 - 输入法组合期间保留草稿，不进行数字归一化或长度截断；组合结束发布一次。
 - `type="number"` 使用 text + inputMode=decimal，保留负号和一个小数点。
@@ -89,7 +89,7 @@ export default function EmptyKeyword() {
 - prefix/suffix 为 ReactNode，className/style 作用于容器；原生属性、aria-* 与 data-* 作用于 input。组件控制 value/type/disabled/readOnly 等受管属性。
 - ref 指向原生 HTMLInputElement，支持 focus/blur/select/setSelectionRange。
 - InputGroup 默认 filled，可继承 size/variant/disabled/readOnly/hint；子项显式 false 可以覆盖组禁用或只读，支持嵌套组。
-- InputPassword 支持 visibility/defaultVisibility/visibilityToggle/onVisibilityChange/onVisibilityUpdate。显示或隐藏密码时会保留当前选区及其方向。使用受控的 `visibility` 时，可在 `onVisibilityChange` 中决定何时切换。
+- InputPassword 支持 visibility/defaultVisibility/visibilityToggle/onVisibilityChange/onVisibilityChange。显示或隐藏密码时会保留当前选区及其方向。使用受控的 `visibility` 时，可在 `onVisibilityChange` 中决定何时切换。
 - 直接编辑时，可用同一个表单 ID 设置 Input 和 Button 的 `form` 属性，将表单外的控件关联到该表单。`htmlType="submit"` 的按钮参与原生校验，提交时可通过 `new FormData(form, event.submitter)` 读取被激活按钮的名称和值。
 - 原生表单重置会将非受控 Input 恢复为挂载时的 `defaultValue`，受控 Input 显示当前 `value`。重置本身不会触发 `onChange` 或 `onCommit`。
 
@@ -166,4 +166,4 @@ export default function AccessPhrase() {
 
 直接编辑时，选词期间点击清空按钮会保留输入法草稿。选词结束后点击清空，字段先调用 `onClear`，再调用 `emptyValue` 函数。如果函数返回当前值，字段仍会调用 `onChange`，并跳过 `onCommit`。
 
-从包根入口或 `/input` 导入 `InputEmits` 可为一组输入回调标注类型。`InputSlots` 描述前后缀、阅读内容和清空图标，`InputGroupSlots` 描述输入框组的子节点。密码输入框使用 `InputPasswordSlots` 和 `InputPasswordEmits`，后者还包含 `onVisibilityChange` 和 `onVisibilityUpdate`。直接编辑时，`InputExpose` 和 `InputPasswordExpose` 类型的 ref 指向原生输入框，可调用 `focus()`、`select()` 和 `blur()`。
+从包根入口或 `/input` 导入 `InputEmits` 可为一组输入回调标注类型。`InputSlots` 描述前后缀、阅读内容和清空图标，`InputGroupSlots` 描述输入框组的子节点。密码输入框使用 `InputPasswordSlots` 和 `InputPasswordEmits`，后者还包含 `onVisibilityChange` 和 `onVisibilityChange`。直接编辑时，`InputExpose` 和 `InputPasswordExpose` 类型的 ref 指向原生输入框，可调用 `focus()`、`select()` 和 `blur()`。

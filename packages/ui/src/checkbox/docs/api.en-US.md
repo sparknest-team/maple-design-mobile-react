@@ -41,7 +41,6 @@ Both `Checkbox` and `CheckboxGroup` also accept the field-presentation and popup
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(checked: boolean \| CheckboxValue[] \| null) => void` | Fired when the model updates (runs before `onChange`). |
 | `onChange` | `(checked: boolean \| CheckboxValue[] \| null, event?: Event) => void` | Fired when the model updates, receiving the originating native `Event` when available. |
 | `onOpenChange` | `(open: boolean) => void` | Fired when the deferred popup editor requests a visibility change (`editMode="popup"`). |
 
@@ -104,7 +103,6 @@ Shared by both `Checkbox` and `CheckboxGroup`:
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: CheckboxValue[] \| null) => void` | Fired when the selected values array updates. |
 | `onChange` | `(value: CheckboxValue[] \| null, event?: Event) => void` | Fired when the selected values array updates, receiving the native `Event` when available. |
 | `onLoadError` | `(error: unknown) => void` | Fired when a remote `options` loader throws or rejects. |
 | `onOpenChange` | `(open: boolean) => void` | Fired when the deferred popup editor requests a visibility change (`editMode="popup"`). |

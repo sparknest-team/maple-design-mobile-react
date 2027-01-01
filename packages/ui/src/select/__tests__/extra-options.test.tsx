@@ -9,10 +9,10 @@ it("clears the popup query after choosing a remote option without requesting an 
   const loader = vi.fn((query: string) => query === "pi" ? ["Pier"] : []);
   const onSearch = vi.fn();
   const onInputValueChange = vi.fn();
-  const onValueChange = vi.fn();
+  const onChange = vi.fn();
   try {
     render(<Select editMode="popup" defaultOpen multiple options={loader} searchDelay={10}
-      onSearch={onSearch} onInputValueChange={onInputValueChange} onValueChange={onValueChange} />);
+      onSearch={onSearch} onInputValueChange={onInputValueChange} onChange={onChange} />);
     await act(async () => {});
     const popup = within(screen.getByRole("dialog"));
     const input = popup.getByRole<HTMLInputElement>("combobox");
@@ -22,7 +22,7 @@ it("clears the popup query after choosing a remote option without requesting an 
     expect(popup.getByRole("option", {name: "Pier"}).getAttribute("aria-selected")).toBe("true");
     expect(input.value).toBe("");
     expect(onInputValueChange.mock.calls).toEqual([["pi"], [""]]);
-    expect(onValueChange).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
     await act(async () => vi.advanceTimersByTime(20));
     expect(onSearch.mock.calls).toEqual([["pi"]]);
     expect(loader.mock.calls).toEqual([["", expect.anything()], ["pi", expect.anything()]]);
@@ -55,16 +55,16 @@ it.each([
 });
 
 it("shows the selected label in the retained single-selection query before confirming", () => {
-  const onValueChange = vi.fn();
+  const onChange = vi.fn();
   const onInputValueChange = vi.fn();
   render(<Select editMode="popup" defaultOpen needConfirm options={["Pier", "Harbor"]}
-    filterable={{retainInputValue: true}} onValueChange={onValueChange} onInputValueChange={onInputValueChange} />);
+    filterable={{retainInputValue: true}} onChange={onChange} onInputValueChange={onInputValueChange} />);
   const input = screen.getByRole<HTMLInputElement>("combobox");
   fireEvent.change(input, {target: {value: "Pi"}});
   fireEvent.click(screen.getByRole("option", {name: "Pier"}));
   expect(input.value).toBe("Pier");
   expect(onInputValueChange.mock.calls).toEqual([["Pi"], ["Pier"]]);
-  expect(onValueChange).not.toHaveBeenCalled();
+  expect(onChange).not.toHaveBeenCalled();
 });
 
 it("asks the query owner to clear the filter without changing a controlled value", () => {
@@ -96,7 +96,7 @@ it("preserves the mapped selected label when options disappear and independently
 it("adds a typed candidate once and gives real data priority over a custom fallback", async () => {
   const change=vi.fn();
   const common={multiple:true, filterable:true, creatable:true, editMode:"direct" as const, defaultOpen:true,
-    defaultValue:["old"], onValueChange:change, fallbackOption:(id:unknown)=>({value:String(id),label:"New "+id})};
+    defaultValue:["old"], onChange:change, fallbackOption:(id:unknown)=>({value:String(id),label:"New "+id})};
   const view=render(<Select {...common} options={["real"]}/>);
   const field=screen.getByRole("combobox");
   fireEvent.change(field,{target:{value:"old"}});
@@ -111,7 +111,7 @@ it("adds a typed candidate once and gives real data priority over a custom fallb
 
 it("shows the cached selected option after reopening the popup and commits a new typed option", async () => {
   const change=vi.fn();
-  const props={defaultValue:"a", filterable:true, creatable:true, onValueChange:change, "aria-label":"Stop"};
+  const props={defaultValue:"a", filterable:true, creatable:true, onChange:change, "aria-label":"Stop"};
   const view=render(<Select {...props} options={[{value:"a",label:"Harbor"}]}/>);
   view.rerender(<Select {...props} options={[]}/>);
   const field=screen.getByRole("button",{name:"Stop"});
@@ -123,7 +123,7 @@ it("shows the cached selected option after reopening the popup and commits a new
   fireEvent.click(panel.getByRole("option",{name:"Pier"}));
   await waitFor(()=>expect(screen.queryByRole("dialog")).toBeNull());
   expect(field.textContent).toBe("Pier");
-  expect(change).toHaveBeenCalledWith("Pier");
+  expect(change.mock.calls.map(([v]) => v)).toContain("Pier");
 });
 
 it("keeps a newly selected remote label when the next query removes its row before confirmation", async () => {
@@ -145,10 +145,10 @@ it("keeps a newly selected remote label when the next query removes its row befo
 
 it.each(["direct", "popup"] as const)("allows a single new value in %s mode with filtering disabled", async editMode => {
   const change = vi.fn();
-  render(<Select editMode={editMode} defaultOpen creatable filterable={false} onValueChange={change}/>);
+  render(<Select editMode={editMode} defaultOpen creatable filterable={false} onChange={change}/>);
   const input = screen.getByRole("combobox") as HTMLInputElement;
   expect(input.readOnly).toBe(false);
   fireEvent.change(input,{target:{value:"Harbor"}});
   fireEvent.click(await screen.findByRole("option",{name:"Harbor"}));
-  expect(change).toHaveBeenCalledWith("Harbor");
+  expect(change.mock.calls.map(([v]) => v)).toContain("Harbor");
 });

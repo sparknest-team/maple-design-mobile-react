@@ -27,12 +27,11 @@
 
 ### PullRefresh Events
 
-有效下拉释放后，依次调用 `onValueChange(true)`、`onChange(true)`，最后触发 `onRefresh()`。
+有效下拉释放后，依次调用 `onChange(true)`、`onChange(true)`，最后触发 `onRefresh()`。
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(loading: boolean) => void` | 有效下拉触发加载或结束加载时首先调用。 |
-| `onChange` | `(loading: boolean) => void` | 加载状态变化通知，在 `onValueChange` 之后、`onRefresh` 之前调用。 |
+| `onChange` | `(loading: boolean) => void` | 加载状态变化通知，在 `onRefresh` 之前调用。 |
 | `onRefresh` | `() => void` | 报告一次有效的下拉刷新请求；受控模式下应将 `value` 设为 `true` 接受刷新，任务完成后再设为 `false`。 |
 
 ### PullRefresh Methods

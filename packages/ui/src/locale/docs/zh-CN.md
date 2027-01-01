@@ -1,9 +1,9 @@
 # Locale
 
-从 locale 子入口导入语言包。LocaleProvider 的 locale 选择语言，messages 将语言标识映射到语言包；子组件用它显示内置文案。
+推荐从 `@maple-design/ui-react/locale/<lang>` 单语种子路径（或 `@maple-design/ui-react/locale`）按需导入语言包。`LocaleProvider` 的 `locale` 选择语言，`messages` 将语言标识映射到语言包；单组件按需加载不会打入未使用的语种。
 
 ```tsx
-import { zhCN } from "@maple-design/ui-react/locale";
+import zhCN from "@maple-design/ui-react/locale/zh-CN";
 import { useState } from "react";
 
 export default function NotificationSettings() {

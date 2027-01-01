@@ -7,7 +7,7 @@ export default function DeliveryDetails() {
   const id = useId();
   const [atPointer, setAtPointer] = useState(false);
   return <section>
-    <MpCheckbox checked={atPointer} onValueChange={next => setAtPointer(next === true)}>
+    <MpCheckbox checked={atPointer} onChange={next => setAtPointer(next === true)}>
       Open at the pointer with a right-click
     </MpCheckbox>
     <MpTrigger key={String(atPointer)} trigger={atPointer ? "contextMenu" : "click"} alignPoint={atPointer}

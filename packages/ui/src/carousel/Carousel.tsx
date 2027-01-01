@@ -3,7 +3,8 @@ import { anchorDirection, observeAnchorDirection } from "../trigger/anchor-direc
 import { useLayoutEffect } from '../_utils/use-layout-effect'
 import { Children, Fragment, createContext, forwardRef, isValidElement, useCallback, useContext, useImperativeHandle, useRef, useState } from 'react'
 import type { CSSProperties, ComponentPropsWithRef, ReactElement, ReactNode, Ref } from 'react'
-import { useI18n } from '../locale-provider/LocaleProvider'
+import { carouselDefaults } from '../locale/defaults/carousel'
+import { useI18n } from '../locale/runtime'
 import { withPropsDefaults } from '../_utils/with-props-defaults'
 import { inertAttribute } from '../_utils/inert'
 import { carouselProps, carouselItemProps } from './props'
@@ -19,11 +20,11 @@ import { useCarouselGestures, isInteractive } from './useCarouselGestures'
 export interface CarouselInstance {
   next(options?: CarouselToOptions): void
   prev(options?: CarouselToOptions): void
-  to(slideNumber: number, options?: CarouselToOptions): void
+  to(index: number, options?: CarouselToOptions): void
   resize(): void
 }
 export interface CarouselSlotProps extends CarouselInstance {
-  slideNumber: number
+  index: number
   length: number
   hovering: boolean
 }
@@ -106,19 +107,18 @@ export interface CarouselProps extends Omit<ComponentPropsWithRef<'div'>, 'onCha
   trigger?: 'click' | 'hover'
   previousButtonAriaLabel?: string
   nextButtonAriaLabel?: string
-  onValueChange?: (value: number) => void
-  onChange?: (slideNumber: number, previousSlideNumber: number, isManual: boolean) => void
+  onChange?: (index: number, previousIndex: number, isManual: boolean) => void
 }
 
 const CarouselRoot = forwardRef<CarouselInstance, CarouselProps>(function CarouselRoot({ children, value, defaultValue, loop = true, autoPlay, draggable = false, touchable = true, mousewheel = false, keyboard, orientation, effect = 'slide',
   height, slidesPerView = 1, spaceBetween = 0, centeredSlides = false, showArrow = 'always',
   arrowClass, indicatorClass, indicatorColor, moveSpeed, transitionTimingFunction, renderPrev, renderNext, renderIndicator,
   indicator = true, indicatorType = 'dot', indicatorPosition = 'bottom', trigger, previousButtonAriaLabel,
-  nextButtonAriaLabel, onValueChange, onChange, className, style, onKeyDown, onMouseEnter, onMouseLeave, onMouseOver, onMouseOut,
+  nextButtonAriaLabel, onChange, className, style, onKeyDown, onMouseEnter, onMouseLeave, onMouseOver, onMouseOut,
   onFocus, onBlur, ...attrs }, ref) {
   const items = slides(children)
   const count = items.length
-  const navigation = useCarouselNavigation({ count, value, defaultValue, loop, onValueChange, onChange,
+  const navigation = useCarouselNavigation({ count, value, defaultValue, loop, onChange,
     onNavigate: () => autoplay.current?.() })
   const { current, isActive, next, prev, to } = navigation
   const root = useRef<HTMLDivElement>(null)
@@ -226,8 +226,8 @@ const CarouselRoot = forwardRef<CarouselInstance, CarouselProps>(function Carous
   const shifts = layout.offsets.map((start, i) => loop && cycle && effect !== 'fade'
     ? Math.ceil((windowStart - start - layout.sizes[i]! + 0.5) / cycle) * cycle : 0)
   const visible = effect === 'fade' ? [current] : visibleSlides({ ...layout, offsets: layout.offsets.map((n,i) => n + shifts[i]!) }, renderedOffset, geometry.viewport, current)
-  const { t } = useI18n()
-  const scope: CarouselSlotProps = { next, prev, to, resize, slideNumber: current + 1, length: count, hovering: hover }
+  const { t } = useI18n(carouselDefaults)
+  const scope: CarouselSlotProps = { next, prev, to, resize, index: current, length: count, hovering: hover }
   const rootStyle = {
     '--mp-internal-carousel-duration': moveSpeed !== undefined && Number.isFinite(moveSpeed) ? Math.max(0, moveSpeed) + 'ms' : undefined,
     '--mp-internal-carousel-easing': transitionTimingFunction,
@@ -263,8 +263,8 @@ const CarouselRoot = forwardRef<CarouselInstance, CarouselProps>(function Carous
       const forwards = vertical ? 'ArrowDown' : geometry.rtl ? 'ArrowLeft' : 'ArrowRight'
       if (![backwards, forwards, 'Home', 'End'].includes(e.key)) return
       e.preventDefault()
-      if (e.key === 'Home') to(1)
-      else if (e.key === 'End') to(count)
+      if (e.key === 'Home') to(0)
+      else if (e.key === 'End') to(count - 1)
       else if (e.key === backwards) prev()
       else next()
     }}>
@@ -292,8 +292,8 @@ const CarouselRoot = forwardRef<CarouselInstance, CarouselProps>(function Carous
     })}
     <NavigationSlot render={renderIndicator} scope={scope}>{indicator && count > 1 && <div className={['mp-carousel__indicators', 'mp-carousel--indicators-'+indicatorPosition, indicatorClass].filter(Boolean).join(' ')}>
       {items.map((item,i) => <button key={item.key} type="button" aria-current={current === i || undefined}
-        style={{ background: indicatorColor }} aria-label={t('carousel.goto').replace('{index}',String(i+1))} onClick={() => to(i+1)}
-        onPointerEnter={e => { if (trigger === 'hover' && e.pointerType === 'mouse') to(i+1) }}
+        style={{ background: indicatorColor }} aria-label={t('carousel.goto').replace('{index}',String(i+1))} onClick={() => to(i)}
+        onPointerEnter={e => { if (trigger === 'hover' && e.pointerType === 'mouse') to(i) }}
         className={'mp-carousel__indicator mp-carousel--indicator-'+indicatorType+(current === i ? ' mp-carousel--indicator-active' : '')} />)}
     </div>}</NavigationSlot>
   </div>

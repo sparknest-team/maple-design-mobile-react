@@ -38,7 +38,8 @@ import { FieldDecorator } from "../_components/FieldDecorator";
 import { FieldClearButton } from "../_components/FieldClearButton";
 import type { InputProps } from "../input/props";
 import { useRangeFieldLabel, useFieldEmptyValues, useFormField, mergeDescription } from "../form/context";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { dateDefaults } from "../locale/defaults/date";
+import { useI18n } from "../locale/runtime";
 import {
   DatePicker,
   DateRangePicker,
@@ -79,7 +80,7 @@ export interface DateInstance {
   blur(): void;
 }
 export type DateRangeInstance = DateInstance;
-export interface DateSuffixIconScope {
+export interface DateSuffixIconSlotProps {
   focus: boolean;
   popupOpen: boolean;
 }
@@ -104,7 +105,7 @@ export interface DateProps
   onClear?: () => void;
   renderSelected?: () => ReactNode;
   renderClearIcon?: InputProps["renderClearIcon"];
-  renderSuffixIcon?: (scope: DateSuffixIconScope) => ReactNode;
+  renderSuffixIcon?: (scope: DateSuffixIconSlotProps) => ReactNode;
   placeholder?: string;
   separator?: string;
   openTriggerTarget?: "field" | "icon";
@@ -142,7 +143,6 @@ function Field({
     open: controlledOpen,
     defaultOpen,
     onOpenChange,
-    onValueChange,
     popupProps,
     popupContainer,
     inputEditable = true,
@@ -184,14 +184,14 @@ function Field({
   const fieldStatus = status ?? group?.status ?? settings.status;
   const rangeLabel = useRangeFieldLabel(controlId);
   const groupLabel = range && !renderSelected ? rangeLabel : undefined;
-  const { language: locale, t } = useI18n();
+  const { language: locale, t } = useI18n(dateDefaults);
   const options = scopeDateOptions(
     { ...panelProps, dayStartOfWeek },
     locale,
     dayStartOfWeek ?? 0,
   );
   const [local, setLocal] = useState<DateSelection>(props.defaultValue);
-  const controlled = Object.hasOwn(props, "value"),
+  const controlled = props.value !== undefined,
     value = controlled ? props.value : local;
   const readonly = readOnly ?? props.readonly ?? group?.readOnly ?? settings.readOnly ?? false;
   const disabled = props.disabled ?? group?.disabled ?? settings.disabled ?? false;
@@ -299,7 +299,6 @@ function Field({
     if ((mode === "direct" && !canInteractDirect()) || sameDateSelection(next, value, options)) return;
     if (!controlled) setLocal(next);
     const { dates, texts } = dateEventPayload(next, options);
-    onValueChange?.(cloneEditorValue(next));
     props.onChange?.(next, dates, texts);
     settings.notify?.("change");
   }

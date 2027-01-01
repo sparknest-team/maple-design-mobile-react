@@ -10,7 +10,7 @@
 | `defaultOpen` | 非受控模式下的初始打开状态。 | `boolean` | `false` |
 | `actions` | 操作项列表。退出动画期间忽略选项点击。 | `readonly ActionSheetItem[]` | `[]` |
 | `closeOnClickAction` | 点击可用操作项并在 `onSelect` 回调执行后，若当前这次打开仍处于激活状态则请求关闭面板；若回调内主动关闭并重新打开面板，新的打开状态保持激活。 | `boolean` | `true` |
-| `beforeClose` | 关闭前守卫，支持返回布尔值或 Promise，也可调用 `done` 回调同步或异步决定是否允许关闭。 | `PopupBeforeClose` | - |
+| `beforeClose` | 关闭前守卫，支持返回布尔值或 Promise，也可调用 `done` 回调同步或异步决定是否允许关闭。 | `PopupProps['beforeClose']` | - |
 | `swipeToClose` | 是否允许从标题区域向下滑动关闭面板。 | `boolean` | `false` |
 | `swipeThreshold` | 下滑触发关闭的位移阈值（单位 px）。 | `number` | `40` |
 | `overlay` | 是否显示背景遮罩。 | `boolean` | `true` |

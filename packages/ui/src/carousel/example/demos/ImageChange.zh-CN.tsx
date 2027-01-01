@@ -10,7 +10,7 @@ const photos = [
 export default function ImageChange() {
   return (
     <>
-      <MpCarousel aria-label="照片轮播" style={{ height: 160 }} onChange={slide => Message(String(slide))}>
+      <MpCarousel aria-label="照片轮播" style={{ height: 160 }} onChange={index => Message(String(index))}>
         {photos.map(src => (
           <MpCarousel.Item key={src}>
             <MpImage src={src} alt="" width="100%" height="100%" objectFit="cover" previewDisabled style={{ pointerEvents: "none" }} />

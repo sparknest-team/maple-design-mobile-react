@@ -13,6 +13,7 @@ export default function TwoWayBinding() {
   const [values, setValues] = useState<PickerValue[]>(["A", "B", "C"]);
 
   function handleChange(nextValues: PickerValue[], indexes: number[]) {
+    setValues(nextValues);
     Message(`values: ${nextValues.toString()}, indexes: ${indexes.toString()}`);
   }
 
@@ -21,7 +22,7 @@ export default function TwoWayBinding() {
       <MpButton status="primary" onClick={() => setValues(["A", "B", "C"])}>
         values: {JSON.stringify(values)} Reset
       </MpButton>
-      <MpPicker value={values} onValueChange={setValues} columns={columns} onChange={handleChange} />
+      <MpPicker value={values} columns={columns} onChange={handleChange} />
     </MpSpace>
   );
 }

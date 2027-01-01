@@ -26,10 +26,10 @@ export default function NavMenuDemo() {
   return (
     <div>
       <MpNavMenu mode="horizontal" aria-label="Resource filters">
-        <MpNavMenuItem value={category} onValueChange={setCategory} label="Category" options={categories} />
+        <MpNavMenuItem value={category} onChange={setCategory} label="Category" options={categories} />
         <MpNavMenuItem
           value={region}
-          onValueChange={setRegion}
+          onChange={setRegion}
           label="Region"
           options={regions}
           optionsMode="horizontal"
@@ -47,7 +47,7 @@ export default function NavMenuDemo() {
                   <strong>Filter by keyword</strong>
                   <MpInput
                     value={keyword}
-                    onValueChange={v => setKeyword(v ?? "")}
+                    onChange={v => setKeyword(v ?? "")}
                     placeholder="Enter resource name"
                     aria-label="Resource name"
                   />

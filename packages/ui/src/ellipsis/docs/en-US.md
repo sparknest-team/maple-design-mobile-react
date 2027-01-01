@@ -21,4 +21,4 @@ export default function DeliveryNote() {
 | `tooltip` | Defaults to true. Pass false to disable the tooltip, or supply Tooltip options such as `trigger` and `placement`. |
 | `tooltipContent` | Supplies custom tooltip content. When omitted, the tooltip uses its configured content, then the body text. |
 
-The tooltip supports focus even when all the text fits. The ref, class and inline styles apply to the text container. The component exports `EllipsisProps`, `EllipsisExpandTrigger` and `EllipsisInstance`.
+The tooltip supports focus even when all the text fits. The ref, class and inline styles apply to the text container. The component exports `EllipsisProps` and `EllipsisInstance`.

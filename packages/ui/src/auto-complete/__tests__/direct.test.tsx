@@ -11,7 +11,7 @@ it("closes portaled suggestions when its fieldset becomes disabled", async () =>
   const view = render(<fieldset>
     <legend><AutoComplete editMode="direct" aria-label="Legend destination" defaultValue="Sta" options={["Station"]}/></legend>
     <AutoComplete editMode="direct" aria-label="Destination" defaultValue="Har" options={["Harbor"]}
-      popupContainer={document.body} onValueChange={model} onSelect={select} onCommit={commit}/>
+      popupContainer={document.body} onChange={model} onSelect={select} onCommit={commit}/>
   </fieldset>);
   const group = view.container.querySelector("fieldset")!;
   const input = screen.getByRole<HTMLInputElement>("combobox", {name:"Destination"});
@@ -33,7 +33,7 @@ it("closes portaled suggestions when its fieldset becomes disabled", async () =>
   expect(input.getAttribute("aria-expanded")).toBe("false");
   fireEvent.keyDown(input, {key:"ArrowDown"});
   fireEvent.click(screen.getByRole("option", {name:"Harbor"}));
-  expect(model).toHaveBeenCalledExactlyOnceWith("Harbor");
+  expect(model.mock.calls.map(([value]) => value)).toEqual(["Harbor"]);
   expect(select.mock.calls.map(([value]) => value)).toEqual(["Harbor"]);
   expect(commit.mock.calls.map(([value]) => value)).toEqual(["Harbor"]);
 
@@ -287,7 +287,7 @@ it("reports raw typing, then issues one trimmed search and one commit on blur", 
 });
 
 it.each(["replace", "remove", "compose"] as const)("uses current suggestions after an onKeyDown update in %s mode", mode => {
-  const onSelect = vi.fn(), onValueChange = vi.fn();
+  const onSelect = vi.fn(), onChange = vi.fn();
   const initial = { value: "Harbor", label: "Harbor", version: 1 };
   const updated = { ...initial, version: 2 };
   const backup = { value: "Harbor East", label: "Harbor East" };
@@ -295,7 +295,7 @@ it.each(["replace", "remove", "compose"] as const)("uses current suggestions aft
     const [revised, setRevised] = useState(false);
     const options = revised && mode !== "replace" ? [backup] : [revised ? updated : initial, backup];
     return <AutoComplete editMode="direct" defaultValue="Har" options={options}
-      onValueChange={onValueChange} onSelect={onSelect} onKeyDown={(event) => {
+      onChange={onChange} onSelect={onSelect} onKeyDown={(event) => {
         if (!revised && event.key === "Enter") flushSync(() => setRevised(true));
       }} />;
   }
@@ -311,8 +311,8 @@ it.each(["replace", "remove", "compose"] as const)("uses current suggestions aft
   expect(screen.queryByRole("option", { name: "Harbor" })).toBeNull();
   if (mode === "compose") fireEvent.compositionEnd(input);
   expect(onSelect.mock.calls.map(([, option]) => option.raw)).toEqual(mode === "replace" ? [updated] : []);
-  expect(onValueChange.mock.calls).toEqual(mode === "replace" ? [["Harbor"]] : []);
+  expect(onChange.mock.calls.map(([value]) => value)).toEqual(mode === "replace" ? ["Harbor"] : []);
   if (mode !== "replace") fireEvent.keyDown(input, { key: "Enter" });
   expect(onSelect.mock.calls.map(([, option]) => option.raw)).toEqual(mode === "replace" ? [updated] : [backup]);
-  expect(onValueChange.mock.calls).toEqual(mode === "replace" ? [["Harbor"]] : [["Harbor East"]]);
+  expect(onChange.mock.calls.map(([value]) => value)).toEqual(mode === "replace" ? ["Harbor"] : ["Harbor East"]);
 });

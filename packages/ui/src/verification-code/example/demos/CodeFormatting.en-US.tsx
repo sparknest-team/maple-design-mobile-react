@@ -9,7 +9,7 @@ export default function CodeFormatting() {
       <p>Paste ab-12-cd; insertion starts at the current cell.</p>
       <MpVerificationCode
         value={code}
-        onValueChange={setCode}
+        onChange={setCode}
         type="alphanumeric"
         pasteTransform={transform}
         formatter={(char) => char.toUpperCase()}

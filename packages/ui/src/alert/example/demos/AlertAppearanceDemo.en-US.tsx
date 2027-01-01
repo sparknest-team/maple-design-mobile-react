@@ -20,7 +20,7 @@ export default function AlertAppearanceDemo() {
             size="sm"
             options={["default", "text", "tonal", "outline", "standard"]}
             value={variant}
-            onValueChange={(next) => setVariant(next as typeof variant)}
+            onChange={(next) => setVariant(next as typeof variant)}
           />
         </MpFormItem>
         <MpFormItem layout="vertical" size="sm" label="status">
@@ -30,7 +30,7 @@ export default function AlertAppearanceDemo() {
             size="sm"
             options={[...choices.status]}
             value={status}
-            onValueChange={(next) => setStatus(next as typeof status)}
+            onChange={(next) => setStatus(next as typeof status)}
           />
         </MpFormItem>
       </MpForm>
@@ -39,7 +39,7 @@ export default function AlertAppearanceDemo() {
         aria-label="Compare configuration"
         value={axis}
         options={Object.keys(choices)}
-        onValueChange={(next) => setAxis(next as keyof typeof choices)}
+        onChange={(next) => setAxis(next as keyof typeof choices)}
       />
       <div
         style={{

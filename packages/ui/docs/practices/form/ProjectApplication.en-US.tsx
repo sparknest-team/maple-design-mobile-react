@@ -123,7 +123,7 @@ export default function ProjectApplication({
 
       {step < 3 && (
         <MpCard>
-          <MpSteps modelValue={step + 1}>
+          <MpSteps value={step}>
             <MpStep>Project Info</MpStep>
             <MpStep>Schedule & Budget</MpStep>
             <MpStep>Review & Submit</MpStep>
@@ -148,7 +148,7 @@ export default function ProjectApplication({
                 variant="standard"
                 placeholder="e.g. Hongqiao Winter Site Survey"
                 clearable
-                onValueChange={(val) => setForm({ ...form, name: val ?? "" })}
+                onChange={(val) => setForm({ ...form, name: val ?? "" })}
               />
             </MpFormItem>
             <MpFormItem label="Project Owner" required>
@@ -157,7 +157,7 @@ export default function ProjectApplication({
                 value={form.owner}
                 options={people}
                 placeholder="Select project owner"
-                onValueChange={(val) => setForm({ ...form, owner: String(val ?? "") })}
+                onChange={(val) => setForm({ ...form, owner: String(val ?? "") })}
               />
             </MpFormItem>
             <MpFormItem label="Category">
@@ -168,7 +168,7 @@ export default function ProjectApplication({
                   { label: "Field Operations Initiative", value: "Field Operations" },
                   { label: "Engineering Upgrade", value: "Engineering" },
                 ]}
-                onValueChange={(val) => setForm({ ...form, category: String(val ?? "Field Operations") })}
+                onChange={(val) => setForm({ ...form, category: String(val ?? "Field Operations") })}
               />
             </MpFormItem>
           </MpForm>
@@ -197,7 +197,7 @@ export default function ProjectApplication({
                 variant="standard"
                 min={0}
                 step={1000}
-                onValueChange={(val) => setForm({ ...form, budget: Number(val ?? 0) })}
+                onChange={(val) => setForm({ ...form, budget: Number(val ?? 0) })}
               />
             </MpFormItem>
             <MpFormItem label="Schedule" required>
@@ -205,7 +205,7 @@ export default function ProjectApplication({
                 aria-label="Schedule"
                 value={form.period}
                 valueFormat="YYYY-MM-DD"
-                onValueChange={(val) =>
+                onChange={(val) =>
                   setForm({
                     ...form,
                     period: Array.isArray(val) ? val.map((v) => String(v ?? "")).filter(Boolean) : [],
@@ -238,7 +238,7 @@ export default function ProjectApplication({
             <MpCell title="Category" border>{form.category}</MpCell>
             <MpCell title="Budget" border>{Number(form.budget).toLocaleString("en-US")} USD</MpCell>
             <MpCell title="Schedule">{form.period.join(" to ")}</MpCell>
-            <MpCheckbox checked={simulateFail} onValueChange={(val) => setSimulateFail(Boolean(val))}>
+            <MpCheckbox checked={simulateFail} onChange={(val) => setSimulateFail(Boolean(val))}>
               Simulate weak-network timeout failure
             </MpCheckbox>
           </MpSpace>
@@ -285,7 +285,7 @@ export default function ProjectApplication({
             </MpButton>
           }
         >
-          <MpSteps orientation="vertical" modelValue={step + 1} status={step === 3 ? "finish" : "process"}>
+          <MpSteps orientation="vertical" value={step} status={step === 3 ? "finish" : "process"}>
             <MpStep description="Enter project title, business category, and field owner">
               Basic Project Information
             </MpStep>

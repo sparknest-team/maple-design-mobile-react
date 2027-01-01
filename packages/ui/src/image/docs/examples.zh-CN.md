@@ -51,7 +51,7 @@
 
 ### 懒加载与回退
 
-`lazy` 使用原生 `loading="lazy"`；失败时可用 `fallbackSrc` 回退。
+`lazy` 使用原生 `loading="lazy"`；失败时可用 `fallbackSrc` 回退。接入私有对象存储（OSS / S3 临时签名 URL）时，还可配合 `resolveUrl` 实现 403 过期单次自动重签刷新，或在未传初始 `src`（仅存业务 `fileKey`）时结合 `IntersectionObserver` 按需解析缩略图、高清预览图与下载签名地址。
 
 <demo src="../example/demos/LazyAndFallback.zh-CN.tsx"></demo>
 

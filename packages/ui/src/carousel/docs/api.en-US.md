@@ -4,12 +4,12 @@ Import `Carousel` and `CarouselItem` (or `Carousel.Item`) from `@maple-design/ui
 
 ### Carousel Props
 
-Declare slides using `Carousel.Item`; page numbers are one-based (starting at `1`). Autoplay pauses automatically whenever the document or an enclosing ancestor (including a Shadow DOM host) becomes hidden, starting a fresh interval once visible again. Runtime layout changes cancel any drag gesture currently in progress.
+Declare slides using `Carousel.Item`; slide indices are zero-based (starting at `0`). Autoplay pauses automatically whenever the document or an enclosing ancestor (including a Shadow DOM host) becomes hidden, starting a fresh interval once visible again. Runtime layout changes cancel any drag gesture currently in progress.
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `value` | Controlled active slide number (1-based). | `number` | - |
-| `defaultValue` | Initial active slide number in uncontrolled mode (1-based). | `number` | `1` |
+| `value` | Controlled active slide index (0-based). | `number` | - |
+| `defaultValue` | Initial active slide index in uncontrolled mode (0-based). | `number` | `0` |
 | `loop` | Enables continuous wraparound navigation. | `boolean` | `true` |
 | `autoPlay` | Autoplay configuration: boolean, interval in milliseconds, or `{ interval, hoverToPause }`. | `boolean \| number \| { interval?: number; hoverToPause?: boolean }` | `false` |
 | `orientation` | Slide axis direction. | `"horizontal" \| "vertical"` | `"horizontal"` |
@@ -37,7 +37,7 @@ Declare slides using `Carousel.Item`; page numbers are one-based (starting at `1
 
 ### Carousel Slots
 
-`CarouselSlotProps` includes all `CarouselInstance` navigation commands (`next`, `prev`, `to`, `resize`) plus `{ slideNumber, length, hovering }`.
+`CarouselSlotProps` includes all `CarouselInstance` navigation commands (`next`, `prev`, `to`, `resize`) plus `{ index, length, hovering }`.
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
@@ -50,8 +50,7 @@ Declare slides using `Carousel.Item`; page numbers are one-based (starting at `1
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: number) => void` | Fired when the active 1-based slide number changes. |
-| `onChange` | `(slideNumber: number, previousSlideNumber: number, isManual: boolean) => void` | Fired on slide changes with the new slide number, previous slide number, and whether navigation was user-initiated. |
+| `onChange` | `(index: number, previousIndex: number, isManual: boolean) => void` | Fired on slide changes with the new slide index, previous slide index, and whether navigation was user-initiated. |
 
 ### Carousel Methods
 
@@ -61,7 +60,7 @@ Access `CarouselInstance` via `ref`:
 | --- | --- | --- |
 | `next` | `(options?: CarouselToOptions) => void` | Advances to the next slide. |
 | `prev` | `(options?: CarouselToOptions) => void` | Moves to the previous slide. |
-| `to` | `(slideNumber: number, options?: CarouselToOptions) => void` | Jumps to the specified 1-based slide number. |
+| `to` | `(index: number, options?: CarouselToOptions) => void` | Jumps to the specified 0-based slide index. |
 | `resize` | `() => void` | Remeasures viewport and slide geometry after external layout changes. |
 
 ### CarouselItem Props
@@ -74,14 +73,11 @@ Access `CarouselInstance` via `ref`:
 import {
   Carousel,
   CarouselItem,
-  type CarouselArrowType,
   type CarouselAutoPlayConfig,
   type CarouselChangeData,
-  type CarouselEffect,
   type CarouselEmits,
   type CarouselExpose,
   type CarouselIndicatorPosition,
-  type CarouselIndicatorType,
   type CarouselInstance,
   type CarouselItemInstance,
   type CarouselItemProps,
@@ -91,7 +87,6 @@ import {
   type CarouselSlotProps,
   type CarouselSlots,
   type CarouselToOptions,
-  type CarouselTriggerEvent,
 } from '@maple-design/ui-react'
 ```
 

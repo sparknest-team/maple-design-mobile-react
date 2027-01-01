@@ -1,6 +1,6 @@
 import type { Message } from './types'
 
-export default {
+const faIR = {
   'form.required': 'وارد کردن #{field} الزامی است',
   'imagePreview.prev': 'تصویر قبلی',
   'imagePreview.next': 'تصویر بعدی',
@@ -227,3 +227,6 @@ export default {
   timeRangeEnd: 'پایان',
   timeRangeNextDay: 'روز بعد',
 } satisfies Message
+
+export { faIR }
+export default faIR

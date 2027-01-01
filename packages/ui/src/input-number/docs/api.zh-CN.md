@@ -33,7 +33,7 @@
 | `open` | 受控控制弹层编辑器显隐。 | `boolean` | - |
 | `defaultOpen` | 非受控弹层编辑器初始显隐。 | `boolean` | `false` |
 | `popupContainer` | 弹层编辑器挂载目标容器。 | `string \| HTMLElement \| false` | - |
-| `beforeCommit` | 提交守卫，支持返回布尔值、Promise 或调用 `done`，被拒绝后可继续重试。 | `(payload: { value: NumberModel; previousValue: NumberModel }, done: BeforeHookDone, context: { signal: AbortSignal }) => BeforeHookResult` | - |
+| `beforeCommit` | 提交守卫，支持返回布尔值、Promise 或调用 `done`，被拒绝后可继续重试。 | `InputNumberProps['beforeCommit']` | - |
 | `readPretty` | 是否启用只读阅读态展示。 | `boolean` | - |
 | `emptyText` | 阅读态下值为空时的占位文本。 | `string` | `"-"` |
 | `size` | 字段尺寸。 | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` |
@@ -54,14 +54,13 @@
 | `append` | `ReactNode` | 字段外壳右侧外部附加内容。 |
 | `plus` | `ReactNode` | 自定义增加步进按钮内部图标或内容。 |
 | `minus` | `ReactNode` | 自定义减少步进按钮内部图标或内容。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空按钮渲染函数，需透传 `scope.buttonProps`。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义清空按钮渲染函数，需透传 `scope.buttonProps`。 |
 | `renderRead` | `(value: NumberModel, text: string) => ReactNode` | 自定义 `readPretty` 阅读态展示内容。 |
 
 ### InputNumber Events
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: NumberModel) => void` | 模型数值更新时触发。 |
 | `onChange` | `(value: NumberModel, event: Event) => void` | 模型数值更新时触发，同时传入触发事件。 |
 | `onInput` | `(value: NumberModel, text: string, event: Event) => void` | 输入过程中触发，接收解析数值、当前展示文本与原生事件。 |
 | `onCommit` | `(value: NumberModel, event: Event) => void` | 编辑最终确认提交时触发。 |
@@ -91,12 +90,10 @@ import {
   inputNumberModelEvents,
   type InputNumberEmits,
   type InputNumberExpose,
-  type InputNumberFormatter,
   type InputNumberHandle,
   type InputNumberInstance,
   type InputNumberMode,
   type InputNumberModelEvent,
-  type InputNumberParser,
   type InputNumberProps,
   type InputNumberSize,
   type InputNumberSlots,
@@ -112,8 +109,6 @@ export type InputNumberMode = NonNullable<InputNumberProps["mode"]>
 export type InputNumberModelEvent = NonNullable<InputNumberProps["modelEvent"]>
 export type InputNumberSize = NonNullable<InputNumberProps["size"]>
 export type InputNumberVariant = NonNullable<InputNumberProps["variant"]>
-export type InputNumberFormatter = NonNullable<InputNumberProps["formatter"]>
-export type InputNumberParser = NonNullable<InputNumberProps["parser"]>
 ```
 
 ## CSS Variables

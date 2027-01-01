@@ -20,12 +20,12 @@ export default function RangeGrouping() {
           { label: "By endpoint", value: "endpoint" },
           { label: "Paired time columns", value: "part" },
         ]}
-        onValueChange={next => {
+        onChange={next => {
           if (next === "endpoint" || next === "part") setGrouping(next);
         }}
       />
-      <MpTimeRange value={times} onValueChange={handleChange} rangeGrouping={grouping} />
-      <MpTimeRangePicker value={times} onValueChange={setTimes} rangeGrouping={grouping} />
+      <MpTimeRange value={times} onChange={handleChange} rangeGrouping={grouping} />
+      <MpTimeRangePicker value={times} onChange={setTimes} rangeGrouping={grouping} />
     </div>
   );
 }

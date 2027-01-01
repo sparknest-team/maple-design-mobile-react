@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { UploadFileItem, UploadListType } from '@maple-design/ui-react/upload'
+import type { UploadFileItem, UploadProps } from '@maple-design/ui-react/upload'
 
 const initialFiles: UploadFileItem[] = [
   {
@@ -18,7 +18,7 @@ const initialFiles: UploadFileItem[] = [
 
 export default function ListTypes() {
   const [files, setFiles] = useState<UploadFileItem[]>(initialFiles)
-  const [listType, setListType] = useState<UploadListType>('picture')
+  const [listType, setListType] = useState<NonNullable<UploadProps['listType']>>('picture')
 
   return (
     <MpSpace className="upload-list-type-demo" direction="column">
@@ -27,7 +27,7 @@ export default function ListTypes() {
           <MpRadioGroup
             value={listType}
             aria-label="列表类型"
-            onValueChange={(next) => {
+            onChange={(next) => {
               if (next === 'text' || next === 'picture' || next === 'picture-card') {
                 setListType(next)
               }
@@ -42,7 +42,7 @@ export default function ListTypes() {
       <p>切换列表类型时保留同一份文件列表。可添加、删除图片后再次切换，预览功能保持可用。</p>
       <MpUpload
         value={files}
-        onValueChange={setFiles}
+        onChange={setFiles}
         listType={listType}
         accept="image/*"
         multiple

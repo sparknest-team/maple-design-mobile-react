@@ -17,7 +17,7 @@ export default function ThemeLocal() {
         value={color}
         orientation="horizontal"
         editMode="direct"
-        onValueChange={next => {
+        onChange={next => {
           if (typeof next === "string") setColor(next);
         }}
       >

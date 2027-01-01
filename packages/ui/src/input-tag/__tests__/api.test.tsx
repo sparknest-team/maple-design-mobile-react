@@ -7,49 +7,49 @@ it("removes successive closable tags during batched Backspace events", () => {
   const changed = vi.fn();
   const removed = vi.fn();
   const fixed = {value:"fixed",label:"Fixed"};
-  render(<InputTag defaultValue={["first","last",fixed]} onValueChange={changed} onRemove={removed}/>);
+  render(<InputTag defaultValue={["first","last",fixed]} onChange={changed} onRemove={removed}/>);
   const input = screen.getByRole("textbox");
   act(() => {
     fireEvent.keyDown(input,{key:"Backspace"});
     fireEvent.keyDown(input,{key:"Backspace"});
   });
-  expect(changed.mock.calls).toEqual([[["first",fixed]],[[fixed]]]);
+  expect(changed.mock.calls.map(([v]) => v)).toEqual([["first",fixed],[fixed]]);
   expect(removed.mock.calls.map(([value])=>value)).toEqual(["last","first"]);
   expect(screen.getByText("Fixed")).toBeTruthy();
 });
 
 it("keeps the supplied model authoritative during batched Backspace events", () => {
   const changed = vi.fn();
-  render(<InputTag value={["first","last"]} onValueChange={changed}/>);
+  render(<InputTag value={["first","last"]} onChange={changed}/>);
   const input = screen.getByRole("textbox");
   act(() => {
     fireEvent.keyDown(input,{key:"Backspace"});
     fireEvent.keyDown(input,{key:"Backspace"});
   });
-  expect(changed.mock.calls).toEqual([[["first"]],[["first"]]]);
+  expect(changed.mock.calls.map(([v]) => v)).toEqual([["first"],["first"]]);
 });
 
 it("checks uniqueness against the latest tag model while retaining the draft", () => {
   const changed = vi.fn();
-  render(<InputTag defaultValue={["first"]} defaultInputValue="next" retainInputValue uniqueValue onValueChange={changed}/>);
+  render(<InputTag defaultValue={["first"]} defaultInputValue="next" retainInputValue uniqueValue onChange={changed}/>);
   const input = screen.getByRole("textbox");
   act(() => {
     fireEvent.keyDown(input,{key:"Enter"});
     fireEvent.keyDown(input,{key:"Enter"});
   });
-  expect(changed.mock.calls).toEqual([[["first","next"]]]);
+  expect(changed.mock.calls.map(([v]) => v)).toEqual([["first","next"]]);
 });
 
 it("uses the cleared draft for consecutive Enter and Backspace events", () => {
   const changed = vi.fn();
-  render(<InputTag defaultValue={["first"]} defaultInputValue="next" onValueChange={changed}/>);
+  render(<InputTag defaultValue={["first"]} defaultInputValue="next" onChange={changed}/>);
   const input = screen.getByRole("textbox");
   act(() => {
     fireEvent.keyDown(input,{key:"Enter"});
     fireEvent.keyDown(input,{key:"Enter"});
     fireEvent.keyDown(input,{key:"Backspace"});
   });
-  expect(changed.mock.calls).toEqual([[["first","next"]],[["first"]]]);
+  expect(changed.mock.calls.map(([v]) => v)).toEqual([["first","next"],["first"]]);
 });
 
 it("exposes independent defaults and validates count and debounce bounds", () => {
@@ -83,7 +83,7 @@ it.each(["direct", "popup"] as const)("removes the originally clicked occurrence
   const change = vi.fn(), remove = vi.fn();
   const initial = ["start", "dup", "separator", "dup", "tail"];
   render(<InputTag editMode={editMode} defaultOpen defaultValue={initial}
-    onValueChange={change} onRemove={remove} />);
+    onChange={change} onRemove={remove} />);
   const area = editMode === "direct" ? screen : within(screen.getByRole("dialog"));
   const first = area.getByRole("button", { name: /关闭 start|Close start/ });
   const secondDuplicate = area.getAllByRole("button", { name: /关闭 dup|Close dup/ })[1];

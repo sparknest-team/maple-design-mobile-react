@@ -5,10 +5,9 @@ afterEach(cleanup);
 const confirm = () => within(screen.getByRole("dialog")).queryByRole("button",{name:/确认|确定|confirm/i});
 
 it("opens the mobile editor by default and retains a rejected free-text draft", async () => {
-  const update = vi.fn();
   const change=vi.fn(), guard=vi.fn().mockResolvedValueOnce(false).mockResolvedValueOnce(true);
   render(<AutoComplete aria-label="Destination" defaultValue="Port" options={["Port"]}
-    onValueChange={update} onChange={change} beforeCommit={guard}/>);
+    onChange={change} beforeCommit={guard}/>);
   const field=screen.getByRole("button",{name:"Destination"});
   fireEvent.click(field);
   expect(confirm()).toBeNull();
@@ -16,14 +15,11 @@ it("opens the mobile editor by default and retains a rejected free-text draft", 
   fireEvent.change(input,{target:{value:"Market"}});
   fireEvent.click(confirm()!);
   await waitFor(()=>expect((confirm() as HTMLButtonElement).disabled).toBe(false));
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   fireEvent.click(confirm()!);
   await waitFor(()=>expect(screen.queryByRole("dialog")).toBeNull());
   expect(field.textContent).toContain("Market");
   expect(change.mock.calls.map(([value])=>value)).toEqual(["Market"]);
-  expect(update).toHaveBeenCalledOnce();
-  expect(update).toHaveBeenCalledBefore(change);
 });
 
 it("discards a selected draft on Escape when confirmation is required", async () => {
@@ -57,7 +53,7 @@ it("keeps a swipe inside the list and commits a tap once with the original recor
 it.each(["Escape", "Close"] as const)("does not report queued option activation after %s", async action => {
   const selected = vi.fn(), changed = vi.fn();
   render(<AutoComplete aria-label="Destination" editMode="popup" defaultOpen options={["Harbor"]}
-    shouldOpen={() => true} onSelect={selected} onValueChange={changed}/>);
+    shouldOpen={() => true} onSelect={selected} onChange={changed}/>);
   const dialog = screen.getByRole("dialog");
   const input = within(dialog).getByRole("combobox");
   const row = within(dialog).getByRole("option", {name:"Harbor"});
@@ -76,13 +72,13 @@ it.each(["Escape", "Close"] as const)("does not report queued option activation 
   fireEvent.click(screen.getByRole("button", {name:"Destination"}));
   fireEvent.click(await screen.findByRole("option", {name:"Harbor"}));
   expect(selected.mock.calls.map(([value]) => value)).toEqual(["Harbor"]);
-  expect(changed).toHaveBeenCalledExactlyOnceWith("Harbor");
+  expect(changed.mock.calls.map(([v]) => v)).toEqual(["Harbor"]);
 });
 
 it("allows later choices when the owner keeps the deferred editor open", async () => {
   const selected = vi.fn(), changed = vi.fn(), requested = vi.fn();
   render(<AutoComplete aria-label="Destination" editMode="popup" open options={["Harbor"]}
-    shouldOpen={() => true} onSelect={selected} onValueChange={changed} onOpenChange={requested}/>);
+    shouldOpen={() => true} onSelect={selected} onChange={changed} onOpenChange={requested}/>);
   const input = screen.getByRole("combobox");
   const row = await screen.findByRole("option", {name:"Harbor"});
 
@@ -97,7 +93,7 @@ it("allows later choices when the owner keeps the deferred editor open", async (
   expect(screen.getByRole("dialog")).toBeTruthy();
   fireEvent.click(row);
   expect(selected.mock.calls.map(([value]) => value)).toEqual(["Harbor"]);
-  expect(changed).toHaveBeenCalledExactlyOnceWith("Harbor");
+  expect(changed.mock.calls.map(([v]) => v)).toEqual(["Harbor"]);
 });
 
 
@@ -122,12 +118,12 @@ it("ignores queued typing and clearing after a controlled editor asks to close",
 });
 
 it("stops clear and search when an editor callback disables the owning fieldset", () => {
-  const onInput = vi.fn(), onSearch = vi.fn(), onValueChange = vi.fn();
+  const onInput = vi.fn(), onSearch = vi.fn(), onChange = vi.fn();
   const disableOwner = () => { owner.disabled = true; };
   const view = render(<fieldset><AutoComplete aria-label="Destination" editMode="popup" open
     defaultValue="Harbor" clearable onClear={disableOwner}
     onInput={value => { onInput(value); disableOwner(); }}
-    onSearch={onSearch} onValueChange={onValueChange} /></fieldset>);
+    onSearch={onSearch} onChange={onChange} /></fieldset>);
   const owner = view.container.querySelector("fieldset")!;
   const dialog = within(screen.getByRole("dialog"));
   const input = dialog.getByRole<HTMLInputElement>("combobox");
@@ -143,7 +139,7 @@ it("stops clear and search when an editor callback disables the owning fieldset"
     expect(onInput).toHaveBeenCalledExactlyOnceWith("Obsolete");
     expect(onSearch).not.toHaveBeenCalled();
   });
-  expect(onValueChange).not.toHaveBeenCalled();
+  expect(onChange).not.toHaveBeenCalled();
 });
 
 it("renders the mobile selection editor shell, header toolbar, Empty state, and conditional footer", () => {

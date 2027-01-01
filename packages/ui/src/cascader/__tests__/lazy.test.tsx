@@ -1,14 +1,17 @@
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { buildOptionTree } from "../options";
-import { useLazyOptions, type CascaderLoader } from "../use-lazy-options";
+import type { CascaderProps } from "../index";
+import { useLazyOptions } from "../use-lazy-options";
+
+type LoadMore = NonNullable<CascaderProps["loadMore"]>;
 
 afterEach(cleanup);
 const options = [{ value: 1 }];
 const node = buildOptionTree(options, { lazy: true }).roots[0];
 
 it("deduplicates by path and retries after done without children", async () => {
-  const loader = vi.fn<CascaderLoader>();
+  const loader = vi.fn<LoadMore>();
   const { result } = renderHook(() => useLazyOptions(options, loader));
   let first!: Promise<void>;
   act(() => {
@@ -25,7 +28,7 @@ it("deduplicates by path and retries after done without children", async () => {
 });
 
 it("settles invalidated requests and ignores stale callbacks with the same key", async () => {
-  const loader = vi.fn<CascaderLoader>();
+  const loader = vi.fn<LoadMore>();
   const { result, rerender, unmount } = renderHook(
     ({ source, blocked }) => useLazyOptions(source, loader, undefined, blocked),
     { initialProps: { source: options, blocked: false } },
@@ -53,7 +56,7 @@ it("releases a branch request when a committed nested option is replaced in the 
   const branches = [{ value:"branch", label:"Previous branch" }];
   const source = [{ value:"root", children:branches }];
   const lookupBranch = () => buildOptionTree(source, { lazy:true }).roots[0].children![0];
-  const loader = vi.fn<CascaderLoader>();
+  const loader = vi.fn<LoadMore>();
   const { result, rerender } = renderHook(() => useLazyOptions(source, loader));
   let previous!: Promise<void>;
   act(() => { previous = result.current.load(lookupBranch()); });
@@ -80,7 +83,7 @@ it("starts a fresh load when the current option's request metadata changes in pl
   const source = [{ value: "branch", request }];
   const branch = buildOptionTree(source, { lazy: true }).roots[0];
   const requestedRegions: string[] = [];
-  const loader = vi.fn<CascaderLoader>((option) => {
+  const loader = vi.fn<LoadMore>((option) => {
     requestedRegions.push((option.request as typeof request).region);
   });
   const { result, rerender } = renderHook(() => useLazyOptions(source, loader));
@@ -109,7 +112,7 @@ it("starts a fresh load when the current option's request metadata changes in pl
 });
 
 it("recovers from loader exceptions and surfaces errors thrown after completion", async () => {
-  const loader = vi.fn<CascaderLoader>()
+  const loader = vi.fn<LoadMore>()
     .mockImplementationOnce(() => { throw Error("retry"); })
     .mockImplementationOnce((_, done) => { done([]); throw Error("late"); });
   const { result } = renderHook(() => useLazyOptions(options, loader));

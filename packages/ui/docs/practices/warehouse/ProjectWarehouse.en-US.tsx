@@ -95,7 +95,7 @@ export default function ProjectWarehouse() {
         aria-label="Serial number verification"
         value={snInput}
         placeholder="Enter last 4 digits of SN (e.g. 8802)"
-        onValueChange={(val) => setSnInput(val ?? "")}
+        onChange={(val) => setSnInput(val ?? "")}
         onSearch={({ modelValue }) => verifySn(modelValue ?? "")}
       />
 

@@ -10,7 +10,7 @@ export default function RateDirectionAndFocus() {
       </p>
       <MpRate
         value={score}
-        onValueChange={setScore}
+        onChange={setScore}
         allowHalf
         clearable
         aria-label="Service rating"

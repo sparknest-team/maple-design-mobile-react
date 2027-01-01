@@ -19,15 +19,15 @@ export default function DynamicTimeSteps() {
 
   return (
     <MpSpace className="time-step-demo" direction="column" size={12} style={{ width: "100%" }}>
-      <MpCheckbox checked={fiveHours} onValueChange={v => setFiveHours(v === true)}>十二小时显示 + 5 小时步长</MpCheckbox>
-      <MpCheckbox checked={coarse} onValueChange={v => setCoarse(v === true)}>切换为 30 分钟步长</MpCheckbox>
-      <MpCheckbox checked={blockAfternoon} onValueChange={v => setBlockAfternoon(v === true)}>禁用 15 点（03 PM）</MpCheckbox>
-      <MpCheckbox checked={accept} onValueChange={v => setAccept(v === true)}>父级接受更新</MpCheckbox>
+      <MpCheckbox checked={fiveHours} onChange={v => setFiveHours(v === true)}>十二小时显示 + 5 小时步长</MpCheckbox>
+      <MpCheckbox checked={coarse} onChange={v => setCoarse(v === true)}>切换为 30 分钟步长</MpCheckbox>
+      <MpCheckbox checked={blockAfternoon} onChange={v => setBlockAfternoon(v === true)}>禁用 15 点（03 PM）</MpCheckbox>
+      <MpCheckbox checked={accept} onChange={v => setAccept(v === true)}>父级接受更新</MpCheckbox>
       <p style={{ margin: 0 }}>确认时按当前步长重新校验；切换规则不会自动修改已提交值。</p>
       <MpTime
         editMode="direct"
         value={value}
-        onValueChange={update}
+        onChange={update}
         format="HH:mm:ss"
         use12Hours={fiveHours}
         step={step}

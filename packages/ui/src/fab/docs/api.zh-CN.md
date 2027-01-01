@@ -62,7 +62,6 @@ import {
   type FabPlacement,
   type FabPosition,
   type FabProps,
-  type FabTrigger,
   type FabTriggerProps,
 } from '@maple-design/ui-react'
 ```

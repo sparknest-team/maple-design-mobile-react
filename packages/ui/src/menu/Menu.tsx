@@ -36,8 +36,8 @@ export interface MenuSlots {
 }
 export interface MenuOptionSlots { children?:MenuContent;icon?:MenuContent;suffix?:MenuContent }
 export interface MenuProps extends Omit<TriggerProps,"content"|"children">, MenuSlots {
-  options?:MenuOptionData[];fieldNames?:MenuFieldNames;modelValue?:MenuValue;defaultValue?:MenuValue;
-  onModelValueChange?:(value:MenuValue)=>void;
+  options?:MenuOptionData[];fieldNames?:MenuFieldNames;value?:MenuValue;defaultValue?:MenuValue;
+  onChange?:(value:MenuValue)=>void;
   onSelect?:(value:MenuValue, option:MenuOptionData, event:MouseEvent<HTMLElement>)=>void;
   size?:MenuSize;submenuTrigger?:MenuSubmenuTrigger;offsetX?:number|string;offsetY?:number|string;popupMaxHeight?:boolean|number;
   hideOnSelect?:boolean;elevation?:number|boolean;onKeyEscape?:()=>void;
@@ -60,7 +60,7 @@ export interface MenuOptionInstance extends HTMLButtonElement {
 }
 export const menuOptionProps = {label:{default:undefined},value:{default:undefined},disabled:Boolean,ripple:{type:Boolean,default:true},
   option:Object,childrenTrigger:Boolean,highlight:Boolean,uninjectContext:Boolean} as const;
-export const menuProps = { options:{type:Array,default:():MenuOptionData[]=>[]},fieldNames:Object,modelValue:{default:undefined},
+export const menuProps = { options:{type:Array,default:():MenuOptionData[]=>[]},fieldNames:Object,value:{default:undefined},
   defaultValue:{default:undefined},size:{...componentSizeProp,default:"md"},open:{type:Boolean,default:undefined},defaultOpen:Boolean,unmountOnClose:{default:false},
   trigger:{default:"click"},submenuTrigger:{type:String,default:"click",validator:(value: unknown) => value === "hover" || value === "click"},placement:{default:"bottom"},reference:{default:undefined},
   strategy:{default:"absolute"},popupContainer: popupContainerProp,popupClass:[String,Array,Object],offsetX:{default:0},offsetY:{default:0},
@@ -147,7 +147,7 @@ function optionsIn(panel:HTMLElement|null) {
 interface LevelProps extends MenuProps {depth:number; inheritedDisabled?:boolean;rootClose?:()=>void}
 const MenuLevel=forwardRef<MenuInstance,LevelProps>(function MenuLevelView({
   depth,options=[],fieldNames={},content,children,footer,empty,optionLabel,optionIcon,optionExtra,disabled=false,inheritedDisabled,
-  modelValue,defaultValue,onSelect,onModelValueChange,size="md",submenuTrigger="click",open:controlled,defaultOpen=false,onOpenChange,
+  value,defaultValue,onSelect,onChange,size="md",submenuTrigger="click",open:controlled,defaultOpen=false,onOpenChange,
   hideOnSelect=true,rootClose,offsetX=0,offsetY=0,popupMaxHeight=true,elevation=true,onKeyEscape,onOpened,
   unmountOnClose=false,closeOnClickReference=false,placement,trigger="click",...rest
 },ref) {
@@ -181,13 +181,13 @@ const MenuLevel=forwardRef<MenuInstance,LevelProps>(function MenuLevelView({
     onOpenChange?.(value);
   }
   function closeRoot(){if(rootClose)rootClose();else{triggerRef.current?.close();triggerRef.current?.focusReference();}}
-  const selected=modelValue===undefined?localValue:modelValue;
-  const ctx:Selection=depth&&parent?parent:{selected,disabled,size,select:(value,option,event)=>{
+  const selected=value===undefined?localValue:value;
+  const ctx:Selection=depth&&parent?parent:{selected,disabled,size,select:(nextValue,option,event)=>{
     if(disabled||option.disabled)return;
     const session = opening.current;
-    if(modelValue===undefined)setValue(()=>value);
-    onModelValueChange?.(value);
-    onSelect?.(value,option,event);
+    if(value===undefined)setValue(()=>nextValue);
+    onChange?.(nextValue);
+    onSelect?.(nextValue,option,event);
     if(hideOnSelect && session && opening.current === session)closeRoot();
   }};
   useImperativeHandle(ref, () => ({
@@ -303,5 +303,5 @@ const MenuLevel=forwardRef<MenuInstance,LevelProps>(function MenuLevelView({
 });
 const MenuRoot=forwardRef<MenuInstance,MenuProps>(function Menu(props,ref){return <MenuLevel {...props} depth={0} ref={ref}/>;});
 export const Menu = Object.assign(withPropsDefaults<MenuProps, MenuInstance>(MenuRoot, menuProps, {
-  current: {}, identityKeys: ["modelValue", "defaultValue"],
+  current: {}, identityKeys: ["value", "defaultValue"],
 }), { Option: MenuOption });

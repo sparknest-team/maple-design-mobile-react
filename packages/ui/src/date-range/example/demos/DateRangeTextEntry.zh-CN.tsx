@@ -11,7 +11,7 @@ export default function DateRangeTextEntry() {
     <MpSpace direction="column" size="md">
       <p>输入 DD/MM/YYYY，Enter 或失焦提交；非法日期和范围外输入恢复模型显示。</p>
       <MpSpace align="center">
-        <MpSwitch editMode="direct" aria-label="仅面板选择" value={panelOnly} onValueChange={next => setPanelOnly(next === true)} />
+        <MpSwitch editMode="direct" aria-label="仅面板选择" value={panelOnly} onChange={next => setPanelOnly(next === true)} />
         <span>仅面板选择：{String(panelOnly)}</span>
       </MpSpace>
       <MpDateRange
@@ -19,7 +19,7 @@ export default function DateRangeTextEntry() {
         aria-label="配送日期范围"
         placeholder={["开始日期", "结束日期"]}
         value={range}
-        onValueChange={setRange}
+        onChange={setRange}
         format="DD/MM/YYYY"
         valueFormat="YYYY-MM-DD"
         disabled={[true, false]}

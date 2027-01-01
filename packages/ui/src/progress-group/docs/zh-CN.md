@@ -13,8 +13,8 @@ export default function StorageUsage() {
   ];
   return <section>
     <MpSpace wrap>
-      <MpCheckbox checked={circle} onValueChange={next => setCircle(next === true)}>环形视图</MpCheckbox>
-      <MpCheckbox checked={includeBackup} onValueChange={next => setIncludeBackup(next === true)}>计入备份</MpCheckbox>
+      <MpCheckbox checked={circle} onChange={next => setCircle(next === true)}>环形视图</MpCheckbox>
+      <MpCheckbox checked={includeBackup} onChange={next => setIncludeBackup(next === true)}>计入备份</MpCheckbox>
     </MpSpace>
     <MpProgressGroup aria-label="存储用量" items={items} mode={circle ? "circle" : "line"} showText
       renderTooltip={({item}) => item.label + " · " + item.percent + "% 申请，" + item.displayPercent + "% 显示"}/>

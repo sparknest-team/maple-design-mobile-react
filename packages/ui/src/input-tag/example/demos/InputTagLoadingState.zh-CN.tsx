@@ -6,7 +6,7 @@ export default function InputTagLoadingState() {
     <MpSpace direction="column" style={{ width: "100%" }} size={16}>
       <MpForm layout="vertical">
         <MpFormItem label="加载状态">
-          <MpSwitch value={loading} aria-label="加载状态" onValueChange={(value) => setLoading(Boolean(value))} />
+          <MpSwitch value={loading} aria-label="加载状态" onChange={(value) => setLoading(Boolean(value))} />
         </MpFormItem>
       </MpForm>
       <MpInputTag aria-label="受控加载标签" loading={loading} defaultValue={["示例"]} />

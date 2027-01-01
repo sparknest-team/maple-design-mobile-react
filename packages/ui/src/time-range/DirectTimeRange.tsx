@@ -11,7 +11,8 @@ import { InputFeedback } from "../input/InputFeedback";
 import { InternalTrigger } from "../trigger/Trigger";
 import { FieldDecorator } from "../_components/FieldDecorator";
 import { FieldClearButton } from "../_components/FieldClearButton";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { temporalDefaults } from "../locale/defaults/temporal";
+import { useI18n } from "../locale/runtime";
 import { mergeDescription, useRangeFieldLabel, type FieldState } from "../form/context";
 import { getTimeCommitValue } from "../time/time-commit";
 import { formatTimeValue, parseTimeValue, toClockValue } from "../time/time-value";
@@ -51,7 +52,7 @@ export const DirectTimeRange = forwardRef<TimeInstance, DirectProps>(function Di
   const rangeLabel = useRangeFieldLabel(props.controlId);
   const groupLabel = props.renderSelected ? undefined : rangeLabel;
   const labelEndpoints = groupLabel && settings.labelTarget && props.name == null && props.labelId == null;
-  const {t}=useI18n();
+  const {t}=useI18n(temporalDefaults);
   const disabled=props.disabled ?? group?.disabled ?? settings.disabled ?? false;
   const readOnly=props.readOnly ?? group?.readOnly ?? settings.readOnly ?? false;
   const blocked=disabled || readOnly;

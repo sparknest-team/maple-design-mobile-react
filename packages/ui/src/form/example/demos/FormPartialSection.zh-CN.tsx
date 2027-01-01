@@ -91,7 +91,7 @@ export default function FormPartialSection() {
             value={size}
             options={sizeOptions}
             aria-label="表单尺寸"
-            onValueChange={(v) => {
+            onChange={(v) => {
               if (v === "xs" || v === "sm" || v === "md" || v === "lg" || v === "xl") setSize(v);
             }}
           />
@@ -101,7 +101,7 @@ export default function FormPartialSection() {
             value={editMode}
             options={editModeOptions}
             aria-label="编辑模式"
-            onValueChange={(v) => {
+            onChange={(v) => {
               if (v === "direct" || v === "popup") setEditMode(v);
             }}
           />
@@ -111,20 +111,20 @@ export default function FormPartialSection() {
             value={variant}
             options={variantOptions}
             aria-label="分组风格"
-            onValueChange={(v) => {
+            onChange={(v) => {
               if (v === "heading-line" || v === "plain" || v === "outline") setVariant(v);
             }}
           />
         </MpFormItem>
         <MpFormItem label="展示选项">
           <MpSpace wrap>
-            <MpCheckbox checked={itemDivider} onValueChange={(v) => setItemDivider(v === true)}>
+            <MpCheckbox checked={itemDivider} onChange={(v) => setItemDivider(v === true)}>
               字段分割线
             </MpCheckbox>
-            <MpCheckbox checked={showDetails} onValueChange={(v) => setShowDetails(v === true)}>
+            <MpCheckbox checked={showDetails} onChange={(v) => setShowDetails(v === true)}>
               显示处置要点
             </MpCheckbox>
-            <MpCheckbox checked={showMarker} onValueChange={(v) => setShowMarker(v === true)}>
+            <MpCheckbox checked={showMarker} onChange={(v) => setShowMarker(v === true)}>
               显示标题标记
             </MpCheckbox>
           </MpSpace>
@@ -145,14 +145,14 @@ export default function FormPartialSection() {
             value={model.event}
             clearable
             options={eventOptions}
-            onValueChange={(v) => setModel((prev) => ({ ...prev, event: typeof v === "string" ? v : "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, event: typeof v === "string" ? v : "" }))}
           />
         </MpFormItem>
         <MpFormItem field="level" rules={[(value) => Boolean(value) || "请选择事件级别"]} label="事件级别" required>
           <MpSelect
             value={model.level}
             options={levelOptions}
-            onValueChange={(v) => setModel((prev) => ({ ...prev, level: typeof v === "string" ? v : "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, level: typeof v === "string" ? v : "" }))}
           />
         </MpFormItem>
         <MpFormItem field="tags" label="标签">
@@ -160,7 +160,7 @@ export default function FormPartialSection() {
             value={model.tags}
             multiple
             options={tagsOptions}
-            onValueChange={(v) => setModel((prev) => ({ ...prev, tags: toStrings(v) }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, tags: toStrings(v) }))}
           />
         </MpFormItem>
         <MpFormItem field="remote" label="远程处置SOP">
@@ -169,7 +169,7 @@ export default function FormPartialSection() {
             clearable
             multiple
             options={remoteOptions}
-            onValueChange={(v) => setModel((prev) => ({ ...prev, remote: toStrings(v) }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, remote: toStrings(v) }))}
           />
         </MpFormItem>
 
@@ -179,7 +179,7 @@ export default function FormPartialSection() {
               value={model.onsite}
               multiple
               options={onsiteOptions}
-              onValueChange={(v) => setModel((prev) => ({ ...prev, onsite: toStrings(v) }))}
+              onChange={(v) => setModel((prev) => ({ ...prev, onsite: toStrings(v) }))}
             />
           </MpFormItem>
           <MpFormItem
@@ -192,7 +192,7 @@ export default function FormPartialSection() {
               value={model.safety}
               maxLength={200}
               showWordLimit
-              onValueChange={(v) => setModel((prev) => ({ ...prev, safety: v ?? "" }))}
+              onChange={(v) => setModel((prev) => ({ ...prev, safety: v ?? "" }))}
             />
           </MpFormItem>
           {showDetails && (
@@ -201,7 +201,7 @@ export default function FormPartialSection() {
                 value={model.points}
                 maxLength={200}
                 showWordLimit
-                onValueChange={(v) => setModel((prev) => ({ ...prev, points: v ?? "" }))}
+                onChange={(v) => setModel((prev) => ({ ...prev, points: v ?? "" }))}
               />
             </MpFormItem>
           )}
@@ -212,7 +212,7 @@ export default function FormPartialSection() {
           <MpSelect
             value={model.skill}
             options={skillOptions}
-            onValueChange={(v) => setModel((prev) => ({ ...prev, skill: typeof v === "string" ? v : "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, skill: typeof v === "string" ? v : "" }))}
           />
         </MpFormItem>
         <MpFormItem field="certificates" label="作业证">
@@ -220,7 +220,7 @@ export default function FormPartialSection() {
             value={model.certificates}
             multiple
             options={certificateOptions}
-            onValueChange={(v) => setModel((prev) => ({ ...prev, certificates: toStrings(v) }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, certificates: toStrings(v) }))}
           />
         </MpFormItem>
         <MpButton htmlType="submit" status="primary">提交</MpButton>

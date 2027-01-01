@@ -11,7 +11,8 @@ import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { HoverOverlay } from "../hover";
 import { Icon } from "../icon";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { actionSheetDefaults } from "../locale/defaults/action-sheet";
+import { useI18n } from "../locale/runtime";
 import { Popup, popupProps, type PopupProps } from "../popup";
 import { useRippleRef } from "../ripple";
 
@@ -175,7 +176,7 @@ const Sheet = forwardRef<ActionSheetInstance, ActionSheetProps>(
       return () => { opening.current = undefined; };
     }, [requestedOpen]);
     const titleId = "mp-action-sheet-title-" + useId();
-    const { t } = useI18n();
+    const { t } = useI18n(actionSheetDefaults);
     function change(value: boolean) {
       if (open === undefined) setLocal(value);
       onOpenChange?.(value);

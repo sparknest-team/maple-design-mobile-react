@@ -68,23 +68,22 @@ The first open entry supplies the mount target for the group. Backdrop clicks an
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
-| `label` | `ReactNode \| ((context: NavMenuRenderContext) => ReactNode)` | Entry button label content. |
+| `label` | `NavMenuContent` | Entry button label content. |
 | `children` | `ReactNode \| ((scope: NavMenuItemSlotProps) => ReactNode)` | Custom trigger content or render function receiving `{ value, selectedOption, active, open, select, close }`. |
 | `renderLabel` | `(scope: NavMenuItemSlotProps) => ReactNode` | Customizes the entry button label from the item slot context. |
 | `renderIcon` | `(scope: NavMenuItemSlotProps) => ReactNode` | Customizes the trailing indicator icon from the item slot context. |
 | `renderContent` | `(scope: NavMenuItemSlotProps) => ReactNode` | Renders custom panel content; use `scope.select` and `scope.close` to commit and dismiss. |
-| `renderOptionLabel` | `(scope: NavMenuRenderContext) => ReactNode` | Customizes option labels from `{ option, active, expanded, level }`. |
-| `renderOptionIcon` | `(scope: NavMenuRenderContext) => ReactNode` | Customizes leading option icons from `{ option, active, expanded, level }`. |
-| `renderOptionExtra` | `(scope: NavMenuRenderContext) => ReactNode` | Customizes trailing option extras from `{ option, active, expanded, level }`. |
+| `renderOptionLabel` | `(scope: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode` | Customizes option labels from `{ option, active, expanded, level }`. |
+| `renderOptionIcon` | `(scope: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode` | Customizes leading option icons from `{ option, active, expanded, level }`. |
+| `renderOptionExtra` | `(scope: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => ReactNode` | Customizes trailing option extras from `{ option, active, expanded, level }`. |
 
 ### NavMenuItem Events
 
-Selecting an option invokes `onValueChange`, then `onChange`, and finally `onSelect`.
+Selecting an option invokes `onChange`, then `onChange`, and finally `onSelect`.
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: NavMenuKey \| null) => void` | First callback fired with the proposed selected key. |
-| `onChange` | `(value: NavMenuKey \| null) => void` | Fired with the proposed selected key after `onValueChange` and before `onSelect`. |
+| `onChange` | `(value: NavMenuKey \| null) => void` | Fired with the proposed selected key and before `onSelect`. |
 | `onSelect` | `(value: NavMenuKey \| null, option?: NavMenuOption, event?: Event) => void` | Fired when an option is selected, receiving its key, original option record when present and activation event. |
 | `onOpenChange` | `(open: boolean) => void` | Fired when panel visibility requests an update. |
 
@@ -111,15 +110,12 @@ import {
   type NavMenuItemProps,
   type NavMenuItemSlotProps,
   type NavMenuKey,
-  type NavMenuMode,
   type NavMenuOption,
-  type NavMenuPopupLayout,
   type NavMenuProps,
-  type NavMenuRenderContext,
 } from '@maple-design/ui-react'
 ```
 
-`NavMenuKey` is `string | number`. `NavMenuOption` accepts `key`, `label`, `icon`, `extra`, `children`, `disabled`, `show`, and `props`, with `type` set to `'item' | 'group' | 'divider'`; `label`, `icon`, and `extra` each accept a `ReactNode` or a `(context: NavMenuRenderContext) => ReactNode` render function. Numeric `0` and empty strings (`""`) are valid keys; missing or duplicate keys on `'item'` entries throw an error. `disabled` is inherited by descendants, and hidden items (`show: false`) along with their subtrees are omitted. All types are exported from `@maple-design/ui-react`.
+`NavMenuKey` is `string | number`. `NavMenuOption` accepts `key`, `label`, `icon`, `extra`, `children`, `disabled`, `show`, and `props`, with `type` set to `'item' | 'group' | 'divider'`; `label`, `icon`, and `extra` each accept `NavMenuContent` (a `ReactNode` or a `({ option, active, expanded, level }) => ReactNode` render function). Numeric `0` and empty strings (`""`) are valid keys; missing or duplicate keys on `'item'` entries throw an error. `disabled` is inherited by descendants, and hidden items (`show: false`) along with their subtrees are omitted. All types are exported from `@maple-design/ui-react`.
 
 ## Reading direction and keyboard interaction
 

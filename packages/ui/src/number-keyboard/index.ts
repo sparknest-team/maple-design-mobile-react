@@ -1,2 +1,8 @@
-export * from "./NumberKeyboard";
-export { NumberKeyboard as default, NumberKeyboard as _NumberKeyboardComponent } from "./NumberKeyboard";
+export {
+  NumberKeyboard,
+  NumberKeyboard as default,
+  NumberKeyboard as _NumberKeyboardComponent,
+  numberKeyboardProps,
+  type NumberKeyboardInstance,
+  type NumberKeyboardProps,
+} from "./NumberKeyboard";

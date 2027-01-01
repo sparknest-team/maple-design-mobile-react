@@ -51,7 +51,7 @@
 
 ### 可选中标签
 
-通过 `checkable` 使标签可点击切换选中，配合 `value` 与 `onValueChange`。
+通过 `checkable` 使标签可点击切换选中，配合 `value` 与 `onChange`。
 
 <demo src="../example/demos/TagControlledCheck.zh-CN.tsx"></demo>
 

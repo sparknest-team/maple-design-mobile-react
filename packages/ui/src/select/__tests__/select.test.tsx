@@ -18,7 +18,7 @@ it.each([false, true])("keeps the reopened direct Select and its query during se
       options={["Harbor", "Pier"]}
       onOpenChange={next => { visibility(next); setOpen(next); }}
       onInputValueChange={next => { queryChanged(next); setQuery(next); }}
-      onValueChange={next => {
+      onChange={next => {
         selected(next);
         if (selected.mock.calls.length > 1) { setValue(next); return; }
         flushSync(() => { setValue(next); setOpen(false); });
@@ -43,7 +43,7 @@ it.each([["direct", false], ["direct", true], ["popup", false], ["popup", true]]
     const changed = vi.fn();
     const options = ["North", { value: "Closed", disabled: true }, "West", "South"];
     render(<Select editMode={editMode} defaultOpen filterable defaultValue="North"
-      options={options} onValueChange={changed} />);
+      options={options} onChange={changed} />);
     const field = screen.getByRole("combobox");
     const menu = screen.getByRole("listbox");
     act(() => {
@@ -52,7 +52,7 @@ it.each([["direct", false], ["direct", true], ["popup", false], ["popup", true]]
       fireEvent.keyDown(field, { key: "ArrowDown" });
       fireEvent.keyDown(field, { key: "Enter" });
     });
-    await waitFor(() => expect(changed).toHaveBeenCalledExactlyOnceWith("South"));
+    await waitFor(() => expect(changed.mock.calls.map(([v]) => v)).toEqual(["South"]));
   },
 );
 
@@ -85,7 +85,7 @@ it.each([["direct", false], ["direct", true], ["popup", false], ["popup", true]]
 it.each([["direct", []], ["direct", ["Pier"]], ["popup", []], ["popup", ["Pier"]]] as const)(
   "activates the first enabled %s result after replacing options %j", async (editMode, initialOptions) => {
     const change = vi.fn();
-    const props = {editMode, defaultOpen: true, filterable: true, defaultActiveFirstOption: false, onValueChange: change};
+    const props = {editMode, defaultOpen: true, filterable: true, defaultActiveFirstOption: false, onChange: change};
     const options = [{ value: "Disabled", disabled: true }, "Harbor", "Estuary"];
     const view = render(<Select {...props} options={initialOptions} />);
     const input = screen.getByRole("combobox");
@@ -100,7 +100,7 @@ it.each([["direct", []], ["direct", ["Pier"]], ["popup", []], ["popup", ["Pier"]
     const harbor = await screen.findByRole("option", { name: "Harbor" });
     expect(input.getAttribute("aria-activedescendant")).toBe(harbor.id);
     fireEvent.keyDown(input, { key: "Enter" });
-    await waitFor(() => expect(change).toHaveBeenCalledExactlyOnceWith("Harbor"));
+    await waitFor(() => expect(change.mock.calls.map(([v]) => v)).toEqual(["Harbor"]));
   },
 );
 it("opens the popup by default and commits one choice with the original pointer event", async () => {
@@ -249,7 +249,7 @@ it.each(["direct", "popup"] as const)("reveals the replacement keyboard target i
   const props = {
     editMode, defaultOpen: true, filterable: true, defaultValue: "Old 99", showExtraOptions: false,
     virtualListProps: { height: 60, estimatedSize: 20, fixedSize: true, buffer: 0 },
-    onValueChange: change,
+    onChange: change,
   };
   const view = render(<Select {...props} options={oldOptions} />);
   const input = screen.getByRole("combobox");
@@ -263,13 +263,13 @@ it.each(["direct", "popup"] as const)("reveals the replacement keyboard target i
   await waitFor(() => expect(active()).toBe(screen.getByRole("option", { name: "New 0" })));
   expect(viewport.scrollTop).toBeLessThan(60);
   fireEvent.keyDown(input, {key: "Enter"});
-  await waitFor(() => expect(change).toHaveBeenCalledExactlyOnceWith("New 0"));
+  await waitFor(() => expect(change.mock.calls.map(([v]) => v)).toEqual(["New 0"]));
 });
 
 it.each(["direct","popup"] as const)("windows %s options and mounts a remote keyboard target before referring to it", async editMode => {
   const options=Array.from({length:200},(_,i)=>"Port "+i), change=vi.fn();
   render(<Select editMode={editMode} defaultOpen filterable options={options} defaultValue="Port 199"
-    virtualListProps={{height:60,estimatedSize:20,fixedSize:true,buffer:1}} onValueChange={change}/>);
+    virtualListProps={{height:60,estimatedSize:20,fixedSize:true,buffer:1}} onChange={change}/>);
   const input=screen.getByRole("combobox");
   const active=()=>document.getElementById(input.getAttribute("aria-activedescendant") ?? "");
   await waitFor(()=>expect(active()?.textContent).toContain("Port 199"));
@@ -277,7 +277,7 @@ it.each(["direct","popup"] as const)("windows %s options and mounts a remote key
   fireEvent.keyDown(input,{key:"ArrowDown"});
   await waitFor(()=>expect(active()?.textContent).toBe("Port 0"));
   fireEvent.keyDown(input,{key:"Enter"});
-  await waitFor(()=>expect(change).toHaveBeenCalledWith("Port 0"));
+  await waitFor(()=>expect(change.mock.calls.map(([v]) => v)).toContain("Port 0"));
 });
 
 it("drops the active descendant while its row is unmounted and forwards virtual bottom events in source order", async () => {
@@ -332,7 +332,7 @@ it("honors configured field defaults and keeps the menu's scroll viewport access
   expect(selectProps.filterable.default({multiple:true})).toBe(true);
   Select.setPropsDefaults({editMode:"direct",size:"sm",openTriggerTarget:"icon",scrollbar:{type:"track",outerClass:"dock-menu"}});
   try {
-    const props={ref,options:["Dock","Harbor"],defaultValue:"Dock",onValueChange:change,
+    const props={ref,options:["Dock","Harbor"],defaultValue:"Dock",onChange:change,
       onDropdownScroll:scroll,onDropdownReachBottom:bottom,"aria-label":"Port"};
     const view=render(<Select {...props}/>);
     const input=screen.getByRole("combobox",{name:"Port"});
@@ -348,9 +348,9 @@ it("honors configured field defaults and keeps the menu's scroll viewport access
     expect(scroll).toHaveBeenCalledOnce();
     expect(bottom).toHaveBeenCalledOnce();
     fireEvent.click(screen.getByRole("option",{name:"Harbor"}));
-    expect(change).toHaveBeenLastCalledWith("Harbor");
+    expect(change.mock.lastCall?.[0]).toBe("Harbor");
     fireEvent.click(view.container.querySelector(".mp-select button[aria-label='清空']")!);
-    expect(change).toHaveBeenLastCalledWith("");
+    expect(change.mock.lastCall?.[0]).toBe("");
     view.rerender(<Select {...props} scrollbar={false} clearable={false} open/>);
     expect(screen.getByRole("listbox").closest(".mp-scrollbar")).toBeNull();
   } finally {
@@ -361,7 +361,7 @@ it("honors configured field defaults and keeps the menu's scroll viewport access
 it("resolves configured group and option props again for retained JSX", async () => {
   const rows = <Select.OptGroup><Select.Option/><Select.Option label="Explicit" value={1}/></Select.OptGroup>;
   const selected = vi.fn();
-  const field = () => <Select editMode="direct" defaultOpen onValueChange={selected}>{rows}</Select>;
+  const field = () => <Select editMode="direct" defaultOpen onChange={selected}>{rows}</Select>;
   Select.OptGroup.setPropsDefaults({label:"Places"});
   Select.Option.setPropsDefaults({label:"Harbor", value:0, disabled:true});
   onTestFinished(() => {
@@ -379,15 +379,15 @@ it("resolves configured group and option props again for retained JSX", async ()
   expect(await view.findByRole("group",{name:"Ports"})).toBeTruthy();
   expect(view.getByRole("option",{name:"Explicit"})).toBeTruthy();
   fireEvent.click(view.getByRole("option",{name:"Pier"}));
-  expect(selected.mock.calls).toEqual([[0]]);
+  expect(selected.mock.calls.map(([v]) => v)).toEqual([0]);
 });
 
 it("preserves committed choices across direct, reading and deferred modes without replaying changes", async () => {
-  const update = vi.fn(), change = vi.fn();
+  const change = vi.fn();
   const options = [{value:"h",label:"Harbor"}, {value:"p",label:"Pier"}];
   const field = (editMode: "direct" | "popup", readPretty = false) =>
     <Select aria-label="Stop" options={readPretty ? [] : options} defaultValue="h" editMode={editMode} readPretty={readPretty}
-      onValueChange={update} onChange={change}/>;
+      onChange={change}/>;
   const view = render(field("direct"));
   fireEvent.keyDown(screen.getByRole("combobox"), {key:"Enter"});
   fireEvent.click(await screen.findByRole("option", {name:"Pier"}));
@@ -402,20 +402,19 @@ it("preserves committed choices across direct, reading and deferred modes withou
   view.rerender(field("direct"));
   fireEvent.keyDown(screen.getByRole("combobox"), {key:"Enter"});
   expect((await screen.findByRole("option", {name:"Harbor"})).getAttribute("aria-selected")).toBe("true");
-  expect(update.mock.calls).toEqual([["p"], ["h"]]);
   expect(change.mock.calls.map(([value]) => value)).toEqual(["p","h"]);
 });
 
 it("clears from a custom direct-mode button once without opening the menu", () => {
   const change = vi.fn(), clear = vi.fn(), open = vi.fn();
   render(<Select editMode="direct" multiple options={[{value:"locked",disabled:true},"free"]}
-    defaultValue={["locked","free"]} clearable onValueChange={change} onClear={clear} onOpenChange={open}
+    defaultValue={["locked","free"]} clearable onChange={change} onClear={clear} onOpenChange={open}
     renderClearIcon={({buttonProps}) => <button {...buttonProps}>Reset stops</button>}/>);
   const button = screen.getByText("Reset stops");
   expect(button.getAttribute("aria-label")).toBeTruthy();
   const click = new MouseEvent("click", {bubbles:true});
   fireEvent(button, click);
-  expect(change.mock.calls).toEqual([[["locked"]]]);
+  expect(change.mock.calls.map(([v]) => v)).toEqual([["locked"]]);
   expect(clear.mock.calls).toEqual([[click]]);
   expect(open).not.toHaveBeenCalled();
 });
@@ -478,7 +477,7 @@ it("renders the custom loading icon only for the default busy field", () => {
 it("anchors a custom trigger and supports keyboard selection on that button", () => {
   const changed = vi.fn();
   render(<Select editMode="direct" options={["Pier","Hill"]} aria-label="Delivery stop"
-    onValueChange={changed} renderTrigger={({buttonProps,text}) => <button {...buttonProps}>{text || "Choose"}</button>}/>);
+    onChange={changed} renderTrigger={({buttonProps,text}) => <button {...buttonProps}>{text || "Choose"}</button>}/>);
   const button = screen.getByRole("combobox", {name:"Delivery stop"});
   expect(button.tagName).toBe("BUTTON");
   button.focus();
@@ -486,7 +485,7 @@ it("anchors a custom trigger and supports keyboard selection on that button", ()
   expect(button.getAttribute("aria-controls")).toBe(screen.getByRole("listbox").id);
   expect(document.getElementById(button.getAttribute("aria-activedescendant") ?? "")?.textContent).toBe("Pier");
   fireEvent.keyDown(button,{key:"Enter"});
-  expect(changed.mock.calls).toEqual([["Pier"]]);
+  expect(changed.mock.calls.map(([v]) => v)).toEqual(["Pier"]);
   expect(button.textContent).toBe("Pier");
   expect(button.getAttribute("aria-expanded")).toBe("false");
   expect(document.activeElement).toBe(button);
@@ -543,7 +542,7 @@ it.each(["uncontrolled", "accepted", "refused"] as const)(
       const [open, setOpen] = useState(true);
       return <Select editMode="direct" unmountOnClose={false} defaultOpen filterable
         open={visibility === "uncontrolled" ? undefined : open}
-        options={["Harbor", "West"]} onValueChange={changed}
+        options={["Harbor", "West"]} onChange={changed}
         onOpenChange={next => {
           requested(next);
           if (visibility === "accepted") setOpen(next);
@@ -569,6 +568,6 @@ it.each(["uncontrolled", "accepted", "refused"] as const)(
     }
     expect(changed).not.toHaveBeenCalled();
     fireEvent.click(await screen.findByRole("option", { name: "West" }));
-    expect(changed).toHaveBeenCalledExactlyOnceWith("West");
+    expect(changed.mock.calls.map(([v]) => v)).toEqual(["West"]);
   },
 );

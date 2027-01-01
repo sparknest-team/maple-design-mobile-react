@@ -9,7 +9,7 @@ export default function PageIndicators() {
     <MpCarousel
       aria-label="Photo carousel"
       style={{ height: 160 }}
-      renderIndicator={({ length, slideNumber, to }) => (
+      renderIndicator={({ length, index: activeIndex, to }) => (
         <div style={{ position: "absolute", bottom: 10, left: "50%", transform: "translateX(-50%)", display: "flex", gap: 4 }}>
           {Array.from({ length }, (_, index) => {
             const page = index + 1;
@@ -18,10 +18,10 @@ export default function PageIndicators() {
                 key={page}
                 size="xs"
                 shape="circle"
-                variant={page === slideNumber ? "default" : "tonal"}
-                status={page === slideNumber ? "primary" : "default"}
+                variant={index === activeIndex ? "default" : "tonal"}
+                status={index === activeIndex ? "primary" : "default"}
                 aria-label={`Go to page ${page}`}
-                onClick={() => to(page)}
+                onClick={() => to(index)}
               >
                 {page}
               </MpButton>

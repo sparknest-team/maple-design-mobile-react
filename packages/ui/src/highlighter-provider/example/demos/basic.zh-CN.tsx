@@ -15,7 +15,7 @@ export default function HighlighterProviderBasic() {
 
   return (
     <>
-      <MpCheckbox checked={custom} onValueChange={value => setCustom(value === true)}>
+      <MpCheckbox checked={custom} onChange={value => setCustom(value === true)}>
         自定义着色器
       </MpCheckbox>
       <MpHighlighterProvider highlighter={highlighter} theme="local">

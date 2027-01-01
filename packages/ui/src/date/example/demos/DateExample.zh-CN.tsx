@@ -12,7 +12,7 @@ export default function DateExample() {
         editMode="popup"
         aria-label="请选择日期"
         value={date}
-        onValueChange={setDate}
+        onChange={setDate}
         placeholder="请选择日期"
         clearable
       />

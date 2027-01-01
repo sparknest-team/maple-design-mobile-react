@@ -3,13 +3,15 @@ import { afterEach, expect, it } from "vitest";
 import { LoadingOverlay } from "../../loading/LoadingOverlay";
 import { BackTop } from "../../back-top";
 import { Menu } from "../../menu";
-import { ThemeProvider, type ThemeProviderDefaults, type ThemeProviderMode } from "../index";
+import { ThemeProvider, type ThemeProviderDefaults, type ThemeProviderProps } from "../index";
+
+type Mode = Extract<ThemeProviderProps["theme"], string>;
 
 afterEach(cleanup);
 it("keeps explicit overrides across theme boundaries and updates detached buttons", () => {
   const attr = "data-mp-theme";
   const initial = document.documentElement.getAttribute(attr);
-  const tree = (mode?: ThemeProviderMode, local?: string) =>
+  const tree = (mode?: Mode, local?: string) =>
     <ThemeProvider theme={{mpColorScheme:"dark", mpPreset:"outer"}} styleVars={{mpAccent:"outer"}}>
       <ThemeProvider theme={mode} tag="article" data-testid="inner" styleVars={local ? {mpAccent:local} : null}>
         <BackTop visibleHeight={0} />

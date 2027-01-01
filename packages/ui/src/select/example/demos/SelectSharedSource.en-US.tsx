@@ -41,7 +41,7 @@ export default function SelectSharedSource() {
     <MpSpace direction="column">
       <MpSelect
         value={value}
-        onValueChange={(next) => setValue(typeof next === "string" ? next : undefined)}
+        onChange={(next) => setValue(typeof next === "string" ? next : undefined)}
         options={options}
         loading={loading}
         filterable

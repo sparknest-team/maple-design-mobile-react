@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import Button from "../button";
 import { RangeEndpointSwitch } from "../_components/picker-field/RangeEndpointSwitch";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { dateDefaults } from "../locale/defaults/date";
+import { useI18n } from "../locale/runtime";
 import { scopeDateOptions } from "./date-locale";
 import { isDateDisabled, type DateRules } from "./date-rules";
 import { formatDateValue, outputDateValue, parseDateValue, type DateValue } from "./date-value";
@@ -29,7 +30,7 @@ interface PeriodProps extends DateRules {
 }
 
 export function PeriodPicker(props: PeriodProps) {
-  const { language, t } = useI18n();
+  const { language, t } = useI18n(dateDefaults);
   // React JSX props do not always retain the symbol used for the date locale.
   const options = scopeDateOptions(props, language, props.dayStartOfWeek ?? 0);
   const { period, byPart, locks, activeEndpoint: active } = props;

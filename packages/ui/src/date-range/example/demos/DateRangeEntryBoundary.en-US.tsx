@@ -31,7 +31,7 @@ export default function DateRangeEntryBoundary() {
           { label: "Monday first", value: 1 },
           { label: "Saturday first", value: 6 },
         ]}
-        onValueChange={next => {
+        onChange={next => {
           if (next === 0 || next === 1 || next === 6) setWeek(next);
         }}
       />
@@ -40,7 +40,7 @@ export default function DateRangeEntryBoundary() {
         <MpDateRange
           aria-label="Range field"
           value={fieldValue}
-          onValueChange={setFieldValue}
+          onChange={setFieldValue}
           editMode="direct"
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
@@ -49,13 +49,13 @@ export default function DateRangeEntryBoundary() {
       </div>
       <div>
         <p>Range panel: the selected first weekday; confirm to commit.</p>
-        <MpCheckbox editMode="direct" checked={blockEnd20} onValueChange={next => setBlockEnd20(next === true)}>
+        <MpCheckbox editMode="direct" checked={blockEnd20} onChange={next => setBlockEnd20(next === true)}>
           Disable day 20 as the end (keep the committed value)
         </MpCheckbox>
         <MpDateRangePicker
           rangeGrouping="endpoint"
           value={panelValue}
-          onValueChange={setPanelValue}
+          onChange={setPanelValue}
           min={limited ? "2025-02-01" : undefined}
           max={limited ? "2025-02-28" : undefined}
           dayStartOfWeek={week}

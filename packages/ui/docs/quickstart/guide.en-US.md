@@ -63,7 +63,7 @@ export default defineConfig({
 });
 ```
 
-Reference the bundled global declarations in a file included by `tsconfig.json` (for example `src/env.d.ts`):
+Include the bundled global declarations in a file covered by `tsconfig.json` (for example `src/env.d.ts`):
 
 ```ts
 /// <reference types="@maple-design/resolver-react/globals" />

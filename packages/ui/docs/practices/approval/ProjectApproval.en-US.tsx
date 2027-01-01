@@ -18,7 +18,7 @@ const initialOrders: ApprovalOrder[] = [
     applicant: "Emma · Operations",
     detail: "0.45 -> 0.38 USD/kWh",
     status: "Pending",
-    step: 2,
+    step: 1,
     comment: "",
   },
   {
@@ -27,7 +27,7 @@ const initialOrders: ApprovalOrder[] = [
     applicant: "Noah · Field Service",
     detail: "4 assemblies for Suzhou",
     status: "Pending",
-    step: 2,
+    step: 1,
     comment: "",
   },
   {
@@ -36,7 +36,7 @@ const initialOrders: ApprovalOrder[] = [
     applicant: "Liam · Platform",
     detail: "Role occ:viewer",
     status: "Approved",
-    step: 3,
+    step: 2,
     comment: "Approved",
   },
 ];
@@ -75,7 +75,7 @@ export default function ProjectApproval() {
           ? {
               ...o,
               status: nextStatus,
-              step: pass ? 3 : 2,
+              step: pass ? 2 : 1,
               comment: nextComment,
             }
           : o,
@@ -93,7 +93,7 @@ export default function ProjectApproval() {
         </MpPageHeader>
       </MpCard>
 
-      <MpTabs value={tab} tabListAriaLabel="Approval queues" hideContent onValueChange={(val) => setTab(String(val))}>
+      <MpTabs value={tab} tabListAriaLabel="Approval queues" hideContent onChange={(val) => setTab(String(val))}>
         <MpTabPane name="pending" title="Pending" />
         <MpTabPane name="done" title="Processed" />
       </MpTabs>
@@ -155,7 +155,7 @@ export default function ProjectApproval() {
             <MpSpace direction="column" block size="sm">
               <MpSteps
                 orientation="vertical"
-                modelValue={current.step}
+                value={current.step}
                 status={
                   current.status === "Approved" ? "finish" : current.status === "Rejected" ? "error" : "process"
                 }
@@ -173,7 +173,7 @@ export default function ProjectApproval() {
                   aria-label="Approval comment"
                   value={remark}
                   placeholder="Comment (required to reject)"
-                  onValueChange={(val) => setRemark(val ?? "")}
+                  onChange={(val) => setRemark(val ?? "")}
                 />
               )}
             </MpSpace>

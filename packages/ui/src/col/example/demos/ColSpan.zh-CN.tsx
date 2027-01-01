@@ -21,7 +21,7 @@ export default function ColSpan() {
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
         <span>列宽</span>
-        <MpRadioGroup value={span} aria-label="列宽" onValueChange={value => setSpan(Number(value ?? 8))}>
+        <MpRadioGroup value={span} aria-label="列宽" onChange={value => setSpan(Number(value ?? 8))}>
           {[4, 8, 12].map(value => (
             <MpRadio key={value} value={value}>{value}</MpRadio>
           ))}
@@ -29,7 +29,7 @@ export default function ColSpan() {
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
         <span>偏移</span>
-        <MpRadioGroup value={offset} aria-label="偏移" onValueChange={value => setOffset(Number(value ?? 4))}>
+        <MpRadioGroup value={offset} aria-label="偏移" onChange={value => setOffset(Number(value ?? 4))}>
           {[0, 4, 8].map(value => (
             <MpRadio key={value} value={value}>{value}</MpRadio>
           ))}

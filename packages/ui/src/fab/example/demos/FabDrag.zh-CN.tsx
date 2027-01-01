@@ -8,7 +8,7 @@ export default function FabDrag() {
         aria-label="拖拽"
         editMode="direct"
         value={drag}
-        onValueChange={(value) => setDrag(value === true)}
+        onChange={(value) => setDrag(value === true)}
       />
       <span style={{ marginLeft: 8 }}>拖拽: {String(drag)}</span>
       <p style={{ margin: "8px 0", color: "var(--mp-sys-color-content-tertiary)", fontSize: 13 }}>

@@ -31,7 +31,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onClose` | `(event: MouseEvent<HTMLButtonElement>) => void` | 点击内置关闭按钮关闭通知时触发。 |
+| `onClose` | `(event: MouseEvent<HTMLElement>) => void` | 点击内置关闭按钮关闭通知时触发。 |
 | `onReplay` | `() => void` | 每轮跑马灯滚动动画周期结束并重播时触发。 |
 
 ### NoticeBar Methods

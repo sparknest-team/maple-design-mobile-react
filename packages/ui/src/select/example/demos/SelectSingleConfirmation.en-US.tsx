@@ -16,7 +16,7 @@ export default function SelectSingleConfirmation() {
         value={immediate}
         options={options}
         editMode="popup"
-        onValueChange={next => setImmediate(typeof next === "string" ? next : "")}
+        onChange={next => setImmediate(typeof next === "string" ? next : "")}
       />
       <p>Confirm before applying: {confirmed}</p>
       <MpSelect
@@ -25,7 +25,7 @@ export default function SelectSingleConfirmation() {
         options={options}
         editMode="popup"
         needConfirm
-        onValueChange={next => setConfirmed(typeof next === "string" ? next : "")}
+        onChange={next => setConfirmed(typeof next === "string" ? next : "")}
       />
     </MpSpace>
   );

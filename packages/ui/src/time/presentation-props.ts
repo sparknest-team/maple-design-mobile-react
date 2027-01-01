@@ -5,15 +5,15 @@ const panelKeys = [
   "readOnly", "readonly", "format", "defaultFormat", "timeFields", "rangeGrouping", "use12Hours",
   "step", "min", "max", "disabledHours", "disabledMinutes", "disabledSeconds", "hideDisabledOptions",
   "disableConfirm", "showNextDay", "showNowButton", "presentation", "type", "popupContainer",
-  "onUpdate:modelValue", "onUpdate:open", "onValueChange", "onChange", "onSelect", "onConfirm", "onClear", "onOpenChange",
+  "onChange", "onSelect", "onConfirm", "onClear", "onOpenChange",
 ] as const;
 const wheelKeys = [
   "editMode", "open", "defaultOpen", "selectedValues", "cascade", "dynamic", "fieldNames",
   "columnsCount", "value", "modelValue", "defaultValue", "columns", "toolbar", "onOpenChange",
-  "onUpdate:modelValue", "onUpdate:open", "onChange", "onConfirm", "onCancel",
+  "onChange", "onConfirm", "onCancel",
 ] as const;
 const popupKeys = [
-  "editMode", "open", "defaultOpen", "onUpdate:open", "onOpenChange", "disabled", "trigger", "closeOnClickReference", "preventFocus",
+  "editMode", "open", "defaultOpen", "onOpenChange", "disabled", "trigger", "closeOnClickReference", "preventFocus",
   "reference", "renderReference", "children", "content", "onEscape", "getReferenceSemantics", "readUncontrolledOpen",
   "popupOffset", "unmountOnClose", "fitPopupHeight",
 ] as const;

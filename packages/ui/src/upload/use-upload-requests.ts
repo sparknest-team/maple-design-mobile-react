@@ -3,21 +3,25 @@ import { isBlob, isFile } from "./utils/file-types";
 import { useLayoutEffect } from "../_utils/use-layout-effect";
 import { notifyService } from "../_utils/notify-service";
 import {useRef} from "react";
-import type {UploadBeforeUpload,UploadCustomRequest,UploadFileItem,UploadProgressEvent,UploadRejectedFile,UploadRequest,UploadRequestOptions} from "./interfaces";
+import type {UploadBeforeUpload,UploadFileItem,UploadProgressEvent,UploadRejectedFile} from "./interfaces";
 import type {useUploadQueue} from "./use-upload-queue";
 import {isAcceptedFile} from "./utils/accept";
-import {uploadRequest} from "./utils/request";
 
 type Queue=ReturnType<typeof useUploadQueue>;
-export interface UploadTransportProps extends Partial<Pick<UploadRequestOptions,
-  "action"|"data"|"headers"|"name"|"method"|"withCredentials"|"isSuccessResponse">> {
+export interface UploadTransportProps {
   disabled?:boolean;
   readOnly?:boolean;
   accept?:string;
   maxFileSize?:number;
   maxTotalSize?:number;
   beforeUpload?:UploadBeforeUpload;
-  customRequest?:UploadCustomRequest;
+  request?:(
+    file:UploadFileItem,
+    context:{
+      signal:AbortSignal;
+      onProgress:(percent:number,event?:ProgressEvent)=>void;
+    },
+  )=>Promise<{url?:string;thumbnailUrl?:string;[key:string]:unknown}|void>;
   onRejected?:(files:UploadRejectedFile[])=>void;
   onProgress?:(file:UploadFileItem,event:UploadProgressEvent)=>void;
   onSuccess?:(file:UploadFileItem)=>void;
@@ -28,15 +32,25 @@ interface Attempt {
   originalUrl?:string;
   prepared?:File;
   reservedSize?:number;
-  request?:UploadRequest;
+  controller?:AbortController;
 }
 function matchesSource(attempt: Attempt, item: UploadFileItem) {
   return item.file
     ? item.file === attempt.original || item.file === attempt.prepared
     : attempt.original === undefined && item.url === attempt.originalUrl;
 }
-function stop(request?:UploadRequest) {
-  try {request?.abort?.();} catch { /* The attempt has already been detached. */ }
+function toProgressEvent(percent:number,rawEvent?:ProgressEvent):UploadProgressEvent {
+  if(rawEvent){
+    if((rawEvent as UploadProgressEvent).percent!==percent){
+      try {Object.assign(rawEvent,{percent});}
+      catch {Object.defineProperty(rawEvent,"percent",{value:percent,configurable:true});}
+    }
+    return rawEvent as UploadProgressEvent;
+  }
+  return Object.assign(
+    new ProgressEvent("progress",{lengthComputable:true,loaded:percent,total:100}),
+    {percent},
+  );
 }
 
 export function useUploadRequests(queue:Queue,props:UploadTransportProps & {canInteract?: () => boolean}) {
@@ -47,7 +61,7 @@ export function useUploadRequests(queue:Queue,props:UploadTransportProps & {canI
   function detach(uid:string) {
     const attempt=attempts.current.get(uid);
     attempts.current.delete(uid);
-    stop(attempt?.request);
+    try {attempt?.controller?.abort();} catch { /* The attempt has already been detached. */ }
   }
   useLayoutEffect(()=>{
     state.current={queue,props};
@@ -91,7 +105,6 @@ export function useUploadRequests(queue:Queue,props:UploadTransportProps & {canI
     const attempt:Attempt={original:file.file,originalUrl:file.url};
     attempts.current.set(file.uid,attempt);
     let item=file;
-    let dispatched=false;
     let completed=false;
     function queuedItem() {
       return state.current.queue.getFiles().find(entry =>
@@ -100,11 +113,37 @@ export function useUploadRequests(queue:Queue,props:UploadTransportProps & {canI
     function current() {
       if (mounted.current && attempts.current.get(file.uid) === attempt) return queuedItem();
     }
-    function settle(status:"error"|"success",payload?:unknown) {
-      if(!current())return;
+    function settle(
+      status:"error"|"success",
+      payload?:unknown,
+      extra?:{url?:string;thumbnailUrl?:string},
+    ) {
+      const latestItem=current();
+      if(!latestItem)return;
       completed=true;
       attempts.current.delete(file.uid);
-      const fields=status==="success"?{status,percent:100,response:payload}:{status,percent:0,error:payload};
+      if(extra?.url!==undefined && !item.file)attempt.originalUrl=extra.url;
+      const clearMirroredThumb=Boolean(
+        status==="success" &&
+        extra?.url &&
+        !extra?.thumbnailUrl &&
+        latestItem.thumbnailUrl &&
+        latestItem.thumbnailUrl===latestItem.url,
+      );
+      const fields:Partial<UploadFileItem>=status==="success"
+        ? {
+            status,
+            percent:100,
+            response:payload,
+            error:undefined,
+            ...(extra?.url ? {url:extra.url} : {}),
+            ...(extra?.thumbnailUrl
+              ? {thumbnailUrl:extra.thumbnailUrl}
+              : clearMirroredThumb
+                ? {thumbnailUrl:undefined}
+                : {}),
+          }
+        : {status,percent:0,error:payload};
       state.current.queue.patch(file.uid,fields);
       const updated = queuedItem();
       // Publishing the queue update can synchronously start a replacement attempt.
@@ -136,7 +175,7 @@ export function useUploadRequests(queue:Queue,props:UploadTransportProps & {canI
       state.current.queue.patch(file.uid,{...transformed,status:"uploading",percent:0,error:undefined});
       if(!current())return;
       const transport=state.current.props;
-      if (blocked() || !(transport.action || transport.customRequest)) {
+      if (blocked() || !transport.request) {
         const latest=state.current.queue.getFiles().find(entry=>entry.uid===file.uid);
         if(latest?.status==="uploading"){
           const original=attempt.prepared && latest.file===attempt.prepared
@@ -146,35 +185,45 @@ export function useUploadRequests(queue:Queue,props:UploadTransportProps & {canI
         }
         return;
       }
-      const send=transport.customRequest ?? uploadRequest;
-      dispatched=true;
-      const request=await send({
-        action:transport.action,method:transport.method ?? "post",name:transport.name ?? "file",
-        headers:transport.headers,data:transport.data,withCredentials:!!transport.withCredentials,isSuccessResponse:transport.isSuccessResponse,
-        file:item,onSuccess:response=>settle("success",response),onError:error=>settle("error",error),
-        onProgress:event=>{
-          if(!current())return;
-          state.current.queue.patch(file.uid,{status:"uploading",percent:event.percent});
-          const updated = current();
-          if (!blocked() && updated?.status === "uploading" && Object.is(updated.percent, event.percent))
-            notifyService(globalThis.document, state.current.props.onProgress, {...updated}, event);
-        },
-      });
-      if(request) {
-        if(current())attempt.request=request;
-        else if(!completed)stop(request);
+      const controller=new AbortController();
+      attempt.controller=controller;
+      const onProgress=(percent:number,rawEvent?:ProgressEvent)=>{
+        if(!current() || controller.signal.aborted)return;
+        const numeric=Number.isFinite(percent) ? percent : 0;
+        const nextPercent=Math.min(100,Math.max(0,numeric));
+        const progressEvent=toProgressEvent(nextPercent,rawEvent);
+        state.current.queue.patch(file.uid,{status:"uploading",percent:nextPercent});
+        const updated = current();
+        if (!blocked() && updated?.status === "uploading" && Object.is(updated.percent, nextPercent))
+          notifyService(globalThis.document, state.current.props.onProgress, {...updated}, progressEvent);
+      };
+      let result:{url?:string;thumbnailUrl?:string;[key:string]:unknown}|void;
+      try {
+        result=await Promise.resolve().then(()=>transport.request!(item,{signal:controller.signal,onProgress}));
+      } catch(requestError) {
+        if(!current() || controller.signal.aborted)return;
+        settle("error",requestError);
+        return;
       }
-      return;
-    } catch(error) {settle("error",error);}
-    finally {
-      if(attempts.current.get(file.uid)===attempt &&
-        (!dispatched || !current()))
-        detach(file.uid);
+      if(!current() || controller.signal.aborted)return;
+      const record=result && typeof result==="object" ? (result as Record<string,unknown>) : undefined;
+      const resolvedUrl=typeof record?.url==="string" && record.url.trim().length>0 ? record.url : undefined;
+      const resolvedThumb=typeof record?.thumbnailUrl==="string" && record.thumbnailUrl.trim().length>0 ? record.thumbnailUrl : undefined;
+      settle("success",result,{url:resolvedUrl,thumbnailUrl:resolvedThumb});
+    } catch(error) {
+      settle("error",error);
+    } finally {
+      if(attempts.current.get(file.uid)===attempt) {
+        attempts.current.delete(file.uid);
+        if(!completed) {
+          try {attempt.controller?.abort();} catch { /* ignore */ }
+        }
+      }
     }
   }
   async function submit(file?:UploadFileItem) {
     const {queue,props}=state.current;
-    if(blocked() || !(props.action || props.customRequest))return;
+    if(blocked() || !props.request)return;
     const targets=queue.getFiles().filter(item=>file ? item.uid===file.uid : ["ready","canceled","error"].includes(item.status));
     await Promise.all(targets.map(start));
   }

@@ -1,6 +1,6 @@
 ## API
 
-从 `@maple-design/ui-react/space` 导入 `Space` 及类型 `SpaceProps`、`SpaceSize`、`SpaceDirection`、`SpaceAlign`、`SpaceJustify`、`SpaceInstance`，从 `@maple-design/ui-react/space/style` 导入样式。
+从 `@maple-design/ui-react/space` 导入 `Space` 及类型 `SpaceProps`、`SpaceSize`、`SpaceInstance`，从 `@maple-design/ui-react/space/style` 导入样式。
 
 ### Space Props
 
@@ -10,8 +10,8 @@
 | --- | --- | --- | --- |
 | `size` | 间距尺寸：支持预设档位、像素数值、CSS 长度，或按 `[行间距, 列间距]` 传入长度二元组。 | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| number \| string \| [number \| string, number \| string]` | `'md'` |
 | `direction` | 主轴排列方向：横向按行或纵向按列。 | `'row' \| 'column'` | `'row'` |
-| `align` | 交叉轴对齐方式。 | `SpaceAlign` | 横排 `'center'`，竖排 `'stretch'` |
-| `justify` | 主轴对齐方式。 | `SpaceJustify` | `'flex-start'` |
+| `align` | 交叉轴对齐方式。 | `'flex-start' \| 'flex-end' \| 'center' \| 'baseline' \| 'stretch'` | 横排 `'center'`，竖排 `'stretch'` |
+| `justify` | 主轴对齐方式。 | `'flex-start' \| 'flex-end' \| 'center' \| 'space-around' \| 'space-between' \| 'space-evenly'` | `'flex-start'` |
 | `wrap` | 是否允许子项在空间不足时换行。 | `boolean` | `false` |
 | `block` | 是否占满整行宽度；设为 `false` 时切换为行内（`inline-flex`）布局。 | `boolean` | `true` |
 
@@ -31,10 +31,7 @@
 ```ts
 import {
   Space,
-  type SpaceAlign,
-  type SpaceDirection,
   type SpaceInstance,
-  type SpaceJustify,
   type SpaceProps,
   type SpaceSize,
 } from '@maple-design/ui-react'

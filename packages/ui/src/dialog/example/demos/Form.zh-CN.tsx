@@ -23,11 +23,11 @@ export default function Form() {
         <MpForm ref={form} model={values}>
           <MpForm.Item field="name" label="姓名" rules={required}>
             <MpInput placeholder="请输入姓名" value={values.name}
-              onValueChange={name => setValues(previous => ({ ...previous, name: name ?? "" }))} />
+              onChange={name => setValues(previous => ({ ...previous, name: name ?? "" }))} />
           </MpForm.Item>
           <MpForm.Item field="email" label="邮箱" rules={required}>
             <MpInput type="email" placeholder="请输入邮箱" value={values.email}
-              onValueChange={email => setValues(previous => ({ ...previous, email: email ?? "" }))} />
+              onChange={email => setValues(previous => ({ ...previous, email: email ?? "" }))} />
           </MpForm.Item>
         </MpForm>
       </MpDialog>

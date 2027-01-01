@@ -71,28 +71,27 @@ it("uses declarative person options for selection and current or retained names"
   expect(within(view.getByRole("group",{name:"Assignee"})).getByText("Rear Adm. Grace Hopper")).toBeTruthy();
 });
 it("resolves ordered IDs from current candidates, retained selections and reactive fallbacks", () => {
-  const view = render(<PeopleSelect isLabel multiple value={["lin", "ada", "x"]} options={[ada, lin]} />);
+  const view = render(<PeopleSelect readPretty multiple value={["lin", "ada", "x"]} options={[ada, lin]} />);
   const names = () => [...view.container.querySelectorAll(".mp-people-select-person__name")].map(node => node.textContent);
   expect(names()).toEqual(["Lin Chen", "Ada Lovelace", "x"]);
-  view.rerender(<PeopleSelect isLabel multiple value={["lin", "ada", "x"]} options={[lin]} />);
+  view.rerender(<PeopleSelect readPretty multiple value={["lin", "ada", "x"]} options={[lin]} />);
   expect(names()).toEqual(["Lin Chen", "Ada Lovelace", "x"]);
-  view.rerender(<PeopleSelect isLabel multiple value={["lin", "ada"]} options={[lin]} fallbackOption={id => ({ value: id, label: "Archived " + id })} />);
+  view.rerender(<PeopleSelect readPretty multiple value={["lin", "ada"]} options={[lin]} fallbackOption={id => ({ value: id, label: "Archived " + id })} />);
   expect(names()).toEqual(["Lin Chen", "Archived ada"]);
-  view.rerender(<PeopleSelect isLabel multiple value={["lin", "ada"]} options={[lin]} fallbackOption={false} defaultText="Unknown" />);
+  view.rerender(<PeopleSelect readPretty multiple value={["lin", "ada"]} options={[lin]} fallbackOption={false} emptyText="Unknown" />);
   expect(names()).toEqual(["Lin Chen", "Unknown"]);
-  view.rerender(<PeopleSelect isLabel value={null} emptyText="Nobody" />);
+  view.rerender(<PeopleSelect readPretty value={null} emptyText="Nobody" />);
   expect(view.container.textContent).toBe("Nobody");
 });
 it("publishes IDs and keeps a controlled selection until it is accepted", () => {
-  const update = vi.fn(), change = vi.fn();
-  const view = render(<PeopleSelect editMode="direct" options={[ada, lin]} value="ada" defaultOpen onValueChange={update} onChange={change} />);
+  const change = vi.fn();
+  const view = render(<PeopleSelect editMode="direct" options={[ada, lin]} value="ada" defaultOpen onChange={change} />);
   fireEvent.click(view.getByRole("option", { name: "Lin Chen" }));
-  expect(update).toHaveBeenCalledWith("lin");
   expect(change).toHaveBeenCalledWith("lin");
   expect(view.container.querySelector(".mp-select .mp-people-select-person__name")?.textContent).toBe("Ada Lovelace");
 });
 it("renders distinct decorative contact icons with accessible button names", () => {
-  const view = render(<PeopleSelect isLabel value="ada" options={[ada]} showPhone showChat />);
+  const view = render(<PeopleSelect readPretty value="ada" options={[ada]} showPhone showChat />);
   const buttons = view.getAllByRole("button");
   expect(buttons).toHaveLength(2);
   const names = buttons.map(button => button.getAttribute("aria-label"));
@@ -107,7 +106,7 @@ it("suppresses duplicate actions and reports a rejected call with its person act
   let reject!: (error: Error) => void;
   const call = vi.fn(() => new Promise<void>((_, fail) => { reject = fail; }));
   const failure = vi.fn(), error = new Error("Offline");
-  const view = render(<PeopleSelect isLabel value="ada" options={[ada]} showPhone call={call} onActionError={failure} />);
+  const view = render(<PeopleSelect readPretty value="ada" options={[ada]} showPhone call={call} onActionError={failure} />);
   const button = view.getByRole("button", { name: "拨打电话" });
   fireEvent.click(button); fireEvent.click(button);
   expect(call).toHaveBeenCalledTimes(1);
@@ -128,7 +127,7 @@ it.each(["throw", "reject"] as const)("reports a contact error through the curre
   });
   const reportError = vi.fn();
   const draw = (onActionError: typeof previous | typeof current) =>
-    <PeopleSelect isLabel value="ada" options={[ada]} showPhone call={call} onActionError={onActionError}/>;
+    <PeopleSelect readPretty value="ada" options={[ada]} showPhone call={call} onActionError={onActionError}/>;
   vi.stubGlobal("reportError",reportError);
   try {
     const view = render(draw(previous));
@@ -152,7 +151,7 @@ it("does not notify a contact failure after that person is removed", async () =>
   let reject!: (error: Error) => void;
   const call = () => new Promise<void>((_, fail) => { reject = fail; });
   const onActionError = vi.fn();
-  const draw = (value:string) => <PeopleSelect isLabel value={value} options={[ada,lin]}
+  const draw = (value:string) => <PeopleSelect readPretty value={value} options={[ada,lin]}
     showPhone call={call} onActionError={onActionError}/>;
   const view = render(draw("ada"));
   fireEvent.click(view.getByRole("button",{name:"拨打电话"}));
@@ -303,7 +302,7 @@ it.each(["disabled", "readOnly"] as const)("refreshes labels in a %s form withou
 it("honors field empty-value overrides and always treats empty multi-selection as empty", () => {
   const field = (value: string | string[] | null, multiple = false, emptyValues?: string[]) =>
     <FormFieldContext.Provider value={{ emptyValues: ["nobody"], emptyText: "No reviewer" }}>
-      <PeopleSelect isLabel value={value} label="Unassigned" multiple={multiple} emptyValues={emptyValues} />
+      <PeopleSelect readPretty value={value} label="Unassigned" multiple={multiple} emptyValues={emptyValues} />
     </FormFieldContext.Provider>;
   const view = render(field("nobody"));
   expect(view.container.textContent).toBe("No reviewer");
@@ -317,16 +316,16 @@ it("honors field empty-value overrides and always treats empty multi-selection a
 
 
 it("applies component defaults across instances and forwards the native field name", () => {
-  PeopleSelect.setPropsDefaults({ isLabel: true, multiple: true, defaultText: "Unassigned" });
+  PeopleSelect.setPropsDefaults({ readPretty: true, multiple: true, emptyText: "Unassigned" });
   try {
     const view = render(<PeopleSelect renderRead={({ value }) => JSON.stringify(value)} />);
     expect(view.container.textContent).toBe("[]");
     view.unmount();
-    const editable = render(<PeopleSelect isLabel={false} multiple={false} name="assignee"
+    const editable = render(<PeopleSelect readPretty={false} multiple={false} name="assignee"
       editMode="direct" options={[ada]} defaultValue="ada" />);
     expect(editable.getByRole("combobox").getAttribute("name")).toBe("assignee");
   } finally {
-    PeopleSelect.setPropsDefaults({ isLabel: undefined, multiple: undefined, defaultText: undefined });
+    PeopleSelect.setPropsDefaults({ readPretty: undefined, multiple: undefined, emptyText: undefined });
   }
 });
 
@@ -390,14 +389,14 @@ it.each(["direct", "popup"] as const)("rejects old directory data during the nex
 
 it("shows unmatched people in the closed reference in model order", () => {
   const view = render(<PeopleSelect multiple editMode="popup" value={["lin", "missing", "ada"]}
-    options={[ada, lin]} fallbackOption={false} defaultText="Unavailable" />);
+    options={[ada, lin]} fallbackOption={false} emptyText="Unavailable" />);
   expect(view.container.querySelector('[role="button"][aria-haspopup="dialog"]')?.textContent).toContain("Lin Chen, Unavailable, Ada Lovelace");
   view.rerender(<PeopleSelect editMode="popup" value="missing" options={[ada, lin]}
-    label="Old name" fallbackOption={false} defaultText="Unavailable" />);
+    label="Old name" fallbackOption={false} emptyText="Unavailable" />);
   expect(view.container.querySelector('[role="button"][aria-haspopup="dialog"]')?.textContent).toContain("Unavailable");
   expect(view.container.querySelector('[role="button"][aria-haspopup="dialog"]')?.textContent).not.toContain("Old name");
   view.rerender(<PeopleSelect editMode="popup" value="missing" options={[{ value: "missing", label: "New name" }]}
-    fallbackOption={false} defaultText="Unavailable" />);
+    fallbackOption={false} emptyText="Unavailable" />);
   expect(view.container.querySelector('[role="button"][aria-haspopup="dialog"]')?.textContent).toContain("New name");
 });
 
@@ -432,7 +431,6 @@ it.each([false, true])("uses the accepted IDs for consecutive direct choices, co
     ...(controlled ? { value: ["ada"] } : { defaultValue: ["ada"] }),
   };
   const view = render(<PeopleSelect {...props} aria-label="Assignees"
-    onValueChange={next => events.push(["value", next])}
     onChange={next => events.push(["change", next])} />);
   const second = view.getByRole("option", { name: "Lin Chen" });
   const third = view.getByRole("option", { name: "Grace Hopper" });
@@ -442,7 +440,7 @@ it.each([false, true])("uses the accepted IDs for consecutive direct choices, co
     fireEvent.click(third);
   });
   const last = controlled ? ["ada", "grace"] : ["ada", "lin", "grace"];
-  expect(events).toEqual([["value", ["ada", "lin"]], ["change", ["ada", "lin"]], ["value", last], ["change", last]]);
+  expect(events).toEqual([["change", ["ada", "lin"]], ["change", last]]);
   view.rerender(<PeopleSelect {...props} aria-label="Assignees" readPretty
     renderRead={({ value }) => JSON.stringify(value)} />);
   expect(view.getByRole("group", { name: "Assignees" }).textContent)

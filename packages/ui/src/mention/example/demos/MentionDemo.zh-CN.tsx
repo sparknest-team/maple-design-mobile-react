@@ -21,7 +21,7 @@ export default function MentionDemo() {
       <p>输入 @ 选择人员；在提及旁按 Backspace 可整体删除。</p>
       <MpMention
         value={content}
-        onValueChange={setContent}
+        onChange={setContent}
         atomic
         type="textarea"
         options={people}
@@ -39,7 +39,7 @@ export default function MentionDemo() {
       <p>无候选项时输入 @xiaoming 并按回车，通过 fallback 解析姓名。</p>
       <MpMention
         value={fallbackContent}
-        onValueChange={setFallbackContent}
+        onChange={setFallbackContent}
         atomic
         options={[]}
         fallbackOption={fallbackOption}

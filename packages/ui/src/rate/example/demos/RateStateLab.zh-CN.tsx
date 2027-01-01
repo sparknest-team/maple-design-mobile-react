@@ -8,20 +8,20 @@ export default function RateStateLab() {
       <MpSpace wrap>
         <MpCheckbox
           checked={disabled}
-          onValueChange={(next) => setDisabled(next === true)}
+          onChange={(next) => setDisabled(next === true)}
         >
           disabled
         </MpCheckbox>
         <MpCheckbox
           checked={readOnly}
-          onValueChange={(next) => setReadOnly(next === true)}
+          onChange={(next) => setReadOnly(next === true)}
         >
           readonly
         </MpCheckbox>
       </MpSpace>
       <MpRate
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         disabled={disabled}
         readOnly={readOnly}
       />

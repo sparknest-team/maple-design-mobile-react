@@ -35,6 +35,7 @@ function picker(
   hosted = false,
   canInteract?: () => boolean,
   popupContainer?: string | HTMLElement | false,
+  controlledValue?: boolean,
 ) {
   const { rootProps: attrs, panelProps: options } = splitDateProps(props);
   return (
@@ -48,6 +49,7 @@ function picker(
       hosted={hosted}
       popupContainer={popupContainer}
       canInteract={canInteract}
+      controlledValue={controlledValue}
       panelRef={panelRef}
       rootAttrs={attrs}
     />
@@ -84,6 +86,7 @@ export function FieldPanel({
     hosted,
     canInteract,
     popupContainer,
+    true,
   );
 }
 

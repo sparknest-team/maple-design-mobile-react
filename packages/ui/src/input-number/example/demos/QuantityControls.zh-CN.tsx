@@ -58,49 +58,49 @@ export default function QuantityControls() {
         <MpCheckbox
           editMode="direct"
           checked={disableInput}
-          onValueChange={(next) => setDisableInput(next === true)}
+          onChange={(next) => setDisableInput(next === true)}
         >
           禁止手输
         </MpCheckbox>
         <MpCheckbox
           editMode="direct"
           checked={disableIncrement}
-          onValueChange={(next) => setDisableIncrement(next === true)}
+          onChange={(next) => setDisableIncrement(next === true)}
         >
           禁用增加
         </MpCheckbox>
         <MpCheckbox
           editMode="direct"
           checked={disableDecrement}
-          onValueChange={(next) => setDisableDecrement(next === true)}
+          onChange={(next) => setDisableDecrement(next === true)}
         >
           禁用减少
         </MpCheckbox>
         <MpCheckbox
           editMode="direct"
           checked={incrementButton}
-          onValueChange={(next) => setIncrementButton(next === true)}
+          onChange={(next) => setIncrementButton(next === true)}
         >
           显示增加
         </MpCheckbox>
         <MpCheckbox
           editMode="direct"
           checked={decrementButton}
-          onValueChange={(next) => setDecrementButton(next === true)}
+          onChange={(next) => setDecrementButton(next === true)}
         >
           显示减少
         </MpCheckbox>
         <MpCheckbox
           editMode="direct"
           checked={press}
-          onValueChange={(next) => setPress(next === true)}
+          onChange={(next) => setPress(next === true)}
         >
           开启长按
         </MpCheckbox>
       </MpSpace>
       <MpInputNumber
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         editMode="direct"
         mode="button"
         min={0}
@@ -123,7 +123,7 @@ export default function QuantityControls() {
       </p>
       <MpInputNumber
         value={approved}
-        onValueChange={setApproved}
+        onChange={setApproved}
         editMode="direct"
         mode="button"
         clearable

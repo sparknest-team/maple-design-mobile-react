@@ -53,14 +53,14 @@ export default function SearchMentionCandidates() {
       </p>
       <MpMention
         value={localValue}
-        onValueChange={setLocalValue}
+        onChange={setLocalValue}
         atomic
         options={people}
         aria-label="本地人员搜索"
       />
       <MpMention
         value={remoteValue}
-        onValueChange={setRemoteValue}
+        onChange={setRemoteValue}
         atomic
         options={searchPeople}
         minSearchLength={2}
@@ -69,7 +69,7 @@ export default function SearchMentionCandidates() {
       <p>唯一候选自动提交</p>
       <MpMention
         value={autoValue}
-        onValueChange={setAutoValue}
+        onChange={setAutoValue}
         atomic
         options={searchPeople}
         minSearchLength={2}

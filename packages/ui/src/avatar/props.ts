@@ -15,6 +15,8 @@ export const avatarProps = {
   },
   /** 图片地址 */
   imageUrl: String,
+  /** 按需获取或刷新动态签名头像地址 */
+  resolveUrl: Function,
   /** 图片替代文本 */
   alt: { type: String, default: '' },
   /** 头像宽高；数字为 px，字符串为 CSS 长度 */

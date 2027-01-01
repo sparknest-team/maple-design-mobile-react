@@ -10,12 +10,12 @@ export default function RangeWheelSteps() {
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%" }}>
       <p style={{ margin: 0 }}>小时步长 1，分钟步长 15，秒步长 10。</p>
-      <MpCheckbox checked={use12Hours} onValueChange={v => setUse12Hours(v === true)}>
+      <MpCheckbox checked={use12Hours} onChange={v => setUse12Hours(v === true)}>
         12 小时面板，模型仍为 HH:mm:ss
       </MpCheckbox>
       <MpTimeRange
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         editMode="direct"
         format="HH:mm:ss"
         use12Hours={use12Hours}

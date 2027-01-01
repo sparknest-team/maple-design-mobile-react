@@ -1,18 +1,55 @@
 import { useState } from "react";
-import { enUS, zhCN } from "@maple-design/ui-react/locale";
+import enUS from "@maple-design/ui-react/locale/en-US";
+import faIR from "@maple-design/ui-react/locale/fa-IR";
+import jaJP from "@maple-design/ui-react/locale/ja-JP";
+import zhCN from "@maple-design/ui-react/locale/zh-CN";
+import zhTW from "@maple-design/ui-react/locale/zh-TW";
 
-const messages = { "en-US": enUS, "zh-CN": zhCN };
+const messages = {
+  "zh-CN": zhCN,
+  "en-US": enUS,
+  "zh-TW": zhTW,
+  "ja-JP": jaJP,
+  "fa-IR": faIR,
+};
+
+const options = [
+  { code: "zh-CN", label: "简体中文 (zh-CN)" },
+  { code: "en-US", label: "English (en-US)" },
+  { code: "zh-TW", label: "繁體中文 (zh-TW)" },
+  { code: "ja-JP", label: "日本語 (ja-JP)" },
+  { code: "fa-IR", label: "فارسی (fa-IR · RTL)" },
+] as const;
 
 export default function LocaleSwitchDemo() {
-  const [english, setEnglish] = useState(false);
+  const [activeCode, setActiveCode] = useState<(typeof options)[number]["code"]>("zh-CN");
+  const activeDir = activeCode === "fa-IR" ? "rtl" : "ltr";
 
   return (
-    <MpSpace direction="column" align="flex-start" size="sm" block>
-      <MpButton aria-pressed={english} onClick={() => setEnglish(value => !value)}>
-        为提示使用英文
-      </MpButton>
-      <MpLocaleProvider locale={english ? "en-US" : "zh-CN"} messages={messages}>
-        <MpAlert closable status="success">配送偏好已保存。</MpAlert>
+    <MpSpace direction="column" size="sm" block>
+      <MpSpace wrap size="xs">
+        {options.map((item) => (
+          <MpButton
+            key={item.code}
+            size="sm"
+            status={activeCode === item.code ? "primary" : "default"}
+            variant={activeCode === item.code ? "default" : "outline"}
+            aria-pressed={activeCode === item.code}
+            onClick={() => setActiveCode(item.code)}
+          >
+            {item.label}
+          </MpButton>
+        ))}
+      </MpSpace>
+
+      <MpLocaleProvider locale={activeCode} messages={messages} dir={activeDir}>
+        <MpSpace direction="column" size="sm" block>
+          <MpAlert closable status="info">
+            当前子树语言：{activeCode}（阅读方向：{activeDir.toUpperCase()}），仅作用于此容器内部组件。
+          </MpAlert>
+          <MpPagination total={86} showTotal simple />
+          <MpEmpty />
+        </MpSpace>
       </MpLocaleProvider>
     </MpSpace>
   );

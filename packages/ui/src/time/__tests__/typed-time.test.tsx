@@ -7,8 +7,7 @@ afterEach(cleanup);
 
 it.each(["single", "range"] as const)("leaves the %s panel and draft intact during IME key events", kind => {
   const change = vi.fn(), confirm = vi.fn();
-  const update = vi.fn();
-  const props = {onValueChange: update, editMode: "direct" as const, format: "HH:mm", inputEditable: true, defaultOpen: true,
+  const props = {editMode: "direct" as const, format: "HH:mm", inputEditable: true, defaultOpen: true,
     onChange: change, onConfirm: confirm};
   const view = render(kind === "single" ? <Time {...props} defaultValue="08:30"/> :
     <TimeRange {...props} defaultValue={["08:00","17:00"]}/>);
@@ -26,8 +25,7 @@ it.each(["single", "range"] as const)("leaves the %s panel and draft intact duri
   expect(change).not.toHaveBeenCalled();
   expect(confirm).not.toHaveBeenCalled();
   fireEvent.keyDown(input, {key:"Enter"});
-  expect(update).toHaveBeenCalledExactlyOnceWith(kind === "single" ? "18:30" : ["08:00","18:30"]);
-  expect(update).toHaveBeenCalledBefore(change);
+  expect(change).toHaveBeenCalledTimes(1);
   expect(change.mock.lastCall?.[0]).toEqual(kind === "single" ? "18:30" : ["08:00","18:30"]);
   expect(confirm).toHaveBeenCalledOnce();
   expect(view.queryByRole("dialog")).toBeNull();

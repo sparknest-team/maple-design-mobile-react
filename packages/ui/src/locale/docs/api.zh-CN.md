@@ -1,8 +1,8 @@
 ## API
 
-从 `@maple-design/ui-react/locale` 导入 `Locale`、各内置语言包及词典管理方法。
+推荐从 `@maple-design/ui-react/locale/<lang>` 单语种子路径按需导入内置语言包（或从 `@maple-design/ui-react/locale` 导入 `Locale`、各内置语言包及词典管理方法）。
 
-组件库内置导出 `zhCN`、`enUS`、`zhTW`、`zhHK`、`jaJP` 和 `faIR` 六套语言包；初始默认已注册并选中简体中文（`"zh-CN"`）。如需仅为局部子树切换组件文案与阅读方向，请使用 `LocaleProvider`。
+组件库内置导出 `zhCN`、`enUS`、`zhTW`、`zhHK`、`jaJP` 和 `faIR` 六套语言包（分别对应 `@maple-design/ui-react/locale/zh-CN`、`en-US`、`zh-TW`、`zh-HK`、`ja-JP`、`fa-IR` 子路径）；单组件默认仅内置自身的简体中文文案切片，聚合入口初始默认已注册并选中简体中文（`"zh-CN"`）。如需仅为局部子树切换组件文案与阅读方向，请使用 `LocaleProvider`。
 
 ### Locale Methods
 

@@ -10,7 +10,7 @@ Import the named `ActionSheet` component and callable `showActionSheet` service 
 | `defaultOpen` | Initial visibility in uncontrolled mode. | `boolean` | `false` |
 | `actions` | Readonly list of action items. Action clicks during the exit animation are ignored. | `readonly ActionSheetItem[]` | `[]` |
 | `closeOnClickAction` | Requests closure after `onSelect` if the same opening remains active. If the callback closes and reopens the sheet, the new opening stays active. | `boolean` | `true` |
-| `beforeClose` | Synchronous or asynchronous close guard returning a boolean or Promise, or invoking `done`. | `PopupBeforeClose` | - |
+| `beforeClose` | Synchronous or asynchronous close guard returning a boolean or Promise, or invoking `done`. | `PopupProps['beforeClose']` | - |
 | `swipeToClose` | Allows closing the sheet with a downward swipe from the title area. | `boolean` | `false` |
 | `swipeThreshold` | Downward swipe travel threshold in pixels required to close. | `number` | `40` |
 | `overlay` | Whether to render the backdrop overlay. | `boolean` | `true` |

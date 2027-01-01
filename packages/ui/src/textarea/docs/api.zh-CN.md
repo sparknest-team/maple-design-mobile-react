@@ -46,14 +46,13 @@
 | --- | --- | --- |
 | `prefix` | `ReactNode` | 字段前置内容节点。 |
 | `suffix` | `ReactNode` | 字段后置内容节点。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空按钮内容。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义清空按钮内容。 |
 | `renderRead` | `(value: string \| null, text: string) => ReactNode` | 自定义 `readPretty` 阅读态展示内容。 |
 
 ### Textarea Events
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | 文本值请求更新时触发，接收更新后的值。 |
 | `onChange` | `(value: string \| null, event: SyntheticEvent<HTMLElement>) => void` | 文本值变化时触发，接收组件值与合成事件。 |
 | `onCommit` | `(value: string \| null, event: SyntheticEvent<HTMLElement>) => void` | 编辑提交完成时触发，接收组件值与合成事件。 |
 | `onInput` | `(event: FormEvent<HTMLTextAreaElement>) => void` | 原生多行 `<textarea>` 输入事件对应的 React 回调。 |

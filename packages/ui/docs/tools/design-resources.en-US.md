@@ -20,6 +20,6 @@ Sketch library containing the 100+ vector icons shipped in `@maple-design/icons-
 
 | Resource | Documentation | Purpose |
 | --- | --- | --- |
-| Four-layer semantic tokens | [Design Tokens and CSS Variables](doc:guide/design-tokens) | Reference `--mp-sys-color-*`, spacing, corner radius, typography, and shared archetypes |
+| Four-layer semantic tokens | [Design Tokens and CSS Variables](doc:guide/design-tokens) | Consult `--mp-sys-color-*`, spacing, corner radius, typography, and shared archetypes |
 | Brand presets & seed generator | [Theme Customization](doc:themes) | Align brand palettes with `Themes.default`, `Themes.firefly`, or `Themes.fromSeed` |
 | Container & form keylines | [Container & Form Alignment](doc:guide/style/alignment) | Match the `16px` surface inset scale and `flush` full-bleed list contract |

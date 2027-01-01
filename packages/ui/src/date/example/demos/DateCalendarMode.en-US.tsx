@@ -28,7 +28,7 @@ export default function DateCalendarMode() {
             { label: "Column wheel (picker)", value: "picker" },
           ]}
           value={mode}
-          onValueChange={next => {
+          onChange={next => {
             if (next === "scroll" || next === "page" || next === "line" || next === "picker") setMode(next);
           }}
         />
@@ -39,7 +39,7 @@ export default function DateCalendarMode() {
           editMode="direct"
           aria-label="Include time"
           value={showTime}
-          onValueChange={next => setShowTime(next === true)}
+          onChange={next => setShowTime(next === true)}
         />
         {mode === "picker" && (
           <>
@@ -48,7 +48,7 @@ export default function DateCalendarMode() {
               editMode="direct"
               aria-label="Hide year column"
               value={hideYear}
-              onValueChange={next => setHideYear(next === true)}
+              onChange={next => setHideYear(next === true)}
             />
           </>
         )}
@@ -67,7 +67,7 @@ export default function DateCalendarMode() {
         format={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
         valueFormat={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
         value={current}
-        onValueChange={setCurrent}
+        onChange={setCurrent}
         placeholder="Open the date panel"
         clearable
       />
@@ -79,7 +79,7 @@ export default function DateCalendarMode() {
         format={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
         valueFormat={showTime ? "YYYY-MM-DD HH:mm" : "YYYY-MM-DD"}
         value={current}
-        onValueChange={setCurrent}
+        onChange={setCurrent}
         disableConfirm={false}
       />
     </MpSpace>

@@ -5,7 +5,7 @@ export default function DemoCustomClearIcon() {
   return (
     <MpInput
       value={customClearValue}
-      onValueChange={(next) => setCustomClearValue(next ?? "")}
+      onChange={(next) => setCustomClearValue(next ?? "")}
       clearable
       placeholder="可清除文本"
       renderClearIcon={({ clear, buttonProps }) => (

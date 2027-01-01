@@ -15,13 +15,13 @@ export default function LoadingIndicator() {
         <MpFormItem label="加载状态 / Loading">
           <MpSwitch
             value={busy}
-            onValueChange={(next) => setBusy(next === true)}
+            onChange={(next) => setBusy(next === true)}
           />
         </MpFormItem>
         <MpFormItem label="默认指示器 / Default">
           <MpSelect
             value={value}
-            onValueChange={setValue}
+            onChange={setValue}
             loading={busy}
             options={options}
             editMode="direct"
@@ -31,7 +31,7 @@ export default function LoadingIndicator() {
         <MpFormItem label="底部加载线 / Line">
           <MpSelect
             value={value}
-            onValueChange={setValue}
+            onChange={setValue}
             loading={busy}
             options={options}
             editMode="direct"
@@ -41,7 +41,7 @@ export default function LoadingIndicator() {
         <MpFormItem label="多选动作 / Multiple actions">
           <MpSelect
             value={selected}
-            onValueChange={setSelected}
+            onChange={setSelected}
             loading={busy}
             options={options}
             multiple

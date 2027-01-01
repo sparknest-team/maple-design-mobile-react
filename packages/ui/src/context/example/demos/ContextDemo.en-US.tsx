@@ -16,7 +16,7 @@ export default function RipplePreference() {
   }
   return (
     <div>
-      <MpCheckbox checked={enabled} onValueChange={(next) => change(next === true)}>
+      <MpCheckbox checked={enabled} onChange={(next) => change(next === true)}>
         Enable ripple effects
       </MpCheckbox>
       <MpButton>Preview ripple</MpButton>

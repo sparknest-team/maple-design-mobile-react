@@ -1,4 +1,4 @@
-引导用户按照流程完成任务的导航条。进度由 `modelValue` 控制，**从 1 起计**（与 Pagination / PC 端一致）。
+引导用户按照流程完成任务的导航条。进度由 `value` 控制，**索引从 0 起计**（默认圆圈编号仍从 1 开始展示）。
 
 ## 基础示例
 
@@ -16,7 +16,7 @@
 
 ### 类型与状态对比
 
-四种类型共享当前步骤和状态。先点击步骤或选择 1–3，再切换 wait、process、finish、error，观察 default、arrow、dot、navigation 同步更新；status 改变当前节点的语义状态，不改变步骤序号。标题与描述按页面语言显示，方便在手机宽度内对比。
+四种类型共享当前步骤和状态。先点击步骤或选择 0–2，再切换 wait、process、finish、error，观察 default、arrow、dot、navigation 同步更新；status 改变当前节点的语义状态，不改变步骤索引。标题与描述按页面语言显示，方便在手机宽度内对比。
 
 <details>
 <summary>配置说明与使用限制</summary>
@@ -43,6 +43,6 @@ contentPlacement 统一的是方位词汇和拼写，不要求所有组件开放
 
 ### 可切换
 
-当前步骤由从 1 开始的序号决定。即使状态为 error，该步骤仍是当前项。
+当前步骤由从 0 开始的索引决定。即使状态为 error，该步骤仍是当前项。
 
 <demo src="../example/demos/StepsControlledNavigation.zh-CN.tsx"></demo>

@@ -1,6 +1,8 @@
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import Table, { type TableCellElementRenderer } from "../index";
+import Table, { type TableProps } from "../index";
+
+type CellElementRenderer = NonNullable<TableProps["renderCellElement"]>;
 
 afterEach(cleanup);
 
@@ -14,7 +16,7 @@ const columns = [
     { title: "Units", dataIndex: "units" },
   ] },
 ];
-const renderCellElement: TableCellElementRenderer = ({ record, column, props }) => (
+const renderCellElement: CellElementRenderer = ({ record, column, props }) => (
   <td {...props} data-custom-cell={record.key + ":" + column.dataIndex} />
 );
 
@@ -37,7 +39,7 @@ it("retains merged cells, content renderers, operation cells, summary cells and 
 });
 
 it("lets a virtual cell override its own header references while keeping the generated row positions", () => {
-  const custom: TableCellElementRenderer = scope => <td {...scope.props}
+  const custom: CellElementRenderer = scope => <td {...scope.props}
     headers={scope.column.dataIndex === "depot" ? scope.props.headers?.split(" ").at(-1) : scope.props.headers} />;
   const view = render(<Table columns={columns} data={rows} pagination={false}
     virtualListProps={{ height: 30, buffer: 0, estimatedSize: 30, fixedSize: true }}

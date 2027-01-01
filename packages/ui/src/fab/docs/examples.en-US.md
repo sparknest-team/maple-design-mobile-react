@@ -34,7 +34,7 @@ When importing on demand, also import `@maple-design/ui-react/fab/style`, or use
 
 ### Trigger Method
 
-<demo src="../example/demos/FabTrigger.en-US.tsx"></demo>
+<demo src="../example/demos/TriggerMode.en-US.tsx"></demo>
 
 ### Action Menu Popup Direction
 

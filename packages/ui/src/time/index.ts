@@ -19,11 +19,11 @@ export type { TimePanelPresentationProps, TimeWheelPresentationProps, TimePopupP
 export type { TimeSuffixIconSlotProps } from "./TimeOpenTrigger";
 
 export type TimeEmits = Pick<TimeProps,
-  "onValueChange" | "onChange" | "onSelect" | "onClear" | "onClick" | "onFocus" | "onBlur" | "onOpenChange" | "onConfirm"
+  "onChange" | "onSelect" | "onClear" | "onClick" | "onFocus" | "onBlur" | "onOpenChange" | "onConfirm"
 >;
 export type TimeSlots = Pick<TimeProps,
   "prefix" | "suffix" | "renderSelected" | "renderSuffixIcon" | "renderClearIcon" |
   "renderRead" | "renderExtra" | "renderActions"
 >;
-export type TimePickerEmits = Pick<TimePickerProps, "onSelect" | "onValueChange" | "onChange" | "onConfirm">;
+export type TimePickerEmits = Pick<TimePickerProps, "onSelect" | "onChange" | "onConfirm">;
 export type TimePickerSlots = Pick<TimePickerProps, "renderActions" | "renderExtra">;

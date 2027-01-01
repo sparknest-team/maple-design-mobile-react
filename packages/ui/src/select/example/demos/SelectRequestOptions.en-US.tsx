@@ -33,7 +33,7 @@ export default function SelectRequestOptions() {
     <MpSpace direction="column">
       <MpSelect
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         options={request}
         filterable
         onLoadError={() => setError("Load failed")}

@@ -1,6 +1,6 @@
 ## API
 
-Import `ThemeProvider` and types `ThemeProviderProps`, `ThemeProviderDefaults`, `StyleVars`, `StyleVarName`, `ThemeProviderMode`, `ThemeProviderTheme`, `ThemeProviderInstance` from `@maple-design/ui-react/theme-provider`, and load `@maple-design/ui-react/theme-provider/style` when importing styles per component.
+Import `ThemeProvider` and types `ThemeProviderProps`, `ThemeProviderDefaults`, `StyleVars`, `StyleVarName`, `ThemeProviderTheme`, `ThemeProviderInstance` from `@maple-design/ui-react/theme-provider`, and load `@maple-design/ui-react/theme-provider/style` when importing styles per component.
 
 ### ThemeProvider Props
 
@@ -39,7 +39,6 @@ import {
   type StyleVars,
   type ThemeProviderDefaults,
   type ThemeProviderInstance,
-  type ThemeProviderMode,
   type ThemeProviderProps,
   type ThemeProviderTheme,
 } from '@maple-design/ui-react'
@@ -48,8 +47,7 @@ import {
 ```ts
 export type StyleVarName = `--mp-${string}` | `mp${Capitalize<string>}`
 export type StyleVars = Record<StyleVarName, string>
-export type ThemeProviderMode = "light" | "dark"
-export type ThemeProviderTheme = ThemeProviderMode | StyleVars
+export type ThemeProviderTheme = "light" | "dark" | StyleVars
 export type ThemeProviderInstance = HTMLElement
 ```
 

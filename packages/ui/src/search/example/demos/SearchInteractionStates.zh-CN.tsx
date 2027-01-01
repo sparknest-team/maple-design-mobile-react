@@ -9,20 +9,20 @@ export default function SearchInteractionStates() {
       <MpSpace wrap>
         <MpCheckbox
           checked={disabled}
-          onValueChange={(next) => setDisabled(Boolean(next))}
+          onChange={(next) => setDisabled(Boolean(next))}
         >
           disabled
         </MpCheckbox>
         <MpCheckbox
           checked={readonly}
-          onValueChange={(next) => setReadonly(Boolean(next))}
+          onChange={(next) => setReadonly(Boolean(next))}
         >
           readonly
         </MpCheckbox>
       </MpSpace>
       <MpSearch
         value={squareValue}
-        onValueChange={setSquareValue}
+        onChange={setSquareValue}
         placeholder="搜索"
         shape="rounded"
         disabled={disabled}

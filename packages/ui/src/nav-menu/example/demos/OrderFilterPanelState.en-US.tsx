@@ -14,7 +14,7 @@ export default function OrderFilterPanelState() {
     <MpSpace direction="column" style={{ width: "100%" }}>
       <MpSpace>
         <span>Unmount on close</span>
-        <MpSwitch value={unmountOnClose} onValueChange={v => setUnmountOnClose(v === true)} aria-label="Unmount on close" />
+        <MpSwitch value={unmountOnClose} onChange={v => setUnmountOnClose(v === true)} aria-label="Unmount on close" />
         <MpButton onClick={() => menu.current?.close()}>Close current panel</MpButton>
       </MpSpace>
       <MpNavMenu ref={menu} mode="horizontal" aria-label="Panel state menu">

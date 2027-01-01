@@ -39,14 +39,12 @@ import {
   ProgressGroup,
   type ProgressGroupInstance,
   type ProgressGroupItem,
-  type ProgressGroupMode,
   type ProgressGroupOrientation,
   type ProgressGroupProps,
 } from '@maple-design/ui-react'
 ```
 
 ```ts
-export type ProgressGroupMode = "line" | "circle"
 export type ProgressGroupOrientation = "horizontal" | "vertical"
 export type ProgressGroupInstance = HTMLDivElement
 ```

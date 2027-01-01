@@ -21,7 +21,7 @@ export default function DeliveryRegion() {
 }
 ```
 
-受控滚轮可将选中值数组传给 `value`，将其更新函数传给 `onValueChange`。选项确定时，`onChange` 先收到选中值、索引和选项。可用 `PickerEmits` 声明事件，用 `PickerSlots` 声明自定义工具栏内容。
+受控滚轮可将选中值数组传给 `value`，将其更新函数传给 `onChange`。选项确定时，`onChange` 先收到选中值、索引和选项。可用 `PickerEmits` 声明事件，用 `PickerSlots` 声明自定义工具栏内容。
 
 外部保持同一个 `value` 数组时，滚轮保留当前候选值。传入新的 `value` 数组时同步滚轮。确认和取消都返回当前候选值。调整 `optionHeight`、`optionCount` 或 `columnsCount` 会停止滚动并保留仍可见的列，布局调整不会额外触发值变更。
 

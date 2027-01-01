@@ -15,20 +15,20 @@ export default function DateTextEntry() {
         aria-label="Enter date"
         editMode="direct"
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         format="DD/MM/YYYY"
         min="2025-01-10"
         max="2025-01-25"
         inputEditable={!panelOnly}
       />
       <p>Model: {String(value ?? "")}</p>
-      <MpSwitch editMode="direct" aria-label="Panel-only selection" value={panelOnly} onValueChange={(next) => setPanelOnly(next === true)} />
+      <MpSwitch editMode="direct" aria-label="Panel-only selection" value={panelOnly} onChange={(next) => setPanelOnly(next === true)} />
       <p>Panel-only selection: {String(panelOnly)}</p>
       <MpDateRange
         aria-label="Enter date range"
         editMode="direct"
         value={range}
-        onValueChange={setRange}
+        onChange={setRange}
         format="DD/MM/YYYY"
         disabled={[true, false]}
         inputEditable={!panelOnly}

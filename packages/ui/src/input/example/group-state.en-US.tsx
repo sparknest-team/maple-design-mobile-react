@@ -30,7 +30,7 @@ export default function DemoGroupState() {
         <MpInputGroupLabel>https://</MpInputGroupLabel>
         <MpInput
           value={domain}
-          onValueChange={(next) => setDomain(next ?? "")}
+          onChange={(next) => setDomain(next ?? "")}
           placeholder="Domain"
           clearable
         />
@@ -44,7 +44,7 @@ export default function DemoGroupState() {
       >
         <MpInput
           value={first}
-          onValueChange={(next) => setFirst(next ?? "")}
+          onChange={(next) => setFirst(next ?? "")}
           placeholder="Inherit group state"
           clearable
         />
@@ -65,7 +65,7 @@ export default function DemoGroupState() {
         <MpInputGroupLabel>Password</MpInputGroupLabel>
         <MpInputPassword
           value={password}
-          onValueChange={(next) => setPassword(next ?? "")}
+          onChange={(next) => setPassword(next ?? "")}
           placeholder="Password toggle inherits disabled"
           clearable
         />

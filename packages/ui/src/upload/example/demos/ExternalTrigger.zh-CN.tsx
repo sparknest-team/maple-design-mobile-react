@@ -25,7 +25,7 @@ export default function ExternalTrigger() {
     <MpSpace direction="column">
       <MpForm>
         <MpFormItem label="按钮位置">
-          <MpRadioGroup value={position} aria-label="按钮位置" onValueChange={(next) => setPosition(String(next ?? 'before'))}>
+          <MpRadioGroup value={position} aria-label="按钮位置" onChange={(next) => setPosition(String(next ?? 'before'))}>
             <MpRadio value="before">列表之前</MpRadio>
             <MpRadio value="after">列表之后</MpRadio>
           </MpRadioGroup>
@@ -36,7 +36,7 @@ export default function ExternalTrigger() {
         ref={uploaderRef}
         key="files"
         value={files}
-        onValueChange={setFiles}
+        onChange={setFiles}
         listType="picture"
         multiple
         showUploadButton={false}

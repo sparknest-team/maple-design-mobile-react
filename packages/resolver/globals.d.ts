@@ -67,6 +67,8 @@ declare global {
   const MpListItem: typeof import("@maple-design/ui-react/list")["_ListItemComponent"];
   const MpLoading: typeof import("@maple-design/ui-react/loading")["_LoadingComponent"];
   const MpLocaleProvider: typeof import("@maple-design/ui-react/locale-provider")["_LocaleProviderComponent"];
+  const MpMap: typeof import("@maple-design/ui-react/map")["_MapComponent"];
+  const MpMapSelect: typeof import("@maple-design/ui-react/map")["_MapSelectComponent"];
   const MpMention: typeof import("@maple-design/ui-react/mention")["_MentionComponent"];
   const MpMenu: typeof import("@maple-design/ui-react/menu")["_MenuComponent"];
   const MpMenuOption: typeof import("@maple-design/ui-react/menu")["_MenuOptionComponent"];

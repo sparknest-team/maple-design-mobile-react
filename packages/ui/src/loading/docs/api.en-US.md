@@ -49,12 +49,10 @@ import {
   type LoadingOverlayProps,
   type LoadingProps,
   type LoadingSize,
-  type LoadingType,
 } from '@maple-design/ui-react'
 ```
 
 ```ts
-export type LoadingType = "circle" | "wave" | "cube" | "rect" | "disappear"
 export type LoadingSize = ComponentSize | number
 export type LoadingInstance = HTMLDivElement
 ```

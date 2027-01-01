@@ -3,6 +3,8 @@ import { Textarea } from "../../textarea";
 import { InputNumber } from "../../input-number";
 import { FormItem } from "../../form";
 import { createRef } from "react";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import {
   act,
   cleanup,
@@ -75,6 +77,29 @@ it("separates readonly and loading from emptiness, composition, and multiline hi
   expect(screen.queryByRole("button")).toBeNull();
   rerender(view(false));
   expect(screen.getByRole("button")).toBeTruthy();
+});
+
+it("suppresses focus class, floating hint, and hover/focus border rules when disabled or readOnly", () => {
+  const styles = readFileSync(resolve(__dirname, "../style/field-decorator.less"), "utf8");
+  expect(styles).toContain("&--variant-outline:where(:hover):not(&--disabled):not(&--readonly) &__border-state");
+  expect(styles).toContain("&&--variant-outline&--focus:not(&--disabled):not(&--readonly) > &__border-state");
+  expect(styles).toContain("&&--variant-outline:focus-within:not(&--disabled):not(&--readonly) > &__border-state");
+  expect(styles).toContain("&&--variant-filled&--focus:not(&--disabled):not(&--readonly)");
+  expect(styles).toContain("&&--variant-standard:focus-within:not(&--disabled):not(&--readonly) > &__border-state");
+  expect(styles).toContain("&&--focus:not(&--disabled):not(&--readonly) &__placeholder");
+
+  const { container, rerender } = render(
+    <FieldDecorator hint placeholder="Name" focused readOnly />,
+  );
+  const root = container.firstElementChild!;
+  expect(root.className).not.toContain("--focus");
+  expect(root.className).not.toContain("--floating");
+  rerender(<FieldDecorator hint placeholder="Name" focused disabled />);
+  expect(root.className).not.toContain("--focus");
+  expect(root.className).not.toContain("--floating");
+  rerender(<FieldDecorator hint placeholder="Name" focused />);
+  expect(root.className).toContain("--focus");
+  expect(root.className).toContain("--floating");
 });
 
 it("applies configured defaults to standalone shells and keeps explicit props authoritative", () => {

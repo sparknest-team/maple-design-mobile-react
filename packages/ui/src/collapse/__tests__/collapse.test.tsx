@@ -6,11 +6,10 @@ import { afterEach, expect, it, vi } from "vitest";
 import { Collapse, CollapseItem, type CollapseInstance } from "../index";
 afterEach(cleanup);
 
-it("publishes the proposed names before the change event for headers and toggleAll", () => {
+it("publishes the proposed names with the change event for headers and toggleAll", () => {
   const api = createRef<CollapseInstance>();
   const events: Array<[string, Array<string | number>, string?]> = [];
   render(<Collapse ref={api} value={[1]}
-    onValueChange={names=>events.push(["value",names])}
     onChange={(names,event)=>events.push(["change",names,event.type])}>
     <Collapse.Item name={1} title="First">One</Collapse.Item>
     <Collapse.Item name="second" title="Second">Two</Collapse.Item>
@@ -19,8 +18,8 @@ it("publishes the proposed names before the change event for headers and toggleA
   fireEvent.keyDown(second, {key:"Enter"});
   act(()=>api.current!.toggleAll({expand:"inverse"}));
   expect(events).toEqual([
-    ["value",[1,"second"]],["change",[1,"second"],"keydown"],
-    ["value",["second"]],["change",["second"],"change"],
+    ["change",[1,"second"],"keydown"],
+    ["change",["second"],"change"],
   ]);
   expect(second.getAttribute("aria-expanded")).toBe("false");
 });

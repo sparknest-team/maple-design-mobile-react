@@ -158,11 +158,10 @@ Picker 滚轮打开时会为缺失的端点建立候选草稿，摘要同步显�
 
 字段和独立 Picker 都可直接传入非空 `shortcuts`。点击操作区的闪电按钮展开快捷范围，选择后点击确认提交。
 
-在字段上监听 `onPickerValueUpdate` 并回写 `pickerValue`，即可控制日历显示的月份。翻页只更新视口。
+在字段上监听 `onPickerValueChange` 并回写 `pickerValue`，即可控制日历显示的月份。翻页只更新视口。
 
 | 事件 | 说明 | 参数 |
 | --- | --- | --- |
-| `onPickerValueUpdate` | 请求日历视口更新 | `value: DateSelection` |
 | `onPickerValueChange` | 视口请求及展示通知 | `value, date(s), formatted text(s)` |
 | `onSelectShortcut` | 接受的原快捷项对象 | `shortcut: DateShortcut` |
 
@@ -190,7 +189,7 @@ Picker 滚轮打开时会为缺失的端点建立候选草稿，摘要同步显�
 
 ### 快捷选项与日历视口
 
-`DateRangePicker` 同样支持 `shortcuts`、`previewShortcut`、`pickerValue` / `defaultPickerValue`。范围视口包含两个日期，锁定端点不能被快捷项改变；预览不提交。事件为 `onPickerValueUpdate`、`onPickerValueChange(value, dates, texts)`、`onSelectShortcut(shortcut)`。详见 [Date 日期](/zh-CN/components/date/) 的快捷选项示例；`DateRange` 字段直接接收这些属性并触发相应回调。
+`DateRangePicker` 同样支持 `shortcuts`、`previewShortcut`、`pickerValue` / `defaultPickerValue`。范围视口包含两个日期，锁定端点不能被快捷项改变；预览不提交。事件为 `onPickerValueChange`、`onPickerValueChange(value, dates, texts)`、`onSelectShortcut(shortcut)`。详见 [Date 日期](/zh-CN/components/date/) 的快捷选项示例；`DateRange` 字段直接接收这些属性并触发相应回调。
 
 ### 当前端点选择
 
@@ -214,7 +213,7 @@ import type { DateRangePopupOptions } from '@maple-design/ui-react/date-range'
 
 通过 `openTriggerTarget` 独立控制打开区域；`icon` 模式下点击、聚焦和输入不会自动展开。`inputEditable` 仍负责是否可编辑。右侧按钮、显式键盘展开和受控 `open` 可打开面板。
 
-<demo src="../example/demos/OpenTriggerTarget.zh-CN.tsx"></demo>
+<demo src="../example/demos/TriggerTarget.zh-CN.tsx"></demo>
 
 ### 编辑草稿中的清空
 

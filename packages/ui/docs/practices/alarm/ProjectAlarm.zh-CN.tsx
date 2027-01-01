@@ -118,7 +118,7 @@ export default function ProjectAlarm() {
     <MpSpace direction="column" block size="md">
       <MpNoticeBar status="danger" text="P0 紧急告警：虹桥站 2 号枪线过温，请左滑卡片立即接单处置。" />
 
-      <MpTabs value={tab} tabListAriaLabel="工单状态" hideContent onValueChange={(val) => setTab(String(val))}>
+      <MpTabs value={tab} tabListAriaLabel="工单状态" hideContent onChange={(val) => setTab(String(val))}>
         <MpTabPane name="all" title="全部工单" />
         <MpTabPane name="open" title="待办处理" />
         <MpTabPane name="done" title="已恢复" />
@@ -195,7 +195,7 @@ export default function ProjectAlarm() {
                         aria-label="协同转派"
                         value={assignee}
                         options={engineers}
-                        onValueChange={(val) => setAssignee(String(val ?? "吴甲明"))}
+                        onChange={(val) => setAssignee(String(val ?? "吴甲明"))}
                       />
                       <MpButton size="xs" variant="outline" onClick={transferTicket}>
                         转派
@@ -217,7 +217,7 @@ export default function ProjectAlarm() {
                       value={note}
                       variant="standard"
                       placeholder="输入现场处置措施"
-                      onValueChange={(val) => setNote(val ?? "")}
+                      onChange={(val) => setNote(val ?? "")}
                     />
                   </MpFormItem>
                 </MpForm>

@@ -10,7 +10,7 @@ export default function SavedTicketQueries() {
   return (
     <MpSearch
       value={historyValue}
-      onValueChange={setHistoryValue}
+      onChange={setHistoryValue}
       placeholder="搜索"
       recentSearches={recentSearches}
       showAction

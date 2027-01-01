@@ -33,7 +33,7 @@ export default function FormSelectionSummary() {
             clearable
             options={options}
             aria-label="选择器内联已选项示例"
-            onValueChange={(v) => setValues((prev) => ({ ...prev, inlineSelect: toStrings(v) }))}
+            onChange={(v) => setValues((prev) => ({ ...prev, inlineSelect: toStrings(v) }))}
           />
         </MpFormItem>
         <MpFormItem label="选择器 · 弹层" field="popupSelect">
@@ -44,7 +44,7 @@ export default function FormSelectionSummary() {
             clearable
             options={options}
             aria-label="选择器弹层已选项示例"
-            onValueChange={(v) => setValues((prev) => ({ ...prev, popupSelect: toStrings(v) }))}
+            onChange={(v) => setValues((prev) => ({ ...prev, popupSelect: toStrings(v) }))}
           />
         </MpFormItem>
         <MpFormItem label="级联选择器 · 内联" field="inlineCascader">
@@ -55,7 +55,7 @@ export default function FormSelectionSummary() {
             clearable
             options={options}
             aria-label="级联选择器内联已选项示例"
-            onValueChange={(v) => setValues((prev) => ({ ...prev, inlineCascader: v }))}
+            onChange={(v) => setValues((prev) => ({ ...prev, inlineCascader: v }))}
           />
         </MpFormItem>
         <MpFormItem label="级联选择器 · 弹层" field="popupCascader">
@@ -66,7 +66,7 @@ export default function FormSelectionSummary() {
             clearable
             options={options}
             aria-label="级联选择器弹层已选项示例"
-            onValueChange={(v) => setValues((prev) => ({ ...prev, popupCascader: v }))}
+            onChange={(v) => setValues((prev) => ({ ...prev, popupCascader: v }))}
           />
         </MpFormItem>
       </MpForm>

@@ -19,7 +19,7 @@ const initialLogs = [
 ];
 
 export default function ProjectDetail({ listHref }: { listHref?: string } = {}) {
-  const [step, setStep] = useState(2);
+  const [step, setStep] = useState(1);
   const [checks, setChecks] = useState(initialChecks);
   const [logs, setLogs] = useState(initialLogs);
 
@@ -38,8 +38,8 @@ export default function ProjectDetail({ listHref }: { listHref?: string } = {}) 
       Message.warning("请先勾选完成全部现场安全核验项");
       return;
     }
-    if (step < 3) {
-      setStep(3);
+    if (step < 2) {
+      setStep(2);
       setLogs((prev) => [{ time: "刚刚", text: "现场确认签收完毕，电池包已入站上架" }, ...prev]);
       Message.success("已完成入站签收");
     }
@@ -52,8 +52,8 @@ export default function ProjectDetail({ listHref }: { listHref?: string } = {}) 
           title="电池跨仓调拨流转单详情"
           showBack={false}
           extra={
-            <MpTag color={step === 3 ? "green" : "brand"} size="sm">
-              {step === 3 ? "已入站签收" : "待现场核验"}
+            <MpTag color={step === 2 ? "green" : "brand"} size="sm">
+              {step === 2 ? "已入站签收" : "待现场核验"}
             </MpTag>
           }
           footer={
@@ -70,7 +70,7 @@ export default function ProjectDetail({ listHref }: { listHref?: string } = {}) 
 
       <MpSection title="流转阶段进度">
         <MpCard>
-          <MpSteps orientation="vertical" modelValue={step} status={step === 3 ? "finish" : "process"}>
+          <MpSteps orientation="vertical" value={step} status={step === 2 ? "finish" : "process"}>
             <MpStep description="上海嘉定中心仓已完成出库扫码与装车">调拨单立项与出库复检</MpStep>
             <MpStep description="接收站工程师核对 BMS 状态、铅封与随车单据">到达场站现场安全核验</MpStep>
             <MpStep description="确认签收并同步更新换电站可用电池台账">场站入库签收与上架</MpStep>
@@ -92,7 +92,7 @@ export default function ProjectDetail({ listHref }: { listHref?: string } = {}) 
           <MpTabPane name="checks" title="现场安全核验清单">
             {checks.map((item) => (
               <MpCell key={item.id} border>
-                <MpCheckbox checked={item.done} onValueChange={(v) => toggleItem(item.id, Boolean(v))}>
+                <MpCheckbox checked={item.done} onChange={(v) => toggleItem(item.id, Boolean(v))}>
                   {item.label}
                 </MpCheckbox>
               </MpCell>
@@ -111,8 +111,8 @@ export default function ProjectDetail({ listHref }: { listHref?: string } = {}) 
       </MpCard>
 
       <MpSafeArea edges={["bottom"]}>
-        <MpButton status="primary" variant="default" block disabled={step >= 3} onClick={advance}>
-          {step >= 3 ? "已完成场站入库签收" : "确认核验通过并入站签收"}
+        <MpButton status="primary" variant="default" block disabled={step >= 2} onClick={advance}>
+          {step >= 2 ? "已完成场站入库签收" : "确认核验通过并入站签收"}
         </MpButton>
       </MpSafeArea>
     </MpSpace>

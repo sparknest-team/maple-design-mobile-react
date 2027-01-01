@@ -17,7 +17,7 @@ export default function GroupDeclarations() {
   return <div style={{ ...sectionStyle, display: "grid", gap: 24 }}>
     <section style={sectionStyle} data-comparison-scene="radio-group">
       <h4 style={headingStyle}>单选框组</h4>
-      <MpRadio.Group value={selected} onValueChange={setSelected}>
+      <MpRadio.Group value={selected} onChange={setSelected}>
         <MpRadio value={0}>吃饭</MpRadio>
         <MpRadio value={1}>睡觉</MpRadio>
       </MpRadio.Group>
@@ -25,7 +25,7 @@ export default function GroupDeclarations() {
     </section>
     <section style={sectionStyle} data-comparison-scene="radio-group-options">
       <h4 style={headingStyle}>选项式 API</h4>
-      <MpRadio.Group value={optionValues} onValueChange={setOptionValues} options={options} />
+      <MpRadio.Group value={optionValues} onChange={setOptionValues} options={options} />
       <div style={{ marginTop: 10 }}>当前的值: {optionValues}</div>
     </section>
   </div>;

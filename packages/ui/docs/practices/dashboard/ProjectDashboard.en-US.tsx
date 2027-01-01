@@ -46,7 +46,7 @@ export default function ProjectDashboard({ detailHref }: { detailHref?: (id: str
   }
 
   return (
-    <MpPullRefresh value={refreshing} onValueChange={setRefreshing} onRefresh={onRefresh}>
+    <MpPullRefresh value={refreshing} onChange={setRefreshing} onRefresh={onRefresh}>
       <MpSpace direction="column" block size="md">
         <MpNoticeBar
           status="info"
@@ -63,7 +63,7 @@ export default function ProjectDashboard({ detailHref }: { detailHref?: (id: str
             { label: "East Region", value: "east" },
             { label: "South Region", value: "south" },
           ]}
-          onValueChange={(val) => setRegion(val as typeof region)}
+          onChange={(val) => setRegion(val as typeof region)}
         />
 
         <MpGrid cols={2} colGap={12} rowGap={12}>

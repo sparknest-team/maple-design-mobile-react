@@ -16,26 +16,26 @@ export default function FieldStates() {
       <MpSpace wrap>
         <MpCheckbox
           checked={disabled}
-          onValueChange={(next) => setDisabled(Boolean(next))}
+          onChange={(next) => setDisabled(Boolean(next))}
         >
           disabled
         </MpCheckbox>
         <MpCheckbox
           checked={readonly}
-          onValueChange={(next) => setReadonly(Boolean(next))}
+          onChange={(next) => setReadonly(Boolean(next))}
         >
           readonly
         </MpCheckbox>
         <MpCheckbox
           checked={danger}
-          onValueChange={(next) => setDanger(Boolean(next))}
+          onChange={(next) => setDanger(Boolean(next))}
         >
           danger
         </MpCheckbox>
       </MpSpace>
       <MpAutoComplete
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         options={options}
         clearable
         disabled={disabled}

@@ -4,7 +4,7 @@
 
 ### Time Props
 
-字段只要显式传入 `value` 属性即进入受控模式（即使值为 `undefined`）；非受控用法请省略 `value` 并设置 `defaultValue`。直输模式下，若 `emptyValue` 工厂函数或 `onClear` 同步替换值、禁用字段或卸载组件，本次清空会被取消；原生 `fieldset` 禁用时会关闭直输时间面板并丢弃未提交草稿（首个 `legend` 内的控件遵循原生例外）；空间受限时直输弹层内部可滚动并保持底部操作区可见。取消弹层编辑会终止滚轮动画并丢弃尚未发布的草稿选值；启用 `hideDisabledOptions` 隐藏禁用项后，滚轮保留键盘焦点且仍合法的当前值保持选中。
+传入已定义的 `value`（`value !== undefined`，受控空值可用 `null`）即进入受控模式；非受控用法请省略 `value` 并设置 `defaultValue`。直输模式下，若 `emptyValue` 工厂函数或 `onClear` 同步替换值、禁用字段或卸载组件，本次清空会被取消；原生 `fieldset` 禁用时会关闭直输时间面板并丢弃未提交草稿（首个 `legend` 内的控件遵循原生例外）；空间受限时直输弹层内部可滚动并保持底部操作区可见。取消弹层编辑会终止滚轮动画并丢弃尚未发布的草稿选值；启用 `hideDisabledOptions` 隐藏禁用项后，滚轮保留键盘焦点且仍合法的当前值保持选中。
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@
 | `suffix` | `ReactNode` | 字段后置附加内容节点。 |
 | `renderSelected` | `() => ReactNode` | 自定义字段内已选时间值的展示内容。 |
 | `renderSuffixIcon` | `(scope: TimeSuffixIconSlotProps) => ReactNode` | 自定义尾部时间触发图标。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空按钮图标。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义清空按钮图标。 |
 | `renderRead` | `(scope: { value: TimeModelValue; text: string }) => ReactNode` | 自定义 `readPretty` 纯阅读态展示内容。 |
 | `renderExtra` | `() => ReactNode` | 自定义时间面板底部附加说明区。 |
 | `renderActions` | `(actions: TimePickerActions) => ReactNode` | 自定义面板底部操作栏，可通过 `actions.canConfirm` 控制确认按钮禁用态。 |
@@ -64,7 +64,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: TimeModelValue) => void` | 时间模型值提交更新时触发。 |
 | `onChange` | `(value: TimeModelValue, date: Date \| undefined) => void` | 已提交的时间值发生变化时触发。 |
 | `onSelect` | `(value: string, date: Date) => void` | 面板滚轮滚动产生草稿选择时触发。 |
 | `onConfirm` | `(value: string, date: Date) => void` | 有效确认时间选择时触发。 |
@@ -82,7 +81,7 @@
 
 ### TimePicker Props
 
-独立面板 `TimePicker`（同 `Time.Picker`）在显式传入 `value={undefined}` 时同样保持受控空值状态。`ref`（类型 `TimePickerInstance`）指向面板根 `HTMLDivElement`。
+独立面板 `TimePicker`（同 `Time.Picker`）在 `value !== undefined` 时进入受控模式（受控空值可传 `""` 或 `null`）。`ref`（类型 `TimePickerInstance`）指向面板根 `HTMLDivElement`。
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
@@ -116,7 +115,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: string) => void` | 时间模型提交变更时触发。 |
 | `onSelect` | `(value: string, date: Date) => void` | 滚轮草稿选择变化时触发。 |
 | `onChange` | `(value: string, date: Date) => void` | 已提交值发生改变时触发。 |
 | `onConfirm` | `(value: string, date: Date) => void` | 确认提交有效时间时触发。 |

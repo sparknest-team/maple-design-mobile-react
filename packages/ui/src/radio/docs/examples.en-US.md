@@ -50,7 +50,7 @@ Radio groups inherit source `dir`. Horizontal keys follow visible direction in R
 
 ### Group state and readonly
 
-A defined `value` is controlled: rejected updates do not change the selection. `defaultValue` initializes uncontrolled state only. Only Group triggers `onValueChange -> onChange(value, event?)` and notifies FormItem once; children do not duplicate these notifications.
+A defined `value` is controlled: rejected updates do not change the selection. `defaultValue` initializes uncontrolled state only. Only Group triggers `onChange -> onChange(value, event?)` and notifies FormItem once; children do not duplicate these notifications.
 
 Native checked values, ARIA state and selection styles stay synchronized with the model. A rejected group selection restores both the previous and clicked inputs; label, Enter and Space activation each propose one update.
 
@@ -70,7 +70,7 @@ Supports `variant="capsule"`, `variant="enclosed"`, and `variant="outline"`. Rad
 
 Radio accepts `string`, `number`, `boolean` or `null`; `null` means unselected. Selecting an already selected radio does not deselect it; the parent can clear it with `null`.
 
-Use `defaultValue` only to initialize uncontrolled state. Rejected controlled proposals preserve the current selection. The callback order is `onValueChange -> onChange(value, event?)`; imperative calls have no native event.
+Use `defaultValue` only to initialize uncontrolled state. Rejected controlled proposals preserve the current selection. The callback order is `onChange -> onChange(value, event?)`; imperative calls have no native event.
 
 Methods are `select()`, `focus(options?)` and `blur()`. Disabled controls cannot select or focus; readonly controls can focus but cannot change value. Enter on keydown and Space on keyup activate only the local control. Repeated Enter is ignored; blur/deactivation cancels pending Space activation.
 

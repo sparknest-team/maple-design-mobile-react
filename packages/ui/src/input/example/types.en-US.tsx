@@ -9,31 +9,31 @@ export default function DemoTypes() {
     <MpSpace direction="column" size={[12, 0]}>
       <MpInput
         value={textValue}
-        onValueChange={(next) => setTextValue(next ?? "")}
+        onChange={(next) => setTextValue(next ?? "")}
         type="text"
         placeholder="Enter text"
       />
       <MpInput
         value={numberValue}
-        onValueChange={(next) => setNumberValue(next ?? "")}
+        onChange={(next) => setNumberValue(next ?? "")}
         type="number"
         placeholder="Enter a number"
       />
       <MpInput
         value={telValue}
-        onValueChange={(next) => setTelValue(next ?? "")}
+        onChange={(next) => setTelValue(next ?? "")}
         type="tel"
         placeholder="Enter phone number"
       />
       <MpInput
         value={emailValue}
-        onValueChange={(next) => setEmailValue(next ?? "")}
+        onChange={(next) => setEmailValue(next ?? "")}
         type="email"
         placeholder="Enter your email"
       />
       <MpInput
         value={passwordValue}
-        onValueChange={(next) => setPasswordValue(next ?? "")}
+        onChange={(next) => setPasswordValue(next ?? "")}
         type="password"
         placeholder="Enter password"
       />

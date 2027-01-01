@@ -52,7 +52,7 @@ An item joins its enclosing group by default. Set `disabled={false}`, `readOnly=
 
 Pass `uninjectGroupContext` on the first render for an item that manages its selection independently and inherits state directly from the form. Membership is determined at mount. To switch modes, change the item’s React `key` to remount it.
 
-Use `onValueChange` to update the controlled value. It receives the proposed value before `onChange`.
+Use `onChange` to update the controlled value. It receives the proposed value before `onChange`.
 
 ## Read-only and asynchronous options
 

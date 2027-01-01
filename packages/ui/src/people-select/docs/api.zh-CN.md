@@ -13,7 +13,7 @@
 | `multiple` | 是否开启人员多选。 | `boolean` | `false` |
 | `emptyValue` | 清空操作提交的覆盖值或工厂函数。 | `PeopleSelectValue \| (() => PeopleSelectValue)` | `undefined` |
 | `emptyValues` | 判定为未选空值的列表，优先级高于外层 `Form.Item` 与 `Form`。 | `readonly unknown[]` | - |
-| `options` | 人员记录数组（含 `value`、`label`、`avatar`、`mobile`、`disabled`）或接收 `(query, { signal })` 的异步加载函数。 | `readonly PeopleSelectOption[] \| PeopleSelectOptionsLoader` | `undefined` |
+| `options` | 人员记录数组（含 `value`、`label`、`avatar`、`mobile`、`disabled`）或接收 `(query, { signal })` 的异步加载函数。 | `readonly PeopleSelectOption[] \| ((query: string, context: { signal: AbortSignal }) => readonly PeopleSelectOption[] \| Promise<readonly PeopleSelectOption[]>)` | `undefined` |
 | `filterable` | 是否允许输入关键字搜索人员。 | `boolean` | `true` |
 | `filterOption` | 控制本地候选过滤；使用远程加载函数时默认由数据源自行过滤。 | `boolean \| ((query: string, option: SelectOptionData) => boolean)` | - |
 | `caseSensitive` | 本地过滤是否区分大小写。 | `boolean` | `false` |
@@ -21,8 +21,6 @@
 | `searchDelay` | 搜索通知与远程目录请求的防抖毫秒数。 | `number` | `500` |
 | `fallbackOption` | 目录缺少已选人员 ID 时的回显策略，可传入函数提供完整回退人员对象。 | `boolean \| ((value: string) => PeopleSelectOption)` | `true` |
 | `label` | 单选未命中目录时的静态回退标签文本。 | `string` | - |
-| `defaultText` | 只读或标签态无选中人员时的默认占位文本。 | `string` | `'-'` |
-| `isLabel` | 是否仅以人员名片/标签模式展示，不渲染编辑输入框。 | `boolean` | `false` |
 | `showAvatar` | 是否在人员项中显示头像。 | `boolean` | `true` |
 | `showPhone` | 是否在人员展示项旁显示拨号操作按钮。 | `boolean` | `false` |
 | `showChat` | 是否在人员展示项旁显示发起聊天操作按钮。 | `boolean` | `false` |
@@ -51,7 +49,7 @@
 | `renderOption` | `(person: PeopleSelectOption) => ReactNode` | 自定义候选人员行内容。 |
 | `renderLabel` | `(person: PeopleSelectOption) => ReactNode` | 自定义已选人员标签内容。 |
 | `renderActions` | `(scope: { person: PeopleSelectOption; disabled: boolean }) => ReactNode` | 自定义人员名片右侧联系操作区内容。 |
-| `renderRead` | `(scope: PeopleSelectReadSlotProps) => ReactNode` | 自定义阅读态或 `isLabel` 展示内容，接收 `{ value, person, people, text }`。 |
+| `renderRead` | `(scope: PeopleSelectReadSlotProps) => ReactNode` | 自定义阅读态展示内容，接收 `{ value, person, people, text }`。 |
 
 ### PeopleSelect Events
 
@@ -59,7 +57,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: PeopleSelectValue) => void` | 已选人员值提交更新时触发。 |
 | `onChange` | `(value: PeopleSelectValue) => void` | 已选人员值变化时触发，接收更新后的值。 |
 | `onOpenChange` | `(open: boolean) => void` | 菜单或弹层展开状态变化时触发。 |
 | `onSearch` | `(query: string) => void` | 搜索词防抖生效时触发。 |
@@ -89,10 +86,8 @@ import {
   type PeopleSelectFallbackOption,
   type PeopleSelectInstance,
   type PeopleSelectOption,
-  type PeopleSelectOptionsLoader,
   type PeopleSelectProps,
   type PeopleSelectReadSlotProps,
-  type PeopleSelectRenderActions,
   type PeopleSelectSlots,
   type PeopleSelectValue,
 } from '@maple-design/ui-react'
@@ -100,10 +95,8 @@ import {
 
 ```ts
 export type PeopleSelectValue = string | string[] | null
-export type PeopleSelectOptionsLoader = OptionsLoader<PeopleSelectOption>
 export type PeopleSelectAction = (person: PeopleSelectOption) => void | Promise<unknown>
 export type PeopleSelectFallbackOption = boolean | ((value: string) => PeopleSelectOption)
-export type PeopleSelectRenderActions = (scope: PeopleSelectActionSlotProps) => ReactNode
 ```
 
 ## CSS Variables

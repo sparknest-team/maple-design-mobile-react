@@ -51,7 +51,7 @@ export default function GrowthAnimation() {
           <MpSelect
             aria-label="动画起点"
             value={origin}
-            onValueChange={next => setOrigin(Number(next))}
+            onChange={next => setOrigin(Number(next))}
           >
             <MpOption value={0} label="0%" />
             <MpOption value={20} label="20%" />
@@ -61,7 +61,7 @@ export default function GrowthAnimation() {
           <MpSelect
             aria-label="动画时长"
             value={duration}
-            onValueChange={next => setDuration(Number(next))}
+            onChange={next => setDuration(Number(next))}
           >
             <MpOption value={800} label="800 ms" />
             <MpOption value={1600} label="1600 ms" />

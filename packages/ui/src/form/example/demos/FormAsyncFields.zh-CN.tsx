@@ -146,7 +146,7 @@ export default function FormAsyncFields() {
             id={`${id}-name`}
             value={model.name}
             editMode="direct"
-            onValueChange={(v) => setModel((prev) => ({ ...prev, name: v ?? "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, name: v ?? "" }))}
           />
         </MpFormItem>
         <MpFormItem
@@ -161,7 +161,7 @@ export default function FormAsyncFields() {
             id={`${id}-code`}
             value={model.code}
             editMode="direct"
-            onValueChange={(v) => setModel((prev) => ({ ...prev, code: v ?? "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, code: v ?? "" }))}
           />
         </MpFormItem>
         <MpButton htmlType="submit">原生异步提交</MpButton>

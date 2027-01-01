@@ -11,14 +11,14 @@ export default function TimeRangePanelDemo() {
 
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%" }}>
-      <MpCheckbox checked={immediate} onValueChange={v => setImmediate(v === true)}>Commit without confirmation</MpCheckbox>
-      <MpCheckbox checked={hideDisabled} onValueChange={v => setHideDisabled(v === true)}>Hide disabled hours (00–07)</MpCheckbox>
-      <MpCheckbox checked={readOnly} onValueChange={v => setReadOnly(v === true)}>Read only (draft cannot be submitted)</MpCheckbox>
+      <MpCheckbox checked={immediate} onChange={v => setImmediate(v === true)}>Commit without confirmation</MpCheckbox>
+      <MpCheckbox checked={hideDisabled} onChange={v => setHideDisabled(v === true)}>Hide disabled hours (00–07)</MpCheckbox>
+      <MpCheckbox checked={readOnly} onChange={v => setReadOnly(v === true)}>Read only (draft cannot be submitted)</MpCheckbox>
       <MpButton variant="outline" onClick={() => setValue(["11:00", "20:00"])}>Replace value externally</MpButton>
       <MpTimeRangePicker
         value={value}
         format="HH:mm"
-        onValueChange={setValue}
+        onChange={setValue}
         disableConfirm={immediate}
         readOnly={readOnly}
         hideDisabledOptions={hideDisabled}

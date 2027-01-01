@@ -1,7 +1,6 @@
 export {Table, Table as default, Table as _TableComponent} from "./Table";
 export type {TableProps, TableInstance} from "./Table";
-export type { TableBodyRenderer, TableCellElementRenderer, TableRowRenderer } from "./types";
-export type { TableHeadRenderer, TableHeaderCellElementProps, TableHeaderCellElementRenderer } from "./types";
+export type { TableHeaderCellElementProps } from "./types";
 export {TableColumn, TableColumn as _TableColumnComponent} from "./TableColumn";
 export type {TableColumnProps, TableColumnInstance} from "./TableColumn";
 export {Thead, Thead as _TheadComponent, Tbody, Tbody as _TbodyComponent, Tr, Tr as _TrComponent,

@@ -4,7 +4,7 @@ import type { StepStatus } from "@maple-design/ui-react/steps";
 const statuses: StepStatus[] = ["wait", "process", "finish", "error"];
 
 export default function StepsControlledNavigation() {
-  const [current, setCurrent] = useState(1);
+  const [current, setCurrent] = useState(0);
   const [status, setStatus] = useState<StepStatus>("process");
   return (
     <>
@@ -13,15 +13,15 @@ export default function StepsControlledNavigation() {
         style={{ marginBottom: 16 }}
         options={statuses}
         value={status}
-        onValueChange={(value) => setStatus(value as StepStatus)}
+        onChange={(value) => setStatus(value as StepStatus)}
       />
       <MpSteps
         aria-label="订单步骤"
-        modelValue={current}
+        value={current}
         status={status}
         contentPlacement="bottom"
         changeable
-        onValueChange={setCurrent}
+        onChange={setCurrent}
       >
         <MpSteps.Step title="步骤1" description="这是描述信息" />
         <MpSteps.Step title="步骤2" description="这是描述信息" />

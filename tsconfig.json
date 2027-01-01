@@ -228,6 +228,9 @@
       "@maple-design/ui-react/people-select": [
         "./packages/ui/src/people-select/index.ts"
       ],
+      "@maple-design/ui-react/map": [
+        "./packages/ui/src/map/index.ts"
+      ],
       "@maple-design/ui-react/select": [
         "./packages/ui/src/select/index.ts"
       ],
@@ -314,6 +317,42 @@
       ],
       "@maple-design/ui-react/locale": [
         "./packages/ui/src/locale/index.ts"
+      ],
+      "@maple-design/ui-react/locale/zh-CN": [
+        "./packages/ui/src/locale/zh-cn/index.ts"
+      ],
+      "@maple-design/ui-react/locale/zh-cn": [
+        "./packages/ui/src/locale/zh-cn/index.ts"
+      ],
+      "@maple-design/ui-react/locale/en-US": [
+        "./packages/ui/src/locale/en-us/index.ts"
+      ],
+      "@maple-design/ui-react/locale/en-us": [
+        "./packages/ui/src/locale/en-us/index.ts"
+      ],
+      "@maple-design/ui-react/locale/zh-TW": [
+        "./packages/ui/src/locale/zh-tw/index.ts"
+      ],
+      "@maple-design/ui-react/locale/zh-tw": [
+        "./packages/ui/src/locale/zh-tw/index.ts"
+      ],
+      "@maple-design/ui-react/locale/zh-HK": [
+        "./packages/ui/src/locale/zh-hk/index.ts"
+      ],
+      "@maple-design/ui-react/locale/zh-hk": [
+        "./packages/ui/src/locale/zh-hk/index.ts"
+      ],
+      "@maple-design/ui-react/locale/ja-JP": [
+        "./packages/ui/src/locale/ja-jp/index.ts"
+      ],
+      "@maple-design/ui-react/locale/ja-jp": [
+        "./packages/ui/src/locale/ja-jp/index.ts"
+      ],
+      "@maple-design/ui-react/locale/fa-IR": [
+        "./packages/ui/src/locale/fa-ir/index.ts"
+      ],
+      "@maple-design/ui-react/locale/fa-ir": [
+        "./packages/ui/src/locale/fa-ir/index.ts"
       ],
       "@maple-design/ui-react/lazy": [
         "./packages/ui/src/lazy/index.ts"
@@ -503,6 +542,9 @@
       ],
       "@maple-design/ui-react/people-select/style": [
         "./packages/ui/src/people-select/style/index.ts"
+      ],
+      "@maple-design/ui-react/map/style": [
+        "./packages/ui/src/map/style/index.ts"
       ],
       "@maple-design/ui-react/select/style": [
         "./packages/ui/src/select/style/index.ts"

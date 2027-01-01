@@ -63,9 +63,6 @@ In `direction="column"` layout, control floating expansion via `floating`. After
 import {
   Card,
   type CardDirection,
-  type CardFit,
-  type CardFooterAlign,
-  type CardHeadingLevel,
   type CardInstance,
   type CardProps,
   type CardSize,
@@ -76,10 +73,7 @@ import {
 ```ts
 export type CardVariant = (typeof cardVariants)[number]
 export type CardSize = ComponentSize
-export type CardHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
 export type CardDirection = (typeof cardDirections)[number]
-export type CardFooterAlign = "start" | "center" | "end"
-export type CardFit = "fill" | "contain" | "cover" | "none" | "scale-down"
 export type CardInstance = HTMLDivElement
 ```
 

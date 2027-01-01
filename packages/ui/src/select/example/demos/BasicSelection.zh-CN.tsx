@@ -7,7 +7,7 @@ export default function BasicSelection() {
     <MpFormItem layout="vertical" hideLabel>
       <MpSelect
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         aria-label="基础单选示例"
         clearable
         variant="standard"

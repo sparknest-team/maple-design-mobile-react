@@ -22,7 +22,7 @@ export default function InputDefaultValue() {
         editMode="direct"
         defaultValue={seed}
         aria-label="Uncontrolled input"
-        onValueChange={(next) => {
+        onChange={(next) => {
           setLastUpdate(next);
           setUpdateCount((n) => n + 1);
         }}
@@ -33,7 +33,7 @@ export default function InputDefaultValue() {
       </p>
       <p role="status">
         {" "}
-        onValueChange × {updateCount}; last emitted value ={" "}
+        onChange × {updateCount}; last emitted value ={" "}
         <code>
           {lastUpdate === null ? "(none)" : JSON.stringify(lastUpdate)}
         </code>
@@ -54,7 +54,7 @@ export default function InputDefaultValue() {
         {" "}
         Try typing, then change defaultValue: the current text stays. Remount to
         read the latest defaultValue. Initialization never emits
-        onValueChange.{" "}
+        onChange.{" "}
       </p>
       <p>
         2. Controlled: value is the source of truth. Its initial empty string
@@ -62,7 +62,7 @@ export default function InputDefaultValue() {
       </p>
       <MpInput
         value={controlled}
-        onValueChange={setControlled}
+        onChange={setControlled}
         editMode="direct"
         defaultValue="This default is ignored"
         aria-label="Controlled input"

@@ -53,7 +53,7 @@ export default function ReadAsyncMentions() {
       </p>
       <MpMention
         value={content}
-        onValueChange={setContent}
+        onChange={setContent}
         atomic
         type="textarea"
         options={searchPeople}

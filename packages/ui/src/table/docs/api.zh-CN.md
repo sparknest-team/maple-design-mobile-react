@@ -68,11 +68,11 @@ React `Activity` 隐藏表格时，尚未完成的子行异步加载失效；恢
 | `renderDragHandleIcon` | `() => ReactNode` | 自定义拖拽手柄列图标。 |
 | `renderCell` | `(scope: CellScope) => ReactNode` | 全局自定义数据单元格内容。 |
 | `renderSummaryCell` | `(scope: CellScope) => ReactNode` | 自定义汇总行单元格内容。 |
-| `renderHead` | `TableHeadRenderer` | 替换原生 `<thead>` 元素。 |
-| `renderBody` | `TableBodyRenderer` | 替换原生 `<tbody>` 元素。 |
-| `renderRow` | `TableRowRenderer` | 替换原生 `<tr>` 行元素。 |
-| `renderCellElement` | `TableCellElementRenderer` | 替换原生 `<td>` 数据单元格元素。 |
-| `renderHeaderCellElement` | `TableHeaderCellElementRenderer` | 替换原生 `<th>` 表头单元格元素。 |
+| `renderHead` | `TableProps['renderHead']` | 替换原生 `<thead>` 元素。 |
+| `renderBody` | `TableProps['renderBody']` | 替换原生 `<tbody>` 元素。 |
+| `renderRow` | `TableProps['renderRow']` | 替换原生 `<tr>` 行元素。 |
+| `renderCellElement` | `TableProps['renderCellElement']` | 替换原生 `<td>` 数据单元格元素。 |
+| `renderHeaderCellElement` | `TableProps['renderHeaderCellElement']` | 替换原生 `<th>` 表头单元格元素。 |
 
 ### Table Events
 
@@ -135,9 +135,7 @@ import {
   DEFAULT_EXTRA_COLUMN_WIDTH,
   getExtraColumnWidth,
   resolveExtraColumnConfig,
-  type TableBodyRenderer,
   type TableBorder,
-  type TableCellElementRenderer,
   type TableChangeExtra,
   type TableColumnData,
   type TableColumnInstance,
@@ -151,8 +149,6 @@ import {
   type TableFilterable,
   type TableFilterData,
   type TableHeaderCellElementProps,
-  type TableHeaderCellElementRenderer,
-  type TableHeadRenderer,
   type TableInstance,
   type TableLoadMore,
   type TableOperationColumn,
@@ -160,7 +156,6 @@ import {
   type TablePaginationSlotProps,
   type TableProps,
   type TableRowKey,
-  type TableRowRenderer,
   type TableRowSelection,
   type TableSortable,
   type TableVirtualListProps,

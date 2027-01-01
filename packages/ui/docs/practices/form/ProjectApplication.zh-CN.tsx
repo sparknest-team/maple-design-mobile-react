@@ -123,7 +123,7 @@ export default function ProjectApplication({
 
       {step < 3 && (
         <MpCard>
-          <MpSteps modelValue={step + 1}>
+          <MpSteps value={step}>
             <MpStep>填写资料</MpStep>
             <MpStep>周期预算</MpStep>
             <MpStep>核对提交</MpStep>
@@ -148,7 +148,7 @@ export default function ProjectApplication({
                 variant="standard"
                 placeholder="例如：虹桥站冬季勘察专项"
                 clearable
-                onValueChange={(val) => setForm({ ...form, name: val ?? "" })}
+                onChange={(val) => setForm({ ...form, name: val ?? "" })}
               />
             </MpFormItem>
             <MpFormItem label="项目负责人" required>
@@ -157,7 +157,7 @@ export default function ProjectApplication({
                 value={form.owner}
                 options={people}
                 placeholder="选择项目负责人"
-                onValueChange={(val) => setForm({ ...form, owner: String(val ?? "") })}
+                onChange={(val) => setForm({ ...form, owner: String(val ?? "") })}
               />
             </MpFormItem>
             <MpFormItem label="业务类型">
@@ -168,7 +168,7 @@ export default function ProjectApplication({
                   { label: "现场运营专项", value: "现场运营" },
                   { label: "工程研发改造", value: "工程研发" },
                 ]}
-                onValueChange={(val) => setForm({ ...form, category: String(val ?? "现场运营") })}
+                onChange={(val) => setForm({ ...form, category: String(val ?? "现场运营") })}
               />
             </MpFormItem>
           </MpForm>
@@ -197,7 +197,7 @@ export default function ProjectApplication({
                 variant="standard"
                 min={0}
                 step={1000}
-                onValueChange={(val) => setForm({ ...form, budget: Number(val ?? 0) })}
+                onChange={(val) => setForm({ ...form, budget: Number(val ?? 0) })}
               />
             </MpFormItem>
             <MpFormItem label="执行周期" required>
@@ -205,7 +205,7 @@ export default function ProjectApplication({
                 aria-label="执行周期"
                 value={form.period}
                 valueFormat="YYYY-MM-DD"
-                onValueChange={(val) =>
+                onChange={(val) =>
                   setForm({
                     ...form,
                     period: Array.isArray(val) ? val.map((v) => String(v ?? "")).filter(Boolean) : [],
@@ -238,7 +238,7 @@ export default function ProjectApplication({
             <MpCell title="业务类型" border>{form.category}</MpCell>
             <MpCell title="预算金额" border>{Number(form.budget).toLocaleString("zh-CN")} 元</MpCell>
             <MpCell title="执行周期">{form.period.join(" 至 ")}</MpCell>
-            <MpCheckbox checked={simulateFail} onValueChange={(val) => setSimulateFail(Boolean(val))}>
+            <MpCheckbox checked={simulateFail} onChange={(val) => setSimulateFail(Boolean(val))}>
               模拟户外弱网请求超时失败
             </MpCheckbox>
           </MpSpace>
@@ -285,7 +285,7 @@ export default function ProjectApplication({
             </MpButton>
           }
         >
-          <MpSteps orientation="vertical" modelValue={step + 1} status={step === 3 ? "finish" : "process"}>
+          <MpSteps orientation="vertical" value={step} status={step === 3 ? "finish" : "process"}>
             <MpStep description="录入项目全称、归属业务线与现场负责人">填写立项基础资料</MpStep>
             <MpStep description="设定专项预算总额与计划起止日期区间">配置执行周期与预算</MpStep>
             <MpStep description="只读复核关键字段，弱网失败支持原位重试">提交前汇总信息核对</MpStep>

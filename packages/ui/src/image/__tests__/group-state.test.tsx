@@ -28,27 +28,27 @@ function Gallery({
       </output>
       <button onClick={() => group.next()}>next</button>
       <button onClick={() => group.prev()}>prev</button>
-      <button onClick={() => group.open(2)}>show</button>
+      <button onClick={() => group.open(1)}>show</button>
     </ImageGroupContext.Provider>
   );
 }
 it("tracks duplicate URLs by thumbnail identity across keyed DOM reordering and removal", () => {
   const { rerender } = render(<Gallery keys={["a", "b", "c"]} />);
   fireEvent.click(screen.getByRole("button", { name: "b" }));
-  expect(screen.getByRole("status").textContent).toBe("2/same/true");
+  expect(screen.getByRole("status").textContent).toBe("1/same/true");
   rerender(<Gallery keys={["b", "c", "a"]} />);
-  expect(screen.getByRole("status").textContent).toBe("1/same/true");
+  expect(screen.getByRole("status").textContent).toBe("0/same/true");
   rerender(<Gallery keys={["c", "a"]} />);
-  expect(screen.getByRole("status").textContent).toBe("1/same/true");
+  expect(screen.getByRole("status").textContent).toBe("0/same/true");
 });
-it("preserves controlled data selection and emits one-based values, loop and open requests", () => {
+it("preserves controlled data selection and emits zero-based values, loop and open requests", () => {
   const change = vi.fn(),
     open = vi.fn();
   const { rerender } = render(
     <Gallery
       images={["a", "b"]}
       keys={["embedded"]}
-      value={1}
+      value={0}
       open={false}
       loop
       onChange={change}
@@ -57,12 +57,12 @@ it("preserves controlled data selection and emits one-based values, loop and ope
   );
   expect(screen.getByRole("img", { name: "embedded" })).toBeTruthy();
   fireEvent.click(screen.getByText("prev"));
-  expect(change.mock.calls).toEqual([[2, 1]]);
+  expect(change.mock.calls).toEqual([[1, 0]]);
   fireEvent.click(screen.getByText("show"));
   expect(open.mock.calls).toEqual([[true]]);
-  expect(screen.getByRole("status").textContent).toBe("1/a/false");
-  rerender(<Gallery images={["a", "b"]} value={2} open={true} />);
-  expect(screen.getByRole("status").textContent).toBe("2/b/true");
+  expect(screen.getByRole("status").textContent).toBe("0/a/false");
+  rerender(<Gallery images={["a", "b"]} value={1} open={true} />);
+  expect(screen.getByRole("status").textContent).toBe("1/b/true");
 });
 
 it("follows a selected DOM node moved without a parent React render", async () => {
@@ -76,5 +76,5 @@ it("follows a selected DOM node moved without a parent React render", async () =
     container.insertBefore(selected, first);
     await Promise.resolve();
   });
-  expect(screen.getByRole("status").textContent).toBe("1/same/true");
+  expect(screen.getByRole("status").textContent).toBe("0/same/true");
 });

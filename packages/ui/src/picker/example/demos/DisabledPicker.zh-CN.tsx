@@ -9,10 +9,10 @@ export default function DisabledPicker() {
 
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%" }}>
-      <MpCheckbox checked={disabled} editMode="direct" onValueChange={(next) => setDisabled(next === true)}>
+      <MpCheckbox checked={disabled} editMode="direct" onChange={(next) => setDisabled(next === true)}>
         禁用选择器
       </MpCheckbox>
-      <MpPicker value={value} onValueChange={setValue} columns={columns} disabled={disabled} toolbar={false} />
+      <MpPicker value={value} onChange={setValue} columns={columns} disabled={disabled} toolbar={false} />
       <output aria-label="选择器值">{value[0]}</output>
     </MpSpace>
   );

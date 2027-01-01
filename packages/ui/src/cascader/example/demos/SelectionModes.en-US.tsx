@@ -35,7 +35,7 @@ export default function SelectionModes() {
 
   return (
     <MpSpace direction="column" size="lg">
-      <MpCascader pathMode placeholder="Select a region" options={options} value={value} onValueChange={setValue} />
+      <MpCascader pathMode placeholder="Select a region" options={options} value={value} onChange={setValue} />
       <p role="status">Saved: {JSON.stringify(value)}</p>
     </MpSpace>
   );

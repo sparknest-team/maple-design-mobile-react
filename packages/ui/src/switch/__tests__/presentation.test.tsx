@@ -1,7 +1,7 @@
 import { createRef } from "react";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { Switch, type SwitchBeforeChange } from "../index";
+import { Switch, type SwitchProps } from "../index";
 
 import { Form, type FormInstance } from "../../form";
 
@@ -43,7 +43,7 @@ it("discards cancelled drafts and publishes the confirm event only after an acce
 
 it("locks confirmation while the switch guard is pending and clears to an explicit null draft", async () => {
   let finish: (allowed?: boolean) => void = () => {};
-  const guard: SwitchBeforeChange = (_, done) => { finish = done; };
+  const guard: NonNullable<SwitchProps["beforeChange"]> = (_, done) => { finish = done; };
   const change = vi.fn();
   render(<Switch defaultOpen editMode="popup" defaultValue="on" checkedValue="on" uncheckedValue="off"
     beforeChange={guard} clearable emptyValue={() => null} onChange={change}/>);
@@ -105,7 +105,7 @@ it("keeps the focused popup switch associated with current local form feedback",
   const field = (help?: string) => <Form ref={form} model={model}>
     <Form.Item field="alerts" label="Delivery alerts" help={help}>
       <Switch open editMode="popup" value={model.alerts} popupContainer={popup} aria-label="Delivery alerts"
-        aria-describedby={hint.id} onValueChange={publish} />
+        aria-describedby={hint.id} onChange={publish} />
     </Form.Item>
   </Form>;
   const view = render(field("Review the alert settings"), { container });

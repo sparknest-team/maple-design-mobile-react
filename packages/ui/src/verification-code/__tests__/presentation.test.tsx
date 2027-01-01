@@ -14,7 +14,6 @@ it("publishes a finished draft only after confirmation and guard acceptance", as
       ariaLabel="Code"
       editMode="popup"
       beforeCommit={() => allowed}
-      onValueChange={(n) => events.push("model " + n)}
       onChange={(n) => events.push("change " + n)}
       onFinish={(n) => events.push("finish " + n)}
     />,
@@ -44,7 +43,7 @@ it("publishes a finished draft only after confirmation and guard acceptance", as
   await act(async () => {
     fireEvent.click(confirm);
   });
-  expect(events).toEqual(["model 123", "change 123", "finish 123"]);
+  expect(events).toEqual(["change 123", "finish 123"]);
   expect(view.queryByRole("dialog")).toBeNull();
 });
 
@@ -145,17 +144,15 @@ it.each([
   { defaultValue: "1234", emptyValue: () => "00", expected: "00" },
 ])("stages the configured clear value without finishing a code", async ({ defaultValue, emptyValue, expected }) => {
   expect(verificationCodeProps.emptyValue.default).toBeUndefined();
-  const update = vi.fn(), change = vi.fn(), finish = vi.fn();
+  const change = vi.fn(), finish = vi.fn();
   const view = render(<VerificationCode value="5678" length={4} clearable defaultOpen editMode="popup"
     defaultValue={defaultValue} emptyValue={emptyValue}
-    onValueChange={update} onChange={change} onFinish={finish} />);
+    onChange={change} onFinish={finish} />);
   const dialog = within(view.getByRole("dialog"));
   fireEvent.click(dialog.getByRole("button", { name: "清空" }));
   expect(dialog.getAllByRole<HTMLInputElement>("textbox").map(input => input.value).join("")).toBe(expected ?? "");
-  expect(update).not.toHaveBeenCalled();
+  expect(change).not.toHaveBeenCalled();
   await act(async () => { fireEvent.click(dialog.getByRole("button", { name: "确认" })); });
-  expect(update).toHaveBeenCalledExactlyOnceWith(expected);
-  expect(update).toHaveBeenCalledBefore(change);
   expect(change).toHaveBeenCalledExactlyOnceWith(expected);
   expect(finish).not.toHaveBeenCalled();
 });
@@ -187,7 +184,7 @@ it.each([false, true])("discards queued code input after cancellation (controlle
   const finished = vi.fn(), changed = vi.fn(), requested = vi.fn();
   const view = render(<VerificationCode editMode="popup" ariaLabel="Code" defaultOpen length={3}
     open={controlled ? true : undefined} onOpenChange={requested}
-    pasteTransform={transformed} onPaste={pasted} onInput={input} onValueChange={changed} onFinish={finished}/>);
+    pasteTransform={transformed} onPaste={pasted} onInput={input} onChange={changed} onFinish={finished}/>);
   const dialog = view.getByRole("dialog");
   const cell = within(dialog).getAllByRole("textbox")[0];
   await act(async () => {

@@ -11,7 +11,7 @@ export default function RangeClockFormats() {
       <section style={{ minWidth: 0, maxWidth: "100%" }}>
         <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>24-hour format and seconds</h4>
         <MpSpace direction="column" size="lg">
-          <MpTimeRange value={range24} onValueChange={setRange24} format="HH:mm:ss" placeholder="Time range with seconds" clearable />
+          <MpTimeRange value={range24} onChange={setRange24} format="HH:mm:ss" placeholder="Time range with seconds" clearable />
         </MpSpace>
       </section>
 
@@ -21,16 +21,16 @@ export default function RangeClockFormats() {
           <p style={{ margin: 0 }}>Switch AM/PM at either endpoint. 12 AM is midnight; 12 PM is noon.</p>
           <MpTimeRange
             value={overnight}
-            onValueChange={setOvernight}
+            onChange={setOvernight}
             format="hh:mm a"
             use12Hours
             showNextDay
             style={{ width: "100%", maxWidth: 360 }}
           />
-          <MpTimeRange value={workday} onValueChange={setWorkday} format="hh:mm A" use12Hours />
+          <MpTimeRange value={workday} onChange={setWorkday} format="hh:mm A" use12Hours />
           <MpTimeRangePicker
             value={overnight ?? undefined}
-            onValueChange={setOvernight}
+            onChange={setOvernight}
             format="hh:mm a"
             use12Hours
             showNextDay

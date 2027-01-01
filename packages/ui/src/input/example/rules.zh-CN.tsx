@@ -4,7 +4,7 @@ export default function DemoRules() {
   return (
     <MpInput
       value={maxLengthValue}
-      onValueChange={(next) => setMaxLengthValue(next ?? "")}
+      onChange={(next) => setMaxLengthValue(next ?? "")}
       maxLength={10}
       clearable
       placeholder="最多输入 10 个字符"

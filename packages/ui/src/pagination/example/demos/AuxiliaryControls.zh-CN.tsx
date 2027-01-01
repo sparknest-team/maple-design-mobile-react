@@ -16,7 +16,7 @@ export default function AuxiliaryControls() {
         <section data-comparison-scene="show-page-size" style={{ minWidth: 0, maxWidth: "100%" }}>
           <h4 style={{ margin: "0 0 12px", fontSize: 14 }}>每页条数与公共选择器配置</h4>
           <div style={{ display: "grid", gap: 16, minWidth: 0 }}>
-            <MpPagination total={200} modelValue={page} onChange={setPage} pageSize={size}
+            <MpPagination total={200} value={page} onChange={setPage} pageSize={size}
                 onPageSizeChange={setSize} showPageSize pageSizeOptions={[10, 20, 50, 100]}
                 pageSizeProps={{ placement: "bottom-start" }} />
               <span style={{ lineHeight: "16px" }}>当前页：{page} · 每页条数：{size}</span>

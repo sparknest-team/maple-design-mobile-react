@@ -12,7 +12,7 @@ export default function DateRangeSeparator() {
         editMode="popup"
         aria-label="自定义分隔符"
         value={customSeparator}
-        onValueChange={setCustomSeparator}
+        onChange={setCustomSeparator}
         separator=" 至 "
         placeholder="自定义分隔符"
         clearable

@@ -9,14 +9,14 @@ export default function PlainTeamMention() {
     <MpSpace direction="column" size="lg" style={{ width: "100%" }}>
       <MpMention
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         options={options}
         placeholder="enter something"
         aria-label="Single-line mention"
       />
       <MpMention
         value={text}
-        onValueChange={setText}
+        onChange={setText}
         options={options}
         type="textarea"
         placeholder="enter something"

@@ -14,11 +14,11 @@ export default function FieldStates() {
   return (
     <MpSpace direction="column" size={16}>
       <MpSpace wrap>
-        <MpCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>Disabled</MpCheckbox>
-        <MpCheckbox checked={readOnly} onValueChange={next => setReadOnly(next === true)}>Read-only</MpCheckbox>
-        <MpCheckbox checked={error} onValueChange={next => setError(next === true)}>Danger</MpCheckbox>
+        <MpCheckbox checked={disabled} onChange={next => setDisabled(next === true)}>Disabled</MpCheckbox>
+        <MpCheckbox checked={readOnly} onChange={next => setReadOnly(next === true)}>Read-only</MpCheckbox>
+        <MpCheckbox checked={error} onChange={next => setError(next === true)}>Danger</MpCheckbox>
       </MpSpace>
-      <MpCascader clearable options={options} value={value} onValueChange={setValue}
+      <MpCascader clearable options={options} value={value} onChange={setValue}
         disabled={disabled} readOnly={readOnly} status={error ? "danger" : undefined} />
     </MpSpace>
   );

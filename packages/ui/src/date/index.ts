@@ -7,7 +7,7 @@ export type {
   DateShortcutsPosition,
 } from "./use-date-panel-tools";
 export { DateField as Date, DateField as _DateComponent, DateField as default } from "./DateField";
-export type { DateProps, DateInstance, DateSuffixIconScope } from "./DateField";
+export type { DateProps, DateInstance, DateSuffixIconSlotProps } from "./DateField";
 export { dateProps, datePickerProps } from "./props";
 import type { DateProps } from "./DateField";
 import type { DatePickerProps } from "./DatePicker";
@@ -23,7 +23,7 @@ export type DateWeekStart = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 export type { DateEventPayload, DateChangeArgs } from "./DatePanel";
 
 export type DatePickerEmits = Pick<DatePickerProps,
-  "onValueChange" | "onPickerValueUpdate" | "onPickerValueChange" | "onSelectShortcut" | "onSelect" | "onChange" | "onConfirm"
+  "onPickerValueChange" | "onSelectShortcut" | "onSelect" | "onChange" | "onConfirm"
 >;
 export type DateEmits = Pick<DateProps,
   Exclude<keyof DatePickerEmits, "onConfirm"> | "onOpenChange" | "onClear" | "onFocus" | "onBlur" | "onClick"

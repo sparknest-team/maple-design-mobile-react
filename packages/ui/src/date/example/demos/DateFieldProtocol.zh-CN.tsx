@@ -20,13 +20,13 @@ export default function DateFieldProtocol() {
         editMode="direct"
         aria-label="禁用字段"
         value={disabled}
-        onValueChange={next => setDisabled(next === true)}
+        onChange={next => setDisabled(next === true)}
       />
       <MpDate
         editMode="popup"
         aria-label="日期"
         value={date}
-        onValueChange={setDate}
+        onChange={setDate}
         disabled={disabled}
         clearable
         placeholder="日期"
@@ -35,7 +35,7 @@ export default function DateFieldProtocol() {
         editMode="popup"
         aria-label="日期范围"
         value={dateRange}
-        onValueChange={setDateRange}
+        onChange={setDateRange}
         disabled={disabled}
         clearable
         placeholder="日期范围"
@@ -44,7 +44,7 @@ export default function DateFieldProtocol() {
         editMode="popup"
         aria-label="时间"
         value={time}
-        onValueChange={setTime}
+        onChange={setTime}
         format="HH:mm"
         disabled={disabled}
         clearable
@@ -54,7 +54,7 @@ export default function DateFieldProtocol() {
         editMode="popup"
         aria-label="时间范围"
         value={timeRange}
-        onValueChange={setTimeRange}
+        onChange={setTimeRange}
         format="HH:mm"
         disabled={disabled}
         clearable

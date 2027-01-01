@@ -14,7 +14,7 @@ export default function ButtonGroupInheritance() {
             options={[...sizes]}
             variant="enclosed"
             aria-label="按钮组尺寸"
-            onValueChange={(next) => {
+            onChange={(next) => {
               const selected = sizes.find((item) => item === next);
               if (selected) setSize(selected);
             }}
@@ -23,7 +23,7 @@ export default function ButtonGroupInheritance() {
         <MpFormItem label="状态" field="disabled">
           <MpCheckbox
             checked={disabled}
-            onValueChange={(next) => setDisabled(next === true)}
+            onChange={(next) => setDisabled(next === true)}
           >
             禁用按钮组
           </MpCheckbox>

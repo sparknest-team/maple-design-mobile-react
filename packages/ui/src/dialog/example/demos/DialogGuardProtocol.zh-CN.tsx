@@ -28,7 +28,7 @@ export default function DialogGuardProtocol() {
     <MpSpace direction="column" align="stretch">
       <MpSwitch aria-label="允许关闭" value={allowed} onChange={value => setAllowed(value === true)} />
       <MpForm.Item layout="vertical" size="sm" label="mode">
-        <MpRadio.Group value={mode} onValueChange={value => setMode(String(value))} aria-label="mode"
+        <MpRadio.Group value={mode} onChange={value => setMode(String(value))} aria-label="mode"
           options={[{ value: "promise", label: "Promise" }, { value: "done", label: "done 回调" }]}
           variant="enclosed" size="sm" />
       </MpForm.Item>

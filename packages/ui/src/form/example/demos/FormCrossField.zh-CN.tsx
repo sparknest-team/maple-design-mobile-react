@@ -111,7 +111,7 @@ export default function FormCrossField() {
             id={`${id}-source`}
             value={model.source}
             editMode="direct"
-            onValueChange={(v) => setModel((prev) => ({ ...prev, source: v ?? "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, source: v ?? "" }))}
           />
         </MpFormItem>
         <MpFormItem
@@ -126,7 +126,7 @@ export default function FormCrossField() {
             id={`${id}-confirmation`}
             value={model.confirmation}
             editMode="direct"
-            onValueChange={(v) => setModel((prev) => ({ ...prev, confirmation: v ?? "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, confirmation: v ?? "" }))}
           />
         </MpFormItem>
         <MpSpace wrap>
@@ -139,7 +139,7 @@ export default function FormCrossField() {
         结果：{result}；提交次数：{submissions}
       </p>
       <MpSpace wrap align="center">
-        <MpCheckbox checked={paused} onValueChange={(next) => setPaused(next === true)}>
+        <MpCheckbox checked={paused} onChange={(next) => setPaused(next === true)}>
           暂停跨字段校验
         </MpCheckbox>
         <MpButton htmlType="button" disabled={!pendingCount} onClick={complete}>

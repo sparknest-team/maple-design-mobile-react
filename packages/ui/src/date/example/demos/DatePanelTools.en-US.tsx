@@ -54,9 +54,9 @@ export default function DatePanelTools() {
         showTime
         disableConfirm={false}
         value={selected}
-        onValueChange={value => setSelected(String(value ?? ""))}
+        onChange={value => setSelected(String(value ?? ""))}
         pickerValue={viewport}
-        onPickerValueUpdate={value => {
+        onPickerValueChange={value => {
           if (typeof value === "string") setViewport(value);
         }}
         shortcuts={shortcuts}
@@ -71,7 +71,7 @@ export default function DatePanelTools() {
           { label: "Select in sequence", value: "part" },
           { label: "Edit each endpoint", value: "endpoint" },
         ]}
-        onValueChange={next => {
+        onChange={next => {
           if (next === "part" || next === "endpoint") setGrouping(next);
         }}
       />

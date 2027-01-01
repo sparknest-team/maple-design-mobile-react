@@ -8,7 +8,7 @@ Import `Menu`, `MenuOption`, `MenuProps` and `MenuInstance` from `@maple-design/
 | --- | --- | --- | --- |
 | `options` | Array of item (`type: 'item'`), group (`type: 'group'`) or divider (`type: 'divider'`) records. | `MenuOptionData[]` | `[]` |
 | `fieldNames` | Maps `label`, `value`, `children` and `disabled` to custom application keys. | `MenuFieldNames` | - |
-| `modelValue` | Controlled selected value. | `MenuValue` | `undefined` |
+| `value` | Controlled selected value. | `MenuValue` | `undefined` |
 | `defaultValue` | Initial selected value in uncontrolled mode. | `MenuValue` | `undefined` |
 | `size` | Menu size scale. | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` |
 | `submenuTrigger` | Trigger gesture used to open nested submenus. | `'click' \| 'hover'` | `'click'` |
@@ -40,9 +40,9 @@ Import `Menu`, `MenuOption`, `MenuProps` and `MenuInstance` from `@maple-design/
 | --- | --- | --- |
 | `children` | `ReactElement<HTMLAttributes<HTMLElement>>` | Single child element used as the menu trigger. |
 | `renderReference` | `(scope: TriggerReferenceSlotProps) => ReactNode` | Custom reference renderer; spread the bindings from `scope.bindReference()` onto the rendered trigger element. |
-| `optionLabel` | `(context: MenuRenderContext) => ReactNode` | Customizes option labels from `{ option, active, level }`. |
-| `optionIcon` | `(context: MenuRenderContext) => ReactNode` | Customizes leading option icons from `{ option, active, level }`. |
-| `optionExtra` | `(context: MenuRenderContext) => ReactNode` | Customizes trailing option extras from `{ option, active, level }`. |
+| `optionLabel` | `(context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode` | Customizes option labels from `{ option, active, level }`. |
+| `optionIcon` | `(context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode` | Customizes leading option icons from `{ option, active, level }`. |
+| `optionExtra` | `(context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode` | Customizes trailing option extras from `{ option, active, level }`. |
 | `content` | `ReactNode` | Custom menu body content (for example declarative `MenuOption` items). |
 | `footer` | `ReactNode` | Custom menu footer content. |
 | `empty` | `ReactNode` | Placeholder content shown when there are no visible options. |
@@ -51,7 +51,7 @@ Import `Menu`, `MenuOption`, `MenuProps` and `MenuInstance` from `@maple-design/
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onModelValueChange` | `(value: MenuValue) => void` | Fired when the selected value updates, before `onSelect` runs. |
+| `onChange` | `(value: MenuValue) => void` | Fired when the selected value updates, before `onSelect` runs. |
 | `onSelect` | `(value: MenuValue, option: MenuOptionData, event: MouseEvent<HTMLElement>) => void` | Fired after the model update when an option is selected. |
 | `onOpenChange` | `(open: boolean) => void` | Fired when the menu requests to open or close. |
 | `onOpen` | `() => void` | Fired when the enter transition starts. |
@@ -88,10 +88,10 @@ Import `Menu`, `MenuOption`, `MenuProps` and `MenuInstance` from `@maple-design/
 
 | Prop | Parameters / Type | Description |
 | --- | --- | --- |
-| `children` | `ReactNode \| ((context: MenuRenderContext) => ReactNode)` | Primary option content; takes precedence over `label`. |
-| `label` | `ReactNode \| ((context: MenuRenderContext) => ReactNode)` | Option label content. |
-| `icon` | `ReactNode \| ((context: MenuRenderContext) => ReactNode)` | Leading option icon. |
-| `suffix` | `ReactNode \| ((context: MenuRenderContext) => ReactNode)` | Trailing suffix content. |
+| `children` | `MenuContent` | Primary option content; takes precedence over `label`. |
+| `label` | `MenuContent` | Option label content. |
+| `icon` | `MenuContent` | Leading option icon. |
+| `suffix` | `MenuContent` | Trailing suffix content. |
 
 ### MenuOption Events
 
@@ -120,17 +120,14 @@ import {
   type MenuOptionData,
   type MenuOptionInstance,
   type MenuOptionLabel,
-  type MenuOptionLabelRender,
   type MenuOptionProps,
   type MenuOptionSlots,
   type MenuPlacement,
   type MenuProps,
   type MenuReference,
-  type MenuRenderContext,
   type MenuSize,
   type MenuSlots,
   type MenuStrategy,
-  type MenuSubmenuTrigger,
   type MenuValue,
 } from '@maple-design/ui-react'
 ```
@@ -140,10 +137,8 @@ export type MenuPlacement = TriggerPlacement
 export type MenuReference = TriggerReference
 export type MenuSize = ComponentSize
 export type MenuStrategy = NonNullable<TriggerProps["strategy"]>
-export type MenuSubmenuTrigger = "click" | "hover"
 export type MenuValue = string | number | boolean | object | undefined
-export type MenuOptionLabelRender = (context:MenuRenderContext) => ReactNode
-export type MenuContent = ReactNode | MenuOptionLabelRender
+export type MenuContent = ReactNode | ((context: { option: MenuOptionData; active: boolean; level: number }) => ReactNode)
 export type MenuOptionLabel = MenuContent
 ```
 

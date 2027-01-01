@@ -14,7 +14,7 @@ export default function PriceRange() {
   const invalid = minimum !== undefined && maximum !== undefined && maximum - minimum < 10;
   return (
     <MpFormItem label="价格范围" htmlFor={sliderId}>
-      <MpSlider id={sliderId} range showInput value={price} onValueChange={setPrice} min={0} max={100} step={5}
+      <MpSlider id={sliderId} range showInput value={price} onChange={setPrice} min={0} max={100} step={5}
         status={invalid ? "danger" : undefined} aria-describedby={helpId} ariaLabel={["最低价格", "最高价格"]} showTooltip="always"
         formatTooltip={amount => `¥${amount}`} />
       <p id={helpId}>{invalid ? "两个价格至少相差 10 元。" : "可拖动滑块，或直接输入价格，步长为 5 元。"}</p>

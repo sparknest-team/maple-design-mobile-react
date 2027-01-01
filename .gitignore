@@ -6,4 +6,5 @@ coverage/
 .DS_Store
 artifacts/
 deploy-docs.env
+*.local
 

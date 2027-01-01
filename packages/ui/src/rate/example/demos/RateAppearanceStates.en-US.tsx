@@ -4,8 +4,8 @@ export default function RateAppearanceStates() {
   const [readOnlyScore, setReadOnlyScore] = useState<number | null>(3);
   return (
     <>
-      <MpRate value={disabledScore} onValueChange={setDisabledScore} disabled />
-      <MpRate value={readOnlyScore} onValueChange={setReadOnlyScore} readOnly />
+      <MpRate value={disabledScore} onChange={setDisabledScore} disabled />
+      <MpRate value={readOnlyScore} onChange={setReadOnlyScore} readOnly />
     </>
   );
 }

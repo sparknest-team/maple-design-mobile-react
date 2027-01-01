@@ -39,7 +39,7 @@ export default function InputTagSearchCreate() {
       </p>
       <MpInputTag
         value={tags}
-        onValueChange={setTags}
+        onChange={setTags}
         options={searchPeople}
         minSearchLength={2}
         searchDelay={250}
@@ -58,7 +58,7 @@ export default function InputTagSearchCreate() {
       <p style={{ margin: 0 }}>Selecting an account replaces the previous value. Press Enter to save an unmatched entry.</p>
       <MpInputTag
         value={singleTag}
-        onValueChange={setSingleTag}
+        onChange={setSingleTag}
         multiple={false}
         options={searchPeople}
         minSearchLength={2}

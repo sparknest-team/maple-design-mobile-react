@@ -18,12 +18,12 @@ export default function VisibleTimeWheels() {
         { label: "Minute, hour", value: "minutes-first" },
         { label: "Second only", value: "seconds" },
       ]}
-      onValueChange={next => {
+      onChange={next => {
         if (typeof next === "string") setOrder(next);
       }}
     />
     <MpTime editMode="direct" aria-label="Pickup time" format="HH:mm:ss"
-      timeFields={fields} value={time} onValueChange={setTime} />
+      timeFields={fields} value={time} onChange={setTime} />
     <p>Saved time{" "}<output aria-label="Saved time">{String(time ?? "—")}</output></p>
   </section>;
 }

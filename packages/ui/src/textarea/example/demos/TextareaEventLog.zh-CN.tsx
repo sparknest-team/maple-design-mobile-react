@@ -8,9 +8,9 @@ export default function TextareaEventLog() {
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <MpTextarea
         value={value}
-        onValueChange={(next) => {
+        onChange={(next) => {
           setValue(next);
-          record("onValueChange");
+          record("onChange");
         }}
         clearable
         placeholder="工作备注"

@@ -121,14 +121,11 @@ import {
   type DialogBeforeHookDone,
   type DialogConfig,
   type DialogInstance,
-  type DialogMessageAlign,
   type DialogMethod,
   type DialogProps,
-  type DialogRenderContent,
   type DialogReturn,
   type DialogService,
   type DialogStatus,
-  type DialogTitleAlign,
   type DialogUpdateConfig,
 } from '@maple-design/ui-react'
 ```

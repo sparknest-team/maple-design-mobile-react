@@ -1,7 +1,9 @@
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
+import type { CascaderPanelProps } from "../index";
 import { useCascaderPanel } from "../use-panel";
-import type { CascaderLoader } from "../use-lazy-options";
+
+type LoadMore = NonNullable<CascaderPanelProps["loadMore"]>;
 
 afterEach(cleanup);
 const options = [{ value: "g", children: [{ value: 1 }, { value: 2 }, { value: 3, disabled: true }] }];
@@ -20,21 +22,21 @@ it("selects enabled descendants in path mode and preserves unresolved values", (
   expect(change).toHaveBeenLastCalledWith([["missing"]]);
 });
 
-it("keeps controlled strict selection with the owner and emits value before change", () => {
+it("keeps controlled strict selection with the owner and treats undefined value as uncontrolled", () => {
   const events: unknown[] = [];
   const { result } = renderHook(() => useCascaderPanel({
-    options, value: undefined, checkStrictly: true,
-    onValueChange: value => events.push(["value", value]), onChange: value => events.push(["change", value]),
+    options, value: null, checkStrictly: true,
+    onChange: value => events.push(["change", value]),
   }));
   const group = result.current.columns[0][0];
   act(() => result.current.select(group));
-  expect(events).toEqual([["value", "g"], ["change", "g"]]);
+  expect(events).toEqual([["change", "g"]]);
   expect(result.current.status(group).checked).toBe(false);
 });
 
 it("keeps the most recently expanded branch visible when an older request finishes", async () => {
   const source = [{ value: "a" }, { value: "b" }];
-  const loadMore = vi.fn<CascaderLoader>();
+  const loadMore = vi.fn<LoadMore>();
   const { result } = renderHook(() => useCascaderPanel({ options: source, loadMore }));
   act(() => { void result.current.expand(result.current.columns[0][0]); });
   act(() => { void result.current.expand(result.current.columns[0][1]); });

@@ -23,7 +23,7 @@ export default function FabPlacement() {
         aria-label="菜单方向"
         options={[...options]}
         value={placement}
-        onValueChange={(value) => setPlacement(value as typeof placement)}
+        onChange={(value) => setPlacement(value as typeof placement)}
       />
       <div
         style={

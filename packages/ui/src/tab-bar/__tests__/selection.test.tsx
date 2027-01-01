@@ -98,11 +98,9 @@ it("reports a rejected guard without changing selection and allows retry", async
   expect(selected()).toEqual(["Item 2"]);
 });
 it("clamps only unnamed out-of-range indices and separates normalization from user changes", () => {
-  const onValueChange = vi.fn(),
-    onChange = vi.fn();
-  render(bar({ defaultValue: 99, onValueChange, onChange }));
+  const onChange = vi.fn();
+  render(bar({ defaultValue: 99, onChange }));
   expect(selected()).toEqual(["Item 2"]);
-  expect(onValueChange.mock.calls.flat()).toEqual([2]);
   expect(onChange).not.toHaveBeenCalled();
 });
 it("registers items rendered by a custom component and reserves space for the action", () => {
@@ -207,18 +205,17 @@ it("waits for every result returned by a guard before selecting", async () => {
 
 it("keeps configured guards pending across parent renders and notifies the current listeners", async () => {
   const check = deferred();
-  const previous = vi.fn(), change = vi.fn(), valueChange = vi.fn();
+  const previous = vi.fn(), change = vi.fn();
   TabBar.setPropsDefaults({ beforeChange: [() => true, () => check.promise] });
   try {
-    const view = render(bar({ onChange: previous, onValueChange: previous }));
+    const view = render(bar({ onChange: previous }));
     fireEvent.click(button(1));
-    view.rerender(bar({ onChange: change, onValueChange: valueChange }));
+    view.rerender(bar({ onChange: change }));
     expect(screen.getByRole("group").getAttribute("aria-busy")).toBe("true");
     await act(async () => check.resolve(true));
     expect(selected()).toEqual(["Item 1"]);
     expect(previous).not.toHaveBeenCalled();
     expect(change).toHaveBeenCalledExactlyOnceWith(1);
-    expect(valueChange).toHaveBeenCalledExactlyOnceWith(1);
   } finally {
     TabBar.setPropsDefaults({ beforeChange: undefined });
   }
@@ -226,7 +223,7 @@ it("keeps configured guards pending across parent renders and notifies the curre
 
 it("does not select a tab when its custom content activates an external portal", () => {
   const outside = vi.fn(), click = vi.fn(), request = vi.fn();
-  render(<TabBar defaultValue="inbox" onValueChange={request}>
+  render(<TabBar defaultValue="inbox" onChange={request}>
     <TabBar.Item name="inbox" label="Inbox" />
     <TabBar.Item name="saved" onClick={click}>
       <span>Saved</span>

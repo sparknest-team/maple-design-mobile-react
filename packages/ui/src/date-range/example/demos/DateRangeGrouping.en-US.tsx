@@ -20,22 +20,22 @@ export default function DateRangeGrouping() {
           { label: "By endpoint", value: "endpoint" },
           { label: "Shared calendar", value: "part" },
         ]}
-        onValueChange={next => {
+        onChange={next => {
           if (next === "endpoint" || next === "part") setGrouping(next);
         }}
       />
-      <MpCheckbox editMode="direct" checked={withTime} onValueChange={next => setWithTime(next === true)}>
+      <MpCheckbox editMode="direct" checked={withTime} onChange={next => setWithTime(next === true)}>
         Include time
       </MpCheckbox>
       {withTime ? (
         <>
-          <MpDateRange editMode="popup" aria-label="Date-time range field" value={datesWithTime} onValueChange={setDatesWithTime} rangeGrouping={grouping} showTime />
-          <MpDateRangePicker value={datesWithTime} onValueChange={setDatesWithTime} rangeGrouping={grouping} showTime />
+          <MpDateRange editMode="popup" aria-label="Date-time range field" value={datesWithTime} onChange={setDatesWithTime} rangeGrouping={grouping} showTime />
+          <MpDateRangePicker value={datesWithTime} onChange={setDatesWithTime} rangeGrouping={grouping} showTime />
         </>
       ) : (
         <>
-          <MpDateRange editMode="popup" aria-label="Date range field" value={dates} onValueChange={setDates} rangeGrouping={grouping} />
-          <MpDateRangePicker value={dates} onValueChange={setDates} rangeGrouping={grouping} />
+          <MpDateRange editMode="popup" aria-label="Date range field" value={dates} onChange={setDates} rangeGrouping={grouping} />
+          <MpDateRangePicker value={dates} onChange={setDates} rangeGrouping={grouping} />
         </>
       )}
     </div>

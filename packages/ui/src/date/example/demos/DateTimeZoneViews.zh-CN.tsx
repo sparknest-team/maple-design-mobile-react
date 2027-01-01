@@ -31,7 +31,7 @@ export default function DateTimeZoneViews() {
           variant="enclosed"
           size="sm"
           value={zone}
-          onValueChange={(next) => {
+          onChange={(next) => {
             if (typeof next === "string") setZone(next);
           }}
         />
@@ -47,7 +47,7 @@ export default function DateTimeZoneViews() {
           variant="enclosed"
           size="sm"
           value={mode}
-          onValueChange={(next) => {
+          onChange={(next) => {
             if (next === "page" || next === "scroll" || next === "line") setMode(next);
           }}
         />
@@ -72,7 +72,7 @@ export default function DateTimeZoneViews() {
       <MpDate
         aria-label="时区预约"
         value={instant}
-        onValueChange={(next) => setInstant(typeof next === "number" ? next : undefined)}
+        onChange={(next) => setInstant(typeof next === "number" ? next : undefined)}
         valueFormat="timestamp"
         showTime
         timeZone={zone}
@@ -89,7 +89,7 @@ export default function DateTimeZoneViews() {
       <MpDate
         aria-label="当地时间字符串"
         value={civil}
-        onValueChange={(next) => setCivil(typeof next === "string" ? next : "")}
+        onChange={(next) => setCivil(typeof next === "string" ? next : "")}
         showTime
         timeZone={zone}
         interactiveMode={mode}

@@ -36,14 +36,14 @@ export default function FormFieldUpload() {
         <MpForm.Item layout="vertical" label="字段展示方式">
           <MpRadioGroup aria-label="字段展示方式" options={presentations}
             variant="enclosed" size="sm" value={editMode} editMode="direct"
-            onValueChange={mode => {
+            onChange={mode => {
               if (mode === "direct" || mode === "popup") setEditMode(mode);
             }}/>
         </MpForm.Item>
         <MpForm model={model} editMode={editMode}>
           <MpForm.Item field="attachments" label="附件">
             <MpUpload autoUpload={false} value={model.attachments}
-              onValueChange={attachments => setModel(previous => ({ ...previous, attachments }))}/>
+              onChange={attachments => setModel(previous => ({ ...previous, attachments }))}/>
           </MpForm.Item>
         </MpForm>
         <pre aria-label="当前模型" style={outputStyle}>{JSON.stringify({

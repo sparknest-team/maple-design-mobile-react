@@ -105,17 +105,17 @@ export default function FormPresentationState() {
           variant="enclosed"
           size="sm"
           editMode="direct"
-          onValueChange={(v) => {
+          onChange={(v) => {
             if (v === "success" || v === "failure" || v === "reset" || v === "disabled" || v === "readonly") {
               setScenario(v);
             }
           }}
         />
       </MpFormItem>
-      <MpCheckbox checked={disabled} editMode="direct" onValueChange={(v) => setDisabled(v === true)}>
+      <MpCheckbox checked={disabled} editMode="direct" onChange={(v) => setDisabled(v === true)}>
         Disabled example
       </MpCheckbox>
-      <MpCheckbox checked={readOnly} editMode="direct" onValueChange={(v) => setReadOnly(v === true)}>
+      <MpCheckbox checked={readOnly} editMode="direct" onChange={(v) => setReadOnly(v === true)}>
         Read-only example
       </MpCheckbox>
       <p style={{ margin: 0 }}>
@@ -140,14 +140,14 @@ export default function FormPresentationState() {
           <MpInput
             value={model.title}
             beforeCommit={save}
-            onValueChange={(v) => setModel((prev) => ({ ...prev, title: v ?? "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, title: v ?? "" }))}
           />
         </MpFormItem>
         <MpFormItem field="note" label="Transaction notes">
           <MpTextarea
             value={model.note}
             beforeCommit={save}
-            onValueChange={(v) => setModel((prev) => ({ ...prev, note: v ?? "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, note: v ?? "" }))}
           />
         </MpFormItem>
         <MpFormItem field="department" label="Transaction department">
@@ -156,7 +156,7 @@ export default function FormPresentationState() {
             options={choices}
             filterable
             beforeCommit={save}
-            onValueChange={(v) =>
+            onChange={(v) =>
               setModel((prev) => ({ ...prev, department: typeof v === "string" ? v : "" }))
             }
           />

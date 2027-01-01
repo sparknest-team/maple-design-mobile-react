@@ -12,7 +12,7 @@ export default function DateRangeBasicUsage() {
         editMode="popup"
         aria-label="Date range"
         value={range}
-        onValueChange={setRange}
+        onChange={setRange}
         placeholder="Select a date range"
         clearable
       />

@@ -19,8 +19,8 @@ export default function AffixControls() {
   return (
     <>
       <MpSpace wrap size="12px" style={{ marginBottom: 12 }}>
-        <MpCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>Disabled</MpCheckbox>
-        <MpCheckbox checked={cssMode} onValueChange={next => setCssMode(next === true)}>CSS sticky</MpCheckbox>
+        <MpCheckbox checked={disabled} onChange={next => setDisabled(next === true)}>Disabled</MpCheckbox>
+        <MpCheckbox checked={cssMode} onChange={next => setCssMode(next === true)}>CSS sticky</MpCheckbox>
         <MpButton onClick={changeLayout}>Change layout and update position</MpButton>
       </MpSpace>
       <p aria-live="polite">Position updates: {updates}</p>

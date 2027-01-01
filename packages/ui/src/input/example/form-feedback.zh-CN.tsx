@@ -23,7 +23,7 @@ export default function InputFormFeedback() {
       >
         <MpInput
           value={account}
-          onValueChange={(next) => setAccount(next ?? "")}
+          onChange={(next) => setAccount(next ?? "")}
           placeholder="请输入账户"
           clearable
         />

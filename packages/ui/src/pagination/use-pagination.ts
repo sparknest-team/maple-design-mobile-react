@@ -3,7 +3,7 @@ import { createContext, useCallback, useEffect, useRef, useState } from "react";
 
 export interface PaginationStateOptions {
   total: number;
-  modelValue?: number;
+  value?: number;
   defaultValue?: number;
   pageSize?: number;
   defaultPageSize?: number;
@@ -11,9 +11,7 @@ export interface PaginationStateOptions {
   disabled?: boolean;
   baseSize?: number;
   bufferSize?: number;
-  onModelValueChange?: (page: number) => void;
   onChange?: (page: number) => void;
-  onPageSizeUpdate?: (size: number) => void;
   onPageSizeChange?: (size: number) => void;
 }
 
@@ -74,7 +72,7 @@ export function usePagination(options: PaginationStateOptions, parent?: Paginati
   const [localSize, setSize] = useState(positive(options.defaultPageSize, 10));
   const localSizeValue = useRef(localSize);
   const readPageSize = () => positive(parent?.read().pageSize ?? options.pageSize ?? localSizeValue.current, 10);
-  const current = positive(options.modelValue ?? localPage.value, 1);
+  const current = positive(options.value ?? localPage.value, 1);
   const pageSize = positive(options.pageSize ?? localSize, 10);
   const total = Number.isFinite(options.total)
     ? Math.min(Number.MAX_SAFE_INTEGER, Math.max(0, Math.trunc(options.total)))
@@ -84,26 +82,25 @@ export function usePagination(options: PaginationStateOptions, parent?: Paginati
     options.bufferSize !== undefined && Number.isFinite(options.bufferSize)
       ? Math.max(0, Math.min(100, Math.trunc(options.bufferSize)))
       : 2;
-  const { modelValue, autoAdjust = true, onModelValueChange, onChange } = options;
+  const { value, autoAdjust = true, onChange } = options;
   const publishPage = useCallback((page: number, size: number) => {
     localPageValue.current = page;
     setPage(previous => previous.value === page && previous.pageSize === size
       ? previous : { value: page, pageSize: size });
-    onModelValueChange?.(page);
     onChange?.(page);
-  }, [onModelValueChange, onChange]);
+  }, [onChange]);
   const parentPageIsLocal = parent?.pageIsLocal;
-  const previous = useRef({ pageSize, total, modelValue, localPage });
+  const previous = useRef({ pageSize, total, value, localPage });
   useEffect(() => {
     const old = previous.current;
-    previous.current = { pageSize, total, modelValue, localPage };
+    previous.current = { pageSize, total, value, localPage };
     const acceptedRequest = localPage !== old.localPage && (
-      modelValue === undefined ||
-      (parentPageIsLocal && modelValue === localPage.value)
+      value === undefined ||
+      (parentPageIsLocal && value === localPage.value)
     );
     if (
       !autoAdjust ||
-      (old.modelValue !== modelValue && !acceptedRequest) ||
+      (old.value !== value && !acceptedRequest) ||
       (pageSize === old.pageSize && total === old.total)
     )
       return;
@@ -116,7 +113,7 @@ export function usePagination(options: PaginationStateOptions, parent?: Paginati
       pages,
     );
     if (next !== current) publishPage(next, pageSize);
-  }, [pageSize, total, modelValue, localPage, current, pages, autoAdjust, parentPageIsLocal, publishPage]);
+  }, [pageSize, total, value, localPage, current, pages, autoAdjust, parentPageIsLocal, publishPage]);
   return {
     current,
     pageSize,
@@ -129,26 +126,25 @@ export function usePagination(options: PaginationStateOptions, parent?: Paginati
       buffer,
       Math.min(201, positive(options.baseSize, 6)),
     ),
-    changeCurrent(value: number) {
+    changeCurrent(candidate: number) {
       const size = readPageSize();
-      const next = legal(value, Math.ceil(total / size));
-      if (options.disabled || !Number.isFinite(value)
-        || next === positive(parent?.read().page ?? modelValue ?? localPageValue.current, 1))
+      const next = legal(candidate, Math.ceil(total / size));
+      if (options.disabled || !Number.isFinite(candidate)
+        || next === positive(parent?.read().page ?? value ?? localPageValue.current, 1))
         return;
       publishPage(next, size);
     },
-    changePageSize(value: number) {
-      const next = positive(value, 10);
+    changePageSize(candidate: number) {
+      const next = positive(candidate, 10);
       if (
         options.disabled ||
-        !Number.isFinite(value) ||
-        value <= 0 ||
+        !Number.isFinite(candidate) ||
+        candidate <= 0 ||
         next === readPageSize()
       )
         return;
       localSizeValue.current = next;
       setSize(next);
-      options.onPageSizeUpdate?.(next);
       options.onPageSizeChange?.(next);
     },
   };

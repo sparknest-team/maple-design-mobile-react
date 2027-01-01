@@ -14,7 +14,7 @@ export default function DateTimeField() {
         editMode="popup"
         aria-label="分钟列日期时间"
         value={minute}
-        onValueChange={setMinute}
+        onChange={setMinute}
         showTime
         timeFields={["hour", "minute"]}
         format="YYYY-MM-DD HH:mm"
@@ -27,7 +27,7 @@ export default function DateTimeField() {
         editMode="popup"
         aria-label="秒精度日期时间"
         value={second}
-        onValueChange={setSecond}
+        onChange={setSecond}
         showTime
         timeFields={["hour", "minute", "second"]}
         clearable

@@ -6,7 +6,7 @@ export default function DemoTextareaDemo() {
     <MpSpace direction="column">
       <MpTextarea
         value={value}
-        onValueChange={(next) => setValue(next ?? "")}
+        onChange={(next) => setValue(next ?? "")}
         clearable
         placeholder="Enter multiple lines"
         aria-label="Controlled text"
@@ -19,7 +19,7 @@ export default function DemoTextareaDemo() {
       <MpTextarea
         modelModifiers={{ trim: true }}
         value={trimmed}
-        onValueChange={(next) => setTrimmed(next ?? "")}
+        onChange={(next) => setTrimmed(next ?? "")}
         placeholder="Enter surrounding whitespace and inspect the model"
         aria-label="Trimmed text"
       />

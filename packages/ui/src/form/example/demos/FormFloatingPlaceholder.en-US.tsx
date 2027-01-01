@@ -9,7 +9,7 @@ export default function FormFloatingPlaceholder() {
         <MpInput
           value={formData.username}
           placeholder="Username"
-          onValueChange={(v) => setFormData((prev) => ({ ...prev, username: v ?? "" }))}
+          onChange={(v) => setFormData((prev) => ({ ...prev, username: v ?? "" }))}
         />
       </MpFormItem>
       <MpFormItem field="password" rules={[(value) => Boolean(value) || "Password is required"]}>
@@ -17,7 +17,7 @@ export default function FormFloatingPlaceholder() {
           value={formData.password}
           type="password"
           placeholder="Password"
-          onValueChange={(v) => setFormData((prev) => ({ ...prev, password: v ?? "" }))}
+          onChange={(v) => setFormData((prev) => ({ ...prev, password: v ?? "" }))}
         />
       </MpFormItem>
     </MpForm>

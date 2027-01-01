@@ -6,7 +6,7 @@ export default function QuickNote() {
   return (
     <MpPopover open={open} onOpenChange={setOpen} title="快速备注" content={
       <MpSpace direction="column">
-        <MpInput value={draft} onValueChange={value => setDraft(value ?? "")}
+        <MpInput value={draft} onChange={value => setDraft(value ?? "")}
           placeholder="关闭后再次打开，草稿仍会保留" />
         <MpButton status="primary" block onClick={() => setOpen(false)}>完成</MpButton>
       </MpSpace>

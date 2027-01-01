@@ -1,10 +1,14 @@
 import { useState } from "react";
-import type { SpaceAlign, SpaceDirection, SpaceJustify } from "@maple-design/ui-react/space";
+import type { SpaceProps } from "@maple-design/ui-react/space";
+
+type Align = NonNullable<SpaceProps["align"]>;
+type Direction = NonNullable<SpaceProps["direction"]>;
+type Justify = NonNullable<SpaceProps["justify"]>;
 
 export default function SpaceLayout() {
-  const [direction, setDirection] = useState<SpaceDirection>("row");
-  const [align, setAlign] = useState<SpaceAlign>("flex-start");
-  const [justify, setJustify] = useState<SpaceJustify>("flex-start");
+  const [direction, setDirection] = useState<Direction>("row");
+  const [align, setAlign] = useState<Align>("flex-start");
+  const [justify, setJustify] = useState<Justify>("flex-start");
   return (
     <MpSpace direction="column" size={16}>
       <MpForm layout="vertical">
@@ -15,7 +19,7 @@ export default function SpaceLayout() {
             aria-label="direction"
             value={direction}
             options={["row", "column"].map((value) => ({ label: value, value }))}
-            onValueChange={(value) => setDirection(value as SpaceDirection)}
+            onChange={(value) => setDirection(value as Direction)}
           />
         </MpFormItem>
         <MpFormItem layout="vertical" size="sm" label="align">
@@ -28,7 +32,7 @@ export default function SpaceLayout() {
               label: value,
               value,
             }))}
-            onValueChange={(value) => setAlign(value as SpaceAlign)}
+            onChange={(value) => setAlign(value as Align)}
           />
         </MpFormItem>
         <MpFormItem layout="vertical" size="sm" label="justify">
@@ -44,7 +48,7 @@ export default function SpaceLayout() {
               "space-between",
               "space-evenly",
             ].map((value) => ({ label: value, value }))}
-            onValueChange={(value) => setJustify(value as SpaceJustify)}
+            onChange={(value) => setJustify(value as Justify)}
           />
         </MpFormItem>
       </MpForm>

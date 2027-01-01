@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | `value` | 受控选择值（单选值、路径数组或多选路径集合，支持字符串、数字或按值字段标识的对象）。 | `CascaderModel \| null` | - |
 | `defaultValue` | 非受控初始选择值（多选默认为 `[]`，单选路径模式默认为 `undefined`，常规单选默认为 `""`）。 | `CascaderModel \| null` | `""` / `[]` |
-| `options` | 树形选项数组，或接收 `(query, { signal })` 的根候选加载函数。选项支持 `label`、`value`、`children`、`disabled`、`isLeaf`、`render`、`tagProps`。 | `readonly CascaderOption[] \| CascaderOptionsLoader` | `[]` |
+| `options` | 树形选项数组，或接收 `(query, { signal })` 的根候选加载函数。选项支持 `label`、`value`、`children`、`disabled`、`isLeaf`、`render`、`tagProps`。 | `readonly CascaderOption[] \| ((query: string, context: { signal: AbortSignal }) => readonly CascaderOption[] \| Promise<readonly CascaderOption[]>)` | `[]` |
 | `fieldNames` | 自定义选项对象中 `label`、`value`、`children`、`disabled`、`isLeaf`、`render`、`tagProps` 的键名映射。 | `CascaderFieldNames` | - |
 | `pathMode` | 是否以从根到所选节点的完整路径数组形式读写模型值（多选时保存多条路径数组）。 | `boolean` | `false` |
 | `multiple` | 是否开启多选模式。 | `boolean` | `false` |
@@ -76,7 +76,7 @@
 | `prefix` | `ReactNode` | 字段前置装饰节点。 |
 | `suffix` | `ReactNode` | 字段后置装饰节点。 |
 | `loadingIcon` | `ReactNode` | 自定义行内加载图标。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空按钮渲染函数，需透传 `scope.buttonProps`。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义清空按钮渲染函数，需透传 `scope.buttonProps`。 |
 | `renderArrowIcon` | `(scope: { focus: boolean; menuOpen: boolean }) => ReactNode` | 自定义下拉箭头图标。 |
 | `renderSearchIcon` | `() => ReactNode` | 自定义搜索状态图标。 |
 
@@ -84,7 +84,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: FieldValue) => void` | 已提交的选择值变更时触发。直接编辑模式下，若选择回调内主动关闭并重新打开列表，新打开的列表保持展开并保留当次搜索词。 |
 | `onChange` | `(value: FieldValue) => void` | 已提交的选择值变更时触发。 |
 | `onOpenChange` | `(open: boolean) => void` | 面板或弹出编辑器打开状态请求变更时触发。 |
 | `onInputValueChange` | `(value: string) => void` | 搜索框输入文本实时变化时触发。 |
@@ -134,7 +133,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: CascaderModel) => void` | 面板选择值更新时直接触发。 |
 | `onChange` | `(value: CascaderModel) => void` | 面板选择值更新时直接触发。 |
 
 ### CascaderPanel Methods
@@ -153,11 +151,9 @@ import {
   type CascaderExpose,
   type CascaderFieldNames,
   type CascaderInstance,
-  type CascaderLoader,
   type CascaderModel,
   type CascaderOption,
   type CascaderOptionInfo,
-  type CascaderOptionsLoader,
   type CascaderPanelInstance,
   type CascaderPanelProps,
   type CascaderProps,
@@ -173,8 +169,6 @@ export type CascaderPanelInstance = HTMLDivElement
 export type CascaderEditMode = NonNullable<CascaderProps["editMode"]>
 export type CascaderValue = string | number | Record<string, unknown>
 export type CascaderFieldNames = Partial<Record<"label"|"value"|"disabled"|"isLeaf"|"children"|"render"|"tagProps",string>>
-export type CascaderLoader = (option: CascaderOption, done: Done) => void
-export type CascaderOptionsLoader = OptionsLoader<CascaderOption>
 export type CascaderModel = CascaderValue | Choice[]
 ```
 

@@ -5,7 +5,7 @@ export default function NativeControls() {
   const [value, setValue] = useState<RadioValue | null>("email");
   return <section style={{ display: "flex", flexDirection: "column", gap: 12 }}>
     <p style={{ margin: 0 }}>Icons and native input attributes</p>
-    <MpRadio.Group value={value} onValueChange={setValue} name="channel" aria-label="Notification channel">
+    <MpRadio.Group value={value} onChange={setValue} name="channel" aria-label="Notification channel">
       <MpRadio value="email" id="radio-email" iconSize={24} checkedColor="rebeccapurple"
         checkedIcon={<span aria-hidden="true">●</span>} uncheckedIcon={<span aria-hidden="true">○</span>}>Email</MpRadio>
       <MpRadio value="sms">SMS</MpRadio>

@@ -21,7 +21,7 @@ export default function MentionDemo() {
       <p>Type @ to select a person; Backspace removes a whole mention.</p>
       <MpMention
         value={content}
-        onValueChange={setContent}
+        onChange={setContent}
         atomic
         type="textarea"
         options={people}
@@ -44,7 +44,7 @@ export default function MentionDemo() {
       </p>
       <MpMention
         value={fallbackContent}
-        onValueChange={setFallbackContent}
+        onChange={setFallbackContent}
         atomic
         options={[]}
         fallbackOption={fallbackOption}

@@ -1,7 +1,8 @@
 "use client";
 import { useLayoutEffect } from "../../_utils/use-layout-effect";
 import {useRef, type MouseEvent, type PointerEvent as ReactPointerEvent, type RefObject} from "react";
-import {useI18n} from "../../locale-provider/LocaleProvider";
+import { tableDefaults } from "../../locale/defaults/table";
+import { useI18n } from "../../locale/runtime";
 
 interface ResizeHandleProps {
   field: string;
@@ -15,7 +16,7 @@ interface ResizeHandleProps {
 }
 
 export function ColumnResizeHandle({field,title,width,requestedWidth,direction,ownerRef,setActive,onWidth}:ResizeHandleProps) {
-  const {t}=useI18n();
+  const {t}=useI18n(tableDefaults);
   const cancel=useRef<(() => void) | undefined>(undefined);
   const publish=useRef(onWidth);
   useLayoutEffect(()=>{publish.current=onWidth;},[onWidth]);

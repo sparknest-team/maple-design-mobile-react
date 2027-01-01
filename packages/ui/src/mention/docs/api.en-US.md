@@ -46,13 +46,12 @@ Disabling an ancestor native `fieldset` dismisses suggestions and cancels queued
 | `renderRead` | `(scope: { value: string \| null; text: string }) => ReactNode` | Custom renderer for `readPretty` presentation. |
 | `leading` | `ReactNode` | Leading adornment rendered before the text control. |
 | `suffix` | `ReactNode` | Trailing adornment rendered after the text control. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom clear button renderer; forward `scope.buttonProps`. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Custom clear button renderer; forward `scope.buttonProps`. |
 
 ### Mention Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | Fired when the mention text updates or clears. |
 | `onChange` | `(value: string \| null) => void` | Fired when the mention text updates or clears. |
 | `onSearch` | `(text: string, prefix: string) => void` | Fired when a mention query triggers, receiving the query string and matched `prefix`. |
 | `onSelect` | `(value: string \| number) => void` | Fired with the selected candidate value when a mention is inserted. |

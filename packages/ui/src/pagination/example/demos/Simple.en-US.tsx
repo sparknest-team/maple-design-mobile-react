@@ -6,7 +6,7 @@ export default function Simple() {
   return (
     <MpLocaleProvider locale="en-US" messages={{ "en-US": enUS }}>
       <div style={{ display: "grid", gap: 16, minWidth: 0 }}>
-        <MpPagination total={200} modelValue={page} onChange={setPage} simple showTotal showPageSize />
+        <MpPagination total={200} value={page} onChange={setPage} simple showTotal showPageSize />
       </div>
     </MpLocaleProvider>
   );

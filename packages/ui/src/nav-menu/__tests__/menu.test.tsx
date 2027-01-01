@@ -14,7 +14,7 @@ it("selects a nested option, activates its named entry and restores focus to its
     NavMenu.Item.setPropsDefaults({label:undefined, options:undefined});
   });
   const active=vi.fn(),select=vi.fn(),valueChange=vi.fn(),openChange=vi.fn();
-  render(<NavMenu onActiveItemChange={active}><NavMenu.Item name={0} onValueChange={valueChange}
+  render(<NavMenu onActiveItemChange={active}><NavMenu.Item name={0} onChange={valueChange}
     onSelect={select} onOpenChange={openChange}/></NavMenu>);
   const trigger=button("Region");
   fireEvent.click(trigger);fireEvent.click(button("Team"));fireEvent.click(button("South"));
@@ -96,7 +96,7 @@ it("uses committed props through retained handles and ignores them after unmount
   const menu = (locked: boolean) => <NavMenu ref={root} popupContainer={false} onActiveItemChange={active}>
     <NavMenu.Item ref={item} name="region" label="Region"
       options={[{key:0,label:"North",disabled:locked}]} onSelect={select}
-      onValueChange={valueChange} onOpenChange={openChange} />
+      onChange={valueChange} onOpenChange={openChange} />
   </NavMenu>;
   const view = render(menu(false));
   const retainedRoot = root.current!;

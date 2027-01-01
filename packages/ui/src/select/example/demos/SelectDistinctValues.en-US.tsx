@@ -28,7 +28,7 @@ export default function SelectDistinctValues() {
             clearable
             options={devices}
             value={ids[key]}
-            onValueChange={next => {
+            onChange={next => {
               const values = Array.isArray(next) ? next.filter((id): id is number => typeof id === "number") : [];
               setIds(previous => ({ ...previous, [key]: values }));
             }}

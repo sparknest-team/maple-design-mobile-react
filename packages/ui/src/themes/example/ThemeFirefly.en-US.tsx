@@ -68,7 +68,7 @@ export default function ThemeFirefly() {
           options={backgrounds.map(({ label, value }) => ({ label, value }))}
           variant="enclosed"
           size="sm"
-          onValueChange={next => {
+          onChange={next => {
             const match = backgrounds.find(item => item.value === next);
             if (match) setBackground(match.value);
           }}
@@ -104,12 +104,12 @@ export default function ThemeFirefly() {
             value={service}
             aria-label="Service selection"
             editMode="direct"
-            onValueChange={next => setService(next === "visit" ? "visit" : "drive")}
+            onChange={next => setService(next === "visit" ? "visit" : "drive")}
           >
             <MpRadio editMode="direct" value="drive">Test drive</MpRadio>
             <MpRadio editMode="direct" value="visit">Visit</MpRadio>
           </MpRadioGroup>
-          <MpCheckbox checked={agreement} editMode="direct" onValueChange={next => setAgreement(next === true)}>
+          <MpCheckbox checked={agreement} editMode="direct" onChange={next => setAgreement(next === true)}>
             Receive service updates
           </MpCheckbox>
           <MpSwitch value={reminder} aria-label="Service reminder" onChange={next => setReminder(next === true)} />
@@ -117,7 +117,7 @@ export default function ThemeFirefly() {
             value={level}
             aria-label="Preference level"
             editMode="direct"
-            onValueChange={next => {
+            onChange={next => {
               if (typeof next === "number") setLevel(next);
             }}
           />
@@ -126,7 +126,7 @@ export default function ThemeFirefly() {
             editMode="direct"
             aria-label="Firefly focus example"
             placeholder="Focus to see the violet border"
-            onValueChange={next => setContact(next ?? "")}
+            onChange={next => setContact(next ?? "")}
           />
           <MpLink status="primary">View service details</MpLink>
         </MpSpace>

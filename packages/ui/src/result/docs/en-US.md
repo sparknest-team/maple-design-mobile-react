@@ -22,7 +22,7 @@ export default function ResultPreview() {
   const [status, setStatus] = useState<ResultStatus>("success");
   return (
     <section>
-      <MpSelect aria-label="Result status" value={status} onValueChange={value => setStatus(value as ResultStatus)}>
+      <MpSelect aria-label="Result status" value={status} onChange={value => setStatus(value as ResultStatus)}>
         {resultStatuses.map(value => <MpOption value={value} key={value}>{titles[value]}</MpOption>)}
       </MpSelect>
       <MpResult

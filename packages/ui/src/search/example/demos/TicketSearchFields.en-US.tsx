@@ -38,7 +38,7 @@ export default function TicketSearchFields() {
     >
       <MpCheckbox
         checked={accepted}
-        onValueChange={(next) => setAccepted(next === true)}
+        onChange={(next) => setAccepted(next === true)}
       >
         Accept updates (uncheck to demonstrate controlled rejection)
       </MpCheckbox>

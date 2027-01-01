@@ -53,7 +53,7 @@ export default function RestoreMentionLabels() {
       <MpMention
         key={generation}
         value={content}
-        onValueChange={setContent}
+        onChange={setContent}
         atomic
         type="textarea"
         options={[]}

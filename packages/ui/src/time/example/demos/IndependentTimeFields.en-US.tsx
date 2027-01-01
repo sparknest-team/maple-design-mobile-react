@@ -11,7 +11,7 @@ export default function IndependentTimeFields() {
 
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%", maxWidth: 360 }}>
-      <MpCheckbox checked={readOnly} onValueChange={v => setReadOnly(v === true)}>
+      <MpCheckbox checked={readOnly} onChange={v => setReadOnly(v === true)}>
         Readonly fields remain focusable
       </MpCheckbox>
       <MpInput aria-label="Order note" placeholder="Press Enter here: time popups should not open" />
@@ -24,7 +24,7 @@ export default function IndependentTimeFields() {
         aria-label="Shift start"
         placeholder="Start"
         value={start}
-        onValueChange={setStart}
+        onChange={setStart}
         onFocus={() => setLastEvent("start: focus")}
         onBlur={() => setLastEvent("start: blur")}
       />
@@ -35,7 +35,7 @@ export default function IndependentTimeFields() {
         aria-label="Shift end"
         placeholder="End"
         value={end}
-        onValueChange={setEnd}
+        onChange={setEnd}
         onFocus={() => setLastEvent("end: focus")}
         onBlur={() => setLastEvent("end: blur")}
       />
@@ -45,7 +45,7 @@ export default function IndependentTimeFields() {
         format="HH:mm:ss"
         placeholder={["Window start", "Window end"]}
         value={range}
-        onValueChange={setRange}
+        onChange={setRange}
         onFocus={() => setLastEvent("range: focus")}
         onBlur={() => setLastEvent("range: blur")}
       />

@@ -1,4 +1,10 @@
-export * from "./ImagePreview";
+export {
+  ImagePreview,
+  type ImagePreviewImageSlotProps,
+  type ImagePreviewSlots,
+  type ImagePreviewProps,
+  type ImagePreviewInstance,
+} from "./ImagePreview";
 export {
   ImagePreviewAction,
   type ImagePreviewActionName,
@@ -10,7 +16,14 @@ import { Image as Thumbnail } from "./Image";
 import { ImagePreview } from "./ImagePreview";
 import { ImagePreviewGroup } from "./ImagePreviewGroup";
 import { previewImage } from "./preview-api";
-export * from "./preview-api";
+export {
+  previewImage,
+  imagePreview,
+  ImagePreviewFn,
+  type ImagePreviewOptions,
+  type ImagePreviewUserOptions,
+  type ImagePreviewExpose,
+} from "./preview-api";
 export const Image = Object.assign(Thumbnail, {
   Preview: ImagePreview,
   PreviewGroup: ImagePreviewGroup,
@@ -23,7 +36,15 @@ export {
   ImagePreviewGroup as _ImagePreviewGroupComponent,
 };
 export { ImagePreviewAction as _ImagePreviewActionComponent } from "./ImagePreviewToolbar";
-export * from "./ImagePreviewGroup";
+export {
+  ImagePreviewGroup,
+  type ImagePreviewGroupSlots,
+  type ImagePreviewGroupProps,
+  type ImagePreviewGroupInstance,
+} from "./ImagePreviewGroup";
 export type { ImageProps } from "./Image";
-export type { ImageFit, ImageInstance, ImageSlots } from "./ImageThumbnail";
-export {imageProps,imagePreviewProps,imagePreviewGroupProps} from "./props";
+export type {
+  ImageInstance,
+  ImageSlots,
+} from "./ImageThumbnail";
+export { imageProps, imagePreviewProps, imagePreviewGroupProps } from "./props";

@@ -7,7 +7,8 @@ import { useId, useRef, useState, type KeyboardEvent, type Ref } from "react";
 import type { ListVirtualListProps } from "../list/VirtualList";
 import Loading from "../loading";
 import Empty from "../empty";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { fieldDefaults } from "../locale/defaults/field";
+import { useI18n } from "../locale/runtime";
 import { optionContent, ownsOptionClick, PanelColumns, type CascaderPanelProps } from "./CascaderPanel";
 import type { CascaderOption, CascaderOptionInfo } from "./options";
 import { usePanelSelection, type useCascaderOptions } from "./use-panel";
@@ -32,7 +33,7 @@ export function CascaderEditor(props: CascaderPanelProps & CascaderSearchProps &
   const panel = usePanelSelection(props, props.model, { showSelectionOnOpen: true, readValue: props.readValue, canInteract: props.canInteract });
   const cancelPending = props.model.lazy.cancelPending;
   useLayoutEffect(() => cancelPending, [cancelPending]);
-  const { t } = useI18n();
+  const { t } = useI18n(fieldDefaults);
   const [input, setInput] = useState(props.defaultInputValue ?? "");
   const query = props.directQuery ?? props.inputValue ?? input;
   const initialQuery = useRef(query);

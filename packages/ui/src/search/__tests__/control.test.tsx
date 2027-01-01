@@ -25,10 +25,10 @@ it("keeps rejected proposals out of results and gives an explicit null priority 
   const search = vi.fn(), change = vi.fn(), cancel = vi.fn(), commit = vi.fn();
   const model = Object.freeze({name:"actual"});
   const view = renderHook(() => useSearchControl({fields, field:"name", model, value:null, recentSearches:[" previous "],
-    onSearch:search, onValueChange:change, onCommit:commit, onCancel:cancel}));
+    onSearch:search, onChange:change, onCommit:commit, onCancel:cancel}));
   const event = new Event("click");
   act(() => view.result.current.selectHistory("new", event));
-  expect(change).toHaveBeenCalledWith("new");
+  expect(change).toHaveBeenCalledWith("new", event);
   await waitFor(() => expect(search).toHaveBeenCalledWith({modelField:"name", modelValue:null, model, recentSearches:["previous"]}, event));
   act(() => view.result.current.cancel(event));
   expect(cancel).toHaveBeenCalledWith(event);

@@ -82,7 +82,7 @@ Interactive actions rendered through a `Portal` outside the option list keep the
 | `renderLabel` | `(data: SelectOptionData) => ReactNode` | Customizes individual selected labels or tag content. |
 | `renderSelected` | `() => ReactNode` | Replaces the entire selected value display region, including multiple tags. |
 | `renderTrigger` | `(scope: { value: SelectValue; text: string; open: boolean; buttonProps: ButtonHTMLAttributes<HTMLButtonElement> & { ref: Ref<HTMLButtonElement> } }) => ReactNode` | Replaces the direct field with a custom trigger button; spread `buttonProps` onto the button to preserve ARIA linkage and keyboard navigation. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Customizes the direct clear control; spread `buttonProps` from `scope` onto your button. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Customizes the direct clear control; spread `buttonProps` from `scope` onto your button. |
 | `renderArrowIcon` | `(scope: { focus: boolean; menuOpen: boolean }) => ReactNode` | Customizes the dropdown arrow icon in direct mode. |
 | `renderSearchIcon` | `() => ReactNode` | Customizes the icon displayed while a searchable direct menu is open. |
 | `renderRead` | `(scope: { value: SelectValue; text: string }) => ReactNode` | Customizes the `readPretty` view. |
@@ -93,7 +93,6 @@ Arrow keys advance from the latest highlighted option while skipping disabled it
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: SelectValue) => void` | Receives the committed selection; in direct mode, if a selection callback closes and reopens the menu, the new menu stays open with its own search query. |
 | `onChange` | `(value: SelectValue, event: Event) => void` | Receives the committed selection along with the originating event. |
 | `onOpenChange` | `(open: boolean) => void` | Fired when menu or popup visibility changes are requested. |
 | `onInputValueChange` | `(query: string) => void` | Fired immediately whenever the search input text changes. |
@@ -210,7 +209,7 @@ import { Select } from '@maple-design/ui-react'
 
 export function RemoteSelect() {
   const [value, setValue] = useState<string | null>(null)
-  return <Select value={value} onValueChange={setValue} options={loadOptions} filterable />
+  return <Select value={value} onChange={setValue} options={loadOptions} filterable />
 }
 ```
 

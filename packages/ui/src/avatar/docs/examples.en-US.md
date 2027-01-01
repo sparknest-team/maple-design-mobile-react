@@ -80,11 +80,11 @@ Set `imageUrl` and provide `alt`. You can also place an image component inside c
 
 `objectFit` controls how the image fills the avatar.
 
-<demo src="../example/demos/AvatarObjectFit.en-US.tsx"></demo>
+<demo src="../example/demos/ObjectFit.en-US.tsx"></demo>
 
 ### Loading and fallback
 
-`lazy` enables lazy loading. `loading` is the placeholder. Failed loads can use an `error` image or `errorContent`.
+`lazy` enables lazy loading. `loading` is the placeholder. Failed loads can use an `error` image or `errorContent`; for private object storage presigned avatars, pass `resolveUrl` to resolve missing initial `imageUrl` values on demand (respecting `lazy` viewport entry) and retry once automatically on 403 signature expiration.
 
 <demo src="../example/demos/ProfileImageFallbackDemo.en-US.tsx"></demo>
 

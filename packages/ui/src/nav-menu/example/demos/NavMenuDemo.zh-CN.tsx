@@ -26,10 +26,10 @@ export default function NavMenuDemo() {
   return (
     <div>
       <MpNavMenu mode="horizontal" aria-label="资源筛选">
-        <MpNavMenuItem value={category} onValueChange={setCategory} label="分类" options={categories} />
+        <MpNavMenuItem value={category} onChange={setCategory} label="分类" options={categories} />
         <MpNavMenuItem
           value={region}
-          onValueChange={setRegion}
+          onChange={setRegion}
           label="地区"
           options={regions}
           optionsMode="horizontal"
@@ -47,7 +47,7 @@ export default function NavMenuDemo() {
                   <strong>按关键词筛选</strong>
                   <MpInput
                     value={keyword}
-                    onValueChange={v => setKeyword(v ?? "")}
+                    onChange={v => setKeyword(v ?? "")}
                     placeholder="输入资源名称"
                     aria-label="资源名称"
                   />

@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import { useLayoutEffect } from "../../../_utils/use-layout-effect";
 interface PageOptions {
-  modelValue?: number;
+  value?: number;
   defaultValue?: number;
   pageSize?: number;
   defaultPageSize?: number;
@@ -15,7 +15,7 @@ export function useTablePage(
   const config = typeof pagination === "object" ? pagination : undefined;
   const [localPage, setPage] = useState(config?.defaultValue ?? 1);
   const [localSize, setSize] = useState(config?.defaultPageSize ?? 10);
-  const page = config?.modelValue;
+  const page = config?.value;
   const pageSize = config?.pageSize;
   const controlled = useRef({ page, pageSize });
   // A custom pager can make both requests before React commits either state update.

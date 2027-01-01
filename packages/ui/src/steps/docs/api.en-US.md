@@ -4,12 +4,12 @@ Import `Steps` (with `Steps.Step`), named export `Step`, and types `StepsProps`,
 
 ### Steps Props
 
-Step indices are 1-based. When `changeable` is enabled, arrow keys move focus among enabled steps, Home and End jump to the first and last enabled steps, and Enter or Space selects the focused step. `Steps`'s `ref` (typed as `StepsInstance`) points to the root `HTMLDivElement`.
+Step indices are 0-based (default numbered badges still display 1-based numbers). When `changeable` is enabled, arrow keys move focus among enabled steps, Home and End jump to the first and last enabled steps, and Enter or Space selects the focused step. `Steps`'s `ref` (typed as `StepsInstance`) points to the root `HTMLDivElement`.
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `modelValue` | Controlled active step index (1-based). | `number` | `undefined` |
-| `defaultValue` | Initial active step index in uncontrolled mode (1-based). | `number` | `1` |
+| `value` | Controlled active step index (0-based). | `number` | `undefined` |
+| `defaultValue` | Initial active step index in uncontrolled mode (0-based). | `number` | `0` |
 | `type` | Visual step style; `'arrow'` and `'navigation'` remain horizontal. | `'default' \| 'arrow' \| 'dot' \| 'navigation'` | `'default'` |
 | `orientation` | Layout axis (`'default'` and `'dot'` support `'vertical'`). | `'horizontal' \| 'vertical'` | `'horizontal'` |
 | `contentPlacement` | Placement of step text relative to the step indicator (`'vertical'`, `'arrow'`, and `'navigation'` remain `'right'`). | `'right' \| 'bottom'` | `'bottom'` |
@@ -32,8 +32,7 @@ Render functions receive `StepScope` (`{ index, status, active, disabled }`).
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(current: number) => void` | First callback invoked with the newly selected 1-based step index. |
-| `onChange` | `(current: number, previous: number, event: Event) => void` | Invoked after `onValueChange` with the next step, previous step and originating event. |
+| `onChange` | `(index: number, previousIndex: number, event: Event) => void` | Invoked with the next step index, previous step index and originating event. |
 
 ### Step Props
 
@@ -86,7 +85,7 @@ export type StepInstance = HTMLDivElement
 
 `Steps` inherits the nearest `dir="ltr"` or `dir="rtl"` (from DOM ancestors or `LocaleProvider`), including runtime changes. Horizontal steps, connectors, and `type="arrow"` indicators follow reading direction, whereas vertical steps always flow top to bottom; step numbers, progress values, and custom icon content keep their original meaning.
 
-When `changeable` is enabled, `ArrowLeft` / `ArrowRight` moves focus along the active reading direction in horizontal mode, and `ArrowUp` / `ArrowDown` moves focus vertically; `Home` / `End` jumps to the first or last enabled step, skipping `disabled` steps. Pressing `Enter` or `Space` commits the focused step (`onValueChange` / `onChange`); moving focus or switching reading direction alone does not update progress.
+When `changeable` is enabled, `ArrowLeft` / `ArrowRight` moves focus along the active reading direction in horizontal mode, and `ArrowUp` / `ArrowDown` moves focus vertically; `Home` / `End` jumps to the first or last enabled step, skipping `disabled` steps. Pressing `Enter` or `Space` commits the focused step (`onChange`); moving focus or switching reading direction alone does not update progress.
 
 ## CSS Variables
 

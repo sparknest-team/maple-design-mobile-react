@@ -12,7 +12,7 @@ export default function DateRangeSeparator() {
         editMode="popup"
         aria-label="Custom separator"
         value={customSeparator}
-        onValueChange={setCustomSeparator}
+        onChange={setCustomSeparator}
         separator=" to "
         placeholder="Custom separator"
         clearable

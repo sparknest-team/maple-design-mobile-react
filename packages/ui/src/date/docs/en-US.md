@@ -16,13 +16,13 @@ Month names in the field follow the display language. Model values keep their co
 
 [Field example](../example/demos/DateExample.en-US.tsx)
 
-Use `onValueChange(value)` to update a controlled field or standalone picker. Use `onChange(value, dates, texts)` when you also need parsed dates and display text. When both callbacks are supplied, `onValueChange` runs first.
+Use `onChange(value)` to update a controlled field or standalone picker. Use `onChange(value, dates, texts)` when you also need parsed dates and display text. When both callbacks are supplied, `onChange` runs first.
 
 The single-date `DatePicker` supports both a calendar and a wheel. With `showTime`, half-hour choices appear beside the date. Set `timeFields={["hour", "minute"]}` to edit hours and minutes individually. With `disableConfirm={false}`, a selection updates the draft and confirmation triggers `onChange`.
 
 In a single-date panel, Now stages the current date. Even when ordinary selections commit immediately, you must press Confirm to trigger `onChange` after choosing Now. Multiple selection hides Now. In single selection, set `showNowButton={false}` to hide it.
 
-In direct editing mode, set `openTriggerTarget="icon"` to open the panel by clicking the trigger icon. Keyboard users can still press Arrow Down in the input. The default `"field"` mode also lets users select and copy text. [Complete panel trigger example](../example/demos/OpenTriggerTarget.en-US.tsx)
+In direct editing mode, set `openTriggerTarget="icon"` to open the panel by clicking the trigger icon. Keyboard users can still press Arrow Down in the input. The default `"field"` mode also lets users select and copy text. [Complete panel trigger example](../example/demos/TriggerTarget.en-US.tsx)
 
 [Controlled popup placement](../example/demos/PopupPlacement.en-US.tsx)
 

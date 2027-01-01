@@ -84,6 +84,6 @@ TabNav 支持图标与纵向排列；TabsNavs 支持前后附加内容。
 
 ### 受控切换
 
-传入受控 `value` 时，父组件可以通过按钮切换当前页，也能读取用户点选后的值。
+传入受控 `value` 时，父组件可以通过按钮切换当前页，也能读取用户点选后的值；若需要在切换前拦截未保存表单或异步校验权限，可配置 `beforeChange(name, previousName)` 前置守卫，守卫通过后才触发 `onChange`。
 
 <demo src="../example/demos/Controlled.zh-CN.tsx"></demo>

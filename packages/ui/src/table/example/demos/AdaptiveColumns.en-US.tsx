@@ -32,14 +32,14 @@ export default function AdaptiveColumns() {
     <>
       <MpCheckbox
         checked={longNames}
-        onValueChange={(value) => setLongNames(value === true)}
+        onChange={(value) => setLongNames(value === true)}
         editMode="direct"
       >
         Long product name
       </MpCheckbox>
       <MpCheckbox
         checked={showStock}
-        onValueChange={(value) => setShowStock(value === true)}
+        onChange={(value) => setShowStock(value === true)}
         editMode="direct"
       >
         Warehouse column

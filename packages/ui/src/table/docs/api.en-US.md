@@ -68,11 +68,11 @@ Compose native semantic markup with `Table.Thead`, `Table.Tbody`, `Table.Tr`, `T
 | `renderDragHandleIcon` | `() => ReactNode` | Customizes the drag handle column icon. |
 | `renderCell` | `(scope: CellScope) => ReactNode` | Global fallback cell content renderer. |
 | `renderSummaryCell` | `(scope: CellScope) => ReactNode` | Customizes summary row cell content. |
-| `renderHead` | `TableHeadRenderer` | Replaces the native `<thead>` element. |
-| `renderBody` | `TableBodyRenderer` | Replaces the native `<tbody>` element. |
-| `renderRow` | `TableRowRenderer` | Replaces the native `<tr>` element. |
-| `renderCellElement` | `TableCellElementRenderer` | Replaces the native `<td>` cell element. |
-| `renderHeaderCellElement` | `TableHeaderCellElementRenderer` | Replaces the native `<th>` header cell element. |
+| `renderHead` | `TableProps['renderHead']` | Replaces the native `<thead>` element. |
+| `renderBody` | `TableProps['renderBody']` | Replaces the native `<tbody>` element. |
+| `renderRow` | `TableProps['renderRow']` | Replaces the native `<tr>` element. |
+| `renderCellElement` | `TableProps['renderCellElement']` | Replaces the native `<td>` cell element. |
+| `renderHeaderCellElement` | `TableProps['renderHeaderCellElement']` | Replaces the native `<th>` header cell element. |
 
 ### Table Events
 
@@ -135,9 +135,7 @@ import {
   DEFAULT_EXTRA_COLUMN_WIDTH,
   getExtraColumnWidth,
   resolveExtraColumnConfig,
-  type TableBodyRenderer,
   type TableBorder,
-  type TableCellElementRenderer,
   type TableChangeExtra,
   type TableColumnData,
   type TableColumnInstance,
@@ -151,8 +149,6 @@ import {
   type TableFilterable,
   type TableFilterData,
   type TableHeaderCellElementProps,
-  type TableHeaderCellElementRenderer,
-  type TableHeadRenderer,
   type TableInstance,
   type TableLoadMore,
   type TableOperationColumn,
@@ -160,7 +156,6 @@ import {
   type TablePaginationSlotProps,
   type TableProps,
   type TableRowKey,
-  type TableRowRenderer,
   type TableRowSelection,
   type TableSortable,
   type TableVirtualListProps,

@@ -12,13 +12,13 @@ export default function DateInteractionStates() {
   return (
     <MpSpace direction="column" size={16}>
       <MpSpace wrap>
-        <MpCheckbox editMode="direct" checked={disabled} onValueChange={next => setDisabled(next === true)}>
+        <MpCheckbox editMode="direct" checked={disabled} onChange={next => setDisabled(next === true)}>
           禁用
         </MpCheckbox>
-        <MpCheckbox editMode="direct" checked={readOnly} onValueChange={next => setReadOnly(next === true)}>
+        <MpCheckbox editMode="direct" checked={readOnly} onChange={next => setReadOnly(next === true)}>
           只读
         </MpCheckbox>
-        <MpCheckbox editMode="direct" checked={danger} onValueChange={next => setDanger(next === true)}>
+        <MpCheckbox editMode="direct" checked={danger} onChange={next => setDanger(next === true)}>
           错误状态
         </MpCheckbox>
       </MpSpace>
@@ -26,7 +26,7 @@ export default function DateInteractionStates() {
         aria-label="交互状态测试日期"
         editMode="popup"
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         valueFormat="YYYY-MM-DD"
         disabled={disabled}
         readOnly={readOnly}

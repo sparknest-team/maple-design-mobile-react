@@ -9,10 +9,10 @@ export default function Responsive() {
       <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16, minWidth: 0 }}>
         <MpRadio.Group aria-label="Container width" editMode="direct" value={width}
           options={[280, 360, 480, 640].map(value => ({ value, label: `${value}px` }))}
-          onValueChange={value => setWidth(Number(value))} />
+          onChange={value => setWidth(Number(value))} />
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
           <MpSwitch aria-label="Responsive" editMode="direct" value={responsive}
-            onValueChange={value => setResponsive(value === true)} /> Responsive
+            onChange={value => setResponsive(value === true)} /> Responsive
         </div>
         <div style={{ width, maxWidth: "100%" }}>
           <MpPagination total={250} responsive={responsive} showTotal showJumper showPageSize />

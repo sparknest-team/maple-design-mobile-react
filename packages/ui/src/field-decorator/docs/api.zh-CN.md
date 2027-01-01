@@ -35,7 +35,7 @@
 | `prefix` | `ReactNode` | 控件前置装饰内容。 |
 | `suffix` | `ReactNode` | 控件后置装饰内容。 |
 | `loadingIcon` | `ReactNode` | `loadingMode="default"` 时的自定义加载图标。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空按钮渲染函数；将 `scope.buttonProps` 展开到自定义按钮上可保留无障碍名称、焦点保持及点击清空行为。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义清空按钮渲染函数；将 `scope.buttonProps` 展开到自定义按钮上可保留无障碍名称、焦点保持及点击清空行为。 |
 
 ### FieldDecorator Events
 
@@ -53,9 +53,7 @@
 import {
   FieldDecorator,
   type FieldDecoratorInstance,
-  type FieldDecoratorLoadingMode,
   type FieldDecoratorLoadingProps,
-  type FieldDecoratorOpenTriggerTarget,
   type FieldDecoratorProps,
   type FieldDecoratorSize,
   type FieldDecoratorVariant,
@@ -63,11 +61,9 @@ import {
 ```
 
 ```ts
-export type FieldDecoratorLoadingMode = (typeof fieldLoadingModes)[number]
 export type FieldDecoratorVariant = NonNullable<InputProps["variant"]>
 export type FieldDecoratorSize = NonNullable<InputProps["size"]>
 export type FieldDecoratorInstance = HTMLElement
-export type FieldDecoratorOpenTriggerTarget = "field" | "icon"
 ```
 
 ## 键盘焦点

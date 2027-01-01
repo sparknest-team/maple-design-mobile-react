@@ -8,20 +8,19 @@ type Choice = CascaderValue | CascaderValue[];
 export type CascaderModel = CascaderValue | Choice[];
 export interface CascaderPanelStateProps {
   options?: readonly CascaderOption[];
-  value?: CascaderModel;
-  defaultValue?: CascaderModel;
+  value?: CascaderModel | null;
+  defaultValue?: CascaderModel | null;
   multiple?: boolean;
   pathMode?: boolean;
   checkStrictly?: boolean;
   expandChild?: boolean;
   fieldNames?: CascaderFieldNames;
   loadMore?: CascaderLoader;
-  onValueChange?: (value: CascaderModel) => void;
   onChange?: (value: CascaderModel) => void;
 }
 const emptyOptions: readonly CascaderOption[] = [];
 
-export function cascaderChoices(value: CascaderModel | undefined, multiple: boolean, pathMode: boolean): Choice[] {
+export function cascaderChoices(value: CascaderModel | null | undefined, multiple: boolean, pathMode: boolean): Choice[] {
   if (!Array.isArray(value)) return value == null || value === "" ? [] : [value];
   if (pathMode && !multiple && value.length && !Array.isArray(value[0])) return [value as CascaderValue[]];
   return value;
@@ -38,11 +37,11 @@ export function useCascaderPanel(props: CascaderPanelStateProps) {
   return usePanelSelection(props, model);
 }
 
-export function usePanelSelection(props: CascaderPanelStateProps, { tree, lazy }: ReturnType<typeof useCascaderOptions>, options: {showSelectionOnOpen?: boolean; readValue?: () => CascaderModel | undefined; canInteract?: () => boolean} = {}) {
+export function usePanelSelection(props: CascaderPanelStateProps, { tree, lazy }: ReturnType<typeof useCascaderOptions>, options: {showSelectionOnOpen?: boolean; readValue?: () => CascaderModel | null | undefined; canInteract?: () => boolean} = {}) {
   const { checkStrictly = false, multiple = false, pathMode = false } = props;
   const [localValue, setLocalValue] = useState(props.defaultValue);
   const [browsedPath, setPath] = useState<string[]>();
-  const controlled = Object.hasOwn(props, "value");
+  const controlled = options.readValue !== undefined || props.value !== undefined;
   const value = controlled ? props.value : localValue;
   const pending = useRef(localValue);
   useLayoutEffect(() => { pending.current = localValue; }, [localValue]);
@@ -103,7 +102,6 @@ export function usePanelSelection(props: CascaderPanelStateProps, { tree, lazy }
       pending.current = next;
       setLocalValue(next);
     }
-    props.onValueChange?.(next);
     props.onChange?.(next);
   }
 

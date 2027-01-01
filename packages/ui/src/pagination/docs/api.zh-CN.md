@@ -9,7 +9,7 @@
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | `total` | 数据总记录条数（必填，非负安全整数）。 | `number` | - |
-| `modelValue` | 受控当前页码，从 `1` 开始。 | `number` | `undefined` |
+| `value` | 受控当前页码，从 `1` 开始。 | `number` | `undefined` |
 | `defaultValue` | 非受控初始页码，从 `1` 开始。 | `number` | `1` |
 | `pageSize` | 受控每页显示条数。 | `number` | `undefined` |
 | `defaultPageSize` | 非受控初始每页显示条数。 | `number` | `10` |
@@ -45,14 +45,12 @@
 
 ### Pagination Events
 
-翻页或自动校正页码时先调用 `onModelValueChange`，再调用 `onChange`；切换每页条数时先调用 `onPageSizeUpdate`，再调用 `onPageSizeChange`。
+翻页或自动校正页码时调用 `onChange`；切换每页条数时调用 `onPageSizeChange`。
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onModelValueChange` | `(page: number) => void` | 当前页码请求更新时首先触发。 |
-| `onChange` | `(page: number) => void` | 当前页码变更通知，在 `onModelValueChange` 之后触发。 |
-| `onPageSizeUpdate` | `(size: number) => void` | 每页条数请求更新时首先触发。 |
-| `onPageSizeChange` | `(size: number) => void` | 每页条数变更通知，在 `onPageSizeUpdate` 之后触发。 |
+| `onChange` | `(page: number) => void` | 当前页码变更通知。 |
+| `onPageSizeChange` | `(size: number) => void` | 每页条数变更通知。 |
 
 ### Pagination Methods
 

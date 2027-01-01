@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { PeopleSelectOption, PeopleSelectOptionsLoader, PeopleSelectValue } from "@maple-design/ui-react/people-select";
+import type { PeopleSelectOption, PeopleSelectProps, PeopleSelectValue } from "@maple-design/ui-react/people-select";
 
 const people: readonly PeopleSelectOption[] = [
   {
@@ -12,7 +12,7 @@ const people: readonly PeopleSelectOption[] = [
   { value: "bob", label: "Bob", mobile: "13900000000" },
 ];
 
-const options: PeopleSelectOptionsLoader = async (query, { signal }) => {
+const options: Extract<PeopleSelectProps["options"], (...args: never[]) => unknown> = async (query, { signal }) => {
   await new Promise<void>((resolve) => setTimeout(resolve, 200));
   if (signal.aborted) {
     return [];
@@ -47,7 +47,7 @@ export default function InjectedServices() {
     <MpSpace direction="column">
       <MpPeopleSelect
         value={personId}
-        onValueChange={setPersonId}
+        onChange={setPersonId}
         options={options}
         fallbackOption={fallbackOption}
         clearable

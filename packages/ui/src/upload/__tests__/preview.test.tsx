@@ -58,17 +58,23 @@ it("holds a local image URL after removal until its gallery closes",async()=>{
   expect(revoke).toHaveBeenCalledExactlyOnceWith("blob:photo");
 });
 
-it("uses the file URL for a standalone preview and the thumbnail URL for a listed image", () => {
+it("prefers the original file URL in preview while displaying thumbnailUrl in the list and falling back to thumbnailUrl when url is omitted", () => {
   const ref=createRef<UploadInstance>();
   const file={...image, thumbnailUrl:"/small.png"};
-  const view=render(<Upload ref={ref} value={[]}/>);
+  const thumbOnly={...image, uid:"thumb-only", url:undefined, thumbnailUrl:"/small-only.png"};
+  const view=render(<Upload listType="picture" ref={ref} value={[]}/>);
   const source=()=>document.querySelector("[data-image-preview-image]")?.getAttribute("src");
   act(()=>ref.current!.preview(file));
   expect(source()).toBe(image.url);
   act(()=>ref.current!.closePreview());
-  view.rerender(<Upload ref={ref} value={[file]}/>);
+  view.rerender(<Upload listType="picture" ref={ref} value={[file]}/>);
+  expect(view.container.querySelector(".mp-upload__thumb img")?.getAttribute("src")).toBe(file.thumbnailUrl);
   act(()=>ref.current!.preview(file));
-  expect(source()).toBe(file.thumbnailUrl);
+  expect(source()).toBe(image.url);
+  act(()=>ref.current!.closePreview());
+  view.rerender(<Upload listType="picture" ref={ref} value={[thumbOnly]}/>);
+  act(()=>ref.current!.preview(thumbOnly));
+  expect(source()).toBe(thumbOnly.thumbnailUrl);
 });
 
 it.each([false,true])("releases replaced local URLs for a retained UID (preview open: %s)",async open=>{

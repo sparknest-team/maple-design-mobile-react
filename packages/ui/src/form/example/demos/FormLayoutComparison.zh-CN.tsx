@@ -50,7 +50,7 @@ export default function FormLayoutComparison() {
             options={layoutOptions}
             variant="enclosed"
             size="sm"
-            onValueChange={(v) => {
+            onChange={(v) => {
               if (v === "vertical" || v === "horizontal" || v === "inline") setLayout(v);
             }}
           />
@@ -61,7 +61,7 @@ export default function FormLayoutComparison() {
             aria-label="备注单项布局"
             options={itemLayoutOptions}
             size="sm"
-            onValueChange={(v) => {
+            onChange={(v) => {
               if (v === "inherit" || v === "vertical" || v === "horizontal" || v === "inline") setItemLayout(v);
             }}
           />
@@ -73,7 +73,7 @@ export default function FormLayoutComparison() {
             options={modeOptions}
             variant="enclosed"
             size="sm"
-            onValueChange={(v) => {
+            onChange={(v) => {
               if (v === "direct" || v === "popup") setMode(v);
             }}
           />
@@ -85,13 +85,13 @@ export default function FormLayoutComparison() {
             options={contentAlignOptions}
             variant="enclosed"
             size="sm"
-            onValueChange={(v) => {
+            onChange={(v) => {
               if (v === "start" || v === "center" || v === "end") setContentAlign(v);
             }}
           />
         </MpFormItem>
         <MpFormItem label="纯阅读 readPretty">
-          <MpCheckbox checked={readPretty} onValueChange={(v) => setReadPretty(v === true)}>
+          <MpCheckbox checked={readPretty} onChange={(v) => setReadPretty(v === true)}>
             readPretty
           </MpCheckbox>
         </MpFormItem>
@@ -117,14 +117,14 @@ export default function FormLayoutComparison() {
           <MpInput
             value={model.name}
             placeholder="请输入"
-            onValueChange={(v) => setModel((prev) => ({ ...prev, name: v ?? "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, name: v ?? "" }))}
           />
         </MpFormItem>
         <MpFormItem field="department" label="部门">
           <MpInput
             value={model.department}
             placeholder="请输入"
-            onValueChange={(v) => setModel((prev) => ({ ...prev, department: v ?? "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, department: v ?? "" }))}
           />
         </MpFormItem>
         <MpFormItem
@@ -136,7 +136,7 @@ export default function FormLayoutComparison() {
           <MpInput
             value={model.notes}
             placeholder="请输入"
-            onValueChange={(v) => setModel((prev) => ({ ...prev, notes: v ?? "" }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, notes: v ?? "" }))}
           />
         </MpFormItem>
       </MpForm>

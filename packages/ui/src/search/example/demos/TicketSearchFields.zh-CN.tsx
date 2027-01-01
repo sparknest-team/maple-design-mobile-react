@@ -38,7 +38,7 @@ export default function TicketSearchFields() {
     >
       <MpCheckbox
         checked={accepted}
-        onValueChange={(next) => setAccepted(next === true)}
+        onChange={(next) => setAccepted(next === true)}
       >
         接受输入与清空（关闭后父级拒绝更新）
       </MpCheckbox>

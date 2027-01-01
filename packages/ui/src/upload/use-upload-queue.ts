@@ -6,14 +6,13 @@ import type {UploadFileItem,UploadStatus} from "./interfaces";
 interface QueueOptions {
   value?: UploadFileItem[] | null;
   defaultValue?: UploadFileItem[];
-  onValueChange?: (files:UploadFileItem[])=>void;
   onChange?: (files:UploadFileItem[],changed?:UploadFileItem)=>void;
 }
 const empty:UploadFileItem[]=[];
 
 export function useUploadQueue(options:QueueOptions) {
   const [local,setLocal]=useState(()=>options.defaultValue?.map(item=>({...item})) ?? []);
-  const controlled=Object.hasOwn(options,"value");
+  const controlled=options.value!==undefined;
   const files=controlled ? options.value ?? empty : local;
   const latest=useRef({files,options,controlled});
   const pending=useRef<{base:UploadFileItem[];next:UploadFileItem[]}|null>(null);
@@ -42,7 +41,6 @@ export function useUploadQueue(options:QueueOptions) {
       setLocal(next);
     }
     queueMicrotask(()=>{if(pending.current===staged) pending.current=null;});
-    state.options.onValueChange?.(next);
     if(version===revision.current && active.current) latest.current.options.onChange?.(next,changed);
   }
   function patch(uid:string,values:Partial<UploadFileItem>) {

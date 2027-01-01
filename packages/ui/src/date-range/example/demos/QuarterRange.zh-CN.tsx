@@ -18,7 +18,7 @@ export default function QuarterRange() {
           { label: "按起止", value: "endpoint" },
           { label: "并排滚轮", value: "part" },
         ]}
-        onValueChange={next => {
+        onChange={next => {
           if (next === "endpoint" || next === "part") setGrouping(next);
         }}
       />
@@ -26,14 +26,14 @@ export default function QuarterRange() {
         editMode="popup"
         aria-label="季度范围"
         value={quarters}
-        onValueChange={setQuarters}
+        onChange={setQuarters}
         type="quarter"
         rangeGrouping={grouping}
       />
       <MpDateRangePicker
         disableConfirm={false}
         value={quarters}
-        onValueChange={setQuarters}
+        onChange={setQuarters}
         type="quarter"
         rangeGrouping={grouping}
         renderExtra={() => <small>报表按自然季度汇总。</small>}

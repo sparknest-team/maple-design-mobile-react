@@ -6,5 +6,5 @@ type CalendarSelection = CalendarDay | CalendarDay[];
 export default function DateRangeMonth() {
   const [value, setValue] = useState<CalendarSelection>([]);
 
-  return <MpDateRange editMode="popup" aria-label="选择月份范围" type="month" value={value} onValueChange={setValue} placeholder="选择月份范围" clearable />;
+  return <MpDateRange editMode="popup" aria-label="选择月份范围" type="month" value={value} onChange={setValue} placeholder="选择月份范围" clearable />;
 }

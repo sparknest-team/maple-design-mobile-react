@@ -11,19 +11,19 @@ export default function NumberStates() {
       <MpSpace wrap>
         <MpCheckbox
           checked={disabled}
-          onValueChange={(next) => setDisabled(next === true)}
+          onChange={(next) => setDisabled(next === true)}
         >
           disabled
         </MpCheckbox>
         <MpCheckbox
           checked={readOnly}
-          onValueChange={(next) => setReadOnly(next === true)}
+          onChange={(next) => setReadOnly(next === true)}
         >
           readonly
         </MpCheckbox>
         <MpCheckbox
           checked={danger}
-          onValueChange={(next) => setDanger(next === true)}
+          onChange={(next) => setDanger(next === true)}
         >
           danger
         </MpCheckbox>
@@ -32,7 +32,7 @@ export default function NumberStates() {
         min={0}
         max={10}
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         disabled={disabled}
         readOnly={readOnly}
         status={danger ? "danger" : undefined}

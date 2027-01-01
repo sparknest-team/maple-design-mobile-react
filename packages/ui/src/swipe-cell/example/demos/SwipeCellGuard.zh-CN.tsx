@@ -1,9 +1,9 @@
 import { useRef } from "react";
-import type { SwipeCellBeforeCloseArgs } from "@maple-design/ui-react/swipe-cell";
+import type { SwipeCellProps } from "@maple-design/ui-react/swipe-cell";
 
 export default function SwipeCellGuard() {
   const confirming = useRef(false);
-  async function beforeClose({ position }: SwipeCellBeforeCloseArgs) {
+  const beforeClose: NonNullable<SwipeCellProps["beforeClose"]> = async ({ position }) => {
     if (confirming.current) return false;
     if (position !== "right") return true;
     confirming.current = true;

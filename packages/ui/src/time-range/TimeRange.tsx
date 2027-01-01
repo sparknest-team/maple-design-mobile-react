@@ -16,7 +16,8 @@ import { fieldReadClass } from "../_components/field-edit-mode";
 import { isTabStop } from "../utils/focusable";
 import { cloneEditorValue } from "../_components/clone-editor-value";
 import { mergeDescription, useFieldEmptyValues, useFormField } from "../form/context";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { temporalDefaults } from "../locale/defaults/temporal";
+import { useI18n } from "../locale/runtime";
 import { getTimeCommitValue } from "../time/time-commit";
 import { formatTimeValue, parseTimeValue } from "../time/time-value";
 import type { InputProps } from "../input/props";
@@ -27,10 +28,9 @@ import { TimeRangePicker, type TimeRangePickerProps } from "./TimeRangePicker";
 import { initialRange, sameRange, type TimeRangeModelValue } from "./range-value";
 
 type Decoration=Pick<InputProps,"size"|"variant"|"status"|"hint"|"loading"|"loadingMode"|"prefix"|"suffix"|"renderClearIcon">;
-export interface TimeRangeProps extends Omit<TimeRangePickerProps,"onValueChange"|"onChange"|"value"|"elevation"|"prefix">, Decoration, InputFormAttributes {
+export interface TimeRangeProps extends Omit<TimeRangePickerProps,"onChange"|"value"|"elevation"|"prefix">, Decoration, InputFormAttributes {
   ref?: Ref<TimeInstance>;
   value?: TimeRangeModelValue;
-  onValueChange?: (value: TimeRangeModelValue) => void;
   onChange?: (value: TimeRangeModelValue, dates: (Date | undefined)[] | undefined) => void;
   open?: boolean;
   defaultOpen?: boolean;
@@ -60,7 +60,7 @@ const TimeRangeField = forwardRef<TimeInstance, TimeRangeProps>(function TimeRan
     size,variant,status,hint,loading,loadingMode,prefix,suffix,renderClearIcon,
     beforeCommit, popupContainer, emptyValues, emptyValue, emptyText, clearable, readPretty, renderRead, renderSelected, renderSeparator, renderSuffixIcon,
     separator=" ~ ", placeholder, editMode, inputEditable, onClear, popupProps, timeRangePickerProps, format, use12Hours, timeFields, step, min, max, disabledHours, disabledMinutes,
-    disabledSeconds, rangeGrouping, showNextDay, disabled, readOnly, showNowButton, hideDisabledOptions, onSelect, onValueChange, onChange,
+    disabledSeconds, rangeGrouping, showNextDay, disabled, readOnly, showNowButton, hideDisabledOptions, onSelect, onChange,
     renderActions, renderExtra, pickerProps, disableConfirm: _disableConfirm, onConfirm: _onConfirm,
     className, style, "aria-label": name, "aria-labelledby": labelledBy,
     "aria-describedby": describedBy, ...fieldAttrs} = props;
@@ -69,7 +69,7 @@ const TimeRangeField = forwardRef<TimeInstance, TimeRangeProps>(function TimeRan
   const {settings,controlId}=useFormField(id);
   const group=useContext(InputGroupContext);
   useFieldEmptyValues(settings, emptyValues);
-  const {t}=useI18n();
+  const {t}=useI18n(temporalDefaults);
   const editor=useRef<FieldEditorHandle>(null);
   const direct=useRef<TimeInstance>(null);
   const mode=editMode ?? settings.editMode ?? "popup";
@@ -88,7 +88,7 @@ const TimeRangeField = forwardRef<TimeInstance, TimeRangeProps>(function TimeRan
     blur:()=>mode==="direct" ? direct.current?.blur() : editor.current?.blur(),
   }));
   const [local,setLocal]=useState<TimeRangeModelValue>(defaultValue);
-  const controlled=Object.hasOwn(props,"value");
+  const controlled=props.value!==undefined;
   const value=controlled ? supplied : local;
   const isEmpty=(candidate:TimeRangeModelValue)=>(emptyValues ?? settings.emptyValues ?? [undefined,null,""]).includes(candidate) || candidate?.length===0;
   const pretty=readPretty ?? settings.readPretty;
@@ -97,7 +97,6 @@ const TimeRangeField = forwardRef<TimeInstance, TimeRangeProps>(function TimeRan
   const description=mergeDescription(describedBy,settings.descriptionId);
   function publish(next: TimeRangeModelValue) {
     if (!controlled) setLocal(next);
-    onValueChange?.(cloneEditorValue(next));
     onChange?.(next,next?.map(v=>parseTimeValue(v,rules)?.toDate()));
     settings.notify?.("change");
   }
@@ -137,7 +136,7 @@ const TimeRangeField = forwardRef<TimeInstance, TimeRangeProps>(function TimeRan
       }}
       initializeDraft={v=>initialRange(isEmpty(v) ? undefined : v,rules) ?? v} equal={sameRange} copyValue={cloneEditorValue}
       confirmOncePerSelection
-      valid={v=>isEmpty(v) || Array.isArray(getTimeCommitValue(v,rules,true))}
+      valid={v=>isEmpty(v) || Array.isArray(getTimeCommitValue(v ?? undefined,rules,true))}
       clear={clearable ? ()=>resolveTimeEmptyValue(emptyValue, Array.isArray(value) ? [] : defaultValue) : undefined}
       publish={publish} publishShortcut={publish}
       resetControlOnClose

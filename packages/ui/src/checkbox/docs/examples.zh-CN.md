@@ -42,7 +42,7 @@
 
 ### 分组状态与只读
 
-`value !== undefined` 表示受控，父级不回写时保留原值；`defaultValue` 只初始化非受控值。分组内只由 Group 发出 `onValueChange → onChange(value, event?)`，并通知 FormItem 一次，子项不重复发值变化事件。
+`value !== undefined` 表示受控，父级不回写时保留原值；`defaultValue` 只初始化非受控值。分组内只由 Group 发出 `onChange → onChange(value, event?)`，并通知 FormItem 一次，子项不重复发值变化事件。
 
 Group 的 `disabled`、`readOnly`、`status` 未设置时继承表单，显式值（如 `false` 或 `'default'`）可以覆盖表单；子项不能绕过 Group 的禁用或只读限制。
 
@@ -60,7 +60,7 @@ Group 的 `disabled`、`readOnly`、`status` 未设置时继承表单，显式�
 
 Checkbox 的布尔模型始终返回 `boolean`；数组模型按 `value` 增删选项，不修改传入数组。`indeterminate` 只用于展示，由业务方计算，不会自动回写。
 
-使用 `defaultChecked` 初始化非受控值；受控提议被拒绝时保持原值。用户选择按 `onValueChange → onChange(value, event?)` 通知，命令式调用的 `event` 为 `undefined`。
+使用 `defaultChecked` 初始化非受控值；受控提议被拒绝时保持原值。用户选择按 `onChange → onChange(value, event?)` 通知，命令式调用的 `event` 为 `undefined`。
 
 提供 `toggle(checked?: boolean)`、`focus(options?)`、`blur()`。禁用禁止选择和聚焦，只读允许聚焦、禁止改值。Enter 按下与空格释放激活当前控件，长按不重复激活，失焦/停用会取消待处理的空格操作。
 
@@ -108,7 +108,7 @@ CheckboxGroup 使用 `(string | number | boolean)[]`，`max` 只接受 `number`�
 
 `checkAll` 保留原模型顺序，按当前 DOM 顺序追加未选值；`inverseAll` 先移除可编辑的已选值，再按 DOM 顺序加入此前未选值。新增选择遵守 `max`，不裁剪外部传入的超限值。
 
-受控模式返回提议，需父级回写；拒绝的提议不保存。分组禁用/只读时只返回当前值副本。有实际变化才按 `onValueChange → onChange(value, undefined) → FormItem` 通知一次，无变化不发事件。
+受控模式返回提议，需父级回写；拒绝的提议不保存。分组禁用/只读时只返回当前值副本。有实际变化才按 `onChange → onChange(value, undefined) → FormItem` 通知一次，无变化不发事件。
 
 子项重排、挂载、卸载会同步更新候选。
 

@@ -51,13 +51,12 @@
 | `renderRead` | `(scope: { value: InputTagValue; text: string }) => ReactNode` | 自定义 `readPretty` 阅读态展示内容。 |
 | `prefix` | `ReactNode` | 字段前置装饰内容。 |
 | `suffix` | `ReactNode` | 字段后置装饰内容。 |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | 自定义清空按钮渲染函数，需透传 `scope.buttonProps`。 |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | 自定义清空按钮渲染函数，需透传 `scope.buttonProps`。 |
 
 ### InputTag Events
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: InputTagValue) => void` | 已提交标签模型值变化时触发。 |
 | `onChange` | `(value: InputTagValue, event: Event) => void` | 已提交标签模型值变化时触发，同时附带原生事件。 |
 | `onInputValueChange` | `(text: string, event: Event) => void` | 搜索或新建输入文本变化时触发。 |
 | `onPressEnter` | `(text: string, event: KeyboardEvent) => void` | 在输入框按下 `Enter` 确认输入时触发。 |
@@ -93,7 +92,6 @@ import {
   type InputTagItem,
   type InputTagOption,
   type InputTagOptionGroup,
-  type InputTagOptionsLoader,
   type InputTagProps,
   type InputTagSlots,
   type InputTagValue,
@@ -127,7 +125,7 @@ export type InputTagOption = InputTagItem | InputTagOptionGroup
 
 ### 编辑与确认
 
-通过 `editMode` 配置编辑交互，未指定时按字段 > `FormItem` > `Form` 顺序继承，默认 `'direct'`，支持 `'direct' | 'popup'`。在 `editMode="popup"` 模式下，点击字段值触发区（或按 `Enter` / `F2`）会在弹层中打开编辑器并维护单份草稿；在弹层内增删或清空标签后，点击确认才会触发 `onValueChange` / `onChange` 提交新值，点击取消、按 `Escape`、表单重置或切换启用 `readPretty` 都会丢弃草稿并保留原已提交值。
+通过 `editMode` 配置编辑交互，未指定时按字段 > `FormItem` > `Form` 顺序继承，默认 `'direct'`，支持 `'direct' | 'popup'`。在 `editMode="popup"` 模式下，点击字段值触发区（或按 `Enter` / `F2`）会在弹层中打开编辑器并维护单份草稿；在弹层内增删或清空标签后，点击确认才会触发 `onChange` 提交新值，点击取消、按 `Escape`、表单重置或切换启用 `readPretty` 都会丢弃草稿并保留原已提交值。
 
 `beforeCommit(payload, done, context)` 可拦截弹层保存；外层 `FormItem` 会先校验候选值，校验未通过时保持编辑弹层打开。`open`、`defaultOpen` 与 `onOpenChange` 控制弹层显隐，`renderRead={({ value, text }) => ...}` 用于自定义阅读态内容。
 

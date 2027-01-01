@@ -12,7 +12,7 @@ export default function DateRangeLimits() {
         editMode="popup"
         aria-label="日期范围限制"
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         valueFormat="YYYY/MM/DD"
         format="DD-MM-YYYY"
         min="2026/09/01"

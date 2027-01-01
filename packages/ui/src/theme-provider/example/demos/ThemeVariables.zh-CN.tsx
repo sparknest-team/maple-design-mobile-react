@@ -5,7 +5,7 @@ export default function ThemeVariables() {
 
   return (
     <MpSpace direction="column" size={12}>
-      <MpCheckbox checked={accent} onValueChange={next => setAccent(next === true)}>
+      <MpCheckbox checked={accent} onChange={next => setAccent(next === true)}>
         应用局部强调色
       </MpCheckbox>
       <MpSpace wrap size={12}>

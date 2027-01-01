@@ -1,4 +1,4 @@
-Maple exposes a simple Tabs / TabPane API and an advanced TabsNavs / TabNav / TabsItems / TabItem composition. Bind `value` and `onValueChange` on Tabs and use explicit unique string or number `name` values on TabPane, TabNav and TabItem. React `key` is separate and is still used for list rendering. Tabs supports six variants, controlled/uncontrolled state, lazy mounting, destroy-on-hide, keyboard navigation, RTL and opt-in swipes.
+Maple exposes a simple Tabs / TabPane API and an advanced TabsNavs / TabNav / TabsItems / TabItem composition. Bind `value` and `onChange` on Tabs and use explicit unique string or number `name` values on TabPane, TabNav and TabItem. React `key` is separate and is still used for list rendering. Tabs supports six variants, controlled/uncontrolled state, lazy mounting, destroy-on-hide, keyboard navigation, RTL and opt-in swipes.
 
 Put navigation and panels inside the same `Tabs`. Use `onTabClick(name, event)` for tab click handling, external positioning for custom layouts, and `TabBar` for application-level navigation.
 
@@ -67,5 +67,7 @@ Navigation props and state combinations:
 <demo src="../example/demos/EditableDeliveryTabs.en-US.tsx"></demo>
 
 ### Controlled switching
+
+With a controlled `value`, the parent can switch the active tab programmatically and read user selections; pass `beforeChange(name, previousName)` when leaving a tab requires unsaved-draft confirmation or async permission validation before `onChange` fire.
 
 <demo src="../example/demos/Controlled.en-US.tsx"></demo>

@@ -2,7 +2,9 @@ import { useState } from "react";
 import { flushSync } from "react-dom";
 import { act, cleanup, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { Cascader, type CascaderOptionsLoader } from "../index";
+import { Cascader, type CascaderProps } from "../index";
+
+type RemoteOptions = Extract<CascaderProps["options"], (...args: never[]) => unknown>;
 import { useOptionSource } from "../use-option-source";
 
 afterEach(() => { cleanup(); vi.useRealTimers(); });
@@ -23,7 +25,7 @@ it("clears the popup query without removing the selected path", () => {
   const onChange = vi.fn(), onClear = vi.fn();
   render(<Cascader editMode="popup" open filterable clearable={false} value="north"
     options={[{value: "north", label: "North"}, {value: "south", label: "South"}]}
-    onValueChange={onChange} onClear={onClear} />);
+    onChange={onChange} onClear={onClear} />);
   const input = screen.getByRole<HTMLInputElement>("searchbox");
   fireEvent.change(input, {target: {value: "South"}});
   expect(screen.queryByRole("menuitemradio", {name: "North"})).toBeNull();
@@ -38,7 +40,7 @@ it("clears the popup query without removing the selected path", () => {
 
 it("replaces the queued popup search with the empty query", async () => {
   vi.useFakeTimers();
-  const options = vi.fn<CascaderOptionsLoader>(async () => [{value: "north", label: "North"}]);
+  const options = vi.fn<RemoteOptions>(async () => [{value: "north", label: "North"}]);
   const onSearch = vi.fn();
   render(<Cascader editMode="popup" open filterable options={options} searchDelay={50} onSearch={onSearch} />);
   await act(async () => {});
@@ -94,7 +96,7 @@ it.each([false, true])("preserves a reopened list and query after choosing a dir
       inputValue={query} options={options}
       onOpenChange={next => { visibility(next); setOpen(next); }}
       onInputValueChange={next => { queryChanged(next); setQuery(next); }}
-      onValueChange={next => {
+      onChange={next => {
         selected(next);
         if (selected.mock.calls.length > 1) return;
         flushSync(() => setOpen(false));
@@ -231,7 +233,7 @@ const options = [{value:"east", label:"East", children:[
 it("advances to the last eligible search result before Enter in the same batch", () => {
   const changed = vi.fn();
   render(<Cascader editMode="direct" defaultOpen defaultInputValue="East" filterable pathMode
-    options={options} onValueChange={changed} />);
+    options={options} onChange={changed} />);
   const field = screen.getByRole("combobox");
   expect(screen.getByRole("option", { name: "East / Disabled" }).getAttribute("aria-disabled")).toBe("true");
   act(() => {
@@ -342,7 +344,7 @@ it.each(["direct", "popup"] as const)("searches only after IME completion in %s"
   const loader = vi.fn(async (query:string) => query ? [{value:"shanghai",label:"上海港"}] : []);
   const search = vi.fn(), inputChange = vi.fn(), selected = vi.fn();
   render(<Cascader editMode={editMode} filterable defaultOpen searchDelay={80} options={loader}
-    onSearch={search} onInputValueChange={inputChange} onValueChange={selected} />);
+    onSearch={search} onInputValueChange={inputChange} onChange={selected} />);
   const field = screen.getByRole<HTMLInputElement>(editMode === "direct" ? "combobox" : "searchbox");
   await act(async () => {});
   fireEvent.compositionStart(field);
@@ -392,7 +394,7 @@ it.each([false, true])("drops queued search activations after dismissal (control
   render(<Cascader editMode="direct" filterable pathMode defaultOpen
     open={controlled ? true : undefined} unmountOnClose={false} inputValue="East"
     options={[{ value: "east", label: "East", children: [{ value: "port", label: "Port" }] }]}
-    onValueChange={changed} onOpenChange={requested}/>);
+    onChange={changed} onOpenChange={requested}/>);
   const field = screen.getByRole("combobox");
   const row = screen.getByRole("option", { name: "East / Port" });
   act(() => {
@@ -423,7 +425,7 @@ it.each(["remove", "disable", "reopen"] as const)("only submits the current dire
     const children = !revised || mode === "reopen" ? [north, south]
       : mode === "disable" ? [{ ...north, disabled: true }, south] : [south];
     return <Cascader editMode="direct" open={open} onOpenChange={setOpen} inputValue="East"
-      filterable pathMode options={[{ value: "east", label: "East", children }]} onValueChange={selected}
+      filterable pathMode options={[{ value: "east", label: "East", children }]} onChange={selected}
       onKeyDown={event => {
         if (event.key !== "Enter" || revised) return;
         if (mode === "reopen") flushSync(() => setOpen(false));

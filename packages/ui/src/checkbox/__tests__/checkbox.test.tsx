@@ -87,7 +87,7 @@ it.each([
     const box = createRef<CheckboxInstance>();
     const change = vi.fn();
     render(<Checkbox ref={box} value="pick" defaultChecked={initial}
-      checked={controlled ? initial : undefined} onValueChange={change}>Delivery</Checkbox>);
+      checked={controlled ? initial : undefined} onChange={change}>Delivery</Checkbox>);
     act(() => {
       box.current!.toggle();
       box.current!.toggle();
@@ -102,7 +102,7 @@ it.each([false, true])("uses the latest accepted selection for successive group 
   const first = createRef<CheckboxInstance>();
   const second = createRef<CheckboxInstance>();
   const change = vi.fn();
-  render(<Checkbox.Group ref={group} value={controlled ? [] : undefined} onValueChange={change}>
+  render(<Checkbox.Group ref={group} value={controlled ? [] : undefined} onChange={change}>
     <Checkbox ref={first} value="a">A</Checkbox>
     <Checkbox ref={second} value="b">B</Checkbox>
   </Checkbox.Group>);
@@ -123,7 +123,7 @@ it("makes room under max immediately when another member is deselected", () => {
   const first = createRef<CheckboxInstance>();
   const second = createRef<CheckboxInstance>();
   const change = vi.fn();
-  render(<Checkbox.Group defaultValue={["a"]} max={1} onValueChange={change}>
+  render(<Checkbox.Group defaultValue={["a"]} max={1} onChange={change}>
     <Checkbox ref={first} value="a">A</Checkbox>
     <Checkbox ref={second} value="b">B</Checkbox>
   </Checkbox.Group>);
@@ -186,17 +186,16 @@ it.each([false, true])("preserves a controlled model committed while canceling a
 });
 
 it.each(["capture", "bubble"] as const)("respects a native selection click canceled during %s", phase => {
-  const update = vi.fn(), change = vi.fn(), notify = vi.fn();
+  const change = vi.fn(), notify = vi.fn();
   const prevent = (event: { preventDefault(): void }) => event.preventDefault();
   const view = render(<FormFieldContext.Provider value={{notify}}>
     <div onClickCapture={phase === "capture" ? prevent : undefined} onClick={phase === "bubble" ? prevent : undefined}>
-      <Checkbox defaultChecked={false} onValueChange={update} onChange={change}>month</Checkbox>
+      <Checkbox defaultChecked={false} onChange={change}>month</Checkbox>
     </div>
   </FormFieldContext.Provider>);
   const choice = view.getByRole("checkbox", {name:"month"});
   expect(fireEvent.click(choice)).toBe(false);
   expect(choice.closest("label")?.className).not.toContain("--checked");
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   expect(notify).not.toHaveBeenCalledWith("change");
 });
@@ -386,24 +385,22 @@ it("opens a deferred editor through retained focus and respects read-only and un
   expect(screen.queryByRole("dialog")).toBeNull();
 });
 
-it.each([false, true])("publishes the proposed model before change without replacing controlled state (group: %s)", grouped => {
-  const update = vi.fn(), change = vi.fn(), childUpdate = vi.fn();
-  render(grouped ? <Checkbox.Group value={[]} onValueChange={update} onChange={change}>
-    <Checkbox value="new" onValueChange={childUpdate}>New</Checkbox>
-  </Checkbox.Group> : <Checkbox checked={false} onValueChange={update} onChange={change}>New</Checkbox>);
+it.each([false, true])("publishes the proposed model via onChange without replacing controlled state (group: %s)", grouped => {
+  const change = vi.fn(), childUpdate = vi.fn();
+  render(grouped ? <Checkbox.Group value={[]} onChange={change}>
+    <Checkbox value="new" onChange={childUpdate}>New</Checkbox>
+  </Checkbox.Group> : <Checkbox checked={false} onChange={change}>New</Checkbox>);
   const field = screen.getByRole<HTMLInputElement>("checkbox", {name:"New"});
   fireEvent.click(field);
   const expected = (grouped ? ["new"] : true);
-  expect(update.mock.calls).toEqual([[expected]]);
   expect(change.mock.calls).toEqual([[expected, expect.any(Event)]]);
-  expect(update.mock.invocationCallOrder[0]).toBeLessThan(change.mock.invocationCallOrder[0]);
   expect(childUpdate).not.toHaveBeenCalled();
   expect(field.checked).toBe(false);
 });
 
 it("applies consecutive native group clicks to the latest selection under max", () => {
-  const update = vi.fn(), change = vi.fn();
-  render(<Checkbox.Group max={1} onValueChange={update} onChange={change}>
+  const change = vi.fn();
+  render(<Checkbox.Group max={1} onChange={change}>
     <Checkbox value="a">Delivery</Checkbox>
     <Checkbox value="b">Pickup</Checkbox>
   </Checkbox.Group>);
@@ -414,7 +411,6 @@ it("applies consecutive native group clicks to the latest selection under max", 
     fireEvent.click(delivery);
     fireEvent.click(pickup);
   });
-  expect(update.mock.calls.map(([value]) => value)).toEqual([["a"], [], ["b"]]);
   expect(change.mock.calls.map(([value, event]) => [value, event.type])).toEqual([
     [["a"], "click"], [[], "click"], [["b"], "click"],
   ]);
@@ -424,7 +420,7 @@ it("applies consecutive native group clicks to the latest selection under max", 
 it.each([false, true])("applies consecutive native clicks against the accepted checkbox value (controlled=%s)", controlled => {
   const update = vi.fn();
   render(<Checkbox defaultChecked={false} checked={controlled ? false : undefined}
-    onValueChange={update}>Include weekend</Checkbox>);
+    onChange={update}>Include weekend</Checkbox>);
   const checkbox = screen.getByRole<HTMLInputElement>("checkbox", { name: "Include weekend" });
   act(() => {
     fireEvent.click(checkbox);
@@ -436,7 +432,7 @@ it.each([false, true])("applies consecutive native clicks against the accepted c
 
 it.each([{ isComposing: true }, { keyCode: 229 }])("leaves IME confirmation keys to the input method (%j)", composition => {
   const update = vi.fn();
-  render(<Checkbox onValueChange={update}>Choice</Checkbox>);
+  render(<Checkbox onChange={update}>Choice</Checkbox>);
   const node = screen.getByRole("checkbox", { name: "Choice" });
   const space = { key: " " };
   fireEvent.keyDown(node, { key: "Enter", ...composition });
@@ -446,5 +442,5 @@ it.each([{ isComposing: true }, { keyCode: 229 }])("leaves IME confirmation keys
   expect(update).not.toHaveBeenCalled();
 
   fireEvent.keyDown(node, { key: "Enter" });
-  expect(update.mock.calls).toEqual([[true]]);
+  expect(update.mock.calls.map(([v]) => v)).toEqual([true]);
 });

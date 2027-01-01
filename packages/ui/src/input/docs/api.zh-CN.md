@@ -58,7 +58,6 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: string \| null) => void` | 发布建议模型值（直输模式随文本修改实时发布，延迟编辑模式在确认后发布）。 |
 | `onChange` | `(value: string \| null, event: SyntheticEvent<HTMLInputElement \| HTMLButtonElement>) => void` | 通知同一次模型变更并附带 React 合成事件（清空或弹层确认事件可来自按钮）。 |
 | `onCommit` | `(value: string \| null, event: SyntheticEvent<HTMLInputElement \| HTMLButtonElement>) => void` | 通知已最终提交的值（包括修改后失焦、`Enter` 提交、清空或获准通过的延迟编辑草稿）。 |
 | `onInput` | `(event: FormEvent<HTMLInputElement>) => void` | 原生输入事件触发。 |
@@ -96,7 +95,6 @@
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
 | `onVisibilityChange` | `(visible: boolean) => void` | 点击显隐切换按钮时首先触发，报告拟切换的可见状态。 |
-| `onVisibilityUpdate` | `(visible: boolean) => void` | 紧随 `onVisibilityChange` 触发，报告同一目标可见状态。 |
 
 ### InputGroup / InputGroupLabel Props
 
@@ -141,7 +139,7 @@ import {
 } from '@maple-design/ui-react'
 
 import {
-  type InputClearIconScope,
+  type InputClearIconSlotProps,
 } from '@maple-design/ui-react/input'
 ```
 

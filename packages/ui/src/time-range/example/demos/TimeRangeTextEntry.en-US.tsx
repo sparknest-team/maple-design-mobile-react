@@ -7,11 +7,11 @@ export default function TimeRangeTextEntry() {
 
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%" }}>
-      <MpCheckbox checked={editable} onValueChange={v => setEditable(v === true)}>Allow text entry</MpCheckbox>
+      <MpCheckbox checked={editable} onChange={v => setEditable(v === true)}>Allow text entry</MpCheckbox>
       <p style={{ margin: 0 }}>Enter or blur to commit; Escape to cancel. Allowed range: 08:00–18:00. Use the clock button or ArrowDown to open the panel.</p>
       <MpTimeRange
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         editMode="direct"
         inputEditable={editable}
         format="HH:mm"

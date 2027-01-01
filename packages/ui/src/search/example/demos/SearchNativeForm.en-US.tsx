@@ -45,7 +45,7 @@ export default function SearchNativeForm() {
       <MpForm id={formId} ref={formRef} onSubmit={submit}>
         <MpSearch
           value={query}
-          onValueChange={setQuery}
+          onChange={setQuery}
           label="Keywords"
           editMode="popup"
           recentSearches={["report", "invoice"]}

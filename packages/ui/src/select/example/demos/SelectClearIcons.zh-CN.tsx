@@ -8,7 +8,7 @@ export default function SelectClearIcons() {
     <MpSpace direction="column" size={16}>
       <MpSelect
         value={outlineValue5}
-        onValueChange={setOutlineValue5}
+        onChange={setOutlineValue5}
         variant="outline"
         placeholder="可清除"
         aria-label="可清除"
@@ -19,7 +19,7 @@ export default function SelectClearIcons() {
       </MpSelect>
       <MpSelect
         value={outlineValue6}
-        onValueChange={setOutlineValue6}
+        onChange={setOutlineValue6}
         variant="outline"
         placeholder="使用插槽自定义清除图标"
         aria-label="使用插槽自定义清除图标"

@@ -20,7 +20,7 @@ export default function Validation() {
       <p>Choose up to 3 images, each no larger than 2 MiB. Remove an image to add another.</p>
       <MpUpload
         value={files}
-        onValueChange={setFiles}
+        onChange={setFiles}
         listType="picture"
         accept="image/*"
         multiple

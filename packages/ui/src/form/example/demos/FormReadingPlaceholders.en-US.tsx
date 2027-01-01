@@ -19,7 +19,7 @@ export default function FormReadingPlaceholders() {
     <MpSpace direction="column" align="stretch">
       <p style={{ margin: 0 }}>Initial reading mode: Name shows "-", Code and Nickname use their overrides, and numeric 0 stays visible.</p>
       <MpSpace wrap align="center">
-        <MpCheckbox checked={reading} onValueChange={next => setReading(next === true)}>
+        <MpCheckbox checked={reading} onChange={next => setReading(next === true)}>
           Reading mode
         </MpCheckbox>
         <MpRadio.Group
@@ -31,7 +31,7 @@ export default function FormReadingPlaceholders() {
             { label: 'Default "-"', value: "-" },
             { label: 'Use "None"', value: "None" },
           ]}
-          onValueChange={next => {
+          onChange={next => {
             if (typeof next === "string") setEmptyText(next);
           }}
         />
@@ -40,26 +40,26 @@ export default function FormReadingPlaceholders() {
         <MpFormItem field="name" label="Name: inherits Form">
           <MpInput
             value={model.name}
-            onValueChange={(v) => setModel((prev) => ({ ...prev, name: v }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, name: v }))}
           />
         </MpFormItem>
         <MpFormItem field="code" label="Code: FormItem override" emptyText="Unassigned">
           <MpInput
             value={model.code}
-            onValueChange={(v) => setModel((prev) => ({ ...prev, code: v }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, code: v }))}
           />
         </MpFormItem>
         <MpFormItem field="nickname" label="Nickname: field override" emptyText="Unassigned">
           <MpInput
             value={model.nickname}
             emptyText="Anonymous"
-            onValueChange={(v) => setModel((prev) => ({ ...prev, nickname: v }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, nickname: v }))}
           />
         </MpFormItem>
         <MpFormItem field="quantity" label="Quantity">
           <MpInputNumber
             value={model.quantity}
-            onValueChange={(v) => setModel((prev) => ({ ...prev, quantity: v }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, quantity: v }))}
           />
         </MpFormItem>
       </MpForm>

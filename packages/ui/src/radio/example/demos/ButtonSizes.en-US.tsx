@@ -16,7 +16,7 @@ export default function ButtonSizes() {
   return <section style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12 }}>
     <MpRadio.Group
       value={variant}
-      onValueChange={next => { if (next === "capsule" || next === "enclosed") setVariant(next); }}
+      onChange={next => { if (next === "capsule" || next === "enclosed") setVariant(next); }}
       variant="enclosed"
       size="sm"
       options={variants}

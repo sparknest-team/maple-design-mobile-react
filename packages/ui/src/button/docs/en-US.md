@@ -44,7 +44,7 @@ export default function HandoverForm() {
   const [previewStatus, setPreviewStatus] = useState("");
   return <MpForm onSubmit={() => setSubmitted(location)}
     onReset={() => { setLocation("Receiving dock"); setSubmitted(""); }}>
-    <MpInput aria-label="Handover location" value={location} onValueChange={value => setLocation(value ?? "")} />
+    <MpInput aria-label="Handover location" value={location} onChange={value => setLocation(value ?? "")} />
     <MpButton htmlType="submit">Submit location</MpButton>
     <MpButton htmlType="reset">Reset location</MpButton>
     <MpButton focusable={false}>Skip keyboard focus</MpButton>
@@ -92,9 +92,9 @@ export default function GroupContent() {
 
   return <section style={{ display: "grid", justifyItems: "start", gap: 16 }}>
     <MpSpace wrap>
-      <MpCheckbox checked={stacked} onValueChange={next => setStacked(next === true)}>Stack icons above labels</MpCheckbox>
-      <MpCheckbox checked={vertical} onValueChange={next => setVertical(next === true)}>Vertical group</MpCheckbox>
-      <MpCheckbox checked={loading} onValueChange={next => setLoading(next === true)}>Load save action</MpCheckbox>
+      <MpCheckbox checked={stacked} onChange={next => setStacked(next === true)}>Stack icons above labels</MpCheckbox>
+      <MpCheckbox checked={vertical} onChange={next => setVertical(next === true)}>Vertical group</MpCheckbox>
+      <MpCheckbox checked={loading} onChange={next => setLoading(next === true)}>Load save action</MpCheckbox>
     </MpSpace>
     <MpButton.Group aria-label="Save or cancel" status="primary" stacked={stacked} vertical={vertical}>
       <MpButton icon={<MIconCheck />} loading={loading}>Save</MpButton>
@@ -114,9 +114,9 @@ export default function ButtonFeedback() {
   const [elevation, setElevation] = useState(0);
 
   return <MpSpace direction="column" size={16}>
-    <MpCheckbox checked={ripple} onValueChange={next => setRipple(next === true)}>Ripple feedback</MpCheckbox>
+    <MpCheckbox checked={ripple} onChange={next => setRipple(next === true)}>Ripple feedback</MpCheckbox>
     <label>Elevation <MpInputNumber min={0} max={24} value={elevation}
-      onValueChange={value => setElevation(typeof value === "number" ? value : 0)} aria-label="Button elevation" /> <output>{elevation}</output></label>
+      onChange={value => setElevation(typeof value === "number" ? value : 0)} aria-label="Button elevation" /> <output>{elevation}</output></label>
     <MpButton variant="default" ripple={ripple} elevation={elevation}>Click to compare feedback</MpButton>
   </MpSpace>;
 }

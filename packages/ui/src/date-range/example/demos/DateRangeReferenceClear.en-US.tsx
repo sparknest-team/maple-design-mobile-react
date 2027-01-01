@@ -36,13 +36,13 @@ export default function DateRangeReferenceClear() {
         editMode="direct"
         aria-label="Allow commit"
         value={allowed}
-        onValueChange={(next) => setAllowed(next === true)}
+        onChange={(next) => setAllowed(next === true)}
       />
       <p>Allow commits with the switch; otherwise confirmation is rejected.</p>
       <MpDateRange
         aria-label="Delivery date range"
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         editMode="popup"
         clearable
         emptyValue={null}

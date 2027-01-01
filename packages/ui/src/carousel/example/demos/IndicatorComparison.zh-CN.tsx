@@ -36,10 +36,10 @@ const codeStyle = {
 const caption = { margin: "0 0 8px" };
 
 export default function IndicatorComparison() {
-  const [current, setCurrent] = useState(1);
+  const [current, setCurrent] = useState(0);
   return (
     <div style={{ ...bounds, display: "grid", gap: 24 }}>
-      <p style={caption} role="status">当前幻灯片：{current}</p>
+      <p style={caption} role="status">当前幻灯片：{current + 1}</p>
       {groups.map(group => (
         <section key={group.name} data-comparison-scene={group.name} style={bounds}>
           <h4 style={{ ...caption, fontSize: "1.15rem", fontWeight: 600, lineHeight: 1.25 }}>{group.title}</h4>
@@ -50,7 +50,7 @@ export default function IndicatorComparison() {
                 <MpCarousel
                   aria-label={preset.label}
                   value={current}
-                  onValueChange={setCurrent}
+                  onChange={setCurrent}
                   height={150}
                   indicatorType={preset.type}
                   indicatorPosition={preset.position}

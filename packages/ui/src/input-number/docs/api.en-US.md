@@ -33,7 +33,7 @@ Intermediate text may remain while typing; committed values are normalized again
 | `open` | Controlled visibility of the popup editor. | `boolean` | - |
 | `defaultOpen` | Initial visibility of the popup editor in uncontrolled mode. | `boolean` | `false` |
 | `popupContainer` | Portal mount target for the popup editor. | `string \| HTMLElement \| false` | - |
-| `beforeCommit` | Commit guard returning a boolean or Promise, or calling `done`; denied commits can be retried. | `(payload: { value: NumberModel; previousValue: NumberModel }, done: BeforeHookDone, context: { signal: AbortSignal }) => BeforeHookResult` | - |
+| `beforeCommit` | Commit guard returning a boolean or Promise, or calling `done`; denied commits can be retried. | `InputNumberProps['beforeCommit']` | - |
 | `readPretty` | Renders read-pretty presentation. | `boolean` | - |
 | `emptyText` | Fallback text displayed in `readPretty` mode when empty. | `string` | `"-"` |
 | `size` | Field size. | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` |
@@ -54,14 +54,13 @@ Intermediate text may remain while typing; committed values are normalized again
 | `append` | `ReactNode` | Content rendered outside after the field shell. |
 | `plus` | `ReactNode` | Custom content inside the increment button. |
 | `minus` | `ReactNode` | Custom content inside the decrement button. |
-| `renderClearIcon` | `(scope: InputClearIconScope) => ReactNode` | Custom clear button renderer; forward `scope.buttonProps`. |
+| `renderClearIcon` | `(scope: InputClearIconSlotProps) => ReactNode` | Custom clear button renderer; forward `scope.buttonProps`. |
 | `renderRead` | `(value: NumberModel, text: string) => ReactNode` | Custom renderer for `readPretty` presentation. |
 
 ### InputNumber Events
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: NumberModel) => void` | Fired when the model value updates. |
 | `onChange` | `(value: NumberModel, event: Event) => void` | Fired when the model value updates, along with the originating event. |
 | `onInput` | `(value: NumberModel, text: string, event: Event) => void` | Fired during typing with the parsed number, display string, and native event. |
 | `onCommit` | `(value: NumberModel, event: Event) => void` | Fired when an edit is committed. |
@@ -91,12 +90,10 @@ import {
   inputNumberModelEvents,
   type InputNumberEmits,
   type InputNumberExpose,
-  type InputNumberFormatter,
   type InputNumberHandle,
   type InputNumberInstance,
   type InputNumberMode,
   type InputNumberModelEvent,
-  type InputNumberParser,
   type InputNumberProps,
   type InputNumberSize,
   type InputNumberSlots,
@@ -112,8 +109,6 @@ export type InputNumberMode = NonNullable<InputNumberProps["mode"]>
 export type InputNumberModelEvent = NonNullable<InputNumberProps["modelEvent"]>
 export type InputNumberSize = NonNullable<InputNumberProps["size"]>
 export type InputNumberVariant = NonNullable<InputNumberProps["variant"]>
-export type InputNumberFormatter = NonNullable<InputNumberProps["formatter"]>
-export type InputNumberParser = NonNullable<InputNumberProps["parser"]>
 ```
 
 ## CSS Variables

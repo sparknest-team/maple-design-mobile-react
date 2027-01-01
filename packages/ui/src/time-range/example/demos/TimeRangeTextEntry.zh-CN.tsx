@@ -7,11 +7,11 @@ export default function TimeRangeTextEntry() {
 
   return (
     <MpSpace direction="column" size={12} style={{ width: "100%" }}>
-      <MpCheckbox checked={editable} onValueChange={v => setEditable(v === true)}>允许手输</MpCheckbox>
+      <MpCheckbox checked={editable} onChange={v => setEditable(v === true)}>允许手输</MpCheckbox>
       <p style={{ margin: 0 }}>回车或失焦提交，Esc 撤销。合法范围为 08:00–18:00。点击时钟按钮或按 ↓ 打开面板。</p>
       <MpTimeRange
         value={value}
-        onValueChange={setValue}
+        onChange={setValue}
         editMode="direct"
         inputEditable={editable}
         format="HH:mm"

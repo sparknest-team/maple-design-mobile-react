@@ -47,8 +47,7 @@
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onChange` | `(values: PickerValue[], indexes: number[], options: PickerColumnOption[]) => void` | 滚轮当前候选项变化时触发，先于 `onValueChange` 执行。 |
-| `onValueChange` | `(values: PickerValue[]) => void` | 滚轮选择变化后触发，仅接收当前候选值数组。 |
+| `onChange` | `(values: PickerValue[], indexes: number[], options: PickerColumnOption[]) => void` | 滚轮当前候选项变化时触发，先于 `onChange` 执行。 |
 | `onConfirm` | `(values: PickerValue[], indexes: number[], options: PickerColumnOption[]) => void` | 点击确认或调用实例 `confirm()` 时触发，携带当前滚轮候选项。 |
 | `onCancel` | `(values: PickerValue[], indexes: number[], options: PickerColumnOption[]) => void` | 点击取消或调用实例 `cancel()` 时触发，携带当前滚轮候选项。 |
 | `onOpenChange` | `(open: boolean) => void` | 动态弹层请求打开或关闭时触发。 |

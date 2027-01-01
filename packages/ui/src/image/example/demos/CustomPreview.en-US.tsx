@@ -5,7 +5,7 @@ const images = [
 ];
 export default function CustomPreview() {
   const [open, setOpen] = useState(false);
-  const [current, setCurrent] = useState(1);
+  const [current, setCurrent] = useState(0);
   return (
     <MpSpace direction="column" size={16}>
       <MpButton status="primary" size="sm" onClick={() => setOpen(true)}>
@@ -15,12 +15,12 @@ export default function CustomPreview() {
         open={open}
         onOpenChange={setOpen}
         value={current}
-        onValueChange={setCurrent}
+        onChange={setCurrent}
         images={images}
         loop={false}
         previewedImgProps={{ alt: "Cat" }}
         closeIcon={<span style={{ fontSize: 24, color: "#fff" }}>×</span>}
-        indicator={({ imageNumber, length }) => (
+        indicator={({ index, length }) => (
           <span
             style={{
               position: "absolute",
@@ -34,7 +34,7 @@ export default function CustomPreview() {
               transform: "translateX(-50%)",
             }}
           >
-            {imageNumber} / {length}
+            {index + 1} / {length}
           </span>
         )}
         actions={() => (
@@ -42,7 +42,7 @@ export default function CustomPreview() {
             {" "}
             <MpImagePreviewAction
               name="Toggle"
-              onClick={() => setCurrent(current === 1 ? 2 : 1)}
+              onClick={() => setCurrent(current === 0 ? 1 : 0)}
             >
               +
             </MpImagePreviewAction>{" "}

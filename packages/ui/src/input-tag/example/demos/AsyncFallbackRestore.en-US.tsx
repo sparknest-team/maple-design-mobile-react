@@ -40,7 +40,7 @@ export default function AsyncFallbackRestore() {
         key={generation}
         aria-label="Team members"
         value={values}
-        onValueChange={setValues}
+        onChange={setValues}
         readPretty={readPretty}
         fallbackOption={(value) => {
           const label = names[String(value)];

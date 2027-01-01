@@ -46,7 +46,7 @@ export default function NotificationSettings() {
         >
           <MpSwitch
             value={delivery}
-            onValueChange={(value) => {
+            onChange={(value) => {
               setDelivery(value === true);
               setSaved(false);
             }}
@@ -60,7 +60,7 @@ export default function NotificationSettings() {
         >
           <MpSwitch
             value={urgent}
-            onValueChange={(value) => {
+            onChange={(value) => {
               setUrgent(value === true);
               setSaved(false);
             }}
@@ -75,7 +75,7 @@ export default function NotificationSettings() {
         {saved && <p role="status">Settings saved.</p>}
       </MpForm>
       <section aria-label="Delivery contact">
-        <MpCheckbox checked={includePhone} editMode="direct" onValueChange={(v) => setIncludePhone(v === true)}>
+        <MpCheckbox checked={includePhone} editMode="direct" onChange={(v) => setIncludePhone(v === true)}>
           Add a phone number
         </MpCheckbox>
         <MpForm.Item label="Delivery contact">
@@ -83,10 +83,10 @@ export default function NotificationSettings() {
             type="email"
             aria-label={includePhone ? "Email address" : undefined}
             value={email}
-            onValueChange={(v) => setEmail(v ?? "")}
+            onChange={(v) => setEmail(v ?? "")}
           />
           {includePhone && (
-            <MpInput type="tel" aria-label="Phone number" value={phone} onValueChange={(v) => setPhone(v ?? "")} />
+            <MpInput type="tel" aria-label="Phone number" value={phone} onChange={(v) => setPhone(v ?? "")} />
           )}
         </MpForm.Item>
       </section>
@@ -141,7 +141,7 @@ function PickupField({ id, update }: { id: string; update: (value: string) => vo
       aria-invalid={field.mergedStatus === "danger" ? true : undefined}
       aria-describedby={describe(id + "-hint")}
       onBlur={field.eventHandlers.onBlur}
-      onValueChange={(next) => {
+      onChange={(next) => {
         update(next ?? "");
         field.eventHandlers.onChange?.();
       }}
@@ -156,7 +156,7 @@ export default function PickupCodeForm() {
   const [locked, setLocked] = useState(false);
   return (
     <section>
-      <MpCheckbox checked={locked} editMode="direct" onValueChange={(v) => setLocked(v === true)}>
+      <MpCheckbox checked={locked} editMode="direct" onChange={(v) => setLocked(v === true)}>
         Lock form
       </MpCheckbox>
       <MpForm model={{ code }} onModelChange={(next) => setCode(String(next.code))} disabled={locked}>
@@ -208,7 +208,7 @@ export default function TrackingNumber() {
         value={number}
         aria-invalid={Boolean(errorMessage)}
         aria-describedby={errorMessage ? id + "-error" : undefined}
-        onValueChange={(value) => setNumber(value ?? "")}
+        onChange={(value) => setNumber(value ?? "")}
         onBlur={() => void validateWithTrigger(["blur"], "blur", rule, number)}
       />
       <MpButton htmlType="button" onClick={resetValidation}>

@@ -155,7 +155,7 @@ try {
   const codeFinishes = []
   const codeField = createElement(VerificationCode, {
     type: 'text', length: 3, defaultValue: 'A',
-    onValueChange: value => codeChanges.push(value),
+    onChange: value => codeChanges.push(value),
     onFinish: value => codeFinishes.push(value),
   })
   const renderCode = mode => root.render(Activity
@@ -275,7 +275,7 @@ try {
       createElement(Input, {
         ref: customerRef, instanceRef: customerEditor, defaultValue: 'Harbor',
         'aria-label': 'Customer', editMode: 'popup',
-        onValueChange: value => packedFormEvents.push(['update', value]),
+        onChange: value => packedFormEvents.push(['update', value]),
         onCommit: value => packedFormEvents.push(['commit', value]),
       })),
     createElement(Button.Group, null,
@@ -423,7 +423,7 @@ try {
       createElement(SelectForm.Item, { field: 'port', label: 'Port', required: true },
         createElement(Select, {
           editMode: 'popup', defaultOpen: true, value: port, options: ['Harbor', ''],
-          onValueChange: setPort, onChange: value => clearedSelections.push(value),
+          onChange: value => { setPort(value); clearedSelections.push(value); },
         })))
   }
   await act(async () => root.render(createElement(RequiredSelect)))
@@ -514,7 +514,7 @@ try {
   const dateValues = []
   await act(async () => root.render(createElement(DateRange, {
     key: 'date-icon-fixture', editMode: 'direct', defaultValue: ['2026-09-12', '2026-11-20'], emptyValue: null, clearable: true,
-    openTriggerTarget: 'icon', onValueChange: value => dateValues.push(value),
+    openTriggerTarget: 'icon', onChange: value => dateValues.push(value),
     renderSuffixIcon: ({popupOpen}) => createElement('span', null, popupOpen ? 'Open state' : 'Closed state'),
     renderClearIcon: ({buttonProps}) => createElement('button', {...buttonProps, 'aria-label': 'Erase dates'}, 'Erase'),
   })))

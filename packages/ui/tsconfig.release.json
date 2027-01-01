@@ -9,6 +9,12 @@
   },
   "include": [
     "src/index.ts",
+    "src/locale/zh-cn/index.ts",
+    "src/locale/en-us/index.ts",
+    "src/locale/zh-tw/index.ts",
+    "src/locale/zh-hk/index.ts",
+    "src/locale/ja-jp/index.ts",
+    "src/locale/fa-ir/index.ts",
     "src/cascader/presentations/index.ts",
     "src/table/features/filter/index.ts",
     "src/table/features/filter/client/index.ts",

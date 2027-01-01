@@ -43,10 +43,9 @@ it("keeps the custom separator and committed form range when a cleared draft fai
 
 it("cancels both endpoints together and submits one range after a rejected guard is retried", async () => {
   const guard = vi.fn().mockResolvedValueOnce(false).mockResolvedValueOnce(true);
-  const update = vi.fn();
   const change = vi.fn();
   const view = render(<TimeRange defaultValue={["09:00","10:00"]} format="HH:mm" step={{minute:15}}
-    onChange={change} onValueChange={update} beforeCommit={guard} showNowButton={false}/>);
+    onChange={change} beforeCommit={guard} showNowButton={false}/>);
   const reference = view.getByRole("button");
   fireEvent.click(reference);
   fireEvent.keyDown(view.getAllByRole("listbox")[1],{key:"ArrowDown"});
@@ -57,13 +56,10 @@ it("cancels both endpoints together and submits one range after a rejected guard
   fireEvent.keyDown(view.getAllByRole("listbox")[3],{key:"ArrowDown"});
   const confirm = view.getByRole("button",{name:"确认"});
   await act(async()=>{fireEvent.click(confirm);});
-  expect(update).not.toHaveBeenCalled();
   expect(change).not.toHaveBeenCalled();
   await act(async()=>{fireEvent.click(confirm);});
   expect(change.mock.calls).toEqual([[["09:00","10:15"],[expect.any(Date),expect.any(Date)]]]);
   expect(document.activeElement).toBe(reference);
-  expect(update).toHaveBeenCalledOnce();
-  expect(update).toHaveBeenCalledBefore(change);
 });
 
 it("retains an incomplete text draft when focus moves between endpoints and submits once on leaving the range",()=>{
@@ -359,7 +355,7 @@ it.each(["part", "endpoint"] as const)("focuses the requested time wheel in %s m
   try {
     vi.setSystemTime(new Date(2026, 11, 2, 17, 24));
     const view = render(<TimeRange ref={ref} editMode="popup" rangeGrouping={rangeGrouping}
-      defaultValue={["09:00","10:00"]} format="HH:mm" popupContainer={false} onValueChange={change} />);
+      defaultValue={["09:00","10:00"]} format="HH:mm" popupContainer={false} onChange={change} />);
     act(() => ref.current!.focus(1));
     expect(document.activeElement?.getAttribute("aria-label")).toMatch(/结束时间/);
     expect(change).not.toHaveBeenCalled();
@@ -369,7 +365,7 @@ it.each(["part", "endpoint"] as const)("focuses the requested time wheel in %s m
     fireEvent.click(view.getByRole("button", {name:"结束时间此刻"}));
     expect(change).not.toHaveBeenCalled();
     await act(async () => { fireEvent.click(view.getByRole("button", {name:"确认"})); });
-    expect(change).toHaveBeenCalledExactlyOnceWith(["09:00","17:24"]);
+    expect(change.mock.calls.map(([v]) => v)).toEqual([["09:00","17:24"]]);
     expect(document.activeElement).toBe(view.getByRole("button", {name:"09:00 ~ 17:24"}));
     fireEvent.click(view.getByRole("button", {name:"09:00 ~ 17:24"}));
     expect(view.getByRole("button", {name:"开始时间此刻"})).toBeTruthy();

@@ -64,7 +64,6 @@ export function useChoiceModel<V extends ChoiceModel>(
   controlled: V | undefined,
   initial: V,
   onChange?: (value: V, event?: Event) => void,
-  onValueChange?: (value: V) => void,
 ) {
   const [local, setLocal] = useState<V>(() =>
     Array.isArray(initial) ? ([...initial] as V) : initial,
@@ -88,7 +87,6 @@ export function useChoiceModel<V extends ChoiceModel>(
   function publish(next: V, event?: Event) {
     revision.current++;
     if (controlled === undefined) accept(next);
-    onValueChange?.(next);
     onChange?.(next, event);
   }
   return { current, readCurrent, restoreDefault, readRevision: () => revision.current, publish };

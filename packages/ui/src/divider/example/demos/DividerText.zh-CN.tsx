@@ -5,7 +5,7 @@ export default function DividerText() {
     <div>
       <MpCheckbox
         checked={rtl}
-        onValueChange={(value) => setRtl(Boolean(value))}
+        onChange={(value) => setRtl(Boolean(value))}
       >
         RTL
       </MpCheckbox>

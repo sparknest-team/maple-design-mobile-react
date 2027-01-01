@@ -46,12 +46,11 @@
 
 ### Rate Events
 
-分值变更时，`onValueChange` 先于 `onChange` 调用。
+分值变更时，`onChange` 先于 `onChange` 调用。
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
-| `onValueChange` | `(value: number \| null) => void` | 评分值请求更新时首先触发。 |
-| `onChange` | `(value: number \| null) => void` | 评分值提交更新后触发，在 `onValueChange` 之后执行。 |
+| `onChange` | `(value: number \| null) => void` | 评分值提交更新后触发。 |
 | `onHoverChange` | `(value: number \| null) => void` | 指针悬停预览分值变化或离开（恢复 `0`）时触发。 |
 | `onOpenChange` | `(open: boolean) => void` | 延迟编辑弹层请求打开或关闭时触发。 |
 

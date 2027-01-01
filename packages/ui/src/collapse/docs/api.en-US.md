@@ -26,11 +26,10 @@ Import `Collapse` and `CollapseItem` (or `Collapse.Item`) from `@maple-design/ui
 
 ### Collapse Events
 
-On each toggle, `onValueChange` runs first with the proposed list of expanded names, followed immediately by `onChange` with the same proposal and its triggering event.
+On each toggle, `onChange` runs first with the proposed list of expanded names, followed immediately by `onChange` with the same proposal and its triggering event.
 
 | Callback | Parameters | Description |
 | --- | --- | --- |
-| `onValueChange` | `(names: (string \| number)[]) => void` | Fired with the proposed array of expanded panel names. |
 | `onChange` | `(names: (string \| number)[], event: Event) => void` | Fired with the proposed array of expanded panel names and the originating `Event`. |
 
 ### Collapse Methods

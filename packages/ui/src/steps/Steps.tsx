@@ -49,7 +49,7 @@ export interface StepsProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   "defaultValue" | "onChange"
 > {
-  modelValue?: number;
+  value?: number;
   defaultValue?: number;
   type?: StepsType;
   orientation?: "horizontal" | "vertical";
@@ -60,11 +60,10 @@ export interface StepsProps extends Omit<
   changeable?: boolean;
   finishIcon?: StepContent;
   errorIcon?: StepContent;
-  onValueChange?: (current: number) => void;
-  onChange?: (current: number, previous: number, event: Event) => void;
+  onChange?: (index: number, previousIndex: number, event: Event) => void;
 }
-const validIndex = (value: number) => Number.isSafeInteger(value) && value >= 0;
-const normalizeIndex = (value: number) => validIndex(value) ? value : 1;
+const validIndex = (value: number) => Number.isSafeInteger(value) && value >= -1;
+const normalizeIndex = (value: number) => (validIndex(value) ? value : 0);
 const statusProp = {
   type: String,
   validator: (value: string) =>
@@ -87,8 +86,8 @@ export const stepsProps = {
     default: "bottom",
     validator: (v: string) => ["right", "bottom"].includes(v),
   },
-  modelValue: { type: Number, validator: validIndex },
-  defaultValue: { type: Number, default: 1, validator: validIndex },
+  value: { type: Number, validator: validIndex },
+  defaultValue: { type: Number, default: 0, validator: validIndex },
   status: { ...statusProp, default: "process" },
   size: {
     type: String,
@@ -165,7 +164,7 @@ const StepControl = forwardRef<StepInstance, StepProps>(function Step(
     ) : scope.status === "error" ? (
       <IconClose />
     ) : (
-      index
+      index + 1
     );
   return (
     <div
@@ -259,8 +258,8 @@ function isItem(child: ReactNode): child is ReactElement<StepProps> {
 const StepsRoot = forwardRef<StepsInstance, StepsProps>(function Steps(
   {
     children,
-    modelValue,
-    defaultValue = 1,
+    value,
+    defaultValue = 0,
     type = "default",
     orientation = "horizontal",
     contentPlacement = "bottom",
@@ -270,7 +269,6 @@ const StepsRoot = forwardRef<StepsInstance, StepsProps>(function Steps(
     changeable = false,
     finishIcon,
     errorIcon,
-    onValueChange,
     onChange,
     onKeyDown,
     className,
@@ -283,7 +281,7 @@ const StepsRoot = forwardRef<StepsInstance, StepsProps>(function Steps(
     [focused, setFocused] = useState<number>();
   const latestLocal = useRef(local);
   useLayoutEffect(() => { latestLocal.current = local; }, [local]);
-  const current = normalizeIndex(modelValue ?? local);
+  const current = normalizeIndex(value ?? local);
   const vertical =
     orientation === "vertical" && type !== "arrow" && type !== "navigation";
   const bottom = vertical
@@ -294,7 +292,7 @@ const StepsRoot = forwardRef<StepsInstance, StepsProps>(function Steps(
   const nodes = flatten(children),
     items = nodes.map((n) => n.child).filter(isItem);
   const enabled = items.flatMap((node, i) =>
-    (node.props.disabled ?? stepDefaults.current.disabled) ? [] : [i + 1],
+    (node.props.disabled ?? stepDefaults.current.disabled) ? [] : [i],
   );
   const tabStop =
     focused != null && enabled.includes(focused)
@@ -304,16 +302,15 @@ const StepsRoot = forwardRef<StepsInstance, StepsProps>(function Steps(
         : enabled[0];
   function statusAt(index: number): StepStatus {
     return (
-      items[index - 1]?.props.status ?? stepDefaults.current.status ??
+      items[index]?.props.status ?? stepDefaults.current.status ??
       (index < current ? "finish" : index > current ? "wait" : status)
     );
   }
   function select(index: number, event: Event) {
-    const previous = normalizeIndex(modelValue ?? latestLocal.current);
+    const previous = normalizeIndex(value ?? latestLocal.current);
     if (!changeable || index === previous) return;
     latestLocal.current = index;
     setLocal(index);
-    onValueChange?.(index);
     onChange?.(index, previous, event);
   }
   function navigate(event: KeyboardEvent<HTMLDivElement>) {
@@ -351,7 +348,7 @@ const StepsRoot = forwardRef<StepsInstance, StepsProps>(function Steps(
       buttons[to]?.focus();
     }
   }
-  let index = 0;
+  let index = -1;
   return (
     <div
       role={changeable ? "group" : "list"}
@@ -374,17 +371,17 @@ const StepsRoot = forwardRef<StepsInstance, StepsProps>(function Steps(
     >
       {nodes.map(({ key, child }) => {
         if (!isItem(child)) return <Fragment key={key}>{child}</Fragment>;
-        index++;
+        const stepIndex = ++index;
         return (
           <Item.Provider
             key={key}
             value={{
-              index,
+              index: stepIndex,
               current,
-              status: statusAt(index),
+              status: statusAt(stepIndex),
               nextError:
-                index < items.length && statusAt(index + 1) === "error",
-              tabStop: index === tabStop,
+                stepIndex < items.length - 1 && statusAt(stepIndex + 1) === "error",
+              tabStop: stepIndex === tabStop,
               type,
               changeable,
               tail: showLine && (bottom || vertical),

@@ -12,7 +12,8 @@ import type { Dayjs } from "dayjs";
 import { moveCalendarFocus } from "./calendar-keyboard";
 import { elevationClass } from "../utils/constants";
 import type { DateRangeCalendarOptions } from "./calendar-appearance";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { dateDefaults } from "../locale/defaults/date";
+import { useI18n } from "../locale/runtime";
 import {
   useCalendarViewport,
   type CalendarViewportProps,
@@ -22,7 +23,7 @@ type Level = "day" | "month" | "year";
 export function CalendarPage(
   props: CalendarViewportProps & DateRangeCalendarOptions & { renderers?: CalendarSummaryRenderers; abbreviation?: boolean; precision?: Level; showTitle?: boolean },
 ) {
-  const { t, message, language } = useI18n();
+  const { t, message, language } = useI18n(dateDefaults);
   const months = message("datePickerMonthDict");
   const elevation = elevationClass((props.buttonElevation ?? true) === true ? 1 : props.buttonElevation);
   const { anchor, readAnchor, minimum, maximum, navigate, renderDay, choose } =

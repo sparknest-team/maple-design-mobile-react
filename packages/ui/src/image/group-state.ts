@@ -8,6 +8,24 @@ import {
   useState,
 } from "react";
 
+export type ImageUrlAction = "thumbnail" | "preview" | "download";
+export type ImagePreviewUrlAction = "preview" | "download";
+export interface ImageResolveUrlContext {
+  src?: string;
+  action: ImageUrlAction;
+}
+export type ImageResolveUrl = (
+  context: ImageResolveUrlContext,
+) => string | undefined | Promise<string | undefined>;
+export interface ImageDownloadContext {
+  url: string | undefined;
+}
+export type ImageBeforeDownload = (
+  context: ImageDownloadContext,
+) => boolean | void | Promise<boolean | void>;
+
+export const ImagePreviewLoadingContext = createContext(false);
+
 export interface ImageGroupOptions {
   images?: readonly string[];
   value?: number;
@@ -15,14 +33,16 @@ export interface ImageGroupOptions {
   open?: boolean;
   defaultOpen?: boolean;
   loop?: boolean;
-  onValueChange?: (value: number) => void;
-  onChange?: (value: number, previous: number) => void;
+  onChange?: (index: number, previousIndex: number) => void;
   onOpenChange?: (open: boolean) => void;
 }
-interface Entry {
+export interface Entry {
   id: string;
   url: string;
   element: HTMLElement;
+  readonly resolveUrl?: ImageResolveUrl;
+  readonly beforeDownload?: ImageBeforeDownload;
+  readonly onDownload?: (context: ImageDownloadContext) => void;
 }
 interface Registry {
   dataMode: boolean;
@@ -40,7 +60,10 @@ function compareEntries(a: Entry, b: Entry) {
   return pos & 1 ? 0 : pos & 4 ? -1 : pos & 2 ? 1 : 0;
 }
 function clamp(n: number, length: number) {
-  return Math.max(1, Math.min(Number.isFinite(n) ? Math.trunc(n) : 1, length));
+  return Math.max(
+    0,
+    Math.min(Number.isFinite(n) ? Math.trunc(n) : 0, Math.max(0, length - 1)),
+  );
 }
 export function useImageGroup(options: ImageGroupOptions) {
   const registry = useRef(new Map<string, Entry>());
@@ -93,19 +116,18 @@ export function useImageGroup(options: ImageGroupOptions) {
     () => sourceUrls ?? entries.map((e) => e.url),
     [sourceUrls, entries],
   );
-  const [localValue, setLocalValue] = useState(options.defaultValue ?? 1);
+  const [localValue, setLocalValue] = useState(options.defaultValue ?? 0);
   const currentLocalValue = useRef(localValue);
   const previousProposal = useRef(options.value ?? localValue);
   useLayoutEffect(() => {
     if (options.value !== undefined) previousProposal.current = options.value;
   }, [options.value]);
-  const { onValueChange, onChange } = options;
+  const { onChange } = options;
   const notifyValueChange = useCallback((next: number) => {
     const previousValue = previousProposal.current;
     previousProposal.current = next;
-    onValueChange?.(next);
     onChange?.(next, previousValue);
-  }, [onValueChange, onChange]);
+  }, [onChange]);
   const [localOpen, setLocalOpen] = useState(options.defaultOpen ?? false);
   const open = options.open ?? localOpen,
     raw = options.value ?? localValue,
@@ -129,9 +151,9 @@ export function useImageGroup(options: ImageGroupOptions) {
       return;
     let next = value;
     if (!dataMode && !old.dataMode && old.entries.length) {
-      const selected = old.entries[clamp(raw, old.entries.length) - 1];
-      const index = entries.findIndex((e) => e.id === selected.id);
-      if (index >= 0) next = index + 1;
+      const selected = old.entries[clamp(raw, old.entries.length)];
+      const found = entries.findIndex((e) => e.id === selected.id);
+      if (found >= 0) next = found;
     }
     if (raw !== next && urls.length) {
       if (options.value === undefined) updateLocalValue(next);
@@ -153,38 +175,43 @@ export function useImageGroup(options: ImageGroupOptions) {
   function to(next: number) {
     if (
       !Number.isInteger(next) ||
-      next < 1 ||
-      next > urls.length ||
+      next < 0 ||
+      next >= urls.length ||
       next === getCurrentValue()
     )
       return;
     if (options.value === undefined) updateLocalValue(next);
     notifyValueChange(next);
   }
-  function show(next = 1) {
-    if (!Number.isInteger(next) || next < 1 || next > urls.length) return;
+  function show(next = 0) {
+    if (!Number.isInteger(next) || next < 0 || next >= urls.length) return;
     to(next);
     setOpen(true);
   }
   function preview(id: string) {
-    if (!dataMode) show(entries.findIndex((entry) => entry.id === id) + 1);
+    if (!dataMode) {
+      const idx = entries.findIndex((entry) => entry.id === id);
+      if (idx >= 0) show(idx);
+    }
   }
   return {
     urls,
+    entries,
+    dataMode,
     value,
     isOpen: open,
-    currentUrl: urls[value - 1],
+    currentUrl: urls[value],
     open: show,
     close: () => setOpen(false),
     to,
     getCurrentValue,
     prev: () => {
       const current = getCurrentValue();
-      to(current === 1 && options.loop ? urls.length : current - 1);
+      to(current === 0 && options.loop ? urls.length - 1 : current - 1);
     },
     next: () => {
       const current = getCurrentValue();
-      to(current === urls.length && options.loop ? 1 : current + 1);
+      to(current === urls.length - 1 && options.loop ? 0 : current + 1);
     },
     context: { register, preview, dataMode },
   };

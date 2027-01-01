@@ -18,12 +18,12 @@ export default function VisibleTimeWheels() {
         { label: "分、时", value: "minutes-first" },
         { label: "仅秒", value: "seconds" },
       ]}
-      onValueChange={next => {
+      onChange={next => {
         if (typeof next === "string") setOrder(next);
       }}
     />
     <MpTime editMode="direct" aria-label="取件时间" format="HH:mm:ss"
-      timeFields={fields} value={time} onValueChange={setTime} />
+      timeFields={fields} value={time} onChange={setTime} />
     <p>已保存时间{" "}<output aria-label="已保存时间">{String(time ?? "—")}</output></p>
   </section>;
 }

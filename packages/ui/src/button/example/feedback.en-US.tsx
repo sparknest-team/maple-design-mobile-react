@@ -9,7 +9,7 @@ export default function ButtonFeedback() {
       <MpSpace wrap>
         <MpCheckbox
           checked={ripple}
-          onValueChange={(next) => setRipple(next === true)}
+          onChange={(next) => setRipple(next === true)}
         >
           Ripple
         </MpCheckbox>
@@ -17,7 +17,7 @@ export default function ButtonFeedback() {
           Elevation
           <MpInputNumber
             value={elevation}
-            onValueChange={(n) => setElevation(typeof n === "number" ? n : 0)}
+            onChange={(n) => setElevation(typeof n === "number" ? n : 0)}
             min={0}
             max={24}
             aria-label="Button elevation"

@@ -4,7 +4,8 @@ import { withPropsDefaults } from "../_utils/with-props-defaults";
 import { forwardRef, useImperativeHandle, useRef, useState, type MouseEventHandler, type ReactNode } from "react";
 import { Button, ButtonGroup, buttonGroupProps, type ButtonProps, type ButtonGroupProps, type ButtonInstance } from "../button";
 import { Menu, menuProps, type MenuInstance, type MenuProps } from "../menu";
-import { useI18n } from "../locale-provider/LocaleProvider";
+import { breadcrumbDefaults } from "../locale/defaults/breadcrumb";
+import { useI18n } from "../locale/runtime";
 
 export type SplitButtonActionProps = ButtonProps;
 type MenuOptions = Pick<MenuProps, "open" | "defaultOpen" | "onOpenChange" | "trigger" | "placement" |
@@ -31,7 +32,7 @@ const SplitButtonControl = forwardRef<SplitButtonInstance, SplitButtonProps>(fun
   offsetX, offsetY, hideOnSelect, onSelect, content, buttonProps, triggerButtonProps, onClick, icon,
   children, disabled, className, ...group
 }, ref) {
-  const { t } = useI18n();
+  const { t } = useI18n(breadcrumbDefaults);
   const menu = useRef<MenuInstance>(null);
   const [localOpen, setLocalOpen] = useState(defaultOpen);
   const expanded = open ?? localOpen;

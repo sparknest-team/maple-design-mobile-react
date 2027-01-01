@@ -1,10 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type {
-  UploadCustomRequest,
-  UploadFileItem,
-  UploadInstance,
-  UploadProgressEvent,
-} from '@maple-design/ui-react/upload'
+import type { UploadFileItem, UploadInstance } from '@maple-design/ui-react/upload'
 
 export default function Manual() {
   const [files, setFiles] = useState<UploadFileItem[]>([])
@@ -25,31 +20,6 @@ export default function Manual() {
     ])
   }
 
-  const request: UploadCustomRequest = ({ file, onProgress, onSuccess, onError }) => {
-    const attempt = (attemptsRef.current.get(file.uid) ?? 0) + 1
-    attemptsRef.current.set(file.uid, attempt)
-    const reject = failOnce && attempt === 1
-    let percent = 0
-    const stop = () => {
-      clearInterval(timer)
-      timersRef.current.delete(timer)
-    }
-    const timer = setInterval(() => {
-      percent += 10
-      onProgress(Object.assign(new ProgressEvent('progress'), { percent }) as UploadProgressEvent)
-      if (percent >= 100) {
-        stop()
-        if (reject) {
-          onError(new Error('Simulated upload failure; retry to continue'))
-        } else {
-          onSuccess({ ok: true })
-        }
-      }
-    }, 150)
-    timersRef.current.add(timer)
-    return { abort: stop }
-  }
-
   useEffect(() => {
     const timers = timersRef.current
     const uploader = uploaderRef.current
@@ -62,16 +32,48 @@ export default function Manual() {
 
   return (
     <MpSpace direction="column">
-      <MpCheckbox checked={failOnce} onValueChange={(next) => setFailOnce(next === true)}>
+      <MpCheckbox checked={failOnce} onChange={(next) => setFailOnce(next === true)}>
         Fail the first attempt
       </MpCheckbox>
       <MpUpload
         ref={uploaderRef}
         value={files}
-        onValueChange={setFiles}
+        onChange={(next) => setFiles(next ?? [])}
         multiple
         autoUpload={false}
-        customRequest={request}
+        request={(file, { signal, onProgress }) =>
+          new Promise((resolve, reject) => {
+            const attempt = (attemptsRef.current.get(file.uid) ?? 0) + 1
+            attemptsRef.current.set(file.uid, attempt)
+            const shouldFail = failOnce && attempt === 1
+            let percent = 0
+            const stop = () => {
+              clearInterval(timer)
+              timersRef.current.delete(timer)
+            }
+            const timer = setInterval(() => {
+              percent += 10
+              onProgress(percent)
+              if (percent >= 100) {
+                stop()
+                if (shouldFail) {
+                  reject(new Error('Simulated upload failure; retry to continue'))
+                } else {
+                  resolve({ ok: true })
+                }
+              }
+            }, 150)
+            timersRef.current.add(timer)
+            signal.addEventListener(
+              'abort',
+              () => {
+                stop()
+                reject(new DOMException('Upload aborted', 'AbortError'))
+              },
+              { once: true },
+            )
+          })
+        }
       />
       <MpSpace wrap>
         <MpButton onClick={addSample}>Add a sample</MpButton>

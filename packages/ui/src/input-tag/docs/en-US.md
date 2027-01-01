@@ -12,11 +12,11 @@ export default function DeliveryCities() {
   const [dialog, setDialog] = useState(false);
   return (
     <div>
-      <MpCheckbox checked={dialog} onValueChange={next => setDialog(next === true)}>
+      <MpCheckbox checked={dialog} onChange={next => setDialog(next === true)}>
         Edit in a dialog
       </MpCheckbox>
       <MpInputTag aria-label="Delivery cities" placeholder="Search or add a city" hint={false}
-        editMode={dialog ? "popup" : "direct"} value={cities} onValueChange={setCities}
+        editMode={dialog ? "popup" : "direct"} value={cities} onChange={setCities}
         inputValue={query} onInputValueChange={setQuery} clearable uniqueValue
         options={[{ isGroup: true, label: "East China", options: ["Shanghai", "Hangzhou", "Suzhou"] }]} />
       <MpButton onMouseDown={event => event.preventDefault()} onClick={() => setQuery("Hangzhou")}>
@@ -35,7 +35,7 @@ Selecting a candidate calls `onSelect(value, option)`. For an object candidate, 
 
 When using an IME, confirm the candidate text before pressing Enter to add the tag. If the parent replaces `inputValue` or makes the field read-only or disabled during composition, the field discards that draft and displays the current input value.
 
-Use `onValueChange(value)` to update the controlled field. It runs before `onChange(value, event)`. In the dialog editor, the value callbacks run when the draft is confirmed.
+Use `onChange(value)` to update the controlled field. It runs before `onChange(value, event)`. In the dialog editor, the value callbacks run when the draft is confirmed.
 
 Click a tag label or the field background to focus the input and continue typing. The tag close button and custom buttons keep their own actions.
 

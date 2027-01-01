@@ -1,10 +1,12 @@
 import { cleanup, fireEvent, render, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import Table, { type TableBodyRenderer } from "../index";
+import Table, { type TableProps } from "../index";
+
+type BodyRenderer = NonNullable<TableProps["renderBody"]>;
 
 const rows = Array.from({ length: 100 }, (_, index) => ({ key: String(index), name: "Depot " + index }));
 const columns = [{ title: "Location", children: [{ title: "Depot", dataIndex: "name" }] }];
-const renderBody: TableBodyRenderer = props => <tbody {...props} className="depot-rows" />;
+const renderBody: BodyRenderer = props => <tbody {...props} className="depot-rows" />;
 
 afterEach(() => {
   cleanup();
@@ -25,7 +27,7 @@ it("measures a custom virtual body and preserves headers while omitting automati
     const height = this.tagName !== "TBODY" ? 0 : this.dataset.virtualIndex === "0" ? 90 : 30;
     return DOMRect.fromRect({ height });
   });
-  const draw = (body?: TableBodyRenderer) => <Table data={rows} columns={columns} pagination={false}
+  const draw = (body?: BodyRenderer) => <Table data={rows} columns={columns} pagination={false}
     virtualListProps={{ height: 60, estimatedSize: 30, buffer: 0 }} renderBody={body} />;
   const view = render(draw(renderBody));
   const viewport = view.container.querySelector<HTMLDivElement>(".mp-table-body")!;

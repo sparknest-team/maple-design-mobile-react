@@ -6,9 +6,9 @@ export default function InteractionStates() {
   const [readOnly, setReadOnly] = useState(false);
   return <MpSpace direction="column" size={16}>
     <MpSpace wrap>
-      <MpCheckbox checked={disabled} onValueChange={next => setDisabled(next === true)}>disabled</MpCheckbox>
-      <MpCheckbox checked={readOnly} onValueChange={next => setReadOnly(next === true)}>readonly</MpCheckbox>
+      <MpCheckbox checked={disabled} onChange={next => setDisabled(next === true)}>disabled</MpCheckbox>
+      <MpCheckbox checked={readOnly} onChange={next => setReadOnly(next === true)}>readonly</MpCheckbox>
     </MpSpace>
-    <MpSwitch aria-label="Interaction state" value={value} onValueChange={next => setValue(next === true)} disabled={disabled} readOnly={readOnly} />
+    <MpSwitch aria-label="Interaction state" value={value} onChange={next => setValue(next === true)} disabled={disabled} readOnly={readOnly} />
   </MpSpace>;
 }

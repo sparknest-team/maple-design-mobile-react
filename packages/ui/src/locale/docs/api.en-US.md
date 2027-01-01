@@ -1,8 +1,8 @@
 ## API
 
-Import `Locale`, built-in language packs, and dictionary helpers from `@maple-design/ui-react/locale`.
+Import individual built-in language packs on demand from `@maple-design/ui-react/locale/<lang>` (or import `Locale`, built-in language packs, and dictionary helpers from `@maple-design/ui-react/locale`).
 
-Maple exports `zhCN`, `enUS`, `zhTW`, `zhHK`, `jaJP`, and `faIR`. Simplified Chinese (`"zh-CN"`) is registered and selected initially. For scoped subtree translations and reading direction, use `LocaleProvider`.
+Maple exports `zhCN`, `enUS`, `zhTW`, `zhHK`, `jaJP`, and `faIR` (each also exposed at `@maple-design/ui-react/locale/zh-CN`, `en-US`, `zh-TW`, `zh-HK`, `ja-JP`, and `fa-IR`). Individual components bundle only their own `zh-CN` default text slice; importing the `locale` barrel registers and selects Simplified Chinese (`"zh-CN"`) initially. For scoped subtree translations and reading direction, use `LocaleProvider`.
 
 ### Locale Methods
 

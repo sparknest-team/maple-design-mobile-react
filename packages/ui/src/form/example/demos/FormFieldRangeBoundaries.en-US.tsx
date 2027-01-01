@@ -40,7 +40,7 @@ export default function FormFieldRangeBoundaries() {
             value={model.days}
             valueFormat="YYYY-MM-DD"
             disabledDate={disabledDay}
-            onValueChange={(v) => setModel((prev) => ({ ...prev, days: Array.isArray(v) ? v : [] }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, days: Array.isArray(v) ? v : [] }))}
           />
         </MpFormItem>
         <MpFormItem field="months" label="Months across years">
@@ -49,7 +49,7 @@ export default function FormFieldRangeBoundaries() {
             type="month"
             valueFormat="YYYY-MM"
             disabledDate={disabledMonth}
-            onValueChange={(v) => setModel((prev) => ({ ...prev, months: Array.isArray(v) ? v : [] }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, months: Array.isArray(v) ? v : [] }))}
           />
         </MpFormItem>
         <MpFormItem field="years" label="Years across pages">
@@ -58,7 +58,7 @@ export default function FormFieldRangeBoundaries() {
             type="year"
             valueFormat="YYYY"
             disabledDate={disabledYear}
-            onValueChange={(v) => setModel((prev) => ({ ...prev, years: Array.isArray(v) ? v : [] }))}
+            onChange={(v) => setModel((prev) => ({ ...prev, years: Array.isArray(v) ? v : [] }))}
           />
         </MpFormItem>
       </MpForm>

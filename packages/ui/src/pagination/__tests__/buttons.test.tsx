@@ -64,7 +64,7 @@ it.each([false, true])("focuses the accepted page after a deferred ellipsis upda
   const container = document.createElement("div");
   (shadow ? scope : host).appendChild(container);
   const change = vi.fn();
-  const tree = (page: number) => <Pagination total={1000} modelValue={page} onChange={change} responsive={false} />;
+  const tree = (page: number) => <Pagination total={1000} value={page} onChange={change} responsive={false} />;
   const view = render(tree(95), {container});
   try {
     const lastJump = Array.from(container.querySelectorAll<HTMLButtonElement>(".mp-pagination__item-ellipsis")).at(-1)!;
@@ -86,7 +86,7 @@ it("keeps focus outside the paginator after a delayed ellipsis update", async ()
   const change = vi.fn();
   const tree = (page: number) => <>
     <button>Outside</button>
-    <Pagination total={1000} modelValue={page} onChange={change} responsive={false} />
+    <Pagination total={1000} value={page} onChange={change} responsive={false} />
   </>;
   const view = render(tree(95));
   const ellipsis = Array.from(view.container.querySelectorAll<HTMLButtonElement>(".mp-pagination__item-ellipsis")).at(-1)!;

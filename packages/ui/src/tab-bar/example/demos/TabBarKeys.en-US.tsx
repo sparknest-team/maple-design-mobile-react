@@ -13,7 +13,7 @@ export default function TabBarKeys() {
     <>
       <p>Use a stable key and name. Select a label and reverse the order. The same item remains selected.</p>
       <MpButton onClick={() => setEntries((values) => [...values].reverse())}>Reverse cards</MpButton>
-      <MpTabBar aria-label="Application navigation" value={active} onValueChange={setActive}>
+      <MpTabBar aria-label="Application navigation" value={active} onChange={setActive}>
         {entries.map((tab) => (
           <MpTabBar.Item key={tab.name} name={tab.name} label={tab.label} />
         ))}
